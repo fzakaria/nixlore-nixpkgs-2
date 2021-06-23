@@ -1,66 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nanovna-saver: use packageOverrides
-Date: Wed, 23 Jun 2021 14:20:33 +0000
-Message-ID: <127910.patch.8df3adc8f83a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.scipy_1_4: drop
+Date: Wed, 23 Jun 2021 14:20:34 +0000
+Message-ID: <127910.patch.f133bec362f9@nixpkgs.nixlore.dev>
 In-Reply-To: <127910@nixpkgs.nixlore.dev>
 References: <127910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127910/commits/8df3adc8f83ac4b76d97e1506fb2db95fe2081b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127910/commits/f133bec362f9f87bf3b215e89301b95a825b1d05
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Versioned attributes in python-packages.nix should be avoided.
 ---
- .../electronics/nanovna-saver/default.nix     | 29 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 8 deletions(-)
+ pkgs/top-level/python-packages.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-index 9f959bddf2d2..83100db00c33 100644
---- a/pkgs/applications/science/electronics/nanovna-saver/default.nix
-+++ b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-@@ -1,12 +1,25 @@
--{ lib, mkDerivationWith, wrapQtAppsHook, python3Packages, fetchFromGitHub
--, qtbase }:
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, wrapQtAppsHook
-+}:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index af320bed9da5..da4321cdbccd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7693,16 +7693,6 @@ in {
  
- let
--  version = "0.3.8";
-+  python = python3.override {
-+    packageOverrides = self: super: {
-+      scipy = super.scipy.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.4.1";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "0ndw7zyxd2dj37775mc75zm4fcyiipnqxclc45mkpxy8lvrvpqfy";
-+        };
-+        doCheck = false;
-+      });
-+    };
-+  };
-+in python.pkgs.buildPythonApplication rec {
-   pname = "nanovna-saver";
+   scikit-tda = callPackage ../development/python-modules/scikit-tda { };
+ 
+-  scipy_1_4 = self.scipy.overridePythonAttrs (oldAttrs: rec {
+-    version = "1.4.1";
+-    src = oldAttrs.src.override {
+-      inherit version;
+-      sha256 = "0ndw7zyxd2dj37775mc75zm4fcyiipnqxclc45mkpxy8lvrvpqfy";
+-    };
+-    doCheck = false;
+-    disabled = !isPy3k;
+-  });
 -
--in mkDerivationWith python3Packages.buildPythonApplication {
--  inherit pname version;
-+  version = "0.3.8";
+   scipy = callPackage ../development/python-modules/scipy { };
  
-   src = fetchFromGitHub {
-     owner = "NanoVNA-Saver";
-@@ -17,9 +30,9 @@ in mkDerivationWith python3Packages.buildPythonApplication {
- 
-   nativeBuildInputs = [ wrapQtAppsHook ];
- 
--  propagatedBuildInputs = with python3Packages; [
-+  propagatedBuildInputs = with python.pkgs; [
-     cython
--    scipy_1_4
-+    scipy
-     pyqt5
-     pyserial
-     numpy
+   scour = callPackage ../development/python-modules/scour { };
