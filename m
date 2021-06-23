@@ -1,26 +1,17 @@
-From: "byrongibson" <byrongibson@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pop Shell (twm GNOME extension)
-Date: Wed, 23 Jun 2021 20:34:36 +0000
-Message-ID: <127952@nixpkgs.nixlore.dev>
+Subject: Re: cross-compilation llvm_12 for aarch64 broken (ncurses linking)
+Date: Wed, 23 Jun 2021 20:55:09 +0000
+Message-ID: <127946.c867151278@nixpkgs.nixlore.dev>
+In-Reply-To: <127946@nixpkgs.nixlore.dev>
+References: <127946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127952
-X-GitHub-Login: byrongibson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127946#issuecomment-867151278
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Pop Shell is a tiling window manager GNOME extension, that adds twm window layouts to GNOME and changes GNOME's default keybinds to ones similar to i3.  The rationale for Pop Shell is explained on their homepage, but the TLDR is they 1) want to gain the workflow efficiency of a twm while, 2) maintaining access to GNOME's many useful desktop integration features, like application overview, GNOME panel, GNOME extensions, etc., 3) all as a GNOME Shell extension and thus without requiring a custom GNOME fork.
+To me this looks like a failure to compile the native `llvm-config` which would run on the *build platform* (`$dev/bin/llvm-config-native`). This also makes sense since `ncurses` is in `propagatedBuildInputs`, so its host version would be used.
 
-I don't see this in [nixpkgs or options](https://search.nixos.org/packages?channel=21.05&from=0&size=50&sort=relevance&query=pop-shell), but if I missed it or used the wrong search terms, let me know.
-
-**Metadata**
-
-* homepage URL: https://github.com/pop-os/shell
-* source URL: https://github.com/pop-os/shell
-* license: gpl3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/127952
+Not sure what the precise change to fix this would need to be, can't look into it today.
