@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] pass: 1.7.3 -> 1.7.4
-Date: Wed, 23 Jun 2021 19:12:34 +0000
-Message-ID: <127238.merged.1624475554@nixpkgs.nixlore.dev>
-In-Reply-To: <127238@nixpkgs.nixlore.dev>
-References: <127238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/babeld: update hardening
+Date: Wed, 23 Jun 2021 19:53:20 +0000
+Message-ID: <127554.merged.1624478000@nixpkgs.nixlore.dev>
+In-Reply-To: <127554@nixpkgs.nixlore.dev>
+References: <127554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127238
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127554
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as e4fe40fc56e5b4622c375a9aaac19b4b8138563b.
+Merged into master as 9cc60287dc90de22a9da583f59fef64ca5db65f1.
