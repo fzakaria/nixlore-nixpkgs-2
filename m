@@ -1,47 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.scipy_1_4: drop
-Date: Wed, 23 Jun 2021 15:37:48 +0000
-Message-ID: <127910.c866945239@nixpkgs.nixlore.dev>
-In-Reply-To: <127910@nixpkgs.nixlore.dev>
-References: <127910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] graalvm: fix graalvm dependencies compilation on darwin
+Date: Wed, 23 Jun 2021 15:40:57 +0000
+Message-ID: <127882.rc657232898@nixpkgs.nixlore.dev>
+In-Reply-To: <127882.rc657157721@nixpkgs.nixlore.dev>
+References: <127882@nixpkgs.nixlore.dev> <127882.rc657157721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127910#issuecomment-866945239
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127882#discussion_r657232898
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127910` at 48eb03aa run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/misc/clojure-lsp/disable-check-toolchain.patch b/pkgs/development/tools/misc/clojure-lsp/disable-check-toolchain.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> +index ec0e49f..e19a120 100755
+> +--- a/graalvm/native-unix-compile.sh
+> ++++ b/graalvm/native-unix-compile.sh
+> +@@ -17,6 +17,7 @@ CLOJURE_LSP_XMX=${CLOJURE_LSP_XMX:-"-J-Xmx4g"}
+> + 
+> + args=("-jar" "$CLOJURE_LSP_JAR"
+> +       "-H:+ReportExceptionStackTraces"
+> ++      "-H:-CheckToolchain"
 
-  1 package built successfully:
-
-- nanovna-saver
-
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `mkDerivationWith`.
-Near pkgs/applications/science/electronics/nanovna-saver/default.nix:1:8:
-```
-  |
-1 | { lib, mkDerivationWith, wrapQtAppsHook, python3, fetchFromGitHub
-  |        ^
-```
-- warning: unused-argument
-
-Unused argument: `qtbase`.
-Near pkgs/applications/science/electronics/nanovna-saver/default.nix:2:3:
-```
-  |
-2 | , qtbase }:
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 127910` at cc2924ee run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- nanovna-saver
+Thank you too!
