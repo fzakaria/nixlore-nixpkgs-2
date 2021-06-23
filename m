@@ -1,33 +1,72 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: support nextcloud component
-Date: Wed, 23 Jun 2021 18:45:10 +0000
-Message-ID: <127944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.nextcloudmonitor: init at 1.2.0
+Date: Wed, 23 Jun 2021 18:45:11 +0000
+Message-ID: <127944.patch.75fc13715137@nixpkgs.nixlore.dev>
+In-Reply-To: <127944@nixpkgs.nixlore.dev>
+References: <127944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127944/commits/75fc137151373aeed7b5b54f9ddfad1fe1bd462f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127944
-base-commit: 997977a64e6501e68543ac9491987556aa38b5c8
+ .../nextcloudmonitor/default.nix              | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nextcloudmonitor/default.nix
+
+diff --git a/pkgs/development/python-modules/nextcloudmonitor/default.nix b/pkgs/development/python-modules/nextcloudmonitor/default.nix
+new file mode 100644
+index 000000000000..d8e05f8459eb
+--- /dev/null
++++ b/pkgs/development/python-modules/nextcloudmonitor/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "nextcloudmonitor";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "meichthys";
++    repo = "nextcloud_monitor";
++    rev = "v${version}";
++    sha256 = "0b0c7gzx1d5kgbsfj1lbrqsirc5g5br6v8w2njaj1ys03kj669cx";
++  };
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  # no tests implemented
++  doCheck = false;
++
++  pythonImportsCheck = [ "nextcloudmonitor" ];
++
++  meta = with lib; {
++    description = "Python wrapper around nextcloud monitor api";
++    homepage = "https://github.com/meichthys/nextcloud_monitor";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4174266094ad..2de8729ce92d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4708,6 +4708,8 @@ in {
+ 
+   nexia = callPackage ../development/python-modules/nexia { };
+ 
++  nextcloudmonitor = callPackage ../development/python-modules/nextcloudmonitor { };
++
+   nghttp2 = (toPythonModule (pkgs.nghttp2.override {
+     inherit (self) python cython setuptools;
+     inherit (pkgs) ncurses;
