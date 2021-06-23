@@ -1,33 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.extractcode-libarchive: fix eval
-Date: Wed, 23 Jun 2021 11:48:30 +0000
-Message-ID: <127892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.extractcode-libarchive: fix eval
+Date: Wed, 23 Jun 2021 11:48:31 +0000
+Message-ID: <127892.patch.88b531566bfe@nixpkgs.nixlore.dev>
+In-Reply-To: <127892@nixpkgs.nixlore.dev>
+References: <127892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127892/commits/88b531566bfe3320702dd7e54ac9d9daf5db8892
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127892
-base-commit: 46113713d4f25579e07b78116a61ab6f178f4153
+ pkgs/development/python-modules/extractcode/libarchive.nix | 5 +++--
+ pkgs/top-level/python-packages.nix                         | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/extractcode/libarchive.nix b/pkgs/development/python-modules/extractcode/libarchive.nix
+index 0d5e7f318589..8e89c3d6a8e3 100644
+--- a/pkgs/development/python-modules/extractcode/libarchive.nix
++++ b/pkgs/development/python-modules/extractcode/libarchive.nix
+@@ -6,12 +6,13 @@
+ , bzip2
+ , expat
+ , lz4
+-, lzma
++, xz
+ , zlib
+ , zstd
+ , plugincode
+ , pytestCheckHook
+ }:
++
+ buildPythonPackage rec {
+   pname = "extractcode-libarchive";
+   version = "21.4.4";
+@@ -34,7 +35,7 @@ buildPythonPackage rec {
+     ln -s ${lib.getLib bzip2}/lib/libbz2.so libbz2-la3511.so.1.0
+     ln -s ${lib.getLib expat}/lib/libexpat.so libexpat-la3511.so.1
+     ln -s ${lib.getLib lz4}/lib/liblz4.so liblz4-la3511.so.1
+-    ln -s ${lib.getLib lzma}/lib/liblzma.so liblzma-la3511.so.5
++    ln -s ${lib.getLib xz}/lib/liblzma.so liblzma-la3511.so.5
+     ln -s ${lib.getLib zlib}/lib/libz.so libz-la3511.so.1
+     ln -s ${lib.getLib zstd}/lib/libzstd.so libzstd-la3511.so.1
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c192dd109791..98f8e6e05680 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2388,7 +2388,7 @@ in {
+       bzip2
+       expat
+       lz4
+-      lzma
++      xz
+       zlib
+       zstd;
+   };
