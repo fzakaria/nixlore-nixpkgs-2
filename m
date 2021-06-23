@@ -1,33 +1,76 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] 4ti2: init at 1.6.9
-Date: Wed, 23 Jun 2021 13:40:18 +0000
-Message-ID: <127905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] 4ti2: init at 1.6.9
+Date: Wed, 23 Jun 2021 13:40:19 +0000
+Message-ID: <127905.patch.4b0789d7c5c1@nixpkgs.nixlore.dev>
+In-Reply-To: <127905@nixpkgs.nixlore.dev>
+References: <127905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127905/commits/4b0789d7c5c1aea31ffd2a49fb3f9a60a5152673
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127905
-base-commit: 6f0cd1082ffa5af34fe6a067f8dcf42f88aedc36
+ .../science/math/4ti2/default.nix             | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/science/math/4ti2/default.nix
+
+diff --git a/pkgs/applications/science/math/4ti2/default.nix b/pkgs/applications/science/math/4ti2/default.nix
+new file mode 100644
+index 000000000000..a7f2d6ff5933
+--- /dev/null
++++ b/pkgs/applications/science/math/4ti2/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, glpk
++, gmp
++}:
++
++stdenv.mkDerivation rec{
++  pname = "4ti2";
++  version = "1.6.9";
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "Release_${builtins.replaceStrings ["."] ["_"] version}";
++    hash = "sha256-cywneIM0sHt1iQsNfjyQDoDfdRjxpz4l3rfysi9YN20=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  buildInputs = [
++    glpk
++    gmp
++  ];
++
++  installFlags = [ "install-exec" ];
++
++  meta = with lib;{
++    homepage = "https://4ti2.github.io/";
++    description = "A software package for algebraic, geometric and combinatorial problems on linear spaces";
++    license = with licenses; [ gpl2Plus ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4bcddbceb68a..9761bef53ef6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29677,6 +29677,8 @@ in
+ 
+   ### SCIENCE/MATH
+ 
++  _4ti2  = callPackage ../applications/science/math/4ti2 { };
++
+   almonds = callPackage ../applications/science/math/almonds { };
+ 
+   amd-blis = callPackage ../development/libraries/science/math/amd-blis { };
