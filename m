@@ -1,15 +1,18 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: 0.0.45 -> 0.0.52
-Date: Wed, 23 Jun 2021 13:15:20 +0000
-Message-ID: <127863.c866825655@nixpkgs.nixlore.dev>
-In-Reply-To: <127863@nixpkgs.nixlore.dev>
-References: <127863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] clamav: 0.103.2 -> 0.103.3
+Date: Wed, 23 Jun 2021 13:15:53 +0000
+Message-ID: <127901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#issuecomment-866825655
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127901
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is setting `doCheck = false` an option for `hid` package? :smiley:
+# Description
+Backport of #127884 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127901
+base-commit: 0ccd0d91361dc42dd32ffcfafed1a4fc23d1c8b4
