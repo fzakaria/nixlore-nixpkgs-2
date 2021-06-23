@@ -1,41 +1,40 @@
-From: "Florian Beeres" <yuuki@protonmail.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages.netlify-cli: update esbuild
-Date: Wed, 23 Jun 2021 16:29:45 +0000
-Message-ID: <127930.patch.b2ec1ffa00a5@nixpkgs.nixlore.dev>
-In-Reply-To: <127930@nixpkgs.nixlore.dev>
-References: <127930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] discourse: Fix plugin support
+Date: Wed, 23 Jun 2021 16:30:06 +0000
+Message-ID: <127931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127930/commits/b2ec1ffa00a5d2b755955e64df2686ba03b74f5c
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127931
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Netlify CLI moved to a fork of esbuild which now requires a different
-"src" value in addition to a more recent version
----
- pkgs/development/node-packages/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Fix #127795.
 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index d77739683414..19fff0c71f78 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -217,13 +217,13 @@ let
-     netlify-cli =
-       let
-         esbuild = pkgs.esbuild.overrideAttrs (old: rec {
--          version = "0.11.14";
-+          version = "0.13.6";
- 
-           src = fetchFromGitHub {
--            owner = "evanw";
-+            owner = "netlify";
-             repo = "esbuild";
-             rev = "v${version}";
--            sha256 = "sha256-N7WNam0zF1t++nLVhuxXSDGV/JaFtlFhufp+etinvmM=";
-+            sha256 = "0asjmqfzdrpfx2hd5hkac1swp52qknyqavsm59j8xr4c1ixhc6n9";
-           };
- 
-         });
+For Discourse plugins to work properly, their assets need to be precompiled along with the rest of Discourse's assets. This means we need to build new packages when the list of plugins change.
+
+This moves the plugin file handling from the module over to the package, where the plugin files are put in place before the assets are built.
+
+cc @Dehumanizer77
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127931
+base-commit: 5fa8166981779850e925543840df5f502a82d4be
