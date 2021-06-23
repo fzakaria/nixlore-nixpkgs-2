@@ -1,37 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nanovna-saver: don't double-wrap
-Date: Wed, 23 Jun 2021 14:20:35 +0000
-Message-ID: <127910.patch.cc2924ee9a9a@nixpkgs.nixlore.dev>
-In-Reply-To: <127910@nixpkgs.nixlore.dev>
-References: <127910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] probe-run: 0.2.3 -> 0.2.4
+Date: Wed, 23 Jun 2021 14:21:09 +0000
+Message-ID: <127911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127910/commits/cc2924ee9a9ad79f3656ef2ef21923038fdfb9da
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127911
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/nanovna-saver/default.nix          | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-index 83100db00c33..af78fc71ebf3 100644
---- a/pkgs/applications/science/electronics/nanovna-saver/default.nix
-+++ b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-@@ -43,10 +43,11 @@ in python.pkgs.buildPythonApplication rec {
-   dontWrapGApps = true;
-   dontWrapQtApps = true;
- 
--  postFixup = ''
--    wrapProgram $out/bin/NanoVNASaver \
--      "''${gappsWrapperArgs[@]}" \
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+      "''${gappsWrapperArgs[@]}"
-       "''${qtWrapperArgs[@]}"
-+    )
-   '';
- 
-   meta = with lib; {
+Update `probe-run` to the latest; [changelog](https://github.com/knurling-rs/probe-run/blob/v0.2.4/CHANGELOG.md).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127911
+base-commit: 970cb0a6dd23309f81bc2629de62b22f930fb218
