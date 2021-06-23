@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireless: use udev to wait for interfaces
-Date: Wed, 23 Jun 2021 21:23:02 +0000
-Message-ID: <127595.c867168885@nixpkgs.nixlore.dev>
-In-Reply-To: <127595@nixpkgs.nixlore.dev>
-References: <127595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 0.9.5 -> 0.9.6
+Date: Wed, 23 Jun 2021 21:35:23 +0000
+Message-ID: <127945.r691164850@nixpkgs.nixlore.dev>
+In-Reply-To: <127945@nixpkgs.nixlore.dev>
+References: <127945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127595#issuecomment-867168885
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127945#pullrequestreview-691164850
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Couldn't we just add After= and possibly BindsTo for the .device unit (e.g. sys-subsystem-net-devices-wlp8s0.device) that is managed by wpa_supplicant?
+Approved.
 
-Not if we don't know the interface name, ie. `wireless.interfaces = [ ]`.
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
