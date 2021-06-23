@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 1.19.2 -> 1.19.3
-Date: Wed, 23 Jun 2021 19:16:05 +0000
-Message-ID: <127888.merged.1624475765@nixpkgs.nixlore.dev>
-In-Reply-To: <127888@nixpkgs.nixlore.dev>
-References: <127888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: Fix plugin support
+Date: Wed, 23 Jun 2021 19:19:29 +0000
+Message-ID: <127931.c867095916@nixpkgs.nixlore.dev>
+In-Reply-To: <127931@nixpkgs.nixlore.dev>
+References: <127931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127888
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127931#issuecomment-867095916
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c11c97d90cd5c4c9db51323f3ef5c9785ade0a26.
+Wow, that is much simpler, nice. Still looks good to me.
