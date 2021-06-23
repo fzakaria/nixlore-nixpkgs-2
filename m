@@ -1,50 +1,34 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
-Date: Wed, 23 Jun 2021 02:20:13 +0000
-Message-ID: <127736.c866469977@nixpkgs.nixlore.dev>
-In-Reply-To: <127736@nixpkgs.nixlore.dev>
-References: <127736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sqlalchemy: 1.4.18 -> 1.4.19
+Date: Wed, 23 Jun 2021 02:29:23 +0000
+Message-ID: <127858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#issuecomment-866469977
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127858
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was a superficial error hiding the following error
-```
-mapOffset relHostOffset
-+ local -r pkg='/nix/store/y8j86z5r2a604ir8hckk30fvbgy5frr4-xz-5.2.5-bin'
-+ local -r inputOffset=relHostOffset
-+ declare -a envHostHostHooks= envHostTargetHooks=
-+ local -r hostOffset=-1
-+ (( "$inputOffset" <= 0 ))
-          if (( "$inputOffset" <= 0 )); then
-                ^
-/nix/store/9zrxgrc25zb33pj1nhkga60wajzjmbj3-bootstrap-stage3-stdenv-darwin/setup:402: fatal: Invalid integer constant 'relHostOffset'
-```
-I have to say I'm a little puzzled at the mapOffset function being called with arguments that are variables that are not expanded. Here is the map offset function
-```
-    # The current package's host and target offset together
-    # provide a <=-preserving homomorphism from the relative
-    # offsets to current offset
-    local mapOffsetResult
-    function mapOffset() {
-        local -r inputOffset="$1"
-        if (( "$inputOffset" <= 0 )); then
-            local -r outputOffset=$(( inputOffset + hostOffset ))
-        else
-            local -r outputOffset=$(( inputOffset - 1 + targetOffset ))
-        fi
-        mapOffsetResult="$outputOffset"
-    }
-```
-and it's being called like
-```
-local relHostOffset
-... (doing stuff with relHostOffset)
-        mapOffset relHostOffset
-```
-I don't understand why it's not `mapOffset "$relHostOffset"`
-I'm going to give it a try
+###### Motivation for this change
+
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_19
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127858
+base-commit: 64eb8c173da51def327a8ca4a7fcca8e96a971d4
