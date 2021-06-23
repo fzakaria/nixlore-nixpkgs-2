@@ -1,23 +1,25 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_idris2:_0.3.0_=E2=86=92_0.4.0?=
-Date: Wed, 23 Jun 2021 21:58:35 +0000
-Message-ID: <127948.rc657489285@nixpkgs.nixlore.dev>
-In-Reply-To: <127948.rc657487051@nixpkgs.nixlore.dev>
-References: <127948@nixpkgs.nixlore.dev> <127948.rc657487051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-kernel: Enable BTF
+Date: Wed, 23 Jun 2021 21:59:34 +0000
+Message-ID: <127922.c867188745@nixpkgs.nixlore.dev>
+In-Reply-To: <127922@nixpkgs.nixlore.dev>
+References: <127922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127948#discussion_r657489285
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127922#issuecomment-867188745
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
-> @@ -72,7 +79,7 @@ stdenv.mkDerivation rec {
->      description = "A purely functional programming language with first class types";
->      homepage = "https://github.com/idris-lang/Idris2";
->      license = lib.licenses.bsd3;
-> -    maintainers = with lib.maintainers; [ wchresta ];
-> +    maintainers = with lib.maintainers; [ fabianhjr wchresta ];
+> How should I do that? Just change the target branch in github's ui?
 
-UwU
+I'm not sure that works. For me I do:
+```
+git fetch --all
+git checkout $myBranch
+git rebase -i origin/staging
+git push --force
+```
+
+You may or may not fiddle with GH's UI as well, not sure.
