@@ -1,27 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pyscf: init at 1.7.6
-Date: Wed, 23 Jun 2021 12:06:10 +0000
-Message-ID: <127880.rc657028981@nixpkgs.nixlore.dev>
-In-Reply-To: <127880.patch.02c2cfc53e9a@nixpkgs.nixlore.dev>
-References: <127880@nixpkgs.nixlore.dev> <127880.patch.02c2cfc53e9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskspooler: init at 1.0
+Date: Wed, 23 Jun 2021 12:07:38 +0000
+Message-ID: <127881.rc657029968@nixpkgs.nixlore.dev>
+In-Reply-To: <127881.rc657011255@nixpkgs.nixlore.dev>
+References: <127881@nixpkgs.nixlore.dev> <127881.rc657011255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127880#discussion_r657028981
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127881#discussion_r657029968
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/tools/system/taskspooler/default.nix b/pkgs/tools/system/taskspooler/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +    python3
-> +  ];
+> +  postFixup = ''
+> +    wrapProgram $out/bin/ts \
+> +      --set-default TS_SLOTS "$(${coreutils}/bin/nproc --all)"
+> +  '';
 > +
-> +  PYSCF_INC_DIR="${libcint}:${libxc}:${xcfun}";
-> +
-> +  # The test suite is very sensitive to the file system and built only correctly on tmpfs.
-> +  # Therefore disabled.
-> +  doCheck = false;
+> +  meta = with lib; {
+> +    description = "Simple single node task scheduler";
+> +    license = licenses.gpl2;
 
-Can ofBorg build it when you turn on the tests?
+Just looked it up. It's gpl2Plus. Changed it.
