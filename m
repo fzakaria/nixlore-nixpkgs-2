@@ -1,88 +1,122 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy: 1.4.18 -> 1.4.19
-Date: Wed, 23 Jun 2021 10:19:55 +0000
-Message-ID: <127858.c866715893@nixpkgs.nixlore.dev>
-In-Reply-To: <127858@nixpkgs.nixlore.dev>
-References: <127858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzip: 1.7.3 -> 1.8.0
+Date: Wed, 23 Jun 2021 10:23:50 +0000
+Message-ID: <127878.c866718684@nixpkgs.nixlore.dev>
+In-Reply-To: <127878@nixpkgs.nixlore.dev>
+References: <127878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127858#issuecomment-866715893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127878#issuecomment-866718684
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127858` at e82d082b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 127878` at b13343b0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  13 packages marked as broken and skipped:
+  2 packages marked as broken and skipped:
 
-- cassandra_2_1
-- cassandra_2_2
-- hadoop
-- hadoop_2_7
-- hadoop_2_8
-- hadoop_2_9
-- impressive
-- linuxPackages_hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_latest.virtualbox
-- odpdown
-- opentsdb
-- pig
-- spark
+- pulseeffects-legacy
+- pulseeffects-pw
 
-  2 packages failed to build:
+  6 packages failed to build:
 
-- python38Packages.sqlsoup <https://gist.github.com/07f3b99dfe6793fa17ee662cd372376f>
-- python39Packages.sqlsoup <https://gist.github.com/100db648994bf7e40002b15a8cab0d2d>
+- libsForQt512.kfilemetadata <https://gist.github.com/84aceab5658a316f5723371e5e2bf724>
+- pgloader <https://gist.github.com/d2855c14542ba1fcd3b2d356c01d3d49>
+- sit <https://gist.github.com/621b7a8c9d0f3d1afe20298feb961b0d>
+- vcv-rack <https://gist.github.com/98cab4b4ada53423e90d81c0ac63e744>
+- yuzu-ea <https://gist.github.com/52343bb8dd0da63168be1b9bec8a41e1>
+- yuzu-mainline <https://gist.github.com/5e234e8970faec534cd281e60177e771>
 
-  1401 packages skipped due to time constraints:
+  111 packages skipped due to time constraints:
 
-- DisnixWebService
-- R
-- abcl
-- acd-cli
-- adapta-gtk-theme
-- adoptopenjdk-icedtea-web
-- aiodnsbrute
-- alloy (alloy5)
-- alloy4
-- amidst
+- ahoviewer
+- calligra
+- collectd
+- collectd-data
+- digikam
+- dsview
+- freedink
+- gImageReader
+- gimp (gimpPlugins.gimp)
+- gimpPlugins.gimplensfun
 - ...
 
-  12 packages built successfully:
+  53 packages built successfully:
 
-- python38Packages.aiocontextvars
-- python38Packages.alembic
-- python38Packages.sqlalchemy
-- python38Packages.sqlalchemy-i18n
-- python38Packages.sqlalchemy-utils
-- python38Packages.telethon-session-sqlalchemy
-- python39Packages.aiocontextvars
-- python39Packages.alembic
-- python39Packages.sqlalchemy
-- python39Packages.sqlalchemy-i18n
-- python39Packages.sqlalchemy-utils
-- python39Packages.telethon-session-sqlalchemy
+- adminer
+- php (apacheHttpdPackages.php ,php80)
+- arcanist
+- bookstack
+- drush
+- ebook_tools
+- haskellPackages.LibZip
+- haskellPackages.bindings-libzip
+- icingaweb2
+- ideviceinstaller
+- idevicerestore
+- libsForQt5.baloo (libsForQt515.baloo ,plasma5Packages.baloo)
+- libsForQt5.baloo-widgets (libsForQt515.baloo-widgets ,plasma5Packages.baloo-widgets)
+- libsForQt5.dragon (libsForQt515.dragon ,plasma5Packages.dragon)
+- libsForQt5.kde-cli-tools (libsForQt515.kde-cli-tools ,plasma5Packages.kde-cli-tools)
+- libsForQt5.kfilemetadata (libsForQt515.kfilemetadata ,plasma5Packages.kfilemetadata)
+- libsForQt5.kfind (libsForQt515.kfind ,plasma5Packages.kfind)
+- libsForQt5.khotkeys (libsForQt515.khotkeys ,plasma5Packages.khotkeys)
+- libsForQt5.kmenuedit (libsForQt515.kmenuedit ,plasma5Packages.kmenuedit)
+- libsForQt5.krohnkite (libsForQt515.krohnkite ,plasma5Packages.krohnkite)
+- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces ,plasma5Packages.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling ,plasma5Packages.kwin-tiling)
+- libsForQt5.parachute (libsForQt515.parachute ,plasma5Packages.parachute)
+- libsForQt5.plasma-browser-integration (libsForQt515.plasma-browser-integration ,plasma5Packages.plasma-browser-integration)
+- libsForQt5.plasma-disks (libsForQt515.plasma-disks ,plasma5Packages.plasma-disks)
+- libsForQt5.plasma-workspace (libsForQt515.plasma-workspace ,plasma5Packages.plasma-workspace)
+- libsForQt5.systemsettings (libsForQt515.systemsettings ,plasma5Packages.systemsettings)
+- libsForQt514.baloo
+- libsForQt514.baloo-widgets
+- libsForQt514.dragon
+- libsForQt514.kfilemetadata
+- libsForQt514.kfind
+- libsigrok
+- libsigrok-0-3-0
+- libsigrok4dsl
+- libsigrokdecode
+- libykneomgr
+- libzip
+- matomo
+- matomo-beta
+- nagios
+- nextcloud-news-updater
+- nxpmicro-mfgtools
+- phoronix-test-suite
+- php74
+- runzip
+- sc-im
+- sigrok-cli
+- taisei
+- tiscamera
+- tldr
+- wp-cli
+- yle-dl
 
   2 suggestions:
 
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/libraries/libzip/default.nix:3:3:
+```
+  |
+3 | , fetchpatch
+  |   ^
+```
 - warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
 Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/development/python-modules/sqlalchemy/default.nix:47:3:
+Near pkgs/development/libraries/libzip/default.nix:41:3:
 ```
    |
-47 |   meta = with lib; {
-   |   ^
-```
-- warning: unused-argument
-
-Unused argument: `pytest_xdist`.
-Near pkgs/development/python-modules/sqlalchemy/default.nix:12:3:
-```
-   |
-12 | , pytest_xdist
+41 |   meta = with lib; {
    |   ^
 ```
 Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
