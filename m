@@ -1,33 +1,55 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xserver module: Make user-provided config render after default config
-Date: Wed, 23 Jun 2021 00:15:18 +0000
-Message-ID: <127848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xserver module: Make user-provided config render after default config
+Date: Wed, 23 Jun 2021 00:15:19 +0000
+Message-ID: <127848.patch.16986d4ed786@nixpkgs.nixlore.dev>
+In-Reply-To: <127848@nixpkgs.nixlore.dev>
+References: <127848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127848/commits/16986d4ed786c39eedcaed0de263d176b9d708bd
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Implements https://github.com/NixOS/nixpkgs/pull/127166#issuecomment-864828352, fixing the user's `services.xorg.config` being silently overridden by the NixOS default config.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Module updates) Added a release notes entry if the change is significant
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127848
-base-commit: 7cbb56ffe0298a6d55233b9ccb857eff3e65509d
+ nixos/modules/services/x11/xserver.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index 7c0de46a8cd2..9287dbe13186 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -513,9 +513,13 @@ in
+           This option is set by multiple modules, and the configs are
+           concatenated together.
+ 
+-          In Xorg configs the last config entries take precedence,
+-          so you may want to use `lib.mkAfter` on this option
+-          to override NixOS's defaults.
++          In Xorg configs the last config entries take precedence.
++          The NixOS default config has a `lib.mkOrder`
++          set so that if you just set this option without explicit order,
++          your config will be rendered after the default config
++          (thus overriding the default config).
++          If you want your config to be rendered before the default config,
++          you can use `lib.mkBefore` on this option.
+         '';
+       };
+ 
+@@ -922,7 +926,14 @@ in
+         ''
+     );
+ 
+-    services.xserver.config = ''
++    # In xorg.conf, later configs override previous ones.
++    # We give the default NixOS entries a less-than-default order of 900,
++    # so that the order is:
++    #     mkBefore
++    #     this-default-config
++    #     user-setting-config-without-order-priority
++    #     mkAfter
++    services.xserver.config = mkOrder 900 ''
+       Section "ServerFlags"
+         Option "AllowMouseOpenFail" "on"
+         Option "DontZap" "${if cfg.enableCtrlAltBackspace then "off" else "on"}"
