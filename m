@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shells installed via Nix are not included in `/etc/shells`
-Date: Wed, 23 Jun 2021 15:42:36 +0000
-Message-ID: <127924.c866948738@nixpkgs.nixlore.dev>
-In-Reply-To: <127924@nixpkgs.nixlore.dev>
-References: <127924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-kernel: Enable BTF
+Date: Wed, 23 Jun 2021 15:42:53 +0000
+Message-ID: <127922.r690839697@nixpkgs.nixlore.dev>
+In-Reply-To: <127922@nixpkgs.nixlore.dev>
+References: <127922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127924#issuecomment-866948738
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127922#pullrequestreview-690839697
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we should somehow make sure that if we set a shell for an user the corresponding `programs.${shell}.enable` is `true` also which seems like a better solution than just adding the package to `systemPackages`. However, this is probably not easy to solve in a clean fashion.
+Approved.
+
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
