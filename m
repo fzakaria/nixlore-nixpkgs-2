@@ -1,23 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocamlgraph: 1.8.8 -> 2.0.0
-Date: Wed, 23 Jun 2021 09:49:35 +0000
-Message-ID: <126703.rc656937969@nixpkgs.nixlore.dev>
-In-Reply-To: <126703.rc656935886@nixpkgs.nixlore.dev>
-References: <126703@nixpkgs.nixlore.dev> <126703.rc656935886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system76-power: init at 1.1.16
+Date: Wed, 23 Jun 2021 10:54:22 +0000
+Message-ID: <126656.merged.1624445662@nixpkgs.nixlore.dev>
+In-Reply-To: <126656@nixpkgs.nixlore.dev>
+References: <126656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126703#discussion_r656937969
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126656
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
-> @@ -38,7 +39,7 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = with ocamlPackages; [
->      ncurses ocaml findlib ltl2ba ocamlgraph yojson menhirLib camlzip
-> -    lablgtk coq graphviz zarith apron why3 mlgmpidl doxygen
-> +    lablgtk coq graphviz stdlib-shims zarith apron why3 mlgmpidl doxygen
-
-Done
+Merged into master as 1956a52857ce6d57af4f129827b043b6f8df1a7d.
