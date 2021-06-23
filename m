@@ -1,17 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wlroots: 0.13.0 -> 0.14.0
-Date: Wed, 23 Jun 2021 13:39:44 +0000
-Message-ID: <127897.c866845191@nixpkgs.nixlore.dev>
-In-Reply-To: <127897@nixpkgs.nixlore.dev>
-References: <127897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pyscf: init at 1.7.6
+Date: Wed, 23 Jun 2021 13:40:00 +0000
+Message-ID: <127880.rc657112017@nixpkgs.nixlore.dev>
+In-Reply-To: <127880.patch.02c2cfc53e9a@nixpkgs.nixlore.dev>
+References: <127880@nixpkgs.nixlore.dev> <127880.patch.02c2cfc53e9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127897#issuecomment-866845191
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127880#discussion_r657112017
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Synthetica9 oops :o :D Usually I'm not that fast but this time the timing of the release was very convenient and I noticed the notification within a few minutes.
+> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    scipy
+> +    h5py
+> +    python3
+> +  ];
+> +
+> +  PYSCF_INC_DIR="${libcint}:${libxc}:${xcfun}";
+> +
+> +  doCheck = true;
 
-Anyway, regarding your testing, are you sure you're testing with wlroots 0.14.0? Sway shouldn't build with it without additional modifications (should be part of Sway 1.6.1, which should be released soon(?)).
+checkInputs and pythonImportsCheck missing.
