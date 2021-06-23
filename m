@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy: 1.4.18 -> 1.4.19
-Date: Wed, 23 Jun 2021 23:26:04 +0000
-Message-ID: <127858.c867222407@nixpkgs.nixlore.dev>
-In-Reply-To: <127858@nixpkgs.nixlore.dev>
-References: <127858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 1.9.7 -> 1.10.0
+Date: Wed, 23 Jun 2021 23:26:12 +0000
+Message-ID: <127894.merged.1624490772@nixpkgs.nixlore.dev>
+In-Reply-To: <127894@nixpkgs.nixlore.dev>
+References: <127894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127858#issuecomment-867222407
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127894
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS x86_64 and macos 10.15 successfully build `python38Packages.sqlalchemy` `python39Packages.sqlalchemy` `python38Packages.alembic` `python38Packages.beaker`
+Merged into master as ba1af18d2710ee1f6519ca9d91d0fc0b8de336e8.
