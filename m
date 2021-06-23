@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pyscf: init at 1.7.6
+Subject: Re: [PATCH 0/2] wlroots: 0.13.0 -> 0.14.0
 Date: Wed, 23 Jun 2021 13:40:27 +0000
-Message-ID: <127880.rc657112458@nixpkgs.nixlore.dev>
-In-Reply-To: <127880.patch.02c2cfc53e9a@nixpkgs.nixlore.dev>
-References: <127880@nixpkgs.nixlore.dev> <127880.patch.02c2cfc53e9a@nixpkgs.nixlore.dev>
+Message-ID: <127897.c866845747@nixpkgs.nixlore.dev>
+In-Reply-To: <127897@nixpkgs.nixlore.dev>
+References: <127897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127880#discussion_r657112458
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127897#issuecomment-866845747
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-> @@ -0,0 +1,41 @@
-> +{ buildPythonPackage, lib, fetchFromGitHub, libcint, libxc, xcfun, blas,
-> +  numpy, scipy, h5py, python3
-> +} :
-> +
-> +buildPythonPackage rec {
-> +  pname = "pyscf";
-> +  version = "1.7.6.post1";
+> Anyway, regarding your testing, are you sure you're testing with wlroots 0.14.0? Sway shouldn't build with it without additional modifications (should be part of Sway 1.6.1, which should be released soon).
 
-```suggestion
-  version = "1.7.6";
-```
+Yeah, just noticed I hadn't checked out the branch, only fetched it 🤦🏻‍
