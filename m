@@ -2,11 +2,11 @@ From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jmol: 14.31.39 -> 14.31.41
 Date: Wed, 23 Jun 2021 02:47:51 +0000
-Message-ID: <127626.r690165981@nixpkgs.nixlore.dev>
+Message-ID: <127626.r690165982@nixpkgs.nixlore.dev>
 In-Reply-To: <127626@nixpkgs.nixlore.dev>
 References: <127626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127626#pullrequestreview-690165981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127626#pullrequestreview-690165982
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
