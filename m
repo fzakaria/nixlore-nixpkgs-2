@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-quick-stats: 2.2.0 -> 2.3.0
-Date: Wed, 23 Jun 2021 16:41:01 +0000
-Message-ID: <127691.r690905212@nixpkgs.nixlore.dev>
-In-Reply-To: <127691@nixpkgs.nixlore.dev>
-References: <127691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jruby: 9.2.18.0 -> 9.2.19.0
+Date: Wed, 23 Jun 2021 16:42:59 +0000
+Message-ID: <127617.r690907041@nixpkgs.nixlore.dev>
+In-Reply-To: <127617@nixpkgs.nixlore.dev>
+References: <127617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127691#pullrequestreview-690905212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127617#pullrequestreview-690907041
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 127691 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 127617 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- git-quick-stats
+- jruby
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
