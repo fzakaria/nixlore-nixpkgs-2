@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sway: Various improvements (package, module, and documentation)
-Date: Wed, 23 Jun 2021 11:57:00 +0000
-Message-ID: <121925.rc657022914@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jun 2021 11:58:35 +0000
+Message-ID: <121925.rc657023991@nixpkgs.nixlore.dev>
 In-Reply-To: <121925.rc627462229@nixpkgs.nixlore.dev>
 References: <121925@nixpkgs.nixlore.dev> <121925.rc627462229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121925#discussion_r657022914
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121925#discussion_r657023991
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          swaylock swayidle alacritty dmenu
 > -        rxvt-unicode # For backward compatibility (old default terminal)
 
-Please no, `wofi` on nixpkgs master segfaults when I run it.
+Great, can you get a backtrace and open an issue?
