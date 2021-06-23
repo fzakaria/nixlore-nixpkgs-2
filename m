@@ -1,36 +1,42 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex M" <alexmgit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-embed: 0.10.1 -> 0.11.0
-Date: Wed, 23 Jun 2021 23:23:30 +0000
-Message-ID: <127963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-embed: 0.10.1 -> 0.11.0
+Date: Wed, 23 Jun 2021 23:23:31 +0000
+Message-ID: <127963.patch.3beb2a8353d7@nixpkgs.nixlore.dev>
+In-Reply-To: <127963@nixpkgs.nixlore.dev>
+References: <127963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127963/commits/3beb2a8353d7ca58f60dd6c91b41ad0b501c9ac6
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `cargo-embed` a cargo extension for working with microcontrollers to the latest version.
-[changelog](https://github.com/probe-rs/cargo-embed/blob/v0.11.0/CHANGELOG.md#0110)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127963
-base-commit: 08931215f4574af3bf9bebdd1f87b9dd4baf2341
+ pkgs/development/tools/rust/cargo-embed/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-embed/default.nix b/pkgs/development/tools/rust/cargo-embed/default.nix
+index 4fb994b3ee2e..72c67c55e4d9 100644
+--- a/pkgs/development/tools/rust/cargo-embed/default.nix
++++ b/pkgs/development/tools/rust/cargo-embed/default.nix
+@@ -4,16 +4,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-embed";
+-  version = "0.10.1";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "probe-rs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1z8n883cb4jca3phi9x2kwl01xclyr00l8jxgiyd28l2jik78i5k";
++    sha256 = "151zdnv4i0dgkk4w3j2a1sdklcxw07bgqjs7sv6lvkylrx8dfrxa";
+   };
+ 
+-  cargoSha256 = "1ir9qngxmja6cm42m40jqbga9mlfjllm23ca26wyigjv3025pi6i";
++  cargoSha256 = "00p2rwqrax99kwadc8bfq8pbcijals2nzpx43wb03kwxl4955wn9";
+ 
+   nativeBuildInputs = [ pkg-config rustfmt ];
+   buildInputs = [ libusb1 libftdi1 ];
