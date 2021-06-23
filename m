@@ -1,37 +1,35 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "Bastien Riviere" <babathriviere@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] graalvm: fix graalvm dependencies compilation on darwin
-Date: Wed, 23 Jun 2021 10:44:52 +0000
-Message-ID: <127882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainer: update babariviere
+Date: Wed, 23 Jun 2021 10:44:53 +0000
+Message-ID: <127882.patch.3b6dfbae8178@nixpkgs.nixlore.dev>
+In-Reply-To: <127882@nixpkgs.nixlore.dev>
+References: <127882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127882/commits/3b6dfbae8178ea66dc1ca22b8ba509007e1d3eb4
 X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We want to be able to run programs like `babashka` and `clojure-lsp` on darwin.
-
-Closes #122557
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127882
-base-commit: 970cb0a6dd23309f81bc2629de62b22f930fb218
+ maintainers/maintainer-list.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7c1c5aa2bd7a..8d6f065cb744 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1062,7 +1062,11 @@
+     email = "babathriviere@gmail.com";
+     github = "babariviere";
+     githubId = 12128029;
+-    name = "babariviere";
++    name = "Bastien Rivière";
++    keys = [{
++      longkeyid = "rsa4096/0xF202AD3B6EDF4BD1";
++      fingerprint = "2F85 B362 B274 0012 37E2  81EE F202 AD3B 6EDF 4BD1";
++    }];
+   };
+   babbaj = {
+     name = "babbaj";
