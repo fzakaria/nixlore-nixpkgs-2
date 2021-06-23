@@ -1,19 +1,26 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump R packages
-Date: Tue, 22 Jun 2021 04:36:52 +0000
-Message-ID: <121819.c865526470@nixpkgs.nixlore.dev>
-In-Reply-To: <121819@nixpkgs.nixlore.dev>
-References: <121819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sway: Various improvements (package, module, and documentation)
+Date: Wed, 23 Jun 2021 11:51:31 +0000
+Message-ID: <121925.rc657019091@nixpkgs.nixlore.dev>
+In-Reply-To: <121925.rc627462229@nixpkgs.nixlore.dev>
+References: <121925@nixpkgs.nixlore.dev> <121925.rc627462229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121819#issuecomment-865526470
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121925#discussion_r657019091
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When someone with merge privileges is ready to act on this,  I had the same problem, but I missed this PR. #122409 is a duplicate that also bumps cran and bioc package sets. #122409 adds a few package fixes as well.
+> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+> @@ -87,20 +89,35 @@ in {
+>        type = with types; listOf package;
+>        default = with pkgs; [
+>          swaylock swayidle alacritty dmenu
+> -        rxvt-unicode # For backward compatibility (old default terminal)
 
-I also submitted #122408, which picks whatever version of BioConductor matches the current R version. I just couldn't figure out how to stop it failing the editor_config checks.
+Users can easily switch back to a tty to install a terminal if they forgot to do so in the first place. Shipping an Xorg terminal wrapper by default on sway seems backwards.
 
-Is there a way to merge PRs?
+Also, wouldn't it be sensible to go with wofi until we have wmenu? Scaling of Xorg apps can be pretty bad.
+
+Either way we should add a release notes entry, so people will not be too surprised about this.
