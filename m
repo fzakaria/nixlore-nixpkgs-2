@@ -1,35 +1,42 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex M" <alexmgit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] probe-run: 0.2.3 -> 0.2.4
-Date: Wed, 23 Jun 2021 14:21:09 +0000
-Message-ID: <127911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] probe-run: 0.2.3 -> 0.2.4
+Date: Wed, 23 Jun 2021 14:21:10 +0000
+Message-ID: <127911.patch.6fb9ef940979@nixpkgs.nixlore.dev>
+In-Reply-To: <127911@nixpkgs.nixlore.dev>
+References: <127911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127911/commits/6fb9ef9409798681f3c0a0a967131c19c129f63a
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `probe-run` to the latest; [changelog](https://github.com/knurling-rs/probe-run/blob/v0.2.4/CHANGELOG.md).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127911
-base-commit: 970cb0a6dd23309f81bc2629de62b22f930fb218
+ pkgs/development/tools/rust/probe-run/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/probe-run/default.nix b/pkgs/development/tools/rust/probe-run/default.nix
+index 336cbef9bae0..dcbff79a3c80 100644
+--- a/pkgs/development/tools/rust/probe-run/default.nix
++++ b/pkgs/development/tools/rust/probe-run/default.nix
+@@ -3,16 +3,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "probe-run";
+-  version = "0.2.3";
++  version = "0.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "knurling-rs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0jvyqynhg2fva29bzj4wrg3f22xpvl1hdf9kqws2c3wdiz9lc8l4";
++    sha256 = "069f4vai1cw69xw3q7xyd81k3rklyb0bs77jfsrwq97vy7b78i92";
+   };
+ 
+-  cargoSha256 = "1jijpm4k3py09k9w9a2zj1795r02wsa53r4sxa4ws96d4gkv4x5b";
++  cargoSha256 = "0j5bl1sh3hcx38qckrjlfggsfsczzw2vbb3ks5x59dqakqh5fb7v";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libusb1 ]
