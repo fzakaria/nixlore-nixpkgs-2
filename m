@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coqpit: 0.0.9 -> 0.0.10
-Date: Wed, 23 Jun 2021 19:12:32 +0000
-Message-ID: <127896.merged.1624475552@nixpkgs.nixlore.dev>
-In-Reply-To: <127896@nixpkgs.nixlore.dev>
-References: <127896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] graalvm: fix graalvm dependencies compilation on darwin
+Date: Wed, 23 Jun 2021 19:15:14 +0000
+Message-ID: <127882.r691052147@nixpkgs.nixlore.dev>
+In-Reply-To: <127882@nixpkgs.nixlore.dev>
+References: <127882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127896
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127882#pullrequestreview-691052147
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 917be311c63107d5208c72e14c2da5ada48ae06b.
+Approved.
+
+Reviewed-by: glittershark <glittershark@users.noreply.github.com>
