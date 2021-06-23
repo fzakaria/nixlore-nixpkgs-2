@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Poppler out of date, evince to crash
-Date: Wed, 23 Jun 2021 12:13:49 +0000
-Message-ID: <126685.closed.1624450429@nixpkgs.nixlore.dev>
-In-Reply-To: <126685@nixpkgs.nixlore.dev>
-References: <126685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.ocamlgraph: 1.8.8 -> 2.0.0
+Date: Wed, 23 Jun 2021 12:28:17 +0000
+Message-ID: <126703.c866792751@nixpkgs.nixlore.dev>
+In-Reply-To: <126703@nixpkgs.nixlore.dev>
+References: <126703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126685
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126703#issuecomment-866792751
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Frama-C also depends (at build-time only) on `ocamlgraph_gtk` for showing call-graphs.
