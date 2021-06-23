@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "juanibiapina" <juanibiapina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshd service: Default to INFO logLevel (upstream default)
-Date: Wed, 23 Jun 2021 00:17:09 +0000
-Message-ID: <100255.c866421986@nixpkgs.nixlore.dev>
-In-Reply-To: <100255@nixpkgs.nixlore.dev>
-References: <100255@nixpkgs.nixlore.dev>
+Subject: Re: Disabling gdm.autoSuspend still auto suspends
+Date: Wed, 23 Jun 2021 10:33:51 +0000
+Message-ID: <100390.c866724915@nixpkgs.nixlore.dev>
+In-Reply-To: <100390@nixpkgs.nixlore.dev>
+References: <100390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100255#issuecomment-866421986
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100390#issuecomment-866724915
+X-GitHub-Login: juanibiapina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @nh2!
+`dconf dump /org/gnome/settings-daemon/plugins/power/` returns nothing for me on unstable. I have `autoSuspend` set to false and it still suspends. (I not 100% sure this is caused by gdm).
