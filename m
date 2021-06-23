@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.scipy_1_3: drop
-Date: Wed, 23 Jun 2021 09:16:19 +0000
-Message-ID: <127842.rc656912933@nixpkgs.nixlore.dev>
-In-Reply-To: <127842.patch.0a1695b0241b@nixpkgs.nixlore.dev>
-References: <127842@nixpkgs.nixlore.dev> <127842.patch.0a1695b0241b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 13.12.4 -> 14.0.1
+Date: Wed, 23 Jun 2021 09:18:53 +0000
+Message-ID: <127824.c866674993@nixpkgs.nixlore.dev>
+In-Reply-To: <127824@nixpkgs.nixlore.dev>
+References: <127824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127842#discussion_r656912933
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127824#issuecomment-866674993
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-> @@ -2,7 +2,7 @@
->  , ensureNewerSourcesHook
->  , cmake, pkg-config
->  , which, git
-> -, boost, python3Packages
-> +, boost, python
+The Ofborg aarch64 job ran into a timeout, but it works fine locally ✅
 
-Isn't this changing the python version?
+It should be noted that this requires upgrading Postgres to >=12, which was not the default in 21.05. I still think it should be backported, since we will not be able to provide security fixes for GitLab 13.x until the end of the 21.05 release cycle.
