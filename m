@@ -1,17 +1,15 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3Packages.sip: 5.5.0 -> 6.1.1, pythonPackages.pyqt5: 5.15.2 -> 5.15.4, python3Packages.pyqt-builder: 1.6.0 -> 1.10.1
-Date: Wed, 23 Jun 2021 13:43:21 +0000
-Message-ID: <123378.c866847894@nixpkgs.nixlore.dev>
-In-Reply-To: <123378@nixpkgs.nixlore.dev>
-References: <123378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] move linux packages out of all-packages
+Date: Wed, 23 Jun 2021 16:21:57 +0000
+Message-ID: <123401.c866981537@nixpkgs.nixlore.dev>
+In-Reply-To: <123401@nixpkgs.nixlore.dev>
+References: <123401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378#issuecomment-866847894
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123401#issuecomment-866981537
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It doesn't seem to be used. So let's go ahead and remove Python 2 support from PyQt5 tada
-
-Done
+rebased again, not sure how I managed to get the ofborg-internal-error thing..
