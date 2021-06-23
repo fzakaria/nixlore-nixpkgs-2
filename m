@@ -1,21 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ackee: init at 3.1.1
-Date: Wed, 23 Jun 2021 00:39:36 +0000
-Message-ID: <122822.r690106048@nixpkgs.nixlore.dev>
-In-Reply-To: <122822@nixpkgs.nixlore.dev>
-References: <122822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: prioritize safer auth methods over fingerprints
+Date: Wed, 23 Jun 2021 12:46:54 +0000
+Message-ID: <122674.c866804962@nixpkgs.nixlore.dev>
+In-Reply-To: <122674@nixpkgs.nixlore.dev>
+References: <122674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122822#pullrequestreview-690106048
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122674#issuecomment-866804962
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Reminder: Please review!**
 
-I think the module looks fine. Contributing guidelines have changed so you should review them. Specifically you'll need to add release notes.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
 
-Oh and `python2`... :worried: 
+---
 
-@lukegb - anything additional to point out at this time?
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
