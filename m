@@ -1,15 +1,52 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.spyder_3: drop
-Date: Wed, 23 Jun 2021 03:22:37 +0000
-Message-ID: <127846.c866491799@nixpkgs.nixlore.dev>
-In-Reply-To: <127846@nixpkgs.nixlore.dev>
-References: <127846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.37.6 -> 0.37.7
+Date: Wed, 23 Jun 2021 03:32:17 +0000
+Message-ID: <127859.c866495005@nixpkgs.nixlore.dev>
+In-Reply-To: <127859@nixpkgs.nixlore.dev>
+References: <127859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127846#issuecomment-866491799
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127859#issuecomment-866495005
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~This will force nixpkgs to drop CQ-editor and CadQuery. That has to be done eventually, but I was hoping to wait until they broke.~~  Wasn't paying attention, hang on.
+Result of `nixpkgs-review pr 127859` at 548cc15a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- dnsproxy
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 127859` at 548cc15a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- dnsproxy
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
