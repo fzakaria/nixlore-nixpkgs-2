@@ -1,49 +1,63 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] dovecot: add patches for CVE-2021-29157 & CVE-2021-33515
-Date: Wed, 23 Jun 2021 18:42:44 +0000
-Message-ID: <127943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dovecot: enable tests in ugly fashion
+Date: Wed, 23 Jun 2021 18:42:45 +0000
+Message-ID: <127943.patch.f5dd8f66cb98@nixpkgs.nixlore.dev>
+In-Reply-To: <127943@nixpkgs.nixlore.dev>
+References: <127943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127943/commits/f5dd8f66cb986de15c4b9e1cb3db7194eb3f7304
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://security.archlinux.org/CVE-2021-29157
-https://security.archlinux.org/CVE-2021-33515
-
-This firstly enables the tests (in an ugly fashion) to give greater confidence about the validity of the patching. From the commit message:
-
-> this is not how i would want to do it in master, but there's added
-> usefulness in adding this here & now given we're about to add
-> significant patches
-
-Suggestions welcome as to how we could do this more neatly for `master` but I think this is good enough for a dead-end branch (the problem is that the test harness seems like it clear the test's `PATH` or otherwise does something weird that prevents it from finding utils without their absolute path).
-
-CVE-2021-29157's fix required a little mangling, mostly to work around the results of a source-formatter run they did. Happily includes tests. Please do check up on me that the patch file largely is the combination of the 4 linked commits with minor formatting changes, plus a bit of the source-formatting commit that I needed.
-
-CVE-2021-33515's fix applies cleanly.
-
-Not included: fix for CVE-2020-28200 as it's "only" an excessive resource consumption bug and common opinion is that it's too architecturally significant to backport, looking at it I'm inclined to agree.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+this is not how i would want to do it in master, but there's added
+usefulness in adding this here & now given we're about to add
+significant patches
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127943
-base-commit: 86d3781c39023e0dd994b305bfd85a2082052014
+ pkgs/servers/mail/dovecot/default.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index adfd2c778066..a1351e53df41 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, perl, pkgconfig, systemd, openssl
+-, bzip2, zlib, lz4, inotify-tools, pam, libcap
++, bzip2, zlib, lz4, inotify-tools, pam, libcap, coreutils
+ , clucene_core_2, icu, openldap, libsodium, libstemmer, cyrus_sasl
+ , nixosTests
+ # Auth modules
+@@ -25,6 +25,20 @@ stdenv.mkDerivation rec {
+     sha256 = "1i7ijss79a23v7b6lycfzaa8r5rh01k0h0b9h0j4a6n11sw7by53";
+   };
+ 
++  postPatch = ''
++    substituteInPlace src/lib-program-client/test-program-client-local.c \
++      --replace '"/bin/sh"' '"${stdenv.shell}"' \
++      --replace '"/bin/' '"${coreutils}/bin/' \
++      --replace 'head ' '${coreutils}/bin/head ' \
++      --replace 'sleep ' '${coreutils}/bin/sleep ' \
++      --replace ' cat' ' ${coreutils}/bin/cat'
++    patchShebangs src/lib-smtp/test-bin/*.sh
++    substituteInPlace src/lib-smtp/test-bin/sendmail-exit-1.sh \
++      --replace 'cat' ' ${coreutils}/bin/cat'
++    substituteInPlace src/lib-smtp/test-bin/sendmail-success.sh \
++      --replace 'cat' ' ${coreutils}/bin/cat'
++  '';
++
+   enableParallelBuilding = true;
+ 
+   preConfigure = ''
+@@ -81,6 +95,9 @@ stdenv.mkDerivation rec {
+     ++ lib.optional withPgSQL "--with-pgsql"
+     ++ lib.optional withSQLite "--with-sqlite";
+ 
++  doCheck = !stdenv.isDarwin;
++  checkInputs = [ coreutils ];
++
+   meta = {
+     homepage = "https://dovecot.org/";
+     description = "Open source IMAP and POP3 email server written with security primarily in mind";
