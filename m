@@ -1,30 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test isy994 component
-Date: Wed, 23 Jun 2021 17:45:07 +0000
-Message-ID: <127938.patch.2b38c5eac260@nixpkgs.nixlore.dev>
-In-Reply-To: <127938@nixpkgs.nixlore.dev>
-References: <127938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: convert 21.05 release notes to CommonMark
+Date: Wed, 23 Jun 2021 17:46:01 +0000
+Message-ID: <127734.r690967579@nixpkgs.nixlore.dev>
+In-Reply-To: <127734@nixpkgs.nixlore.dev>
+References: <127734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127938/commits/2b38c5eac2600c427c9cfbd2f2895b4a351fc13a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127734#pullrequestreview-690967579
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 3752e2c6d74c..1599eb87ab1a 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -483,6 +483,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "ipp"
-     "iqvia"
-     "islamic_prayer_times"
-+    "isy994"
-     "jewish_calendar"
-     "kira"
-     "kmtronic"
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
