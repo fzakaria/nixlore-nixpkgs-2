@@ -1,40 +1,70 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/prometheus: Fix match groups
-Date: Wed, 23 Jun 2021 11:26:47 +0000
-Message-ID: <127889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tests/prometheus: Test match groups
+Date: Wed, 23 Jun 2021 11:26:48 +0000
+Message-ID: <127889.patch.ca22dadac369@nixpkgs.nixlore.dev>
+In-Reply-To: <127889@nixpkgs.nixlore.dev>
+References: <127889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127889/commits/ca22dadac369dd80515226b3e33b8313f6f68274
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Attempt to fix #126083 without reverting the entire environment substitution mechanism.
-
-This needs a backport to 21.05 to unbreak Prometheus configs using match groups, so please consider if my "transition scheme" wrt. assertions and options are acceptable for that purpose.
-
-###### Things done
-- Test for match groups (which currently fails on unstable and 21.05) and substitution
-- Switch to GNU gettext envsubst -- I believe I've mostly preserved the semantics of the current option, but hopefully someone who _uses_ it can test that. @pkern could you help? :slightly_smiling_face:
-- Added a new option `environmentVariables` which explicitly needs to mention every variable that needs to be substituted. This is then fed to envsubst.
-- Added an assertion that _hopefully_ protects anyone already using `environmentFile` from breaking their config in the opposite manner, by forgetting to mention the environment variables.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127889
-base-commit: ef0352a03b1ec9afd79e4ffbe1df7ce9783d5547
+ nixos/tests/prometheus.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/prometheus.nix b/nixos/tests/prometheus.nix
+index 70ac78a4a468..510cae2130c4 100644
+--- a/nixos/tests/prometheus.nix
++++ b/nixos/tests/prometheus.nix
+@@ -30,6 +30,8 @@ let
+     };
+   };
+ 
++  testmatch = "match group test";
++
+ in import ./make-test-python.nix {
+   name = "prometheus";
+ 
+@@ -59,6 +61,16 @@ in import ./make-test-python.nix {
+                 targets = [ "127.0.0.1:${toString pushgwPort}" ];
+               }
+             ];
++            metric_relabel_configs = [
++              {
++                source_labels = [ "relabel_source_label" ];
++                target_label = "relabel_target_label";
++                action = "replace";
++                regex = "(.+)";
++                # For testing that match groups work
++                replacement = "$1 \${1}";
++              }
++            ];
+           }
+         ];
+         rules = [
+@@ -199,7 +211,7 @@ in import ./make-test-python.nix {
+     # Let's test if pushing a metric to the pushgateway succeeds:
+     prometheus.wait_for_unit("pushgateway.service")
+     prometheus.succeed(
+-        "echo 'some_metric 3.14' | "
++        "echo 'some_metric{relabel_source_label=\"${testmatch}\"} 3.14' | "
+         + "curl -f --data-binary \@- "
+         + "http://127.0.0.1:${toString pushgwPort}/metrics/job/some_job"
+     )
+@@ -218,6 +230,12 @@ in import ./make-test-python.nix {
+ 
+     wait_for_metric(prometheus)
+ 
++    # Ensure relabelling via match
++    prometheus.succeed(
++       "curl -sf 'http://127.0.0.1:${toString queryPort}/api/v1/label/relabel_target_label/values' | "
++       "grep -q \"${testmatch} ${testmatch}\""
++    )
++
+     # Let's test if the pushgateway persists metrics to the configured location.
+     prometheus.wait_until_succeeds("test -e /var/lib/prometheus-pushgateway/metrics")
+ 
