@@ -1,35 +1,23 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox: 89.0.1 -> 89.0.2
-Date: Wed, 23 Jun 2021 10:46:32 +0000
-Message-ID: <127883.patch.cab7d36885cb@nixpkgs.nixlore.dev>
-In-Reply-To: <127883@nixpkgs.nixlore.dev>
-References: <127883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] graalvm: fix graalvm dependencies compilation on darwin
+Date: Wed, 23 Jun 2021 10:48:41 +0000
+Message-ID: <127882.c866733814@nixpkgs.nixlore.dev>
+In-Reply-To: <127882@nixpkgs.nixlore.dev>
+References: <127882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127883/commits/cab7d36885cbc50db77f1910d3afd1af36dace02
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127882#issuecomment-866733814
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 127882` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 16a17dde042c..01611fd41dda 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "89.0.1";
-+    ffversion = "89.0.2";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "67da387b3b6c5a110c83208f9a15d6064adf423bbebfb0fcad2d85f6c4b615b27da0cbd5486b817f0d5e040bc3e70d74d9af72599b24384397fef1dd153bd3f3";
-+      sha512 = "ffd98ab0887611c5b4aba68346c49a7a31a58150fd8bbae610a4d941c4cff0acef0daaebfbb577787a759b4c1ef3c1199f02681148612f4f5b709983e07e0ccb";
-     };
- 
-     meta = {
+  5 packages built:
+
+- babashka
+- clj-kondo
+- clojure-lsp
+- graalvm11-ce
+- zprint
