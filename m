@@ -1,82 +1,207 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] nixos/qemu: cleaner formatting of the run-machine-vm script
-Date: Wed, 23 Jun 2021 16:37:34 +0000
-Message-ID: <127933.patch.f1f434c4f777@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] nixos/qemu: add types to all options
+Date: Wed, 23 Jun 2021 16:37:35 +0000
+Message-ID: <127933.patch.30f0faac22b6@nixpkgs.nixlore.dev>
 In-Reply-To: <127933@nixpkgs.nixlore.dev>
 References: <127933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127933/commits/f1f434c4f777c7c7202965e1c3b82724fdce5787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127933/commits/30f0faac22b6d8a6c6b308a0aa44ee672f2827eb
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ nixos/lib/build-vms.nix                  |  2 +-
+ nixos/modules/virtualisation/qemu-vm.nix | 30 +++++++++++++++++-------
+ 2 files changed, 22 insertions(+), 10 deletions(-)
 
+diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
+index f0a58628c68a..b009108e43f9 100644
+--- a/nixos/lib/build-vms.nix
++++ b/nixos/lib/build-vms.nix
+@@ -93,7 +93,7 @@ rec {
+                          "${config.networking.hostName}\n"));
+ 
+                   virtualisation.qemu.options =
+-                    forEach interfacesNumbered
++                    flip concatMap interfacesNumbered
+                       ({ fst, snd }: qemuNICFlags snd fst m.snd);
+                 };
+             }
 diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 447bd29e49a8..255e23204dcb 100644
+index 255e23204dcb..503c146dbbde 100644
 --- a/nixos/modules/virtualisation/qemu-vm.nix
 +++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -75,7 +75,7 @@ let
-     in
-       "-drive ${driveOpts} ${device}";
+@@ -273,10 +273,11 @@ in
  
--  drivesCmdLine = drives: concatStringsSep " " (imap1 driveCmdline drives);
-+  drivesCmdLine = drives: concatStringsSep "\\\n    " (imap1 driveCmdline drives);
+     virtualisation.memorySize =
+       mkOption {
++        type = types.ints.positive;
+         default = 384;
+         description =
+           ''
+-            Memory size (M) of virtual machine.
++            The memory size in megabytes of the virtual machine.
+           '';
+       };
  
+@@ -294,15 +295,17 @@ in
  
-   # Creates a device name from a 1-based a numerical index, e.g.
-@@ -123,25 +123,27 @@ let
-       # Create a directory for exchanging data with the VM.
-       mkdir -p "$TMPDIR/xchg"
+     virtualisation.diskSize =
+       mkOption {
++        type = types.nullOr types.ints.positive;
+         default = 512;
+         description =
+           ''
+-            Disk size (M) of virtual machine.
++            The disk size in megabytes of the virtual machine.
+           '';
+       };
  
--      ${if cfg.useBootLoader then ''
-+      ${lib.optionalString cfg.useBootLoader
-+      ''
-         # Create a writable copy/snapshot of the boot disk.
-         # A writable boot disk can be booted from automatically.
-         ${qemu}/bin/qemu-img create -f qcow2 -F qcow2 -b ${bootDisk}/disk.img "$TMPDIR/disk.img" || exit 1
+     virtualisation.diskImage =
+       mkOption {
++        type = types.str;
+         default = "./${config.system.name}.qcow2";
+         description =
+           ''
+@@ -314,7 +317,7 @@ in
  
-         NIX_EFI_VARS=$(readlink -f "''${NIX_EFI_VARS:-${cfg.efiVars}}")
+     virtualisation.bootDevice =
+       mkOption {
+-        type = types.str;
++        type = types.path;
+         example = "/dev/vda";
+         description =
+           ''
+@@ -324,8 +327,8 @@ in
  
--        ${if cfg.useEFIBoot then ''
-+        ${lib.optionalString cfg.useEFIBoot
-+        ''
-           # VM needs writable EFI vars
-           if ! test -e "$NIX_EFI_VARS"; then
-             cp ${bootDisk}/efi-vars.fd "$NIX_EFI_VARS" || exit 1
-             chmod 0644 "$NIX_EFI_VARS" || exit 1
-           fi
--        '' else ""}
--      '' else ""}
-+        ''}
-+      ''}
+     virtualisation.emptyDiskImages =
+       mkOption {
++        type = types.listOf types.ints.positive;
+         default = [];
+-        type = types.listOf types.int;
+         description =
+           ''
+             Additional disk images to provide to the VM. The value is
+@@ -336,6 +339,7 @@ in
  
-       cd "$TMPDIR" || exit 1
+     virtualisation.graphics =
+       mkOption {
++        type = types.bool;
+         default = true;
+         description =
+           ''
+@@ -347,8 +351,8 @@ in
  
--      idx=0
-+      ${lib.optionalString (cfg.emptyDiskImages != []) "idx=0"}
-       ${flip concatMapStrings cfg.emptyDiskImages (size: ''
-         if ! test -e "empty$idx.qcow2"; then
-             ${qemu}/bin/qemu-img create -f qcow2 "empty$idx.qcow2" "${toString size}M"
-@@ -160,7 +162,7 @@ let
-           -virtfs local,path=$TMPDIR/xchg,security_model=none,mount_tag=xchg \
-           -virtfs local,path=''${SHARED_DIR:-$TMPDIR/xchg},security_model=none,mount_tag=shared \
-           ${drivesCmdLine config.virtualisation.qemu.drives} \
--          ${toString config.virtualisation.qemu.options} \
-+          ${concatStringsSep " \\\n    " config.virtualisation.qemu.options} \
-           $QEMU_OPTS \
-           "$@"
-     '';
-@@ -456,7 +458,7 @@ in
-           type = types.listOf types.str;
+     virtualisation.cores =
+       mkOption {
++        type = types.ints.positive;
+         default = 1;
+-        type = types.int;
+         description =
+           ''
+             Specify the number of cores the guest is permitted to use.
+@@ -359,6 +363,7 @@ in
+ 
+     virtualisation.pathsInNixDB =
+       mkOption {
++        type = types.listOf types.path;
+         default = [];
+         description =
+           ''
+@@ -372,6 +377,7 @@ in
+ 
+     virtualisation.vlans =
+       mkOption {
++        type = types.listOf types.ints.unsigned;
+         default = [ 1 ];
+         example = [ 1 2 ];
+         description =
+@@ -389,6 +395,7 @@ in
+ 
+     virtualisation.writableStore =
+       mkOption {
++        type = types.bool;
+         default = true; # FIXME
+         description =
+           ''
+@@ -400,6 +407,7 @@ in
+ 
+     virtualisation.writableStoreUseTmpfs =
+       mkOption {
++        type = types.bool;
+         default = true;
+         description =
+           ''
+@@ -410,6 +418,7 @@ in
+ 
+     networking.primaryIPAddress =
+       mkOption {
++        type = types.str;
+         default = "";
+         internal = true;
+         description = "Primary IP address used in /etc/hosts.";
+@@ -426,7 +435,7 @@ in
+ 
+       options =
+         mkOption {
+-          type = types.listOf types.unspecified;
++          type = types.listOf types.str;
+           default = [];
+           example = [ "-vga std" ];
+           description = "Options passed to QEMU.";
+@@ -475,16 +484,16 @@ in
+ 
+       diskInterface =
+         mkOption {
++          type = types.enum [ "virtio" "scsi" "ide" ];
+           default = "virtio";
+           example = "scsi";
+-          type = types.enum [ "virtio" "scsi" "ide" ];
+           description = "The interface used for the virtual hard disks.";
+         };
+ 
+       guestAgent.enable =
+         mkOption {
+-          default = true;
+           type = types.bool;
++          default = true;
            description = ''
-             Networking-related command-line options that should be passed to qemu.
--            The default is to use userspace networking (slirp).
-+            The default is to use userspace networking (SLiRP).
+             Enable the Qemu guest agent.
+           '';
+@@ -493,6 +502,7 @@ in
  
-             If you override this option, be advised to keep
-             ''${QEMU_NET_OPTS:+,$QEMU_NET_OPTS} (as seen in the default)
+     virtualisation.useBootLoader =
+       mkOption {
++        type = types.bool;
+         default = false;
+         description =
+           ''
+@@ -507,6 +517,7 @@ in
+ 
+     virtualisation.useEFIBoot =
+       mkOption {
++        type = types.bool;
+         default = false;
+         description =
+           ''
+@@ -518,6 +529,7 @@ in
+ 
+     virtualisation.efiVars =
+       mkOption {
++        type = types.str;
+         default = "./${config.system.name}-efi-vars.fd";
+         description =
+           ''
+@@ -528,8 +540,8 @@ in
+ 
+     virtualisation.bios =
+       mkOption {
+-        default = null;
+         type = types.nullOr types.package;
++        default = null;
+         description =
+           ''
+             An alternate BIOS (such as <package>qboot</package>) with which to start the VM.
