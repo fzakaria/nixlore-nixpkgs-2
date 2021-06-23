@@ -1,20 +1,25 @@
-From: "afontaine" <afontaine@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qmk: 0.0.45 -> 0.0.52
-Date: Wed, 23 Jun 2021 22:46:01 +0000
-Message-ID: <127863.c867207818@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jun 2021 22:46:20 +0000
+Message-ID: <127863.rc657509315@nixpkgs.nixlore.dev>
 In-Reply-To: <127863@nixpkgs.nixlore.dev>
 References: <127863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#issuecomment-867207818
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#discussion_r657509315
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hidapi is not the same as hid.
-> At least not for Python Package Index.
+> diff --git a/pkgs/development/python-modules/milc/default.nix b/pkgs/development/python-modules/milc/default.nix
+> @@ -30,6 +39,9 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "milc" ];
+>  
+> +  # checks are failing
+> +  doCheck = false;
 
-No, but they both seem to rely on C libraries, as does pyusb
+Um, do you mind expanding on the failures?
 
-I'm not familiar with python though, so I do not know how the library search happens. Is there an environment variable to set to include `libhid` in a search path?
+They could be actual cause for concern.
