@@ -1,19 +1,15 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-desktop crashes on startup
-Date: Wed, 23 Jun 2021 17:46:07 +0000
-Message-ID: <127324.c867036916@nixpkgs.nixlore.dev>
-In-Reply-To: <127324@nixpkgs.nixlore.dev>
-References: <127324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] apacheHttpd: 2.4.46 -> 2.4.48
+Date: Wed, 23 Jun 2021 18:48:27 +0000
+Message-ID: <127142.merged.1624474107@nixpkgs.nixlore.dev>
+In-Reply-To: <127142@nixpkgs.nixlore.dev>
+References: <127142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127324#issuecomment-867036916
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127142
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If that's the version.that is installed on that stable commit, then probably yes.
-
-I checked and `release-21.05` still has `nextcloud-client` 3.2.1.
-
-The issue could very well be fixed in 3.2.2, so you could try `nixos-unstable` (which has 3.2.2) to see if the issue is resolved there.
+Merged into release-20.09 as 86d3781c39023e0dd994b305bfd85a2082052014.
