@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: support nextcloud component
-Date: Wed, 23 Jun 2021 19:01:48 +0000
-Message-ID: <127944.merged.1624474908@nixpkgs.nixlore.dev>
-In-Reply-To: <127944@nixpkgs.nixlore.dev>
-References: <127944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: Fix plugin support
+Date: Wed, 23 Jun 2021 19:06:29 +0000
+Message-ID: <127931.c867087882@nixpkgs.nixlore.dev>
+In-Reply-To: <127931@nixpkgs.nixlore.dev>
+References: <127931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127944
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127931#issuecomment-867087882
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a632eef90a505b9b4d017d9e488e5ba90befdb1b.
+I've simplified the fix, but it should be equivalent to earlier - it evaluates to the same derivations as before the change, both with and without plugins.
