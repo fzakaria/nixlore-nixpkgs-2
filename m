@@ -1,207 +1,155 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nixos/qemu: add types to all options
-Date: Wed, 23 Jun 2021 16:37:35 +0000
-Message-ID: <127933.patch.30f0faac22b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] nixos/qemu: make shared directories configurable
+Date: Wed, 23 Jun 2021 16:37:36 +0000
+Message-ID: <127933.patch.ec6c604b6ece@nixpkgs.nixlore.dev>
 In-Reply-To: <127933@nixpkgs.nixlore.dev>
 References: <127933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127933/commits/30f0faac22b6d8a6c6b308a0aa44ee672f2827eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127933/commits/ec6c604b6ece1e43d98ae9df161980259f08acf1
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/build-vms.nix                  |  2 +-
- nixos/modules/virtualisation/qemu-vm.nix | 30 +++++++++++++++++-------
- 2 files changed, 22 insertions(+), 10 deletions(-)
+ nixos/modules/virtualisation/qemu-vm.nix | 89 ++++++++++++++++--------
+ 1 file changed, 60 insertions(+), 29 deletions(-)
 
-diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
-index f0a58628c68a..b009108e43f9 100644
---- a/nixos/lib/build-vms.nix
-+++ b/nixos/lib/build-vms.nix
-@@ -93,7 +93,7 @@ rec {
-                          "${config.networking.hostName}\n"));
- 
-                   virtualisation.qemu.options =
--                    forEach interfacesNumbered
-+                    flip concatMap interfacesNumbered
-                       ({ fst, snd }: qemuNICFlags snd fst m.snd);
-                 };
-             }
 diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 255e23204dcb..503c146dbbde 100644
+index 503c146dbbde..481c4f974cce 100644
 --- a/nixos/modules/virtualisation/qemu-vm.nix
 +++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -273,10 +273,11 @@ in
- 
-     virtualisation.memorySize =
-       mkOption {
-+        type = types.ints.positive;
-         default = 384;
-         description =
-           ''
--            Memory size (M) of virtual machine.
-+            The memory size in megabytes of the virtual machine.
+@@ -158,9 +158,10 @@ let
+           -smp ${toString config.virtualisation.cores} \
+           -device virtio-rng-pci \
+           ${concatStringsSep " " config.virtualisation.qemu.networkingOptions} \
+-          -virtfs local,path=/nix/store,security_model=none,mount_tag=store \
+-          -virtfs local,path=$TMPDIR/xchg,security_model=none,mount_tag=xchg \
+-          -virtfs local,path=''${SHARED_DIR:-$TMPDIR/xchg},security_model=none,mount_tag=shared \
++          ${concatStringsSep " \\\n    "
++            (mapAttrsToList
++              (tag: share: "-virtfs local,path=${share.source},security_model=none,mount_tag=${tag}")
++              config.virtualisation.sharedDirectories)} \
+           ${drivesCmdLine config.virtualisation.qemu.drives} \
+           ${concatStringsSep " \\\n    " config.virtualisation.qemu.options} \
+           $QEMU_OPTS \
+@@ -361,6 +362,31 @@ in
            '';
        };
  
-@@ -294,15 +295,17 @@ in
- 
-     virtualisation.diskSize =
-       mkOption {
-+        type = types.nullOr types.ints.positive;
-         default = 512;
-         description =
-           ''
--            Disk size (M) of virtual machine.
-+            The disk size in megabytes of the virtual machine.
-           '';
-       };
- 
-     virtualisation.diskImage =
-       mkOption {
-+        type = types.str;
-         default = "./${config.system.name}.qcow2";
-         description =
-           ''
-@@ -314,7 +317,7 @@ in
- 
-     virtualisation.bootDevice =
-       mkOption {
--        type = types.str;
-+        type = types.path;
-         example = "/dev/vda";
-         description =
-           ''
-@@ -324,8 +327,8 @@ in
- 
-     virtualisation.emptyDiskImages =
-       mkOption {
-+        type = types.listOf types.ints.positive;
-         default = [];
--        type = types.listOf types.int;
-         description =
-           ''
-             Additional disk images to provide to the VM. The value is
-@@ -336,6 +339,7 @@ in
- 
-     virtualisation.graphics =
-       mkOption {
-+        type = types.bool;
-         default = true;
-         description =
-           ''
-@@ -347,8 +351,8 @@ in
- 
-     virtualisation.cores =
-       mkOption {
-+        type = types.ints.positive;
-         default = 1;
--        type = types.int;
-         description =
-           ''
-             Specify the number of cores the guest is permitted to use.
-@@ -359,6 +363,7 @@ in
- 
++    virtualisation.sharedDirectories =
++      mkOption {
++        type = types.attrsOf
++          (types.submodule {
++            options.source = mkOption {
++              type = types.str;
++              description = "The path of the directory to share, can be a shell variable";
++            };
++            options.target = mkOption {
++              type = types.path;
++              description = "The mount point of the directory inside the virtual machine";
++            };
++          });
++        default = { };
++        example = {
++          my-share = { source = "/path/to/be/shared"; target = "/mnt/shared"; };
++        };
++        description =
++          ''
++            An attributes set of directories that will be shared with the
++            virtual machine using VirtFS (9P filesystem over VirtIO).
++            The attribute name will be used as the 9P mount tag.
++          '';
++      };
++
      virtualisation.pathsInNixDB =
        mkOption {
-+        type = types.listOf types.path;
-         default = [];
-         description =
-           ''
-@@ -372,6 +377,7 @@ in
+         type = types.listOf types.path;
+@@ -633,6 +659,12 @@ in
  
-     virtualisation.vlans =
-       mkOption {
-+        type = types.listOf types.ints.unsigned;
-         default = [ 1 ];
-         example = [ 1 2 ];
-         description =
-@@ -389,6 +395,7 @@ in
+     virtualisation.pathsInNixDB = [ config.system.build.toplevel ];
  
-     virtualisation.writableStore =
-       mkOption {
-+        type = types.bool;
-         default = true; # FIXME
-         description =
-           ''
-@@ -400,6 +407,7 @@ in
++    virtualisation.sharedDirectories = {
++      nix-store = { source = "/nix/store"; target = "/nix/store"; };
++      xchg      = { source = ''"$TMPDIR"/xchg''; target = "/tmp/xchg"; };
++      shared    = { source = ''"''${SHARED_DIR:-$TMPDIR/xchg}"''; target = "/tmp/shared"; };
++    };
++
+     # FIXME: Consolidate this one day.
+     virtualisation.qemu.options = mkMerge [
+       (mkIf (pkgs.stdenv.isi686 || pkgs.stdenv.isx86_64) [
+@@ -687,15 +719,26 @@ in
+     # configuration, where the regular value for the `fileSystems'
+     # attribute should be disregarded for the purpose of building a VM
+     # test image (since those filesystems don't exist in the VM).
+-    fileSystems = mkVMOverride (
+-      cfg.fileSystems //
+-      { "/".device = cfg.bootDevice;
+-        ${if cfg.writableStore then "/nix/.ro-store" else "/nix/store"} =
+-          { device = "store";
+-            fsType = "9p";
+-            options = [ "trans=virtio" "version=9p2000.L" "cache=loose" ] ++ lib.optional (cfg.msize != null) "msize=${toString cfg.msize}";
+-            neededForBoot = true;
+-          };
++    fileSystems =
++    let
++      mkSharedDir = tag: share:
++        {
++          name =
++            if tag == "nix-store" && cfg.writableStore
++              then "/nix/.ro-store"
++              else share.target;
++          value.device = tag;
++          value.fsType = "9p";
++          value.neededForBoot = true;
++          value.options =
++            [ "trans=virtio" "version=9p2000.L"  "msize=${toString cfg.msize}" ]
++            ++ lib.optional (tag == "nix-store") "cache=loose";
++        };
++    in
++      mkVMOverride (cfg.fileSystems //
++      {
++        "/".device = cfg.bootDevice;
++
+         "/tmp" = mkIf config.boot.tmpOnTmpfs
+           { device = "tmpfs";
+             fsType = "tmpfs";
+@@ -703,32 +746,20 @@ in
+             # Sync with systemd's tmp.mount;
+             options = [ "mode=1777" "strictatime" "nosuid" "nodev" "size=${toString config.boot.tmpOnTmpfsSize}" ];
+           };
+-        "/tmp/xchg" =
+-          { device = "xchg";
+-            fsType = "9p";
+-            options = [ "trans=virtio" "version=9p2000.L" ] ++ lib.optional (cfg.msize != null) "msize=${toString cfg.msize}";
+-            neededForBoot = true;
+-          };
+-        "/tmp/shared" =
+-          { device = "shared";
+-            fsType = "9p";
+-            options = [ "trans=virtio" "version=9p2000.L" ] ++ lib.optional (cfg.msize != null) "msize=${toString cfg.msize}";
+-            neededForBoot = true;
+-          };
+-      } // optionalAttrs (cfg.writableStore && cfg.writableStoreUseTmpfs)
+-      { "/nix/.rw-store" =
++
++        "/nix/.rw-store" = mkIf (cfg.writableStore && cfg.writableStoreUseTmpfs)
+           { fsType = "tmpfs";
+             options = [ "mode=0755" ];
+             neededForBoot = true;
+           };
+-      } // optionalAttrs cfg.useBootLoader
+-      { "/boot" =
++
++        "/boot" = mkIf cfg.useBootLoader
+           # see note [Disk layout with `useBootLoader`]
+           { device = "${lookupDriveDeviceName "boot" cfg.qemu.drives}2"; # 2 for e.g. `vdb2`, as created in `bootDisk`
+             fsType = "vfat";
+             noCheck = true; # fsck fails on a r/o filesystem
+           };
+-      });
++      } // lib.mapAttrs' mkSharedDir cfg.sharedDirectories);
  
-     virtualisation.writableStoreUseTmpfs =
-       mkOption {
-+        type = types.bool;
-         default = true;
-         description =
-           ''
-@@ -410,6 +418,7 @@ in
- 
-     networking.primaryIPAddress =
-       mkOption {
-+        type = types.str;
-         default = "";
-         internal = true;
-         description = "Primary IP address used in /etc/hosts.";
-@@ -426,7 +435,7 @@ in
- 
-       options =
-         mkOption {
--          type = types.listOf types.unspecified;
-+          type = types.listOf types.str;
-           default = [];
-           example = [ "-vga std" ];
-           description = "Options passed to QEMU.";
-@@ -475,16 +484,16 @@ in
- 
-       diskInterface =
-         mkOption {
-+          type = types.enum [ "virtio" "scsi" "ide" ];
-           default = "virtio";
-           example = "scsi";
--          type = types.enum [ "virtio" "scsi" "ide" ];
-           description = "The interface used for the virtual hard disks.";
-         };
- 
-       guestAgent.enable =
-         mkOption {
--          default = true;
-           type = types.bool;
-+          default = true;
-           description = ''
-             Enable the Qemu guest agent.
-           '';
-@@ -493,6 +502,7 @@ in
- 
-     virtualisation.useBootLoader =
-       mkOption {
-+        type = types.bool;
-         default = false;
-         description =
-           ''
-@@ -507,6 +517,7 @@ in
- 
-     virtualisation.useEFIBoot =
-       mkOption {
-+        type = types.bool;
-         default = false;
-         description =
-           ''
-@@ -518,6 +529,7 @@ in
- 
-     virtualisation.efiVars =
-       mkOption {
-+        type = types.str;
-         default = "./${config.system.name}-efi-vars.fd";
-         description =
-           ''
-@@ -528,8 +540,8 @@ in
- 
-     virtualisation.bios =
-       mkOption {
--        default = null;
-         type = types.nullOr types.package;
-+        default = null;
-         description =
-           ''
-             An alternate BIOS (such as <package>qboot</package>) with which to start the VM.
+     swapDevices = mkVMOverride [ ];
+     boot.initrd.luks.devices = mkVMOverride {};
