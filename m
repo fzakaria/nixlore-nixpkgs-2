@@ -1,40 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eclipse-mat: 1.11.0.20201202 -> 1.12.0.20210602
-Date: Wed, 23 Jun 2021 12:17:20 +0000
-Message-ID: <127895.patch.f29109843e5a@nixpkgs.nixlore.dev>
-In-Reply-To: <127895@nixpkgs.nixlore.dev>
-References: <127895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.hypothesis_4: drop
+Date: Wed, 23 Jun 2021 12:17:33 +0000
+Message-ID: <127835.c866786001@nixpkgs.nixlore.dev>
+In-Reply-To: <127835@nixpkgs.nixlore.dev>
+References: <127835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127895/commits/f29109843e5a50673f00cf63b0929bf73cd4b907
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127835#issuecomment-866786001
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/eclipse-mat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> 247 packages failed to build and are new build failures:
 
-diff --git a/pkgs/development/tools/eclipse-mat/default.nix b/pkgs/development/tools/eclipse-mat/default.nix
-index 608c721caf00..01146542d0cc 100644
---- a/pkgs/development/tools/eclipse-mat/default.nix
-+++ b/pkgs/development/tools/eclipse-mat/default.nix
-@@ -20,7 +20,7 @@
- 
- with lib;
- let
--  pVersion = "1.11.0.20201202";
-+  pVersion = "1.12.0.20210602";
-   pVersionTriple = splitVersion pVersion;
-   majorVersion = elemAt pVersionTriple 0;
-   minorVersion = elemAt pVersionTriple 1;
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://ftp.halifax.rwth-aachen.de/eclipse//mat/${baseVersion}/rcp/MemoryAnalyzer-${version}-linux.gtk.x86_64.zip";
--    sha256 = "sha256-HtIKcGfdjb2wovGGSxv16ud7y1cPQFBn77pkhiekAkI=";
-+    sha256 = "sha256-qX4RPuZdeiEduJAEpzOi/QnbJ+kaD0PZ3WHrmGsvqHc=";
-   };
- 
-   desktopItem = makeDesktopItem {
+I smoke tested like 10 of these and they all built. :disappointed:
