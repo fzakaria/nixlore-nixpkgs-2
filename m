@@ -1,33 +1,90 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support huawei_lte component
-Date: Wed, 23 Jun 2021 14:57:39 +0000
-Message-ID: <127923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.huawei-lte-api: init at 1.4.18
+Date: Wed, 23 Jun 2021 14:57:40 +0000
+Message-ID: <127923.patch.dfcfc9151532@nixpkgs.nixlore.dev>
+In-Reply-To: <127923@nixpkgs.nixlore.dev>
+References: <127923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127923/commits/dfcfc9151532458a14c32245e520e72229a4f635
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127923
-base-commit: f5fff50ad9049ecaa047ff140dbec0b0f8ce88cb
+ .../python-modules/huawei-lte-api/default.nix | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/huawei-lte-api/default.nix
+
+diff --git a/pkgs/development/python-modules/huawei-lte-api/default.nix b/pkgs/development/python-modules/huawei-lte-api/default.nix
+new file mode 100644
+index 000000000000..44cbfd4f0e0a
+--- /dev/null
++++ b/pkgs/development/python-modules/huawei-lte-api/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, dicttoxml
++, requests
++, xmltodict
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "huawei-lte-api";
++  version = "1.4.18";
++
++  disabled = pythonOlder "3.4";
++
++  src = fetchFromGitHub {
++    owner = "Salamek";
++    repo = "huawei-lte-api";
++    rev = version;
++    sha256 = "1qaqxmh03j10wa9wqbwgc5r3ays8wfr7bldvsm45fycr3qfyn5fg";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "pytest-runner" ""
++  '';
++
++  propagatedBuildInputs = [
++    dicttoxml
++    requests
++    xmltodict
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "huawei_lte_api.AuthorizedConnection"
++    "huawei_lte_api.Client"
++    "huawei_lte_api.Connection"
++  ];
++
++  meta = with lib; {
++    description = "API For huawei LAN/WAN LTE Modems";
++    homepage = "https://github.com/Salamek/huawei-lte-api";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index af320bed9da5..cc76994aeee3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3324,6 +3324,8 @@ in {
+ 
+   httpx = callPackage ../development/python-modules/httpx { };
+ 
++  huawei-lte-api = callPackage ../development/python-modules/huawei-lte-api { };
++
+   huey = callPackage ../development/python-modules/huey { };
+ 
+   hug = callPackage ../development/python-modules/hug { };
