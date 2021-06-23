@@ -1,27 +1,21 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vaultwarden: update to 1.21.0, rename from bitwarden_rs
-Date: Wed, 23 Jun 2021 00:29:37 +0000
-Message-ID: <126187.rc656669985@nixpkgs.nixlore.dev>
-In-Reply-To: <126187.rc650324632@nixpkgs.nixlore.dev>
-References: <126187@nixpkgs.nixlore.dev> <126187.rc650324632@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jun 2021 00:31:17 +0000
+Message-ID: <126187.r690104559@nixpkgs.nixlore.dev>
+In-Reply-To: <126187@nixpkgs.nixlore.dev>
+References: <126187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126187#discussion_r656669985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126187#pullrequestreview-690104559
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-> @@ -75,7 +75,13 @@
-> [...]
->    <section xml:id="other-notable-changes">
->      <title>Other Notable Changes</title>
-> -    <para>
-> -    </para>
-> +    <itemizedlist spacing="compact">
-> +      <listitem>
-> +        <para>
-> +          The <literal>bitwarden_rs</literal> packages and modules were
+Approved.
 
-hahaha probably - but that is much better than too little :+1:
+LGTM but I would prefer if @msteen, or anyone else familiar with this package & module, to approve if possible before we merge.
+
+If we don't hear anything back in a week or so ping me and we'll go ahead and merge.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
