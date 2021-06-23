@@ -1,37 +1,39 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "Filippo Berto" <berto.f@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] joystickwake: init at 0.2.4
-Date: Wed, 23 Jun 2021 10:24:39 +0000
-Message-ID: <127879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add bertof
+Date: Wed, 23 Jun 2021 10:24:40 +0000
+Message-ID: <127879.patch.a05435acd1b9@nixpkgs.nixlore.dev>
+In-Reply-To: <127879@nixpkgs.nixlore.dev>
+References: <127879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127879/commits/a05435acd1b9e5604eacd8c841e7cf825b7f4503
 X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add package for [joystickwake](https://github.com/foresto/joystickwake), an utility for disabling screensavers and auto-lock while any input is received from a gamepad. This solves the annoying issue of auto-lock locking the session while playing games.
-
-###### Things done
-- Add package definition in `pkgs/tools/games/joystickwake/default.nix`
-- Add package to the `all-packages.nix` file
-- Add myself as maintainer
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127879
-base-commit: 9f810d9abde422e5b4cbcaaf3c481e996ee71bce
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index af86f1d3da6b..b67dc97e4534 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1220,6 +1220,16 @@
+     github = "benneti";
+     githubId = 11725645;
+   };
++  bertof = {
++    name = "Filippo Berto";
++    email = "berto.f@protonmail.com";
++    github = "bertof";
++    githubId = 9915675;
++    keys = [{
++      longkeyid = "rsa4096/0xFE98AE5EC52B1056";
++      fingerprint = "17C5 1EF9 C0FE 2EB2 FE56  BB53 FE98 AE5E C52B 1056";
++    }];
++  };
+   bennofs = {
+     email = "benno.fuenfstueck@gmail.com";
+     github = "bennofs";
