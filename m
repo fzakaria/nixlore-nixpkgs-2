@@ -1,70 +1,83 @@
 From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/tests/prometheus: Test match groups
-Date: Wed, 23 Jun 2021 11:26:48 +0000
-Message-ID: <127889.patch.ca22dadac369@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/prometheus: add environmentVariables
+Date: Wed, 23 Jun 2021 11:26:49 +0000
+Message-ID: <127889.patch.85cfca89dd7b@nixpkgs.nixlore.dev>
 In-Reply-To: <127889@nixpkgs.nixlore.dev>
 References: <127889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127889/commits/ca22dadac369dd80515226b3e33b8313f6f68274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127889/commits/85cfca89dd7b05b501d6e44000525aad20c4eccb
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commits limits runtime substitution to the variables mentioned in
+the `environmentVariables` list, thereby fixing prometheus match groups
+as long as no match group overlaps with the list.
 ---
- nixos/tests/prometheus.nix | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ .../monitoring/prometheus/default.nix         | 30 +++++++++++++++++--
+ 1 file changed, 27 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/prometheus.nix b/nixos/tests/prometheus.nix
-index 70ac78a4a468..510cae2130c4 100644
---- a/nixos/tests/prometheus.nix
-+++ b/nixos/tests/prometheus.nix
-@@ -30,6 +30,8 @@ let
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index e08f23d8eb04..0d0cebc54d51 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -747,7 +747,8 @@ in {
+         the option value in Nix and setting these variables accordingly in the
+         environment file.
+ 
+-        Environment variables from this file will be interpolated into the
++        Environment variables from this file that are present in
++        <option>environmentVariables</option> will be interpolated into the
+         config file using envsubst with this syntax:
+         <literal>$ENVIRONMENT ''${VARIABLE}</literal>
+ 
+@@ -772,6 +773,22 @@ in {
+       '';
      };
-   };
  
-+  testmatch = "match group test";
++    environmentVariables = mkOption {
++      type = types.listOf types.str;
++      default = [];
++      example = ["$FOO" "$bar"];
++      description = ''
++        Environment variables to interpolate into the final configuration from
++        <option>environmentFile</option>.
 +
- in import ./make-test-python.nix {
-   name = "prometheus";
- 
-@@ -59,6 +61,16 @@ in import ./make-test-python.nix {
-                 targets = [ "127.0.0.1:${toString pushgwPort}" ];
-               }
-             ];
-+            metric_relabel_configs = [
-+              {
-+                source_labels = [ "relabel_source_label" ];
-+                target_label = "relabel_target_label";
-+                action = "replace";
-+                regex = "(.+)";
-+                # For testing that match groups work
-+                replacement = "$1 \${1}";
-+              }
-+            ];
-           }
-         ];
-         rules = [
-@@ -199,7 +211,7 @@ in import ./make-test-python.nix {
-     # Let's test if pushing a metric to the pushgateway succeeds:
-     prometheus.wait_for_unit("pushgateway.service")
-     prometheus.succeed(
--        "echo 'some_metric 3.14' | "
-+        "echo 'some_metric{relabel_source_label=\"${testmatch}\"} 3.14' | "
-         + "curl -f --data-binary \@- "
-         + "http://127.0.0.1:${toString pushgwPort}/metrics/job/some_job"
-     )
-@@ -218,6 +230,12 @@ in import ./make-test-python.nix {
- 
-     wait_for_metric(prometheus)
- 
-+    # Ensure relabelling via match
-+    prometheus.succeed(
-+       "curl -sf 'http://127.0.0.1:${toString queryPort}/api/v1/label/relabel_target_label/values' | "
-+       "grep -q \"${testmatch} ${testmatch}\""
-+    )
++        Note that Prometheus match groups share the same syntax as the
++        environment substitution mechanism, so if the Prometheus configurations
++        uses eg. the match group <literal>''${1}</literal> in your Prometheus
++        configuration, <literal>$1</literal> must not be present in this list,
++        or it will get substituted before startup of Prometheus.
++      '';
++    };
 +
-     # Let's test if the pushgateway persists metrics to the configured location.
-     prometheus.wait_until_succeeds("test -e /var/lib/prometheus-pushgateway/metrics")
+     configText = mkOption {
+       type = types.nullOr types.lines;
+       default = null;
+@@ -919,6 +936,11 @@ in {
+           '';
+         }
+       )
++      {
++        assertion = cfg.environmentFile != null -> cfg.environmentVariables != [];
++        message = "
++          services.prometheus.environmentFile is set, but services.prometheus.environmentVariables is empty. Every variable that should be substituted must be contained in services.prometheus.environmentVariables.";
++      }
+     ];
  
+     users.groups.prometheus.gid = config.ids.gids.prometheus;
+@@ -931,8 +953,10 @@ in {
+       wantedBy = [ "multi-user.target" ];
+       after    = [ "network.target" ];
+       preStart = ''
+-         ${lib.getBin pkgs.envsubst}/bin/envsubst -o "/run/prometheus/prometheus-substituted.yaml" \
+-                                                  -i "${prometheusYml}"
++         ${lib.getBin pkgs.gettext}/bin/envsubst \
++          '${lib.concatStringsSep " " cfg.environmentVariables}' \
++           < "${prometheusYml}" \
++           > "/run/prometheus/prometheus-substituted.yaml"
+       '';
+       serviceConfig = {
+         ExecStart = "${cfg.package}/bin/prometheus" +
