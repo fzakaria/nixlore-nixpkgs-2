@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prebuilt Python 3.9.1 ctypes.util.find_library broken on Big Sur
-Date: Wed, 23 Jun 2021 09:55:39 +0000
-Message-ID: <107519.c866699436@nixpkgs.nixlore.dev>
-In-Reply-To: <107519@nixpkgs.nixlore.dev>
-References: <107519@nixpkgs.nixlore.dev>
+Subject: Re: module services.prometheus.exporters.nginx is broken
+Date: Wed, 23 Jun 2021 09:55:40 +0000
+Message-ID: <107541.c866699446@nixpkgs.nixlore.dev>
+In-Reply-To: <107541@nixpkgs.nixlore.dev>
+References: <107541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107519#issuecomment-866699436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107541#issuecomment-866699446
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
