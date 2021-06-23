@@ -1,15 +1,37 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport 21.05] docs: nixos release notes to CommonMark (2105)
-Date: Wed, 23 Jun 2021 18:27:10 +0000
-Message-ID: <127939.merged.1624472830@nixpkgs.nixlore.dev>
-In-Reply-To: <127939@nixpkgs.nixlore.dev>
-References: <127939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libwnck: make 3.36.0 default
+Date: Wed, 23 Jun 2021 18:28:19 +0000
+Message-ID: <127941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127939
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127941
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 01ae5cf7054db6aa1b1886546598abfdc6099e8a.
+###### Motivation for this change
+
+Addressing #40015. Changed all usages of `libwnck` to `libwnck2` (there are only a very small number) and changed `libwnck3` to just `libwnck` but left `libwnck3` as an alias.
+
+If accepted this should also fix `haskellPackages.gi-wnck` eventually.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127941
+base-commit: 53b797c185caacba849b3b922f801b1310865cc3
