@@ -1,35 +1,31 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: enable LIRC
-Date: Wed, 23 Jun 2021 14:44:22 +0000
-Message-ID: <127918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: enable LIRC
+Date: Wed, 23 Jun 2021 14:44:23 +0000
+Message-ID: <127918.patch.3f63c29812e0@nixpkgs.nixlore.dev>
+In-Reply-To: <127918@nixpkgs.nixlore.dev>
+References: <127918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127918/commits/3f63c29812e0f1fd1c8763e746de79ae08da4c10
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Right now you have to [recompile the kernel](https://nixos.wiki/wiki/LIRC) to use infrared remote control.
-Enabled on [Arch Linux](https://git.archlinux.org/svntogit/packages.git/tree/trunk/config?h=packages/linux#n5345).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127918
-base-commit: d04431fc022719cb314c3e41c0d75237e4f6e3ea
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 355e653c8eae..fce451ee889f 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -846,6 +846,8 @@ let
+       X86_AMD_PLATFORM_DEVICE = yes;
+       X86_PLATFORM_DRIVERS_DELL = whenAtLeast "5.12" yes;
+ 
++      LIRC = mkMerge [ (whenOlder "4.16" module) (whenAtLeast "4.17" yes) ];
++
+     } // optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux") {
+       # Enable CPU/memory hotplug support
+       # Allows you to dynamically add & remove CPUs/memory to a VM client running NixOS without requiring a reboot
