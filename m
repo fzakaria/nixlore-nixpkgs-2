@@ -1,27 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpdk: 21.02 -> 21.05
-Date: Wed, 23 Jun 2021 17:15:20 +0000
-Message-ID: <127192.r690937303@nixpkgs.nixlore.dev>
-In-Reply-To: <127192@nixpkgs.nixlore.dev>
-References: <127192@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-desktop crashes on startup
+Date: Wed, 23 Jun 2021 17:46:07 +0000
+Message-ID: <127324.c867036916@nixpkgs.nixlore.dev>
+In-Reply-To: <127324@nixpkgs.nixlore.dev>
+References: <127324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127192#pullrequestreview-690937303
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127324#issuecomment-867036916
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If that's the version.that is installed on that stable commit, then probably yes.
 
-LGTM
+I checked and `release-21.05` still has `nextcloud-client` 3.2.1.
 
-Result of nixpkgs-review pr 127192 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
-
-- ofp    3 packages built:
-
-- dpdk
-- pktgen (linuxPackages.pktgen)
-- spdk
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The issue could very well be fixed in 3.2.2, so you could try `nixos-unstable` (which has 3.2.2) to see if the issue is resolved there.
