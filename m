@@ -1,19 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: 0.0.45 -> 0.0.52
-Date: Wed, 23 Jun 2021 13:37:11 +0000
-Message-ID: <127863.c866843264@nixpkgs.nixlore.dev>
-In-Reply-To: <127863@nixpkgs.nixlore.dev>
-References: <127863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.hypothesis_4: drop
+Date: Wed, 23 Jun 2021 13:38:11 +0000
+Message-ID: <127835.c866844041@nixpkgs.nixlore.dev>
+In-Reply-To: <127835@nixpkgs.nixlore.dev>
+References: <127835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#issuecomment-866843264
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127835#issuecomment-866844041
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope. This is not a mere stress test.
+> > 247 packages failed to build and are new build failures:
+> 
+> I smoke tested like 10 of these and they all built. 😞
 
-It is something like `#include <stdio.h>` in a filesystem without a libc.
-
-Or, for our specific case, in a filesystem that does not put libc in the common places.
+Probably network connection issues. There is no easy way right now to only retry those.
