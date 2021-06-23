@@ -1,37 +1,95 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whitesur-gtk-theme: init at 2021-06-23
-Date: Wed, 23 Jun 2021 19:07:25 +0000
-Message-ID: <127947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whitesur-gtk-theme: init at 2021-06-23
+Date: Wed, 23 Jun 2021 19:07:26 +0000
+Message-ID: <127947.patch.f680fdbc2a25@nixpkgs.nixlore.dev>
+In-Reply-To: <127947@nixpkgs.nixlore.dev>
+References: <127947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127947/commits/f680fdbc2a25bed79af2d4a6cc4490e66a54e480
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme).
-
-Closes https://github.com/NixOS/nixpkgs/issues/127234
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127947
-base-commit: c6a049a3d32293b24c0f894a840872cf67fd7c11
+ pkgs/data/themes/whitesur/default.nix | 56 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/data/themes/whitesur/default.nix
+
+diff --git a/pkgs/data/themes/whitesur/default.nix b/pkgs/data/themes/whitesur/default.nix
+new file mode 100644
+index 000000000000..e9691eaad7d6
+--- /dev/null
++++ b/pkgs/data/themes/whitesur/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, glib
++, gnome-themes-extra
++, libxml2
++, sassc
++, util-linux
++}:
++
++stdenv.mkDerivation rec {
++  pname = "whitesur-gtk-theme";
++  version = "2021-06-23";
++
++  src = fetchFromGitHub {
++    owner = "vinceliuice";
++    repo = pname;
++    rev = version;
++    sha256 = "075fw57mv6zadq4dryn8bg2b3vq8inmisq18s758cv53pprxh9hw";
++  };
++
++  nativeBuildInputs = [
++    glib
++    libxml2
++    sassc
++    util-linux
++  ];
++
++  buildInputs = [
++    gnome-themes-extra # adwaita engine for Gtk2
++  ];
++
++  postPatch = ''
++    find -name "*.sh" -print0 | while IFS= read -r -d ''' file; do patchShebangs "$file"; done
++
++    # Do not provide `sudo`, as it is not needed in our use case of the install script
++    substituteInPlace lib-core.sh --replace '$(which sudo)' false
++  '';
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/themes
++    ./install.sh --dest $out/share/themes --alt all --theme all
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "MacOS Big Sur like theme for Gnome desktops";
++    homepage = "https://github.com/vinceliuice/WhiteSur-gtk-theme";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9c9f89777dbc..ce4ba9be73ca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22656,6 +22656,8 @@ in
+ 
+   weather-icons = callPackage ../data/fonts/weather-icons { };
+ 
++  whitesur-gtk-theme = callPackage ../data/themes/whitesur { };
++
+   whitesur-icon-theme = callPackage ../data/icons/whitesur-icon-theme { };
+ 
+   wireless-regdb = callPackage ../data/misc/wireless-regdb { };
