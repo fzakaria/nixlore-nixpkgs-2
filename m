@@ -1,35 +1,55 @@
 From: "Bastien Riviere" <babathriviere@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] maintainer: update babariviere
-Date: Wed, 23 Jun 2021 10:44:53 +0000
-Message-ID: <127882.patch.3b6dfbae8178@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] graalvm-ce: fix NativePRNG errors on darwin
+Date: Wed, 23 Jun 2021 10:44:54 +0000
+Message-ID: <127882.patch.a6bb32aeccb5@nixpkgs.nixlore.dev>
 In-Reply-To: <127882@nixpkgs.nixlore.dev>
 References: <127882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127882/commits/3b6dfbae8178ea66dc1ca22b8ba509007e1d3eb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127882/commits/a6bb32aeccb5cf66e657cc044baf1609ee1cd5e2
 X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix NativePRNG errors when building softwares like `babashka`.
+Also temporarly disable JShell in installCheckPhase.
 ---
- maintainers/maintainer-list.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../compilers/graalvm/community-edition.nix            | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7c1c5aa2bd7a..8d6f065cb744 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1062,7 +1062,11 @@
-     email = "babathriviere@gmail.com";
-     github = "babariviere";
-     githubId = 12128029;
--    name = "babariviere";
-+    name = "Bastien Rivière";
-+    keys = [{
-+      longkeyid = "rsa4096/0xF202AD3B6EDF4BD1";
-+      fingerprint = "2F85 B362 B274 0012 37E2  81EE F202 AD3B 6EDF 4BD1";
-+    }];
-   };
-   babbaj = {
-     name = "babbaj";
+diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
+index 0d12d5fe2dfb..8669b57dcca2 100644
+--- a/pkgs/development/compilers/graalvm/community-edition.nix
++++ b/pkgs/development/compilers/graalvm/community-edition.nix
+@@ -180,7 +180,10 @@ let
+             rm $out/jre/lib/jvmci/parentClassLoader.classpath
+           '';
+           "11-darwin-amd64" = ''
+-            echo ""
++            # BUG workaround http://mail.openjdk.java.net/pipermail/graal-dev/2017-December/005141.html
++            substituteInPlace $out/conf/security/java.security \
++              --replace file:/dev/random    file:/dev/./urandom \
++              --replace NativePRNGBlocking  SHA1PRNG
+           '';
+         }.${javaVersionPlatform};
+ 
+@@ -259,7 +262,8 @@ let
+           ''}
+ 
+           echo '1 + 1' | $out/bin/node -i
+-        ${lib.optionalString (javaVersion == "11") ''
++        ${lib.optionalString (javaVersion == "11" && stdenv.isLinux) ''
++          # Doesn't work on MacOS, we have this error: "Launching JShell execution engine threw: Operation not permitted (Bind failed)"
+           echo '1 + 1' | $out/bin/jshell
+         ''}'';
+ 
+@@ -269,7 +273,7 @@ let
+           homepage = "https://www.graalvm.org/";
+           description = "High-Performance Polyglot VM";
+           license = with licenses; [ upl gpl2Classpath bsd3 ];
+-          maintainers = with maintainers; [ bandresen volth hlolli glittershark ];
++          maintainers = with maintainers; [ bandresen volth hlolli glittershark babariviere ];
+           platforms = [ "x86_64-linux" "x86_64-darwin" ];
+         };
+       };
