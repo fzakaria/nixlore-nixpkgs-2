@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linker failures when building Haskell libraries on macos
-Date: Wed, 23 Jun 2021 16:40:26 +0000
-Message-ID: <126042.c866994312@nixpkgs.nixlore.dev>
-In-Reply-To: <126042@nixpkgs.nixlore.dev>
-References: <126042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shared-mime-info: 1.13.1 -> 2.1
+Date: Wed, 23 Jun 2021 21:37:01 +0000
+Message-ID: <126050.c867178543@nixpkgs.nixlore.dev>
+In-Reply-To: <126050@nixpkgs.nixlore.dev>
+References: <126050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126042#issuecomment-866994312
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126050#issuecomment-867178543
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've made a PR upstream: https://gitlab.freedesktop.org/xdg/shared-mime-info/-/merge_requests/136, hope that gets accepted and then it should be good again :+1:.
 
-https://discourse.nixos.org/t/a-summary-of-the-problems-i-met-while-using-the-current-nixpkgs-haskell-infrastructure-and-my-thoughts-on-how-to-solve-them/10766/11
+Seems that it was a relatively easy fix.
