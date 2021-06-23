@@ -1,40 +1,35 @@
-From: "ajs124" <git@ajs124.de>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mariadb: 10.5.10 -> 10.5.11
-Date: Wed, 23 Jun 2021 22:26:02 +0000
-Message-ID: <127958.patch.c016be18c598@nixpkgs.nixlore.dev>
-In-Reply-To: <127958@nixpkgs.nixlore.dev>
-References: <127958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] klayout: add qtwayland for Wayland support
+Date: Wed, 23 Jun 2021 22:36:18 +0000
+Message-ID: <127959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127958/commits/c016be18c5982d7db08d9a8b69f0327031ccf785
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127959
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mariadb.com/kb/en/mariadb-10511-release-notes/
----
- pkgs/servers/sql/mariadb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index db588b3abe01..59b55d620287 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -22,14 +22,14 @@ mariadb = server // {
- };
- 
- common = rec { # attributes common to both builds
--  version = "10.5.10";
-+  version = "10.5.11";
- 
-   src = fetchurl {
-     urls = [
-       "https://downloads.mariadb.org/f/mariadb-${version}/source/mariadb-${version}.tar.gz"
-       "https://downloads.mariadb.com/MariaDB/mariadb-${version}/source/mariadb-${version}.tar.gz"
-     ];
--    sha256 = "1fxsq2xgcb8j81z043bifpmxblj6nb3wqjm9rgsnpwmazkwk5zx5";
-+    sha256 = "0yn4bhqciy6jyig31rmkjc588l03k4bj3194yf9y6373bxh5643n";
-     name   = "mariadb-${version}.tar.gz";
-   };
- 
+Fixes warning and SIGABRT when launching on Wayland desktops.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127959
+base-commit: 08931215f4574af3bf9bebdd1f87b9dd4baf2341
