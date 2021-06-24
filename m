@@ -1,27 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-gtk-theme: init at 2021-06-23
-Date: Thu, 24 Jun 2021 19:17:57 +0000
-Message-ID: <127947.rc658218993@nixpkgs.nixlore.dev>
-In-Reply-To: <127947.rc657755792@nixpkgs.nixlore.dev>
-References: <127947@nixpkgs.nixlore.dev> <127947.rc657755792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmk: 0.0.45 -> 0.0.52
+Date: Thu, 24 Jun 2021 19:22:05 +0000
+Message-ID: <127863.c867893066@nixpkgs.nixlore.dev>
+In-Reply-To: <127863@nixpkgs.nixlore.dev>
+References: <127863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127947#discussion_r658218993
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#issuecomment-867893066
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/whitesur/default.nix b/pkgs/data/themes/whitesur/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    sha256 = "075fw57mv6zadq4dryn8bg2b3vq8inmisq18s758cv53pprxh9hw";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    glib
-> +    libxml2
-> +    sassc
-> +    sudo
-
-Done.
+Well, in this case the best we can do is ask Hydra maintainers to cache it for those of us with Pentium III machines...
