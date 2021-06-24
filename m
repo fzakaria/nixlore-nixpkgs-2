@@ -1,38 +1,117 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "Tomas Antonio Lopez" <entropy.overseer@entropic.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] protege-distribution: refactor patching process and icon generation
-Date: Thu, 24 Jun 2021 16:59:02 +0000
-Message-ID: <128027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] protege-distribution: rewrite patching mechanism
+Date: Thu, 24 Jun 2021 16:59:03 +0000
+Message-ID: <128027.patch.c6b756d7deb8@nixpkgs.nixlore.dev>
+In-Reply-To: <128027@nixpkgs.nixlore.dev>
+References: <128027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128027/commits/c6b756d7deb868c0cb01b1c599039772e03d5801
 X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Following the discussion stimulated by the merge of https://github.com/NixOS/nixpkgs/pull/127396 in place of https://github.com/NixOS/nixpkgs/pull/97365, I included in this PR the following suggested improvements:
-- more stable and self-documenting patching process
-- automatic production of icon images from the upstream `.ico` file
-
-Refer to https://github.com/NixOS/nixpkgs/pull/127396#issuecomment-864947179, https://github.com/NixOS/nixpkgs/pull/127396#issuecomment-865119400 and https://github.com/NixOS/nixpkgs/pull/127396#issuecomment-865365527 for the full rationale.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Part of the launcher script and configuration were patched via sed
+commands; make the process clearer by using unified-style patches.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128027
-base-commit: e85975942742a3728226ac22a3415f2355bfc897
+ .../web/protege-distribution/default.nix      | 24 ++++++++--------
+ .../disable-console-log.patch                 | 28 +++++++++++++++++++
+ .../protege-distribution/static-path.patch    | 16 +++++++++++
+ 3 files changed, 55 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/web/protege-distribution/disable-console-log.patch
+ create mode 100644 pkgs/development/web/protege-distribution/static-path.patch
+
+diff --git a/pkgs/development/web/protege-distribution/default.nix b/pkgs/development/web/protege-distribution/default.nix
+index 49d28cb17ee8..d614c815588d 100644
+--- a/pkgs/development/web/protege-distribution/default.nix
++++ b/pkgs/development/web/protege-distribution/default.nix
+@@ -11,21 +11,19 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ unzip copyDesktopItems ];
+ 
+-  postPatch = ''
+-    # Delete all those commands meant to change directory to the source directory
+-    sed -i -e '3,9d' run.sh
+-
+-    # Change directory to where the application is stored to avoid heavy patching
+-    # of searchpaths
+-    sed -i -e "2a\
+-    cd $out/protege" run.sh
++  patches = [
++    # Replace logic for searching the install directory with a static cd into $out
++    ./static-path.patch
++    # Disable console logging, maintaining only file-based logging
++    ./disable-console-log.patch
++  ];
+ 
+-    # Set the correct Java executable (Protege is a JRE 8 application)
++  postPatch = ''
++    # Resolve @out@ (introduced by "static-path.patch") to $out, and set the
++    # correct Java executable (Protege is a JRE 8 application)
+     substituteInPlace run.sh \
+-      --replace "java -X" "exec ${jre8.outPath}/bin/java -X" \
+-
+-    # Silence console logs, since these are not shown in graphical environments
+-    sed -i -e '4,8d;21d' conf/logback.xml
++      --subst-var-by out $out \
++      --replace "java -X" "exec ${jre8.outPath}/bin/java -X"
+   '';
+ 
+   dontConfigure = true;
+diff --git a/pkgs/development/web/protege-distribution/disable-console-log.patch b/pkgs/development/web/protege-distribution/disable-console-log.patch
+new file mode 100644
+index 000000000000..edd6277ffa3a
+--- /dev/null
++++ b/pkgs/development/web/protege-distribution/disable-console-log.patch
+@@ -0,0 +1,28 @@
++--- a/conf/logback.xml	2021-06-25 00:49:10.446416341 +0900
+++++ b/conf/logback.xml	2021-06-25 00:50:32.889120465 +0900
++@@ -1,13 +1,6 @@
++ <?xml version="1.0" encoding="UTF-8"?>
++ <configuration scan="true" scanPeriod="10 seconds">
++ 
++-    <appender name="stdout" class="ch.qos.logback.core.ConsoleAppender">
++-        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
++-            <Pattern>%highlight(%msg) %n</Pattern>
++-        </encoder>
++-    </appender>
++-
++-
++     <appender name="files" class="ch.qos.logback.core.FileAppender">
++         <file>${user.home}/.Protege/logs/protege.log</file>
++         <append>true</append>
++@@ -18,9 +11,8 @@
++ 
++ 
++     <root level="info">
++-        <appender-ref ref="stdout" />
++         <appender-ref ref="files"/>
++     </root>
++ 
++ 
++-</configuration>
++\ No newline at end of file
+++</configuration>
+diff --git a/pkgs/development/web/protege-distribution/static-path.patch b/pkgs/development/web/protege-distribution/static-path.patch
+new file mode 100644
+index 000000000000..66762f70ca9f
+--- /dev/null
++++ b/pkgs/development/web/protege-distribution/static-path.patch
+@@ -0,0 +1,16 @@
++--- a/run.sh	2021-06-24 22:30:20.764897745 +0900
+++++ b/run.sh	2021-06-24 22:29:47.211210142 +0900
++@@ -1,12 +1,6 @@
++ #!/usr/bin/env bash
++ 
++-SOURCE="${BASH_SOURCE[0]}"
++-while [ -h "$SOURCE" ]; do # resolve $SOURCE until the file is no longer a symlink
++-  DIR="$( cd -P "$( dirname "$SOURCE" )" && pwd )"
++-  SOURCE="$(readlink "$SOURCE")"
++-  [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE" # if $SOURCE was a relative symlink, we need to resolve it relative to the path where the symlink file was located
++-done
++-cd "$( cd -P "$( dirname "$SOURCE" )" && pwd )"
+++cd @out@/protege
++ 
++ java -Xmx500M -Xms200M \
++      -Xss16M \
