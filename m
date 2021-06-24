@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.dose3: init 6.1
-Date: Thu, 24 Jun 2021 20:12:55 +0000
-Message-ID: <126721.rc658251014@nixpkgs.nixlore.dev>
-In-Reply-To: <126721@nixpkgs.nixlore.dev>
-References: <126721@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jun 2021 20:19:46 +0000
+Message-ID: <126721.rc658254938@nixpkgs.nixlore.dev>
+In-Reply-To: <126721.rc658251014@nixpkgs.nixlore.dev>
+References: <126721@nixpkgs.nixlore.dev> <126721.rc658251014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126721#discussion_r658251014
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126721#discussion_r658254938
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  passthru.tests = { inherit dose3; };
 
-Can you elaborate on the meaning/purpose/motivation of this line?
+This is used by CI to test changes. When `stdlib-shims` package is changed/upgraded, CI will also test building `dose3` package. It's useful for providing feedback on the existence of broken downstream packages.
