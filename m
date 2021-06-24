@@ -1,15 +1,16 @@
-From: "Dehumanizer77" <Dehumanizer77@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plugins in Discourse not working even though they appear to be installed correctly
-Date: Thu, 24 Jun 2021 08:29:00 +0000
-Message-ID: <127795.c867446283@nixpkgs.nixlore.dev>
-In-Reply-To: <127795@nixpkgs.nixlore.dev>
-References: <127795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
+Date: Thu, 24 Jun 2021 08:43:31 +0000
+Message-ID: <127736.c867455651@nixpkgs.nixlore.dev>
+In-Reply-To: <127736@nixpkgs.nixlore.dev>
+References: <127736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127795#issuecomment-867446283
-X-GitHub-Login: Dehumanizer77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#issuecomment-867455651
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I confirm the fix works for me and both plugins I have installed are working fine.
+Here is interesting information against `set  -e`
+http://mywiki.wooledge.org/BashFAQ/105
