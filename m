@@ -1,29 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2021.5.31 -> 2021.6.21
-Date: Thu, 24 Jun 2021 11:06:37 +0000
-Message-ID: <127988.c867547143@nixpkgs.nixlore.dev>
-In-Reply-To: <127988@nixpkgs.nixlore.dev>
-References: <127988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-branchless: init at 0.3.2
+Date: Thu, 24 Jun 2021 11:09:19 +0000
+Message-ID: <127971.rc657850515@nixpkgs.nixlore.dev>
+In-Reply-To: <127971.rc657828913@nixpkgs.nixlore.dev>
+References: <127971@nixpkgs.nixlore.dev> <127971.rc657828913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127988#issuecomment-867547143
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127971#discussion_r657850515
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127988` at 4e9f5e82 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix b/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +    # Tests in general hardcode `git` location.
+> +    sed -i -e "s|/usr/bin/git|${git}/bin/git|" ./src/testing.rs
+> +  '';
+> +
+> +  preCheck = ''
+> +    # Tests require path to git.
+> +    export PATH_TO_GIT=${git}/bin/git
 
-  2 packages built successfully:
+This one is just for tests -- can you actually run tests when cross compiling?
 
-- python38Packages.hstspreload
-- python39Packages.hstspreload
+Or did you mean to refer to the replacements in `postPatch` -- because I think those are actually in the binary.
 
---------
-
-Result of `nixpkgs-review pr 127988` at 4e9f5e82 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.hstspreload
-- python39Packages.hstspreload
+Do you know how this could be improved?
