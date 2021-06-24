@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ahldr" <ahldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.0.1 -> 2.0.4
-Date: Thu, 24 Jun 2021 10:35:50 +0000
-Message-ID: <127970.merged.1624530950@nixpkgs.nixlore.dev>
-In-Reply-To: <127970@nixpkgs.nixlore.dev>
-References: <127970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scli: pass python dependencies directly
+Date: Thu, 24 Jun 2021 10:37:37 +0000
+Message-ID: <128000.c867530575@nixpkgs.nixlore.dev>
+In-Reply-To: <128000@nixpkgs.nixlore.dev>
+References: <128000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128000#issuecomment-867530575
+X-GitHub-Login: ahldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f76c234b9942bff08e009bbe46114e2ee327ee3.
+I'm not personally attached to this pattern or anything, but I spent quite a lot of time getting told I was doing it wrong and this was the setup people seemed to be happy with, if you think it's superior I'll trust you
