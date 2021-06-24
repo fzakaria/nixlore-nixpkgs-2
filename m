@@ -1,45 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: fix source name
-Date: Thu, 24 Jun 2021 20:36:51 +0000
-Message-ID: <127996.c867935099@nixpkgs.nixlore.dev>
-In-Reply-To: <127996@nixpkgs.nixlore.dev>
-References: <127996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.hid: generalize postPatch
+Date: Thu, 24 Jun 2021 20:38:02 +0000
+Message-ID: <128039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127996#issuecomment-867935099
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128039
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127996` at 92f9f2fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+According to @afontaine, the custom patch works in a Macintosh. Therefore I will
+drop the conditional.
 
-  3 packages built successfully:
+###### Motivation for this change
 
-- vscode
-- vscode-with-extensions
-- vscodium
+###### Things done
 
---------
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 127996` at 92f9f2fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- vscode
-- vscode-fhs
-- vscode-with-extensions
-- vscodium
-- vscodium-fhs
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `writeShellScriptBin`.
-Near pkgs/applications/editors/vscode/generic.nix:5:3:
-```
-  |
-5 | , writeShellScriptBin
-  |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128039
+base-commit: 6af46515621d46e8aff5ead4b01f24f44fc102d7
