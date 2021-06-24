@@ -1,91 +1,62 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linode-cli: 5.0.1 -> 5.4.3
-Date: Wed, 23 Jun 2021 23:57:46 +0000
-Message-ID: <127967.patch.0b3e58b4a500@nixpkgs.nixlore.dev>
-In-Reply-To: <127967@nixpkgs.nixlore.dev>
-References: <127967@nixpkgs.nixlore.dev>
+Subject: Firefox-Developer-Edition-bin (Version: 90.0b6): wrong wmclass & icon + add option to launch in Private Window
+Date: Thu, 24 Jun 2021 00:05:47 +0000
+Message-ID: <127968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127967/commits/0b3e58b4a500747f152fa833a35f05fb6ad3d08c
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127968
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/linode-cli/default.nix     | 25 +++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+**Describe the bug**
+Firefox Developer Edition using the wrong `wmclass` (firefox) which is causing the browser to use Firefox stable icon rather than the official Firefox DevEdition icon (Gnome).
 
-diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
-index 155daf41a7f2..b30c4b88651c 100644
---- a/pkgs/tools/virtualization/linode-cli/default.nix
-+++ b/pkgs/tools/virtualization/linode-cli/default.nix
-@@ -1,33 +1,33 @@
- { lib
--, buildPythonApplication
- , fetchFromGitHub
- , fetchurl
--, terminaltables
-+, buildPythonApplication
- , colorclass
--, requests
-+, installShellFiles
- , pyyaml
-+, requests
- , setuptools
--, installShellFiles
-+, terminaltables
- }:
- 
- let
--
-+  specVersion = "4.96.0"; # Version taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
-   spec = fetchurl {
--    url = "https://raw.githubusercontent.com/linode/linode-api-docs/v4.89.0/openapi.yaml";
--    sha256 = "sha256-R7Dmq8ifGEjh47ftuoGrbymYBsPCj/ULz0j1OqJDcwY=";
-+    url = "https://raw.githubusercontent.com/linode/linode-api-docs/v${specVersion}/openapi.yaml";
-+    sha256 = "sha256-4+j5BBTOFLLiA+n0YEUH/ICK4Iuxr6nNB7ZRrYACW2I=";
-   };
- 
- in
- 
- buildPythonApplication rec {
-   pname = "linode-cli";
--  version = "5.0.1";
-+  version = "5.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "linode";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-zelopRaHaDCnbYA/y7dNMBh70g0+wuc6t9LH/VLaUIk=";
-+    sha256 = "sha256-hljvcYtck89Lzje0XgnvYqh+jebOEOFnOkgEnGZJm0o=";
-   };
- 
-   # remove need for git history
-@@ -37,11 +37,11 @@ buildPythonApplication rec {
-   '';
- 
-   propagatedBuildInputs = [
--    terminaltables
-     colorclass
--    requests
-     pyyaml
-+    requests
-     setuptools
-+    terminaltables
-   ];
- 
-   postConfigure = ''
-@@ -60,10 +60,9 @@ buildPythonApplication rec {
-   '';
- 
-   meta = with lib; {
--    homepage = "https://github.com/linode/linode-cli";
-     description = "The Linode Command Line Interface";
-+    homepage = "https://github.com/linode/linode-cli";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ryantm superherointj ];
-   };
--
- }
+Also there happens to be a missing common launch option, "Open a New Private Window", for Firefox developer edition, not certain if the same applies to the other variants provided in this repository.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Add `firefox-devedition-bin` to `configuration.nix`.
+2. `sudo nixos-rebuild switch`
+3. Reboot.
+4. Launch Firefox and observe the icon behaviour.
+5. `alt+F2` -> run command `lg` -> windows tab.
+6. Right-click on Firefox DevEdition icon from Application Launcher and notice the missing option.
+
+**Expected behavior**
+1. Firefox Developer Edition using the correct `wmclass` and using the correct Firefox Developer Edition icon.
+2. An alternative launch option, "Open a New Private Window", to prevent restoring the several windows waiting to be launched while being able to browse freely.
+
+**Screenshots**
+![firefox](https://user-images.githubusercontent.com/53710398/123180900-7f3ac500-d48c-11eb-952f-f76f62e386ee.png)
+![image](https://user-images.githubusercontent.com/53710398/123180902-819d1f00-d48c-11eb-87be-c76d4545e2ab.png)
+
+Alternative launch option:
+![Screenshot_from_2021-06-24_01-55-43](https://user-images.githubusercontent.com/53710398/123182671-338a1a80-d490-11eb-87ec-780d6b2544cf.png)
+
+**Additional context**
+@jtojnar was able to find a [solution](https://github.com/NixOS/nixpkgs/blob/9ebc740e96ae89d77617ca704475e72403822cdd/pkgs/applications/networking/browsers/palemoon/default.nix#L195-L198) which had been implemented in the past to resolve a similar issue for the Pale Moon browser.
+
+**Notify maintainers**
+
+Since you are the last two people who have pushed forward the recent updates for Firefox DevEdition I've chosen to ping you, @adisbladis & @FlorianFranzen, to hopefully resolve the issue.
+
+**Metadata**
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/lp90qhw19dcp79cnlicjg09llgh7dzsz-bash-interactive-4.4-p23-dev
+copying path '/nix/store/lp90qhw19dcp79cnlicjg09llgh7dzsz-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.12.11-xanmod1-cacule, NixOS, 21.11pre296557.33d42ad7cf2 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
+ - channels(sirius): `""`
+ - channels(root): `"home-manager, nixos-21.11pre296557.33d42ad7cf2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127968
