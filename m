@@ -1,30 +1,15 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "WillPower3309" <WillPower3309@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hashlink: init at 1.11
-Date: Thu, 24 Jun 2021 14:44:44 +0000
-Message-ID: <116321.c867694649@nixpkgs.nixlore.dev>
-In-Reply-To: <116321@nixpkgs.nixlore.dev>
-References: <116321@nixpkgs.nixlore.dev>
+Subject: Re: Query available configuration options
+Date: Thu, 24 Jun 2021 16:50:46 +0000
+Message-ID: <116141.c867797424@nixpkgs.nixlore.dev>
+In-Reply-To: <116141@nixpkgs.nixlore.dev>
+References: <116141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116321#issuecomment-867694649
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116141#issuecomment-867797424
+X-GitHub-Login: WillPower3309
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to package Hashlink a while ago but gave up when I found out that their Makefile and their CMakeLists build *different sets of libraries*, and neither builds all of the packages the other builds. For example, the CMakeLists files don't build `ssl.hdll`, but the Makefile doesn't build `sqlite.hdll`.
-
-These libraries are built by both cmake and make:
-- fmt.hdll
-- sdl.hdll
-- ui.hdll
-- uv.hdll
-
-These libraries are built by make, but not cmake:
-- mysql.hdll
-- openal.hdll
-- ssl.hdll
-- mesa.hdll (with `MESA=1` in `makeFlags`, although the build seems to be broken)
-
-These libraries are built by cmake, but not make:
-- sqlite.hdll
+Sorry very long response time, but I was referring more toward package flags like "enableX11". It would be nice to see which packages use which flags to assist in overriding in overlays
