@@ -1,27 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "andyrichardson" <andyrichardson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.dose3: init 6.1
-Date: Thu, 24 Jun 2021 12:06:29 +0000
-Message-ID: <126721.rc657886149@nixpkgs.nixlore.dev>
-In-Reply-To: <126721.rc657873874@nixpkgs.nixlore.dev>
-References: <126721@nixpkgs.nixlore.dev> <126721.rc657873874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use `uuid` attribute on gnome extensions
+Date: Thu, 24 Jun 2021 14:42:32 +0000
+Message-ID: <126921.c867693050@nixpkgs.nixlore.dev>
+In-Reply-To: <126921@nixpkgs.nixlore.dev>
+References: <126921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126721#discussion_r657886149
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126921#issuecomment-867693050
+X-GitHub-Login: andyrichardson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/dose3/default.nix b/pkgs/development/ocaml-modules/dose3/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +buildDunePackage rec {
-> +  pname = "dose3";
-> +  version = "6.1";
-> +
-> +  src = fetchFromGitLab {
-> +    owner = "irill";
-> +    repo = "dose3";
-> +    rev = "8b3cc4285c96b97e379545a2b0718582d1d477cf";
+Not a hill to die on but if we use `extensionUuid`, shouldn't we also then do the following:
 
-Done.
+ - `version` -> `packageVersion`
+ - `buildPhase` -> `packageBuildPhase`
+ - etc
