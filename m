@@ -1,46 +1,54 @@
-From: "Tomas Antonio Lopez" <entropy.overseer@entropic.network>
+From: "tollb" <tollb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jquake: discard debug messages by default
-Date: Thu, 24 Jun 2021 17:29:14 +0000
-Message-ID: <128030.patch.bbea3741fc6a@nixpkgs.nixlore.dev>
-In-Reply-To: <128030@nixpkgs.nixlore.dev>
-References: <128030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] valgrind: 3.16.1 -> 3.17.0
+Date: Thu, 24 Jun 2021 17:35:20 +0000
+Message-ID: <128031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128030/commits/bbea3741fc6ad8c26dc6e3689f7d1732e06d90e3
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128031
+X-GitHub-Login: tollb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JQuake outputs too frequent debug-like messages to stdout, filling
-system logs quickly.
----
- pkgs/applications/misc/jquake/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Version 3.17.0 contains support for sched_getattr and sched_setattr.
+This fixes an issue where the following messages can be logged:
 
-diff --git a/pkgs/applications/misc/jquake/default.nix b/pkgs/applications/misc/jquake/default.nix
-index eccd8b4c1896..2a3f1aec4136 100644
---- a/pkgs/applications/misc/jquake/default.nix
-+++ b/pkgs/applications/misc/jquake/default.nix
-@@ -1,4 +1,6 @@
--{ lib, stdenv, fetchurl, copyDesktopItems, makeDesktopItem, unzip, jre8 }:
-+{ lib, stdenv, fetchurl, copyDesktopItems, makeDesktopItem, unzip, jre8
-+, logOutput ? false
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "jquake";
-@@ -14,10 +16,9 @@ stdenv.mkDerivation rec {
-   sourceRoot = ".";
- 
-   postPatch = ''
--    # JQuake emits a lot of debug-like messages in console, but I
--    # don't think it's in our interest to void them by default. Log them at
--    # the appropriate level.
--    sed -i "/^java/ s/$/\ | logger -p user.debug/" JQuake.sh
-+    # JQuake emits a lot of debug-like messages on stdout. Either drop the output
-+    # stream entirely or log them at 'user.debug' level.
-+    sed -i "/^java/ s/$/ ${if logOutput then "| logger -p user.debug" else "> \\/dev\\/null"}/" JQuake.sh
- 
-     # By default, an 'errors.log' file is created in the current directory.
-     # cd into a temporary directory and let it be created there.
+    WARNING: unhandled amd64-linux syscall 315
+
+See: https://bugs.kde.org/show_bug.cgi?id=369029
+
+In addition to the version bump, this commit enables doCheck (as the
+tests now pass) and provides a separate pname and version.
+
+The upstream 3.17.0 also reorganized the output, placing the
+default.supp file in libexec rather than lib. The postInstall hook was
+adjusted accordingly.
+
+A patch file which has not been used since upgrade to 3.15.0 in 2019
+was also removed.
+
+###### Motivation for this change
+Fix above-mentioned issue, as well as other fixes and enhancements.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Note: testing of binaries was cursory with the exception of valgrind.
+cc @edolstra as maintainer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128031
+base-commit: 4dfde9ac8e30f12baf1e68f9497d773bbe76bb23
