@@ -1,35 +1,39 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stellarium: 0.21.0 -> 0.21.1
-Date: Thu, 24 Jun 2021 16:29:31 +0000
-Message-ID: <128025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stellarium: 0.21.0 -> 0.21.1
+Date: Thu, 24 Jun 2021 16:29:32 +0000
+Message-ID: <128025.patch.ea56e08d624b@nixpkgs.nixlore.dev>
+In-Reply-To: <128025@nixpkgs.nixlore.dev>
+References: <128025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128025/commits/ea56e08d624bdfdf271d9ee8deaa5a06d010ea24
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 ChangeLog: https://github.com/Stellarium/stellarium/releases/tag/v0.21.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128025
-base-commit: 21e25c659f62a010d057c54b3e8b04ee4f7fbfbe
+ pkgs/applications/science/astronomy/stellarium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+index 7922f4d02adf..2e28d9d83e58 100644
+--- a/pkgs/applications/science/astronomy/stellarium/default.nix
++++ b/pkgs/applications/science/astronomy/stellarium/default.nix
+@@ -6,13 +6,13 @@
+ 
+ mkDerivation rec {
+   pname = "stellarium";
+-  version = "0.21.0";
++  version = "0.21.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Stellarium";
+     repo = "stellarium";
+     rev = "v${version}";
+-    sha256 = "sha256-LOBWfKLtoFemiWBUVayIBG0DORvjI6h9kgaPH9hGmKY=";
++    sha256 = "sha256-dAdB57phD5phl8dQZIHtqtnA2LZqR+JoXTzIBtqBevA=";
+   };
+ 
+   nativeBuildInputs = [ cmake perl wrapQtAppsHook ];
