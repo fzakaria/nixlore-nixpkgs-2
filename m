@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authoscope: renamed from badtouch
-Date: Thu, 24 Jun 2021 07:39:00 +0000
-Message-ID: <127953.c867413586@nixpkgs.nixlore.dev>
-In-Reply-To: <127953@nixpkgs.nixlore.dev>
-References: <127953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eprover: 2.5 -> 2.6
+Date: Thu, 24 Jun 2021 07:42:47 +0000
+Message-ID: <127893.merged.1624520567@nixpkgs.nixlore.dev>
+In-Reply-To: <127893@nixpkgs.nixlore.dev>
+References: <127893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127953#issuecomment-867413586
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127893
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- authoscope
+Merged into master as 8481a131efbadf4b359ca657242338cad2284955.
