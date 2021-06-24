@@ -1,15 +1,27 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protege-distribution: refactor patching process and icon generation
-Date: Thu, 24 Jun 2021 17:00:39 +0000
-Message-ID: <128027.c867803514@nixpkgs.nixlore.dev>
-In-Reply-To: <128027@nixpkgs.nixlore.dev>
-References: <128027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vorta: enable tests and install a desktop file
+Date: Thu, 24 Jun 2021 17:03:13 +0000
+Message-ID: <127965.rc658129876@nixpkgs.nixlore.dev>
+In-Reply-To: <127965.rc657823459@nixpkgs.nixlore.dev>
+References: <127965@nixpkgs.nixlore.dev> <127965.rc657823459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128027#issuecomment-867803514
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127965#discussion_r658129876
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mucaho I saw that your `.desktop` file specification was more involved than mine. If you feel the need, please show me what meaningful changes I can make.
+> diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
+> @@ -16,19 +17,31 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> +    appdirs
+> +    setuptools
+>    ];
+>  
+> -  # QT setup in tests broken.
+> -  doCheck = false;
+> +  postPatch = ''
+> +    sed -i -e '/setuptools_git/d' -e '/pytest-runner/d' setup.cfg
+
+i forgot to remove the sed
