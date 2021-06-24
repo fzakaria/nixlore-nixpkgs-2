@@ -1,27 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_idris2:_0.3.0_=E2=86=92_0.4.0?=
-Date: Thu, 24 Jun 2021 14:57:30 +0000
-Message-ID: <127948.rc658025954@nixpkgs.nixlore.dev>
-In-Reply-To: <127948.rc657806807@nixpkgs.nixlore.dev>
-References: <127948@nixpkgs.nixlore.dev> <127948.rc657806807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Qemu restoration
+Date: Thu, 24 Jun 2021 15:09:55 +0000
+Message-ID: <127933.c867717691@nixpkgs.nixlore.dev>
+In-Reply-To: <127933@nixpkgs.nixlore.dev>
+References: <127933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127948#discussion_r658025954
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127933#issuecomment-867717691
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
-> @@ -1,22 +1,29 @@
-> [...]
->      rev = "v${version}";
-> -    sha256 = "0sa2lpb7n6xqfknwld9rzm4bnb6qcd0ja1n63cnc5v8wdzr8q7kh";
-> +    sha256 = "105jybjf5s0k6003qzfxchzsfcpsxip180bh3mdmi74d464d0h8g";
->    };
->  
->    strictDeps = true;
->    nativeBuildInputs = [ makeWrapper clang chez ];
-> -  buildInputs = [ chez ];
-
-Changed to `propagatedNativeBuildInputs`
+Fixed guest fowarding and added assertions for common mistakes.
