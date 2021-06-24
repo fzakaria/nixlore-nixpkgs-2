@@ -1,38 +1,65 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add txredisapi to matrix-synapse dependencies
-Date: Thu, 24 Jun 2021 22:12:49 +0000
-Message-ID: <128048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.txredisapi: init at 1.4.7
+Date: Thu, 24 Jun 2021 22:12:50 +0000
+Message-ID: <128048.patch.6d90bc1c110d@nixpkgs.nixlore.dev>
+In-Reply-To: <128048@nixpkgs.nixlore.dev>
+References: <128048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128048/commits/6d90bc1c110dc4bb06d253210be51ea97633fac9
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-When using workers with synapse txredisapi is required.
-
-###### Things done
-
-I've been using basically this for half a year+ with a module with worker support.
-
-I'm not sure if it makes sense at all to do the unit testing like this for the txredisapi package. If someone has an opinion on keeping/improving/or removing I'm all ears.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128048
-base-commit: e7812f46fecf91d2107aac2dc942a98fcbdb0ebf
+ .../python-modules/txredisapi/default.nix     | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/txredisapi/default.nix
+
+diff --git a/pkgs/development/python-modules/txredisapi/default.nix b/pkgs/development/python-modules/txredisapi/default.nix
+new file mode 100644
+index 000000000000..00da16c040fe
+--- /dev/null
++++ b/pkgs/development/python-modules/txredisapi/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchFromGitHub, nixosTests, six, twisted }:
++
++buildPythonPackage rec {
++  pname = "txredisapi";
++  version = "1.4.7";
++
++  src = fetchFromGitHub {
++    owner = "IlyaSkriblovsky";
++    repo = "txredisapi";
++    rev = "1.4.7";
++    sha256 = "1f7j3c5l7jcfphvsk7nqmgyb4jaydbzq081m555kw0f9xxak0pgq";
++  };
++
++  propagatedBuildInputs = [ six twisted ];
++
++  doCheck = false;
++  pythonImportsCheck = [ "txredisapi" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/IlyaSkriblovsky/txredisapi";
++    description = "non-blocking redis client for python";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dandellion ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 78cc347ad715..565c2b7898b1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8699,6 +8699,8 @@ in {
+ 
+   txgithub = callPackage ../development/python-modules/txgithub { };
+ 
++  txredisapi = callPackage ../development/python-modules/txredisapi { };
++
+   txrequests = callPackage ../development/python-modules/txrequests { };
+ 
+   txtorcon = callPackage ../development/python-modules/txtorcon { };
