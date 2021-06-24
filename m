@@ -1,48 +1,45 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/swap: add options option
-Date: Thu, 24 Jun 2021 20:27:18 +0000
-Message-ID: <128032.c867929544@nixpkgs.nixlore.dev>
-In-Reply-To: <128032@nixpkgs.nixlore.dev>
-References: <128032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: fix source name
+Date: Thu, 24 Jun 2021 20:36:51 +0000
+Message-ID: <127996.c867935099@nixpkgs.nixlore.dev>
+In-Reply-To: <127996@nixpkgs.nixlore.dev>
+References: <127996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128032#issuecomment-867929544
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127996#issuecomment-867935099
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested with
-```
-disabledModules = [ "config/swap.nix" "tasks/filesystems.nix" "config/zram.nix" ];
+Result of `nixpkgs-review pr 127996` at 92f9f2fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-imports = let
-  pkgsArtturin = builtins.fetchTarball {
-    url = "https://github.com/Artturin/nixpkgs/archive/90da50e9969.tar.gz";
-  };
-in [
-  (import "${pkgsArtturin}/nixos/modules/config/swap.nix")
-  (import "${pkgsArtturin}/nixos/modules/config/zram.nix")
-  (import "${pkgsArtturin}/nixos/modules/tasks/filesystems.nix")
-];
+  3 packages built successfully:
 
-  swapDevices = [
-    { "device" = "/swapfile"; "options" = [ "nofail" "noatime" ]; "priority" =  0; "discardPolicy" = "once"; }
-  ];
+- vscode
+- vscode-with-extensions
+- vscodium
 
-  zramSwap = {
-    enable = true;
-    algorithm = "zstd";
-    priority = 100;
-    numDevices = 4;
-    swapDevices = 4;
-  };
+--------
+
+Result of `nixpkgs-review pr 127996` at 92f9f2fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+- vscodium
+- vscodium-fhs
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `writeShellScriptBin`.
+Near pkgs/applications/editors/vscode/generic.nix:5:3:
 ```
-generated entries
-```
-/dev/zram0 none swap defaults,pri=100
-/dev/zram1 none swap defaults,pri=100
-/dev/zram2 none swap defaults,pri=100
-/dev/zram3 none swap defaults,pri=100
-/swapfile none swap nofail,noatime,pri=0,discard=once
+  |
+5 | , writeShellScriptBin
+  |   ^
 ```
