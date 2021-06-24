@@ -1,22 +1,21 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dota 2 no longer works on NixOS after nemestice update
-Date: Thu, 24 Jun 2021 16:34:34 +0000
-Message-ID: <128021.c867787322@nixpkgs.nixlore.dev>
-In-Reply-To: <128021@nixpkgs.nixlore.dev>
-References: <128021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: support konnected component
+Date: Thu, 24 Jun 2021 16:35:20 +0000
+Message-ID: <128008.c867787801@nixpkgs.nixlore.dev>
+In-Reply-To: <128008@nixpkgs.nixlore.dev>
+References: <128008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128021#issuecomment-867787322
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128008#issuecomment-867787801
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comments on the linked issue (https://github.com/ValveSoftware/Dota-2/issues/1950) are unrelated to the actual issue of the original author I think. Regardless dota 2 is complaining about not finding libcairo on nixos as well (from my logs above):
-```
-RecordSteamInterfaceCreation (PID 654678): SteamInput001 / 
- failed to dlopen "/mnt/henning/SteamLibrary/steamapps/common/dota 2 beta/game/bin/linuxsteamrt64/libcairo.so" error=/mnt/henning/SteamLibrary/steamapps/common/dota 2 beta/game/bin/linuxsteamrt64/libcairo.so: cannot open shared object file: No such file or directory
-```
+Result of `nixpkgs-review pr 128008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I tried steam from #126435 which didn't resolve the issue.
-On vulkan I got a ton of fossilize warnings, but on opengl nothing changed.
+  3 packages built:
+
+- home-assistant
+- python38Packages.konnected
+- python39Packages.konnected
