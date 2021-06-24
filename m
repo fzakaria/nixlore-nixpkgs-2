@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nettigo-air-monitor: 0.2.6 -> 1.0.0
-Date: Thu, 24 Jun 2021 11:03:22 +0000
-Message-ID: <127995.c867545102@nixpkgs.nixlore.dev>
-In-Reply-To: <127995@nixpkgs.nixlore.dev>
-References: <127995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] linux_xanmod: 5.12.12 -> 5.12.13
+Date: Thu, 24 Jun 2021 11:03:27 +0000
+Message-ID: <128006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127995#issuecomment-867545102
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128006
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+# Description
+Backport of #127977 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128006
+base-commit: 0b8b127125e5271f5c8636680b6fe274844aaa9d
