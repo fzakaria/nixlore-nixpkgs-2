@@ -1,15 +1,27 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "rastertail" <rastertail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-desktop crashes on startup
-Date: Wed, 23 Jun 2021 22:15:06 +0000
-Message-ID: <127324.c867195860@nixpkgs.nixlore.dev>
-In-Reply-To: <127324@nixpkgs.nixlore.dev>
-References: <127324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blender: Switch to OpenColorIO 2.x
+Date: Thu, 24 Jun 2021 00:45:56 +0000
+Message-ID: <127522.rc657549009@nixpkgs.nixlore.dev>
+In-Reply-To: <127522.rc654890522@nixpkgs.nixlore.dev>
+References: <127522@nixpkgs.nixlore.dev> <127522.rc654890522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127324#issuecomment-867195860
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522#discussion_r657549009
+X-GitHub-Login: rastertail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you try if (backing up and) deleting the folders mentioned in #121594 solves the segfaults for you?
+> diff --git a/pkgs/development/libraries/pystring/default.nix b/pkgs/development/libraries/pystring/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    repo = "pystring";
+> +    rev = "v${version}";
+> +    sha256 = "1w31pjiyshqgk6zd6m3ab3xfgb0ribi77r6fwrry2aw8w1adjknf";
+> +  };
+> +
+> +  nativeBuildInputs = [ libtool ];
+> +
+> +  patches = [ ./makefile.patch ];
+
+Replaced this patch with a `fetchpatch`ed pull request on the upstream repo that adds a CMake build.
