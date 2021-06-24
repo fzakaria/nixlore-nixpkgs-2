@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "folke" <folke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2021-06-07 -> 2021-06-21 and fix the extension
-Date: Thu, 24 Jun 2021 12:07:20 +0000
-Message-ID: <127708.merged.1624536440@nixpkgs.nixlore.dev>
-In-Reply-To: <127708@nixpkgs.nixlore.dev>
-References: <127708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: fix build on darwin
+Date: Thu, 24 Jun 2021 12:11:17 +0000
+Message-ID: <127825.c867586955@nixpkgs.nixlore.dev>
+In-Reply-To: <127825@nixpkgs.nixlore.dev>
+References: <127825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127708
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127825#issuecomment-867586955
+X-GitHub-Login: folke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7dcd066b85db94ff23580e393cc047b32902852.
+@lheckemann awesome, didnt know that :)
