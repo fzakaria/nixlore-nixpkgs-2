@@ -1,31 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] dovecot: add patches for CVE-2021-29157 & CVE-2021-33515
-Date: Thu, 24 Jun 2021 14:15:30 +0000
-Message-ID: <127943.c867672743@nixpkgs.nixlore.dev>
-In-Reply-To: <127943@nixpkgs.nixlore.dev>
-References: <127943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_idris2:_0.3.0_=E2=86=92_0.4.0?=
+Date: Thu, 24 Jun 2021 14:57:30 +0000
+Message-ID: <127948.rc658025954@nixpkgs.nixlore.dev>
+In-Reply-To: <127948.rc657806807@nixpkgs.nixlore.dev>
+References: <127948@nixpkgs.nixlore.dev> <127948.rc657806807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127943#issuecomment-867672743
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127948#discussion_r658025954
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127943` at e750ba36 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
+> @@ -1,22 +1,29 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "0sa2lpb7n6xqfknwld9rzm4bnb6qcd0ja1n63cnc5v8wdzr8q7kh";
+> +    sha256 = "105jybjf5s0k6003qzfxchzsfcpsxip180bh3mdmi74d464d0h8g";
+>    };
+>  
+>    strictDeps = true;
+>    nativeBuildInputs = [ makeWrapper clang chez ];
+> -  buildInputs = [ chez ];
 
-  3 packages built successfully:
-
-- dovecot
-- dovecot_fts_xapian
-- dovecot_pigeonhole
-
---------
-
-Result of `nixpkgs-review pr 127943` at e750ba36 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- dovecot
-- dovecot_fts_xapian
-- dovecot_pigeonhole
+Changed to `propagatedNativeBuildInputs`
