@@ -1,33 +1,69 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support keenetic_ndms2 component
-Date: Thu, 24 Jun 2021 09:20:03 +0000
-Message-ID: <127999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.ndms2-client: init at 0.1.1
+Date: Thu, 24 Jun 2021 09:20:04 +0000
+Message-ID: <127999.patch.36691620aaf3@nixpkgs.nixlore.dev>
+In-Reply-To: <127999@nixpkgs.nixlore.dev>
+References: <127999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127999/commits/36691620aaf32868b278d7826c05d00caa3fc287
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127999
-base-commit: a01a7717403b053d5f6604525c7b2294e1002c4f
+ .../python-modules/ndms2-client/default.nix   | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ndms2-client/default.nix
+
+diff --git a/pkgs/development/python-modules/ndms2-client/default.nix b/pkgs/development/python-modules/ndms2-client/default.nix
+new file mode 100644
+index 000000000000..d29946a5685f
+--- /dev/null
++++ b/pkgs/development/python-modules/ndms2-client/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "ndms2-client";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "foxel";
++    repo = "python_ndms2_client";
++    rev = version;
++    sha256 = "1sc39d10hm1y8xf3gdqzq1akrx94k590l106242j9bvfqyr8lrk9";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "ndms2_client" ];
++
++  meta = with lib; {
++    description = "Keenetic NDMS 2.x and 3.x client";
++    homepage = "https://github.com/foxel/python_ndms2_client";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4479410af61e..0401b6a743d0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4676,6 +4676,8 @@ in {
+ 
+   ndjson = callPackage ../development/python-modules/ndjson { };
+ 
++  ndms2-client = callPackage ../development/python-modules/ndms2-client { };
++
+   ndspy = callPackage ../development/python-modules/ndspy { };
+ 
+   ndtypes = callPackage ../development/python-modules/ndtypes { };
