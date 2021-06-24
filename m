@@ -1,15 +1,15 @@
-From: "codygman" <codygman@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixops-1.7: no longer builds on master and 21.05
-Date: Thu, 24 Jun 2021 17:49:46 +0000
-Message-ID: <127423.c867834112@nixpkgs.nixlore.dev>
-In-Reply-To: <127423@nixpkgs.nixlore.dev>
-References: <127423@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-desktop crashes on startup
+Date: Thu, 24 Jun 2021 22:19:55 +0000
+Message-ID: <127324.c867990804@nixpkgs.nixlore.dev>
+In-Reply-To: <127324@nixpkgs.nixlore.dev>
+References: <127324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127423#issuecomment-867834112
-X-GitHub-Login: codygman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127324#issuecomment-867990804
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also just now broke my update, luckily I can do without nixops for a bit. Or maybe since this isn't the first time its dependency chain broke that justifies me moving to deploy-rs :mag:
+Today I finally switched to NixOS 21.05 myself, and also experienced a segfault when starting `nextcloud`. However, `rm -rf ~/.cache/Nextcloud` fixed it for me.
