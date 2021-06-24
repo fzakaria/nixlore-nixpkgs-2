@@ -1,15 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellarium: 0.21.0 -> 0.21.1
-Date: Thu, 24 Jun 2021 21:29:01 +0000
-Message-ID: <128025.c867963922@nixpkgs.nixlore.dev>
-In-Reply-To: <128025@nixpkgs.nixlore.dev>
-References: <128025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 14.0.0 -> 14.0.1
+Date: Thu, 24 Jun 2021 21:32:19 +0000
+Message-ID: <128046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128025#issuecomment-867963922
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128046
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #128045 for `release-21.05`.
+###### Motivation for this change
+
+https://gitlab.com/gitlab-org/gitlab-runner/blob/v14.0.1/CHANGELOG.md
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/cc @bachp @zimbatm @globin @dlouzan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128046
+base-commit: e7812f46fecf91d2107aac2dc942a98fcbdb0ebf
