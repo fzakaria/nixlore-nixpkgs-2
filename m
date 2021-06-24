@@ -1,17 +1,24 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_idris2:_0.3.0_=E2=86=92_0.4.0?=
-Date: Thu, 24 Jun 2021 18:11:29 +0000
-Message-ID: <127948.r692079904@nixpkgs.nixlore.dev>
-In-Reply-To: <127948@nixpkgs.nixlore.dev>
-References: <127948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-kernel: Enable BTF
+Date: Thu, 24 Jun 2021 18:14:55 +0000
+Message-ID: <127922.rc658178474@nixpkgs.nixlore.dev>
+In-Reply-To: <127922.rc657871950@nixpkgs.nixlore.dev>
+References: <127922@nixpkgs.nixlore.dev> <127922.rc657871950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127948#pullrequestreview-692079904
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127922#discussion_r658178474
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -35,7 +35,9 @@ let
+>    options = {
+>  
+>      debug = {
+> -      DEBUG_INFO                = if (features.debug or false) then yes else no;
+> +      # Necessary for BTF
+> +      DEBUG_INFO                = yes;
 
-lgtm, thanks!
+Did it slightly differently because I couldn't get it to work with `if`s.
