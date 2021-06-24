@@ -1,19 +1,27 @@
-From: "andyrichardson" <andyrichardson@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use `uuid` attribute on gnome extensions
-Date: Thu, 24 Jun 2021 14:42:32 +0000
-Message-ID: <126921.c867693050@nixpkgs.nixlore.dev>
-In-Reply-To: <126921@nixpkgs.nixlore.dev>
-References: <126921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.dose3: init 6.1
+Date: Thu, 24 Jun 2021 17:00:11 +0000
+Message-ID: <126721.rc658127765@nixpkgs.nixlore.dev>
+In-Reply-To: <126721.patch.aef22d773511@nixpkgs.nixlore.dev>
+References: <126721@nixpkgs.nixlore.dev> <126721.patch.aef22d773511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126921#issuecomment-867693050
-X-GitHub-Login: andyrichardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126721#discussion_r658127765
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a hill to die on but if we use `extensionUuid`, shouldn't we also then do the following:
+> diff --git a/pkgs/development/ocaml-modules/dose3/default.nix b/pkgs/development/ocaml-modules/dose3/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    sha256 = "sha256-RFChY7VH2pVD4u5U1qng46h9aAv8I/3yXVaNmFDmKFI=";
+> +  };
+> +
+> +  minimalOCamlVersion = "4.03";
+> +  useDune2 = true;
+> +
+> +  buildInputs = [
+> +    ounit
 
- - `version` -> `packageVersion`
- - `buildPhase` -> `packageBuildPhase`
- - etc
+This is not needed.
