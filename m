@@ -1,34 +1,38 @@
-From: "musfay" <musfay@users.noreply.github.com>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <musfay@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matcha-gtk-theme: 2021-06-02 -> 2021-06-24
-Date: Thu, 24 Jun 2021 18:30:49 +0000
-Message-ID: <128034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matcha-gtk-theme: 2021-06-02 -> 2021-06-24
+Date: Thu, 24 Jun 2021 18:30:50 +0000
+Message-ID: <128034.patch.bda5f6593118@nixpkgs.nixlore.dev>
+In-Reply-To: <128034@nixpkgs.nixlore.dev>
+References: <128034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128034/commits/bda5f659311868ce8eef5684a2988cae2f975bfb
 X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updated to latest version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128034
-base-commit: 0c172396392c4602630271594b00d3ba01b33fce
+ pkgs/data/themes/matcha/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
+index d060e20267e8..a3d473045e97 100644
+--- a/pkgs/data/themes/matcha/default.nix
++++ b/pkgs/data/themes/matcha/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "matcha-gtk-theme";
+-  version = "2021-06-02";
++  version = "2021-06-24";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    sha256 = "0wx0dgfl71wx02nrmf794xn28cvjx81vcmbnzwyyzwcbb9pacdpp";
++    sha256 = "sha256-YEa84y7ZhLqmN0kNSJR2/Txm5pZvSwuqnmckL4XnyjM=";
+   };
+ 
+   buildInputs = [ gdk-pixbuf librsvg ];
