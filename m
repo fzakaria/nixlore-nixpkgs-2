@@ -1,17 +1,25 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shared-mime-info: 1.13.1 -> 2.1
-Date: Wed, 23 Jun 2021 21:37:01 +0000
-Message-ID: <126050.c867178543@nixpkgs.nixlore.dev>
-In-Reply-To: <126050@nixpkgs.nixlore.dev>
-References: <126050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libX11: 1.7.1 -> 1.7.2
+Date: Thu, 24 Jun 2021 06:42:23 +0000
+Message-ID: <125997.c867383164@nixpkgs.nixlore.dev>
+In-Reply-To: <125997@nixpkgs.nixlore.dev>
+References: <125997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126050#issuecomment-867178543
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125997#issuecomment-867383164
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made a PR upstream: https://gitlab.freedesktop.org/xdg/shared-mime-info/-/merge_requests/136, hope that gets accepted and then it should be good again :+1:.
+Backport failed for `staging-21.05`, because it was unable to cherry-pick the commit(s).
 
-Seems that it was a relatively easy fix.
+Please cherry-pick the changes locally:
+```bash
+git fetch origin staging-21.05
+git worktree add -d .worktree/backport-125997-to-staging-21.05 origin/staging-21.05
+cd .worktree/backport-125997-to-staging-21.05
+git checkout -b backport-125997-to-staging-21.05
+ancref=$(git merge-base 188793cae0c1758f1b2f5979625aa0860023feee e46a6ab222e5073df1cb6497a60e3aa7a613feba)
+git cherry-pick -x $ancref..e46a6ab222e5073df1cb6497a60e3aa7a613feba
+```
