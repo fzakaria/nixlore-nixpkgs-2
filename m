@@ -1,54 +1,34 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.libX11: 1.7.0 -> 1.7.1
-Date: Thu, 24 Jun 2021 06:37:58 +0000
-Message-ID: <127987.patch.64946bc3c25b@nixpkgs.nixlore.dev>
-In-Reply-To: <127987@nixpkgs.nixlore.dev>
-References: <127987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hstspreload: 2021.5.31 -> 2021.6.21
+Date: Thu, 24 Jun 2021 06:39:47 +0000
+Message-ID: <127988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127987/commits/64946bc3c25b3db27fc6c5664c068eff168e7dc8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127988
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2021-May/003089.html
-https://lists.x.org/archives/xorg-announce/2021-May/003088.html
-(cherry picked from commit fa8d1b336de1603a8babb713fdbe57f8413df617)
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2021.6.21
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 441d8834e086..706e292732b0 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -703,11 +703,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
- 
-   libX11 = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, libxcb, xtrans }: stdenv.mkDerivation {
--    name = "libX11-1.7.0";
-+    name = "libX11-1.7.1";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/lib/libX11-1.7.0.tar.bz2";
--      sha256 = "0m6bfwllr3pq2c00l51y62yiq15kphc8dw69zf67qhwmclxzkj1n";
-+      url = "mirror://xorg/individual/lib/libX11-1.7.1.tar.bz2";
-+      sha256 = "0isxad59hvdwggbxqqjjjg3zmih9xiq4d9mdsnqbyb2nmbg46kp6";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkg-config ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 093aba26f639..139dd60eb3f2 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -175,7 +175,7 @@ mirror://xorg/individual/lib/libICE-1.0.10.tar.bz2
- mirror://xorg/individual/lib/libpciaccess-0.16.tar.bz2
- mirror://xorg/individual/lib/libSM-1.2.3.tar.bz2
- mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
--mirror://xorg/individual/lib/libX11-1.7.0.tar.bz2
-+mirror://xorg/individual/lib/libX11-1.7.1.tar.bz2
- mirror://xorg/individual/lib/libXau-1.0.9.tar.bz2
- mirror://xorg/individual/lib/libXaw-1.0.14.tar.bz2
- mirror://xorg/individual/lib/libXaw3d-1.6.3.tar.bz2
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127988
+base-commit: 955df801e838248711ff44c1a5e7b06e5e2836fd
