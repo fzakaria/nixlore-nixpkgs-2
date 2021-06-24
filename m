@@ -1,117 +1,64 @@
 From: "Tomas Antonio Lopez" <entropy.overseer@entropic.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] protege-distribution: rewrite patching mechanism
-Date: Thu, 24 Jun 2021 16:59:03 +0000
-Message-ID: <128027.patch.c6b756d7deb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] protege-distribution: auto-generate all icon sizes for theme hicolor
+Date: Thu, 24 Jun 2021 16:59:04 +0000
+Message-ID: <128027.patch.810f43cd154b@nixpkgs.nixlore.dev>
 In-Reply-To: <128027@nixpkgs.nixlore.dev>
 References: <128027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128027/commits/c6b756d7deb868c0cb01b1c599039772e03d5801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128027/commits/810f43cd154b076b1617e410b93525ec9c53e6f1
 X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of the launcher script and configuration were patched via sed
-commands; make the process clearer by using unified-style patches.
+Previous iteration simply copied the upstream 128x128 .ico into the
+icon search path; use icoFileToHiColorTheme to produce the complete
+tree, instead.
 ---
- .../web/protege-distribution/default.nix      | 24 ++++++++--------
- .../disable-console-log.patch                 | 28 +++++++++++++++++++
- .../protege-distribution/static-path.patch    | 16 +++++++++++
- 3 files changed, 55 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/development/web/protege-distribution/disable-console-log.patch
- create mode 100644 pkgs/development/web/protege-distribution/static-path.patch
+ .../web/protege-distribution/default.nix           | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/web/protege-distribution/default.nix b/pkgs/development/web/protege-distribution/default.nix
-index 49d28cb17ee8..d614c815588d 100644
+index d614c815588d..8f2a570fd80a 100644
 --- a/pkgs/development/web/protege-distribution/default.nix
 +++ b/pkgs/development/web/protege-distribution/default.nix
-@@ -11,21 +11,19 @@ stdenv.mkDerivation rec {
+@@ -1,4 +1,8 @@
+-{ lib, stdenv, fetchurl, unzip, jre8, copyDesktopItems, makeDesktopItem }:
++{ lib, stdenv, fetchurl, unzip, jre8
++, copyDesktopItems
++, makeDesktopItem
++, iconConvTools
++}:
  
-   nativeBuildInputs = [ unzip copyDesktopItems ];
+ stdenv.mkDerivation rec {
+   pname = "protege-distribution";
+@@ -9,7 +13,7 @@ stdenv.mkDerivation rec {
+     sha256 = "092x22wyisdnhccx817mqq15sxqdfc7iz4whr4mbvzrd9di6ipjq";
+   };
  
--  postPatch = ''
--    # Delete all those commands meant to change directory to the source directory
--    sed -i -e '3,9d' run.sh
--
--    # Change directory to where the application is stored to avoid heavy patching
--    # of searchpaths
--    sed -i -e "2a\
--    cd $out/protege" run.sh
-+  patches = [
-+    # Replace logic for searching the install directory with a static cd into $out
-+    ./static-path.patch
-+    # Disable console logging, maintaining only file-based logging
-+    ./disable-console-log.patch
-+  ];
+-  nativeBuildInputs = [ unzip copyDesktopItems ];
++  nativeBuildInputs = [ unzip copyDesktopItems iconConvTools ];
  
--    # Set the correct Java executable (Protege is a JRE 8 application)
-+  postPatch = ''
-+    # Resolve @out@ (introduced by "static-path.patch") to $out, and set the
-+    # correct Java executable (Protege is a JRE 8 application)
-     substituteInPlace run.sh \
--      --replace "java -X" "exec ${jre8.outPath}/bin/java -X" \
--
--    # Silence console logs, since these are not shown in graphical environments
--    sed -i -e '4,8d;21d' conf/logback.xml
-+      --subst-var-by out $out \
-+      --replace "java -X" "exec ${jre8.outPath}/bin/java -X"
-   '';
+   patches = [
+     # Replace logic for searching the install directory with a static cd into $out
+@@ -40,8 +44,8 @@ stdenv.mkDerivation rec {
+     # Move launch script into /bin, giving it a recognizable name
+     install -D run.sh $out/bin/run-protege
  
-   dontConfigure = true;
-diff --git a/pkgs/development/web/protege-distribution/disable-console-log.patch b/pkgs/development/web/protege-distribution/disable-console-log.patch
-new file mode 100644
-index 000000000000..edd6277ffa3a
---- /dev/null
-+++ b/pkgs/development/web/protege-distribution/disable-console-log.patch
-@@ -0,0 +1,28 @@
-+--- a/conf/logback.xml	2021-06-25 00:49:10.446416341 +0900
-++++ b/conf/logback.xml	2021-06-25 00:50:32.889120465 +0900
-+@@ -1,13 +1,6 @@
-+ <?xml version="1.0" encoding="UTF-8"?>
-+ <configuration scan="true" scanPeriod="10 seconds">
-+ 
-+-    <appender name="stdout" class="ch.qos.logback.core.ConsoleAppender">
-+-        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
-+-            <Pattern>%highlight(%msg) %n</Pattern>
-+-        </encoder>
-+-    </appender>
-+-
-+-
-+     <appender name="files" class="ch.qos.logback.core.FileAppender">
-+         <file>${user.home}/.Protege/logs/protege.log</file>
-+         <append>true</append>
-+@@ -18,9 +11,8 @@
-+ 
-+ 
-+     <root level="info">
-+-        <appender-ref ref="stdout" />
-+         <appender-ref ref="files"/>
-+     </root>
-+ 
-+ 
-+-</configuration>
-+\ No newline at end of file
-++</configuration>
-diff --git a/pkgs/development/web/protege-distribution/static-path.patch b/pkgs/development/web/protege-distribution/static-path.patch
-new file mode 100644
-index 000000000000..66762f70ca9f
---- /dev/null
-+++ b/pkgs/development/web/protege-distribution/static-path.patch
-@@ -0,0 +1,16 @@
-+--- a/run.sh	2021-06-24 22:30:20.764897745 +0900
-++++ b/run.sh	2021-06-24 22:29:47.211210142 +0900
-+@@ -1,12 +1,6 @@
-+ #!/usr/bin/env bash
-+ 
-+-SOURCE="${BASH_SOURCE[0]}"
-+-while [ -h "$SOURCE" ]; do # resolve $SOURCE until the file is no longer a symlink
-+-  DIR="$( cd -P "$( dirname "$SOURCE" )" && pwd )"
-+-  SOURCE="$(readlink "$SOURCE")"
-+-  [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE" # if $SOURCE was a relative symlink, we need to resolve it relative to the path where the symlink file was located
-+-done
-+-cd "$( cd -P "$( dirname "$SOURCE" )" && pwd )"
-++cd @out@/protege
-+ 
-+ java -Xmx500M -Xms200M \
-+      -Xss16M \
+-    # Copy icon to where it can be found
+-    install -D app/Protege.ico $out/share/icons/hicolor/128x128/apps/protege.ico
++    # Generate and copy icons to where they can be found
++    icoFileToHiColorTheme app/Protege.ico protege $out
+ 
+     # Move everything else under protege/
+     mkdir $out/protege
+@@ -54,7 +58,7 @@ stdenv.mkDerivation rec {
+     (makeDesktopItem {
+       name = "Protege";
+       desktopName = "Protege Desktop";
+-      icon = "protege.ico";
++      icon = "protege";
+       comment = "OWL2 ontology editor";
+       exec = "run-protege";
+     })
