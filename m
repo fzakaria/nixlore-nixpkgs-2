@@ -1,38 +1,65 @@
-From: "ahldr" <ahldr@users.noreply.github.com>
+From: "Alex Eyre" <A.Eyre@sms.ed.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scli: pass python dependencies directly
-Date: Thu, 24 Jun 2021 09:46:06 +0000
-Message-ID: <128000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scli: pass python dependencies directly
+Date: Thu, 24 Jun 2021 09:46:07 +0000
+Message-ID: <128000.patch.10ced8afebd1@nixpkgs.nixlore.dev>
+In-Reply-To: <128000@nixpkgs.nixlore.dev>
+References: <128000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128000/commits/10ced8afebd1a99342775f9a58ea98f3c00f5084
 X-GitHub-Login: ahldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is the pattern recommended by @jonringer when I added the package, was changed by @dotlambda in a recent update PR and I think it should stay in line with Jon's recommendations.
-
-See:
-- https://github.com/NixOS/nixpkgs/pull/127797
-- https://github.com/NixOS/nixpkgs/pull/122315
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- avoid using with python3.pkgs
+- change all-packages.nix line to reflect this
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128000
-base-commit: df8a6d00204138a469e772300d31455b896d2cdd
+ pkgs/applications/misc/scli/default.nix | 9 ++++++---
+ pkgs/top-level/all-packages.nix         | 2 +-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/scli/default.nix b/pkgs/applications/misc/scli/default.nix
+index 9694e9b69187..c12ddff05b03 100644
+--- a/pkgs/applications/misc/scli/default.nix
++++ b/pkgs/applications/misc/scli/default.nix
+@@ -1,12 +1,15 @@
+ { lib
+-, python3
++, pyqrcode
++, urwid
++, urwid-readline
+ , fetchFromGitHub
+ , dbus
+ , signal-cli
+ , xclip
++, buildPythonApplication
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++buildPythonApplication rec {
+   pname = "scli";
+   version = "0.6.3";
+ 
+@@ -17,7 +20,7 @@ python3.pkgs.buildPythonApplication rec {
+     sha256 = "sha256-QGVBJKTBo2RckGwW1deM2toRPT73PYDLvr7YVepkQvg=";
+   };
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  propagatedBuildInputs = [
+     pyqrcode
+     urwid
+     urwid-readline
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dfab369f6a33..c2858410432d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26610,7 +26610,7 @@ in
+ 
+   scite = callPackage ../applications/editors/scite { };
+ 
+-  scli = callPackage ../applications/misc/scli { };
++  scli = with python3Packages; callPackage ../applications/misc/scli { };
+ 
+   scribus = callPackage ../applications/office/scribus {
+     inherit (gnome2) libart_lgpl;
