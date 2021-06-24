@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 13.12.4 -> 14.0.1
-Date: Thu, 24 Jun 2021 20:23:16 +0000
-Message-ID: <127824.rc658257009@nixpkgs.nixlore.dev>
-In-Reply-To: <127824@nixpkgs.nixlore.dev>
-References: <127824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlroots: 0.13.0 -> 0.14.0
+Date: Thu, 24 Jun 2021 20:32:24 +0000
+Message-ID: <127897.merged.1624566744@nixpkgs.nixlore.dev>
+In-Reply-To: <127897@nixpkgs.nixlore.dev>
+References: <127897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127824#discussion_r658257009
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127897
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-> @@ -63,6 +63,8 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
->            jwsFile = pkgs.runCommand "oidcKeyBase" {} "${pkgs.openssl}/bin/openssl genrsa 2048 > $out";
->          };
->        };
-> +
-> +      services.postgresql.package = pkgs.postgresql_13;
-
-Why is `postgresql` not pointing to the latest version?
+Merged into master as 6af46515621d46e8aff5ead4b01f24f44fc102d7.
