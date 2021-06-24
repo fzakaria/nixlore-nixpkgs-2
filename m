@@ -1,27 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "shpinog" <shpinog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nanovna-saver: init at 0.3.7
-Date: Wed, 23 Jun 2021 14:20:47 +0000
-Message-ID: <101244.rc657151390@nixpkgs.nixlore.dev>
-In-Reply-To: <101244.rc656621556@nixpkgs.nixlore.dev>
-References: <101244@nixpkgs.nixlore.dev> <101244.rc656621556@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Edge Dev
+Date: Thu, 24 Jun 2021 22:23:58 +0000
+Message-ID: <101223.c867992575@nixpkgs.nixlore.dev>
+In-Reply-To: <101223@nixpkgs.nixlore.dev>
+References: <101223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101244#discussion_r657151390
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101223#issuecomment-867992575
+X-GitHub-Login: shpinog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6389,6 +6389,16 @@ in {
-> [...]
-> +    version = "1.4.1";
-> +    src = oldAttrs.src.override {
-> +      inherit version;
-> +      sha256 = "0ndw7zyxd2dj37775mc75zm4fcyiipnqxclc45mkpxy8lvrvpqfy";
-> +    };
-> +    doCheck = false;
-> +    disabled = !isPy3k;
-> +  });
+> In the latest version `93.0.910.5`, it says missing a shared library `libxshmfence.so.1`.
+> After providing the correspond package `xlibs.libxshmfence`, it crash and here is log:
+> 
+> ```
+> [0613/122436.368641:ERROR:process_memory_range.cc(75)] read out of range
+> fish: Job 1, 'microsoft-edge-dev' terminated by signal SIGTRAP (Trace or breakpoint trap)
+> ```
 
-fixed in https://github.com/NixOS/nixpkgs/pull/127910
+I have been trying to run it for several versions, the result is about the same. It would be great if someone could.
