@@ -1,44 +1,35 @@
-From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
+From: "Vo Anh Duy" <vo@anhduy.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lima: init at 0.4.0
-Date: Thu, 24 Jun 2021 23:55:04 +0000
-Message-ID: <128052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add anhduy
+Date: Thu, 24 Jun 2021 23:55:05 +0000
+Message-ID: <128052.patch.06ad02acd14a@nixpkgs.nixlore.dev>
+In-Reply-To: <128052@nixpkgs.nixlore.dev>
+References: <128052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128052/commits/06ad02acd14a6d7c327bcb2b2001c71b00da98c1
 X-GitHub-Login: voanhduy1512
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add lima
-
-Info from their GitHub page:
-```
-Lima launches Linux virtual machines with automatic file sharing, port forwarding, and containerd.
-Lima can be considered as a some sort of unofficial "macOS subsystem for Linux", or "containerd for Mac".
-Lima is expected to be used on macOS hosts, but can be used on Linux hosts as well.
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I would like to have some feedback on where to put the package. Right now I put it under virtualization but not sure that's the correct place.
-And based on https://github.com/AkihiroSuda/lima/blob/434e230631ea534041834e7d6e92511765d0423e/Makefile#L23, Lima builds both amd64 and arm64 version of guestagent, so I need to run the full command in postBuild, not sure if there are any better way to do it as well.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128052
-base-commit: b5827800426466b930f0129ec6f49f1ca8f12373
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4ac912b23a01..bed2300317d4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -690,6 +690,12 @@
+       fingerprint = "AA4B 8EC3 F971 D350 482E  4E20 0299 AFF9 ECBB 5169";
+     }];
+   };
++  anhduy = {
++    email = "vo@anhduy.io";
++    github = "voanhduy1512";
++    githubId = 1771266;
++    name = "Vo Anh Duy";
++  };
+   ankhers = {
+     email = "me@ankhers.dev";
+     github = "ankhers";
