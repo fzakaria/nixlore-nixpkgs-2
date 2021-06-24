@@ -1,51 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] inkscape-with-extension: make enabling all extensions easier
-Date: Thu, 24 Jun 2021 19:14:32 +0000
-Message-ID: <128037.patch.5efd65b2d94b@nixpkgs.nixlore.dev>
-In-Reply-To: <128037@nixpkgs.nixlore.dev>
-References: <128037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.wallbox: 0.4.5 -> 0.4.6
+Date: Thu, 24 Jun 2021 19:16:02 +0000
+Message-ID: <128038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128037/commits/5efd65b2d94b0ac0cf155e013b6747fa22bc04c3
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128038
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, we needed something like
+###### Motivation for this change
 
-	inkscape-with-extensions.override { inkscapeExtensions = builtins.filter lib.isDerivation (builtins.attrValues inkscape-extensions); }
+###### Things done
 
-Now, we can just do
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-	inkscape-with-extensions.override { inkscapeExtensions = null; }
 ---
- .../applications/graphics/inkscape/with-extensions.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/inkscape/with-extensions.nix b/pkgs/applications/graphics/inkscape/with-extensions.nix
-index c558a6bb0622..14fffadd0360 100644
---- a/pkgs/applications/graphics/inkscape/with-extensions.nix
-+++ b/pkgs/applications/graphics/inkscape/with-extensions.nix
-@@ -2,13 +2,19 @@
- , inkscape
- , symlinkJoin
- , makeWrapper
--, inkscapeExtensions ? []
-+, inkscapeExtensions ? [ ]
-+, inkscape-extensions
- }:
- 
-+let
-+  allExtensions = lib.filter (pkg: lib.isDerivation pkg && !pkg.meta.broken or false) (lib.attrValues inkscape-extensions);
-+  selectedExtensions = if inkscapeExtensions == null then allExtensions else inkscapeExtensions;
-+in
-+
- symlinkJoin {
-   name = "inkscape-with-extensions-${lib.getVersion inkscape}";
- 
--  paths = [ inkscape ] ++ inkscapeExtensions;
-+  paths = [ inkscape ] ++ selectedExtensions;
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/128038
+base-commit: c6a049a3d32293b24c0f894a840872cf67fd7c11
