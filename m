@@ -1,34 +1,24 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-Date: Thu, 24 Jun 2021 04:06:15 +0000
-Message-ID: <127980.patch.82003f428c6c@nixpkgs.nixlore.dev>
-In-Reply-To: <127980@nixpkgs.nixlore.dev>
-References: <127980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.xf86inputlibinput: 1.0.1 -> 1.1.0
+Date: Thu, 24 Jun 2021 04:44:34 +0000
+Message-ID: <127981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127980/commits/82003f428c6c4a6912781545067d5da4bff4881a
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127981
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- .../editors/emacs/elisp-packages/elpa-packages.nix             | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+https://lists.x.org/archives/xorg-announce/2021-June/003094.html
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-index cefed111f4fd..69db13fec19e 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-@@ -32,9 +32,8 @@ self: let
-   };
- 
-   elpaBuild = import ../../../../build-support/emacs/elpa.nix {
--    inherit lib stdenv texinfo writeText;
-+    inherit lib stdenv texinfo writeText gcc;
-     inherit (self) emacs;
--    inherit gcc;
-   };
- 
-   generateElpa = lib.makeOverridable ({
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127981
+base-commit: 65db0350fe3962c41b8604046ec9166976f80793
