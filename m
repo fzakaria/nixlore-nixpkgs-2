@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qmk: 0.0.45 -> 0.0.52
-Date: Thu, 24 Jun 2021 10:55:42 +0000
-Message-ID: <127863.rc657842334@nixpkgs.nixlore.dev>
-In-Reply-To: <127863.patch.253361059a70@nixpkgs.nixlore.dev>
-References: <127863@nixpkgs.nixlore.dev> <127863.patch.253361059a70@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jun 2021 10:56:16 +0000
+Message-ID: <127863.rc657842685@nixpkgs.nixlore.dev>
+In-Reply-To: <127863@nixpkgs.nixlore.dev>
+References: <127863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#discussion_r657842334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#discussion_r657842685
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
-> @@ -3,38 +3,59 @@
+> diff --git a/pkgs/development/python-modules/hid/default.nix b/pkgs/development/python-modules/hid/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> -  ];
-> -
->    nativeBuildInputs = with python3.pkgs; [
-> +    flake8
-> +    nose2
-> +    pep8-naming
->      setuptools-scm
-> +    yapf
+> +    sed -i -e "s|libhidapi|$hidapi/libhidapi|" hid/__init__.py
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "hidapi bindings in ctypes";
+> +    homepage = "https://github.com/apmorton/pyhidapi";
+> +    license = with licenses; [ mit ];
+> +    maintainers = with maintainers; [ ];
 
-Are those checkInputs? We do not need to run linting tests.
+Missing maintainer.
