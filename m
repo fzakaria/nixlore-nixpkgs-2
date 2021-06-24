@@ -1,15 +1,17 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "spagy" <spagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Rewrite raspberrypi-builder.sh based on extlinux
-Date: Mon, 07 Jun 2021 15:14:56 +0000
-Message-ID: <91295.closed.1623078896@nixpkgs.nixlore.dev>
-In-Reply-To: <91295@nixpkgs.nixlore.dev>
-References: <91295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coc-nvim hardcode nodejs path
+Date: Thu, 24 Jun 2021 16:34:49 +0000
+Message-ID: <91447.c867787468@nixpkgs.nixlore.dev>
+In-Reply-To: <91447@nixpkgs.nixlore.dev>
+References: <91447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91295
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91447#issuecomment-867787468
+X-GitHub-Login: spagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@sheeldotme are you still interested in this PR?
+
+if not i'd be happy to make the change's suggested. would the right thing to do be to open another PR with the suggested changes?
