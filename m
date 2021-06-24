@@ -1,51 +1,27 @@
-From: "romatthe" <romatthe@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shells installed via Nix are not included in `/etc/shells`
-Date: Thu, 24 Jun 2021 12:45:20 +0000
-Message-ID: <127924.c867607303@nixpkgs.nixlore.dev>
-In-Reply-To: <127924@nixpkgs.nixlore.dev>
-References: <127924@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_idris2:_0.3.0_=E2=86=92_0.4.0?=
+Date: Thu, 24 Jun 2021 13:07:02 +0000
+Message-ID: <127948.rc657930255@nixpkgs.nixlore.dev>
+In-Reply-To: <127948.rc657806807@nixpkgs.nixlore.dev>
+References: <127948@nixpkgs.nixlore.dev> <127948.rc657806807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127924#issuecomment-867607303
-X-GitHub-Login: romatthe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127948#discussion_r657930255
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I did some quick tests to see when `fish` gets added to `/etc/shells`:
+> diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
+> @@ -1,22 +1,29 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "0sa2lpb7n6xqfknwld9rzm4bnb6qcd0ja1n63cnc5v8wdzr8q7kh";
+> +    sha256 = "105jybjf5s0k6003qzfxchzsfcpsxip180bh3mdmi74d464d0h8g";
+>    };
+>  
+>    strictDeps = true;
+>    nativeBuildInputs = [ makeWrapper clang chez ];
+> -  buildInputs = [ chez ];
 
-Simply creating a new user like I mentioned above doesn't do it:
-
-```nix
-users.users.romatthe = {
-    description = "Robin Mattheussen";
-    isNormalUser = true;
-    shell = pkgs.fish;
-    extraGroups = [ "wheel" "networkmanager" ];
-};
-```
-
-Adding `fish` to the `systemPackages` is also doesn't do it.
-
-```nix
-environment.systemPackages = with pkgs; [
-    fish
-];
-```
-
-Enabling fish with home-manager also doesn't change `/etc/shells`:
-
-```nix
-# Home-manager
-programs.fish.enable = true;
-```
-
-But either of these through regular NixOS system configuration DOES work.
-
-```nix
-  environment.shells = [ pkgs.fish ];
-  # Or...
-  programs.fish.enable = true;
-```
-
-I'm not entirely sure what to make of that. While my problem would have been fixed by not using home-manager, I do think it's still a bit confusing that simply setting `pkgs.fish` as your shell in the declarative user creation isn't enough to make it work properly.
+I did test it and buildInputs is not a runtime dependency that would be `propagatedBuildInputs`
