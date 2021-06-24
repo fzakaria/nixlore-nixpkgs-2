@@ -1,21 +1,18 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "timsofteng" <timsofteng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3Packages.sip: 5.5.0 -> 6.1.1, pythonPackages.pyqt5: 5.15.2 -> 5.15.4, python3Packages.pyqt-builder: 1.6.0 -> 1.10.1
-Date: Thu, 24 Jun 2021 09:30:02 +0000
-Message-ID: <123378.rc657786156@nixpkgs.nixlore.dev>
-In-Reply-To: <123378.rc657770729@nixpkgs.nixlore.dev>
-References: <123378@nixpkgs.nixlore.dev> <123378.rc657770729@nixpkgs.nixlore.dev>
+Subject: Re: Viber crashes under wayland
+Date: Thu, 24 Jun 2021 19:17:30 +0000
+Message-ID: <123352.c867889979@nixpkgs.nixlore.dev>
+In-Reply-To: <123352@nixpkgs.nixlore.dev>
+References: <123352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378#discussion_r657786156
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123352#issuecomment-867889979
+X-GitHub-Login: timsofteng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qscintilla-qt5/default.nix b/pkgs/development/python-modules/qscintilla-qt5/default.nix
-> @@ -4,12 +4,14 @@
->  , qtbase
->  }:
->  with pythonPackages;
+> QT_QPA_PLATFORM=xcb viber
 
-I do not like it neither, fixed.
+yep. It works!
+Can it this variable be added into package until viber will be fixed?
