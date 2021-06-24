@@ -1,94 +1,50 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: 1.6 -> 1.6.1
-Date: Thu, 24 Jun 2021 21:45:59 +0000
-Message-ID: <128036.c867972329@nixpkgs.nixlore.dev>
-In-Reply-To: <128036@nixpkgs.nixlore.dev>
-References: <128036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cm-rgb: 0.3.4 -> 0.3.6
+Date: Thu, 24 Jun 2021 21:46:29 +0000
+Message-ID: <128010.c867972577@nixpkgs.nixlore.dev>
+In-Reply-To: <128010@nixpkgs.nixlore.dev>
+References: <128010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128036#issuecomment-867972329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128010#issuecomment-867972577
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128036` at 73d7f08b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 128010` at 98182bf0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built successfully:
+  1 package built successfully:
 
-- sway
-- sway-contrib.grimshot
-- sway-contrib.inactive-windows-transparency
-- sway-unwrapped
-- waybar
+- cm-rgb
 
-  3 suggestions:
+  1 suggestion:
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:24:5:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/tools/system/cm-rgb/default.nix:46:0:
 ```
    |
-24 |     ./load-configuration-from-etc.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:26:5:
-```
-   |
-26 |     (substituteAll {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:23:5:
-```
-   |
-23 |     ./sway-config-no-nix-store-references.patch
-   |     ^
+46 |     description = "Control AMD Wraith Prism RGB LEDs";
+   | ^
 ```
 --------
 
-Result of `nixpkgs-review pr 128036` at 73d7f08b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 128010` at 98182bf0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built successfully:
+  1 package built successfully:
 
-- sway
-- sway-contrib.grimshot
-- sway-contrib.inactive-windows-transparency
-- sway-unwrapped
-- waybar
+- cm-rgb
 
-  3 suggestions:
+  1 suggestion:
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:23:5:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/tools/system/cm-rgb/default.nix:46:0:
 ```
    |
-23 |     ./sway-config-no-nix-store-references.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:26:5:
-```
-   |
-26 |     (substituteAll {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:24:5:
-```
-   |
-24 |     ./load-configuration-from-etc.patch
-   |     ^
+46 |     description = "Control AMD Wraith Prism RGB LEDs";
+   | ^
 ```
