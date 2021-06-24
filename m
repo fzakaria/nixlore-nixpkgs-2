@@ -1,17 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-kernel: Enable BTF
-Date: Thu, 24 Jun 2021 07:58:09 +0000
-Message-ID: <127922.c867425616@nixpkgs.nixlore.dev>
-In-Reply-To: <127922@nixpkgs.nixlore.dev>
-References: <127922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] all Jetbrains products: update to latest version
+Date: Thu, 24 Jun 2021 08:17:30 +0000
+Message-ID: <127877.c867438838@nixpkgs.nixlore.dev>
+In-Reply-To: <127877@nixpkgs.nixlore.dev>
+References: <127877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127922#issuecomment-867425616
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127877#issuecomment-867438838
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, don't do that. That way you'd try to merge staging into master and ping pretty much *all* codeowners.
+Result of `nixpkgs-review pr 127877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Just change the base (or target) branch in the GH UI. You only need to rebase if there's a merge conflict between your branch and staging; *after* you changed the target branch that is.
+  5 packages built:
+
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community
+- jetbrains.pycharm-professional
+- jetbrains.ruby-mine
