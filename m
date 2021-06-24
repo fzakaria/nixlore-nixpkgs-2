@@ -1,68 +1,112 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.huisbaasje-client: run tests
-Date: Thu, 24 Jun 2021 21:15:30 +0000
-Message-ID: <128044.patch.d29962ab57b8@nixpkgs.nixlore.dev>
-In-Reply-To: <128044@nixpkgs.nixlore.dev>
-References: <128044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 2.0.4 -> 2.0.5
+Date: Thu, 24 Jun 2021 21:16:21 +0000
+Message-ID: <128004.c867957107@nixpkgs.nixlore.dev>
+In-Reply-To: <128004@nixpkgs.nixlore.dev>
+References: <128004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128044/commits/d29962ab57b8c61ec716ac080b757ed48e0432d3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128004#issuecomment-867957107
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../huisbaasje-client/default.nix             | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 128004` at ec8dbc11 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/huisbaasje-client/default.nix b/pkgs/development/python-modules/huisbaasje-client/default.nix
-index 2ca1768342d4..a8db5e2abc93 100644
---- a/pkgs/development/python-modules/huisbaasje-client/default.nix
-+++ b/pkgs/development/python-modules/huisbaasje-client/default.nix
-@@ -1,33 +1,37 @@
- { lib
- , buildPythonPackage
- , pythonOlder
--, fetchPypi
-+, fetchFromGitHub
- , aiohttp
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "huisbaasje-client";
-   version = "0.1.0";
- 
--  disabled = pythonOlder "3.6"; # requires python version >=3.6
-+  disabled = pythonOlder "3.6";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "6bc02384c37aba01719269b05882572050c80cd9abf98caa38519308e05b7db8";
-+  src = fetchFromGitHub {
-+    owner = "dennisschroer";
-+    repo = "huisbaasje-client";
-+    rev = "v${version}";
-+    sha256 = "113aymffyz1nki3a43j5cyj87qa0762j38qlz0wd5px7diwjxsfl";
-   };
- 
-   propagatedBuildInputs = [
-     aiohttp
-   ];
- 
--  # no tests on PyPI, no tags on GitHub
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "huisbaasje.huisbaasje" ];
- 
-   meta = with lib; {
-     description = "Client for Huisbaasje";
--    homepage = "https://github.com/denniss17/huisbaasje-client";
-+    homepage = "https://github.com/dennisschroer/huisbaasje-client";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ dotlambda ];
-   };
+  8 packages marked as broken and skipped:
+
+- libvirt_5_9_0
+- libvmi
+- linuxPackages_hardkernel_4_14.zfs
+- linuxPackages_hardkernel_4_14.zfsStable
+- linuxPackages_hardkernel_latest.zfs
+- linuxPackages_hardkernel_latest.zfsStable
+- linuxPackages_testing_bcachefs.zfs
+- linuxPackages_testing_bcachefs.zfsStable
+
+  2 packages failed to build:
+
+- linuxPackages_lqx.zfs <https://gist.github.com/08938a672d5afdf896acebc158cb8bb2> (linuxPackages_lqx.zfsStable)
+- linuxPackages_zen.zfs <https://gist.github.com/ba3bd43bd30f7f762aad08953f292a0e> (linuxPackages_zen.zfsStable)
+
+  35 packages skipped due to time constraints:
+
+- bareos
+- ceph (ceph-dev)
+- ceph-client
+- collectd
+- collectd-data
+- docker-machine-kvm
+- docker-machine-kvm2
+- gnome.gnome-boxes
+- haskellPackages.libvirt-hs
+- libceph
+- ...
+
+  11 packages built successfully:
+
+- haskellPackages.libzfs
+- linuxPackages.zfs (linuxPackages.zfsStable ,linuxPackages_5_10.zfs ,linuxPackages_5_10.zfsStable)
+- linuxPackages_4_14.zfs (linuxPackages_4_14.zfsStable)
+- linuxPackages_4_19.zfs (linuxPackages_4_19.zfsStable)
+- linuxPackages_5_12.zfs (linuxPackages_5_12.zfsStable ,linuxPackages_latest.zfs ,linuxPackages_latest.zfsStable)
+- linuxPackages_5_4.zfs (linuxPackages_5_4.zfsStable)
+- linuxPackages_hardened.zfs (linuxPackages_hardened.zfsStable)
+- linuxPackages_latest_hardened.zfs (linuxPackages_latest_hardened.zfsStable)
+- sanoid
+- zfs (zfsStable)
+- zfstools
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 128004` at ec8dbc11 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages marked as broken and skipped:
+
+- libvirt_5_9_0
+- linuxPackages_hardkernel_4_14.zfs
+- linuxPackages_hardkernel_4_14.zfsStable
+- linuxPackages_hardkernel_latest.zfs
+- linuxPackages_hardkernel_latest.zfsStable
+
+  37 packages skipped due to time constraints:
+
+- bareos
+- ceph (ceph-dev)
+- ceph-client
+- collectd
+- collectd-data
+- diffoscope
+- docker-machine-kvm
+- docker-machine-kvm2
+- gnome.gnome-boxes
+- haskellPackages.libvirt-hs
+- ...
+
+  21 packages built successfully:
+
+- easysnap
+- haskellPackages.libzfs
+- linuxPackages.zfs (linuxPackages.zfsStable ,linuxPackages_5_10.zfs ,linuxPackages_5_10.zfsStable)
+- linuxPackages_4_14.zfs (linuxPackages_4_14.zfsStable)
+- linuxPackages_4_19.zfs (linuxPackages_4_19.zfsStable)
+- linuxPackages_4_4.zfs (linuxPackages_4_4.zfsStable)
+- linuxPackages_4_9.zfs (linuxPackages_4_9.zfsStable)
+- linuxPackages_5_12.zfs (linuxPackages_5_12.zfsStable ,linuxPackages_latest.zfs ,linuxPackages_latest.zfsStable)
+- linuxPackages_5_4.zfs (linuxPackages_5_4.zfsStable)
+- linuxPackages_hardened.zfs (linuxPackages_hardened.zfsStable)
+- linuxPackages_latest_hardened.zfs (linuxPackages_latest_hardened.zfsStable)
+- linuxPackages_lqx.zfs (linuxPackages_lqx.zfsStable)
+- linuxPackages_testing_bcachefs.zfs (linuxPackages_testing_bcachefs.zfsStable)
+- linuxPackages_xanmod.zfs (linuxPackages_xanmod.zfsStable)
+- linuxPackages_zen.zfs (linuxPackages_zen.zfsStable)
+- nixopsUnstable
+- partition-manager
+- sanoid
+- virt-top
+- zfs (zfsStable)
+- zfstools
