@@ -1,36 +1,40 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "Filippo Berto" <berto.f@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-21.05] joystickwake: init at 0.2.4
-Date: Thu, 24 Jun 2021 14:51:11 +0000
-Message-ID: <128019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add bertof
+Date: Thu, 24 Jun 2021 14:51:12 +0000
+Message-ID: <128019.patch.c1a1027551c9@nixpkgs.nixlore.dev>
+In-Reply-To: <128019@nixpkgs.nixlore.dev>
+References: <128019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128019/commits/c1a1027551c9e34af55493a7b34c1dd4f485d025
 X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backporting package [joystickwake](https://github.com/foresto/joystickwake) to release 21.05
-
-Original pull request: #127879
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit a05435acd1b9e5604eacd8c841e7cf825b7f4503)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128019
-base-commit: 1301236557e5d266848b5cf650a87820ba40d18d
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index eb42ca53cd2c..c440e5dbdb91 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1186,6 +1186,16 @@
+     github = "benneti";
+     githubId = 11725645;
+   };
++  bertof = {
++    name = "Filippo Berto";
++    email = "berto.f@protonmail.com";
++    github = "bertof";
++    githubId = 9915675;
++    keys = [{
++      longkeyid = "rsa4096/0xFE98AE5EC52B1056";
++      fingerprint = "17C5 1EF9 C0FE 2EB2 FE56  BB53 FE98 AE5E C52B 1056";
++    }];
++  };
+   bennofs = {
+     email = "benno.fuenfstueck@gmail.com";
+     github = "bennofs";
