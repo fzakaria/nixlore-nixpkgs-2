@@ -1,75 +1,33 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.hid: init at 1.0.4
-Date: Thu, 24 Jun 2021 03:23:25 +0000
-Message-ID: <127976.patch.a4fccd0a64f6@nixpkgs.nixlore.dev>
-In-Reply-To: <127976@nixpkgs.nixlore.dev>
-References: <127976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_xanmod: 5.12.12 -> 5.12.13
+Date: Thu, 24 Jun 2021 03:46:17 +0000
+Message-ID: <127977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127976/commits/a4fccd0a64f634ced22712d345dd3eabf3775696
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127977
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hid/default.nix            | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/hid/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/hid/default.nix b/pkgs/development/python-modules/hid/default.nix
-new file mode 100644
-index 000000000000..c45cf3d9a65e
---- /dev/null
-+++ b/pkgs/development/python-modules/hid/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, hidapi
-+, nose
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "hid";
-+  version = "1.0.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-9hsDgvN6M0vIuoYEvIS5SHXuT1lPu6+CssOz6CeIP8E=";
-+  };
-+
-+  propagatedBuildInputs = [ hidapi ];
-+
-+  checkInputs = [ nose ];
-+
-+ postPatch = lib.optionalString stdenv.isLinux ''
-+    hidapi=${hidapi}/lib/
-+    test -d $hidapi || { echo "ERROR: $hidapi doesn't exist, please update/fix this build expression."; exit 1; }
-+    sed -i -e "s|libhidapi|$hidapi/libhidapi|" hid/__init__.py
-+  '';
-+
-+  meta = with lib; {
-+    description = "hidapi bindings in ctypes";
-+    homepage = "https://github.com/apmorton/pyhidapi";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ AndersonTorres ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4479410af61e..26c6d5184143 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3230,6 +3230,10 @@ in {
- 
-   hickle = callPackage ../development/python-modules/hickle { };
- 
-+  hid = callPackage ../development/python-modules/hid {
-+    inherit (pkgs) hidapi;
-+  };
-+
-   hidapi = callPackage ../development/python-modules/hidapi {
-     inherit (pkgs) udev libusb1;
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127977
+base-commit: 65db0350fe3962c41b8604046ec9166976f80793
