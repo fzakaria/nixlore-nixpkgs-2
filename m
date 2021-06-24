@@ -1,21 +1,27 @@
-From: "afontaine" <afontaine@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: 0.0.45 -> 0.0.52
-Date: Thu, 24 Jun 2021 18:53:38 +0000
-Message-ID: <127863.c867876255@nixpkgs.nixlore.dev>
-In-Reply-To: <127863@nixpkgs.nixlore.dev>
-References: <127863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-gtk-theme: init at 2021-06-23
+Date: Thu, 24 Jun 2021 18:56:07 +0000
+Message-ID: <127947.rc658205048@nixpkgs.nixlore.dev>
+In-Reply-To: <127947.rc657755792@nixpkgs.nixlore.dev>
+References: <127947@nixpkgs.nixlore.dev> <127947.rc657755792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#issuecomment-867876255
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127947#discussion_r658205048
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A Nix file inside qmk_firmware upstream source tree? it would be great!
+> diff --git a/pkgs/data/themes/whitesur/default.nix b/pkgs/data/themes/whitesur/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    sha256 = "075fw57mv6zadq4dryn8bg2b3vq8inmisq18s758cv53pprxh9hw";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    glib
+> +    libxml2
+> +    sassc
+> +    sudo
 
-There's already a `shell.nix`! what's one more? :wink:
-
-@bb2020 maybe this would make more sense as a convenient _builder_ as opposed to a package?
-
-Even then, though, how do you envision the workflow? I think that might help find the best path forward.
+I would prefer your suggestion instead of providing sudo here.
