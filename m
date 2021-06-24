@@ -1,27 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: 0.0.45 -> 0.0.52
-Date: Thu, 24 Jun 2021 19:17:03 +0000
-Message-ID: <127863.rc658218002@nixpkgs.nixlore.dev>
-In-Reply-To: <127863.rc657842334@nixpkgs.nixlore.dev>
-References: <127863@nixpkgs.nixlore.dev> <127863.rc657842334@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_idris2:_0.3.0_=E2=86=92_0.4.0?=
+Date: Thu, 24 Jun 2021 19:17:17 +0000
+Message-ID: <127948.r692143580@nixpkgs.nixlore.dev>
+In-Reply-To: <127948@nixpkgs.nixlore.dev>
+References: <127948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#discussion_r658218002
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127948#pullrequestreview-692143580
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
-> @@ -3,38 +3,59 @@
-> [...]
-> -  ];
-> -
->    nativeBuildInputs = with python3.pkgs; [
-> +    flake8
-> +    nose2
-> +    pep8-naming
->      setuptools-scm
-> +    yapf
+Approved.
 
-Nope. They are requirements.
+lgtm
+
+Reviewed-by: wchresta <wchresta@users.noreply.github.com>
