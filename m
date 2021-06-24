@@ -1,27 +1,33 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-branchless: init at 0.3.2
-Date: Thu, 24 Jun 2021 11:27:30 +0000
-Message-ID: <127971.rc657861626@nixpkgs.nixlore.dev>
-In-Reply-To: <127971.rc657828740@nixpkgs.nixlore.dev>
-References: <127971@nixpkgs.nixlore.dev> <127971.rc657828740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.8.7 -> 1.8.8
+Date: Thu, 24 Jun 2021 11:33:18 +0000
+Message-ID: <128009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127971#discussion_r657861626
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128009
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix b/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  # Remove path hardcodes patching if they get fixed upstream, see:
-> +  # https://github.com/arxanas/git-branchless/issues/26
-> +  postPatch = ''
-> +    # Inline test hardcodes `echo` location.
-> +    sed -i -e "s|/bin/echo|${coreutils}/bin/echo|" ./src/commands/wrap.rs
-> +
-> +    # Tests in general hardcode `git` location.
-> +    sed -i -e "s|/usr/bin/git|${git}/bin/git|" ./src/testing.rs
+###### Motivation for this change
 
-Done.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128009
+base-commit: 6965eef223f491cc1d9289ce972d8ab6811a2d28
