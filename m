@@ -1,27 +1,15 @@
-From: "rastertail" <rastertail@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] blender: Switch to OpenColorIO 2.x
-Date: Thu, 24 Jun 2021 00:46:33 +0000
-Message-ID: <127522.rc657549218@nixpkgs.nixlore.dev>
-In-Reply-To: <127522.rc654893001@nixpkgs.nixlore.dev>
-References: <127522@nixpkgs.nixlore.dev> <127522.rc654893001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] plasma5: 5.21.5 -> 5.22
+Date: Thu, 24 Jun 2021 01:06:28 +0000
+Message-ID: <127389.c867256152@nixpkgs.nixlore.dev>
+In-Reply-To: <127389@nixpkgs.nixlore.dev>
+References: <127389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522#discussion_r657549218
-X-GitHub-Login: rastertail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127389#issuecomment-867256152
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
-> @@ -1,47 +1,28 @@
-> [...]
->      rev = "v${version}";
-> -    sha256 = "12srvxca51czpfjl0gabpidj9n84mw78ivxy5w75qhq2mmc798sb";
-> +    sha256 = "194j9jp5c8ws0fryiz936wyinphnpzwpqnzvw9ryx6rbiwrba487";
->    };
->  
-> -  outputs = [ "bin" "out" "dev" ];
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ expat libyamlcpp ilmbase pystring lcms2 python3Packages.pybind11 ];
-
-As there is no way to disable GPU rendering, I added the necessary dependencies for it on Linux and Darwin.
+I think the issue is that plasma has a new package: `ksystemstats`, which replaces `ksysguard` also as dependency of some of the others (e.g. `plasma-systemmonitor`, `plasma-workspace`, etc) to provide resources monitoring integration. I'm trying to build it locally, but there're some weird make errors. So far, `libksysguard`, `libnl` and `lm_sensors` are in its `buildInputs`.
