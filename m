@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] zfs: 2.0.4 -> 2.0.5
-Date: Thu, 24 Jun 2021 23:01:54 +0000
-Message-ID: <128049.r692300393@nixpkgs.nixlore.dev>
-In-Reply-To: <128049@nixpkgs.nixlore.dev>
-References: <128049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: 1.6 -> 1.6.1
+Date: Thu, 24 Jun 2021 23:04:38 +0000
+Message-ID: <128036.merged.1624575878@nixpkgs.nixlore.dev>
+In-Reply-To: <128036@nixpkgs.nixlore.dev>
+References: <128036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128049#pullrequestreview-692300393
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128036
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tests passed
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 6bfa0e75323941035bcdda33e51ade597b08615f.
