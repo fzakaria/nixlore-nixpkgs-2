@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] haskellPackages: update stackage and hackage
-Date: Thu, 24 Jun 2021 21:10:47 +0000
-Message-ID: <127833.c867954143@nixpkgs.nixlore.dev>
-In-Reply-To: <127833@nixpkgs.nixlore.dev>
-References: <127833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edgetpu-compiler: init at 15.0
+Date: Thu, 24 Jun 2021 21:24:31 +0000
+Message-ID: <127909.merged.1624569871@nixpkgs.nixlore.dev>
+In-Reply-To: <127909@nixpkgs.nixlore.dev>
+References: <127909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127833#issuecomment-867954143
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127909
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update looks to boring to me, I will bump Hackage again tomorrow and then merge on the weekend.
+Merged into master as 72e7c27eaf7d46ed0d96aedc5b9f2a66edc4d856.
