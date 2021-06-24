@@ -1,38 +1,37 @@
-From: =?utf-8?q?=E8=9B=87=E5=B4=A9=E4=B9=83=E9=9F=B3?= <jakuzure@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.8.7 -> 1.8.8
-Date: Thu, 24 Jun 2021 11:33:19 +0000
-Message-ID: <128009.patch.3e5b5ef7e629@nixpkgs.nixlore.dev>
-In-Reply-To: <128009@nixpkgs.nixlore.dev>
-References: <128009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cm-rgb: 0.3.4 -> 0.3.6
+Date: Thu, 24 Jun 2021 11:37:40 +0000
+Message-ID: <128010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128009/commits/3e5b5ef7e629e5f48e5777a858f3ee4392084ef2
-X-GitHub-Login: jakuzure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128010
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/gfduszynski/cm-rgb/releases/tag/v0.3.6
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index cc80acd42265..fe7e68566a8d 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.8.7";
-+  version = "1.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    sha256 = "0mw0sizy30slgyd06syd9sqx22dxd08ncqx7srcinj1g7hxylm5z";
-+    sha256 = "00pd4hm8gj200xagc33a73kdbwykwj4nhi596lybji0k231wylz5";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Executing cm-rgb-gui fails but this is also the case for 0.3.4.
+I reviewed all the code changes between the two versions and it looks fine with only one small change to the actual code.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128010
+base-commit: 6965eef223f491cc1d9289ce972d8ab6811a2d28
