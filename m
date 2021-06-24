@@ -1,15 +1,34 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: fix source name
-Date: Thu, 24 Jun 2021 08:47:19 +0000
-Message-ID: <127996.c867458347@nixpkgs.nixlore.dev>
-In-Reply-To: <127996@nixpkgs.nixlore.dev>
-References: <127996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: support juicenet component
+Date: Thu, 24 Jun 2021 09:03:32 +0000
+Message-ID: <127997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127996#issuecomment-867458347
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127997
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127996` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Don't merge before https://github.com/jesserockz/python-juicenet/issues/13 is resolved.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127997
+base-commit: 630de311e4eed9e88e0577041f08a4be60994100
