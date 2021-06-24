@@ -1,47 +1,33 @@
-From: "Benjamin Smith" <polynomial@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update default.nix
-Date: Thu, 24 Jun 2021 21:11:44 +0000
-Message-ID: <128043.patch.bcd9520cb67e@nixpkgs.nixlore.dev>
-In-Reply-To: <128043@nixpkgs.nixlore.dev>
-References: <128043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.huisbaasje-client: run tests
+Date: Thu, 24 Jun 2021 21:15:29 +0000
+Message-ID: <128044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128043/commits/bcd9520cb67eafaa24d5230832bed132912a7ef3
-X-GitHub-Login: polynomial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128044
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/apache-kafka/default.nix | 18 ------------------
- 1 file changed, 18 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-index 415b3cddc257..4fec4390e345 100644
---- a/pkgs/servers/apache-kafka/default.nix
-+++ b/pkgs/servers/apache-kafka/default.nix
-@@ -5,24 +5,6 @@ let
-   jre8 = jdk8_headless;
-   jre11 = jdk11_headless;
-   versionMap = {
--    "2.4" = {
--      kafkaVersion = "2.4.1";
--      scalaVersion = "2.12";
--      sha256 = "0ahsprmpjz026mhbr79187wfdrxcg352iipyfqfrx68q878wnxr1";
--      jre = jre8;
--    };
--    "2.5" = {
--      kafkaVersion = "2.5.1";
--      scalaVersion = "2.12";
--      sha256 = "1wn4iszrm2rvsfyyr515zx79k5m86davjkcwcwpxcgc4k3q0z7lv";
--      jre = jre8;
--    };
--    "2.6" = {
--      kafkaVersion = "2.6.1";
--      scalaVersion = "2.13";
--      sha256 = "1a2kd4r6f8z7qf886nnq9f350sblzzdi230j2hll7x156888573y";
--      jre = jre11;
--    };
-     "2.7" = {
-       kafkaVersion = "2.7.1";
-       scalaVersion = "2.13";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128044
+base-commit: 8c10630b9eeab118e9d44eb78d9a0ad8193a4219
