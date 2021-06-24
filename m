@@ -1,17 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nettigo-air-monitor: 0.2.6 -> 1.0.0
-Date: Thu, 24 Jun 2021 14:06:23 +0000
-Message-ID: <127995.c867665339@nixpkgs.nixlore.dev>
-In-Reply-To: <127995@nixpkgs.nixlore.dev>
-References: <127995@nixpkgs.nixlore.dev>
+Subject: NixOS has inconsistent types for environment variables
+Date: Thu, 24 Jun 2021 14:24:18 +0000
+Message-ID: <128018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127995#issuecomment-867665339
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128018
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Target Home Assistant release: 2021.7.0
+**Describe the bug**
 
-Will require the next Home Assistant release
+Type for environment variables is inconsistent.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+
+In a NixOS config, set `systemd.services.foo.environment.MY_CONFIG = pkgs.hello;`. It works.
+
+In a NixOS config, set `environment.variables.MY_CONFIG = pkgs.hello;`. It says `A definition for option 'environment.variables.MY_CONFIG' is not of type 'string or list of strings'`
+
+**Expected behavior**
+
+Environment variables can be moved between various options without surprises.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128018
