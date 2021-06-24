@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] p4est, p4est-sc: init at current prev3-develop tip
-Date: Thu, 24 Jun 2021 19:33:45 +0000
-Message-ID: <128015.rc658228887@nixpkgs.nixlore.dev>
-In-Reply-To: <128015.r692142750@nixpkgs.nixlore.dev>
-References: <128015@nixpkgs.nixlore.dev> <128015.r692142750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tectonic: 0.6.4 -> 0.7.0
+Date: Thu, 24 Jun 2021 19:34:08 +0000
+Message-ID: <128028.c867899648@nixpkgs.nixlore.dev>
+In-Reply-To: <128028@nixpkgs.nixlore.dev>
+References: <128028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128015#discussion_r658228887
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128028#issuecomment-867899648
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/p4est/default.nix b/pkgs/development/libraries/p4est/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    which
-> +    gnum4
-> +    autoconf
-> +    automake
-> +    libtool
-> +    pkgconf
+> Please follow the contributing guide when creating commits.
 
-```suggestion
-    pkg-config
-```
+I did follow the guide. What exactly did I do wrong?
