@@ -1,21 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shells installed via Nix are not included in `/etc/shells`
-Date: Thu, 24 Jun 2021 15:28:39 +0000
-Message-ID: <127924.c867731987@nixpkgs.nixlore.dev>
-In-Reply-To: <127924@nixpkgs.nixlore.dev>
-References: <127924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmk: 0.0.45 -> 0.0.52
+Date: Thu, 24 Jun 2021 15:30:35 +0000
+Message-ID: <127863.rc658055695@nixpkgs.nixlore.dev>
+In-Reply-To: <127863.rc657842794@nixpkgs.nixlore.dev>
+References: <127863@nixpkgs.nixlore.dev> <127863.rc657842794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127924#issuecomment-867731987
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#discussion_r658055695
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess we should somehow make sure that if we set a shell for an user the corresponding programs.${shell}.enable is true also which seems like a better solution than just adding the package to systemPackages. However, this is probably not easy to solve in a clean fashion.
+> diff --git a/pkgs/development/python-modules/hid/default.nix b/pkgs/development/python-modules/hid/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    sha256 = "sha256-9hsDgvN6M0vIuoYEvIS5SHXuT1lPu6+CssOz6CeIP8E=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ hidapi ];
+> +
+> +  checkInputs = [ nose ];
+> +
+> + postPatch = lib.optionalString stdenv.isLinux ''
 
-It makes sense to me: this is basically how support for special file systems is handled.
+I just tested and the patch seems to work on MacOS as well, so we can probably remove the conditional.
 
-> Reading your reply I did just realize that I do have programs.fish.enable = true; set via home-manager, and not through the regular NixOS system configuration. Would that make any difference?
-
-Yes, the NixOS module does a bunch of things like generating completions for all installed programs, generating a man-db cache for manual completion, sourcing the /etc/set-environment, etc. I don't think home-manager does all of this.
+EDIT: In fact, I was able to compile a default keymap for a `gmmk/pro` on MacOS with this patch and changes to the derivation :bow:
