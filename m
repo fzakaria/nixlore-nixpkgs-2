@@ -1,15 +1,17 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: kotlin-1.4.0: 1 advisory [5.3]
-Date: Thu, 17 Jun 2021 06:11:48 +0000
-Message-ID: <113462.c862957370@nixpkgs.nixlore.dev>
-In-Reply-To: <113462@nixpkgs.nixlore.dev>
-References: <113462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postrunner: init at 1.0.5
+Date: Thu, 24 Jun 2021 19:04:51 +0000
+Message-ID: <113317.c867882902@nixpkgs.nixlore.dev>
+In-Reply-To: <113317@nixpkgs.nixlore.dev>
+References: <113317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113462#issuecomment-862957370
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113317#issuecomment-867882902
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ckauhaus This can be closed now since Kotlin has been updated to 1.5.10
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/howto-run-a-postinstall-check-for-a-ruby-bundlerapp/13780/1
