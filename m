@@ -1,15 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: 3.16.1 -> 3.17.0
-Date: Thu, 24 Jun 2021 17:57:07 +0000
-Message-ID: <128031.c867840385@nixpkgs.nixlore.dev>
-In-Reply-To: <128031@nixpkgs.nixlore.dev>
-References: <128031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.inputstream-adaptive: 2.6.16 -> 2.6.17
+Date: Thu, 24 Jun 2021 17:57:10 +0000
+Message-ID: <127961.c867840427@nixpkgs.nixlore.dev>
+In-Reply-To: <127961@nixpkgs.nixlore.dev>
+References: <127961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128031#issuecomment-867840385
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127961#issuecomment-867840427
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/rebase staging
+Result of `nixpkgs-review pr 127961` at 451b55e9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- kodiPackages.inputstream-adaptive
+- kodiPackages.pvr-iptvsimple
