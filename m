@@ -1,30 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test konnected component
-Date: Thu, 24 Jun 2021 11:15:15 +0000
-Message-ID: <128008.patch.e66619bdf5b3@nixpkgs.nixlore.dev>
-In-Reply-To: <128008@nixpkgs.nixlore.dev>
-References: <128008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: fix source name
+Date: Thu, 24 Jun 2021 11:21:13 +0000
+Message-ID: <127996.rc657857898@nixpkgs.nixlore.dev>
+In-Reply-To: <127996.rc657845810@nixpkgs.nixlore.dev>
+References: <127996@nixpkgs.nixlore.dev> <127996.rc657845810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128008/commits/e66619bdf5b3cd9bff85c107831a179c1317da76
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127996#discussion_r657857898
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+> @@ -34,6 +34,7 @@ in
+>      version = "1.57.1";
+>      pname = "vscodium";
+>  
+> +    sourceExecutableName = "codium";
+>      executableName = "codium";
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 3091358bde5b..342ed53807ef 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -492,6 +492,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "kmtronic"
-     "knx"
-     "kodi"
-+    "konnected"
-     "kulersky"
-     "lastfm"
-     "lcn"
+Not for code-insiders... Maybe add a default value to set this to `executableName`?
