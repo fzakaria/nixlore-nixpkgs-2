@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgetpu-compiler: init at 15.0
-Date: Thu, 24 Jun 2021 10:35:14 +0000
-Message-ID: <127909.rc657829893@nixpkgs.nixlore.dev>
-In-Reply-To: <127909.patch.c98d1b514e85@nixpkgs.nixlore.dev>
-References: <127909@nixpkgs.nixlore.dev> <127909.patch.c98d1b514e85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pyscf: init at 1.7.6
+Date: Thu, 24 Jun 2021 10:38:13 +0000
+Message-ID: <127880.r691599760@nixpkgs.nixlore.dev>
+In-Reply-To: <127880@nixpkgs.nixlore.dev>
+References: <127880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127909#discussion_r657829893
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127880#pullrequestreview-691599760
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/robotics/edgetpu-compiler/default.nix b/pkgs/development/libraries/science/robotics/edgetpu-compiler/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out
-> +    cp -r $PWD/{bin,share} $out
+Approved.
 
-```suggestion
-    cp -r ./{bin,share} $out
-```
+I am OK with having "1.7.6.post1" and fixed rev hash. This prevents auto updating, but using patches instead would have the same problem.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
