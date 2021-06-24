@@ -1,17 +1,32 @@
-From: "afontaine" <afontaine@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: 0.0.45 -> 0.0.52
-Date: Thu, 24 Jun 2021 18:09:13 +0000
-Message-ID: <127863.c867849409@nixpkgs.nixlore.dev>
-In-Reply-To: <127863@nixpkgs.nixlore.dev>
-References: <127863@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_idris2:_0.3.0_=E2=86=92_0.4.0?=
+Date: Thu, 24 Jun 2021 18:11:11 +0000
+Message-ID: <127948.rc658176048@nixpkgs.nixlore.dev>
+In-Reply-To: <127948.patch.c454c6855ee7@nixpkgs.nixlore.dev>
+References: <127948@nixpkgs.nixlore.dev> <127948.patch.c454c6855ee7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#issuecomment-867849409
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127948#discussion_r658176048
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, I don't think it makes sense to have a `qmk_firmware` package.
+> diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
+> @@ -1,22 +1,33 @@
+> [...]
+>    };
+>  
+>    strictDeps = true;
+> -  nativeBuildInputs = [ makeWrapper clang chez ];
+> -  buildInputs = [ chez ];
+> +  nativeBuildInputs = [ makeWrapper clang ]
+> +    ++ lib.optional stdenv.isDarwin [ zsh ];
+> +  propagatedNativeBuildInputs = [ chez racket ];
 
-I think a `build.nix` script within the `qmk_firmware` project _could_ be interesting though 🤔 and that we should add this bumped `qmk_cli` as a `buildInput` for the existing `shell.nix` file.
+```suggestion
+  # We do not add any propagatedNativeBuildInputs because
+  # we do not want the executables idris2 produces to depend on the nix-store.
+  # As such, it is left to the user to guarantee chez and/or racket are available
+  # in the path during execution of programs compiled with idris2.
+```
