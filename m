@@ -1,22 +1,15 @@
-From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The matomo web-analytics service has a constrained url for archiving requests
-Date: Wed, 16 Jun 2021 18:12:03 +0000
-Message-ID: <110547.c862601209@nixpkgs.nixlore.dev>
-In-Reply-To: <110547@nixpkgs.nixlore.dev>
-References: <110547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrcpy: 1.16 -> 1.17
+Date: Thu, 24 Jun 2021 16:45:13 +0000
+Message-ID: <110291.c867793936@nixpkgs.nixlore.dev>
+In-Reply-To: <110291@nixpkgs.nixlore.dev>
+References: <110291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110547#issuecomment-862601209
-X-GitHub-Login: ThibautMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110291#issuecomment-867793936
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed.
-When using nginx, this should probably be:
-```nix
-ExecStart = "${cfg.package}/bin/matomo-console core:archive --url=https://${cfg.nginx.serverName}";
-```
-with maybe some logic for http/https.
-
-cc @florianjacob
+I'd try doing 1.18 myself but am not too familiar with these practices.
