@@ -1,15 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mariadb: 10.5.10 -> 10.5.11, mariadb-connector-c: 3.1.12 -> 3.1.13
-Date: Thu, 24 Jun 2021 06:15:45 +0000
-Message-ID: <127958.c867366846@nixpkgs.nixlore.dev>
-In-Reply-To: <127958@nixpkgs.nixlore.dev>
-References: <127958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] generate-expr-from-tarballs.pl: use nix-shell as script interpreter
+Date: Thu, 24 Jun 2021 06:19:56 +0000
+Message-ID: <127986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127958#issuecomment-867366846
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127986
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably connector-c needs to be moved to the staging branch.
+###### Things done
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127986
+base-commit: 955df801e838248711ff44c1a5e7b06e5e2836fd
