@@ -1,29 +1,19 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How are we supposed to use clang-unwrapped multi-output?
-Date: Thu, 24 Jun 2021 13:27:41 +0000
-Message-ID: <128016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinywl: init at 0.14.0
+Date: Thu, 24 Jun 2021 13:34:01 +0000
+Message-ID: <128011.r691743922@nixpkgs.nixlore.dev>
+In-Reply-To: <128011@nixpkgs.nixlore.dev>
+References: <128011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128016
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128011#pullrequestreview-691743922
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clang uses the path to the ``clang`` executable in order to find the system include files. In nixpkgs 21.05, those include files have been moved into a separate ``lib`` output.
+Diff LGTM, I have only two minor nitpicks if you don't mind.
 
-Unfortunately, Clang uses the final executable path (i.e. after symlinks are resolved) to look for include files. This means that:
-* ``(pkgs.buildEnv { name = "clang"; paths = [ pkgs.llvmPackages_9.clang-unwrapped pkgs.llvmPackages_9.clang-unwrapped.lib ]; })``
-* ``(pkgs.symlinkJoin { name = "clang"; paths = [ pkgs.llvmPackages_9.clang-unwrapped pkgs.llvmPackages_9.clang-unwrapped.lib ]; })``
-both result in compilers that are unable to find the include files.
+And just for the record: Upstream isn't too keen on seeing this packaged: https://github.com/swaywm/wlroots/issues/1827#issuecomment-533924798 (not sure if that has changed).
 
-The only way I could get it to work is with:
-```
-pkgs.runCommand "clang" {} "mkdir $out; cp -r ${pkgs.llvmPackages_9.clang-unwrapped}/* ${pkgs.llvmPackages_9.clang-unwrapped.lib}/* $out";
-```
-...with an obvious disadvantage in terms of disk space usage.
-
-Is there a better option? Was it a good idea to split the ``lib`` output considering this problem?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/128016
+But I do agree that it can be helpful. Maybe, as a compromise, we should use `longDescription` to state that this is not intended for end users and that they shouldn't make any bug reports (especially no feature requests)?
