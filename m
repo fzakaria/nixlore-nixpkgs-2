@@ -1,39 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.nettigo-air-monitor: 0.2.6 -> 1.0.0
-Date: Thu, 24 Jun 2021 08:06:19 +0000
-Message-ID: <127995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dacite: init at 1.6.0
+Date: Thu, 24 Jun 2021 08:06:20 +0000
+Message-ID: <127995.patch.a6c3ac8d6095@nixpkgs.nixlore.dev>
+In-Reply-To: <127995@nixpkgs.nixlore.dev>
+References: <127995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127995/commits/a6c3ac8d60953bf86b6b84cc509ee4bcc6e7d97a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.0.0
-
-Change log: https://github.com/bieniu/nettigo-air-monitor/releases/tag/1.0.0
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/52085
-- Target Home Assistant release: 2021.7.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127995
-base-commit: 3394da877582f60530097d5a39c00ded118ff14d
+ .../python-modules/dacite/default.nix         | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dacite/default.nix
+
+diff --git a/pkgs/development/python-modules/dacite/default.nix b/pkgs/development/python-modules/dacite/default.nix
+new file mode 100644
+index 000000000000..67b1722be51f
+--- /dev/null
++++ b/pkgs/development/python-modules/dacite/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, pythonOlder
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "dacite";
++  version = "1.6.0";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "konradhalas";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0nv2bnj3bq2v08ac4p583cnpjq2d6bv5isycgji5i5wg1y082a3d";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "dacite" ];
++
++  meta = with lib; {
++    description = "Python helper to create data classes from dictionaries";
++    homepage = "https://github.com/konradhalas/dacite";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9c84544ea98b..8ceea575bdf4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1751,6 +1751,8 @@ in {
+ 
+   d2to1 = callPackage ../development/python-modules/d2to1 { };
+ 
++  dacite = callPackage ../development/python-modules/dacite { };
++
+   daemonize = callPackage ../development/python-modules/daemonize { };
+ 
+   daemonocle = callPackage ../development/python-modules/daemonocle { };
