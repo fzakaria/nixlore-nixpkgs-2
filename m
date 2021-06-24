@@ -1,15 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: fix build on darwin
-Date: Thu, 24 Jun 2021 11:53:25 +0000
-Message-ID: <127825.c867576094@nixpkgs.nixlore.dev>
-In-Reply-To: <127825@nixpkgs.nixlore.dev>
-References: <127825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: 2.8.0 -> 2.9.0
+Date: Thu, 24 Jun 2021 11:55:42 +0000
+Message-ID: <127868.r691662362@nixpkgs.nixlore.dev>
+In-Reply-To: <127868@nixpkgs.nixlore.dev>
+References: <127868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127825#issuecomment-867576094
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127868#pullrequestreview-691662362
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://nixpk.gs/pr-tracker.html?pr=127825 for progress of a PR into channels :)
+Approved.
+
+Reviewed-by: cideM <cideM@users.noreply.github.com>
