@@ -1,33 +1,64 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.milc: 1.3.0 -> 1.4.2; python3Packages.hid: init at 1.0.4
-Date: Thu, 24 Jun 2021 03:23:23 +0000
-Message-ID: <127976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.milc: 1.3.0 -> 1.4.2
+Date: Thu, 24 Jun 2021 03:23:24 +0000
+Message-ID: <127976.patch.3f1061c72b68@nixpkgs.nixlore.dev>
+In-Reply-To: <127976@nixpkgs.nixlore.dev>
+References: <127976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127976/commits/3f1061c72b68a71a55593c854b60af80d74b1090
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127976
-base-commit: 53b797c185caacba849b3b922f801b1310865cc3
+ .../python-modules/milc/default.nix           | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/milc/default.nix b/pkgs/development/python-modules/milc/default.nix
+index afdab1194b78..ebf4d1d2d224 100644
+--- a/pkgs/development/python-modules/milc/default.nix
++++ b/pkgs/development/python-modules/milc/default.nix
+@@ -4,29 +4,33 @@
+ , appdirs
+ , argcomplete
+ , colorama
++, halo
+ , nose2
+ , semver
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "milc";
+-  version = "1.3.0";
++  version = "1.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "clueboard";
+     repo = "milc";
+     rev = version;
+-    sha256 = "sha256-koyOBz+pB/vkTHOR1p77ACO11/ULDIBzqsszUUpnE88=";
++    sha256 = "sha256-aX6cTpIN9+9xuEGYHVlM5SjTPLcudJFEuOI4CiN3byE=";
+   };
+ 
+-  propagatedBuildInputs = [ appdirs argcomplete colorama ];
++  propagatedBuildInputs = [
++    appdirs
++    argcomplete
++    colorama
++    halo
++  ];
+ 
+-  checkInputs = [ nose2 semver ];
+-
+-  checkPhase = ''
+-    patchShebangs example hello
++  checkInputs = [
+     nose2
+-  '';
++    semver
++  ];
+ 
+   pythonImportsCheck = [ "milc" ];
+ 
