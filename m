@@ -1,55 +1,49 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blueman: 2.1.4 -> 2.2.1
-Date: Fri, 25 Jun 2021 14:19:30 +0000
-Message-ID: <128108.patch.1bb478f5be6f@nixpkgs.nixlore.dev>
-In-Reply-To: <128108@nixpkgs.nixlore.dev>
-References: <128108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corerad: 0.3.1 -> 0.3.2
+Date: Fri, 25 Jun 2021 14:25:16 +0000
+Message-ID: <128109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128108/commits/1bb478f5be6f707fd0b2491eef26a4e3e7e99893
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128109
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/bluetooth/blueman/default.nix | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+Signed-off-by: Matt Layher <mdlayher@gmail.com>
 
-diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
-index 7b3aa397fc35..0939584fa970 100644
---- a/pkgs/tools/bluetooth/blueman/default.nix
-+++ b/pkgs/tools/bluetooth/blueman/default.nix
-@@ -9,11 +9,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "blueman";
--  version = "2.1.4";
-+  version = "2.2.1";
- 
-   src = fetchurl {
-     url = "https://github.com/blueman-project/blueman/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "1nk46s1s8yrlqv37sc7la05nnn7sdgqhkrcdm98qin34llwkv70x";
-+    sha256 = "0whs1bqnn1fgzrq7y2w1d06ldvfafq6h2xzmcfncbwmyb4i0mhgw";
-   };
- 
-   nativeBuildInputs = [
-@@ -27,18 +27,6 @@ in stdenv.mkDerivation rec {
-                 ++ pythonPath
-                 ++ lib.optional withPulseAudio libpulseaudio;
- 
--  patches = [
--    # Don't use etc/dbus-1/system.d
--    (fetchpatch {
--      url = "https://github.com/blueman-project/blueman/commit/ae2be5a70cdea1d1aa0e3ab1c85c1d3a0c4affc6.patch";
--      sha256 = "0nb6jzlxhgjvac52cjwi0pi40b8v4h6z6pwz5vkyfmaj86spygg3";
--      excludes = [
--        "meson.build"
--        "Dependencies.md"
--      ];
--    })
--  ];
--
-   postPatch = lib.optionalString withPulseAudio ''
-     sed -i 's,CDLL(",CDLL("${libpulseaudio.out}/lib/,g' blueman/main/PulseAudioUtils.py
-   '';
+###### Motivation for this change
+
+New minor release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Builds and runs, tests continue to pass:
+```
+$ ./result/bin/corerad -h
+CoreRAD v0.3.2 (2021-06-25)
+flags:
+  -c string
+        path to configuration file (default "corerad.toml")
+  -init
+        write out a default configuration file to "corerad.toml" and exit
+```
+/cc @hugolgst @prusnak @SuperSandro2000 (thanks for reviews on my previous PRs!)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128109
+base-commit: d4826151d4461aecf5eeda12cea75e77df7f72e9
