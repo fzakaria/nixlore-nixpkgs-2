@@ -1,33 +1,57 @@
-From: "Harrison Houghton" <hora.rhino@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sourcetrail: fix
-Date: Fri, 25 Jun 2021 00:05:59 +0000
-Message-ID: <128054.patch.76e2eb2d742d@nixpkgs.nixlore.dev>
-In-Reply-To: <128054@nixpkgs.nixlore.dev>
-References: <128054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lima: init at 0.4.0
+Date: Fri, 25 Jun 2021 00:06:12 +0000
+Message-ID: <128052.c868085746@nixpkgs.nixlore.dev>
+In-Reply-To: <128052@nixpkgs.nixlore.dev>
+References: <128052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128054/commits/76e2eb2d742d4670d59333c51ad87dcc0f71c6b8
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128052#issuecomment-868085746
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The LLVM headers it wants to copy are in
-llvmPackages.clang-unwrapped.lib, not llvmPackages.clang-unwrapped.
----
- pkgs/development/tools/sourcetrail/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Using the makefile is fine.
+```nix
+{ lib, fetchFromGitHub, buildGoModule, installShellFiles, makeWrapper, qemu }:
 
-diff --git a/pkgs/development/tools/sourcetrail/default.nix b/pkgs/development/tools/sourcetrail/default.nix
-index 7b06e720caab..6ba4eecac480 100644
---- a/pkgs/development/tools/sourcetrail/default.nix
-+++ b/pkgs/development/tools/sourcetrail/default.nix
-@@ -120,7 +120,7 @@ in stdenv.mkDerivation rec {
- 
-     # Sourcetrail attempts to copy clang headers from the LLVM store path
-     substituteInPlace CMakeLists.txt \
--      --replace "\''${LLVM_BINARY_DIR}" '${llvmPackages.clang-unwrapped}'
-+      --replace "\''${LLVM_BINARY_DIR}" '${lib.getLib llvmPackages.clang-unwrapped}'
- 
-     patchShebangs script
-     ln -sf ${installJavaIndexer} script/update_java_indexer.sh
+buildGoModule rec {
+  pname = "lima";
+  version = "0.4.0";
+
+  src = fetchFromGitHub {
+    owner = "AkihiroSuda";
+    repo = pname;
+    rev = "v${version}";
+    sha256 = "sha256-vwAxVBy2SqghxJGscSZ1o1B8EMvQh1fz5CS1YG7Rq2g=";
+  };
+
+  vendorSha256 = "sha256-xM9LLh5c5QBrcIptdqiNNp1nU9GcdQvwrCnnyuXWYfE=";
+
+  nativeBuildInputs = [ installShellFiles makeWrapper ];
+
+  buildPhase = ''
+    runHook preBuild
+    make "VERSION=v${version}" binaries
+    runHook postBuild
+  '';
+
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out
+    cp -r _output/* $out
+    wrapProgram $out/bin/limactl \
+      --prefix PATH : ${lib.makeBinPath [ qemu ]}
+    installShellCompletion --cmd limactl \
+      --bash <($out/bin/limactl completion bash)
+    runHook postInstall
+  '';
+
+  meta = with lib; {
+    description = "Linux virtual machines";
+    homepage = "https://github.com/AkihiroSuda/lima";
+    license = licenses.asl20;
+  };
+}
+```
