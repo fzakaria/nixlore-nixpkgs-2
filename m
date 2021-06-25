@@ -1,44 +1,19 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.desktop-notifier: 3.2.3 -> 3.3.0
-Date: Fri, 25 Jun 2021 21:42:03 +0000
-Message-ID: <128147.patch.ee75cea8d7a2@nixpkgs.nixlore.dev>
-In-Reply-To: <128147@nixpkgs.nixlore.dev>
-References: <128147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] php: Multiple package and extension updates
+Date: Fri, 25 Jun 2021 21:52:40 +0000
+Message-ID: <128087.c868851831@nixpkgs.nixlore.dev>
+In-Reply-To: <128087@nixpkgs.nixlore.dev>
+References: <128087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128147/commits/ee75cea8d7a22de975b875368b7da6cd7dd381c6
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128087#issuecomment-868851831
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/desktop-notifier/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> 3.4.4 -> 3.5.0
+> 2.18.4 -> 3.0.0
+> 4.6.1 -> 4.7.3
 
-diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
-index ab4189c8f51d..29ddb16f27f7 100644
---- a/pkgs/development/python-modules/desktop-notifier/default.nix
-+++ b/pkgs/development/python-modules/desktop-notifier/default.nix
-@@ -10,11 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "desktop-notifier";
--  version = "3.2.3";
-+  version = "3.3.0";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "cf359450efc0944ac4db3106e50faa9d49dcef072307c3531e6af2c8a10cd523";
-+    sha256 = "sha256-ROSZorkA2wAp2Ubh3B3KWIUxM/4r7cv/1aSJqeKnPqg=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -34,5 +35,6 @@ buildPythonPackage rec {
-     description = "A Python library for cross-platform desktop notifications";
-     license = licenses.mit;
-     maintainers = with maintainers; [ sfrijters ];
-+    platforms = platforms.linux;
-   };
- }
+I've really got to question porting some of these bumps back to the "stable" release. What is the purpose of a stable release if it's going to receive random surprises? Why not just track `master` if people want to keep up with all these versions?
