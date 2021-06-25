@@ -1,15 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [20.09] tailscale: 1.4.4 -> 1.8.3
-Date: Thu, 24 Jun 2021 20:12:59 +0000
-Message-ID: <121400.closed.1624565579@nixpkgs.nixlore.dev>
-In-Reply-To: <121400@nixpkgs.nixlore.dev>
-References: <121400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] natron: 2.3.15 -> 2.4.0
+Date: Fri, 25 Jun 2021 11:07:49 +0000
+Message-ID: <121212.c868421801@nixpkgs.nixlore.dev>
+In-Reply-To: <121212@nixpkgs.nixlore.dev>
+References: <121212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121400
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121212#issuecomment-868421801
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@SuperSandro2000 I am afraid upstream doesn't support ARM yet https://github.com/NatronGitHub/Natron/issues/277
