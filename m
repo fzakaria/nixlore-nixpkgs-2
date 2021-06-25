@@ -1,15 +1,15 @@
-From: "mayl" <mayl@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: module request: virtualisation -- ESXi image, guest support
-Date: Wed, 23 Jun 2021 01:25:01 +0000
-Message-ID: <94104.c866450785@nixpkgs.nixlore.dev>
-In-Reply-To: <94104@nixpkgs.nixlore.dev>
-References: <94104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] spacenav: init package and module
+Date: Fri, 25 Jun 2021 10:17:27 +0000
+Message-ID: <94234.c868395804@nixpkgs.nixlore.dev>
+In-Reply-To: <94234@nixpkgs.nixlore.dev>
+References: <94234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94104#issuecomment-866450785
-X-GitHub-Login: mayl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94234#issuecomment-868395804
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just chiming in to also express interest in this feature!
+For posterity: This has been implemented in https://github.com/NixOS/nixpkgs/pull/118617.
