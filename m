@@ -1,36 +1,33 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "Harrison Houghton" <hora.rhino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sourcetrail: fix
-Date: Fri, 25 Jun 2021 00:05:58 +0000
-Message-ID: <128054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sourcetrail: fix
+Date: Fri, 25 Jun 2021 00:05:59 +0000
+Message-ID: <128054.patch.76e2eb2d742d@nixpkgs.nixlore.dev>
+In-Reply-To: <128054@nixpkgs.nixlore.dev>
+References: <128054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128054/commits/76e2eb2d742d4670d59333c51ad87dcc0f71c6b8
 X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Fix `sourcetrail` build. The LLVM headers it wants to copy are in `llvmPackages.clang-unwrapped.lib`, not `llvmPackages.clang-unwrapped`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The LLVM headers it wants to copy are in
+llvmPackages.clang-unwrapped.lib, not llvmPackages.clang-unwrapped.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128054
-base-commit: cd50708ec89e3d9e07501aa0e1396fcdf2cf515d
+ pkgs/development/tools/sourcetrail/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/sourcetrail/default.nix b/pkgs/development/tools/sourcetrail/default.nix
+index 7b06e720caab..6ba4eecac480 100644
+--- a/pkgs/development/tools/sourcetrail/default.nix
++++ b/pkgs/development/tools/sourcetrail/default.nix
+@@ -120,7 +120,7 @@ in stdenv.mkDerivation rec {
+ 
+     # Sourcetrail attempts to copy clang headers from the LLVM store path
+     substituteInPlace CMakeLists.txt \
+-      --replace "\''${LLVM_BINARY_DIR}" '${llvmPackages.clang-unwrapped}'
++      --replace "\''${LLVM_BINARY_DIR}" '${lib.getLib llvmPackages.clang-unwrapped}'
+ 
+     patchShebangs script
+     ln -sf ${installJavaIndexer} script/update_java_indexer.sh
