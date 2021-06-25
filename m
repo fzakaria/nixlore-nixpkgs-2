@@ -1,15 +1,18 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "juanibiapina" <juanibiapina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Disabling gdm.autoSuspend still auto suspends
-Date: Thu, 24 Jun 2021 21:04:18 +0000
-Message-ID: <100390.c867950432@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jun 2021 09:23:27 +0000
+Message-ID: <100390.c868363342@nixpkgs.nixlore.dev>
 In-Reply-To: <100390@nixpkgs.nixlore.dev>
 References: <100390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100390#issuecomment-867950432
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100390#issuecomment-868363342
+X-GitHub-Login: juanibiapina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be working!
+In my case it was xorg, not gdm at all. I disabled screensaver and autosuspend with:
+```
+xset s off -dpms
+```
