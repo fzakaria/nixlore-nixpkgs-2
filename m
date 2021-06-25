@@ -1,24 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
-Date: Fri, 25 Jun 2021 20:58:47 +0000
-Message-ID: <127736.rc659032842@nixpkgs.nixlore.dev>
-In-Reply-To: <127736.rc656790268@nixpkgs.nixlore.dev>
-References: <127736@nixpkgs.nixlore.dev> <127736.rc656790268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.bulky: 1.3 -> 1.4
+Date: Fri, 25 Jun 2021 23:05:31 +0000
+Message-ID: <127876.merged.1624662331@nixpkgs.nixlore.dev>
+In-Reply-To: <127876@nixpkgs.nixlore.dev>
+References: <127876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#discussion_r659032842
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127876
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -341,22 +342,22 @@ declare -a allPlatOffsets=(-1 0 1)
->  # implements.
->  findInputs() {
->      local -r pkg="$1"
-> -    local -ri hostOffset="$2"
-
-Abandon all hopes of types, it's bash :D 
-
-If I remember correctly, `-i` changes the parser on the fly. It also doesn't catch errors so it's not super useful. Eg: `declare -ri foo=bar && echo $foo` will output `0`
+Merged into master as 013f2ce9b3f02f0d46a3f9ef39aefd61c603f89f.
