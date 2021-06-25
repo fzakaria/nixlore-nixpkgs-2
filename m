@@ -1,17 +1,15 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.05]_idris2:_0.3.0_?= =?utf-8?q?=E2=86=92_0.4.0?=
-Date: Fri, 25 Jun 2021 13:33:19 +0000
-Message-ID: <128094.r692823347@nixpkgs.nixlore.dev>
-In-Reply-To: <128094@nixpkgs.nixlore.dev>
-References: <128094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.vadimcn.vscode-lldb: 1.6.4 -> 1.6.5
+Date: Fri, 25 Jun 2021 13:42:23 +0000
+Message-ID: <128072.merged.1624628543@nixpkgs.nixlore.dev>
+In-Reply-To: <128072@nixpkgs.nixlore.dev>
+References: <128072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128094#pullrequestreview-692823347
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128072
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wchresta <wchresta@users.noreply.github.com>
+Merged into master as 4399e70e7382415e32676e19e7e4ca059757e89d.
