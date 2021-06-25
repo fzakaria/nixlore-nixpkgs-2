@@ -1,15 +1,15 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-runners: init at unstable-2020-02-02
-Date: Fri, 25 Jun 2021 12:57:03 +0000
-Message-ID: <128060.c868480638@nixpkgs.nixlore.dev>
-In-Reply-To: <128060@nixpkgs.nixlore.dev>
-References: <128060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 2021-06-11 -> 2021-06-19
+Date: Fri, 25 Jun 2021 13:00:53 +0000
+Message-ID: <128096.merged.1624626053@nixpkgs.nixlore.dev>
+In-Reply-To: <128096@nixpkgs.nixlore.dev>
+References: <128096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128060#issuecomment-868480638
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128096
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As it now is. Thanks.
+Merged into master as 396c7007951cd26d0f8d05f029c95298f76783c7.
