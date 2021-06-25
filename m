@@ -1,148 +1,55 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/26] haskell.compiler.*: pull in unwrapped bintools for darwin
-Date: Fri, 25 Jun 2021 07:21:02 +0000
-Message-ID: <128074.patch.9a84eb7ec89b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/26] openblas: disable AVX512, make optional
+Date: Fri, 25 Jun 2021 07:21:03 +0000
+Message-ID: <128074.patch.95bb2c374ff8@nixpkgs.nixlore.dev>
 In-Reply-To: <128074@nixpkgs.nixlore.dev>
 References: <128074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128074/commits/9a84eb7ec89bbb89e39183bf52393429033f9592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128074/commits/95bb2c374ff88c0ddf4ab03f8a088c70da928db6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC calls otool on darwin which is contained in the
-stdenv.cc.bintools.bintools derivation and thus needs adding to the
-runtime PATH of GHC. Since this is toolchain specific technically, we
-check for cctools instead of darwin (although I don't know if GHC
-or nixpkgs work on macOS without cctools).
+This effectly reverts 383075f38b94b25ff30ec68a1bb19b35dc9ce4e8.
 
-This fixes usage of GHC in an environment where otool is not available
-and more specifically in stdenvNoCC which is used by writers.writeHaskell.
-Resolves #123228.
+Some AVX512 optimized kernels seem to be broken in openblas.
+See https://github.com/NixOS/nixpkgs/issues/124250.
 
-(cherry picked from commit 118b28a127c79dbae8c513742fbb17f300407a4b)
+(cherry picked from commit 5946bc724fe4f7f37ba907ae01d851f070fc97e0)
 ---
- pkgs/development/compilers/ghc/8.10.4.nix | 11 ++++++++++-
- pkgs/development/compilers/ghc/8.8.4.nix  | 11 ++++++++++-
- pkgs/development/compilers/ghc/9.0.1.nix  | 11 ++++++++++-
- pkgs/development/compilers/ghc/head.nix   | 11 ++++++++++-
- 4 files changed, 40 insertions(+), 4 deletions(-)
+ .../development/libraries/science/math/openblas/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
-index da957f93520b..9c514efc282f 100644
---- a/pkgs/development/compilers/ghc/8.10.4.nix
-+++ b/pkgs/development/compilers/ghc/8.10.4.nix
-@@ -93,6 +93,15 @@ let
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
-+  runtimeDeps = [
-+    targetPackages.stdenv.cc.bintools
-+    coreutils
-+  ]
-+  # On darwin, we need unwrapped bintools as well (for otool)
-+  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-+    targetPackages.stdenv.cc.bintools.bintools
-+  ];
-+
- in
- stdenv.mkDerivation (rec {
-   version = "8.10.4";
-@@ -235,7 +244,7 @@ stdenv.mkDerivation (rec {
-     for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
-+      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-     done
-   '';
- 
-diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
-index b0336ad3992d..fcb7db617d01 100644
---- a/pkgs/development/compilers/ghc/8.8.4.nix
-+++ b/pkgs/development/compilers/ghc/8.8.4.nix
-@@ -102,6 +102,15 @@ let
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
-+  runtimeDeps = [
-+    targetPackages.stdenv.cc.bintools
-+    coreutils
-+  ]
-+  # On darwin, we need unwrapped bintools as well (for otool)
-+  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-+    targetPackages.stdenv.cc.bintools.bintools
-+  ];
-+
- in
- stdenv.mkDerivation (rec {
-   version = "8.8.4";
-@@ -242,7 +251,7 @@ stdenv.mkDerivation (rec {
-     for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
-+      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-     done
-   '';
- 
-diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
-index 58beef5d6882..a110d587874a 100644
---- a/pkgs/development/compilers/ghc/9.0.1.nix
-+++ b/pkgs/development/compilers/ghc/9.0.1.nix
-@@ -94,6 +94,15 @@ let
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
-+  runtimeDeps = [
-+    targetPackages.stdenv.cc.bintools
-+    coreutils
-+  ]
-+  # On darwin, we need unwrapped bintools as well (for otool)
-+  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-+    targetPackages.stdenv.cc.bintools.bintools
-+  ];
-+
- in
- stdenv.mkDerivation (rec {
-   version = "9.0.1";
-@@ -225,7 +234,7 @@ stdenv.mkDerivation (rec {
-     for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
-+      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-     done
-   '';
- 
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index a0ca13270a24..e1c1cdf8dc59 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -104,6 +104,15 @@ let
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
-+  runtimeDeps = [
-+    targetPackages.stdenv.cc.bintools
-+    coreutils
-+  ]
-+  # On darwin, we need unwrapped bintools as well (for otool)
-+  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-+    targetPackages.stdenv.cc.bintools.bintools
-+  ];
-+
- in
- stdenv.mkDerivation (rec {
-   inherit version;
-@@ -242,7 +251,7 @@ stdenv.mkDerivation (rec {
-     for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
-+      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-     done
-   '';
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index f464a755f6e4..fe7f088a4113 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -17,6 +17,10 @@
+ , target ? null
+ # Select whether DYNAMIC_ARCH is enabled or not.
+ , dynamicArch ? null
++# enable AVX512 optimized kernels.
++# These kernels have been a source of trouble in the past.
++# Use with caution.
++, enableAVX512 ? false
+ , enableStatic ? stdenv.hostPlatform.isStatic
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ }:
+@@ -71,6 +75,7 @@ let
+       BINARY = 64;
+       TARGET = setTarget "ATHLON";
+       DYNAMIC_ARCH = setDynamicArch true;
++      NO_AVX512 = !enableAVX512;
+       USE_OPENMP = false;
+       MACOSX_DEPLOYMENT_TARGET = "10.7";
+     };
+@@ -79,6 +84,7 @@ let
+       BINARY = 64;
+       TARGET = setTarget "ATHLON";
+       DYNAMIC_ARCH = setDynamicArch true;
++      NO_AVX512 = !enableAVX512;
+       USE_OPENMP = !stdenv.hostPlatform.isMusl;
+     };
  
