@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libint: init at 2.6.0
-Date: Fri, 25 Jun 2021 22:40:14 +0000
-Message-ID: <128083.rc659070285@nixpkgs.nixlore.dev>
-In-Reply-To: <128083.rc658913069@nixpkgs.nixlore.dev>
-References: <128083@nixpkgs.nixlore.dev> <128083.rc658913069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydantic: 1.8.1 -> 1.8.2, python3Packages.fastapi: 0.65.0 -> 0.65.2
+Date: Fri, 25 Jun 2021 22:40:45 +0000
+Message-ID: <128133.c868867594@nixpkgs.nixlore.dev>
+In-Reply-To: <128133@nixpkgs.nixlore.dev>
+References: <128133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128083#discussion_r659070285
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128133#issuecomment-868867594
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Library for the evaluation of molecular integrals of many-body operators over Gaussian functions";
-> +    homepage = "https://github.com/evaleev/libint";
-> +    license = with licenses; [ lgpl3Only gpl3Only ];
-> +    maintainers = [ maintainers.markuskowa ];
-> +    platforms = platforms.linux;
-> +    timeout = 3 * 3600; # Long build time, not parallelized.
-
-Is there a sensible _subset_ of the tests that could be selected for running? Edit: or have I misunderstood and the bulk of the time isn't even in the tests?
+The backport to 20.09 will fail, but we should add patches for these vulnerabilities.
