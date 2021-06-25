@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sdcard: make firmware partition offset configurable
-Date: Fri, 25 Jun 2021 09:42:18 +0000
-Message-ID: <128082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sdcard: make firmware partition offset configurable
+Date: Fri, 25 Jun 2021 09:42:19 +0000
+Message-ID: <128082.patch.1db54a5522a2@nixpkgs.nixlore.dev>
+In-Reply-To: <128082@nixpkgs.nixlore.dev>
+References: <128082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128082/commits/1db54a5522a2d523e406ce8713bfe88bb9e3f657
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +16,43 @@ Different boards using u-boot SPL require to write to different
 locations. Sometimes, the 8MiB gap isn't sufficient - rk3399 boards
 write to 0x16384 for example, which is at 8MiB, thus overriding the
 fat32 partition with the SPL.
-
-###### Motivation for this change
-NixOS on Helios64
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128082
-base-commit: 9de5cbca453657b1b9e52b1e5f081e5afe059b92
+ nixos/modules/installer/sd-card/sd-image.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+index d0fe79903d34..2a10a77300e8 100644
+--- a/nixos/modules/installer/sd-card/sd-image.nix
++++ b/nixos/modules/installer/sd-card/sd-image.nix
+@@ -55,6 +55,22 @@ in
+       '';
+     };
+ 
++    firmwarePartitionOffset = mkOption {
++      type = types.int;
++      default = 8;
++      description = ''
++        Gap in front of the /boot/firmware partition, in mebibytes (1024×1024
++        bytes).
++        Can be increased to make more space for boards requiring to dd u-boot
++        SPL before actual partitions.
++
++        Unless you are building your own images pre-configured with an
++        installed U-Boot, you can instead opt to delete the existing `FIRMWARE`
++        partition, which is used **only** for the Raspberry Pi family of
++        hardware.
++      '';
++    };
++
+     firmwarePartitionID = mkOption {
+       type = types.str;
+       default = "0x2178694e";
+@@ -177,7 +193,7 @@ in
+         zstd -d --no-progress "${rootfsImage}" -o ./root-fs.img
+ 
+         # Gap in front of the first partition, in MiB
+-        gap=8
++        gap=${toString config.sdImage.firmwarePartitionOffset}
+ 
+         # Create the image file sized to fit /boot/firmware and /, plus slack for the gap.
+         rootSizeBlocks=$(du -B 512 --apparent-size ./root-fs.img | awk '{ print $1 }')
