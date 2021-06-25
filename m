@@ -1,39 +1,27 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neofetch: add option for optional dependency
-Date: Fri, 25 Jun 2021 19:57:33 +0000
-Message-ID: <128137.patch.16dc11399d0f@nixpkgs.nixlore.dev>
-In-Reply-To: <128137@nixpkgs.nixlore.dev>
-References: <128137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libint: init at 2.6.0
+Date: Fri, 25 Jun 2021 20:09:31 +0000
+Message-ID: <128083.rc659010928@nixpkgs.nixlore.dev>
+In-Reply-To: <128083.rc658913069@nixpkgs.nixlore.dev>
+References: <128083@nixpkgs.nixlore.dev> <128083.rc658913069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128137/commits/16dc11399d0f418474b7246e9e52c8840e38ac52
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128083#discussion_r659010928
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/neofetch/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Library for the evaluation of molecular integrals of many-body operators over Gaussian functions";
+> +    homepage = "https://github.com/evaleev/libint";
+> +    license = with licenses; [ lgpl3Only gpl3Only ];
+> +    maintainers = [ maintainers.markuskowa ];
+> +    platforms = platforms.linux;
+> +    timeout = 3 * 3600; # Long build time, not parallelized.
 
-diff --git a/pkgs/tools/misc/neofetch/default.nix b/pkgs/tools/misc/neofetch/default.nix
-index 68cebca4bc3d..3d4bf8500ba2 100644
---- a/pkgs/tools/misc/neofetch/default.nix
-+++ b/pkgs/tools/misc/neofetch/default.nix
-@@ -1,4 +1,6 @@
--{ lib, stdenvNoCC, fetchFromGitHub, bash, makeWrapper, pciutils, ueberzug }:
-+{ lib, stdenvNoCC, fetchFromGitHub, bash, makeWrapper, pciutils
-+, x11Support ? true, ueberzug
-+}:
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "neofetch";
-@@ -20,7 +22,7 @@ stdenvNoCC.mkDerivation rec {
- 
-   postInstall = ''
-     wrapProgram $out/bin/neofetch \
--      --prefix PATH : ${lib.makeBinPath [ pciutils ueberzug ]}
-+      --prefix PATH : ${lib.makeBinPath ([ pciutils ] ++ lib.optional x11Support ueberzug) }
-   '';
- 
-   makeFlags = [
+The test build of this PR took a little bit more than two hours on an EPYC Rome system. It could even be that 3 hours is a bit too tight for Hydra. Unfortunately neither the code generation nor the actual compilation of the generated code runs on more than one CPU, making this a notorious long-runner build. ofBorg timed out here, which was expected.
