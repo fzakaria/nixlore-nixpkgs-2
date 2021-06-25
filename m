@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpx: 1.0.9 -> 1.1.0
-Date: Fri, 25 Jun 2021 19:48:27 +0000
-Message-ID: <128093.merged.1624650507@nixpkgs.nixlore.dev>
-In-Reply-To: <128093@nixpkgs.nixlore.dev>
-References: <128093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.loguru: 0.5.3 -> unstable-2021-03-19
+Date: Fri, 25 Jun 2021 19:53:01 +0000
+Message-ID: <128135.c868799085@nixpkgs.nixlore.dev>
+In-Reply-To: <128135@nixpkgs.nixlore.dev>
+References: <128135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128093
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128135#issuecomment-868799085
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3affea2a73621856f825344724a4a9e011a75ff4.
+Can we first ask upstream to make a release?
