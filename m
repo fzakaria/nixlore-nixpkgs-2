@@ -1,35 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newsboat: 2.23 -> 2.24
-Date: Fri, 25 Jun 2021 14:01:21 +0000
-Message-ID: <128107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newsboat: 2.23 -> 2.24
+Date: Fri, 25 Jun 2021 14:01:22 +0000
+Message-ID: <128107.patch.3dee3f649fb9@nixpkgs.nixlore.dev>
+In-Reply-To: <128107@nixpkgs.nixlore.dev>
+References: <128107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128107/commits/3dee3f649fb9509813d8238fbc291ae8143137d3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/newsboat/newsboat/releases/tag/r2.24
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128107
-base-commit: a40b1a62eb86f347a6f58b38ad1cf886000e4936
+ .../networking/feedreaders/newsboat/default.nix             | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
+index 22fadca3cb3e..289f631ee8fb 100644
+--- a/pkgs/applications/networking/feedreaders/newsboat/default.nix
++++ b/pkgs/applications/networking/feedreaders/newsboat/default.nix
+@@ -3,16 +3,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "newsboat";
+-  version = "2.23";
++  version = "2.24";
+ 
+   src = fetchFromGitHub {
+     owner = "newsboat";
+     repo = "newsboat";
+     rev = "r${version}";
+-    sha256 = "0a0g9km515kipqmz6c09aj3lgy3nkzqwgnp87fh8f2vr098fn144";
++    sha256 = "0qb10w7pn9hiczjjpc0xanmc83p22ngcqcrkjwji5rl0sh8v9ii4";
+   };
+ 
+-  cargoSha256 = "03g14npkisz159gibhfxj7l36vzm7cvg355hndzpxzvhf5r5yjqg";
++  cargoSha256 = "0vhr8qyw4f3lc208mgl1m3z42igkbwly6wcv7g7jrq3c6dcwyhjn";
+ 
+   # TODO: Check if that's still needed
+   postPatch = lib.optionalString stdenv.isDarwin ''
