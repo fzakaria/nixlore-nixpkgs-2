@@ -1,27 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/go-neb: secret support
-Date: Fri, 25 Jun 2021 16:17:52 +0000
-Message-ID: <127767.rc658885794@nixpkgs.nixlore.dev>
-In-Reply-To: <127767.patch.34d1c55580cb@nixpkgs.nixlore.dev>
-References: <127767@nixpkgs.nixlore.dev> <127767.patch.34d1c55580cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pyscf: init at 1.7.6
+Date: Fri, 25 Jun 2021 16:52:42 +0000
+Message-ID: <127880.rc658906625@nixpkgs.nixlore.dev>
+In-Reply-To: <127880.patch.02c2cfc53e9a@nixpkgs.nixlore.dev>
+References: <127880@nixpkgs.nixlore.dev> <127880.patch.02c2cfc53e9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127767#discussion_r658885794
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127880#discussion_r658906625
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/go-neb.nix b/nixos/tests/go-neb.nix
-> @@ -34,10 +35,9 @@ import ./make-test-python.nix ({ pkgs, ... }:
-> [...]
->      server.wait_until_succeeds(
-> -        "curl -fL http://localhost:4050/services/hooks/d2lraXBlZGlhX3NlcnZpY2U"
-> -    )
-> -    server.wait_until_succeeds(
-> -        "journalctl -eu go-neb -o cat | grep -q service_id=wikipedia_service"
-> +        "curl -fL http://localhost:4050/services/hooks/d2lraXBlZGlhX3NlcnZpY2U",
-> +        "journalctl -eu go-neb -o cat | grep -q service_id=wikipedia_service",
-> +        "grep -q changeme /var/run/go-neb/config.toml",
+> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
+> @@ -0,0 +1,41 @@
+> +{ buildPythonPackage, lib, fetchFromGitHub, libcint, libxc, xcfun, blas
+> +, numpy, scipy, h5py
+> +} :
 
-TypeError: wait_until_succeeds() takes 2 positional arguments but 4 were given
+```suggestion
+}:
+```
