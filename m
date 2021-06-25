@@ -1,31 +1,25 @@
-From: "Guillaume Girol" <symphorien@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] nixos/tt-rss: fix eval
-Date: Fri, 25 Jun 2021 20:38:26 +0000
-Message-ID: <128141.patch.256af6b7422e@nixpkgs.nixlore.dev>
-In-Reply-To: <128141@nixpkgs.nixlore.dev>
-References: <128141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sdcard: make firmware partition offset configurable
+Date: Fri, 25 Jun 2021 20:40:09 +0000
+Message-ID: <128082.c868821525@nixpkgs.nixlore.dev>
+In-Reply-To: <128082@nixpkgs.nixlore.dev>
+References: <128082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128141/commits/256af6b7422e99e7dba850718c0618905375c617
-X-GitHub-Login: milogert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128082#issuecomment-868821525
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/tt-rss.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Yes, sorry if it sounded more negative than intended.
 
-diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
-index 7a6dc5f0a4ef..ed13845915c4 100644
---- a/nixos/modules/services/web-apps/tt-rss.nix
-+++ b/nixos/modules/services/web-apps/tt-rss.nix
-@@ -568,7 +568,7 @@ let
- 
-     systemd.services = {
-       phpfpm-tt-rss = mkIf (cfg.pool == "${poolName}") {
--        restartTriggers = [ tt-rss-config tt-rss ];
-+        restartTriggers = [ tt-rss-config pkgs.tt-rss ];
-       };
- 
-       tt-rss = {
+All good :heart: 
+
+> What you wrote here sounds about like I think. It's fine to bring in this change, but huh, I'd really like to live in the future where we finally overhaul that issue with disk images, and then the ARM boot story.
+
+Yes. I do have some opinions, and would love to discuss them - but I still need to set up Matrix properly, so it might take some time. You're gone from IRC entirely, right?
+
+> And yes, that change is fine here, given that it's not invasive.
+
+Thanks for making that clear. So I'll hit the green button once ofborg is through.
