@@ -1,34 +1,87 @@
-From: "purefn" <purefn@users.noreply.github.com>
+From: "Richard Wallace" <richard.wallace@simspace.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yarn2nix: preserve top-level package.json resolutions field in workspace
-Date: Fri, 25 Jun 2021 17:04:44 +0000
-Message-ID: <128119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yarn2nix: preserve top-level package.json resolutions field in workspace
+Date: Fri, 25 Jun 2021 17:04:45 +0000
+Message-ID: <128119.patch.9801e6e53dc3@nixpkgs.nixlore.dev>
+In-Reply-To: <128119@nixpkgs.nixlore.dev>
+References: <128119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128119/commits/9801e6e53dc321e860c822f7f3c370e76d218a42
 X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes yarn package resolution errors as described in this issue https://github.com/nix-community/yarn2nix/issues/142#issuecomment-649049534.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The `package.json` produced when building node_modules for a workspace
+ignores the `resolutions` from the project `package.json`. This results
+in dependencies being resolved in a way that conflicts with the
+`yarn.lock` file. To fix this, we need to preserve the `resolutions`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128119
-base-commit: 1d08ea2bd83abef174fb43cbfb8a856b8ef2ce26
+ .../tools/yarn2nix-moretea/yarn2nix/default.nix      | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+index b0bf715e66e8..01b9e44623af 100644
+--- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
++++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+@@ -74,6 +74,7 @@ in rec {
+     preBuild ? "",
+     postBuild ? "",
+     workspaceDependencies ? [], # List of yarn packages
++    packageResolutions ? {},
+   }:
+     let
+       extraBuildInputs = (lib.flatten (builtins.map (key:
+@@ -93,7 +94,7 @@ in rec {
+ 
+       workspaceJSON = pkgs.writeText
+         "${name}-workspace-package.json"
+-        (builtins.toJSON { private = true; workspaces = ["deps/**"]; }); # scoped packages need second splat
++        (builtins.toJSON { private = true; workspaces = ["deps/**"]; resolutions = packageResolutions; }); # scoped packages need second splat
+ 
+       workspaceDependencyLinks = lib.concatMapStringsSep "\n"
+         (dep: ''
+@@ -170,6 +171,8 @@ in rec {
+ 
+     packageGlobs = package.workspaces;
+ 
++    packageResolutions = package.resolutions or {};
++
+     globElemToRegex = lib.replaceStrings ["*"] [".*"];
+ 
+     # PathGlob -> [PathGlobElem]
+@@ -217,7 +220,7 @@ in rec {
+         inherit name;
+         value = mkYarnPackage (
+           builtins.removeAttrs attrs ["packageOverrides"]
+-          // { inherit src packageJSON yarnLock workspaceDependencies; }
++          // { inherit src packageJSON yarnLock packageResolutions workspaceDependencies; }
+           // lib.attrByPath [name] {} packageOverrides
+         );
+       })
+@@ -239,6 +242,7 @@ in rec {
+     extraBuildInputs ? [],
+     publishBinsFor ? null,
+     workspaceDependencies ? [], # List of yarnPackages
++    packageResolutions ? {},
+     ...
+   }@attrs:
+     let
+@@ -258,7 +262,7 @@ in rec {
+         preBuild = yarnPreBuild;
+         postBuild = yarnPostBuild;
+         workspaceDependencies = workspaceDependenciesTransitive;
+-        inherit packageJSON pname version yarnLock offlineCache yarnFlags pkgConfig;
++        inherit packageJSON pname version yarnLock offlineCache yarnFlags pkgConfig packageResolutions;
+       };
+ 
+       publishBinsFor_ = unlessNull publishBinsFor [pname];
+@@ -292,7 +296,7 @@ in rec {
+         '')
+         workspaceDependenciesTransitive;
+ 
+-    in stdenv.mkDerivation (builtins.removeAttrs attrs ["yarnNix" "pkgConfig" "workspaceDependencies"] // {
++    in stdenv.mkDerivation (builtins.removeAttrs attrs ["yarnNix" "pkgConfig" "workspaceDependencies" "packageResolutions"] // {
+       inherit src pname;
+ 
+       name = baseName;
