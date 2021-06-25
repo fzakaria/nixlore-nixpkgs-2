@@ -1,15 +1,21 @@
-From: "kinnison" <kinnison@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: revert #121072
-Date: Fri, 25 Jun 2021 09:58:36 +0000
-Message-ID: <127954.c868384984@nixpkgs.nixlore.dev>
-In-Reply-To: <127954@nixpkgs.nixlore.dev>
-References: <127954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
+Date: Fri, 25 Jun 2021 10:11:15 +0000
+Message-ID: <127736.c868392330@nixpkgs.nixlore.dev>
+In-Reply-To: <127736@nixpkgs.nixlore.dev>
+References: <127736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127954#issuecomment-868384984
-X-GitHub-Login: kinnison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#issuecomment-868392330
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It certainly used to be the case that the python extension was refusing to start without the jupyter one.  If they've fixed that (because frankly it was maddening anyway that it was the case) then that's great and I have no problem with this going in.
+Here is the next error
+```
++ eval '_callImplicitHook 0 failureHook'
+  export NIX_CFLAGS_COMPILE+=" -frandom-seed=$(
+         ^~~~~~~~~~~~~~~~~~~~
+/nix/store/pr6nzbscdpg94yvr151lrif2kg0csx7b-reproducible-builds.sh:5: fatal: += not allowed in assignment
+```
