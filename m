@@ -1,22 +1,21 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud-client: 3.2.2 -> 3.2.3
-Date: Fri, 25 Jun 2021 18:25:09 +0000
-Message-ID: <128092.rc658958360@nixpkgs.nixlore.dev>
-In-Reply-To: <128092.rc658923362@nixpkgs.nixlore.dev>
-References: <128092@nixpkgs.nixlore.dev> <128092.rc658923362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sdcard: make firmware partition offset configurable
+Date: Fri, 25 Jun 2021 18:28:24 +0000
+Message-ID: <128082.c868754806@nixpkgs.nixlore.dev>
+In-Reply-To: <128082@nixpkgs.nixlore.dev>
+References: <128082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128092#discussion_r658958360
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128082#issuecomment-868754806
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-> @@ -53,6 +54,7 @@ mkDerivation rec {
->      qtgraphicaleffects
->      qtwebsockets
->      sqlite
-> +    inkscape
+A bit more off-topic here.
 
-Why is that, may you elaborate please? i dont quite understand all the differences between the available build inputs.
+As for the Helios64, [here's my vendor-flavoured Tow-Boot WIP tree](https://github.com/samueldr/Tow-Boot/tree/boards/kobol-helios64). It's based on the huge patch dumped into Armbian by the vendor.
+
+This is what is installed to SPI on my machine. Since it's installed to SPI, there is no need to modify any disk image. Even more convenient, you can `dd` the extlinux.conf basd image without modifications to USB, and it'll boot! From there you can `nixos-install` into the eMMC, without worrying about leaving space for the firmware (U-Boot).
+
+Note that if you do so, you'll need to mark the rootfs (or /boot partition if you make one for some reason) as "legacy bootable" with GPT, "bootable" with MBR.
