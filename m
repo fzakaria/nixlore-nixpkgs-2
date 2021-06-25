@@ -1,196 +1,124 @@
 From: "Milo Gertjejansen" <milo@milogert.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] Api didn't seem to work with the systemd envs
-Date: Fri, 25 Jun 2021 20:38:20 +0000
-Message-ID: <128141.patch.b1dd02d2128f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] Added release notes and broke date apart
+Date: Fri, 25 Jun 2021 20:38:21 +0000
+Message-ID: <128141.patch.70338c53c99d@nixpkgs.nixlore.dev>
 In-Reply-To: <128141@nixpkgs.nixlore.dev>
 References: <128141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128141/commits/b1dd02d2128f504958605be0b9e4a04a1d22d48d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128141/commits/70338c53c99d06cc708f92a1050220d906ddc56a
 X-GitHub-Login: milogert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure why it was working for me, but after restarting
-phpfpm-tt-rss it quit working.
 ---
- nixos/modules/services/web-apps/tt-rss.nix | 157 ++++++++++-----------
- 1 file changed, 77 insertions(+), 80 deletions(-)
+ .../from_md/release-notes/rl-2111.section.xml       | 10 +++++++++-
+ nixos/doc/manual/release-notes/rl-2111.section.md   |  2 ++
+ nixos/modules/services/web-apps/tt-rss.nix          | 10 ++++++++--
+ pkgs/servers/tt-rss/default.nix                     | 13 ++++++++++++-
+ 4 files changed, 31 insertions(+), 4 deletions(-)
 
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index a95b1dd66b96..c0e8867ca0e9 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -459,7 +459,7 @@
+         </itemizedlist>
+       </listitem>
+     </itemizedlist>
+-    <itemizedlist spacing="compact">
++    <itemizedlist>
+       <listitem>
+         <para>
+           <literal>yggdrasil</literal> was upgraded to a new major
+@@ -468,6 +468,14 @@
+           changelog</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>tt-rss</literal> was upgraded to the commit on
++          2021-06-21, which has breaking changes, see
++          <link xlink:href="https://community.tt-rss.org/t/rip-config-php-hello-classes-config-php/4337">this
++          thread</link> in the tt-rss forums for details.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-notable-changes">
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index be46591dfa16..b0fbfc2bba70 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -115,6 +115,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - `yggdrasil` was upgraded to a new major release with breaking changes, see [upstream changelog](https://github.com/yggdrasil-network/yggdrasil-go/releases/tag/v0.4.0).
+ 
++- `tt-rss` was upgraded to the commit on 2021-06-21, which has breaking changes, see [this thread](https://community.tt-rss.org/t/rip-config-php-hello-classes-config-php/4337) in the tt-rss forums for details.
++
+ ## Other Notable Changes {#sec-release-21.11-notable-changes}
+ 
+ - The setting [`services.openssh.logLevel`](options.html#opt-services.openssh.logLevel) `"VERBOSE"` `"INFO"`. This brings NixOS in line with upstream and other Linux distributions, and reduces log spam on servers due to bruteforcing botnets.
 diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
-index b9feea7ffc5b..0b23ba56cabd 100644
+index 0b23ba56cabd..676683a557db 100644
 --- a/nixos/modules/services/web-apps/tt-rss.nix
 +++ b/nixos/modules/services/web-apps/tt-rss.nix
-@@ -19,8 +19,84 @@ let
-   mysqlLocal = cfg.database.createLocally && cfg.database.type == "mysql";
-   pgsqlLocal = cfg.database.createLocally && cfg.database.type == "pgsql";
+@@ -566,9 +566,14 @@ let
+       "Z '${cfg.root}' 0755 ${cfg.user} tt_rss - -"
+     ];
  
--  tt-rss-config = pkgs.writeText "config.php" ''
-+  tt-rss-config = let
-+    password =
-+      if (cfg.database.password != null) then
-+        "${(escape ["'" "\\"] cfg.database.password)}"
-+      else if (cfg.database.passwordFile != null) then
-+        "file_get_contents('${cfg.database.passwordFile}'"
-+      else
-+        ""
-+      ;
-+  in pkgs.writeText "config.php" ''
-     <?php
-+      putenv('TTRSS_PHP_EXECUTABLE=${pkgs.php}/bin/php');
-+
-+      putenv('TTRSS_LOCK_DIRECTORY=${lockDir}');
-+      putenv('TTRSS_CACHE_DIR=${cacheDir}');
-+      putenv('TTRSS_ICONS_DIR=${feedIconsDir}');
-+      putenv('TTRSS_ICONS_URL=${feedIconsDir}');
-+      putenv('TTRSS_SELF_URL_PATH=${cfg.selfUrlPath}');
-+
-+      putenv('TTRSS_MYSQL_CHARSET=UTF8');
-+
-+      putenv('TTRSS_DB_TYPE=${cfg.database.type}');
-+      putenv('TTRSS_DB_HOST=${optionalString (cfg.database.host != null) cfg.database.host}');
-+      putenv('TTRSS_DB_USER=${cfg.database.user}');
-+      putenv('TTRSS_DB_NAME=${cfg.database.name}');
-+      putenv('TTRSS_DB_PASS=${password}');
-+      putenv('TTRSS_DB_PORT=${toString dbPort}');
-+
-+      putenv('TTRSS_AUTH_AUTO_CREATE=${boolToString cfg.auth.autoCreate}');
-+      putenv('TTRSS_AUTH_AUTO_LOGIN=${boolToString cfg.auth.autoLogin}');
-+
-+      putenv('TTRSS_FEED_CRYPT_KEY=${escape ["'" "\\"] cfg.feedCryptKey}');
-+
-+
-+      putenv('TTRSS_SINGLE_USER_MODE=${boolToString cfg.singleUserMode}');
-+
-+      putenv('TTRSS_SIMPLE_UPDATE_MODE=${boolToString cfg.simpleUpdateMode}');
-+
-+      # Never check for updates - the running version of the code should
-+      # be controlled entirely by the version of TT-RSS active in the
-+      # current Nix profile. If TT-RSS updates itself to a version
-+      # requiring a database schema upgrade, and then the SystemD
-+      # tt-rss.service is restarted, the old code copied from the Nix
-+      # store will overwrite the updated version, causing the code to
-+      # detect the need for a schema "upgrade" (since the schema version
-+      # in the database is different than in the code), but the update
-+      # schema operation in TT-RSS will do nothing because the schema
-+      # version in the database is newer than that in the code.
-+      putenv('TTRSS_CHECK_FOR_UPDATES=false');
-+
-+      putenv('TTRSS_FORCE_ARTICLE_PURGE=${toString cfg.forceArticlePurge}');
-+      putenv('TTRSS_SESSION_COOKIE_LIFETIME=${toString cfg.sessionCookieLifetime}');
-+      putenv('TTRSS_ENABLE_GZIP_OUTPUT=${boolToString cfg.enableGZipOutput}');
-+
-+      putenv('TTRSS_PLUGINS=${builtins.concatStringsSep "," cfg.plugins}');
-+
-+      putenv('TTRSS_LOG_DESTINATION=${cfg.logDestination}');
-+      putenv('TTRSS_CONFIG_VERSION=${toString configVersion}');
-+
-+
-+      putenv('TTRSS_PUBSUBHUBBUB_ENABLED=${boolToString cfg.pubSubHubbub.enable}');
-+      putenv('TTRSS_PUBSUBHUBBUB_HUB=${cfg.pubSubHubbub.hub}');
-+
-+      putenv('TTRSS_SPHINX_SERVER=${cfg.sphinx.server}');
-+      putenv('TTRSS_SPHINX_INDEX=${builtins.concatStringsSep "," cfg.sphinx.index}');
-+
-+      putenv('TTRSS_ENABLE_REGISTRATION=${boolToString cfg.registration.enable}');
-+      putenv('TTRSS_REG_NOTIFY_ADDRESS=${cfg.registration.notifyAddress}');
-+      putenv('TTRSS_REG_MAX_USERS=${toString cfg.registration.maxUsers}');
-+
-+      putenv('TTRSS_SMTP_SERVER=${cfg.email.server}');
-+      putenv('TTRSS_SMTP_LOGIN=${cfg.email.login}');
-+      putenv('TTRSS_SMTP_PASSWORD=${escape ["'" "\\"] cfg.email.password}');
-+      putenv('TTRSS_SMTP_SECURE=${cfg.email.security}');
-+
-+      putenv('TTRSS_SMTP_FROM_NAME=${escape ["'" "\\"] cfg.email.fromName}');
-+      putenv('TTRSS_SMTP_FROM_ADDRESS=${escape ["'" "\\"] cfg.email.fromAddress}');
-+      putenv('TTRSS_DIGEST_SUBJECT=${escape ["'" "\\"] cfg.email.digestSubject}');
+-    systemd.services.tt-rss =
+-      {
++    systemd.services = {
++      phpfpm-tt-rss = mkIf (cfg.pool == "${poolName}") {
++        restartTriggers = [
++          cfg.root
++        ];
++      };
  
-       ${cfg.extraConfig}
-   '';
-@@ -566,85 +642,6 @@ let
-           SyslogIdentifier = "tt-rss";
-         };
++      tt-rss = {
+         description = "Tiny Tiny RSS feeds update daemon";
  
--        environment = let
--          password =
--            if (cfg.database.password != null) then
--              "${(escape ["'" "\\"] cfg.database.password)}"
--            else if (cfg.database.passwordFile != null) then
--              "file_get_contents('${cfg.database.passwordFile}'"
--            else
--              ""
--            ;
--        in {
--          TTRSS_PHP_EXECUTABLE = "${pkgs.php}/bin/php";
--
--          TTRSS_LOCK_DIRECTORY = "${lockDir}";
--          TTRSS_CACHE_DIR = "${cacheDir}";
--          TTRSS_ICONS_DIR = "${feedIconsDir}";
--          TTRSS_ICONS_URL = "${feedIconsDir}";
--          TTRSS_SELF_URL_PATH = "${cfg.selfUrlPath}";
--
--          TTRSS_MYSQL_CHARSET = "UTF8";
--
--          TTRSS_DB_TYPE = "${cfg.database.type}";
--          TTRSS_DB_HOST = "${optionalString (cfg.database.host != null) cfg.database.host}";
--          TTRSS_DB_USER = "${cfg.database.user}";
--          TTRSS_DB_NAME = "${cfg.database.name}";
--          TTRSS_DB_PASS = "${password}";
--          TTRSS_DB_PORT = "${toString dbPort}";
--
--          TTRSS_AUTH_AUTO_CREATE = "${boolToString cfg.auth.autoCreate}";
--          TTRSS_AUTH_AUTO_LOGIN = "${boolToString cfg.auth.autoLogin}";
--
--          TTRSS_FEED_CRYPT_KEY = "${escape ["'" "\\"] cfg.feedCryptKey}";
--
--
--          TTRSS_SINGLE_USER_MODE = "${boolToString cfg.singleUserMode}";
--
--          TTRSS_SIMPLE_UPDATE_MODE = "${boolToString cfg.simpleUpdateMode}";
--
--          # Never check for updates - the running version of the code should
--          # be controlled entirely by the version of TT-RSS active in the
--          # current Nix profile. If TT-RSS updates itself to a version
--          # requiring a database schema upgrade, and then the SystemD
--          # tt-rss.service is restarted, the old code copied from the Nix
--          # store will overwrite the updated version, causing the code to
--          # detect the need for a schema "upgrade" (since the schema version
--          # in the database is different than in the code), but the update
--          # schema operation in TT-RSS will do nothing because the schema
--          # version in the database is newer than that in the code.
--          TTRSS_CHECK_FOR_UPDATES = "false";
--
--          TTRSS_FORCE_ARTICLE_PURGE = "${toString cfg.forceArticlePurge}";
--          TTRSS_SESSION_COOKIE_LIFETIME = "${toString cfg.sessionCookieLifetime}";
--          TTRSS_ENABLE_GZIP_OUTPUT = "${boolToString cfg.enableGZipOutput}";
--
--          TTRSS_PLUGINS = "${builtins.concatStringsSep "," cfg.plugins}";
--
--          TTRSS_LOG_DESTINATION = "${cfg.logDestination}";
--          TTRSS_CONFIG_VERSION = "${toString configVersion}";
--
--
--          TTRSS_PUBSUBHUBBUB_ENABLED = "${boolToString cfg.pubSubHubbub.enable}";
--          TTRSS_PUBSUBHUBBUB_HUB = "${cfg.pubSubHubbub.hub}";
--
--          TTRSS_SPHINX_SERVER = "${cfg.sphinx.server}";
--          TTRSS_SPHINX_INDEX = "${builtins.concatStringsSep "," cfg.sphinx.index}";
--
--          TTRSS_ENABLE_REGISTRATION = "${boolToString cfg.registration.enable}";
--          TTRSS_REG_NOTIFY_ADDRESS = "${cfg.registration.notifyAddress}";
--          TTRSS_REG_MAX_USERS = "${toString cfg.registration.maxUsers}";
--
--          TTRSS_SMTP_SERVER = "${cfg.email.server}";
--          TTRSS_SMTP_LOGIN = "${cfg.email.login}";
--          TTRSS_SMTP_PASSWORD = "${escape ["'" "\\"] cfg.email.password}";
--          TTRSS_SMTP_SECURE = "${cfg.email.security}";
--
--          TTRSS_SMTP_FROM_NAME = "${escape ["'" "\\"] cfg.email.fromName}";
--          TTRSS_SMTP_FROM_ADDRESS = "${escape ["'" "\\"] cfg.email.fromAddress}";
--          TTRSS_DIGEST_SUBJECT = "${escape ["'" "\\"] cfg.email.digestSubject}";
--        };
--
+         preStart = let
+@@ -645,6 +650,7 @@ let
          wantedBy = [ "multi-user.target" ];
          requires = optional mysqlLocal "mysql.service" ++ optional pgsqlLocal "postgresql.service";
          after = [ "network.target" ] ++ optional mysqlLocal "mysql.service" ++ optional pgsqlLocal "postgresql.service";
++      };
+     };
+ 
+     services.mysql = mkIf mysqlLocal {
+diff --git a/pkgs/servers/tt-rss/default.nix b/pkgs/servers/tt-rss/default.nix
+index bd82f8d28905..39615a238e35 100644
+--- a/pkgs/servers/tt-rss/default.nix
++++ b/pkgs/servers/tt-rss/default.nix
+@@ -2,7 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tt-rss";
+-  version = "2021-06-21";
++  year = "21";
++  month = "06";
++  day = "21";
++  version = "20${year}-${month}-${day}";
+   rev = "cd26dbe64c9b14418f0b2d826a38a35c6bf8a270";
+ 
+   src = fetchurl {
+@@ -11,8 +14,16 @@ stdenv.mkDerivation rec {
+   };
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir $out
+     cp -ra * $out/
++
++    # see the code of Config::get_version(). you can check that the version in
++    # the footer of the preferences pages is not UNKNOWN
++    echo "${year}.${month}" > $out/version_static.txt
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
