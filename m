@@ -1,12 +1,12 @@
 From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jquake: discard debug messages by default
-Date: Fri, 25 Jun 2021 17:54:39 +0000
-Message-ID: <128030.rc658941822@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jun 2021 17:59:08 +0000
+Message-ID: <128030.rc658944357@nixpkgs.nixlore.dev>
 In-Reply-To: <128030.rc658926692@nixpkgs.nixlore.dev>
 References: <128030@nixpkgs.nixlore.dev> <128030.rc658926692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128030#discussion_r658941822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128030#discussion_r658944357
 X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # stream entirely or log them at 'user.debug' level.
 > +    sed -i "/^java/ s/$/ ${if logOutput then "| logger -p user.debug" else ''> \/dev\/null''}/" JQuake.sh
 
-Double quotes elide the `\`, which is needed by sed to escape the `/`
+Oh but wait, I forgot to check if `\\` results to `\`, duh
