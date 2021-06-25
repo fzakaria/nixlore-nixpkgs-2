@@ -1,15 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] blender: Switch to OpenColorIO 2.x
-Date: Fri, 25 Jun 2021 14:39:43 +0000
-Message-ID: <127522.merged.1624631983@nixpkgs.nixlore.dev>
-In-Reply-To: <127522@nixpkgs.nixlore.dev>
-References: <127522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Fri, 25 Jun 2021 15:06:34 +0000
+Message-ID: <127151.c868565857@nixpkgs.nixlore.dev>
+In-Reply-To: <127151@nixpkgs.nixlore.dev>
+References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151#issuecomment-868565857
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9959bb87e828206c365d87fee72ff740a4a89dcc.
+- [x] With `environment.noXlibs = true;` the `gtk3` build gets broken with:
+```
+  Run-time dependency cairo-xlib found: NO (tried pkgconfig)
+  
+  meson.build:521:97: ERROR: Dependency "cairo-xlib" not found, tried pkgconfig
+```
+That is a (future) channel blocker, via the `simple` test using `imports = [ ../modules/profiles/minimal.nix ];`
+
+EDIT: I can't see any change that might've triggered this.
