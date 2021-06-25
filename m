@@ -1,33 +1,39 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neofetch: add options for optional dependency
-Date: Fri, 25 Jun 2021 19:57:32 +0000
-Message-ID: <128137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neofetch: add option for optional dependency
+Date: Fri, 25 Jun 2021 19:57:33 +0000
+Message-ID: <128137.patch.16dc11399d0f@nixpkgs.nixlore.dev>
+In-Reply-To: <128137@nixpkgs.nixlore.dev>
+References: <128137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128137/commits/16dc11399d0f418474b7246e9e52c8840e38ac52
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128137
-base-commit: 3affea2a73621856f825344724a4a9e011a75ff4
+ pkgs/tools/misc/neofetch/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/neofetch/default.nix b/pkgs/tools/misc/neofetch/default.nix
+index 68cebca4bc3d..3d4bf8500ba2 100644
+--- a/pkgs/tools/misc/neofetch/default.nix
++++ b/pkgs/tools/misc/neofetch/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenvNoCC, fetchFromGitHub, bash, makeWrapper, pciutils, ueberzug }:
++{ lib, stdenvNoCC, fetchFromGitHub, bash, makeWrapper, pciutils
++, x11Support ? true, ueberzug
++}:
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "neofetch";
+@@ -20,7 +22,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   postInstall = ''
+     wrapProgram $out/bin/neofetch \
+-      --prefix PATH : ${lib.makeBinPath [ pciutils ueberzug ]}
++      --prefix PATH : ${lib.makeBinPath ([ pciutils ] ++ lib.optional x11Support ueberzug) }
+   '';
+ 
+   makeFlags = [
