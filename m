@@ -1,15 +1,16 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.desktop-notifier: 3.2.3 -> 3.3.0
-Date: Fri, 25 Jun 2021 22:44:39 +0000
-Message-ID: <128147.c868868622@nixpkgs.nixlore.dev>
-In-Reply-To: <128147@nixpkgs.nixlore.dev>
-References: <128147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydantic: 1.8.1 -> 1.8.2, python3Packages.fastapi: 0.65.0 -> 0.65.2
+Date: Fri, 25 Jun 2021 22:47:54 +0000
+Message-ID: <128133.c868869396@nixpkgs.nixlore.dev>
+In-Reply-To: <128133@nixpkgs.nixlore.dev>
+References: <128133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128147#issuecomment-868868622
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128133#issuecomment-868869396
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, I force pushed after adding `platforms = platforms.linux;` and I only just saw you added a code change suggestion directly, but now I can't see it anymore. But the platforms attribute is there now.
+This breaks `python3.pkgs.json-logging`.
+cc @AluisioASG
