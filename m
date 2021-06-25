@@ -1,35 +1,69 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] foot: 1.7.2 -> 1.8.0
-Date: Fri, 25 Jun 2021 17:24:24 +0000
-Message-ID: <128121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] foot: 1.7.2 -> 1.8.0
+Date: Fri, 25 Jun 2021 17:24:25 +0000
+Message-ID: <128121.patch.4c10d0da45b1@nixpkgs.nixlore.dev>
+In-Reply-To: <128121@nixpkgs.nixlore.dev>
+References: <128121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128121/commits/4c10d0da45b1d5d0dcaf4342fd221f77c2d5705d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+* https://codeberg.org/dnkl/foot/releases/tag/1.8.0
 
-grapheme shaping, separate terminfo output
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* Enable grapheme shaping via fcft and utf8proc. Requires
+  `tweak.grapheme-shaping=yes` in foot.ini as well.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128121
-base-commit: 82b93ba640448187799715126686a273216e75d8
+ pkgs/applications/terminal-emulators/foot/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/foot/default.nix b/pkgs/applications/terminal-emulators/foot/default.nix
+index 5062329834c4..6667b309d1b3 100644
+--- a/pkgs/applications/terminal-emulators/foot/default.nix
++++ b/pkgs/applications/terminal-emulators/foot/default.nix
+@@ -16,6 +16,7 @@
+ , tllist
+ , wayland-protocols
+ , pkg-config
++, utf8proc
+ , allowPgo ? true
+ , python3  # for PGO
+ # for clang stdenv check
+@@ -25,7 +26,7 @@
+ }:
+ 
+ let
+-  version = "1.7.2";
++  version = "1.8.0";
+ 
+   # build stimuli file for PGO build and the script to generate it
+   # independently of the foot's build, so we can cache the result
+@@ -39,7 +40,7 @@ let
+ 
+     src = fetchurl {
+       url = "https://codeberg.org/dnkl/foot/raw/tag/${version}/scripts/generate-alt-random-writes.py";
+-      sha256 = "019bdiqfi3wx2lwrv3nhq83knc1r3lmqd5zgisa33wwshm2kyv7p";
++      sha256 = "0w4d0rxi54p8lvbynypcywqqwbbzmyyzc0svjab27ngmdj1034ii";
+     };
+ 
+     dontUnpack = true;
+@@ -93,7 +94,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchzip {
+     url = "https://codeberg.org/dnkl/${pname}/archive/${version}.tar.gz";
+-    sha256 = "0iabj9c0dj1r0m89i5gk2jdmwj4wfsai8na54x2w4fq406q6g9nh";
++    sha256 = "07irlhkvziv51cp5zn1yz8ljfnrnfjcykv5pgfwmpslw3nl5szxv";
+   };
+ 
+   nativeBuildInputs = [
+@@ -115,6 +116,7 @@ stdenv.mkDerivation rec {
+     wayland
+     libxkbcommon
+     fcft
++    utf8proc
+   ];
+ 
+   # recommended build flags for performance optimized foot builds
