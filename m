@@ -1,39 +1,148 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/26] imagemagick: 7.0.11-14 -> 7.1.0-0
-Date: Fri, 25 Jun 2021 07:21:01 +0000
-Message-ID: <128074.patch.bc3694b59c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/26] haskell.compiler.*: pull in unwrapped bintools for darwin
+Date: Fri, 25 Jun 2021 07:21:02 +0000
+Message-ID: <128074.patch.9a84eb7ec89b@nixpkgs.nixlore.dev>
 In-Reply-To: <128074@nixpkgs.nixlore.dev>
 References: <128074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128074/commits/bc3694b59c9f0a4295a10f0b9e16af35e2236203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128074/commits/9a84eb7ec89bbb89e39183bf52393429033f9592
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50967b77c0051ee7a5ca8d974d3cc43bf5069a5a)
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+GHC calls otool on darwin which is contained in the
+stdenv.cc.bintools.bintools derivation and thus needs adding to the
+runtime PATH of GHC. Since this is toolchain specific technically, we
+check for cctools instead of darwin (although I don't know if GHC
+or nixpkgs work on macOS without cctools).
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index d16537a75e5f..e36d38192b26 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
+This fixes usage of GHC in an environment where otool is not available
+and more specifically in stdenvNoCC which is used by writers.writeHaskell.
+Resolves #123228.
+
+(cherry picked from commit 118b28a127c79dbae8c513742fbb17f300407a4b)
+---
+ pkgs/development/compilers/ghc/8.10.4.nix | 11 ++++++++++-
+ pkgs/development/compilers/ghc/8.8.4.nix  | 11 ++++++++++-
+ pkgs/development/compilers/ghc/9.0.1.nix  | 11 ++++++++++-
+ pkgs/development/compilers/ghc/head.nix   | 11 ++++++++++-
+ 4 files changed, 40 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
+index da957f93520b..9c514efc282f 100644
+--- a/pkgs/development/compilers/ghc/8.10.4.nix
++++ b/pkgs/development/compilers/ghc/8.10.4.nix
+@@ -93,6 +93,15 @@ let
+   # see #84670 and #49071 for more background.
+   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
  
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.0.11-14";
-+  version = "7.1.0-0";
++  runtimeDeps = [
++    targetPackages.stdenv.cc.bintools
++    coreutils
++  ]
++  # On darwin, we need unwrapped bintools as well (for otool)
++  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
++    targetPackages.stdenv.cc.bintools.bintools
++  ];
++
+ in
+ stdenv.mkDerivation (rec {
+   version = "8.10.4";
+@@ -235,7 +244,7 @@ stdenv.mkDerivation (rec {
+     for i in "$out/bin/"*; do
+       test ! -h $i || continue
+       egrep --quiet '^#!' <(head -n 1 $i) || continue
+-      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
++      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
+     done
+   '';
  
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    sha256 = "sha256-s/+xwi/taPoDMckF4tX37/BPg9o1sqsipOoDERbK0ZA=";
-+    sha256 = "sha256-TmyJMzj5tHMrVm6xRguZmXIg7c6mHmqusMMdJAHNqNg=";
-   };
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index b0336ad3992d..fcb7db617d01 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -102,6 +102,15 @@ let
+   # see #84670 and #49071 for more background.
+   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
  
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
++  runtimeDeps = [
++    targetPackages.stdenv.cc.bintools
++    coreutils
++  ]
++  # On darwin, we need unwrapped bintools as well (for otool)
++  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
++    targetPackages.stdenv.cc.bintools.bintools
++  ];
++
+ in
+ stdenv.mkDerivation (rec {
+   version = "8.8.4";
+@@ -242,7 +251,7 @@ stdenv.mkDerivation (rec {
+     for i in "$out/bin/"*; do
+       test ! -h $i || continue
+       egrep --quiet '^#!' <(head -n 1 $i) || continue
+-      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
++      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
+     done
+   '';
+ 
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+index 58beef5d6882..a110d587874a 100644
+--- a/pkgs/development/compilers/ghc/9.0.1.nix
++++ b/pkgs/development/compilers/ghc/9.0.1.nix
+@@ -94,6 +94,15 @@ let
+   # see #84670 and #49071 for more background.
+   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
++  runtimeDeps = [
++    targetPackages.stdenv.cc.bintools
++    coreutils
++  ]
++  # On darwin, we need unwrapped bintools as well (for otool)
++  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
++    targetPackages.stdenv.cc.bintools.bintools
++  ];
++
+ in
+ stdenv.mkDerivation (rec {
+   version = "9.0.1";
+@@ -225,7 +234,7 @@ stdenv.mkDerivation (rec {
+     for i in "$out/bin/"*; do
+       test ! -h $i || continue
+       egrep --quiet '^#!' <(head -n 1 $i) || continue
+-      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
++      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
+     done
+   '';
+ 
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index a0ca13270a24..e1c1cdf8dc59 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -104,6 +104,15 @@ let
+   # see #84670 and #49071 for more background.
+   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
++  runtimeDeps = [
++    targetPackages.stdenv.cc.bintools
++    coreutils
++  ]
++  # On darwin, we need unwrapped bintools as well (for otool)
++  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
++    targetPackages.stdenv.cc.bintools.bintools
++  ];
++
+ in
+ stdenv.mkDerivation (rec {
+   inherit version;
+@@ -242,7 +251,7 @@ stdenv.mkDerivation (rec {
+     for i in "$out/bin/"*; do
+       test ! -h $i || continue
+       egrep --quiet '^#!' <(head -n 1 $i) || continue
+-      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
++      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
+     done
+   '';
+ 
