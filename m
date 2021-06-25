@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lima: init at 0.4.0
-Date: Fri, 25 Jun 2021 09:10:26 +0000
-Message-ID: <128052.rc658615730@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jun 2021 09:10:39 +0000
+Message-ID: <128052.rc658615878@nixpkgs.nixlore.dev>
 In-Reply-To: <128052.patch.06ad02acd14a@nixpkgs.nixlore.dev>
 References: <128052@nixpkgs.nixlore.dev> <128052.patch.06ad02acd14a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128052#discussion_r658615730
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128052#discussion_r658615878
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  anhduy = {
 
-Please move this to a separate commit.
-```
-maintainers: add anhduy
-lima: init at 0.4.0
-```
+Please put this into a separate commit with the message ``maintainers: add NAME`` and sort it alphabetically.
