@@ -1,27 +1,26 @@
-From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lima: init at 0.4.0
-Date: Fri, 25 Jun 2021 09:10:03 +0000
-Message-ID: <128052.rc658615443@nixpkgs.nixlore.dev>
-In-Reply-To: <128052.rc658613796@nixpkgs.nixlore.dev>
-References: <128052@nixpkgs.nixlore.dev> <128052.rc658613796@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jun 2021 09:10:26 +0000
+Message-ID: <128052.rc658615730@nixpkgs.nixlore.dev>
+In-Reply-To: <128052.patch.06ad02acd14a@nixpkgs.nixlore.dev>
+References: <128052@nixpkgs.nixlore.dev> <128052.patch.06ad02acd14a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128052#discussion_r658615443
-X-GitHub-Login: voanhduy1512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128052#discussion_r658615730
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/AkihiroSuda/lima";
-> +    description = "Linux virtual machines (on macOS, in most cases)";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ anhduy ];
-> +    platforms = with platforms; linux ++ darwin;
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -690,6 +690,12 @@
+>        fingerprint = "AA4B 8EC3 F971 D350 482E  4E20 0299 AFF9 ECBB 5169";
+>      }];
+>    };
+> +  anhduy = {
 
-got it, thanks
+Please move this to a separate commit.
+```
+maintainers: add anhduy
+lima: init at 0.4.0
+```
