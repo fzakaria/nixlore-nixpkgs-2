@@ -1,33 +1,31 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Remove myself as maintainer from two packages that I don't use
-Date: Fri, 25 Jun 2021 11:18:13 +0000
-Message-ID: <128088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnomeExtensions.gsconnect: Remove me as maintainer
+Date: Fri, 25 Jun 2021 11:18:14 +0000
+Message-ID: <128088.patch.8cd3949dfe8c@nixpkgs.nixlore.dev>
+In-Reply-To: <128088@nixpkgs.nixlore.dev>
+References: <128088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128088/commits/8cd3949dfe8c98f34a98b115b8315a378686b367
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128088
-base-commit: d4826151d4461aecf5eeda12cea75e77df7f72e9
+ pkgs/desktops/gnome/extensions/gsconnect/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/gsconnect/default.nix b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
+index 8906ebcddeca..a777da990d83 100644
+--- a/pkgs/desktops/gnome/extensions/gsconnect/default.nix
++++ b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
+@@ -110,7 +110,7 @@ stdenv.mkDerivation rec {
+     description = "KDE Connect implementation for Gnome Shell";
+     homepage = "https://github.com/andyholmes/gnome-shell-extension-gsconnect/wiki";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ etu ];
++    maintainers = teams.gnome.members;
+     platforms = platforms.linux;
+   };
+ }
