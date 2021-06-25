@@ -1,33 +1,33 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] php: Multiple package and extension updates
-Date: Fri, 25 Jun 2021 11:10:36 +0000
-Message-ID: <128087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] php.extensions.event: 3.0.4 -> 3.0.5
+Date: Fri, 25 Jun 2021 11:10:37 +0000
+Message-ID: <128087.patch.f03b54b8aa8f@nixpkgs.nixlore.dev>
+In-Reply-To: <128087@nixpkgs.nixlore.dev>
+References: <128087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128087/commits/f03b54b8aa8fe3d5bf75624ada2f3db946f0004d
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128087
-base-commit: 2274a926925c288e197d87723705153547727567
+ pkgs/development/php-packages/event/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/event/default.nix b/pkgs/development/php-packages/event/default.nix
+index 727543e6ee63..ed23bcc4b0b6 100644
+--- a/pkgs/development/php-packages/event/default.nix
++++ b/pkgs/development/php-packages/event/default.nix
+@@ -2,8 +2,8 @@
+ buildPecl {
+   pname = "event";
+ 
+-  version = "3.0.4";
+-  sha256 = "13yb3zvlx43cncawymiwbqyz8gzpq1g03vd0xjlw9vz75b4mwn1x";
++  version = "3.0.5";
++  sha256 = "0q5a83mcl97cyry5rd85j5xsjvflnki6s5cm56igjm0szxvgj39c";
+ 
+   configureFlags = [
+     "--with-event-libevent-dir=${libevent.dev}"
