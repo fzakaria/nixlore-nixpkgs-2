@@ -1,39 +1,33 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] php.packages.psalm: 4.6.1 -> 4.7.3
-Date: Fri, 25 Jun 2021 11:10:43 +0000
-Message-ID: <128087.patch.384d5c265492@nixpkgs.nixlore.dev>
-In-Reply-To: <128087@nixpkgs.nixlore.dev>
-References: <128087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Remove myself as maintainer from two packages that I don't use
+Date: Fri, 25 Jun 2021 11:18:13 +0000
+Message-ID: <128088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128087/commits/384d5c2654920277a38600b84b5ec2e08b116c0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128088
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/psalm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
-index 01160fc35fe6..b5c5550806f2 100644
---- a/pkgs/development/php-packages/psalm/default.nix
-+++ b/pkgs/development/php-packages/psalm/default.nix
-@@ -1,14 +1,14 @@
- { mkDerivation, fetchurl, makeWrapper, lib, php }:
- let
-   pname = "psalm";
--  version = "4.6.1";
-+  version = "4.7.3";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://github.com/vimeo/psalm/releases/download/${version}/psalm.phar";
--    sha256 = "sha256-YFeTSIfZ2u1KmpoKV5I7pMMvCk3u5ILktsunvoDnBsg=";
-+    sha256 = "0d8gxkpm4rc00a8br5wzjpglkwx95kr15s4z3cvxyf6iik1j5r47";
-   };
- 
-   phases = [ "installPhase" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128088
+base-commit: d4826151d4461aecf5eeda12cea75e77df7f72e9
