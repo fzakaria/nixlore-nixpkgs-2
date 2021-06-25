@@ -1,37 +1,49 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] salt: 3003 -> 3003.1
-Date: Fri, 25 Jun 2021 18:52:21 +0000
-Message-ID: <128131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salt: 3003 -> 3003.1
+Date: Fri, 25 Jun 2021 18:52:22 +0000
+Message-ID: <128131.patch.c0b46c6b596d@nixpkgs.nixlore.dev>
+In-Reply-To: <128131@nixpkgs.nixlore.dev>
+References: <128131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128131/commits/c0b46c6b596dd25f32733ff01156d3d769640ab5
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Salt 3003.1 was published, this time no CVEs (yay): https://docs.saltproject.io/en/latest/topics/releases/3003.1.html
-
-Need to patch out the contextvars dependency (which is included in python 3.7+).
-The same patch is discussed in arch: https://bugs.archlinux.org/task/71344
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Need to patch out the contextvars dependency (which is included in
+python 3.7+).
+The same patch is discussed in arch:
+https://bugs.archlinux.org/task/71344
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128131
-base-commit: 538d1234599eebca3875618e14cd49d5c11fa92a
+ pkgs/tools/admin/salt/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
+index 38ece95e3a47..0620bb285341 100644
+--- a/pkgs/tools/admin/salt/default.nix
++++ b/pkgs/tools/admin/salt/default.nix
+@@ -7,11 +7,11 @@
+ }:
+ python3.pkgs.buildPythonApplication rec {
+   pname = "salt";
+-  version = "3003";
++  version = "3003.1";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "xGiXM9/nOM8ofjHLP908uNFgYpUgKxjY5m1I03LVync=";
++    sha256 = "inGE095NFydhjw0/u6eeVDia7/hbcvTOuCALzBZ/br4=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -31,6 +31,8 @@ python3.pkgs.buildPythonApplication rec {
+   postPatch = ''
+     substituteInPlace "salt/utils/rsax931.py" \
+       --subst-var-by "libcrypto" "${openssl.out}/lib/libcrypto.so"
++    substituteInPlace requirements/base.txt \
++      --replace contextvars ""
+   '';
+ 
+   # The tests fail due to socket path length limits at the very least;
