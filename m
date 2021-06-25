@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueman: 2.1.4 -> 2.2.1
-Date: Fri, 25 Jun 2021 14:49:19 +0000
-Message-ID: <128108.c868554338@nixpkgs.nixlore.dev>
-In-Reply-To: <128108@nixpkgs.nixlore.dev>
-References: <128108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corerad: 0.3.1 -> 0.3.2
+Date: Fri, 25 Jun 2021 14:54:34 +0000
+Message-ID: <128109.merged.1624632874@nixpkgs.nixlore.dev>
+In-Reply-To: <128109@nixpkgs.nixlore.dev>
+References: <128109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128108#issuecomment-868554338
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128109
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #128110 for `release-21.05`.
+Merged into master as 759f70945a909a73250ffe3978f6ca982fdd07d2.
