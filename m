@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audit: fix static linking
-Date: Fri, 25 Jun 2021 17:53:10 +0000
-Message-ID: <109112.rc658940917@nixpkgs.nixlore.dev>
-In-Reply-To: <109112.patch.c938459ce0e8@nixpkgs.nixlore.dev>
-References: <109112@nixpkgs.nixlore.dev> <109112.patch.c938459ce0e8@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jun 2021 17:54:40 +0000
+Message-ID: <109112.rc658941823@nixpkgs.nixlore.dev>
+In-Reply-To: <109112.rc658940917@nixpkgs.nixlore.dev>
+References: <109112@nixpkgs.nixlore.dev> <109112.rc658940917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109112#discussion_r658940917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109112#discussion_r658941823
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # object files at command line.
 > +  + stdenv.lib.optionalString stdenv.targetPlatform.isStatic ''
 
-This should have been `hostPlatform`
+Ah, done in 0034539abab37c4cfbc281a084cf111a16e8a21d thanks @malbarbo! Just need to backport to 21.05.
