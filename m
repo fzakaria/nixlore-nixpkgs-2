@@ -1,24 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: add optional lua support
-Date: Fri, 25 Jun 2021 20:20:33 +0000
-Message-ID: <127686.r693165902@nixpkgs.nixlore.dev>
-In-Reply-To: <127686@nixpkgs.nixlore.dev>
-References: <127686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: Fix plugin support
+Date: Fri, 25 Jun 2021 20:40:40 +0000
+Message-ID: <127931.r693178001@nixpkgs.nixlore.dev>
+In-Reply-To: <127931@nixpkgs.nixlore.dev>
+References: <127931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127686#pullrequestreview-693165902
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127931#pullrequestreview-693178001
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-* [x] Diff LGTM
-* [x] Commit LGTM
-* [x] Builds locally with ``withLua ? true``
-* [x] Trivially tested: ``./result/bin/dovecot --help``
-
-Don't know anything about this package/have GUI/any other way of testing it.
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+Reviewed-by: dpausp <dpausp@users.noreply.github.com>
