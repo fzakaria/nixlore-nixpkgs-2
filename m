@@ -1,30 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: init at 0.13.0
-Date: Fri, 25 Jun 2021 18:21:18 +0000
-Message-ID: <128103.c868750833@nixpkgs.nixlore.dev>
-In-Reply-To: <128103@nixpkgs.nixlore.dev>
-References: <128103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sdcard: make firmware partition offset configurable
+Date: Fri, 25 Jun 2021 18:22:10 +0000
+Message-ID: <128082.rc658956699@nixpkgs.nixlore.dev>
+In-Reply-To: <128082.patch.1db54a5522a2@nixpkgs.nixlore.dev>
+References: <128082@nixpkgs.nixlore.dev> <128082.patch.1db54a5522a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128103#issuecomment-868750833
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128082#discussion_r658956699
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128103` at 33eb4c74 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+> @@ -55,6 +55,15 @@ in
+> [...]
+>      };
+>  
+> +    firmwarePartitionOffset = mkOption {
+> +      type = types.int;
+> +      default = 8;
+> +      description = ''
+> +        Gap in front of the /boot/firmware partition, in megabytes.
+> +        Can be extended to make more space for boards requiring to dd u-boot SPL before actual partitions.
 
-  1 package failed to build:
-
-- odin <https://gist.github.com/439c86ef6e0c59cfd729b08fe98ef24d>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 128103` at a5770c44 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- odin
+```suggestion
+        Can be increased to make more space for boards requiring to dd u-boot SPL before actual partitions.
+        
+        Unless you are building your own images pre-configured with an installed U-Boot, you can instead opt to delete the existing `FIRMWARE` partition, which is used **only** for the Raspberry Pi family of hardware.
+```
