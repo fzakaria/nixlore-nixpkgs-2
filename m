@@ -1,21 +1,19 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] inkscape-extensions.applytransforms: 0.0.0+unstable=2021-05-11
-Date: Fri, 25 Jun 2021 09:49:53 +0000
-Message-ID: <128037.rc658640441@nixpkgs.nixlore.dev>
-In-Reply-To: <128037.patch.1dea82ff051d@nixpkgs.nixlore.dev>
-References: <128037@nixpkgs.nixlore.dev> <128037.patch.1dea82ff051d@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jun 2021 09:50:14 +0000
+Message-ID: <128037.r692605623@nixpkgs.nixlore.dev>
+In-Reply-To: <128037@nixpkgs.nixlore.dev>
+References: <128037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128037#discussion_r658640441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128037#pullrequestreview-692605623
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/inkex/default.nix b/pkgs/development/python-modules/inkex/default.nix
-> @@ -0,0 +1,43 @@
-> +{
-> +  buildPythonPackage,
-> +  pkgs,
+Approved.
 
-could we import just inkscape here rather than all of pkgs?
+Seems good AFAICS, haven't tested
+
+Reviewed-by: raboof <raboof@users.noreply.github.com>
