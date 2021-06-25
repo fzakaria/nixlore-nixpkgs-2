@@ -1,16 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: 1.6 -> 1.6.1
-Date: Fri, 25 Jun 2021 14:23:59 +0000
-Message-ID: <128036.c868537532@nixpkgs.nixlore.dev>
-In-Reply-To: <128036@nixpkgs.nixlore.dev>
-References: <128036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.8.7 -> 1.8.8
+Date: Fri, 25 Jun 2021 14:55:29 +0000
+Message-ID: <128009.c868558573@nixpkgs.nixlore.dev>
+In-Reply-To: <128009@nixpkgs.nixlore.dev>
+References: <128009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128036#issuecomment-868537532
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128009#issuecomment-868558573
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm already planning to upgrade today or tomorrow, since I already have issues with wayland and I'd like to check if these get fixed there :) 
-Would file a backport PR then with wlroots and sway manually :)
+> Looks good, but note we just released Tailscale 1.10.0, so you might want to jump straight to that :)
+
+Ah, thanks for the hint! I'll throw that in soon too then, as there is no PR yet
