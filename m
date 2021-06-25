@@ -1,41 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.imap-tools: 0.41.0 -> 0.42.0
-Date: Fri, 25 Jun 2021 14:00:22 +0000
-Message-ID: <128106.patch.89733fadfe64@nixpkgs.nixlore.dev>
-In-Reply-To: <128106@nixpkgs.nixlore.dev>
-References: <128106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala-runners: init at unstable-2020-02-02
+Date: Fri, 25 Jun 2021 14:01:10 +0000
+Message-ID: <128060.rc658787467@nixpkgs.nixlore.dev>
+In-Reply-To: <128060.rc658777266@nixpkgs.nixlore.dev>
+References: <128060@nixpkgs.nixlore.dev> <128060.rc658777266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128106/commits/89733fadfe647acba895f78345890464960c5983
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128060#discussion_r658787467
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ikvk/imap_tools/releases/tag/v0.42.0
----
- pkgs/development/python-modules/imap-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/scala-runners/default.nix b/pkgs/development/compilers/scala-runners/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    owner = "dwijnand";
+> +    rev = "95e03c9f9de0fe0ab61eeb6dea2a364f9d081d31";
+> +    sha256 = "0mvlc6fxsh5d6gsyak9n3g98g4r061n8pir37jpiqb7z00m9lfrx";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin $out/lib
+> +    sed -ie "s_\Wcs\W_ ${coursier}/bin/coursier _" scala-runner
 
-diff --git a/pkgs/development/python-modules/imap-tools/default.nix b/pkgs/development/python-modules/imap-tools/default.nix
-index 75de29b233db..5d4e41c5e5f0 100644
---- a/pkgs/development/python-modules/imap-tools/default.nix
-+++ b/pkgs/development/python-modules/imap-tools/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "imap-tools";
--  version = "0.41.0";
-+  version = "0.42.0";
- 
-   disabled = isPy27;
- 
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = "ikvk";
-     repo = "imap_tools";
-     rev = "v${version}";
--    sha256 = "sha256-gtfVZTHeiYamKkcu9n/CJ4O4X1YneY2QB3XZnvtNL3U=";
-+    sha256 = "sha256-WNhhQ3iqqwyYyd+iOQVpsKAAfgJwJBaUR7rmYAEYUxw=";
-   };
- 
-   checkInputs = [
+`|` are preferred over `_`?
