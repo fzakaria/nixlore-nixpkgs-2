@@ -1,19 +1,36 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sdcard: make firmware partition offset configurable
-Date: Fri, 25 Jun 2021 20:33:57 +0000
-Message-ID: <128082.c868818712@nixpkgs.nixlore.dev>
-In-Reply-To: <128082@nixpkgs.nixlore.dev>
-References: <128082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: pass 'withX' to dbus
+Date: Fri, 25 Jun 2021 20:36:23 +0000
+Message-ID: <128140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128082#issuecomment-868818712
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128140
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, sorry if it sounded more negative than intended.
+###### Motivation for this change
 
-What you wrote here sounds about like I think. It's fine to bring in this change, but huh, I'd really like to live in the future where we finally overhaul that issue with disk images, and then the ARM boot story.
+###### Things done
 
-And yes, that change is fine here, given that it's not invasive.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+2 packages built:
+emacs-nox mozart2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128140
+base-commit: 9bd0578528cb8873732d1400133e120ed6ede73f
