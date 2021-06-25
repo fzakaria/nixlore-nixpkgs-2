@@ -1,18 +1,15 @@
-From: "timsofteng" <timsofteng@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Viber crashes under wayland
-Date: Thu, 24 Jun 2021 19:17:30 +0000
-Message-ID: <123352.c867889979@nixpkgs.nixlore.dev>
-In-Reply-To: <123352@nixpkgs.nixlore.dev>
-References: <123352@nixpkgs.nixlore.dev>
+Subject: Re: code-server: please update from 3.8.0 -> 3.12.0
+Date: Fri, 25 Jun 2021 00:28:22 +0000
+Message-ID: <123546.c868093872@nixpkgs.nixlore.dev>
+In-Reply-To: <123546@nixpkgs.nixlore.dev>
+References: <123546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123352#issuecomment-867889979
-X-GitHub-Login: timsofteng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123546#issuecomment-868093872
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> QT_QPA_PLATFORM=xcb viber
-
-yep. It works!
-Can it this variable be added into package until viber will be fixed?
+The current version is now 3.10.2
