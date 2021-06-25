@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jquake: discard debug messages by default
-Date: Fri, 25 Jun 2021 09:47:33 +0000
-Message-ID: <128030.rc658639006@nixpkgs.nixlore.dev>
-In-Reply-To: <128030.rc658198703@nixpkgs.nixlore.dev>
-References: <128030@nixpkgs.nixlore.dev> <128030.rc658198703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape-extensions.applytransforms: 0.0.0+unstable=2021-05-11
+Date: Fri, 25 Jun 2021 09:48:01 +0000
+Message-ID: <128037.rc658639276@nixpkgs.nixlore.dev>
+In-Reply-To: <128037.patch.5efd65b2d94b@nixpkgs.nixlore.dev>
+References: <128037@nixpkgs.nixlore.dev> <128037.patch.5efd65b2d94b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128030#discussion_r658639006
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128037#discussion_r658639276
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jquake/default.nix b/pkgs/applications/misc/jquake/default.nix
-> @@ -13,11 +15,14 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/graphics/inkscape/with-extensions.nix b/pkgs/applications/graphics/inkscape/with-extensions.nix
+> @@ -2,13 +2,19 @@
 > [...]
->    postPatch = ''
-> -    # JQuake emits a lot of debug-like messages in console, but I
-> -    # don't think it's in our interest to void them by default. Log them at
-> -    # the appropriate level.
-> -    sed -i "/^java/ s/$/\ | logger -p user.debug/" JQuake.sh
-> +    # Redirect standard output to the selected destination by appending
-> +    # 'logDestination' to the JVM invocation line
-> +    sed -i "/^java/ s/$/ ${logDestination}/" JQuake.sh
+> -, inkscapeExtensions ? []
+> +, inkscapeExtensions ? [ ]
+> +, inkscape-extensions
+>  }:
+>  
+> +let
+> +  allExtensions = lib.filter (pkg: lib.isDerivation pkg && !pkg.meta.broken or false) (lib.attrValues inkscape-extensions);
+> +  selectedExtensions = if inkscapeExtensions == null then allExtensions else inkscapeExtensions;
 
-> I think I don't understand what logDestination is doing inside the script.
-
-My bad, we no longer need that.
+all-the-things!
