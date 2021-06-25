@@ -1,36 +1,66 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] contour: init at 0.1.1
-Date: Fri, 25 Jun 2021 13:19:34 +0000
-Message-ID: <128101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] contour: init at 0.1.1
+Date: Fri, 25 Jun 2021 13:19:35 +0000
+Message-ID: <128101.patch.cec16bcaa3ea@nixpkgs.nixlore.dev>
+In-Reply-To: <128101@nixpkgs.nixlore.dev>
+References: <128101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128101/commits/cec16bcaa3ea81d552129b267cac88672215690c
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Testing notes:
- - doesn't work on wayland unless using the x11 backend (xwayland) with `QT_QPA_PLATFORM=xcb`, as it gives out `QWaylandGLContext: failed to create EGLContext, error=3009`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128101
-base-commit: 82b93ba640448187799715126686a273216e75d8
+ .../terminal-emulators/contour/default.nix    | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/terminal-emulators/contour/default.nix
+
+diff --git a/pkgs/applications/terminal-emulators/contour/default.nix b/pkgs/applications/terminal-emulators/contour/default.nix
+new file mode 100644
+index 000000000000..864a9e7c4876
+--- /dev/null
++++ b/pkgs/applications/terminal-emulators/contour/default.nix
+@@ -0,0 +1,27 @@
++{ lib, mkDerivation, fetchFromGitHub, cmake, pkg-config, freetype, libGL, pcre }:
++
++mkDerivation rec {
++  pname = "contour";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "christianparpart";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-P7t+M75ZWjFcGWngcbaurdit6e+pb0ILljimhYqW0NI=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++
++  buildInputs = [ freetype libGL pcre ];
++
++  meta = with lib; {
++    description = "Modern C++ Terminal Emulator";
++    homepage = "https://github.com/christianparpart/contour";
++    changelog = "https://github.com/christianparpart/contour/blob/HEAD/Changelog.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fortuneteller2k ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a005df9e60b4..fc5422f7db1a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -915,6 +915,8 @@ in
+ 
+   archi = callPackage ../tools/misc/archi { };
+ 
++  contour = libsForQt5.callPackage ../applications/terminal-emulators/contour { };
++
+   cool-retro-term = libsForQt5.callPackage ../applications/terminal-emulators/cool-retro-term { };
+ 
+   eterm = callPackage ../applications/terminal-emulators/eterm { };
