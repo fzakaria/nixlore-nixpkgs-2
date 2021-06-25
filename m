@@ -1,15 +1,33 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pydantic: 1.8.1 -> 1.8.2, python3Packages.fastapi: 0.65.0 -> 0.65.2
-Date: Fri, 25 Jun 2021 23:23:47 +0000
-Message-ID: <128133.c868881016@nixpkgs.nixlore.dev>
-In-Reply-To: <128133@nixpkgs.nixlore.dev>
-References: <128133@nixpkgs.nixlore.dev>
+Subject: buttersink recently fails to build on nixos-21.05
+Date: Fri, 25 Jun 2021 23:32:55 +0000
+Message-ID: <128151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128133#issuecomment-868881016
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128151
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rlly? That's broken for me on `master` (if I do a `nix-build --check`)
+**Describe the bug**
+buttersink built on 21.05 at the time of release, but https://github.com/NixOS/nixpkgs/pull/127563 triggered the build to no longer succeed: https://hydra.nixos.org/eval/1681446#tabs-errors
+
+```
+in job ‘nixpkgs.buttersink.x86_64-linux’:
+error: certifi-2021.05.30 not supported for interpreter python2.7
+```
+
+## Workarounds
+
+### Migrate buttersink to python3
+https://github.com/NixOS/nixpkgs/issues/101964 tracks the migration of Python applications to Python 3 and notes buttersink doesn't build on Python 3.
+
+### Build certifi for python2.7
+https://github.com/NixOS/nixpkgs/pull/127453
+
+### Find an alternative to buttersink that only depends on supported software
+?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128151
