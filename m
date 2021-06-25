@@ -1,42 +1,45 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/getty: add missing --keep-baud
-Date: Fri, 25 Jun 2021 21:33:26 +0000
-Message-ID: <128146.patch.f4b92c297544@nixpkgs.nixlore.dev>
-In-Reply-To: <128146@nixpkgs.nixlore.dev>
-References: <128146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.desktop-notifier: 3.2.3 -> 3.3.0
+Date: Fri, 25 Jun 2021 21:42:02 +0000
+Message-ID: <128147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128146/commits/f4b92c297544dc5fa3a759ed15a9bf3d2520b8e1
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128147
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd ships `units/serial-getty@.service.m4` with the `--keep-baud`
-option.
+###### Motivation for this change
 
-We override that unit, and didn't add the `--keep-baud` option. (We have
-it in our other getty options there).
+Upstream update
 
-Having `--keep-baud` in `serial-getty@` makes a lot of sense - the
-console keeps working if it's initialized with a less standard baud
-rate, such as the [Helios64](https://wiki.kobol.io/helios64/intro/).
+###### Things done
 
-(cherry picked from commit ba42d639f16dc774f4fa661243b640b034d7be0a)
+```
+$ nixpkgs-review rev desktop-notifier-3.3.0
+[...]
+6 packages updated:
+maestral maestral-qt python38Packages.desktop-notifier (3.2.3 → 3.3.0) python3.8-maestral python39Packages.desktop-notifier (3.2.3 → 3.3.0) python3.9-maestral
+[...]
+5 packages built:
+maestral maestral-gui python38Packages.desktop-notifier python39Packages.desktop-notifier python39Packages.maestral
+```
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/ttys/getty.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
-index 2480e681de8d..8345dfabeb7e 100644
---- a/nixos/modules/services/ttys/getty.nix
-+++ b/nixos/modules/services/ttys/getty.nix
-@@ -118,7 +118,7 @@ in
-       let speeds = concatStringsSep "," (map toString config.services.getty.serialSpeed); in
-       { serviceConfig.ExecStart = [
-           "" # override upstream default with an empty ExecStart
--          (gettyCmd "%I ${speeds} $TERM")
-+          (gettyCmd "%I --keep-baud ${speeds} $TERM")
-         ];
-         restartIfChanged = false;
-       };
+GitHub: https://github.com/NixOS/nixpkgs/pull/128147
+base-commit: 6845a74d4c85e0a392ee82a829d7fc8c9ecf4f08
