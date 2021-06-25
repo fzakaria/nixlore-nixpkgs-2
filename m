@@ -1,34 +1,23 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: code-server: update to 3.10.x
-Date: Fri, 25 Jun 2021 00:19:25 +0000
-Message-ID: <128056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manual: Fix missing semicolon in custom keyboard layout example
+Date: Fri, 25 Jun 2021 00:24:32 +0000
+Message-ID: <128057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128056
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128057
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+###### Motivation for this change
 
-- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+Typos.
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+###### Things done
 
-###### Project name
-`nix search` name: code-server
-
-current version: 3.9.0 (https://github.com/NixOS/nixpkgs/pull/118317)
-desired version: 3.10.2
-
-###### Notify maintainers
-
-maintainers: @offlinehacker @dguenther
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+- [x] Doc-only change.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128056
+GitHub: https://github.com/NixOS/nixpkgs/pull/128057
+base-commit: c83a8e49d2f9baeccdb138a3e5a5f0dd3afa986e
