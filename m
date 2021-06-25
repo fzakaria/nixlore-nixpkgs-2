@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.vadimcn.vscode-lldb: 1.6.4 -> 1.6.5
-Date: Fri, 25 Jun 2021 13:42:23 +0000
-Message-ID: <128072.merged.1624628543@nixpkgs.nixlore.dev>
-In-Reply-To: <128072@nixpkgs.nixlore.dev>
-References: <128072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt-offline: 1.8.1 -> unstable-2021-04-11
+Date: Fri, 25 Jun 2021 13:44:08 +0000
+Message-ID: <128070.rc658775083@nixpkgs.nixlore.dev>
+In-Reply-To: <128070.patch.ba15b39851fc@nixpkgs.nixlore.dev>
+References: <128070@nixpkgs.nixlore.dev> <128070.patch.ba15b39851fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128070#discussion_r658775083
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4399e70e7382415e32676e19e7e4ca059757e89d.
+> diff --git a/pkgs/tools/misc/apt-offline/default.nix b/pkgs/tools/misc/apt-offline/default.nix
+> @@ -1,21 +1,25 @@
+> [...]
+>  
+>    doCheck = false;
+>  
+>    # Requires python-qt4 (feel free to get it working).
+>    preFixup = ''rm "$out/bin/apt-offline-gui"'';
+>  
+> +  passthru.updateScript = unstableGitUpdater {
+> +  url = "https://github.com/rickysarraf/apt-offline.git";
+
+```suggestion
+    url = "https://github.com/rickysarraf/apt-offline.git";
+```
