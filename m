@@ -1,17 +1,27 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] move linux packages out of all-packages
-Date: Fri, 25 Jun 2021 15:24:04 +0000
-Message-ID: <123401.c868595553@nixpkgs.nixlore.dev>
-In-Reply-To: <123401@nixpkgs.nixlore.dev>
-References: <123401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3Packages.sip: 5.5.0 -> 6.1.1, pythonPackages.pyqt5: 5.15.2 -> 5.15.4, python3Packages.pyqt-builder: 1.6.0 -> 1.10.1
+Date: Fri, 25 Jun 2021 17:15:55 +0000
+Message-ID: <123378.rc658919821@nixpkgs.nixlore.dev>
+In-Reply-To: <123378.rc658728156@nixpkgs.nixlore.dev>
+References: <123378@nixpkgs.nixlore.dev> <123378.rc658728156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123401#issuecomment-868595553
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378#discussion_r658919821
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well we kind of already do this by having various attributes like "linux", "linux_lastest" instead of the user just saying what precise version of the kernel they want. Although in principle there is a tradeoff between "convenience for the user" and "complexity of the implementation", I think in this case the implementation is simple enough not to be an issue.
+> diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
+> @@ -13,31 +13,15 @@
+> [...]
+> -      postInstall = ''
+> -        cat << EOF > $out/${python.sitePackages}/PyQt5/__init__.py
+> -        from pkgutil import extend_path
+> -        __path__ = extend_path(__path__, __name__)
+> -        EOF
+> -      '';
+> -    });
+> +  inherit (pythonPackages) buildPythonPackage python isPy3k dbus-python sip pyqt-builder;
 
-Still if this is controversal, I could drop the respective commit for now. I think moving the packages into their own package set is valuable on its own (and its the part that causes merge conflicts). Would that be acceptable?
+There is probably a reason why it is like this and I think it is to support multiple qt5 versions. If there is not a good reason it would be good if it would be converted.
