@@ -1,15 +1,18 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.6.1 -> 5.6.2
-Date: Fri, 25 Jun 2021 13:06:37 +0000
-Message-ID: <128091.merged.1624626397@nixpkgs.nixlore.dev>
-In-Reply-To: <128091@nixpkgs.nixlore.dev>
-References: <128091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] signal-desktop: 5.6.1 -> 5.6.2
+Date: Fri, 25 Jun 2021 13:10:00 +0000
+Message-ID: <128100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128091
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128100
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1f8852faac7638e88d5e8a5b9ee2a7568685e3f.
+# Description
+Backport of #128091 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128100
+base-commit: e4d5cafe58421505a9a78175e2b6a2b88a1567ea
