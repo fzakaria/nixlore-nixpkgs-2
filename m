@@ -1,27 +1,52 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jquake: discard debug messages by default
-Date: Fri, 25 Jun 2021 03:00:51 +0000
-Message-ID: <128030.rc658440432@nixpkgs.nixlore.dev>
-In-Reply-To: <128030.rc658198703@nixpkgs.nixlore.dev>
-References: <128030@nixpkgs.nixlore.dev> <128030.rc658198703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protege-distribution: refactor patching process and icon generation
+Date: Fri, 25 Jun 2021 04:53:51 +0000
+Message-ID: <128027.c868202794@nixpkgs.nixlore.dev>
+In-Reply-To: <128027@nixpkgs.nixlore.dev>
+References: <128027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128030#discussion_r658440432
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128027#issuecomment-868202794
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jquake/default.nix b/pkgs/applications/misc/jquake/default.nix
-> @@ -13,11 +15,14 @@ stdenv.mkDerivation rec {
-> [...]
->    postPatch = ''
-> -    # JQuake emits a lot of debug-like messages in console, but I
-> -    # don't think it's in our interest to void them by default. Log them at
-> -    # the appropriate level.
-> -    sed -i "/^java/ s/$/\ | logger -p user.debug/" JQuake.sh
-> +    # Redirect standard output to the selected destination by appending
-> +    # 'logDestination' to the JVM invocation line
-> +    sed -i "/^java/ s/$/ ${logDestination}/" JQuake.sh
+Result of `nixpkgs-review pr 128027` at 810f43cd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think I don't understand what `logDestination` is doing inside the script. Also, it felt like the command would have gotten messier if I were to inline the expansion of `logOutput`, but I guess not...
+  1 package built successfully:
+
+- protege-distribution
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/web/protege-distribution/default.nix:72:5:
+```
+   |
+72 |     license = with licenses; [ asl20 bsd2 epl10 lgpl3 ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 128027` at faa85f53 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- protege-distribution
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/web/protege-distribution/default.nix:76:5:
+```
+   |
+76 |     license = with licenses; [ asl20 bsd2 epl10 lgpl3 ];
+   |     ^
+```
