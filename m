@@ -1,27 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireguard: add options to punch-through non-symmetric NATs
-Date: Fri, 25 Jun 2021 10:52:55 +0000
-Message-ID: <128014.rc658675928@nixpkgs.nixlore.dev>
-In-Reply-To: <128014.rc658377776@nixpkgs.nixlore.dev>
-References: <128014@nixpkgs.nixlore.dev> <128014.rc658377776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lima: init at 0.4.0
+Date: Fri, 25 Jun 2021 11:04:05 +0000
+Message-ID: <128052.rc658681503@nixpkgs.nixlore.dev>
+In-Reply-To: <128052.rc658647641@nixpkgs.nixlore.dev>
+References: <128052@nixpkgs.nixlore.dev> <128052.rc658647641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128014#discussion_r658675928
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128052#discussion_r658681503
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -419,6 +483,116 @@ let
+> diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +        # for setting the current endpoint of all configured peers.
-> +        script = ''
-> +          declare -A configured_keys
-> +          configured_keys=(${concatMapStringsSep " " (p:
-> +            optionalString (p.publicKey != peer.publicKey) "[${p.publicKey}]=1")
-> +            interfaceCfg.peers})
-> +          while true; do
-> +            exec < <(exec nc </dev/null --tcp --wait=${toString peer.endpointReceiving.refreshSeconds} \
+> +      --prefix PATH : ${lib.makeBinPath [ qemu ]}
+> +    installShellCompletion --cmd limactl \
+> +      --bash <($out/bin/limactl completion bash)
+> +    runHook postInstall
+> +  '';
+> +
+> +  installPhaseCheck = ''
+> +    $out/bin/limactl prune 2>&1
 
-Replaces stdin with the given file for the rest of the script (or until the next `exec <`). In this case, it's replaced with a process substitution, i.e. the output of the `nc` command is piped into the remainder of the script.
+Same error with `ofborg` https://github.com/NixOS/nixpkgs/pull/128052/checks?check_run_id=2913381618
