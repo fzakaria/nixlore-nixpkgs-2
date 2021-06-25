@@ -1,33 +1,36 @@
-From: "enderger" <enderger@users.noreply.github.com>
+From: "Daniel Hutzley" <endergeryt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ckan: 1.30.0 -> 1.30.4
-Date: Fri, 25 Jun 2021 23:33:16 +0000
-Message-ID: <128152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ckan: 1.30.0 -> 1.30.4
+Date: Fri, 25 Jun 2021 23:33:17 +0000
+Message-ID: <128152.patch.8c7fb8564df4@nixpkgs.nixlore.dev>
+In-Reply-To: <128152@nixpkgs.nixlore.dev>
+References: <128152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128152/commits/8c7fb8564df4cbfb7db4b58f797bcdbe50217325
 X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The current version is outdated, so this updates it.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128152
-base-commit: 013f2ce9b3f02f0d46a3f9ef39aefd61c603f89f
+ pkgs/games/ckan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/ckan/default.nix b/pkgs/games/ckan/default.nix
+index 9f25a1d50afa..3649369aeaad 100644
+--- a/pkgs/games/ckan/default.nix
++++ b/pkgs/games/ckan/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ckan";
+-  version = "1.30.0";
++  version = "1.30.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/KSP-CKAN/CKAN/releases/download/v${version}/ckan.exe";
+-    sha256 = "sha256-wih5NRzeOy4WMXQ3yV9W/m2x7B2C5T0F78TbpsngigQ=";
++    sha256 = "sha256-IgPqUEDpaIuGoaGoH2GCEzh3KxF3pkJC3VjTYXwSiQE=";
+   };
+ 
+   dontUnpack = true;
