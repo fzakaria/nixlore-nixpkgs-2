@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lima: init at 0.4.0
-Date: Fri, 25 Jun 2021 11:04:05 +0000
-Message-ID: <128052.rc658681503@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jun 2021 11:17:54 +0000
+Message-ID: <128052.rc658688425@nixpkgs.nixlore.dev>
 In-Reply-To: <128052.rc658647641@nixpkgs.nixlore.dev>
 References: <128052@nixpkgs.nixlore.dev> <128052.rc658647641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128052#discussion_r658681503
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128052#discussion_r658688425
+X-GitHub-Login: voanhduy1512
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  installPhaseCheck = ''
 > +    $out/bin/limactl prune 2>&1
 
-Same error with `ofborg` https://github.com/NixOS/nixpkgs/pull/128052/checks?check_run_id=2913381618
+You're right, just now I tested on nixos and not macos. Building on macos gives the same error
