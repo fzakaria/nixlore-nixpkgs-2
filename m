@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.desktop-notifier: 3.2.3 -> 3.3.0
-Date: Fri, 25 Jun 2021 23:05:14 +0000
-Message-ID: <128147.merged.1624662314@nixpkgs.nixlore.dev>
-In-Reply-To: <128147@nixpkgs.nixlore.dev>
-References: <128147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thrift: 0.14.1 -> 0.14.2
+Date: Fri, 25 Jun 2021 23:16:09 +0000
+Message-ID: <128111.r693245678@nixpkgs.nixlore.dev>
+In-Reply-To: <128111@nixpkgs.nixlore.dev>
+References: <128111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128147
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128111#pullrequestreview-693245678
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7aa015db9018883249bd9d9e35b8e0e0fc46627.
+Approved.
+
+Happy on nixos x86_64 too
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
