@@ -1,34 +1,46 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.vadimcn.vscode-lldb: 1.6.4 -> 1.6.5
-Date: Fri, 25 Jun 2021 06:53:49 +0000
-Message-ID: <128072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.vadimcn.vscode-lldb: normalize name and version
+Date: Fri, 25 Jun 2021 06:53:50 +0000
+Message-ID: <128072.patch.75a4674be1ff@nixpkgs.nixlore.dev>
+In-Reply-To: <128072@nixpkgs.nixlore.dev>
+References: <128072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128072/commits/75a4674be1ff568646dde0bd23dca3d34d69378d
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128072
-base-commit: c223fd60072771c8dea3bba2f8f866302aa4c956
+ pkgs/misc/vscode-extensions/vscode-lldb/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/default.nix b/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
+index 444f5a681216..f82a42886251 100644
+--- a/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
++++ b/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
+@@ -7,6 +7,8 @@ let
+   pname = "vscode-lldb";
+   version = "1.6.4";
+ 
++  vscodeExtUniqueId = "${publisher}.${pname}";
++
+   src = fetchFromGitHub {
+     owner = "vadimcn";
+     repo = "vscode-lldb";
+@@ -41,10 +43,10 @@ let
+ 
+   nodeDeps = nodePackages."vscode-lldb-build-deps-../../misc/vscode-extensions/vscode-lldb/build-deps";
+ 
+-in stdenv.mkDerivation rec {
+-  name = "vscode-extension-${pname}";
+-  inherit src;
+-  vscodeExtUniqueId = "${publisher}.${pname}";
++in stdenv.mkDerivation {
++  pname = "vscode-extension-${publisher}-${pname}";
++  inherit src version vscodeExtUniqueId;
++
+   installPrefix = "share/vscode/extensions/${vscodeExtUniqueId}";
+ 
+   nativeBuildInputs = [ cmake nodejs unzip makeWrapper ];
