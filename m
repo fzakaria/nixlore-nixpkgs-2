@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsboat: 2.23 -> 2.24
-Date: Fri, 25 Jun 2021 17:21:14 +0000
-Message-ID: <128107.merged.1624641674@nixpkgs.nixlore.dev>
-In-Reply-To: <128107@nixpkgs.nixlore.dev>
-References: <128107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] sourcetrail: fix
+Date: Fri, 25 Jun 2021 17:22:05 +0000
+Message-ID: <128120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128107
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128120
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 136fc3cd964a72f633295c24f4915ce47f687277.
+# Description
+Backport of #128054 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128120
+base-commit: 265e982c9d37e79a4fda5507405e44a42831d8d6
