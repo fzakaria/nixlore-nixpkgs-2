@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seatd: rename from libseat; build binary too; enable embedded seatd in library
-Date: Fri, 25 Jun 2021 16:59:59 +0000
-Message-ID: <128051.merged.1624640399@nixpkgs.nixlore.dev>
-In-Reply-To: <128051@nixpkgs.nixlore.dev>
-References: <128051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape-extensions.applytransforms: 0.0.0+unstable=2021-05-11
+Date: Fri, 25 Jun 2021 17:02:10 +0000
+Message-ID: <128037.rc658912096@nixpkgs.nixlore.dev>
+In-Reply-To: <128037.rc658640735@nixpkgs.nixlore.dev>
+References: <128037@nixpkgs.nixlore.dev> <128037.rc658640735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128037#discussion_r658912096
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da9bebaa588d39d4166f2ca15096db8d0308a0a0.
+> diff --git a/pkgs/applications/graphics/inkscape/extensions/applytransforms/default.nix b/pkgs/applications/graphics/inkscape/extensions/applytransforms/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +, stdenv
+> +, fetchFromGitHub
+> +, python3
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "inkscape-applytransforms";
+> +  version = "0.0.0+unstable=2021-05-11";
+
+I have read that manual section 10 times and this is what is written in it.
