@@ -1,19 +1,21 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seatd: rename from libseat; build binary too; enable embedded seatd in library
-Date: Fri, 25 Jun 2021 09:48:49 +0000
-Message-ID: <128051.r692652230@nixpkgs.nixlore.dev>
-In-Reply-To: <128051@nixpkgs.nixlore.dev>
-References: <128051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape-extensions.applytransforms: 0.0.0+unstable=2021-05-11
+Date: Fri, 25 Jun 2021 09:49:53 +0000
+Message-ID: <128037.rc658640441@nixpkgs.nixlore.dev>
+In-Reply-To: <128037.patch.1dea82ff051d@nixpkgs.nixlore.dev>
+References: <128037@nixpkgs.nixlore.dev> <128037.patch.1dea82ff051d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128051#pullrequestreview-692652230
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128037#discussion_r658640441
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/inkex/default.nix b/pkgs/development/python-modules/inkex/default.nix
+> @@ -0,0 +1,43 @@
+> +{
+> +  buildPythonPackage,
+> +  pkgs,
 
-I mostly added this as `libseat` since NixOS integrates sytemd by default, but for other distributions using nix packages this makes sense.
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+could we import just inkscape here rather than all of pkgs?
