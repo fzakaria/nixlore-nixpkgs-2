@@ -1,23 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Fri, 25 Jun 2021 15:06:34 +0000
-Message-ID: <127151.c868565857@nixpkgs.nixlore.dev>
-In-Reply-To: <127151@nixpkgs.nixlore.dev>
-References: <127151@nixpkgs.nixlore.dev>
+Subject: Re: nixops-1.7: no longer builds on master and 21.05
+Date: Fri, 25 Jun 2021 15:24:56 +0000
+Message-ID: <127423.c868597761@nixpkgs.nixlore.dev>
+In-Reply-To: <127423@nixpkgs.nixlore.dev>
+References: <127423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151#issuecomment-868565857
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127423#issuecomment-868597761
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] With `environment.noXlibs = true;` the `gtk3` build gets broken with:
-```
-  Run-time dependency cairo-xlib found: NO (tried pkgconfig)
-  
-  meson.build:521:97: ERROR: Dependency "cairo-xlib" not found, tried pkgconfig
-```
-That is a (future) channel blocker, via the `simple` test using `imports = [ ../modules/profiles/minimal.nix ];`
-
-EDIT: I can't see any change that might've triggered this.
+I thought about making PR to unstable/21.05 reverting change to exclude Phython 2 until this is fixed? Is this an option? (Worked locally for me but switched to nixopsUnstable for now)
