@@ -1,35 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.imap-tools: 0.41.0 -> 0.42.0
-Date: Fri, 25 Jun 2021 14:00:21 +0000
-Message-ID: <128106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.imap-tools: 0.41.0 -> 0.42.0
+Date: Fri, 25 Jun 2021 14:00:22 +0000
+Message-ID: <128106.patch.89733fadfe64@nixpkgs.nixlore.dev>
+In-Reply-To: <128106@nixpkgs.nixlore.dev>
+References: <128106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128106/commits/89733fadfe647acba895f78345890464960c5983
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/ikvk/imap_tools/releases/tag/v0.42.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128106
-base-commit: a40b1a62eb86f347a6f58b38ad1cf886000e4936
+ pkgs/development/python-modules/imap-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/imap-tools/default.nix b/pkgs/development/python-modules/imap-tools/default.nix
+index 75de29b233db..5d4e41c5e5f0 100644
+--- a/pkgs/development/python-modules/imap-tools/default.nix
++++ b/pkgs/development/python-modules/imap-tools/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "imap-tools";
+-  version = "0.41.0";
++  version = "0.42.0";
+ 
+   disabled = isPy27;
+ 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     owner = "ikvk";
+     repo = "imap_tools";
+     rev = "v${version}";
+-    sha256 = "sha256-gtfVZTHeiYamKkcu9n/CJ4O4X1YneY2QB3XZnvtNL3U=";
++    sha256 = "sha256-WNhhQ3iqqwyYyd+iOQVpsKAAfgJwJBaUR7rmYAEYUxw=";
+   };
+ 
+   checkInputs = [
