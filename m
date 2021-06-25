@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: 1.6 -> 1.6.1
-Date: Fri, 25 Jun 2021 08:59:17 +0000
-Message-ID: <128036.c868341743@nixpkgs.nixlore.dev>
-In-Reply-To: <128036@nixpkgs.nixlore.dev>
-References: <128036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lima: init at 0.4.0
+Date: Fri, 25 Jun 2021 09:05:21 +0000
+Message-ID: <128052.c868350944@nixpkgs.nixlore.dev>
+In-Reply-To: <128052@nixpkgs.nixlore.dev>
+References: <128052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128036#issuecomment-868341743
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128052#issuecomment-868350944
+X-GitHub-Login: voanhduy1512
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe backport wlroots as wlroots_0_14 to keep the default wlroots 0.13?
+thanks @zowoq for the suggestion. Using project Makefile is definitely better then my approach.
