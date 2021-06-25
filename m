@@ -1,33 +1,33 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "enderger" <enderger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buttersink recently fails to build on nixos-21.05
-Date: Fri, 25 Jun 2021 23:32:55 +0000
-Message-ID: <128151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ckan: 1.30.0 -> 1.30.4
+Date: Fri, 25 Jun 2021 23:33:16 +0000
+Message-ID: <128152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128151
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128152
+X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-buttersink built on 21.05 at the time of release, but https://github.com/NixOS/nixpkgs/pull/127563 triggered the build to no longer succeed: https://hydra.nixos.org/eval/1681446#tabs-errors
+###### Motivation for this change
+The current version is outdated, so this updates it.
 
-```
-in job ‘nixpkgs.buttersink.x86_64-linux’:
-error: certifi-2021.05.30 not supported for interpreter python2.7
-```
-
-## Workarounds
-
-### Migrate buttersink to python3
-https://github.com/NixOS/nixpkgs/issues/101964 tracks the migration of Python applications to Python 3 and notes buttersink doesn't build on Python 3.
-
-### Build certifi for python2.7
-https://github.com/NixOS/nixpkgs/pull/127453
-
-### Find an alternative to buttersink that only depends on supported software
-?
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128151
+GitHub: https://github.com/NixOS/nixpkgs/pull/128152
+base-commit: 013f2ce9b3f02f0d46a3f9ef39aefd61c603f89f
