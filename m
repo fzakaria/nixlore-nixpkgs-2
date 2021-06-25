@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.desktop-notifier: 3.2.3 -> 3.3.0
-Date: Fri, 25 Jun 2021 22:32:13 +0000
-Message-ID: <128147.r693232078@nixpkgs.nixlore.dev>
-In-Reply-To: <128147@nixpkgs.nixlore.dev>
-References: <128147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libint: init at 2.6.0
+Date: Fri, 25 Jun 2021 22:40:14 +0000
+Message-ID: <128083.rc659070285@nixpkgs.nixlore.dev>
+In-Reply-To: <128083.rc658913069@nixpkgs.nixlore.dev>
+References: <128083@nixpkgs.nixlore.dev> <128083.rc658913069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128147#pullrequestreview-693232078
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128083#discussion_r659070285
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Library for the evaluation of molecular integrals of many-body operators over Gaussian functions";
+> +    homepage = "https://github.com/evaleev/libint";
+> +    license = with licenses; [ lgpl3Only gpl3Only ];
+> +    maintainers = [ maintainers.markuskowa ];
+> +    platforms = platforms.linux;
+> +    timeout = 3 * 3600; # Long build time, not parallelized.
 
-In the current state, this seems to only support Linux. That should be reflected in `meta.platforms`.
+Is there a sensible _subset_ of the tests that could be selected for running? Edit: or have I misunderstood and the bulk of the time isn't even in the tests?
