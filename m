@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] move linux packages out of all-packages
-Date: Fri, 25 Jun 2021 15:00:33 +0000
-Message-ID: <123401.c868561814@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jun 2021 15:24:04 +0000
+Message-ID: <123401.c868595553@nixpkgs.nixlore.dev>
 In-Reply-To: <123401@nixpkgs.nixlore.dev>
 References: <123401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123401#issuecomment-868561814
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123401#issuecomment-868595553
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not in favor of `latestPackageWithModules`. Nix has never tried to automatically find a configuration that satisfies some constraints for the user; instead the user has to specify the desired configuration. Finding a feasible configuration is inherently slow (and I dread the logical end status - somebody writing a SAT solver in Nixpkgs...).
+Well we kind of already do this by having various attributes like "linux", "linux_lastest" instead of the user just saying what precise version of the kernel they want. Although in principle there is a tradeoff between "convenience for the user" and "complexity of the implementation", I think in this case the implementation is simple enough not to be an issue.
+
+Still if this is controversal, I could drop the respective commit for now. I think moving the packages into their own package set is valuable on its own (and its the part that causes merge conflicts). Would that be acceptable?
