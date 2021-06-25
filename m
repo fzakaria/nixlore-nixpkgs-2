@@ -1,15 +1,34 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: init at 0.13.0
-Date: Fri, 25 Jun 2021 18:59:34 +0000
-Message-ID: <128103.c868771004@nixpkgs.nixlore.dev>
-In-Reply-To: <128103@nixpkgs.nixlore.dev>
-References: <128103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] move linux packages out of all-packages
+Date: Fri, 25 Jun 2021 19:05:10 +0000
+Message-ID: <128134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128103#issuecomment-868771004
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128134
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, my bad, it only works on x86_64
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/123401 targeted at staging
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128134
+base-commit: ad3ed169292942d5bd17683e533eb3f2fdc69596
