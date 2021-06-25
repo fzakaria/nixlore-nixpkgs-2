@@ -1,49 +1,33 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] php.extensions.imagick: 3.4.4 -> 3.5.0
-Date: Fri, 25 Jun 2021 11:10:39 +0000
-Message-ID: <128087.patch.cb50ba70d7ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] php.extensions.protobuf: 3.17.2 -> 3.17.3
+Date: Fri, 25 Jun 2021 11:10:40 +0000
+Message-ID: <128087.patch.406ed4af815a@nixpkgs.nixlore.dev>
 In-Reply-To: <128087@nixpkgs.nixlore.dev>
 References: <128087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128087/commits/cb50ba70d7acd1e51f8bf054c483cbb683c99ba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128087/commits/406ed4af815a45e3ab9260b70f7bd0b6946d6973
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/imagick/default.nix          | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+ pkgs/development/php-packages/protobuf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/imagick/default.nix b/pkgs/development/php-packages/imagick/default.nix
-index 1af4f1a23b47..7da324b2e1a2 100644
---- a/pkgs/development/php-packages/imagick/default.nix
-+++ b/pkgs/development/php-packages/imagick/default.nix
-@@ -1,23 +1,10 @@
--{ buildPecl, fetchpatch, lib, imagemagick, pkg-config, pcre2 }:
-+{ buildPecl, lib, imagemagick, pkg-config, pcre2 }:
- 
+diff --git a/pkgs/development/php-packages/protobuf/default.nix b/pkgs/development/php-packages/protobuf/default.nix
+index 11db92e92e02..87007b1ea12b 100644
+--- a/pkgs/development/php-packages/protobuf/default.nix
++++ b/pkgs/development/php-packages/protobuf/default.nix
+@@ -3,8 +3,8 @@
  buildPecl {
-   pname = "imagick";
+   pname = "protobuf";
  
--  version = "3.4.4";
--  sha256 = "0xvhaqny1v796ywx83w7jyjyd0nrxkxf34w9zi8qc8aw8qbammcd";
--
--  patches = [
--    # Fix compatibility with PHP 8.
--    (fetchpatch {
--      url = "https://github.com/Imagick/imagick/pull/336.patch";
--      sha256 = "nuRdh02qaMx0s/5OzlfWjyYgZG1zgrYnAjsZ/UVIrUM=";
--    })
--    # Fix detection of ImageMagick 7.
--    (fetchpatch {
--      url = "https://github.com/Imagick/imagick/commit/09551fbf38c16cdaf4ade7c08744501cd82d2747.patch";
--      sha256 = "qUeQHP08kKOzuQdEpR8RSZ18Yhi0U9z24KwQcAx1UVg=";
--    })
--  ];
-+  version = "3.5.0";
-+  sha256 = "0afjyll6rr79am6d1p041bl4dj44hp9z4gzmlhrkvkdsdz1vfpbr";
+-  version = "3.17.2";
+-  sha256 = "0i4npj4sl8ihkzxc6m3vv3nlqk952z9bfwnrk90a9yakw5gfhlz5";
++  version = "3.17.3";
++  sha256 = "05nn6ps271vwrbr9w08lyyzsszabnqhz1x0vbblg0q8y2xrmb6dl";
  
-   configureFlags = [ "--with-imagick=${imagemagick.dev}" ];
-   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ pcre2 ];
+ 
