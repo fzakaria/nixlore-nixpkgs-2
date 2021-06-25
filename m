@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/getty: add missing --keep-baud
-Date: Fri, 25 Jun 2021 08:16:17 +0000
-Message-ID: <128079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/getty: add missing --keep-baud
+Date: Fri, 25 Jun 2021 08:16:18 +0000
+Message-ID: <128079.patch.ba42d639f16d@nixpkgs.nixlore.dev>
+In-Reply-To: <128079@nixpkgs.nixlore.dev>
+References: <128079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128079/commits/ba42d639f16dc774f4fa661243b640b034d7be0a
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,26 +20,21 @@ it in our other getty options there).
 
 Having `--keep-baud` in `serial-getty@` makes a lot of sense - the
 console keeps working if it's initialized with a less standard baud
-rate via `boot.kernelParams = ["console=ttyS2,1500000"]`, such as the [Helios64](https://wiki.kobol.io/helios64/intro/).
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+rate, such as the [Helios64](https://wiki.kobol.io/helios64/intro/).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128079
-base-commit: 0f441f5cad50230497666277a450c00fae03f702
+ nixos/modules/services/ttys/getty.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
+index 2480e681de8d..8345dfabeb7e 100644
+--- a/nixos/modules/services/ttys/getty.nix
++++ b/nixos/modules/services/ttys/getty.nix
+@@ -118,7 +118,7 @@ in
+       let speeds = concatStringsSep "," (map toString config.services.getty.serialSpeed); in
+       { serviceConfig.ExecStart = [
+           "" # override upstream default with an empty ExecStart
+-          (gettyCmd "%I ${speeds} $TERM")
++          (gettyCmd "%I --keep-baud ${speeds} $TERM")
+         ];
+         restartIfChanged = false;
+       };
