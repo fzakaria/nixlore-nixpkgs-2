@@ -1,34 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] home-assistant: support sia component
-Date: Fri, 25 Jun 2021 18:40:56 +0000
-Message-ID: <128128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.dataclasses-json: 0.5.2 -> 0.5.4
+Date: Fri, 25 Jun 2021 18:40:57 +0000
+Message-ID: <128128.patch.b3152c146754@nixpkgs.nixlore.dev>
+In-Reply-To: <128128@nixpkgs.nixlore.dev>
+References: <128128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128128/commits/b3152c1467549871d32e8aa2e88b61e5f883c030
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Support all components introduced with the latest release: https://www.home-assistant.io/blog/2021/06/02/release-20216/#new-integrations
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128128
-base-commit: 538d1234599eebca3875618e14cd49d5c11fa92a
+ pkgs/development/python-modules/dataclasses-json/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dataclasses-json/default.nix b/pkgs/development/python-modules/dataclasses-json/default.nix
+index 4a2a410c4ad5..f97217cd29ea 100644
+--- a/pkgs/development/python-modules/dataclasses-json/default.nix
++++ b/pkgs/development/python-modules/dataclasses-json/default.nix
+@@ -11,13 +11,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "dataclasses-json";
+-  version = "0.5.2";
++  version = "0.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "lidatong";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1gcnm41rwg0jvq4vhr57vv9hyasws425zl8h4p05x2nzq86l0w1n";
++    sha256 = "193xklf1xrsin7fr24yqx5ckr4m5s9v1bdyr00qr51j74hiy8qsv";
+   };
+ 
+   propagatedBuildInputs = [
