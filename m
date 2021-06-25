@@ -1,25 +1,17 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireguard: add options to punch-through non-symmetric NATs
-Date: Fri, 25 Jun 2021 22:21:28 +0000
-Message-ID: <128014.rc659064676@nixpkgs.nixlore.dev>
-In-Reply-To: <128014.rc658376363@nixpkgs.nixlore.dev>
-References: <128014@nixpkgs.nixlore.dev> <128014.rc658376363@nixpkgs.nixlore.dev>
+Subject: Re: awscli2 build fails on nixpkgs-unstable on Darwin
+Date: Fri, 25 Jun 2021 22:22:14 +0000
+Message-ID: <127982.c868862034@nixpkgs.nixlore.dev>
+In-Reply-To: <127982@nixpkgs.nixlore.dev>
+References: <127982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128014#discussion_r659064676
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127982#issuecomment-868862034
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -309,6 +366,11 @@ let
->          path = with pkgs; [ iproute2 wireguard-tools ];
->  
->          serviceConfig =
-> +          {
-> +            # Overcomes failure to resolve the endpoint's host
-> +            # (eg, when the resolver is not yet reachable).
-> +            Restart = "on-failure";
+No problem, this is one of the things I love about Nix. Unstable may break sometimes, but it's fairly easy to just override the broken package and roll forward.
 
-Indeed, thanks!
+BTW I got the hash from [searching for awscli2](https://search.nixos.org/packages?channel=unstable&show=awscli2&from=0&size=50&sort=relevance&query=awscli2), then clicking "Source" and looking at the history. There's also [`nix-versions`](https://lazamar.co.uk/nix-versions/).
