@@ -1,15 +1,23 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "ngiger" <ngiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: kotlin-1.4.0: 1 advisory [5.3]
-Date: Fri, 25 Jun 2021 10:13:21 +0000
-Message-ID: <113462.closed.1624616001@nixpkgs.nixlore.dev>
-In-Reply-To: <113462@nixpkgs.nixlore.dev>
-References: <113462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postrunner: init at 1.0.5
+Date: Fri, 25 Jun 2021 14:48:11 +0000
+Message-ID: <113317.c868553571@nixpkgs.nixlore.dev>
+In-Reply-To: <113317@nixpkgs.nixlore.dev>
+References: <113317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113462
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113317#issuecomment-868553571
+X-GitHub-Login: ngiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks jtojnar for your tipp. But I thinks these kind of tests work for python and haskell, but not for ruby gem packaged via bundlerEnv or bundlerApp. 
+And adding the lines 
+```ruby
+ passthru.doInstallCheck = true;
+  passthru.installCheckPhase = ''
+   echo doInstallCheck is true
+  '';
+```
+Did not produce any output neither.
