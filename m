@@ -1,27 +1,15 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jquake: discard debug messages by default
-Date: Fri, 25 Jun 2021 17:59:08 +0000
-Message-ID: <128030.rc658944357@nixpkgs.nixlore.dev>
-In-Reply-To: <128030.rc658926692@nixpkgs.nixlore.dev>
-References: <128030@nixpkgs.nixlore.dev> <128030.rc658926692@nixpkgs.nixlore.dev>
+Subject: Re: awscli2 build fails on nixpkgs-unstable on Darwin
+Date: Fri, 25 Jun 2021 18:33:49 +0000
+Message-ID: <127982.c868757846@nixpkgs.nixlore.dev>
+In-Reply-To: <127982@nixpkgs.nixlore.dev>
+References: <127982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128030#discussion_r658944357
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127982#issuecomment-868757846
+X-GitHub-Login: hazel-ocean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jquake/default.nix b/pkgs/applications/misc/jquake/default.nix
-> @@ -14,10 +16,9 @@ stdenv.mkDerivation rec {
-> [...]
->    postPatch = ''
-> -    # JQuake emits a lot of debug-like messages in console, but I
-> -    # don't think it's in our interest to void them by default. Log them at
-> -    # the appropriate level.
-> -    sed -i "/^java/ s/$/\ | logger -p user.debug/" JQuake.sh
-> +    # JQuake emits a lot of debug-like messages on stdout. Either drop the output
-> +    # stream entirely or log them at 'user.debug' level.
-> +    sed -i "/^java/ s/$/ ${if logOutput then "| logger -p user.debug" else ''> \/dev\/null''}/" JQuake.sh
-
-Oh but wait, I forgot to check if `\\` results to `\`, duh
+Ran into this issue as well. There must be a way to disable tests as a temporary workaround (living life dangerously, I know), but I don't know how to do that exactly with an override. `awscli2.override { doCheck = false; }` doesn't work as its using `buildPythonApplication`.
