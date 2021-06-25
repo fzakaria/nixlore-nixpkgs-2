@@ -1,83 +1,35 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildFHSUserEnv: Allow having custom /opt in the FHS environment
-Date: Fri, 25 Jun 2021 18:00:30 +0000
-Message-ID: <128126.patch.b681ad32540c@nixpkgs.nixlore.dev>
-In-Reply-To: <128126@nixpkgs.nixlore.dev>
-References: <128126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qogir-theme: 2021-04-20 -> 2021-06-25
+Date: Fri, 25 Jun 2021 18:19:10 +0000
+Message-ID: <128127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128126/commits/b681ad32540c5bcb93d3cb98dfd25f22f2eb5503
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128127
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildFHSUserEnv is meant primarily for running 3rd-party software
-which is difficult to patch for NixOS. Such software is often built to
-run from /opt. Currently, running such a software from FHS environment
-is difficult for two reasons:
+###### Motivation for this change
 
-1. If the 3rd-party software is put into the Nix store via a simple
-   derivation (with e.g. installPhase = "dpkg-deb -x $src $out"), the
-   content of /opt directory of that derivation does not appear in the
-   FHSEnv even if the derivation is specified in targetPkgs. This is
-   why we change env.nix.
+Update to version [2021-06-25](https://github.com/vinceliuice/Qogir-theme/releases/tag/2021-06-25)
 
-2. If using buildFHSUserEnvChroot and the host system has the /opt
-   directory, it always gets bind-mounted to the FHSEnv even if some
-   targetPkgs contain /opt (NB buildFHSUserEnvBubblewrap does not have
-   this problem). If that directory is not accessible for non-root
-   users (which is what docker's containerd does with /opt :-(), the
-   user running the FHSEnv cannot use it.
+###### Things done
 
-   With the change in chrootenv.c, /opt is not bind-mounted to the
-   container, but instead created as user-modifiable symlink to
-   /host/opt (see the init attribute in
-   build-fhs-userenv/default.nix). If needed, the user can remove this
-   symlink and create an empty /opt directory which is under his/her
-   control.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix    | 2 +-
- pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c | 2 +-
- pkgs/build-support/build-fhs-userenv/env.nix               | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-index b9c719a4c78b..0051961d9f17 100644
---- a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-+++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-@@ -156,7 +156,7 @@ let
-     done
-     cd ..
- 
--    for i in var etc; do
-+    for i in var etc opt; do
-       if [ -d "${staticUsrProfileTarget}/$i" ]; then
-         cp -rsHf "${staticUsrProfileTarget}/$i" "$i"
-       fi
-diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
-index 27e70e3fe5c4..d8d87cd7dacf 100644
---- a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
-+++ b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
-@@ -18,7 +18,7 @@
-   if (expr)                                                                    \
-     fail(#expr, errno);
- 
--const gchar *bind_blacklist[] = {"bin", "etc", "host", "real-host", "usr", "lib", "lib64", "lib32", "sbin", NULL};
-+const gchar *bind_blacklist[] = {"bin", "etc", "host", "real-host", "usr", "lib", "lib64", "lib32", "sbin", "opt", NULL};
- 
- int pivot_root(const char *new_root, const char *put_old) {
-   return syscall(SYS_pivot_root, new_root, put_old);
-diff --git a/pkgs/build-support/build-fhs-userenv/env.nix b/pkgs/build-support/build-fhs-userenv/env.nix
-index 226904f311b6..f24af87037f7 100644
---- a/pkgs/build-support/build-fhs-userenv/env.nix
-+++ b/pkgs/build-support/build-fhs-userenv/env.nix
-@@ -180,7 +180,7 @@ let
-     done
-     cd ..
- 
--    for i in var etc; do
-+    for i in var etc opt; do
-       if [ -d "${staticUsrProfileTarget}/$i" ]; then
-         cp -rsHf "${staticUsrProfileTarget}/$i" "$i"
-       fi
+GitHub: https://github.com/NixOS/nixpkgs/pull/128127
+base-commit: 538d1234599eebca3875618e14cd49d5c11fa92a
