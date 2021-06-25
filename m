@@ -1,30 +1,33 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gpgme: remove myself as maintainer
-Date: Fri, 25 Jun 2021 12:51:10 +0000
-Message-ID: <128098.patch.5c22826cdae1@nixpkgs.nixlore.dev>
-In-Reply-To: <128098@nixpkgs.nixlore.dev>
-References: <128098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: support rflink component
+Date: Fri, 25 Jun 2021 12:56:37 +0000
+Message-ID: <128099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128098/commits/5c22826cdae159fbb220dccbd20eeae04664142e
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128099
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gpgme/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-index 4f95b2dc0983..ccf03ccabdcf 100644
---- a/pkgs/development/libraries/gpgme/default.nix
-+++ b/pkgs/development/libraries/gpgme/default.nix
-@@ -85,6 +85,6 @@ stdenv.mkDerivation rec {
-     '';
-     license = with licenses; [ lgpl21Plus gpl3Plus ];
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ primeos ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128099
+base-commit: cd50708ec89e3d9e07501aa0e1396fcdf2cf515d
