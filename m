@@ -1,19 +1,67 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jgarte" <jgarte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Upgrade mint from 0.11.0 to 0.12.0
-Date: Wed, 23 Jun 2021 21:31:33 +0000
-Message-ID: <119348.c867173689@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jun 2021 17:50:23 +0000
+Message-ID: <119348.c868733845@nixpkgs.nixlore.dev>
 In-Reply-To: <119348@nixpkgs.nixlore.dev>
 References: <119348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119348#issuecomment-867173689
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119348#issuecomment-868733845
+X-GitHub-Login: jgarte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you test it and make a pr
-```nix
+@Artturin I tried both your suggestions but now I get the following error:
+```
+error: assertion (((builtins).elem  format)  [ ("make") ("crystal") ("shards") ]) failed at /home/jgart/nixpkgs/pkgs/development/compilers/crystal/build-package.nix:18:1
+```
+
+This is what my generated shard.lock looks like:
+
+```
+version: 2.0
+shards:
+  admiral:
+    git: https://github.com/jwaldrip/admiral.cr.git
+    version: 1.11.4
+
+  ameba:
+    git: https://github.com/crystal-ameba/ameba.git
+    version: 0.14.2
+
+  baked_file_system:
+    git: https://github.com/schovi/baked_file_system.git
+    version: 0.10.0
+
+  dotenv:
+    git: https://github.com/gdotdesign/cr-dotenv.git
+    version: 1.0.0
+
+  exception_page:
+    git: https://github.com/crystal-loot/exception_page.git
+    version: 0.1.5
+
+  kemal:
+    git: https://github.com/kemalcr/kemal.git
+    version: 1.0.0
+
+  kilt:
+    git: https://github.com/jeromegn/kilt.git
+    version: 0.4.1
+
+  markd:
+    git: https://github.com/icyleaf/markd.git
+    version: 0.4.0
+
+  radix:
+    git: https://github.com/luislavena/radix.git
+    version: 0.4.1
+```
+
+This is what my default.nix looks like:
+
+```
 { lib, fetchFromGitHub, crystal_1_0, openssl }:
 
 let
@@ -21,8 +69,8 @@ let
 
 in
 crystal.buildCrystalPackage rec {
-  pname = "mint";
   version = "0.13.1";
+  pname = "mint";
 
   src = fetchFromGitHub {
     owner = "mint-lang";
@@ -35,7 +83,7 @@ crystal.buildCrystalPackage rec {
     export HOME=$TMP
   '';
 
-  format = "shards";
+  format = "shards.nix";
 
   # Update with
   #   nix-shell -p crystal2nix --run crystal2nix
@@ -50,12 +98,14 @@ crystal.buildCrystalPackage rec {
     license = licenses.bsd3;
     maintainers = with maintainers; [ manveru ];
     platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
-    broken = lib.versionOlder crystal.version "1.0";
+    broken = lib.versionOlder crystal.version "0.33";
   };
 }
 ```
 
-```nix
+This is what my shards.nix looks like:
+
+```
 {
   admiral = {
     owner = "jwaldrip";
@@ -113,3 +163,5 @@ crystal.buildCrystalPackage rec {
   };
 }
 ```
+
+Anything else I might be doing wrong?
