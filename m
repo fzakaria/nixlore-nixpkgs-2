@@ -1,15 +1,23 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dota 2 no longer works on NixOS after nemestice update
-Date: Fri, 25 Jun 2021 12:51:02 +0000
-Message-ID: <128021.c868477210@nixpkgs.nixlore.dev>
-In-Reply-To: <128021@nixpkgs.nixlore.dev>
-References: <128021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourcetrail: fix
+Date: Fri, 25 Jun 2021 12:53:57 +0000
+Message-ID: <128054.rc658740796@nixpkgs.nixlore.dev>
+In-Reply-To: <128054.rc658557582@nixpkgs.nixlore.dev>
+References: <128054@nixpkgs.nixlore.dev> <128054.rc658557582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128021#issuecomment-868477210
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128054#discussion_r658740796
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-running steam-run from steam-run-native on dota2.sh works for me with no changes :tada:
+> diff --git a/pkgs/development/tools/sourcetrail/default.nix b/pkgs/development/tools/sourcetrail/default.nix
+> @@ -120,7 +120,7 @@ in stdenv.mkDerivation rec {
+>  
+>      # Sourcetrail attempts to copy clang headers from the LLVM store path
+>      substituteInPlace CMakeLists.txt \
+> -      --replace "\''${LLVM_BINARY_DIR}" '${llvmPackages.clang-unwrapped}'
+> +      --replace "\''${LLVM_BINARY_DIR}" '${llvmPackages.clang-unwrapped.lib}'
+
+I would have done that to start with if I knew it worked.
