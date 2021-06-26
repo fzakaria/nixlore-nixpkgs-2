@@ -1,34 +1,58 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "Hunter Jones" <hjones2199@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] indilib: 1.9.0 -> 1.9.1
-Date: Sat, 26 Jun 2021 18:16:56 +0000
-Message-ID: <128240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] indilib: 1.9.0 -> 1.9.1
+Date: Sat, 26 Jun 2021 18:16:57 +0000
+Message-ID: <128240.patch.15270b5c83ff@nixpkgs.nixlore.dev>
+In-Reply-To: <128240@nixpkgs.nixlore.dev>
+References: <128240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128240/commits/15270b5c83ffcf1e16e8866838367c9147397575
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates to indilib, indi-3rdparty, and indi-firmware should be done in lockstep to prevent broken state if the indilib API changes. nixpkgs-update is only detecting the base indilib, so it currently must be manually updated (hence why #128224 was closed).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128240
-base-commit: 42cadf5a768c81d912adba037d30c39d09f326c7
+ .../libraries/science/astronomy/indilib/default.nix           | 4 ++--
+ .../libraries/science/astronomy/indilib/indi-full.nix         | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+index 7a9a5a80700f..eb0f34db26f5 100644
+--- a/pkgs/development/libraries/science/astronomy/indilib/default.nix
++++ b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "indilib";
+-  version = "1.9.0";
++  version = "1.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "indilib";
+     repo = "indi";
+     rev = "v${version}";
+-    sha256 = "sha256-YdVBzhz+Gim27/Js5MhEJNukoXp5eK9/dZ+JQVyls0M=";
++    sha256 = "sha256-qXGTHyXhJrApexQL31fba0ZvnHEyTsY3Tb7aB4GpGn4=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
+index 50aa9fb8b4ac..4ac9a122fd2f 100644
+--- a/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
++++ b/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
+@@ -1,12 +1,12 @@
+ { stdenv, lib, callPackage, fetchFromGitHub, indilib }:
+ 
+ let
+-  indi-version = "1.9.0";
++  indi-version = "1.9.1";
+   indi-3rdparty-src = fetchFromGitHub {
+     owner = "indilib";
+     repo = "indi-3rdparty";
+     rev = "v${indi-version}";
+-    sha256 = "sha256-5VR1MN52a0ZtaHYw4lD6LWmnvc1oHlfE5GLGbfBKvqE=";
++    sha256 = "sha256-F0O4WUYdUL6IjJyON/XJp78v4n5rj0unm1xTzEsEH0k=";
+   };
+   indi-firmware = callPackage ./indi-firmware.nix {
+     version = indi-version;
