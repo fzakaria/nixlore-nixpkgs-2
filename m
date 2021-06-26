@@ -1,193 +1,48 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "brprice" <brprice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-20.09] imagemagick6: 6.9.12-16 -> 6.9.12-17
-Date: Sat, 26 Jun 2021 15:40:02 +0000
-Message-ID: <128210.c869019967@nixpkgs.nixlore.dev>
-In-Reply-To: <128210@nixpkgs.nixlore.dev>
-References: <128210@nixpkgs.nixlore.dev>
+Subject: `nixos-rebuild build-vm-with-bootloader` does not share the host's nix store properly
+Date: Sat, 26 Jun 2021 15:45:01 +0000
+Message-ID: <128216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128210#issuecomment-869019967
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128216
+X-GitHub-Login: brprice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128210` at 76b1c725 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+VMs created by `nixos-rebuild build-vm` and `nixos-rebuild build-vm-with-bootloader` both share `/nix/store` with their host (via an overlayfs), but only `build-vm` properly populates the vm's nix db. This leads to needless downloading of packages when doing a `nix shell nixpkgs#coreutils`, for instance.
 
-  9 packages marked as broken and skipped:
+The underlying reason for this is that `build-vm` registers the closure of the vm in its nix db: `nix-store --dump-db` will show lots of output; however, `build-vm-with-bootloader` does not: `nix-store --dump-db` will be blank. This leads nix to ignore everything in `/nix/.ro-store`, and re-download into `/nix/.rw-store/store` as needed.
 
-- asymptote
-- autotrace
-- betterlockscreen
-- devede
-- gopro
-- i3lock-fancy
-- invoice2data
-- k9copy
-- split2flac
+**To Reproduce**
+Steps to reproduce the behavior:
+1. (Optionally create a suitable configuration.nix. I am using the flake https://gist.github.com/brprice/c3a4e16db5660587fd325659b0143588)
+2. `nixos-rebuild build-vm --flake <path/to/flake>#bare` (if you are using the linked flake; adjust if not)
+3. the output tells you how to run the vm, do so, and inside note that `nix-store --dump-db` gives lots of output (this is the good case)
+4. `rm vmhost.qcow2`
+5. (Unfortunately, the vm-with-bootloader does not print out where the result lives, and prior to https://github.com/NixOS/nixpkgs/pull/123720, a result symlink is not created, so we will have to find the output manually. The `-v` in the next command is vital for that) `nixos-rebuild build-vm-with-bootloader -v --flake <path/to/flake>#bare`
+6. [skip this if a result symlink is created] The penultimate line of output should look like `building '/nix/store/kpr3f65i050ia9qqd6cd3bzir6jw0qwk-run-nixos-vm.drv'...`; run `nix-store -q --outputs <that /nix/store/....drv>` to find the script to run the vm.
+7. run the vm just created and inside note that `nix-store --dump-db` gives no output (this is the bad case)
 
-  5 packages failed to build:
+**Expected behavior**
+That the two vms should behave the same for this test. In particular, that the vm-with-bootloader should have a bunch of paths registered in its nix db.
 
-- imgproxy <https://gist.github.com/47a70ad9bc202e2aa3ca7799135a20ed>
-- openspades <https://gist.github.com/69cb44145ecb4eed5df27582a67b5597>
-- python38Packages.pythonmagick <https://gist.github.com/61cc64de81c0423c5e1b34e8895c592c>
-- synfigstudio <https://gist.github.com/728eec7baac6e757ae18f80bc9639fe1>
-- vimiv <https://gist.github.com/b6e4a8b663cc6bc1ccf4979570106381>
+**Notify maintainers**
+Last to touch `/nixos/modules/virtualisation/qemu-vm.nix`: @worldofpeace; The last people who touched relevant lines: @dezgeg, @edolstra, @eonpatapon
 
-  86 packages skipped due to time constraints:
+**Metadata**
+```
+$ nix run nixpkgs#nix-info
+system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.4pre20210601_5985b8b, channels(root): "nixos-20.09.2290.647cc06986c", channels(ben): "", nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixos
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
 
-- abiword
-- adapta-gtk-theme
-- arc-theme
-- arx-libertatis
-- asciidoc-full
-- asciidoc-full-with-plugins
-- baresip
-- bibata-cursors
-- bibata-cursors-translucent
-- bibata-extra-cursors
-- ...
-
-  70 packages built successfully:
-
-- asc-key-to-qr-code-gif
-- awesome (awesome-4-0)
-- beets
-- blockhash
-- brasero-original
-- calibre (calibre-py3)
-- calibre-py2
-- cataract
-- cataract-unstable
-- cd-hit
-- chafa
-- cuneiform
-- dmtx-utils
-- docbook2odf
-- dvd-slideshow
-- dvdauthor
-- dvdbackup
-- fbida
-- fgallery
-- fontpreview
-- foxtrotgps
-- fped
-- goattracker
-- goattracker-stereo
-- i3lock-pixeled
-- imagemagick
-- imagemagickBig
-- imagemagick_light
-- kitty
-- libpst
-- libwmf
-- mail-notification
-- mate.caja-extensions
-- mediainfo-gui
-- netbeans
-- noteshrink
-- optar
-- pdf-redact-tools
-- pdf2odt
-- pdfsandwich
-- perl530Packages.PerlMagick
-- perl532Packages.PerlMagick
-- pfstools
-- phash
-- pqiv
-- protonvpn-gui
-- pstoedit
-- python27Packages.SQLAlchemy-ImageAttach
-- python37Packages.SQLAlchemy-ImageAttach
-- python37Packages.pywal
-- python38Packages.SQLAlchemy-ImageAttach
-- pywal (python38Packages.pywal)
-- recoverjpeg
-- rss-glx
-- shutter
-- stm32cubemx
-- swaylock-fancy
-- tango-icon-theme
-- timelapse-deflicker
-- tuxpaint
-- variety
-- vips
-- windowmaker
-- wpgtk
-- wv
-- xastir
-- xfce.xfce4icontheme (xfce.xfce4-icon-theme)
-- xfce.xfce4-windowck-plugin (xfce.xfce4_windowck_plugin)
-- yubikey-personalization-gui
-- zbar
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 128210` at 76b1c725 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages marked as broken and skipped:
-
-- autotrace
-- invoice2data
-- k9copy
-
-  1 package failed to build:
-
-- python38Packages.pythonmagick <https://gist.github.com/a85c119ef13a794b9ddddd0380503aa5>
-
-  172 packages skipped due to time constraints:
-
-- abiword
-- adapta-gtk-theme
-- arc-theme
-- arx-libertatis
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asymptote
-- awesome (awesome-4-0)
-- baresip
-- beets
-- ...
-
-  34 packages built successfully:
-
-- asc-key-to-qr-code-gif
-- betterlockscreen
-- blockhash
-- brasero-original
-- devede
-- docbook2odf
-- dvd-slideshow
-- dvdauthor
-- fbida
-- fgallery
-- fontpreview
-- gopro
-- i3lock-fancy
-- i3lock-pixeled
-- imagemagick
-- imagemagickBig
-- imagemagick_light
-- ledger-live-desktop
-- libwmf
-- nixos-icons
-- noteshrink
-- optar
-- pdf-redact-tools
-- pdf2odt
-- pdfsandwich
-- perl532Packages.PerlMagick
-- python37Packages.pywal
-- pywal (python38Packages.pywal)
-- recoverjpeg
-- shutter
-- swaylock-fancy
-- timelapse-deflicker
-- wpgtk
-- xscast
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128216
