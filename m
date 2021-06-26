@@ -1,33 +1,55 @@
-From: "cburstedde" <cburstedde@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] p4est, p4est-sc: init at current prev3-develop tip
-Date: Sat, 26 Jun 2021 15:17:54 +0000
-Message-ID: <128015.rc659179559@nixpkgs.nixlore.dev>
-In-Reply-To: <128015.rc658266262@nixpkgs.nixlore.dev>
-References: <128015@nixpkgs.nixlore.dev> <128015.rc658266262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_xanmod: match features on homepage
+Date: Sat, 26 Jun 2021 15:38:56 +0000
+Message-ID: <128007.rc659181630@nixpkgs.nixlore.dev>
+In-Reply-To: <128007.patch.4788060b46c0@nixpkgs.nixlore.dev>
+References: <128007@nixpkgs.nixlore.dev> <128007.patch.4788060b46c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128015#discussion_r659179559
-X-GitHub-Login: cburstedde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128007#discussion_r659181630
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/p4est-sc/default.nix b/pkgs/development/libraries/p4est-sc/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +, which, gnum4, autoconf, automake, libtool, pkgconf
-> +, p4est-sc-debugEnable ? true, p4est-sc-mpiSupport ? true
-> +, mpi ? null, openmpi ? null, openssh ? null, zlib
-> +}:
-> +
-> +# we prefer MPICH over OpenMPI; call accordingly
-> +assert p4est-sc-mpiSupport -> mpi != null;
-> +assert p4est-sc-mpiSupport && mpi == openmpi -> openssh != null;
+> diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+> @@ -15,6 +15,13 @@ buildLinux (args // rec {
+>      sha256 = "sha256-eFIWlguU1hnkAgTbRxSMTStq0X7XW4IT1/9XlQSgdMQ=";
+>    };
+>  
+> +  structuredExtraConfig = with lib.kernel; {
+> +    PREEMPT = lib.mkForce yes;
 
-Thanks for your comments, they helped a lot. I've updated the PR accordingly.
+Additional changes, so all the features mentioned on the homepage are applied (WIP untested):
 
-> mpi is an alias to openmpi.
+```suggestion
+  
+    # Preemptive Full Tickless Kernel at 500Hz.
+    PREEMPT = lib.mkForce yes;
+    PREEMPT_VOLUNTARY = lib.mkForce no;
+    NO_HZ_FULL = yes;
+    HZ_500 = yes;
 
-I saw that, however, I myself prefer using on overlay with mpi = mpich. I'd like p4est to work with both (or without mpi, obviously). With openmpi, running make check requires openssh. Conversely, with mpich, openssh is not required.
+    # Google's Multigenerational LRU Framework.
+    LRU_GEN = yes;
 
-I'd like to keep the dependencies minimal in any case. Naively, I'd like to also not require packages in the argument list to default.nix in case mpi or openssh disappear somehow (unlikely, but I like to be prepared regardless). Can we keep this as is, or is there a stronger argument for removing the default null values in the argument list?
+    # Google's BBRv2 TCP congestion Control.
+    DEFAULT_BBR2 = yes;
+    DEFAULT_TCP_CONG = freeform "bbr2";
+    TCP_CONG_BBR2 = yes;
+
+    # FQ-PIE Packet Scheduling.
+    NET_SCH_DEFAULT = yes;
+    DEFAULT_FQ_PIE = yes;
+    DEFAULT_NET_SCH = freeform "fq_pie";
+
+    # Graysky's additional CPU optimizations for GCC / Clang.
+    CC_OPTIMIZE_FOR_PERFORMANCE_O3 = yes;
+
+    # Android Ashmem and Binder IPC Driver as module for Anbox.
+    ANDROID = yes;
+    ANDROID_BINDERFS = module;
+    ANDROID_BINDER_DEVICES = freeform "binder,hwbinder,vndbinder";
+    ANDROID_BINDER_IPC = module;
+    ASHMEM = module;
+```
