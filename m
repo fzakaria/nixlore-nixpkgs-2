@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sat, 26 Jun 2021 12:45:48 +0000
-Message-ID: <127151.merged.1624711548@nixpkgs.nixlore.dev>
-In-Reply-To: <127151@nixpkgs.nixlore.dev>
-References: <127151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo: Apply patch to fix PDF output
+Date: Sat, 26 Jun 2021 13:27:56 +0000
+Message-ID: <127120.merged.1624714076@nixpkgs.nixlore.dev>
+In-Reply-To: <127120@nixpkgs.nixlore.dev>
+References: <127120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127120
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40bb731ec71bdd7e85ae8c00208d90042e98ce21.
+Merged into staging as 56ad2c50e66375c35e9ff2b80b916120afcd2b14.
