@@ -1,13 +1,13 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Add txredisapi to matrix-synapse dependencies
-Date: Sat, 26 Jun 2021 16:23:18 +0000
-Message-ID: <128048.rc659189189@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 16:25:42 +0000
+Message-ID: <128048.rc659189381@nixpkgs.nixlore.dev>
 In-Reply-To: <128048.rc659187332@nixpkgs.nixlore.dev>
 References: <128048@nixpkgs.nixlore.dev> <128048.rc659187332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128048#discussion_r659189189
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128048#discussion_r659189381
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-Because there are no tests. The only tests are the unit tests ran in the nixos test
+I didn't want you to tell me that but rather add a comment with that information.
