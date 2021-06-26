@@ -1,17 +1,27 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make backport bot link to criteria, make `CONTRIBUTING.md` more prominent
-Date: Sat, 26 Jun 2021 10:39:27 +0000
-Message-ID: <128163.r693299021@nixpkgs.nixlore.dev>
-In-Reply-To: <128163@nixpkgs.nixlore.dev>
-References: <128163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libint: init at 2.6.0
+Date: Sat, 26 Jun 2021 10:42:24 +0000
+Message-ID: <128083.rc659152084@nixpkgs.nixlore.dev>
+In-Reply-To: <128083.rc658913069@nixpkgs.nixlore.dev>
+References: <128083@nixpkgs.nixlore.dev> <128083.rc658913069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128163#pullrequestreview-693299021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128083#discussion_r659152084
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Library for the evaluation of molecular integrals of many-body operators over Gaussian functions";
+> +    homepage = "https://github.com/evaleev/libint";
+> +    license = with licenses; [ lgpl3Only gpl3Only ];
+> +    maintainers = [ maintainers.markuskowa ];
+> +    platforms = platforms.linux;
+> +    timeout = 3 * 3600; # Long build time, not parallelized.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+(wrong robert ;) Understood. Doesn't sound like there's an easy workaround.
