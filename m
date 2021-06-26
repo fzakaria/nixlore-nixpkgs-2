@@ -1,66 +1,80 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.txredisapi: init at 1.4.7
-Date: Sat, 26 Jun 2021 01:43:09 +0000
-Message-ID: <128162.patch.986e784fe7e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.txredisapi: Add unit test
+Date: Sat, 26 Jun 2021 01:43:10 +0000
+Message-ID: <128162.patch.78747d071ad4@nixpkgs.nixlore.dev>
 In-Reply-To: <128162@nixpkgs.nixlore.dev>
 References: <128162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128162/commits/986e784fe7e902411044b01763b3aa4ac30eeaef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128162/commits/78747d071ad4858baeb0768988b408680cdac3cb
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6d90bc1c110dc4bb06d253210be51ea97633fac9)
+(cherry picked from commit f7f52a4fbf9cce72ec5be144ac5e665071f0da61)
 ---
- .../python-modules/txredisapi/default.nix     | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/txredisapi/default.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/txredisapi.nix                    | 27 +++++++++++++++++++
+ .../python-modules/txredisapi/default.nix     |  2 ++
+ 3 files changed, 30 insertions(+)
+ create mode 100644 nixos/tests/txredisapi.nix
 
-diff --git a/pkgs/development/python-modules/txredisapi/default.nix b/pkgs/development/python-modules/txredisapi/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e7cf1fbbda4d..0b7a81db4efa 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -431,6 +431,7 @@ in
+   trezord = handleTest ./trezord.nix {};
+   trickster = handleTest ./trickster.nix {};
+   trilium-server = handleTestOn ["x86_64-linux"] ./trilium-server.nix {};
++  txredisapi = handleTest ./txredisapi.nix {};
+   tuptime = handleTest ./tuptime.nix {};
+   turbovnc-headless-server = handleTest ./turbovnc-headless-server.nix {};
+   ucg = handleTest ./ucg.nix {};
+diff --git a/nixos/tests/txredisapi.nix b/nixos/tests/txredisapi.nix
 new file mode 100644
-index 000000000000..00da16c040fe
+index 000000000000..bc3814a71375
 --- /dev/null
++++ b/nixos/tests/txredisapi.nix
+@@ -0,0 +1,27 @@
++import ./make-test-python.nix ({ pkgs, ... }:
++{
++  name = "txredisapi";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ dandellion ];
++  };
++
++  nodes = {
++    machine =
++      { pkgs, ... }:
++
++      {
++        services.redis.enable = true;
++        services.redis.unixSocket = "/run/redis/redis.sock";
++
++        environment.systemPackages = with pkgs; [ (python38.withPackages (ps: [ ps.twisted ps.txredisapi ps.mock ]))];
++      };
++  };
++
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("redis")
++    machine.wait_for_open_port("6379")
++
++    tests = machine.succeed("PYTHONPATH=\"${pkgs.python3Packages.txredisapi.src}\" python -m twisted.trial ${pkgs.python3Packages.txredisapi.src}/tests")
++  '';
++})
+diff --git a/pkgs/development/python-modules/txredisapi/default.nix b/pkgs/development/python-modules/txredisapi/default.nix
+index 00da16c040fe..9d8b268b30b2 100644
+--- a/pkgs/development/python-modules/txredisapi/default.nix
 +++ b/pkgs/development/python-modules/txredisapi/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, nixosTests, six, twisted }:
-+
-+buildPythonPackage rec {
-+  pname = "txredisapi";
-+  version = "1.4.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "IlyaSkriblovsky";
-+    repo = "txredisapi";
-+    rev = "1.4.7";
-+    sha256 = "1f7j3c5l7jcfphvsk7nqmgyb4jaydbzq081m555kw0f9xxak0pgq";
-+  };
-+
-+  propagatedBuildInputs = [ six twisted ];
-+
-+  doCheck = false;
-+  pythonImportsCheck = [ "txredisapi" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/IlyaSkriblovsky/txredisapi";
-+    description = "non-blocking redis client for python";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ dandellion ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 181837dc9968..8a430470f78e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8449,6 +8449,8 @@ in {
+@@ -16,6 +16,8 @@ buildPythonPackage rec {
+   doCheck = false;
+   pythonImportsCheck = [ "txredisapi" ];
  
-   txgithub = callPackage ../development/python-modules/txgithub { };
- 
-+  txredisapi = callPackage ../development/python-modules/txredisapi { };
++  passthru.tests.unit-tests = nixosTests.txredisapi;
 +
-   txrequests = callPackage ../development/python-modules/txrequests { };
- 
-   txtorcon = callPackage ../development/python-modules/txtorcon { };
+   meta = with lib; {
+     homepage = "https://github.com/IlyaSkriblovsky/txredisapi";
+     description = "non-blocking redis client for python";
