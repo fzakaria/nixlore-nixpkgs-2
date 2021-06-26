@@ -1,35 +1,48 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ytmdl: 2021.05.26 -> 2021.06.26
-Date: Sat, 26 Jun 2021 22:25:03 +0000
-Message-ID: <128256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ytmdl: 2021.05.26 -> 2021.06.26
+Date: Sat, 26 Jun 2021 22:25:04 +0000
+Message-ID: <128256.patch.44c6577732cd@nixpkgs.nixlore.dev>
+In-Reply-To: <128256@nixpkgs.nixlore.dev>
+References: <128256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128256/commits/44c6577732cd152982d6635e0de8b593420c2e86
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update the ytmdl package to its newest release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128256
-base-commit: b99a500a045e73fcabfb141b33fe0b9021966040
+ pkgs/tools/misc/ytmdl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/ytmdl/default.nix b/pkgs/tools/misc/ytmdl/default.nix
+index 0827168d60ce..aa5e733c7ac7 100644
+--- a/pkgs/tools/misc/ytmdl/default.nix
++++ b/pkgs/tools/misc/ytmdl/default.nix
+@@ -1,14 +1,14 @@
+-{ lib, fetchFromGitHub, buildPythonApplication, ffmpeg, ffmpeg-python, musicbrainzngs, rich, simber, pydes, youtube-search, unidecode, pyxdg, downloader-cli, beautifulsoup4, itunespy, mutagen, pysocks, youtube-dl }:
++{ lib, fetchFromGitHub, buildPythonApplication, ffmpeg, ffmpeg-python, musicbrainzngs, rich, simber, pydes, youtube-search, unidecode, pyxdg, downloader-cli, beautifulsoup4, itunespy, mutagen, pysocks, youtube-dl, ytmusicapi }:
+ 
+ buildPythonApplication rec {
+   pname = "ytmdl";
+-  version = "2021.05.26";
++  version = "2021.06.26";
+ 
+   src = fetchFromGitHub {
+     owner = "deepjyoti30";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-AYBhPmv1/cOaMh44kqm7JpJSudHbfriiJztcGL5mbEk=";
++    sha256 = "1jpd5zhqg2m9vjjjw4mgzb594q1v1pq1yl65py6kw42bq9w5yl5p";
+   };
+ 
+   postPatch = ''
+@@ -33,6 +33,7 @@ buildPythonApplication rec {
+     mutagen
+     pysocks
+     youtube-dl
++    ytmusicapi
+   ];
+ 
+   # This application has no tests
