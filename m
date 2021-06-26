@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] indilib: 1.9.0 -> 1.9.1
-Date: Sat, 26 Jun 2021 17:18:16 +0000
-Message-ID: <128224.patch.df4824d84205@nixpkgs.nixlore.dev>
-In-Reply-To: <128224@nixpkgs.nixlore.dev>
-References: <128224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-20.09] imagemagick7: 7.1.0-1 -> 7.1.0-2
+Date: Sat, 26 Jun 2021 17:18:21 +0000
+Message-ID: <128211.c869032273@nixpkgs.nixlore.dev>
+In-Reply-To: <128211@nixpkgs.nixlore.dev>
+References: <128211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128224/commits/df4824d8420567003276bfa425dd79cd6137a4a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128211#issuecomment-869032273
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/astronomy/indilib/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@risicle That seems unfortunate, though I don't know which commit you are talking about specifically from looking at the commit messages.
 
-diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
-index 7a9a5a80700f..eb0f34db26f5 100644
---- a/pkgs/development/libraries/science/astronomy/indilib/default.nix
-+++ b/pkgs/development/libraries/science/astronomy/indilib/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "indilib";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "indilib";
-     repo = "indi";
-     rev = "v${version}";
--    sha256 = "sha256-YdVBzhz+Gim27/Js5MhEJNukoXp5eK9/dZ+JQVyls0M=";
-+    sha256 = "sha256-qXGTHyXhJrApexQL31fba0ZvnHEyTsY3Tb7aB4GpGn4=";
-   };
- 
-   nativeBuildInputs = [
+My primary motivation for backporting every single IM release is, that upstreams communication regarding security incidents is horrible to say the least. There is no trivial way to recognize a security release as such, as they don't mention any CVE numbers in commit messages nor release notes. About half of the commit messages is even empty. I'm afraid bearing the risk of regressions as the one you found is lighter than to not update IM on stable at all.
