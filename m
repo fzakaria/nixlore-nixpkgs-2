@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: support tradfri component
-Date: Sat, 26 Jun 2021 20:15:01 +0000
-Message-ID: <128196.merged.1624738501@nixpkgs.nixlore.dev>
-In-Reply-To: <128196@nixpkgs.nixlore.dev>
-References: <128196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray: 4.39.2 -> 4.41.0
+Date: Sat, 26 Jun 2021 20:15:21 +0000
+Message-ID: <128244.c869056588@nixpkgs.nixlore.dev>
+In-Reply-To: <128244@nixpkgs.nixlore.dev>
+References: <128244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128196
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128244#issuecomment-869056588
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc088d1ccc01675dd926c3f7ec468ad49cdd5a8d.
+Result of `nixpkgs-review pr 128244` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- v2ray
+
+<hr>
+
+The human does not know how the program is meant to be used but did probe it a bit to find nothing breaks immediately.
