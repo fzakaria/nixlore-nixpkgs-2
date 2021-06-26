@@ -1,38 +1,37 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd: 0.22.8 -> 0.22.9
-Date: Sat, 26 Jun 2021 23:45:48 +0000
-Message-ID: <128264.patch.373e9efc264e@nixpkgs.nixlore.dev>
-In-Reply-To: <128264@nixpkgs.nixlore.dev>
-References: <128264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] calibre-web: 0.6.11 -> 0.6.12
+Date: Sat, 26 Jun 2021 23:57:46 +0000
+Message-ID: <128265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128264/commits/373e9efc264eeedec22f65a26acf6e8997266b52
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128265
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index 86c150991f77..eef79853b395 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -116,13 +116,13 @@ let
- 
-     in stdenv.mkDerivation rec {
-       pname = "mpd";
--      version = "0.22.8";
-+      version = "0.22.9";
- 
-       src = fetchFromGitHub {
-         owner  = "MusicPlayerDaemon";
-         repo   = "MPD";
-         rev    = "v${version}";
--        sha256 = "sha256-nlUgFmiIrheN/FsSlQ/16iqwBXDw6xuwJG/foPZD07M=";
-+        sha256 = "sha256-Qw7qJqxcBKxshT/qbVUegE1Tpt4QV5WbUHT2+qLbr9o=";
-       };
- 
-       buildInputs = [
+The current version fails to build, bumping the version updates the dependency requirements such that it builds now.
+
+I am not sure about the packaging of PyPDF3, as it is mostly just a copy-paste of PyPDF2, notably I'm not sure why `glibclocales` is needed as a `buildInput`.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128265
+base-commit: d9c207f8dcd6ea6688e5ca7d29b194c53bbf2c66
