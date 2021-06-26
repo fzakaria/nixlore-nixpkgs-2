@@ -1,15 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: support vilfo component
-Date: Sat, 26 Jun 2021 11:39:55 +0000
-Message-ID: <128125.merged.1624707595@nixpkgs.nixlore.dev>
-In-Reply-To: <128125@nixpkgs.nixlore.dev>
-References: <128125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] Jetbrains products: version bump
+Date: Sat, 26 Jun 2021 11:46:37 +0000
+Message-ID: <128185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128125
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128185
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d420f27eb4e8ac4c7d3f897af982c68b1fe7e8e.
+Backporting to this branch [the commit](https://github.com/NixOS/nixpkgs/commit/57baa7efb78d8eda38ca8955bea1f14e144353b8) that was directly committed to master branch.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128185
+base-commit: 9b0b85c868345eb84e65b838d2b97ef54fc19471
