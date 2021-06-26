@@ -1,34 +1,40 @@
-From: "239" <239@users.noreply.github.com>
+From: "239" <239@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcloud: 1.9.2 -> 1.9.3
-Date: Sat, 26 Jun 2021 08:14:53 +0000
-Message-ID: <128174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcloud: 1.9.2 -> 1.9.3
+Date: Sat, 26 Jun 2021 08:14:54 +0000
+Message-ID: <128174.patch.a46fac3166f3@nixpkgs.nixlore.dev>
+In-Reply-To: <128174@nixpkgs.nixlore.dev>
+References: <128174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128174/commits/a46fac3166f349913c5acaacfd38ac820121ed8b
 X-GitHub-Login: 239
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128174
-base-commit: ff5da29a3ffc3b2a37386f8904b63ca861716d2f
+ pkgs/applications/networking/pcloud/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/pcloud/default.nix b/pkgs/applications/networking/pcloud/default.nix
+index b3968ed86045..e1936bf06a7f 100644
+--- a/pkgs/applications/networking/pcloud/default.nix
++++ b/pkgs/applications/networking/pcloud/default.nix
+@@ -26,14 +26,14 @@
+ 
+ let
+   pname = "pcloud";
+-  version = "1.9.2";
+-  code = "XZCBKnXZdbHEAu1ec7bMDQCb1oCztBc169Py";
++  version = "1.9.3";
++  code = "XZh0QTXZIYkI66plpzLAJ4G2mwDvJFvKvEzy";
+   name = "${pname}-${version}";
+ 
+   # Archive link's code thanks to: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=pcloud-drive
+   src = fetchzip {
+     url = "https://api.pcloud.com/getpubzip?code=${code}&filename=${name}.zip";
+-    hash = "sha256-9I4xl9cO1MDvdXaTv6ER/NPdqKoo0y7HNWxGl0Fn1O0=";
++    hash = "sha256-NFbSYZRysRIg6q0aaDocpK7xJbiCWc1S0McXKlCRGjU=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
