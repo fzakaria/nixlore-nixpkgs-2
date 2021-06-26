@@ -1,22 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wlroots_0_13: drop
-Date: Sat, 26 Jun 2021 17:06:46 +0000
-Message-ID: <128220.rc659193235@nixpkgs.nixlore.dev>
-In-Reply-To: <128220.rc659192816@nixpkgs.nixlore.dev>
-References: <128220@nixpkgs.nixlore.dev> <128220.rc659192816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siril: 0.99.8.1 -> 0.99.10.1
+Date: Sat, 26 Jun 2021 17:06:51 +0000
+Message-ID: <128159.rc659193241@nixpkgs.nixlore.dev>
+In-Reply-To: <128159.patch.193e721cb2dc@nixpkgs.nixlore.dev>
+References: <128159@nixpkgs.nixlore.dev> <128159.patch.193e721cb2dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128220#discussion_r659193235
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128159#discussion_r659193241
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24575,7 +24575,6 @@ in
+> diff --git a/pkgs/applications/science/astronomy/siril/default.nix b/pkgs/applications/science/astronomy/siril/default.nix
+> @@ -6,23 +6,15 @@
+> [...]
+>      rev = version;
+> -    sha256 = "0h3slgpj6zdc0rwmyr9zb0vgf53283hpwb7h26skdswmggsk90i5";
+> +    sha256 = "sha256-gqV+pJNaU+GnYiUo/imofgNdeM+AtDg/pSH7aoqhkYA=";
 >    };
 >  
->    wlroots_0_12 = callPackage ../development/libraries/wlroots/0.12.nix {};
-> -  wlroots_0_13 = callPackage ../development/libraries/wlroots/0.13.nix {};
+> -  patches = [
+> -    # Backport fix for broken build on glib-2.68
+> -    (fetchpatch {
 
-We've added it just a few days ago to ease the transition to wlroots 0.14 so no one should depend on it (it was basically a deprecated alias from the beginning but AFAIK we don't have a way to mark it as such if packages in Nixpkgs still depend on it). Anyway, in this case it should be fine.
+Please remove the unused fetchpatch from inputs.
