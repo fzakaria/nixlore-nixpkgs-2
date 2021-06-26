@@ -1,36 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyhomepilot: init at 0.0.3
-Date: Sat, 26 Jun 2021 19:55:17 +0000
-Message-ID: <128242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyhomepilot: init at 0.0.3
+Date: Sat, 26 Jun 2021 19:55:18 +0000
+Message-ID: <128242.patch.4ae465931241@nixpkgs.nixlore.dev>
+In-Reply-To: <128242@nixpkgs.nixlore.dev>
+References: <128242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128242/commits/4ae4659312413b17e78236c65464d45282048769
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to communicate with the Rademacher HomePilot API
-
-https://github.com/nico0302/pyhomepilot
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128242
-base-commit: c890f178acfd64a91bee091acbbe4a4607483778
+ .../python-modules/pyhomepilot/default.nix    | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyhomepilot/default.nix
+
+diff --git a/pkgs/development/python-modules/pyhomepilot/default.nix b/pkgs/development/python-modules/pyhomepilot/default.nix
+new file mode 100644
+index 000000000000..12c395ff954b
+--- /dev/null
++++ b/pkgs/development/python-modules/pyhomepilot/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "pyhomepilot";
++  version = "0.0.3";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "nico0302";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "00gmqx8cwsd15iccnlr8ypgqrdg6nw9ha518cfk7pyp8vhw1ziwy";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "pyhomepilot" ];
++
++  meta = with lib; {
++    description = "Python module to communicate with the Rademacher HomePilot API";
++    homepage = "https://github.com/nico0302/pyhomepilot";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f97c847dac53..5af7f775c08b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5990,6 +5990,8 @@ in {
+ 
+   pyhomematic = callPackage ../development/python-modules/pyhomematic { };
+ 
++  pyhomepilot = callPackage ../development/python-modules/pyhomepilot { };
++
+   pyhs100 = callPackage ../development/python-modules/pyhs100 { };
+ 
+   pyi2cflash = callPackage ../development/python-modules/pyi2cflash { };
