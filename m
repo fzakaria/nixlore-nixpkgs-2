@@ -1,29 +1,18 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nats: init
-Date: Sat, 26 Jun 2021 19:24:59 +0000
-Message-ID: <128189.rc659214446@nixpkgs.nixlore.dev>
-In-Reply-To: <128189.rc659205971@nixpkgs.nixlore.dev>
-References: <128189@nixpkgs.nixlore.dev> <128189.rc659205971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: 0.1.21 -> weekly.2021.25
+Date: Sat, 26 Jun 2021 19:27:54 +0000
+Message-ID: <128197.c869050728@nixpkgs.nixlore.dev>
+In-Reply-To: <128197@nixpkgs.nixlore.dev>
+References: <128197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128189#discussion_r659214446
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128197#issuecomment-869050728
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nats.nix b/nixos/tests/nats.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +        inherit port;
-> +        enable = true;
-> +        host = "0.0.0.0";
-> +        settings = {
-> +          authorization = {
-> +            users = [{
-> +              user = username;
-> +              inherit password;
+> I try to build package locally and it gives build error @nagy
+> ![image](https://user-images.githubusercontent.com/33205215/123522519-66b5ef00-d6c6-11eb-80c0-22ce12a8d498.png)
 
-Alright. Does this config file have includes? Can you specify multiple includes? Any ability at all to keep this out of the nix store?
-
-If I understand correctly this isn't a big deal so these things I mention are "nice to haves".
+Please post text logs, as images make it harder for everyone. Also text posts are more accessible to people with screen readers for example.
