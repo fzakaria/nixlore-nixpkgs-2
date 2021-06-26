@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libGLU: 9.0.1 -> 9.0.2
-Date: Sat, 26 Jun 2021 00:14:12 +0000
-Message-ID: <128155.patch.4d5d442ae187@nixpkgs.nixlore.dev>
-In-Reply-To: <128155@nixpkgs.nixlore.dev>
-References: <128155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libint: init at 2.6.0
+Date: Sat, 26 Jun 2021 00:19:14 +0000
+Message-ID: <128083.rc659091193@nixpkgs.nixlore.dev>
+In-Reply-To: <128083.rc658913069@nixpkgs.nixlore.dev>
+References: <128083@nixpkgs.nixlore.dev> <128083.rc658913069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128155/commits/4d5d442ae187551b593409c7b12e08865e71ef83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128083#discussion_r659091193
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa-glu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Library for the evaluation of molecular integrals of many-body operators over Gaussian functions";
+> +    homepage = "https://github.com/evaleev/libint";
+> +    license = with licenses; [ lgpl3Only gpl3Only ];
+> +    maintainers = [ maintainers.markuskowa ];
+> +    platforms = platforms.linux;
+> +    timeout = 3 * 3600; # Long build time, not parallelized.
 
-diff --git a/pkgs/development/libraries/mesa-glu/default.nix b/pkgs/development/libraries/mesa-glu/default.nix
-index 85950daea68a..d2e92da0ea96 100644
---- a/pkgs/development/libraries/mesa-glu/default.nix
-+++ b/pkgs/development/libraries/mesa-glu/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "glu";
--  version = "9.0.1";
-+  version = "9.0.2";
- 
-   src = fetchurl {
-     url = "https://mesa.freedesktop.org/archive/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1g2m634p73mixkzv1qz1d0flwm390ydi41bwmchiqvdssqnlqnpv";
-+    sha256 = "sha256-bnKA/1hcah2d/N8vykiSUWNLM3e/wzwp5AAkZqONAtQ=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+This is pure build time: A code generator script creates C++ code (~1hour) and then it is compiled (>1hour).
