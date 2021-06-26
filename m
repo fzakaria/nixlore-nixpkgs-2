@@ -1,28 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tribler: 7.4.4 -> 7.10.0
-Date: Sat, 26 Jun 2021 16:46:00 +0000
-Message-ID: <128145.rc659191298@nixpkgs.nixlore.dev>
-In-Reply-To: <128145.r693328086@nixpkgs.nixlore.dev>
-References: <128145@nixpkgs.nixlore.dev> <128145.r693328086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdesktop: 2.7.5 -> 2.8.0
+Date: Sat, 26 Jun 2021 16:46:05 +0000
+Message-ID: <128219.rc659191301@nixpkgs.nixlore.dev>
+In-Reply-To: <128219.patch.0d509d366d4f@nixpkgs.nixlore.dev>
+References: <128219@nixpkgs.nixlore.dev> <128219.patch.0d509d366d4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#discussion_r659191298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128219#discussion_r659191301
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiohttp-apispec/default.nix b/pkgs/development/python-modules/aiohttp-apispec/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0hhlmh3mc3xg68znsxyhypb5k12vg59yf72qkyw6ahg8zy3qfz2m";
-> +  };
-> +
-> +  disabled = pythonOlder "3.0";
-> +
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+> @@ -59,7 +48,8 @@ in mkDerivation rec {
+>      qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu enchant2 lz4 xxHash
+>      dee ffmpeg openalSoft minizip libopus alsa-lib libpulseaudio range-v3
+>      tl-expected hunspell glibmm webkitgtk
+> -    tg_owt libtgvoip
+> +    libtgvoip rnnoise abseil-cpp extra-cmake-modules
 
-```suggestion
-```
+It's weird if that worked previously, libtgvoip's bundled webrtc should conflict with tg_owt in one address space
