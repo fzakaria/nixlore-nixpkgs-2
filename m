@@ -1,36 +1,88 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.alpha-vantage: init at 2.3.1
-Date: Sat, 26 Jun 2021 20:51:36 +0000
-Message-ID: <128247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.alpha-vantage: init at 2.3.1
+Date: Sat, 26 Jun 2021 20:51:37 +0000
+Message-ID: <128247.patch.39f5006e7c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <128247@nixpkgs.nixlore.dev>
+References: <128247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128247/commits/39f5006e7c7a12e6507270afe485b5a50f0becdf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for the Alpha Vantage API
-
-https://github.com/RomelTorres/alpha_vantage
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128247
-base-commit: bc088d1ccc01675dd926c3f7ec468ad49cdd5a8d
+ .../python-modules/alpha-vantage/default.nix  | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/alpha-vantage/default.nix
+
+diff --git a/pkgs/development/python-modules/alpha-vantage/default.nix b/pkgs/development/python-modules/alpha-vantage/default.nix
+new file mode 100644
+index 000000000000..7a67f9d6b0d1
+--- /dev/null
++++ b/pkgs/development/python-modules/alpha-vantage/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, aiohttp
++, aioresponses
++, buildPythonPackage
++, fetchFromGitHub
++, pandas
++, pytestCheckHook
++, requests
++, requests-mock
++}:
++
++buildPythonPackage rec {
++  pname = "alpha-vantage";
++  version = "2.3.1";
++
++  src = fetchFromGitHub {
++    owner = "RomelTorres";
++    repo = "alpha_vantage";
++    rev = version;
++    sha256 = "0cyw6zw7c7r076rmhnmg905ihwb9r7g511n6gdlph06v74pdls8d";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    requests
++  ];
++
++  checkInputs = [
++    aioresponses
++    requests-mock
++    pandas
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # Tests require network access
++    "test_alpha_vantage/test_integration_alphavantage.py"
++    "test_alpha_vantage/test_integration_alphavantage_async.py"
++  ];
++
++  pythonImportsCheck = [ "alpha_vantage" ];
++
++  meta = with lib; {
++    description = "Python module for the Alpha Vantage API";
++    homepage = "https://github.com/RomelTorres/alpha_vantage";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f97c847dac53..328332f82c83 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -397,6 +397,8 @@ in {
+ 
+   alot = callPackage ../development/python-modules/alot { };
+ 
++  alpha-vantage = callPackage ../development/python-modules/alpha-vantage { };
++
+   altair = callPackage ../development/python-modules/altair { };
+ 
+   amazon_kclpy = callPackage ../development/python-modules/amazon_kclpy { };
