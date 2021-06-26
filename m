@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mull" <mull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Support for Apple Silicon (aarch64-darwin)
-Date: Tue, 22 Jun 2021 07:07:48 +0000
-Message-ID: <95903.c865657207@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 17:36:39 +0000
+Message-ID: <95903.c869036601@nixpkgs.nixlore.dev>
 In-Reply-To: <95903@nixpkgs.nixlore.dev>
 References: <95903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-865657207
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-869036601
+X-GitHub-Login: mull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be great if someone tests https://github.com/NixOS/nix/pull/4930 so that we can have the first release of Nix that supports native M1 :)
+@domenkozar I only recently began experimenting with Nix. I have an M1 available which I can test on, but I'm not sure how. Instructions on how to install & test, if you're willing and have the time to write them, would be great
