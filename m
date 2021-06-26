@@ -1,15 +1,16 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mediawiki: 1.35.2 -> 1.36.0
-Date: Fri, 25 Jun 2021 11:22:34 +0000
-Message-ID: <124910.merged.1624620154@nixpkgs.nixlore.dev>
-In-Reply-To: <124910@nixpkgs.nixlore.dev>
-References: <124910@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.57.1_=E2=86=92_0.58.0?=
+Date: Sat, 26 Jun 2021 16:51:26 +0000
+Message-ID: <124806.c869029031@nixpkgs.nixlore.dev>
+In-Reply-To: <124806@nixpkgs.nixlore.dev>
+References: <124806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124910
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124806#issuecomment-869029031
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4457a52cabe423cca6302d253b48250b6a68afda.
+@ofborg eval
+@ofborg build meson appstream
