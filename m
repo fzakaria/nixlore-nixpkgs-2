@@ -1,244 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick6: 6.9.12-16 -> 6.9.12-17
-Date: Sat, 26 Jun 2021 09:51:29 +0000
-Message-ID: <128178.c868977565@nixpkgs.nixlore.dev>
-In-Reply-To: <128178@nixpkgs.nixlore.dev>
-References: <128178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apfs: init at unstable-2021-06-25
+Date: Sat, 26 Jun 2021 09:53:21 +0000
+Message-ID: <128180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128178#issuecomment-868977565
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128180
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128178` at adb518b5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+This adds a kernel module for mounting an APFS filesystem. I added the corresponding userspace programs in #126394.
+I'll add a NixOS module in a different PR.
 
-  7 packages built successfully:
+###### Things done
 
-- cataract
-- cataract-unstable
-- imagemagick6
-- imagemagick6Big
-- imagemagick6_light
-- pfstools
-- rss-glx
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  10 suggestions:
-
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/kc4ljjcb0l68sn5cbnnhy12w0k9ikym2-pkg-config-wrapper-0.29.2/bin/pkg-config -config' doesn't match anything in file '/nix/store/zk35gx903qm5na7bh6v2f48fiklll7dx-imagemagick-6.9.12-17-dev/bin/Magick++-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/kc4ljjcb0l68sn5cbnnhy12w0k9ikym2-pkg-config-wrapper-0.29.2/bin/pkg-config -config' doesn't match anything in file '/nix/store/zk35gx903qm5na7bh6v2f48fiklll7dx-imagemagick-6.9.12-17-dev/bin/Magick-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/kc4ljjcb0l68sn5cbnnhy12w0k9ikym2-pkg-config-wrapper-0.29.2/bin/pkg-config' doesn't match anything in file '/nix/store/zk35gx903qm5na7bh6v2f48fiklll7dx-imagemagick-6.9.12-17-dev/bin/MagickCore-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/kc4ljjcb0l68sn5cbnnhy12w0k9ikym2-pkg-config-wrapper-0.29.2/bin/pkg-config' doesn't match anything in file '/nix/store/zk35gx903qm5na7bh6v2f48fiklll7dx-imagemagick-6.9.12-17-dev/bin/Magick-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/kc4ljjcb0l68sn5cbnnhy12w0k9ikym2-pkg-config-wrapper-0.29.2/bin/pkg-config' doesn't match anything in file '/nix/store/zk35gx903qm5na7bh6v2f48fiklll7dx-imagemagick-6.9.12-17-dev/bin/Wand-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/kc4ljjcb0l68sn5cbnnhy12w0k9ikym2-pkg-config-wrapper-0.29.2/bin/pkg-config -config' doesn't match anything in file '/nix/store/zk35gx903qm5na7bh6v2f48fiklll7dx-imagemagick-6.9.12-17-dev/bin/Wand-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/kc4ljjcb0l68sn5cbnnhy12w0k9ikym2-pkg-config-wrapper-0.29.2/bin/pkg-config -config' doesn't match anything in file '/nix/store/zk35gx903qm5na7bh6v2f48fiklll7dx-imagemagick-6.9.12-17-dev/bin/MagickCore-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/kc4ljjcb0l68sn5cbnnhy12w0k9ikym2-pkg-config-wrapper-0.29.2/bin/pkg-config -config' doesn't match anything in file '/nix/store/zk35gx903qm5na7bh6v2f48fiklll7dx-imagemagick-6.9.12-17-dev/bin/MagickWand-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/kc4ljjcb0l68sn5cbnnhy12w0k9ikym2-pkg-config-wrapper-0.29.2/bin/pkg-config' doesn't match anything in file '/nix/store/zk35gx903qm5na7bh6v2f48fiklll7dx-imagemagick-6.9.12-17-dev/bin/Magick++-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/kc4ljjcb0l68sn5cbnnhy12w0k9ikym2-pkg-config-wrapper-0.29.2/bin/pkg-config' doesn't match anything in file '/nix/store/zk35gx903qm5na7bh6v2f48fiklll7dx-imagemagick-6.9.12-17-dev/bin/MagickWand-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 128178` at adb518b5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built successfully:
-
-- cataract
-- cataract-unstable
-- imagemagick6
-- imagemagick6Big
-- imagemagick6_light
-- pfstools
-- rss-glx
-
-  10 suggestions:
-
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/dmydwjzvwhb615lvzjmm201gq2s6q5nw-pkg-config-wrapper-0.29.2/bin/pkg-config -config' doesn't match anything in file '/nix/store/wh8vx14f7dzibdzsc867dz5wa89wzbf5-imagemagick-6.9.12-17-dev/bin/MagickWand-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/dmydwjzvwhb615lvzjmm201gq2s6q5nw-pkg-config-wrapper-0.29.2/bin/pkg-config -config' doesn't match anything in file '/nix/store/wh8vx14f7dzibdzsc867dz5wa89wzbf5-imagemagick-6.9.12-17-dev/bin/MagickCore-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/dmydwjzvwhb615lvzjmm201gq2s6q5nw-pkg-config-wrapper-0.29.2/bin/pkg-config -config' doesn't match anything in file '/nix/store/wh8vx14f7dzibdzsc867dz5wa89wzbf5-imagemagick-6.9.12-17-dev/bin/Magick-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/dmydwjzvwhb615lvzjmm201gq2s6q5nw-pkg-config-wrapper-0.29.2/bin/pkg-config -config' doesn't match anything in file '/nix/store/wh8vx14f7dzibdzsc867dz5wa89wzbf5-imagemagick-6.9.12-17-dev/bin/Wand-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/dmydwjzvwhb615lvzjmm201gq2s6q5nw-pkg-config-wrapper-0.29.2/bin/pkg-config' doesn't match anything in file '/nix/store/wh8vx14f7dzibdzsc867dz5wa89wzbf5-imagemagick-6.9.12-17-dev/bin/Magick-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/dmydwjzvwhb615lvzjmm201gq2s6q5nw-pkg-config-wrapper-0.29.2/bin/pkg-config' doesn't match anything in file '/nix/store/wh8vx14f7dzibdzsc867dz5wa89wzbf5-imagemagick-6.9.12-17-dev/bin/Magick++-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/dmydwjzvwhb615lvzjmm201gq2s6q5nw-pkg-config-wrapper-0.29.2/bin/pkg-config' doesn't match anything in file '/nix/store/wh8vx14f7dzibdzsc867dz5wa89wzbf5-imagemagick-6.9.12-17-dev/bin/MagickWand-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/dmydwjzvwhb615lvzjmm201gq2s6q5nw-pkg-config-wrapper-0.29.2/bin/pkg-config' doesn't match anything in file '/nix/store/wh8vx14f7dzibdzsc867dz5wa89wzbf5-imagemagick-6.9.12-17-dev/bin/MagickCore-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/dmydwjzvwhb615lvzjmm201gq2s6q5nw-pkg-config-wrapper-0.29.2/bin/pkg-config' doesn't match anything in file '/nix/store/wh8vx14f7dzibdzsc867dz5wa89wzbf5-imagemagick-6.9.12-17-dev/bin/Wand-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/nix/store/dmydwjzvwhb615lvzjmm201gq2s6q5nw-pkg-config-wrapper-0.29.2/bin/pkg-config -config' doesn't match anything in file '/nix/store/wh8vx14f7dzibdzsc867dz5wa89wzbf5-imagemagick-6.9.12-17-dev/bin/Magick++-config'
-Near pkgs/applications/graphics/ImageMagick/6.x.nix:83:0:
-```
-   |
-83 |     description = "A software suite to create, edit, compose, or convert bitmap images";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128180
+base-commit: 4d6ed6d86cf5db510a3f8d0fcc9ac89ac6b97c65
