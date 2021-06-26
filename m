@@ -1,27 +1,40 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nats: init
-Date: Sat, 26 Jun 2021 19:44:23 +0000
-Message-ID: <128189.rc659216333@nixpkgs.nixlore.dev>
-In-Reply-To: <128189.rc659205862@nixpkgs.nixlore.dev>
-References: <128189@nixpkgs.nixlore.dev> <128189.rc659205862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apfs: init at unstable-2021-06-25
+Date: Sat, 26 Jun 2021 19:46:35 +0000
+Message-ID: <128180.c869052881@nixpkgs.nixlore.dev>
+In-Reply-To: <128180@nixpkgs.nixlore.dev>
+References: <128180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128189#discussion_r659216333
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128180#issuecomment-869052881
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nats.nix b/nixos/modules/services/networking/nats.nix
-> @@ -0,0 +1,174 @@
-> [...]
-> +            jetstream = {
-> +              max_mem = "1G";
-> +              max_file = "10G";
-> +            };
-> +          };
-> +        '';
-> +        description = ''
-> +          Declarative Nats configuration. See https://docs.nats.io/nats-server/configuration
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Yes, that is what I meant... I love clickable links. Can you please make it clickable... Sorry, will be more clear next time 😄
+Result of `nixpkgs-review pr 128180` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+7 packages marked as broken and skipped:
+
+- linuxPackages-libre.apfs
+- linuxPackages_4_14.apfs
+- linuxPackages_4_4.apfs
+- linuxPackages_4_9.apfs
+- linuxPackages_hardkernel_4_14.apfs
+- linuxPackages_hardkernel_latest.apfs
+- linuxPackages_latest-libre.apfs
+
+10 packages built:
+
+- linuxPackages.apfs (linuxPackages_5_10.apfs)
+- linuxPackages_4_19.apfs
+- linuxPackages_5_12.apfs (linuxPackages_latest.apfs)
+- linuxPackages_5_4.apfs
+- linuxPackages_hardened.apfs
+- linuxPackages_latest_hardened.apfs
+- linuxPackages_lqx.apfs
+- linuxPackages_testing_bcachefs.apfs
+- linuxPackages_xanmod.apfs
+- linuxPackages_zen.apfs
