@@ -1,41 +1,58 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pycritty: init at 0.3.5
-Date: Sat, 26 Jun 2021 07:26:42 +0000
-Message-ID: <128166.c868961941@nixpkgs.nixlore.dev>
-In-Reply-To: <128166@nixpkgs.nixlore.dev>
-References: <128166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 3003 -> 3003.1
+Date: Sat, 26 Jun 2021 07:27:25 +0000
+Message-ID: <128131.c868962003@nixpkgs.nixlore.dev>
+In-Reply-To: <128131@nixpkgs.nixlore.dev>
+References: <128131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128166#issuecomment-868961941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128131#issuecomment-868962003
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128166` at c6632b3e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 128131` at c0b46c6b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package skipped due to time constraints:
 
-- pycritty (python38Packages.pycritty)
-- python39Packages.pycritty
+- pepper
+
+  1 package built successfully:
+
+- salt
 
   1 suggestion:
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/pycritty/default.nix:26:0:
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/tools/admin/salt/default.nix:29:15:
 ```
    |
-26 |     description = "A CLI tool for changing your alacritty configuration on the fly.";
-   | ^
+29 |   patches = [ ./fix-libcrypto-loading.patch ];
+   |               ^
 ```
 --------
 
-Result of `nixpkgs-review pr 128166` at 0b99ed93 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 128131` at c0b46c6b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package skipped due to time constraints:
 
-- pycritty (python38Packages.pycritty)
-- python39Packages.pycritty
+- pepper
+
+  1 package built successfully:
+
+- salt
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/tools/admin/salt/default.nix:29:15:
+```
+   |
+29 |   patches = [ ./fix-libcrypto-loading.patch ];
+   |               ^
+```
