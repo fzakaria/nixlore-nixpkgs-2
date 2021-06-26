@@ -1,33 +1,45 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cage: 0.1.3 -> 0.1.4
-Date: Sat, 26 Jun 2021 07:58:35 +0000
-Message-ID: <128173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cage: 0.1.3 -> 0.1.4
+Date: Sat, 26 Jun 2021 07:58:36 +0000
+Message-ID: <128173.patch.e445124ea04d@nixpkgs.nixlore.dev>
+In-Reply-To: <128173@nixpkgs.nixlore.dev>
+References: <128173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128173/commits/e445124ea04d9fa0414afca75953304e51fe5cdf
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128173
-base-commit: 2d03729d7951e1425d01566d574ed8eab1a414e8
+ pkgs/applications/window-managers/cage/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/cage/default.nix b/pkgs/applications/window-managers/cage/default.nix
+index d9623f474f7a..7aabdf271970 100644
+--- a/pkgs/applications/window-managers/cage/default.nix
++++ b/pkgs/applications/window-managers/cage/default.nix
+@@ -8,20 +8,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cage";
+-  version = "0.1.3";
++  version = "0.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Hjdskes";
+     repo = "cage";
+     rev = "v${version}";
+-    sha256 = "0ixl45g0m8b75gvbjm3gf5qg0yplspgs0xpm2619wn5sygc47sb1";
++    sha256 = "0vm96gxinhy48m3x9p1sfldyd03w3gk6iflb7n9kn06j1vqyswr6";
+   };
+ 
+-  patches = [
+-    # To fix the build with wlroots 0.14.0:
+-    ./wlroots-0_14.patch
+-  ];
+-
+   nativeBuildInputs = [ meson ninja pkg-config wayland scdoc makeWrapper ];
+ 
+   buildInputs = [
