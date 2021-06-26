@@ -1,35 +1,50 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update ledger-autosync to 1.0.3
-Date: Sat, 26 Jun 2021 13:53:06 +0000
-Message-ID: <128203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.ofxparse: unstable-2020-02-05 -> 0.21
+Date: Sat, 26 Jun 2021 13:53:07 +0000
+Message-ID: <128203.patch.647275a16fb9@nixpkgs.nixlore.dev>
+In-Reply-To: <128203@nixpkgs.nixlore.dev>
+References: <128203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128203/commits/647275a16fb9c8831db1eb1424d3463dd1817ce2
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update ledger-autosync
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128203
-base-commit: 7782addc636fd82f646e5d27b92ab19d6a39fb80
+ .../python-modules/ofxparse/default.nix            | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ofxparse/default.nix b/pkgs/development/python-modules/ofxparse/default.nix
+index 33d027f1beed..a364c7393ba8 100644
+--- a/pkgs/development/python-modules/ofxparse/default.nix
++++ b/pkgs/development/python-modules/ofxparse/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
++, fetchPypi
+ , six
+ , beautifulsoup4
+ , lxml
+@@ -8,15 +8,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "ofxparse";
+-  version = "unstable-2020-02-05";
++  version = "0.21";
+ 
+-  # The newer changes haven't been released yet and ledger-autosync
+-  # depends on them:
+-  src = fetchFromGitHub {
+-    owner = "jseutter";
+-    repo = "ofxparse";
+-    rev = "3236cfd96434feb6bc79a8b66f3400f18e2ad3c4";
+-    sha256 = "1rkp174102q7hwjrg3na0qnfd612xb3r360b9blkbprjhzxy7gr7";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "19y4sp5l9jqiqzzlbqdfiab42qx7d84n4xm4s7jfq397666vcyh5";
+   };
+ 
+   propagatedBuildInputs = [ six beautifulsoup4 lxml ];
