@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 2.7.5 -> 2.8.0
-Date: Sat, 26 Jun 2021 17:00:25 +0000
-Message-ID: <128219.c869030163@nixpkgs.nixlore.dev>
-In-Reply-To: <128219@nixpkgs.nixlore.dev>
-References: <128219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlroots_0_13: drop
+Date: Sat, 26 Jun 2021 17:00:42 +0000
+Message-ID: <128220.merged.1624726842@nixpkgs.nixlore.dev>
+In-Reply-To: <128220@nixpkgs.nixlore.dev>
+References: <128220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128219#issuecomment-869030163
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128220
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, keep in mind that it might be worth waiting for the 2.8.1 tarball before merging into master.
+Merged into master as c47b2be75e41212699e34b83178faee6661f5b3f.
