@@ -1,39 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/doc/configuration/profiles/qemu-guest.xml to CommonMark
-Date: Sat, 26 Jun 2021 17:32:12 +0000
-Message-ID: <128237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nats: init
+Date: Sat, 26 Jun 2021 17:42:46 +0000
+Message-ID: <128189.rc659203574@nixpkgs.nixlore.dev>
+In-Reply-To: <128189.patch.1002ce25a07e@nixpkgs.nixlore.dev>
+References: <128189@nixpkgs.nixlore.dev> <128189.patch.1002ce25a07e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128237
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128189#discussion_r659203574
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This tracks the conversion of `nixos/doc/manual/configuration/profiles/qemu-guest.xml` from DocBook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
+> diff --git a/nixos/modules/services/networking/nats.nix b/nixos/modules/services/networking/nats.nix
+> @@ -0,0 +1,174 @@
+> [...]
+> +          The data directory.
+> +        '';
+> +      };
+> +
+> +      settings = mkOption {
+> +        default = { };
+> +        type = types.submodule {
+> +          freeformType = with lib.types; attrsOf anything;
 
-## Conversion instructions
-
-1. Comment here that you intend to work on this. (Please also post if you stop working on this.)
-2. Checkout a new branch of nixpkgs master.
-3. Edit `nixos/doc/manual/configuration/profiles.xml`: change `profiles/qemu-guest.xml` to `../from_md/configuration/profiles/qemu-guest.section.xml`.
-4. Rename `nixos/doc/manual/configuration/profiles/qemu-guest.xml` to `configuration/profiles/qemu-guest.section.md`.
-5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections in the NixOS and Nixpkgs manual for inspiration.
-6. Convert the CommonMark back to DocBook xml with:
-    ```
-    nixos/doc/manual/md-to-db.sh
-    ```
-7. Build from nixpkgs root dir with:
-    ```
-    nix-build nixos/release.nix -A manual.x86_64-linux
-    ```
-8. Start a preview server with:
-    ```
-    nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixos'
-    ```
-9. Preview your work at `http://0.0.0.0:8000/`
-10. Iterate on steps 5-9.
-11. When it looks good, commit both the new `.md` file and the generated `from_md` `.xml` file, submit a PR and reference this issue.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/128237
+Can the sysadmin enter anything in here that will cause `builtins.toJSON cfg.settings` to fail? Maybe it is just best to use `pkgs.formats.json` instead... :thinking:
