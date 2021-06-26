@@ -1,33 +1,41 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-workspaces: 3.1.5.1105 -> 3.1.8.1198
-Date: Sat, 26 Jun 2021 16:54:29 +0000
-Message-ID: <128221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-workspaces: 3.1.5.1105 -> 3.1.8.1198
+Date: Sat, 26 Jun 2021 16:54:30 +0000
+Message-ID: <128221.patch.fc232d16267b@nixpkgs.nixlore.dev>
+In-Reply-To: <128221@nixpkgs.nixlore.dev>
+References: <128221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128221/commits/fc232d16267b665a530f5cbd168954ef4b6ae8ca
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128221
-base-commit: 3cde793249ac3d9dcd371d9975e34c924c86c62c
+ .../networking/remote/aws-workspaces/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
+index 3451cbb129f0..9efaa18e31f9 100644
+--- a/pkgs/applications/networking/remote/aws-workspaces/default.nix
++++ b/pkgs/applications/networking/remote/aws-workspaces/default.nix
+@@ -5,15 +5,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "aws-workspaces";
+-  version = "3.1.5.1105";
++  version = "3.1.8.1198";
+ 
+   src = fetchurl {
+     # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/Packages
+     urls = [
+       "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
+-      "https://web.archive.org/web/20210411145948/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
++      "https://web.archive.org/web/20210626165043/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
+     ];
+-    sha256 = "08c8912502d27e61cc2399bf99947e26c1daa1f317d5aa8cc7348d7bf8734e1b";
++    sha256 = "e784bc4401c2ffaf19f3cc42cb6c6f229c73adba36df49093a1d8cd30c86aaf0";
+   };
+ 
+   nativeBuildInputs = [
