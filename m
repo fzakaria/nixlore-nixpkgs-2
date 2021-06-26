@@ -1,65 +1,53 @@
 From: "dan4ik" <6057430gu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] tonelib-jam: init at 4.6.6
-Date: Sat, 26 Jun 2021 02:56:33 +0000
-Message-ID: <128164.patch.507fd556d510@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] tonelib-zoom: init at 4.3.1
+Date: Sat, 26 Jun 2021 02:56:34 +0000
+Message-ID: <128164.patch.1797a61b22ad@nixpkgs.nixlore.dev>
 In-Reply-To: <128164@nixpkgs.nixlore.dev>
 References: <128164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128164/commits/507fd556d510264d8e2d96913acb062722026431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128164/commits/1797a61b22ad4d35608693a9753cddfaa723c7d2
 X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/tonelib-jam/default.nix             | 60 +++++++++++++++++++
+ .../audio/tonelib-zoom/default.nix            | 48 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/applications/audio/tonelib-jam/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/applications/audio/tonelib-zoom/default.nix
 
-diff --git a/pkgs/applications/audio/tonelib-jam/default.nix b/pkgs/applications/audio/tonelib-jam/default.nix
+diff --git a/pkgs/applications/audio/tonelib-zoom/default.nix b/pkgs/applications/audio/tonelib-zoom/default.nix
 new file mode 100644
-index 000000000000..c58023d6a4bd
+index 000000000000..94ef3037a7c2
 --- /dev/null
-+++ b/pkgs/applications/audio/tonelib-jam/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/applications/audio/tonelib-zoom/default.nix
+@@ -0,0 +1,48 @@
 +{ stdenv
 +, dpkg
 +, lib
 +, autoPatchelfHook
 +, fetchurl
-+, gtk3
-+, glib
-+, desktop-file-utils
-+, alsa-lib
++, webkitgtk
 +, libjack2
-+, harfbuzz
-+, fribidi
-+, pango
-+, freetype
++, alsa-lib
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "tonelib-jam";
-+  version = "4.6.6";
++  pname = "tonelib-zoom";
++  version = "4.3.1";
 +
 +  src = fetchurl {
-+    url = "https://www.tonelib.net/download/0509/ToneLib-Jam-amd64.deb";
-+    sha256 = "sha256-cizIQgO35CQSLme/LKQqP+WzB/jCTk+fS5Z+EtF7wnQ=";
++    url = "https://www.tonelib.net/download/0129/ToneLib-Zoom-amd64.deb";
++    sha256 = "sha256-4q2vM0/q7o/FracnO2xxnr27opqfVQoN7fsqTD9Tr/c=";
 +  };
 +
 +  buildInputs = [
 +    dpkg
-+    gtk3
-+    glib
-+    desktop-file-utils
-+    alsa-lib
++    webkitgtk
 +    libjack2
-+    harfbuzz
-+    fribidi
-+    pango
-+    freetype
++    alsa-lib
 +  ];
 +
 +  nativeBuildInputs = [
@@ -73,11 +61,11 @@ index 000000000000..c58023d6a4bd
 +
 +  installPhase = ''
 +    cp -R $TMP/usr/* $out/
-+    mv $out/bin/ToneLib-Jam $out/bin/tonelib-jam
++    mv $out/bin/ToneLib-Zoom $out/bin/tonelib-zoom
 +  '';
 +
 +  meta = with lib; {
-+    description = "ToneLib Jam – the learning and practice software for guitar players";
++    description = "ToneLib Zoom – change and save all the settings in your Zoom(r) guitar pedal";
 +    homepage = "https://tonelib.net/";
 +    license = licenses.unfree;
 +    maintainers = with maintainers; [ dan4ik605743 ];
@@ -85,14 +73,14 @@ index 000000000000..c58023d6a4bd
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7cb7d00ea09a..4498570865b8 100644
+index 4498570865b8..c78c9b555a99 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27180,6 +27180,8 @@ in
+@@ -27182,6 +27182,8 @@ in
  
-   tonelib-gfx = callPackage ../applications/audio/tonelib-gfx { };
+   tonelib-jam = callPackage ../applications/audio/tonelib-jam { };
  
-+  tonelib-jam = callPackage ../applications/audio/tonelib-jam { };
++  tonelib-zoom = callPackage ../applications/audio/tonelib-zoom { };
 +
    tony = libsForQt514.callPackage ../applications/audio/tony { };
  
