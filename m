@@ -1,21 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "simonchatts" <simonchatts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Freezer, music player, package
-Date: Sat, 26 Jun 2021 22:39:53 +0000
-Message-ID: <128258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smlnj: fix x86_64-darwin build
+Date: Sat, 26 Jun 2021 22:42:06 +0000
+Message-ID: <128204.rc659233980@nixpkgs.nixlore.dev>
+In-Reply-To: <128204.rc659177324@nixpkgs.nixlore.dev>
+References: <128204@nixpkgs.nixlore.dev> <128204.rc659177324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128258
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128204#discussion_r659233980
+X-GitHub-Login: simonchatts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Free music streaming client for Deezer based on the Deezloader/Deemix "bug".
+> diff --git a/pkgs/development/compilers/smlnj/default.nix b/pkgs/development/compilers/smlnj/default.nix
+> @@ -1,11 +1,9 @@
+> -{ lib, stdenv, fetchurl }:
+> +{ lib, stdenv, fetchurl, pkgs }:
 
-* homepage URL: https://freezer.life
-* source URL: https://git.freezer.life/exttex/freezerpc
-* license: gpl3
-* platforms: android, linux, windows (as far as i know)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/128258
+Thanks - resolved as below.
