@@ -1,43 +1,81 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams: fix absolute path usages
-Date: Sat, 26 Jun 2021 14:44:04 +0000
-Message-ID: <128208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams: fix absolute path usages
+Date: Sat, 26 Jun 2021 14:44:05 +0000
+Message-ID: <128208.patch.cce2b65151ee@nixpkgs.nixlore.dev>
+In-Reply-To: <128208@nixpkgs.nixlore.dev>
+References: <128208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128208/commits/cce2b65151ee844c3a0af0393742ba9c5bb73066
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+There are some references to absolute paths in the Teams application
+code:
 
-There are some references to absolute paths in the Teams application code:
+  * /usr/share/pixmaps - The application icon.
+  * /usr/bin/xdg-mime - Uses absolute path to invoke.
+  * /usr/bin/teams - Uses absolute path in the autostart file if
+                     configured to start automatically at login.
 
-  * `/usr/share/pixmaps` - The application icon.
-  * `/usr/bin/xdg-mime` - Uses absolute path to invoke.
-  * `/usr/bin/teams` - Uses absolute path in the autostart file if configured to start automatically at login.
-
-Though the paths are hardcoded they can be easily changed within the application’s main JavaScript code bundle and so we’ll do just that.
+Though the paths are hardcoded they can be easily changed within
+the application’s main JavaScript code bundle and so we’ll do just
+that.
 
 This should at least fix auto-start not working, even when enabled.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128208
-base-commit: a93194815b33380d7bcb9d7bed18b45c144a645f
+ .../instant-messengers/teams/default.nix      | 21 +++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+index ab6274cdf346..1267340c0985 100644
+--- a/pkgs/applications/networking/instant-messengers/teams/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
+@@ -13,6 +13,7 @@
+ , gawk
+ , xdg-utils
+ , systemd
++, nodePackages
+ , enableRectOverlay ? false }:
+ 
+ stdenv.mkDerivation rec {
+@@ -24,7 +25,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1kx4j837fd344zy90nl0j3r8cdvihy6i6gf56wd5n56zngx1fhjv";
+   };
+ 
+-  nativeBuildInputs = [ dpkg autoPatchelfHook wrapGAppsHook ];
++  nativeBuildInputs = [ dpkg autoPatchelfHook wrapGAppsHook nodePackages.asar ];
+ 
+   unpackCmd = "dpkg -x $curSrc .";
+ 
+@@ -40,11 +41,27 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   preFixup = ''
+-    gappsWrapperArgs+=(--prefix PATH : "${coreutils}/bin:${gawk}/bin:${xdg-utils}/bin")
++    gappsWrapperArgs+=(--prefix PATH : "${coreutils}/bin:${gawk}/bin")
+     gappsWrapperArgs+=(--add-flags --disable-namespace-sandbox)
+     gappsWrapperArgs+=(--add-flags --disable-setuid-sandbox)
+   '';
+ 
++
++  buildPhase = ''
++    runHook preBuild
++
++    asar extract share/teams/resources/app.asar "$TMP/work"
++    substituteInPlace $TMP/work/main.bundle.js \
++        --replace "/usr/share/pixmaps/" "$out/share/pixmaps" \
++        --replace "/usr/bin/xdg-mime" "${xdg-utils}/bin/xdg-mime" \
++        --replace "Exec=/usr/bin/" "Exec=" # Remove usage of absolute path in autostart.
++    asar pack --unpack='{*.node,*.ftz,rect-overlay}' "$TMP/work" share/teams/resources/app.asar
++
++    runHook postBuild
++  '';
++
++  preferLocalBuild = true;
++
+   installPhase = ''
+     runHook preInstall
+ 
