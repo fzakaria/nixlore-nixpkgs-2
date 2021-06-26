@@ -1,36 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cocom: init at 1.1.3
-Date: Sat, 26 Jun 2021 21:56:50 +0000
-Message-ID: <128253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cocom: init at 1.1.3
+Date: Sat, 26 Jun 2021 21:56:51 +0000
+Message-ID: <128253.patch.ad8b52bfc21c@nixpkgs.nixlore.dev>
+In-Reply-To: <128253@nixpkgs.nixlore.dev>
+References: <128253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128253/commits/ad8b52bfc21cf69a221eea6dd2fd5f325cc9ffb9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-NTP client
-
-https://github.com/LamdaLamdaLamda/cocom
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128253
-base-commit: aedc67d64f47e38000b4dc882e37fd665e126166
+ pkgs/tools/networking/cocom/default.nix | 32 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  4 ++++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/networking/cocom/default.nix
+
+diff --git a/pkgs/tools/networking/cocom/default.nix b/pkgs/tools/networking/cocom/default.nix
+new file mode 100644
+index 000000000000..f4a896af7d1e
+--- /dev/null
++++ b/pkgs/tools/networking/cocom/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, Security
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cocom";
++  version = "1.1.3";
++
++  src = fetchFromGitHub {
++    owner = "LamdaLamdaLamda";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0sl4ivn95sr5pgw2z877gmhyfc4mk9xr457i5g2i4wqnf2jmy14j";
++  };
++
++  cargoSha256 = "04kj1yj6hhnis3ss0xs4zq8rl71rzn577g8i0wmapkjqzqwg37yb";
++
++  buildInputs = lib.optional stdenv.isDarwin Security;
++
++  # Tests require network access
++  doCheck = false;
++
++  meta = with lib; {
++    description = "NTP client";
++    homepage = "https://github.com/LamdaLamdaLamda/cocom";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7cb7d00ea09a..483b09caeb4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3869,6 +3869,10 @@ in
+ 
+   cocoapods-beta = lowPrio (callPackage ../development/mobile/cocoapods { beta = true; });
+ 
++  cocom = callPackage ../tools/networking/cocom {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   codebraid = callPackage ../tools/misc/codebraid { };
+ 
+   compass = callPackage ../development/tools/compass { };
