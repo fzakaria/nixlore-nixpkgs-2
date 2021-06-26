@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Init vikunja package and module
-Date: Sat, 26 Jun 2021 20:15:11 +0000
-Message-ID: <126531.rc659219283@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 20:16:58 +0000
+Message-ID: <126531.rc659219445@nixpkgs.nixlore.dev>
 In-Reply-To: <126531.rc651368357@nixpkgs.nixlore.dev>
 References: <126531@nixpkgs.nixlore.dev> <126531.rc651368357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r659219283
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r659219445
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      ensureDatabases = [ cfg.config.database.database ];
 
-It a basic test works and you don't have any reason to believe the encoding is wrong you could leave it as is. Maybe that is easiest for now.
+For me it would also be okay to let the user create the database. Maybe it would be better for me because I really don't know if I would do mariadb setup correctly
