@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 6.1.0 -> 6.1.2
-Date: Sat, 26 Jun 2021 16:53:10 +0000
-Message-ID: <128187.c869029247@nixpkgs.nixlore.dev>
-In-Reply-To: <128187@nixpkgs.nixlore.dev>
-References: <128187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdesktop: 2.7.5 -> 2.8.0
+Date: Sat, 26 Jun 2021 16:53:37 +0000
+Message-ID: <128219.c869029324@nixpkgs.nixlore.dev>
+In-Reply-To: <128219@nixpkgs.nixlore.dev>
+References: <128219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128187#issuecomment-869029247
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128219#issuecomment-869029324
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff merge conflict.
+Might want to update this to 2.8.1 which was released 2 hours ago https://github.com/telegramdesktop/tdesktop/releases/tag/v2.8.1
