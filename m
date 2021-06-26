@@ -1,18 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Bind mount for /etc/resolv.conf fails often
-Date: Sat, 26 Jun 2021 07:55:28 +0000
-Message-ID: <126234.c868964795@nixpkgs.nixlore.dev>
-In-Reply-To: <126234@nixpkgs.nixlore.dev>
-References: <126234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init vikunja package and module
+Date: Sat, 26 Jun 2021 10:29:50 +0000
+Message-ID: <126531.rc659150940@nixpkgs.nixlore.dev>
+In-Reply-To: <126531.rc651368357@nixpkgs.nixlore.dev>
+References: <126531@nixpkgs.nixlore.dev> <126531.rc651368357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126234#issuecomment-868964795
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r659150940
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another update: After playing around with this and trying to fix the issue - I'm now getting a new issue, unrelated to this one.
+> diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
+> @@ -0,0 +1,235 @@
+> [...]
+> +      ];
+> +    };
+> +
+> +    services.mysql = optionalAttrs (useMysql && cfg.config.database.createDatabase) {
+> +      enable = mkDefault true;
+> +      package = mkDefault pkgs.mariadb;
+> +
+> +      ensureDatabases = [ cfg.config.database.database ];
 
-No games will launch in steam from my dGPU, but all will work fine on my iGPU with a horrid performance. This isn't a system wide issue, since minecraft and glxgears still seem to start on my dGPU.
-I know that this is not on the topic of this issue (i'll maybe open a issue another time), but they must have something to do with each other.
+I have a problem with that. I don't have much experience with mariadb. I could try to build something that sets the database charsets and collations correctly, but I won't be sure it's correct. Only postgresql I am sure about. What do you think: should I try or should I leave the creation of the database (maybe only when the user chooses mariadb) to the user?
