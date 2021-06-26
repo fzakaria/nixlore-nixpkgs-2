@@ -1,157 +1,36 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] removing recent changes
-Date: Sat, 26 Jun 2021 02:56:36 +0000
-Message-ID: <128164.patch.4a754d8e9fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <128164@nixpkgs.nixlore.dev>
-References: <128164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] exploitdb: 2021-06-23 -> 2021-06-25
+Date: Sat, 26 Jun 2021 03:01:38 +0000
+Message-ID: <128165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128164/commits/4a754d8e9fa024e40f7c89652bd490c785f3a215
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128165
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/tonelib-jam/default.nix             | 60 -------------------
- .../audio/tonelib-zoom/default.nix            | 48 ---------------
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 112 deletions(-)
- delete mode 100644 pkgs/applications/audio/tonelib-jam/default.nix
- delete mode 100644 pkgs/applications/audio/tonelib-zoom/default.nix
+###### Motivation for this change
+Update exploitdb to 2021-06-25
 
-diff --git a/pkgs/applications/audio/tonelib-jam/default.nix b/pkgs/applications/audio/tonelib-jam/default.nix
-deleted file mode 100644
-index c58023d6a4bd..000000000000
---- a/pkgs/applications/audio/tonelib-jam/default.nix
-+++ /dev/null
-@@ -1,60 +0,0 @@
--{ stdenv
--, dpkg
--, lib
--, autoPatchelfHook
--, fetchurl
--, gtk3
--, glib
--, desktop-file-utils
--, alsa-lib
--, libjack2
--, harfbuzz
--, fribidi
--, pango
--, freetype
--}:
--
--stdenv.mkDerivation rec {
--  pname = "tonelib-jam";
--  version = "4.6.6";
--
--  src = fetchurl {
--    url = "https://www.tonelib.net/download/0509/ToneLib-Jam-amd64.deb";
--    sha256 = "sha256-cizIQgO35CQSLme/LKQqP+WzB/jCTk+fS5Z+EtF7wnQ=";
--  };
--
--  buildInputs = [
--    dpkg
--    gtk3
--    glib
--    desktop-file-utils
--    alsa-lib
--    libjack2
--    harfbuzz
--    fribidi
--    pango
--    freetype
--  ];
--
--  nativeBuildInputs = [
--    autoPatchelfHook
--  ];
--
--  unpackPhase = ''
--    mkdir -p $TMP/ $out/
--    dpkg -x $src $TMP
--  '';
--
--  installPhase = ''
--    cp -R $TMP/usr/* $out/
--    mv $out/bin/ToneLib-Jam $out/bin/tonelib-jam
--  '';
--
--  meta = with lib; {
--    description = "ToneLib Jam – the learning and practice software for guitar players";
--    homepage = "https://tonelib.net/";
--    license = licenses.unfree;
--    maintainers = with maintainers; [ dan4ik605743 ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/applications/audio/tonelib-zoom/default.nix b/pkgs/applications/audio/tonelib-zoom/default.nix
-deleted file mode 100644
-index 94ef3037a7c2..000000000000
---- a/pkgs/applications/audio/tonelib-zoom/default.nix
-+++ /dev/null
-@@ -1,48 +0,0 @@
--{ stdenv
--, dpkg
--, lib
--, autoPatchelfHook
--, fetchurl
--, webkitgtk
--, libjack2
--, alsa-lib
--}:
--
--stdenv.mkDerivation rec {
--  pname = "tonelib-zoom";
--  version = "4.3.1";
--
--  src = fetchurl {
--    url = "https://www.tonelib.net/download/0129/ToneLib-Zoom-amd64.deb";
--    sha256 = "sha256-4q2vM0/q7o/FracnO2xxnr27opqfVQoN7fsqTD9Tr/c=";
--  };
--
--  buildInputs = [
--    dpkg
--    webkitgtk
--    libjack2
--    alsa-lib
--  ];
--
--  nativeBuildInputs = [
--    autoPatchelfHook
--  ];
--
--  unpackPhase = ''
--    mkdir -p $TMP/ $out/
--    dpkg -x $src $TMP
--  '';
--
--  installPhase = ''
--    cp -R $TMP/usr/* $out/
--    mv $out/bin/ToneLib-Zoom $out/bin/tonelib-zoom
--  '';
--
--  meta = with lib; {
--    description = "ToneLib Zoom – change and save all the settings in your Zoom(r) guitar pedal";
--    homepage = "https://tonelib.net/";
--    license = licenses.unfree;
--    maintainers = with maintainers; [ dan4ik605743 ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 29ec76e3300c..285f9ec31b0c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27243,10 +27243,6 @@ in
- 
-   tonelib-gfx = callPackage ../applications/audio/tonelib-gfx { };
- 
--  tonelib-jam = callPackage ../applications/audio/tonelib-jam { };
--
--  tonelib-zoom = callPackage ../applications/audio/tonelib-zoom { };
--
-   tony = libsForQt514.callPackage ../applications/audio/tony { };
- 
-   toot = callPackage ../applications/misc/toot { };
+Takes over #128138
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128165
+base-commit: e85975942742a3728226ac22a3415f2355bfc897
