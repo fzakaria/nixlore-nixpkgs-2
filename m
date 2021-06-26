@@ -1,34 +1,39 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fancy-motd: unstable-2021-05-20 -> unstable-2021-06-26
-Date: Sat, 26 Jun 2021 07:52:12 +0000
-Message-ID: <128171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fancy-motd: unstable-2021-05-20 -> unstable-2021-06-26
+Date: Sat, 26 Jun 2021 07:52:13 +0000
+Message-ID: <128171.patch.41d225d471b3@nixpkgs.nixlore.dev>
+In-Reply-To: <128171@nixpkgs.nixlore.dev>
+References: <128171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128171/commits/41d225d471b3122407c3be396202b79fa4ebf26d
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128171
-base-commit: 2d03729d7951e1425d01566d574ed8eab1a414e8
+ pkgs/tools/system/fancy-motd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/fancy-motd/default.nix b/pkgs/tools/system/fancy-motd/default.nix
+index ebfab8aac6f7..7f3e425f23fd 100644
+--- a/pkgs/tools/system/fancy-motd/default.nix
++++ b/pkgs/tools/system/fancy-motd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fancy-motd";
+-  version = "unstable-2021-05-20";
++  version = "unstable-2021-06-26";
+ 
+   src = fetchFromGitHub {
+     owner = "bcyran";
+     repo = pname;
+-    rev = "57978bdfa31179783c51c6f33e47063ec8641205";
+-    sha256 = "0bkgd86721jw81jvliw3rv4p52qpjynsxb6hn81divd068l56prg";
++    rev = "dc3c8768affa6320050a141420b3ca80c687fce6";
++    sha256 = "1zs0i1cpn6dky2hqmdr2phycmjdk30ipvvdhrxg6z3bgizd502x0";
+   };
+ 
+   buildInputs = [ bc curl figlet fortune gawk iproute2 ];
