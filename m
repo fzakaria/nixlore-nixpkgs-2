@@ -1,37 +1,47 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nic.berbiche@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bottom: 0.6.1 -> 0.6.2
-Date: Sat, 26 Jun 2021 21:32:24 +0000
-Message-ID: <128250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bottom: 0.6.1 -> 0.6.2
+Date: Sat, 26 Jun 2021 21:32:25 +0000
+Message-ID: <128250.patch.4efe1320e917@nixpkgs.nixlore.dev>
+In-Reply-To: <128250@nixpkgs.nixlore.dev>
+References: <128250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128250/commits/4efe1320e917068e6dd2441d1881906c7d40766c
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update [bottom](https://github.com/ClementTsang/bottom) to 0.6.2.
-
-<https://github.com/ClementTsang/bottom/releases/tag/0.6.2>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128250
-base-commit: aedc67d64f47e38000b4dc882e37fd665e126166
+ pkgs/tools/system/bottom/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
+index 26dc89d935fc..036410f350ca 100644
+--- a/pkgs/tools/system/bottom/default.nix
++++ b/pkgs/tools/system/bottom/default.nix
+@@ -11,13 +11,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bottom";
+-  version = "0.6.1";
++  version = "0.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ClementTsang";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-/O/VXBpVBgjzYuv1AghzmOBUu0MQXhuF65QswgNwa0k=";
++    sha256 = "sha256-QCi6Oi5xk88ev2B4rlXwgR55qKZSUbIY/96t/jhJQ0Q=";
+   };
+ 
+   prePatch = ''
+@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage rec {
+     libiconv
+   ];
+ 
+-  cargoSha256 = "sha256-5AZgOzRg7jEyv/4+IiQplrwt2yQO9yNi6BosdSzh5v8=";
++  cargoSha256 = "sha256-RJ7xIp9EBiBLSMAchr7XYhrTITNJy+Yfok//vZr3Z38=";
+ 
+   doCheck = false;
+ 
