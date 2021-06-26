@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pam: prioritize safer auth methods over fingerprints
-Date: Sat, 26 Jun 2021 14:26:28 +0000
-Message-ID: <122674.c869011002@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 14:52:26 +0000
+Message-ID: <122674.merged.1624719146@nixpkgs.nixlore.dev>
 In-Reply-To: <122674@nixpkgs.nixlore.dev>
 References: <122674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122674#issuecomment-869011002
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122674
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Merged into master as 1e125a80022f2d90adc6a6e37c3c358c9976a77e.
