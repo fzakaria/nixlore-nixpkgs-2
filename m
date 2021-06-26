@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _389-ds-base: 2.0.5 -> 2.0.6
-Date: Sat, 26 Jun 2021 18:56:39 +0000
-Message-ID: <128241.patch.d13cfe1ced6a@nixpkgs.nixlore.dev>
-In-Reply-To: <128241@nixpkgs.nixlore.dev>
-References: <128241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nats: init
+Date: Sat, 26 Jun 2021 18:58:31 +0000
+Message-ID: <128189.rc659211993@nixpkgs.nixlore.dev>
+In-Reply-To: <128189.rc659205715@nixpkgs.nixlore.dev>
+References: <128189@nixpkgs.nixlore.dev> <128189.rc659205715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128241/commits/d13cfe1ced6ad79d0eab67ca1edcefc228f761f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128189#discussion_r659211993
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/ldap/389/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/nats.nix b/nixos/modules/services/networking/nats.nix
+> @@ -0,0 +1,174 @@
+> [...]
+> +
+> +  ### Interface
+> +
+> +  options = {
+> +    services.nats = {
+> +      enable = mkEnableOption "NATS messaging system";
+> +
+> +      package = mkOption {
 
-diff --git a/pkgs/servers/ldap/389/default.nix b/pkgs/servers/ldap/389/default.nix
-index e445184b9561..2e825dc96152 100644
---- a/pkgs/servers/ldap/389/default.nix
-+++ b/pkgs/servers/ldap/389/default.nix
-@@ -43,13 +43,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "389-ds-base";
--  version = "2.0.5";
-+  version = "2.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "389ds";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-H0G8py4sB+2CSZKyCIb2TCIXOpnPx7udWUEK4Tg5TD8=";
-+    sha256 = "sha256-MYLRrH3PrNdPVuRffiG39zzJK6eHJcvIDWn1q0IHrZ8=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config doxygen ];
+No, there isn't. Personally I always like the availability of a `package` option so i'm able to pin a specific package version. But now that I write this, just realized that this can be done via an overlay as well :sweat_smile:
