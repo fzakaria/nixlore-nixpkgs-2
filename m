@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: support upb component
-Date: Sat, 26 Jun 2021 15:28:18 +0000
-Message-ID: <128193.merged.1624721298@nixpkgs.nixlore.dev>
-In-Reply-To: <128193@nixpkgs.nixlore.dev>
-References: <128193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tt-rss: 2021-01-29 -> 2021-06-23 and modules/tt-rss: updated config.php creation
+Date: Sat, 26 Jun 2021 15:29:21 +0000
+Message-ID: <128141.c869018692@nixpkgs.nixlore.dev>
+In-Reply-To: <128141@nixpkgs.nixlore.dev>
+References: <128141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128193
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128141#issuecomment-869018692
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88e37bb4fb70e526e23bf083405560fe0eb4a94c.
+I can review this seriously in about a week.
+
+Maybe you will be interested in #122095 ?
