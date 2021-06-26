@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpg_query: 13-2.0.4 -> 13-2.0.5
-Date: Sat, 26 Jun 2021 16:48:25 +0000
-Message-ID: <128157.merged.1624726105@nixpkgs.nixlore.dev>
-In-Reply-To: <128157@nixpkgs.nixlore.dev>
-References: <128157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tribler: 7.4.4 -> 7.10.0
+Date: Sat, 26 Jun 2021 16:48:26 +0000
+Message-ID: <128145.r693328086@nixpkgs.nixlore.dev>
+In-Reply-To: <128145@nixpkgs.nixlore.dev>
+References: <128145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128157
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#pullrequestreview-693328086
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d3a8cf296e9303885a67697c16b9bfee3e119a4.
+Changes requested.
