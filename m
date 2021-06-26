@@ -1,30 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: test tradfri component
-Date: Sat, 26 Jun 2021 12:42:40 +0000
-Message-ID: <128196.patch.d886c446fede@nixpkgs.nixlore.dev>
-In-Reply-To: <128196@nixpkgs.nixlore.dev>
-References: <128196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhiveapi: 0.4.2 -> 0.4.3
+Date: Sat, 26 Jun 2021 12:55:06 +0000
+Message-ID: <128188.c868997236@nixpkgs.nixlore.dev>
+In-Reply-To: <128188@nixpkgs.nixlore.dev>
+References: <128188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128196/commits/d886c446fedefcbaf1bbf5ddd274e82ed14d5ac8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128188#issuecomment-868997236
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 128188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 985fb15bc3ec..4ce2106daefe 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -685,6 +685,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "toon"
-     "tplink"
-     "trace"
-+    "tradfri"
-     "transmission"
-     "trend"
-     "tts"
+  2 packages built:
+
+- home-assistant
+- python38Packages.pyhiveapi
