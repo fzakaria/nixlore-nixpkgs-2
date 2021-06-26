@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installation-cd-base.nix: Add 'live.nixos.passwd' boot option
-Date: Sat, 26 Jun 2021 00:12:09 +0000
-Message-ID: <107626.c868892128@nixpkgs.nixlore.dev>
-In-Reply-To: <107626@nixpkgs.nixlore.dev>
-References: <107626@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GameConqueror
+Date: Sat, 26 Jun 2021 00:12:34 +0000
+Message-ID: <107650.c868892206@nixpkgs.nixlore.dev>
+In-Reply-To: <107650@nixpkgs.nixlore.dev>
+References: <107650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107626#issuecomment-868892128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107650#issuecomment-868892206
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
