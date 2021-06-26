@@ -1,73 +1,80 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport: Bump GolLand and Datagrip
-Date: Sat, 26 Jun 2021 16:21:33 +0000
-Message-ID: <128191.c869025393@nixpkgs.nixlore.dev>
-In-Reply-To: <128191@nixpkgs.nixlore.dev>
-References: <128191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] python3Packages.pydantic: add patch for CVE-2021-29510
+Date: Sat, 26 Jun 2021 16:22:35 +0000
+Message-ID: <128195.c869025710@nixpkgs.nixlore.dev>
+In-Reply-To: <128195@nixpkgs.nixlore.dev>
+References: <128195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128191#issuecomment-869025393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128195#issuecomment-869025710
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128191` at 708abd52 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 128195` at 051b1435 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages failed to build:
+  6 packages built successfully:
 
-- jetbrains.clion <https://gist.github.com/0f67ab42b85ed33d18077ffad552c4d1>
-- jetbrains.datagrip <https://gist.github.com/bf344cbf113e29da94826c6b374d9a27>
-- jetbrains.goland <https://gist.github.com/11ab322d945a26f13601e4db420fc945>
-- jetbrains.rider <https://gist.github.com/d784e2bad368837ad26844f465dd919f>
-- jetbrains.webstorm <https://gist.github.com/59346a0afb3880acf6a190d2a33cee3a>
+- python37Packages.fastapi
+- python37Packages.hypothesis-auto
+- python37Packages.pydantic
+- python38Packages.fastapi
+- python38Packages.hypothesis-auto
+- python38Packages.pydantic
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  2 suggestions:
 
+- warning: unused-argument
+
+Unused argument: `python`.
+Near pkgs/development/python-modules/pydantic/default.nix:8:3:
+```
+  |
+8 | , python
+  |   ^
+```
+- warning: python-explicit-check-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-explicit-check-phase.md>
+
+Consider using `pytestCheckHook` in `checkInputs` rather than `checkPhase = "pytest";`.
+
+Near pkgs/development/python-modules/pydantic/default.nix:46:3:
+```
+   |
+46 |   checkPhase = ''
+   |   ^
+```
 --------
 
-Result of `nixpkgs-review pr 128191` at 708abd52 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 128195` at 051b1435 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  7 packages built successfully:
+  6 packages built successfully:
 
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.goland
-- jetbrains.idea-community
-- jetbrains.idea-ultimate
-- jetbrains.rider
-- jetbrains.webstorm
+- python37Packages.fastapi
+- python37Packages.hypothesis-auto
+- python37Packages.pydantic
+- python38Packages.fastapi
+- python38Packages.hypothesis-auto
+- python38Packages.pydantic
 
-  3 suggestions:
+  2 suggestions:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: python-explicit-check-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-explicit-check-phase.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+Consider using `pytestCheckHook` in `checkInputs` rather than `checkPhase = "pytest";`.
 
-Near pkgs/applications/editors/jetbrains/common.nix:64:3:
+Near pkgs/development/python-modules/pydantic/default.nix:46:3:
 ```
    |
-64 |   installPhase = ''
+46 |   checkPhase = ''
    |   ^
 ```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- warning: unused-argument
 
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/editors/jetbrains/default.nix:66:9:
+Unused argument: `python`.
+Near pkgs/development/python-modules/pydantic/default.nix:8:3:
 ```
-   |
-66 |         maintainers = with maintainers; [ ];
-   |         ^
-```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/applications/editors/jetbrains/common.nix:39:3:
-```
-   |
-39 |   patchPhase = lib.optionalString (!stdenv.isDarwin) ''
-   |   ^
+  |
+8 | , python
+  |   ^
 ```
