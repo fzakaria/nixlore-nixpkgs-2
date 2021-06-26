@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] Darwin stdenv bump LLVM to 11
-Date: Sat, 26 Jun 2021 16:23:51 +0000
-Message-ID: <126411.rc659189235@nixpkgs.nixlore.dev>
-In-Reply-To: <126411.patch.efb10ab5dc18@nixpkgs.nixlore.dev>
-References: <126411@nixpkgs.nixlore.dev> <126411.patch.efb10ab5dc18@nixpkgs.nixlore.dev>
+Subject: Re: tdesktop (telegram desktop): calls don't work on latest unstable (crash)
+Date: Sat, 26 Jun 2021 17:15:49 +0000
+Message-ID: <126285.c869031972@nixpkgs.nixlore.dev>
+In-Reply-To: <126285@nixpkgs.nixlore.dev>
+References: <126285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#discussion_r659189235
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126285#issuecomment-869031972
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/11/libcxxabi/default.nix b/pkgs/development/compilers/llvm/11/libcxxabi/default.nix
-> @@ -29,7 +31,7 @@ stdenv.mkDerivation {
->    ];
->  
->    nativeBuildInputs = [ cmake ];
-> -  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
-> +  buildInputs = lib.optional withLibunwind libunwind;
->  
->    cmakeFlags = lib.optionals (stdenv.hostPlatform.useLLVM or false) [
-
-```suggestion
-  cmakeFlags = lib.optionals standalone [
-```
+I've just updated Telegram-Desktop to version 2.8.0 including it's dependencies. I wouldn't be surprised if it's still broken though. This issue might also be related to https://github.com/NixOS/nixpkgs/pull/128219#discussion_r659191301 (packaging WebRTC in Nixpkgs is unfortunately extremely difficult, see #100062).
