@@ -1,41 +1,70 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "clerie" <git@clerie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/keepalived: Add secrets support
-Date: Sat, 26 Jun 2021 12:16:56 +0000
-Message-ID: <128192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/keepalived: add secrets support
+Date: Sat, 26 Jun 2021 12:16:57 +0000
+Message-ID: <128192.patch.bf7d05e64d11@nixpkgs.nixlore.dev>
+In-Reply-To: <128192@nixpkgs.nixlore.dev>
+References: <128192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128192/commits/bf7d05e64d1172ad9356b87bc8c2a643f600e1f0
 X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add option `secretFile`:
-
-Environment variables from this file will be interpolated into the
-final config file using envsubst with this syntax: <literal>$ENVIRONMENT</literal>
-or <literal>''${VARIABLE}</literal>.
-The file should contain lines formatted as <literal>SECRET_VAR=SECRET_VALUE</literal>.
-This is useful to avoid putting secrets into the nix store.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128192
-base-commit: 74195d7b7f6fe84a0429a2781419fd19ad1b56c9
+ .../networking/keepalived/default.nix         | 26 +++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/keepalived/default.nix b/nixos/modules/services/networking/keepalived/default.nix
+index c9ac2ee25990..c9bfe64b1a80 100644
+--- a/nixos/modules/services/networking/keepalived/default.nix
++++ b/nixos/modules/services/networking/keepalived/default.nix
+@@ -264,6 +264,19 @@ in
+         '';
+       };
+ 
++      secretFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        example = "/run/keys/keepalived.env";
++        description = ''
++          Environment variables from this file will be interpolated into the
++          final config file using envsubst with this syntax: <literal>$ENVIRONMENT</literal>
++          or <literal>''${VARIABLE}</literal>.
++          The file should contain lines formatted as <literal>SECRET_VAR=SECRET_VALUE</literal>.
++          This is useful to avoid putting secrets into the nix store.
++        '';
++      };
++
+     };
+   };
+ 
+@@ -282,7 +295,9 @@ in
+       };
+     };
+ 
+-    systemd.services.keepalived = {
++    systemd.services.keepalived = let
++      finalConfigFile = if cfg.secretFile == null then keepalivedConf else "/run/keepalived/keepalived.conf";
++    in {
+       description = "Keepalive Daemon (LVS and VRRP)";
+       after = [ "network.target" "network-online.target" "syslog.target" ];
+       wants = [ "network-online.target" ];
+@@ -290,8 +305,15 @@ in
+         Type = "forking";
+         PIDFile = pidFile;
+         KillMode = "process";
++        RuntimeDirectory = "keepalived";
++        EnvironmentFile = lib.optional (cfg.secretFile != null) cfg.secretFile;
++        ExecStartPre = lib.optional (cfg.secretFile != null)
++        (pkgs.writeShellScript "keepalived-pre-start" ''
++          umask 077
++          ${pkgs.envsubst}/bin/envsubst -i "${keepalivedConf}" > ${finalConfigFile}
++        '');
+         ExecStart = "${pkgs.keepalived}/sbin/keepalived"
+-          + " -f ${keepalivedConf}"
++          + " -f ${finalConfigFile}"
+           + " -p ${pidFile}"
+           + optionalString cfg.snmp.enable " --snmp";
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
