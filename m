@@ -1,38 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.bizkaibus: init at 0.1.4
-Date: Sat, 26 Jun 2021 20:08:59 +0000
-Message-ID: <128245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.bizkaibus: init at 0.1.4
+Date: Sat, 26 Jun 2021 20:09:00 +0000
+Message-ID: <128245.patch.83e6bb2690b8@nixpkgs.nixlore.dev>
+In-Reply-To: <128245@nixpkgs.nixlore.dev>
+References: <128245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128245/commits/83e6bb2690b81aa3c1b3181bce16ba84899a507f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to get information about Bizkaibus buses
-
-https://github.com/UgaitzEtxebarria/BizkaibusRTPI
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128245
-base-commit: c890f178acfd64a91bee091acbbe4a4607483778
+ .../python-modules/bizkaibus/default.nix      | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bizkaibus/default.nix
+
+diff --git a/pkgs/development/python-modules/bizkaibus/default.nix b/pkgs/development/python-modules/bizkaibus/default.nix
+new file mode 100644
+index 000000000000..7de8f2ca223c
+--- /dev/null
++++ b/pkgs/development/python-modules/bizkaibus/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, requests
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "bizkaibus";
++  version = "0.1.4";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "UgaitzEtxebarria";
++    repo = "BizkaibusRTPI";
++    rev = version;
++    sha256 = "1v7k9fclndb4x9npzhzj68kbrc3lb3wr6cwal2x46ib207593ckr";
++  };
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "bizkaibus" ];
++
++  meta = with lib; {
++    description = "Python module to get information about Bizkaibus buses";
++    homepage = "https://github.com/UgaitzEtxebarria/BizkaibusRTPI";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f97c847dac53..faa36d71ba4e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1097,6 +1097,8 @@ in {
+ 
+   bitvavo-aio = callPackage ../development/python-modules/bitvavo-aio { };
+ 
++  bizkaibus = callPackage ../development/python-modules/bizkaibus { };
++
+   bjoern = callPackage ../development/python-modules/bjoern { };
+ 
+   bkcharts = callPackage ../development/python-modules/bkcharts { };
