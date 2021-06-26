@@ -1,30 +1,23 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: AWS Client VPN for Linux
-Date: Sat, 26 Jun 2021 18:41:34 +0000
-Message-ID: <128022.c869045195@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 19:03:37 +0000
+Message-ID: <128022.c869047848@nixpkgs.nixlore.dev>
 In-Reply-To: <128022@nixpkgs.nixlore.dev>
 References: <128022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128022#issuecomment-869045195
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128022#issuecomment-869047848
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case it's helpful to anyone, here's the minimal set of patches I found necessary to get as far as the `There was a problem` dialog.
+@mcwitt that's great, thanks. 
 
-```
-patchelf \
-	--set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-	--set-rpath "/nix/store/ikl21vjfq900ccbqg1xasp83kadw6q8y-glibc-2.32-46/lib:/nix/store/5lgyy30nyvq59c4m2a7skmwaqz3jja3n-gcc-10.3.0-lib/lib:/nix/store/p3siqrak0k6nqa84gqkclb8cva7790l2-gtk+3-3.24.27/lib" \
-	out/opt/awsvpnclient/AWS\ VPN\ Client
+currently i'm using this software: https://github.com/samm-git/aws-vpn-client
 
-patchelf \
-	--set-rpath "/nix/store/bydin6pjfb07wqww7a28ib9vzwwhqlg4-icu4c-69.1/lib" \
-	out/opt/awsvpnclient/System.Globalization.Native.so
+and saw a message by the author that official client has been released, and created an issue for a packaging request as a placeholder. 
 
-patchelf \
-	--set-rpath "/nix/store/bydin6pjfb07wqww7a28ib9vzwwhqlg4-icu4c-69.1/lib" \
-	out/opt/awsvpnclient/Service/System.Globalization.Native.so
-```
+though, since you already started to work on this, let's maybe file a pr in nixpkgs to tackle it there, what do you think?
+
+i did not package gui apps yet, but i think we'll figure it out.
