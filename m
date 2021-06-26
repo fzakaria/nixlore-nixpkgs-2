@@ -1,27 +1,23 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Init vikunja package and module
-Date: Sat, 26 Jun 2021 23:10:11 +0000
-Message-ID: <126531.rc659236143@nixpkgs.nixlore.dev>
-In-Reply-To: <126531.rc659225274@nixpkgs.nixlore.dev>
-References: <126531@nixpkgs.nixlore.dev> <126531.rc659225274@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 23:13:23 +0000
+Message-ID: <126531.rc659236426@nixpkgs.nixlore.dev>
+In-Reply-To: <126531.rc659164771@nixpkgs.nixlore.dev>
+References: <126531@nixpkgs.nixlore.dev> <126531.rc659164771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r659236143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r659236426
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/vikunja/frontend.nix b/pkgs/servers/web-apps/vikunja/frontend.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ frontend-modules yarn ];
-> +
-> +  buildPhase = ''
-> +    # Cannot use symlink or postcss-loader will crap out
-> +    cp -r ${frontend-modules}/libexec/vikunja-frontend/node_modules/ .
-> +    yarn --offline run build
-> +    # Unfortunately, this needs to be hardcoded at build.
+> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+> @@ -16,6 +16,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - [ucarp](https://download.pureftpd.org/pub/ucarp/README), an userspace implementation of the Common Address Redundancy Protocol (CARP). Available as [networking.ucarp](options.html#opt-networking.ucarp.enable).
+>  
+> +- [vikunja](https://vikunja.io), an to-do list app. Available as
+> +  [services.vikunja](options.html#opt-services.vikunja.enable).
 
-What do you think I should do? I think that is the best solution (with maybe changing the comment).
+I think that you're wrong. This are the release notes, not the (module) options. So I need to link to "options.html#...".
