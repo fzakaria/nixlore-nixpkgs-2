@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: support kraken component
-Date: Sat, 26 Jun 2021 08:45:31 +0000
-Message-ID: <128132.c868970448@nixpkgs.nixlore.dev>
-In-Reply-To: <128132@nixpkgs.nixlore.dev>
-References: <128132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydantic: 1.8.1 -> 1.8.2, python3Packages.fastapi: 0.65.0 -> 0.65.2
+Date: Sat, 26 Jun 2021 08:46:09 +0000
+Message-ID: <128133.c868970529@nixpkgs.nixlore.dev>
+In-Reply-To: <128133@nixpkgs.nixlore.dev>
+References: <128133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128132#issuecomment-868970448
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128133#issuecomment-868970529
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Rlly? That's broken for me on `master` (if I do a `nix-build --check`)
 
-  5 packages built:
-
-- home-assistant
-- python38Packages.krakenex
-- python38Packages.pykrakenapi
-- python39Packages.krakenex
-- python39Packages.pykrakenapi
+`nix-build -A python3.pkgs.json-logging --check` works for me on master.
