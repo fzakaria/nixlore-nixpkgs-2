@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/getty: add missing --keep-baud
-Date: Sat, 26 Jun 2021 10:47:21 +0000
-Message-ID: <128146.merged.1624704441@nixpkgs.nixlore.dev>
-In-Reply-To: <128146@nixpkgs.nixlore.dev>
-References: <128146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libint: init at 2.6.0
+Date: Sat, 26 Jun 2021 10:52:02 +0000
+Message-ID: <128083.rc659153038@nixpkgs.nixlore.dev>
+In-Reply-To: <128083.rc658913069@nixpkgs.nixlore.dev>
+References: <128083@nixpkgs.nixlore.dev> <128083.rc658913069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128146
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128083#discussion_r659153038
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 9b0b85c868345eb84e65b838d2b97ef54fc19471.
+> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Library for the evaluation of molecular integrals of many-body operators over Gaussian functions";
+> +    homepage = "https://github.com/evaleev/libint";
+> +    license = with licenses; [ lgpl3Only gpl3Only ];
+> +    maintainers = [ maintainers.markuskowa ];
+> +    platforms = platforms.linux;
+> +    timeout = 3 * 3600; # Long build time, not parallelized.
+
+The default timeout is 10h total or 2h of log silence.
