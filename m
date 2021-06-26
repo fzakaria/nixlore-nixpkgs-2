@@ -1,29 +1,27 @@
 From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Init vikunja package and module
-Date: Sat, 26 Jun 2021 21:16:42 +0000
-Message-ID: <126531.rc659224814@nixpkgs.nixlore.dev>
-In-Reply-To: <126531.rc659165527@nixpkgs.nixlore.dev>
-References: <126531@nixpkgs.nixlore.dev> <126531.rc659165527@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 21:19:23 +0000
+Message-ID: <126531.rc659225027@nixpkgs.nixlore.dev>
+In-Reply-To: <126531.patch.87619729b918@nixpkgs.nixlore.dev>
+References: <126531@nixpkgs.nixlore.dev> <126531.patch.87619729b918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r659224814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r659225027
 X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/vikunja/api.nix b/pkgs/servers/web-apps/vikunja/api.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/servers/web-apps/vikunja/frontend.nix b/pkgs/servers/web-apps/vikunja/frontend.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +    sha256 = "sha256-A9ZrJlGT2QZ9qPz/9XPgsBJqv1PA9Kb5scnXWzZnosc=";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-/KCpsPEhCJz+1pLisSviFP/VCiXUD6N9l1ZragOd2Go=";
 > +  };
+> +  frontend-modules = mkYarnPackage rec {
+> +    name = "vikunja-frontend-modules";
+> +    inherit version src;
 > +
-> +  vendorSha256 = "sha256-/vXyZznGxj5hxwqi4sttBBkEoS25DJqwoBtADCRO9Qc=";
-> +
-> +  # checks need to be disabled because of needed internet for some checks
-> +  doCheck = false;
-> +
+> +    packageJSON = ./frontend-package.json;
 
-We got rid of the template build step since a while ago.
-
-Not building with mage won't set the version and may fail with sqlite as that needs cgo to work correctly (I guess the test would catch that though) so I think while building with a plain `go build .` (I'm assuming `buildGoModule` does only that?) will probably work, it would be better to switch the build to mage.
+Is it really required to keep the `package.json` and generated `yarn2nix` files in the repo? AFAIU `yarn2nix` will regenerate them based on the content of the repo itself so these are rather redundant.
