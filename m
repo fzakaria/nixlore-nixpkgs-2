@@ -1,80 +1,32 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.txredisapi: Add unit test
-Date: Sat, 26 Jun 2021 01:43:10 +0000
-Message-ID: <128162.patch.78747d071ad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] matrix-synapse: Add txredisapi as dependency when using redis
+Date: Sat, 26 Jun 2021 01:43:11 +0000
+Message-ID: <128162.patch.dce77c58c0e3@nixpkgs.nixlore.dev>
 In-Reply-To: <128162@nixpkgs.nixlore.dev>
 References: <128162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128162/commits/78747d071ad4858baeb0768988b408680cdac3cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128162/commits/dce77c58c0e37ac2faa9f63fefe1de10f20e30dc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f7f52a4fbf9cce72ec5be144ac5e665071f0da61)
+(cherry picked from commit 55e325032b7ae77198715136f51f38ea0fbabbbe)
 ---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/txredisapi.nix                    | 27 +++++++++++++++++++
- .../python-modules/txredisapi/default.nix     |  2 ++
- 3 files changed, 30 insertions(+)
- create mode 100644 nixos/tests/txredisapi.nix
+ pkgs/servers/matrix-synapse/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e7cf1fbbda4d..0b7a81db4efa 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -431,6 +431,7 @@ in
-   trezord = handleTest ./trezord.nix {};
-   trickster = handleTest ./trickster.nix {};
-   trilium-server = handleTestOn ["x86_64-linux"] ./trilium-server.nix {};
-+  txredisapi = handleTest ./txredisapi.nix {};
-   tuptime = handleTest ./tuptime.nix {};
-   turbovnc-headless-server = handleTest ./turbovnc-headless-server.nix {};
-   ucg = handleTest ./ucg.nix {};
-diff --git a/nixos/tests/txredisapi.nix b/nixos/tests/txredisapi.nix
-new file mode 100644
-index 000000000000..bc3814a71375
---- /dev/null
-+++ b/nixos/tests/txredisapi.nix
-@@ -0,0 +1,27 @@
-+import ./make-test-python.nix ({ pkgs, ... }:
-+{
-+  name = "txredisapi";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ dandellion ];
-+  };
-+
-+  nodes = {
-+    machine =
-+      { pkgs, ... }:
-+
-+      {
-+        services.redis.enable = true;
-+        services.redis.unixSocket = "/run/redis/redis.sock";
-+
-+        environment.systemPackages = with pkgs; [ (python38.withPackages (ps: [ ps.twisted ps.txredisapi ps.mock ]))];
-+      };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+    machine.wait_for_unit("redis")
-+    machine.wait_for_open_port("6379")
-+
-+    tests = machine.succeed("PYTHONPATH=\"${pkgs.python3Packages.txredisapi.src}\" python -m twisted.trial ${pkgs.python3Packages.txredisapi.src}/tests")
-+  '';
-+})
-diff --git a/pkgs/development/python-modules/txredisapi/default.nix b/pkgs/development/python-modules/txredisapi/default.nix
-index 00da16c040fe..9d8b268b30b2 100644
---- a/pkgs/development/python-modules/txredisapi/default.nix
-+++ b/pkgs/development/python-modules/txredisapi/default.nix
-@@ -16,6 +16,8 @@ buildPythonPackage rec {
-   doCheck = false;
-   pythonImportsCheck = [ "txredisapi" ];
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index c65627311439..1d8c2737b012 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -60,7 +60,7 @@ buildPythonApplication rec {
+     typing-extensions
+     unpaddedbase64
+   ] ++ lib.optional enableSystemd systemd
+-    ++ lib.optional enableRedis hiredis;
++    ++ lib.optionals enableRedis [ hiredis txredisapi ];
  
-+  passthru.tests.unit-tests = nixosTests.txredisapi;
-+
-   meta = with lib; {
-     homepage = "https://github.com/IlyaSkriblovsky/txredisapi";
-     description = "non-blocking redis client for python";
+   checkInputs = [ mock parameterized openssl ];
+ 
