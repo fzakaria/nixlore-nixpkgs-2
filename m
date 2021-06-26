@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.awkward: 1.2.3 -> 1.3.0
-Date: Sat, 26 Jun 2021 06:29:53 +0000
-Message-ID: <128156.c868956502@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 06:32:51 +0000
+Message-ID: <128156.r693284158@nixpkgs.nixlore.dev>
 In-Reply-To: <128156@nixpkgs.nixlore.dev>
 References: <128156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128156#issuecomment-868956502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128156#pullrequestreview-693284158
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128156` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- python38Packages.awkward
-- python38Packages.uproot
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
