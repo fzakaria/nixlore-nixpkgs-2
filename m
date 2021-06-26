@@ -1,61 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pydantic: 1.8.1 -> 1.8.2, python3Packages.fastapi: 0.65.0 -> 0.65.2
-Date: Sat, 26 Jun 2021 02:29:10 +0000
-Message-ID: <128133.c868930720@nixpkgs.nixlore.dev>
-In-Reply-To: <128133@nixpkgs.nixlore.dev>
-References: <128133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Make backport bot link to criteria, make `CONTRIBUTING.md` more prominent
+Date: Sat, 26 Jun 2021 02:46:03 +0000
+Message-ID: <128163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128133#issuecomment-868930720
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128163
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  5 packages marked as broken and skipped:
+Discussion on NixOS dev chat that:
 
-- python38Packages.dftfit
-- python38Packages.lammps-cython
-- python38Packages.pymatgen-lammps
-- python39Packages.lammps-cython
-- python39Packages.pymatgen-lammps
+* Automation tools should instruct their users clearly what tasks are still on the user, linking to the rules instead of requiring that users know their location by heart.
+* The `CONTRIBUTING.md` file should not be hidden in `.github`.
 
-  3 packages failed to build:
+###### Things done
 
-- dyndnsc
-- python38Packages.json-logging
-- python39Packages.json-logging
+- [ ] Somebody needs to figure out how to check that the updated bot config is valid syntax (if that is possible pre-merge).
 
-  29 packages built:
+---
 
-- home-assistant
-- nimbo
-- python38Packages.castepxbin
-- python38Packages.dependency-injector
-- python38Packages.fastapi
-- python38Packages.hypothesis-auto
-- python38Packages.monty
-- python38Packages.pydantic
-- python38Packages.pymatgen
-- python38Packages.qcelemental
-- python38Packages.qcengine
-- python38Packages.spacy
-- python38Packages.spacy-transformers
-- python38Packages.sumo
-- python38Packages.textacy
-- python38Packages.thinc
-- python38Packages.xbox-webapi
-- python39Packages.castepxbin
-- python39Packages.dependency-injector
-- python39Packages.fastapi
-- python39Packages.hypothesis-auto
-- python39Packages.monty
-- python39Packages.pydantic
-- python39Packages.pymatgen
-- python39Packages.qcelemental
-- python39Packages.qcengine
-- python39Packages.sumo
-- python39Packages.thinc
-- python39Packages.xbox-webapi
+CC from the discussion: @alyssais @lovesegfault @Ma27 @risicle @ryantm @samueldr @SuperSandro2000
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128163
+base-commit: e85975942742a3728226ac22a3415f2355bfc897
