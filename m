@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.dose3: init 6.1
-Date: Fri, 25 Jun 2021 19:28:40 +0000
-Message-ID: <126721.merged.1624649320@nixpkgs.nixlore.dev>
-In-Reply-To: <126721@nixpkgs.nixlore.dev>
-References: <126721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: dynamic inotify watches or higher defaults
+Date: Sat, 26 Jun 2021 13:53:09 +0000
+Message-ID: <126777.c869006556@nixpkgs.nixlore.dev>
+In-Reply-To: <126777@nixpkgs.nixlore.dev>
+References: <126777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126721
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126777#issuecomment-869006556
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e19d4f72dd1822149a3ab1713b775700c8c4bd7.
+I think I am 100% in favor of the `instances` change. It does basically what the kernel devs recommend.
+
+I am a little bit uncertain about the `watches` change. The kernel wants to establish a new, system dependent default here and this PR would raise the limit for older kernels higher then what new kernels would pick on most systems. I don‘t think this is likely to cause any problems, but maybe someone more confident can merge this.
