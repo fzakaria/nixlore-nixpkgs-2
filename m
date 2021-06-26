@@ -1,39 +1,38 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cantata: 2.4.2 -> 2021-06-14
-Date: Sat, 26 Jun 2021 23:38:49 +0000
-Message-ID: <128263.patch.efeb1ba31621@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mpd: 0.22.8 -> 0.22.9
+Date: Sat, 26 Jun 2021 23:38:50 +0000
+Message-ID: <128263.patch.50793dc746e8@nixpkgs.nixlore.dev>
 In-Reply-To: <128263@nixpkgs.nixlore.dev>
 References: <128263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128263/commits/efeb1ba31621d32e27ec85cb36617253215bfaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128263/commits/50793dc746e8fc99d40b123538f5c04fd257cfe8
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/cantata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/mpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/cantata/default.nix b/pkgs/applications/audio/cantata/default.nix
-index 45482c4de007..dda64edcca1b 100644
---- a/pkgs/applications/audio/cantata/default.nix
-+++ b/pkgs/applications/audio/cantata/default.nix
-@@ -78,13 +78,13 @@ let
- in
- mkDerivation rec {
-   pname = "cantata";
--  version = "2.4.2";
-+  version = "unstable-2021-06-14";
+diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
+index 86c150991f77..eef79853b395 100644
+--- a/pkgs/servers/mpd/default.nix
++++ b/pkgs/servers/mpd/default.nix
+@@ -116,13 +116,13 @@ let
  
-   src = fetchFromGitHub {
-     owner = "CDrummond";
-     repo = "cantata";
--    rev = "v${version}";
--    sha256 = "15qfx9bpfdplxxs08inwf2j8kvf7g5cln5sv1wj1l2l41vbf1mjr";
-+    rev = "b5775c77578ea147b327fc6076751a392c8e27b1";
-+    sha256 = "fkYxoPGfjk0wnvVEJmIps0k+C0BZ1HzDkJurzk7ObWs=";
-   };
+     in stdenv.mkDerivation rec {
+       pname = "mpd";
+-      version = "0.22.8";
++      version = "0.22.9";
  
-   patches = [
+       src = fetchFromGitHub {
+         owner  = "MusicPlayerDaemon";
+         repo   = "MPD";
+         rev    = "v${version}";
+-        sha256 = "sha256-nlUgFmiIrheN/FsSlQ/16iqwBXDw6xuwJG/foPZD07M=";
++        sha256 = "sha256-Qw7qJqxcBKxshT/qbVUegE1Tpt4QV5WbUHT2+qLbr9o=";
+       };
+ 
+       buildInputs = [
