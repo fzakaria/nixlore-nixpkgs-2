@@ -1,75 +1,57 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pypdf3: init at 1.0.5
-Date: Sat, 26 Jun 2021 23:57:47 +0000
-Message-ID: <128265.patch.fb81b076729e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] calibre-web: 0.6.11 -> 0.6.12
+Date: Sat, 26 Jun 2021 23:57:48 +0000
+Message-ID: <128265.patch.62bdc5114a08@nixpkgs.nixlore.dev>
 In-Reply-To: <128265@nixpkgs.nixlore.dev>
 References: <128265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128265/commits/fb81b076729e0675df8475ad340e7e275c1e8769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128265/commits/62bdc5114a08040f2e03bac9f0c6a38f343ce29e
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypdf3/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pypdf3/default.nix
+ pkgs/servers/calibre-web/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypdf3/default.nix b/pkgs/development/python-modules/pypdf3/default.nix
-new file mode 100644
-index 000000000000..4970c0d527bb
---- /dev/null
-+++ b/pkgs/development/python-modules/pypdf3/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, glibcLocales
-+, python
-+, tqdm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pypdf3";
-+  version = "1.0.5";
-+
-+  src = fetchPypi {
-+    pname = "PyPDF3";
-+    inherit version;
-+    sha256 = "sha256-DGKpR4p3z8tw4gKi5Hmj09svysD3Hkn4NklhgROmEAU=";
-+  };
-+
-+  LC_ALL = "en_US.UTF-8";
-+  buildInputs = [ glibcLocales ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest tests/*.py
-+  '';
-+
-+  propagatedBuildInputs = [
-+    tqdm
-+  ];
-+
-+  meta = with lib; {
-+    description = "A Pure-Python library built as a PDF toolkit";
-+    homepage = "https://github.com/sfneal/PyPDF3";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ambroisie ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b18a424ea36a..825a31bf65b3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6305,6 +6305,8 @@ in {
+diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
+index 240aae229deb..ef322524ca92 100644
+--- a/pkgs/servers/calibre-web/default.nix
++++ b/pkgs/servers/calibre-web/default.nix
+@@ -7,22 +7,20 @@
  
-   pypdf2 = callPackage ../development/python-modules/pypdf2 { };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "calibre-web";
+-  version = "0.6.11";
++  version = "0.6.12";
  
-+  pypdf3 = callPackage ../development/python-modules/pypdf3 { };
-+
-   pypeg2 = callPackage ../development/python-modules/pypeg2 { };
+   src = fetchFromGitHub {
+     owner = "janeczku";
+     repo = "calibre-web";
+     rev = version;
+-    sha256 = "10sjllhhcamswpa1wlim4mbm2zl4g804bwly5p4nmklg7n1v226g";
++    sha256 = "sha256-IgS281qDxG302UznC63nZH8/ty4fgFtn+lLYdakGA4w=";
+   };
  
-   pyperclip = callPackage ../development/python-modules/pyperclip { };
+   prePatch = ''
+     substituteInPlace setup.cfg \
+-        --replace "singledispatch>=3.4.0.0,<3.5.0.0" "" \
+         --replace "requests>=2.11.1,<2.25.0" "requests>=2.11.1,<2.26.0" \
+-        --replace "unidecode>=0.04.19,<1.2.0" "unidecode>=0.04.19" \
+         --replace "cps = calibreweb:main" "calibre-web = calibreweb:main" \
+-        --replace "Babel>=1.3, <2.9" "Babel>=1.3, <=2.9"
++        --replace "PyPDF3>=1.0.0,<1.0.4" "PyPDF3>=1.0.0"
+   '';
+ 
+   patches = [
+@@ -54,7 +52,7 @@ python3.pkgs.buildPythonApplication rec {
+     flask_login
+     flask_principal
+     iso-639
+-    pypdf2
++    pypdf3
+     requests
+     sqlalchemy
+     tornado
