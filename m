@@ -1,27 +1,27 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nats: init
-Date: Sat, 26 Jun 2021 19:11:05 +0000
-Message-ID: <128189.rc659213171@nixpkgs.nixlore.dev>
-In-Reply-To: <128189.rc659205971@nixpkgs.nixlore.dev>
-References: <128189@nixpkgs.nixlore.dev> <128189.rc659205971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdesktop: 2.7.5 -> 2.8.0
+Date: Sat, 26 Jun 2021 19:15:09 +0000
+Message-ID: <128219.rc659213549@nixpkgs.nixlore.dev>
+In-Reply-To: <128219.rc659194368@nixpkgs.nixlore.dev>
+References: <128219@nixpkgs.nixlore.dev> <128219.rc659194368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128189#discussion_r659213171
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128219#discussion_r659213549
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nats.nix b/nixos/tests/nats.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
+> @@ -1,30 +1,42 @@
 > [...]
-> +        inherit port;
-> +        enable = true;
-> +        host = "0.0.0.0";
-> +        settings = {
-> +          authorization = {
-> +            users = [{
-> +              user = username;
-> +              inherit password;
+> +    rev = "f03ef05abf665437649a4f71886db1343590e862";
+> +    sha256 = "0s6ajw52b95lcq4mn6lv8gj6lhv62bvwjh43w7az2k5pbm14v7vv";
+>      fetchSubmodules = true;
+>    };
+>  
+> +  patches = [
+> +    # Our libXtst seems broken:
+> +    # /nix/store/rd3swxwmzjgjvwhz8svyc8ghc0brq293-libXtst-1.2.3/include/X11/extensions/XTest.h:32:10: fatal error: X11/extensions/XInput.h: No such file or directory
 
-Nats supports [bcrypted passwords](https://docs.nats.io/nats-server/configuration/securing_nats/auth_intro/username_password#bcrypted-passwords) in this field as well as plain text. How sensitive it is depends on the [permissions](https://docs.nats.io/nats-server/configuration/securing_nats/authorization) of the user. Besides basic username/password authentication Nats also supports [client TLS certificates](https://docs.nats.io/nats-server/configuration/securing_nats/auth_intro/tls_mutual_auth) or [NKeys which is based on Ed25519](https://docs.nats.io/nats-server/configuration/securing_nats/auth_intro/nkey_auth). I don't have any experience with these last two options, but it should be configurable with the generic settings JSON.
+Yes, `xorg.libXi.dev` provides the necessary header but I doubted that it'll get picked up automatically (requires the correct include path). However, I did just look into `xtst.pc` and it contains `Requires.private: x11 xext xextproto xi` (my bad :o) so it should actually work, I think (my pkg-config knowledge is pretty limited). I thought it was broken because `libXtst` should handle propagated dependencies but I forgot that `tg_owt` uses static linking (which I'm not used to) and `libXi` is only required because of that.
