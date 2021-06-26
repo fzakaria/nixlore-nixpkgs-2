@@ -1,58 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3003 -> 3003.1
-Date: Sat, 26 Jun 2021 07:27:25 +0000
-Message-ID: <128131.c868962003@nixpkgs.nixlore.dev>
-In-Reply-To: <128131@nixpkgs.nixlore.dev>
-References: <128131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php: Run nixpkgs-fmt on all php related files
+Date: Sat, 26 Jun 2021 07:48:09 +0000
+Message-ID: <128170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128131#issuecomment-868962003
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128170
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128131` at c0b46c6b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Just reformatting all the files for consistency.
 
-  1 package skipped due to time constraints:
+###### Things done
 
-- pepper
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 package built successfully:
-
-- salt
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/admin/salt/default.nix:29:15:
-```
-   |
-29 |   patches = [ ./fix-libcrypto-loading.patch ];
-   |               ^
-```
---------
-
-Result of `nixpkgs-review pr 128131` at c0b46c6b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- pepper
-
-  1 package built successfully:
-
-- salt
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/admin/salt/default.nix:29:15:
-```
-   |
-29 |   patches = [ ./fix-libcrypto-loading.patch ];
-   |               ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128170
+base-commit: 42cadf5a768c81d912adba037d30c39d09f326c7
