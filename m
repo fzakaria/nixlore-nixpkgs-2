@@ -1,34 +1,57 @@
-From: "90-008" <90-008@users.noreply.github.com>
+From: "Yusuf Bera Ertan" <y.bera003.06@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] turbogit: 1.2.0 -> 2.0.0
-Date: Sat, 26 Jun 2021 14:43:52 +0000
-Message-ID: <128207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] turbogit: 1.2.0 -> 2.0.0
+Date: Sat, 26 Jun 2021 14:43:53 +0000
+Message-ID: <128207.patch.861f32cf0d6b@nixpkgs.nixlore.dev>
+In-Reply-To: <128207@nixpkgs.nixlore.dev>
+References: <128207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128207/commits/861f32cf0d6b92b508c540945afe5dd7f7faba86
 X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates turbogit to 2.0.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128207
-base-commit: a93194815b33380d7bcb9d7bed18b45c144a645f
+ pkgs/development/tools/turbogit/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/turbogit/default.nix b/pkgs/development/tools/turbogit/default.nix
+index 68bd10683547..7d3e88f6cb47 100644
+--- a/pkgs/development/tools/turbogit/default.nix
++++ b/pkgs/development/tools/turbogit/default.nix
+@@ -1,20 +1,21 @@
+-{ fetchFromGitHub, buildGoModule, lib, installShellFiles }:
++{ fetchFromGitHub, buildGoModule, lib, installShellFiles, libgit2, pkg-config }:
+ buildGoModule rec {
+   pname = "turbogit";
+-  version = "1.2.0";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "b4nst";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-alVgXnsoC2nmUe6i/l0ttUjoXpKLHr0n/7p6WbIIGBU=";
++    sha256 = "sha256-UIPI1r6BnfD5ukk5yGg3VJHMyaMp30MXhJfOkoNT6vs=";
+   };
+ 
+-  vendorSha256 = "sha256-6fxbxpROYiNw5SYdQAIdy5NfqzOcFfAlJ+vTQyFtink=";
++  vendorSha256 = "sha256-SX0VPENcfw8ysL+dDGPSJ/FNdyecjENx4+UHXdu71O8=";
+ 
+   subPackages = [ "." ];
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  buildInputs = [ libgit2 ];
++  nativeBuildInputs = [ installShellFiles pkg-config ];
+   postInstall = ''
+     # Move turbogit binary to tug
+     ln -s $out/bin/turbogit $out/bin/tug
+@@ -37,6 +38,7 @@ buildGoModule rec {
+     '';
+     homepage = "https://b4nst.github.io/turbogit";
+     license = licenses.mit;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = [ maintainers.yusdacra ];
+   };
+ }
