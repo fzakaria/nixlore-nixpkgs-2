@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.37.7 -> 0.38.0
-Date: Sat, 26 Jun 2021 13:23:50 +0000
-Message-ID: <128200.patch.31257ffdc3c3@nixpkgs.nixlore.dev>
-In-Reply-To: <128200@nixpkgs.nixlore.dev>
-References: <128200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/navidrome: init module and test
+Date: Sat, 26 Jun 2021 13:25:18 +0000
+Message-ID: <128201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128200/commits/31257ffdc3c3fa52afc683c342f173e9bb03d085
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128201
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnsproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is merely a rebase of nyanloutre's MR from #106008 without the commit using the upstream systemd service definition.
 
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-index a16ebf792412..093863f21c15 100644
---- a/pkgs/tools/networking/dnsproxy/default.nix
-+++ b/pkgs/tools/networking/dnsproxy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dnsproxy";
--  version = "0.37.7";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5/ggeNBMNlwX6AzYO0haAU18xY0rYpELts6lqZmJxj4=";
-+    sha256 = "sha256-dltCZ6g5Ta/M2N95TRkdLRr3T0YeKdkY88zE306AtDg=";
-   };
- 
-   vendorSha256 = null;
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128201
+base-commit: 430402d9227d47e55428d06f093193de2d6bf7b1
