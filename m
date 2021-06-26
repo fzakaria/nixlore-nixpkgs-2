@@ -1,30 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libint: init at 2.6.0
-Date: Sat, 26 Jun 2021 06:53:46 +0000
-Message-ID: <128083.rc659130224@nixpkgs.nixlore.dev>
-In-Reply-To: <128083.rc658913069@nixpkgs.nixlore.dev>
-References: <128083@nixpkgs.nixlore.dev> <128083.rc658913069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] php: Multiple package and extension updates
+Date: Sat, 26 Jun 2021 07:00:17 +0000
+Message-ID: <128087.rc659131002@nixpkgs.nixlore.dev>
+In-Reply-To: <128087.rc658921293@nixpkgs.nixlore.dev>
+References: <128087@nixpkgs.nixlore.dev> <128087.rc658921293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128083#discussion_r659130224
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128087#discussion_r659131002
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/development/php-packages/imagick/default.nix b/pkgs/development/php-packages/imagick/default.nix
+> @@ -3,21 +3,8 @@
 > [...]
-> +
-> +  meta = with lib; {
-> +    description = "Library for the evaluation of molecular integrals of many-body operators over Gaussian functions";
-> +    homepage = "https://github.com/evaleev/libint";
-> +    license = with licenses; [ lgpl3Only gpl3Only ];
-> +    maintainers = [ maintainers.markuskowa ];
-> +    platforms = platforms.linux;
-> +    timeout = 3 * 3600; # Long build time, not parallelized.
+>    pname = "imagick";
+>  
+> -  version = "3.4.4";
+> -  sha256 = "0xvhaqny1v796ywx83w7jyjyd0nrxkxf34w9zi8qc8aw8qbammcd";
+> -
+> -  patches = [
+> -    # Fix compatibility with PHP 8.
+> -    (fetchpatch {
 
-```suggestion
-```
-
-We really only need to set this if we know that the tests are flaky. Otherwise, you're just cancelling valid builds on loaded machines, wasting maintainer time and build time when restarted.
+Removed
