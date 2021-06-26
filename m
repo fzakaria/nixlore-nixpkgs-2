@@ -1,82 +1,40 @@
-From: "Simon Chatterjee" <code@chatts.net>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] smlnjBootstrap: move dependents over to regular smlnj
-Date: Sat, 26 Jun 2021 14:02:25 +0000
-Message-ID: <128204.patch.4a4fc6c9c91b@nixpkgs.nixlore.dev>
-In-Reply-To: <128204@nixpkgs.nixlore.dev>
-References: <128204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashrom: Install udev-rules file
+Date: Sat, 26 Jun 2021 14:11:03 +0000
+Message-ID: <128205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128204/commits/4a4fc6c9c91b895f39c0b402426751f2174b43d9
-X-GitHub-Login: simonchatts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128205
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-smlnjBootstrap seems to exist as a workaround for a failing x86_64-darwin build
-of regular smlnj. Now this is fixed, the workaround can be removed.
-(aarch64-darwin is being actively worked on by the smlnj project, and currently
-is supported by neither derivation.)
----
- .../development/compilers/smlnj/bootstrap.nix |  4 ++++
- pkgs/top-level/all-packages.nix               | 19 ++++---------------
- 2 files changed, 8 insertions(+), 15 deletions(-)
+###### Motivation for this change
+Add the udev-rules file from flashrom source to the out directory. The
+file contains rules for programmers used by flashrom. Members of the
+`plugdev` system group are allowed to access these devices.
 
-diff --git a/pkgs/development/compilers/smlnj/bootstrap.nix b/pkgs/development/compilers/smlnj/bootstrap.nix
-index 91eb9fc84172..aacebd48e9e3 100644
---- a/pkgs/development/compilers/smlnj/bootstrap.nix
-+++ b/pkgs/development/compilers/smlnj/bootstrap.nix
-@@ -1,3 +1,7 @@
-+# This derivation should be redundant, now that regular smlnj works on Darwin,
-+# and is preserved only for pre-existing direct usage. New use cases should
-+# just use the regular smlnj derivation.
-+
- { lib, stdenv, fetchurl, cpio, rsync, xar, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc045d7d474d..0718e299a7bc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12055,6 +12055,7 @@ in
- 
-   shmig = callPackage ../development/tools/database/shmig { };
- 
-+  # smlnjBootstrap should be redundant, now that smlnj works on Darwin natively
-   smlnjBootstrap = callPackage ../development/compilers/smlnj/bootstrap.nix { };
-   smlnj = callPackage ../development/compilers/smlnj {
-     inherit (darwin) Libsystem;
-@@ -30058,11 +30059,7 @@ in
- 
-   iprover = callPackage ../applications/science/logic/iprover { };
- 
--  jonprl = callPackage ../applications/science/logic/jonprl {
--    smlnj = if stdenv.isDarwin
--      then smlnjBootstrap
--      else smlnj;
--  };
-+  jonprl = callPackage ../applications/science/logic/jonprl { };
- 
-   key = callPackage ../applications/science/logic/key { };
- 
-@@ -30121,19 +30118,11 @@ in
- 
-   tptp = callPackage ../applications/science/logic/tptp {};
- 
--  celf = callPackage ../applications/science/logic/celf {
--    smlnj = if stdenv.isDarwin
--      then smlnjBootstrap
--      else smlnj;
--  };
-+  celf = callPackage ../applications/science/logic/celf { };
- 
-   fast-downward = callPackage ../applications/science/logic/fast-downward { };
- 
--  twelf = callPackage ../applications/science/logic/twelf {
--    smlnj = if stdenv.isDarwin
--      then smlnjBootstrap
--      else smlnj;
--  };
-+  twelf = callPackage ../applications/science/logic/twelf { };
- 
-   verifast = callPackage ../applications/science/logic/verifast {};
- 
+Also, add a module for installing flashrom and adding flashrom to udev
+packages. The module can be used by setting `programs.flashrom.enable`
+to `true`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128205
+base-commit: 1116ed7b33b440dd1493170a49be5ec4123d44aa
