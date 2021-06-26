@@ -1,23 +1,27 @@
 From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protege-distribution: refactor patching process and icon generation
-Date: Sat, 26 Jun 2021 04:21:15 +0000
-Message-ID: <128027.rc659116821@nixpkgs.nixlore.dev>
-In-Reply-To: <128027.rc658742344@nixpkgs.nixlore.dev>
-References: <128027@nixpkgs.nixlore.dev> <128027.rc658742344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jquake: discard debug messages by default
+Date: Sat, 26 Jun 2021 04:32:14 +0000
+Message-ID: <128030.rc659117730@nixpkgs.nixlore.dev>
+In-Reply-To: <128030.rc658926692@nixpkgs.nixlore.dev>
+References: <128030@nixpkgs.nixlore.dev> <128030.rc658926692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128027#discussion_r659116821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128030#discussion_r659117730
 X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/protege-distribution/default.nix b/pkgs/development/web/protege-distribution/default.nix
-> @@ -56,7 +58,7 @@ stdenv.mkDerivation rec {
->      (makeDesktopItem {
->        name = "Protege";
->        desktopName = "Protege Desktop";
-> -      icon = "protege.ico";
-> +      icon = "protege";
+> diff --git a/pkgs/applications/misc/jquake/default.nix b/pkgs/applications/misc/jquake/default.nix
+> @@ -14,10 +16,9 @@ stdenv.mkDerivation rec {
+> [...]
+>    postPatch = ''
+> -    # JQuake emits a lot of debug-like messages in console, but I
+> -    # don't think it's in our interest to void them by default. Log them at
+> -    # the appropriate level.
+> -    sed -i "/^java/ s/$/\ | logger -p user.debug/" JQuake.sh
+> +    # JQuake emits a lot of debug-like messages on stdout. Either drop the output
+> +    # stream entirely or log them at 'user.debug' level.
+> +    sed -i "/^java/ s/$/ ${if logOutput then "| logger -p user.debug" else ''> \/dev\/null''}/" JQuake.sh
 
-Alright, removed and re-committed, anything else?
+It indeed does, silly me. Committing the prettier version now.
