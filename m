@@ -1,23 +1,23 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/doc/configuration/profiles/hardened.xml to CommonMark
-Date: Sat, 26 Jun 2021 17:30:19 +0000
-Message-ID: <128232@nixpkgs.nixlore.dev>
+Subject: nixos/doc/configuration/profiles/headless.xml to CommonMark
+Date: Sat, 26 Jun 2021 17:30:44 +0000
+Message-ID: <128233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128233
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This tracks the conversion of `nixos/doc/manual/configuration/profiles/hardened.xml` from DocBook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
+This tracks the conversion of `nixos/doc/manual/configuration/profiles/headless.xml` from DocBook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
 
 ## Conversion instructions
 
 1. Comment here that you intend to work on this. (Please also post if you stop working on this.)
 2. Checkout a new branch of nixpkgs master.
-3. Edit `nixos/doc/manual/configuration/profiles.xml`: change `profiles/hardened.xml` to `../from_md/configuration/profiles/hardened.section.xml`.
-4. Rename `nixos/doc/manual/configuration/profiles/hardened.xml` to `configuration/profiles/hardened.section.md`.
+3. Edit `nixos/doc/manual/configuration/profiles.xml`: change `headless.xml` to `../from_md/configuration/profiles/headless.section.xml`.
+4. Rename `nixos/doc/manual/configuration/profiles/headless.xml` to `configuration/profiles/headless.section.md`.
 5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections in the NixOS and Nixpkgs manual for inspiration.
 6. Convert the CommonMark back to DocBook xml with:
     ```
@@ -36,4 +36,4 @@ This tracks the conversion of `nixos/doc/manual/configuration/profiles/hardened.
 11. When it looks good, commit both the new `.md` file and the generated `from_md` `.xml` file, submit a PR and reference this issue.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128232
+GitHub: https://github.com/NixOS/nixpkgs/issues/128233
