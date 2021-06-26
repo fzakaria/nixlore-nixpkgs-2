@@ -1,65 +1,52 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bump GoLand and Datagrip.
-Date: Sat, 26 Jun 2021 15:06:58 +0000
-Message-ID: <128190.c869015931@nixpkgs.nixlore.dev>
-In-Reply-To: <128190@nixpkgs.nixlore.dev>
-References: <128190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.37.7 -> 0.38.0
+Date: Sat, 26 Jun 2021 15:07:49 +0000
+Message-ID: <128200.c869016034@nixpkgs.nixlore.dev>
+In-Reply-To: <128200@nixpkgs.nixlore.dev>
+References: <128200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128190#issuecomment-869015931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128200#issuecomment-869016034
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128190` at 4b064d11 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 128200` at 31257ffd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  1 package built successfully:
 
-- jetbrains.datagrip <https://gist.github.com/5e41fb0aa1b07d87983f4593de7787aa>
-- jetbrains.goland <https://gist.github.com/91732494aa6b0857ac946bdb299a7f8d>
+- dnsproxy
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  1 suggestion:
 
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
 --------
 
-Result of `nixpkgs-review pr 128190` at 4b064d11 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 128200` at 31257ffd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package built successfully:
 
-- jetbrains.datagrip
-- jetbrains.goland
+- dnsproxy
 
-  3 suggestions:
+  1 suggestion:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-Near pkgs/applications/editors/jetbrains/common.nix:66:3:
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
 ```
    |
-66 |   installPhase = ''
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/editors/jetbrains/default.nix:66:9:
-```
-   |
-66 |         maintainers = with maintainers; [ ];
-   |         ^
-```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/applications/editors/jetbrains/common.nix:41:3:
-```
-   |
-41 |   patchPhase = lib.optionalString (!stdenv.isDarwin) ''
-   |   ^
+21 |     license = licenses.gpl3;
+   |     ^
 ```
