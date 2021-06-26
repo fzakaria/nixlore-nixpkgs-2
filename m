@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nats: init
-Date: Sat, 26 Jun 2021 19:42:50 +0000
-Message-ID: <128189.rc659216197@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 19:44:23 +0000
+Message-ID: <128189.rc659216333@nixpkgs.nixlore.dev>
 In-Reply-To: <128189.rc659205862@nixpkgs.nixlore.dev>
 References: <128189@nixpkgs.nixlore.dev> <128189.rc659205862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128189#discussion_r659216197
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128189#discussion_r659216333
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = ''
 > +          Declarative Nats configuration. See https://docs.nats.io/nats-server/configuration
 
-Don't we need to specially format it for the docs?
+Yes, that is what I meant... I love clickable links. Can you please make it clickable... Sorry, will be more clear next time 😄
