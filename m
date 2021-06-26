@@ -1,15 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: 0.0.45 -> 0.0.52
-Date: Sat, 26 Jun 2021 03:43:08 +0000
-Message-ID: <127863.c868940827@nixpkgs.nixlore.dev>
-In-Reply-To: <127863@nixpkgs.nixlore.dev>
-References: <127863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
+Date: Sat, 26 Jun 2021 03:47:10 +0000
+Message-ID: <127736.rc659113624@nixpkgs.nixlore.dev>
+In-Reply-To: <127736.rc659025754@nixpkgs.nixlore.dev>
+References: <127736@nixpkgs.nixlore.dev> <127736.rc659025754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#issuecomment-868940827
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#discussion_r659113624
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, that being said, I think it suffices to an official upgrade. We can handle the `qmk-shell.nix` project later.
+> diff --git a/pkgs/build-support/setup-hooks/move-docs.sh b/pkgs/build-support/setup-hooks/move-docs.sh
+> @@ -6,16 +6,16 @@ preFixupHooks+=(_moveToShare)
+>  
+>  _moveToShare() {
+>      forceShare=${forceShare:=man doc info}
+> -    if [ -z "$forceShare" -o -z "$out" ]; then return; fi
+> +    if [ -z "$forceShare" ] || [ -z "$out" ]; then return; fi
+
+I agree, I just followed the shellcheck to the letter here because I wanted this PR to be the least controversial as possible.
+Let me change this
