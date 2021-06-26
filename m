@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add txredisapi to matrix-synapse dependencies
-Date: Sat, 26 Jun 2021 16:25:42 +0000
-Message-ID: <128048.rc659189381@nixpkgs.nixlore.dev>
-In-Reply-To: <128048.rc659187332@nixpkgs.nixlore.dev>
-References: <128048@nixpkgs.nixlore.dev> <128048.rc659187332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_xanmod: match features on homepage
+Date: Sat, 26 Jun 2021 16:29:08 +0000
+Message-ID: <128007.rc659189700@nixpkgs.nixlore.dev>
+In-Reply-To: <128007.rc659181630@nixpkgs.nixlore.dev>
+References: <128007@nixpkgs.nixlore.dev> <128007.rc659181630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128048#discussion_r659189381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128007#discussion_r659189700
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/txredisapi/default.nix b/pkgs/development/python-modules/txredisapi/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "txredisapi";
-> +    rev = "1.4.7";
-> +    sha256 = "1f7j3c5l7jcfphvsk7nqmgyb4jaydbzq081m555kw0f9xxak0pgq";
-> +  };
-> +
-> +  propagatedBuildInputs = [ six twisted ];
-> +
-> +  doCheck = false;
+> diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+> @@ -15,6 +15,13 @@ buildLinux (args // rec {
+>      sha256 = "sha256-eFIWlguU1hnkAgTbRxSMTStq0X7XW4IT1/9XlQSgdMQ=";
+>    };
+>  
+> +  structuredExtraConfig = with lib.kernel; {
+> +    PREEMPT = lib.mkForce yes;
 
-I didn't want you to tell me that but rather add a comment with that information.
+Would appreciate it, thanks!
