@@ -1,35 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.adblock: 0.4.4 -> 0.5.0
-Date: Sat, 26 Jun 2021 22:08:29 +0000
-Message-ID: <128254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.adblock: 0.4.4 -> 0.5.0
+Date: Sat, 26 Jun 2021 22:08:30 +0000
+Message-ID: <128254.patch.3524f5a4c9a8@nixpkgs.nixlore.dev>
+In-Reply-To: <128254@nixpkgs.nixlore.dev>
+References: <128254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128254/commits/3524f5a4c9a8b4695628046d7e8348bca5bb198b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/ArniDagur/python-adblock/releases/tag/0.5.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128254
-base-commit: ffc3a456a5dd2640af569d8459aa50722743239e
+ pkgs/development/python-modules/adblock/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/adblock/default.nix b/pkgs/development/python-modules/adblock/default.nix
+index 186e2e9e4437..2763684c0d4a 100644
+--- a/pkgs/development/python-modules/adblock/default.nix
++++ b/pkgs/development/python-modules/adblock/default.nix
+@@ -12,12 +12,11 @@
+ , Security
+ , pytestCheckHook
+ , toml
+-, python
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "adblock";
+-  version = "0.4.4";
++  version = "0.5.0";
+   disabled = isPy27;
+ 
+   # Pypi only has binary releases
+@@ -25,13 +24,13 @@ buildPythonPackage rec {
+     owner = "ArniDagur";
+     repo = "python-adblock";
+     rev = version;
+-    sha256 = "sha256-zNQ8zEpTLzyU5AnFBNpOGDJ02Ogu2+xl85LA+ia7Si4=";
++    sha256 = "sha256-JjmMfL24778T6LCuElXsD7cJxQ+RkqbNEnEqwoN24WE=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-ajVZ0xPxC31hM1gQr3DC1HWdpIYBCSmqm0z2cflcClg=";
++    hash = "sha256-w+/W4T3ukRHNpCPjhlHZLPn6sgCpz4QHVD8VW+Rw5BI=";
+   };
+ 
+   format = "pyproject";
