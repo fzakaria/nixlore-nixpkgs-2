@@ -1,15 +1,19 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] tonelib-jam: init at 4.6.6 && tonelib-zoom: init at 4.3.1
-Date: Sat, 26 Jun 2021 03:25:27 +0000
-Message-ID: <128164.c868939083@nixpkgs.nixlore.dev>
-In-Reply-To: <128164@nixpkgs.nixlore.dev>
-References: <128164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make backport bot link to criteria, make `CONTRIBUTING.md` more prominent
+Date: Sat, 26 Jun 2021 03:31:46 +0000
+Message-ID: <128163.r693272831@nixpkgs.nixlore.dev>
+In-Reply-To: <128163@nixpkgs.nixlore.dev>
+References: <128163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128164#issuecomment-868939083
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128163#pullrequestreview-693272831
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Well, I seem to have done everything right.
+Approved.
+
+Looks good to me. No experience with the backport action though, so @domenkozar should probably look too.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
