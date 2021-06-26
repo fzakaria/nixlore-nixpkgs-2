@@ -1,36 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abcmidi: 2021.05.25 -> 2021.06.24
-Date: Sat, 26 Jun 2021 09:30:08 +0000
-Message-ID: <128179.patch.d237db4748b2@nixpkgs.nixlore.dev>
-In-Reply-To: <128179@nixpkgs.nixlore.dev>
-References: <128179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tt-rss: 2021-01-29 -> 2021-06-23 and modules/tt-rss: updated config.php creation
+Date: Sat, 26 Jun 2021 09:32:53 +0000
+Message-ID: <128141.c868975588@nixpkgs.nixlore.dev>
+In-Reply-To: <128141@nixpkgs.nixlore.dev>
+References: <128141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128179/commits/d237db4748b2516d489cae2390085eea4480a55f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128141#issuecomment-868975588
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/abcmidi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 128141` at bdb0bbef run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
-index 519a6ffabc6f..6038d1586e56 100644
---- a/pkgs/tools/audio/abcmidi/default.nix
-+++ b/pkgs/tools/audio/abcmidi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abcMIDI";
--  version = "2021.05.25";
-+  version = "2021.06.24";
- 
-   src = fetchzip {
-     url = "https://ifdo.ca/~seymour/runabc/${pname}-${version}.zip";
--    sha256 = "sha256-lgKrDR+2KRl6vvZJp2nmY493agQx+FoQ+/SNNV4lA/A=";
-+    sha256 = "sha256-FaB1QTl4xCTz/sbgptXQHtD0wadXG3UCgdZoOPCOH0U=";
-   };
- 
-   meta = with lib; {
+  1 package built successfully:
+
+- tt-rss
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/tt-rss/default.nix:13:3:
+```
+   |
+13 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 128141` at bdb0bbef run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- tt-rss
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/tt-rss/default.nix:13:3:
+```
+   |
+13 |   installPhase = ''
+   |   ^
+```
