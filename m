@@ -1,73 +1,103 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cocom: init at 1.1.3
-Date: Sat, 26 Jun 2021 21:56:51 +0000
-Message-ID: <128253.patch.ad8b52bfc21c@nixpkgs.nixlore.dev>
-In-Reply-To: <128253@nixpkgs.nixlore.dev>
-References: <128253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod: match all features on homepage
+Date: Sat, 26 Jun 2021 21:56:58 +0000
+Message-ID: <128252.c869066121@nixpkgs.nixlore.dev>
+In-Reply-To: <128252@nixpkgs.nixlore.dev>
+References: <128252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128253/commits/ad8b52bfc21cf69a221eea6dd2fd5f325cc9ffb9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128252#issuecomment-869066121
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/cocom/default.nix | 32 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  4 ++++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/networking/cocom/default.nix
+Result of `nixpkgs-review pr 128252` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/cocom/default.nix b/pkgs/tools/networking/cocom/default.nix
-new file mode 100644
-index 000000000000..f4a896af7d1e
---- /dev/null
-+++ b/pkgs/tools/networking/cocom/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, Security
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cocom";
-+  version = "1.1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "LamdaLamdaLamda";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0sl4ivn95sr5pgw2z877gmhyfc4mk9xr457i5g2i4wqnf2jmy14j";
-+  };
-+
-+  cargoSha256 = "04kj1yj6hhnis3ss0xs4zq8rl71rzn577g8i0wmapkjqzqwg37yb";
-+
-+  buildInputs = lib.optional stdenv.isDarwin Security;
-+
-+  # Tests require network access
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "NTP client";
-+    homepage = "https://github.com/LamdaLamdaLamda/cocom";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7cb7d00ea09a..483b09caeb4c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3869,6 +3869,10 @@ in
- 
-   cocoapods-beta = lowPrio (callPackage ../development/mobile/cocoapods { beta = true; });
- 
-+  cocom = callPackage ../tools/networking/cocom {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   codebraid = callPackage ../tools/misc/codebraid { };
- 
-   compass = callPackage ../development/tools/compass { };
+  9 packages marked as broken and skipped:
+
+- linuxPackages_xanmod.anbox
+- linuxPackages_xanmod.ixgbevf
+- linuxPackages_xanmod.mxu11x0
+- linuxPackages_xanmod.ndiswrapper
+- linuxPackages_xanmod.phc-intel
+- linuxPackages_xanmod.r8125
+- linuxPackages_xanmod.rtl8723bs
+- linuxPackages_xanmod.sch_cake
+- linuxPackages_xanmod.tbs
+
+  3 packages failed to build:
+
+- linuxPackages_xanmod.amdgpu-pro
+- linuxPackages_xanmod.nvidia_x11_legacy340
+- linuxPackages_xanmod.nvidia_x11_vulkan_beta
+
+  67 packages built:
+
+- linuxPackages_xanmod.acpi_call
+- linuxPackages_xanmod.akvcam
+- linuxPackages_xanmod.apfs
+- linuxPackages_xanmod.asus-wmi-sensors
+- linuxPackages_xanmod.batman_adv
+- linuxPackages_xanmod.bbswitch
+- linuxPackages_xanmod.bcc
+- linuxPackages_xanmod.bpftrace
+- linuxPackages_xanmod.broadcom_sta
+- linuxPackages_xanmod.can-isotp
+- linuxPackages_xanmod.chipsec
+- linuxPackages_xanmod.cryptodev
+- linuxPackages_xanmod.ddcci-driver
+- linuxPackages_xanmod.digimend
+- linuxPackages_xanmod.dpdk-kmods
+- linuxPackages_xanmod.ena
+- linuxPackages_xanmod.evdi
+- linuxPackages_xanmod.facetimehd
+- linuxPackages_xanmod.fwts-efi-runtime
+- linuxPackages_xanmod.gcadapter-oc-kmod
+- linuxPackages_xanmod.hid-nintendo
+- linuxPackages_xanmod.isgx
+- linuxPackages_xanmod.it87
+- linuxPackages_xanmod.jool
+- linuxPackages_xanmod.kernel
+- linuxPackages_xanmod.lttng-modules
+- linuxPackages_xanmod.mba6x_bl
+- linuxPackages_xanmod.mbp2018-bridge-drv
+- linuxPackages_xanmod.mwprocapture
+- linuxPackages_xanmod.netatop
+- linuxPackages_xanmod.nvidia_x11
+- linuxPackages_xanmod.nvidia_x11_beta
+- linuxPackages_xanmod.nvidia_x11_legacy390
+- linuxPackages_xanmod.nvidiabl
+- linuxPackages_xanmod.oci-seccomp-bpf-hook
+- linuxPackages_xanmod.openafs
+- linuxPackages_xanmod.openafs_1_9
+- linuxPackages_xanmod.openrazer
+- linuxPackages_xanmod.r8168
+- linuxPackages_xanmod.rtl8188eus-aircrack
+- linuxPackages_xanmod.rtl8192eu
+- linuxPackages_xanmod.rtl8812au
+- linuxPackages_xanmod.rtl8814au
+- linuxPackages_xanmod.rtl8821au
+- linuxPackages_xanmod.rtl8821ce
+- linuxPackages_xanmod.rtl8821cu
+- linuxPackages_xanmod.rtl88x2bu
+- linuxPackages_xanmod.rtl88xxau-aircrack
+- linuxPackages_xanmod.rtlwifi_new
+- linuxPackages_xanmod.sysdig
+- linuxPackages_xanmod.system76
+- linuxPackages_xanmod.system76-acpi
+- linuxPackages_xanmod.system76-io
+- linuxPackages_xanmod.systemtap
+- linuxPackages_xanmod.tp_smapi
+- linuxPackages_xanmod.tuxedo-keyboard
+- linuxPackages_xanmod.v4l2loopback
+- linuxPackages_xanmod.v86d
+- linuxPackages_xanmod.veikk-linux-driver
+- linuxPackages_xanmod.vendor-reset
+- linuxPackages_xanmod.vhba
+- linuxPackages_xanmod.virtualbox
+- linuxPackages_xanmod.virtualboxGuestAdditions
+- linuxPackages_xanmod.xpadneo
+- linuxPackages_xanmod.zenpower
+- linuxPackages_xanmod.zfs
+- linuxPackages_xanmod.zfsUnstable
