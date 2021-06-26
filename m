@@ -1,17 +1,29 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cryptpad version 4.7.0 is out, but nixpkgs' is at 3.20.1
-Date: Sat, 26 Jun 2021 19:48:20 +0000
-Message-ID: <128154.c869053081@nixpkgs.nixlore.dev>
-In-Reply-To: <128154@nixpkgs.nixlore.dev>
-References: <128154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nats: init
+Date: Sat, 26 Jun 2021 19:48:51 +0000
+Message-ID: <128189.rc659216701@nixpkgs.nixlore.dev>
+In-Reply-To: <128189.rc659205971@nixpkgs.nixlore.dev>
+References: <128189@nixpkgs.nixlore.dev> <128189.rc659205971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128154#issuecomment-869053081
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128189#discussion_r659216701
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As long as they keep using bower, it will be difficult for us to keep that package up to date. The last time I touched this package I had to fight with it a lot.
+> diff --git a/nixos/tests/nats.nix b/nixos/tests/nats.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +        inherit port;
+> +        enable = true;
+> +        host = "0.0.0.0";
+> +        settings = {
+> +          authorization = {
+> +            users = [{
+> +              user = username;
+> +              inherit password;
 
-I don't understand why they keep using that tool. If I remember correctly, it's EOL and has known vulnerabilities. This is kinda worrisome since Cryptpad is a security tool.
+Understood. If you don't have any ideas I suggest leaving as you have it now.
+
+:+1:
