@@ -1,15 +1,19 @@
-From: "mull" <mull@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Support for Apple Silicon (aarch64-darwin)
-Date: Sat, 26 Jun 2021 17:36:39 +0000
-Message-ID: <95903.c869036601@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 18:08:03 +0000
+Message-ID: <95903.c869040815@nixpkgs.nixlore.dev>
 In-Reply-To: <95903@nixpkgs.nixlore.dev>
 References: <95903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-869036601
-X-GitHub-Login: mull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-869040815
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar I only recently began experimenting with Nix. I have an M1 available which I can test on, but I'm not sure how. Instructions on how to install & test, if you're willing and have the time to write them, would be great
+Nix 2.1.13 was released so installation should be simple as:
+```
+$ sh <(curl -L https://nixos.org/nix/install) --darwin-use-unencrypted-nix-store-volume --daemon
+```
+Note that while it says `unencrypted`, that's a misnomer as T2 chip encrypts whole storage.
