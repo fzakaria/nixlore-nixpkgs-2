@@ -1,38 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick6: 6.9.12-16 -> 6.9.12-17
-Date: Sat, 26 Jun 2021 09:27:37 +0000
-Message-ID: <128178.patch.adb518b5e940@nixpkgs.nixlore.dev>
-In-Reply-To: <128178@nixpkgs.nixlore.dev>
-References: <128178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abcmidi: 2021.05.25 -> 2021.06.24
+Date: Sat, 26 Jun 2021 09:30:07 +0000
+Message-ID: <128179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128178/commits/adb518b5e94024462781bced3baa8a5ab05bd0d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128179
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/6.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
-index bab1d6cfab74..5fea254ce08d 100644
---- a/pkgs/applications/graphics/ImageMagick/6.x.nix
-+++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
-@@ -16,13 +16,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "6.9.12-16";
-+  version = "6.9.12-17";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick6";
-     rev = version;
--    sha256 = "sha256-kg8vt88G6huRbJlVYztKxHiFPhGz/QHuNKtbhmai790=";
-+    sha256 = "sha256-yZXvxl9Tbl3JRBmRcfsjbkaxywtD08SuUnJayKfwk9M=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128179
+base-commit: 6925f053c43cf36229dfef4f72585414d4c89432
