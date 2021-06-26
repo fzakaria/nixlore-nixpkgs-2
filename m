@@ -1,27 +1,16 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jquake: discard debug messages by default
-Date: Sat, 26 Jun 2021 04:32:14 +0000
-Message-ID: <128030.rc659117730@nixpkgs.nixlore.dev>
-In-Reply-To: <128030.rc658926692@nixpkgs.nixlore.dev>
-References: <128030@nixpkgs.nixlore.dev> <128030.rc658926692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-flash: 0.10.1 -> 0.11.0
+Date: Sat, 26 Jun 2021 04:34:15 +0000
+Message-ID: <127985.c868946325@nixpkgs.nixlore.dev>
+In-Reply-To: <127985@nixpkgs.nixlore.dev>
+References: <127985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128030#discussion_r659117730
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127985#issuecomment-868946325
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jquake/default.nix b/pkgs/applications/misc/jquake/default.nix
-> @@ -14,10 +16,9 @@ stdenv.mkDerivation rec {
-> [...]
->    postPatch = ''
-> -    # JQuake emits a lot of debug-like messages in console, but I
-> -    # don't think it's in our interest to void them by default. Log them at
-> -    # the appropriate level.
-> -    sed -i "/^java/ s/$/\ | logger -p user.debug/" JQuake.sh
-> +    # JQuake emits a lot of debug-like messages on stdout. Either drop the output
-> +    # stream entirely or log them at 'user.debug' level.
-> +    sed -i "/^java/ s/$/ ${if logOutput then "| logger -p user.debug" else ''> \/dev\/null''}/" JQuake.sh
-
-It indeed does, silly me. Committing the prettier version now.
+Here is the release post https://probe.rs/blog/release-0-11-0/
+It doesn't seem like there is anything breaking.
