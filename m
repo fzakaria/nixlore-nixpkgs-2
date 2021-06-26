@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pydantic: 1.8.1 -> 1.8.2, python3Packages.fastapi: 0.65.0 -> 0.65.2
-Date: Sat, 26 Jun 2021 11:13:44 +0000
-Message-ID: <128133.c868986330@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 11:13:54 +0000
+Message-ID: <128133.merged.1624706034@nixpkgs.nixlore.dev>
 In-Reply-To: <128133@nixpkgs.nixlore.dev>
 References: <128133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128133#issuecomment-868986330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128133
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's merge and deal with these flaky tests later.
+Merged into master as 6319df055d81504508d6490ca1d2af38fcc68c09.
