@@ -1,34 +1,59 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chickenPackages_5.chicken: check the binaryVersion
-Date: Sat, 26 Jun 2021 13:31:41 +0000
-Message-ID: <128202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chickenPackages_5.chicken: check the binaryVersion
+Date: Sat, 26 Jun 2021 13:31:42 +0000
+Message-ID: <128202.patch.cc4f1850f0a8@nixpkgs.nixlore.dev>
+In-Reply-To: <128202@nixpkgs.nixlore.dev>
+References: <128202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128202/commits/cc4f1850f0a8e2030e5b24b9a7d3e27145789325
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds a new simple check during the building of the package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128202
-base-commit: 40bb731ec71bdd7e85ae8c00208d90042e98ce21
+ pkgs/development/compilers/chicken/5/chicken.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/chicken/5/chicken.nix b/pkgs/development/compilers/chicken/5/chicken.nix
+index 9f2554b73436..9a3f0e5918a7 100644
+--- a/pkgs/development/compilers/chicken/5/chicken.nix
++++ b/pkgs/development/compilers/chicken/5/chicken.nix
+@@ -1,7 +1,6 @@
+ { lib, stdenv, fetchurl, makeWrapper, darwin, bootstrap-chicken ? null }:
+ 
+ let
+-  version = "5.2.0";
+   platform = with stdenv;
+     if isDarwin then "macosx"
+     else if isCygwin then "cygwin"
+@@ -9,9 +8,9 @@ let
+     else if isSunOS then "solaris"
+     else "linux"; # Should be a sane default
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "chicken";
+-  inherit version;
++  version = "5.2.0";
+ 
+   binaryVersion = 11;
+ 
+@@ -46,10 +45,14 @@ stdenv.mkDerivation {
+     done
+   '';
+ 
+-  # TODO: Assert csi -R files -p '(pathname-file (repository-path))' == binaryVersion
++  doCheck = true;
++  postCheck = ''
++    ./csi -R chicken.pathname -R chicken.platform \
++       -p "(assert (equal? \"${toString binaryVersion}\" (pathname-file (car (repository-path)))))"
++  '';
+ 
+   meta = {
+-    homepage = "http://www.call-cc.org/";
++    homepage = "https://call-cc.org/";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ corngood ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin; # Maybe other Unix
