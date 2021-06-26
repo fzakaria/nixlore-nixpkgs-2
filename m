@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyhiveapi: 0.4.2 -> 0.4.3
-Date: Sat, 26 Jun 2021 12:03:06 +0000
-Message-ID: <128188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyhiveapi: 0.4.2 -> 0.4.3
+Date: Sat, 26 Jun 2021 12:03:07 +0000
+Message-ID: <128188.patch.20ed1e863454@nixpkgs.nixlore.dev>
+In-Reply-To: <128188@nixpkgs.nixlore.dev>
+References: <128188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128188/commits/20ed1e8634548104277fcf13f075130b28f07705
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.4.2
-
-Change log: https://github.com/Pyhass/Pyhiveapi/releases/tag/v0.4.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128188
-base-commit: 64d2892c925212675e307ba4b31268eba7064add
+ pkgs/development/python-modules/pyhiveapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyhiveapi/default.nix b/pkgs/development/python-modules/pyhiveapi/default.nix
+index 96b361d02718..f62d8bd1305f 100644
+--- a/pkgs/development/python-modules/pyhiveapi/default.nix
++++ b/pkgs/development/python-modules/pyhiveapi/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyhiveapi";
+-  version = "0.4.2";
++  version = "0.4.3";
+ 
+   format = "pyproject";
+ 
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "Pyhass";
+     repo = "Pyhiveapi";
+     rev = "v${version}";
+-    sha256 = "0x9cfxfdpccz360azpyfhvn09xxkw7vxy42npgbqhpy2g6mh5sif";
++    sha256 = "sha256-SCMASYBOdq9nko5RSQ5BEbRLjOB4FlgwOKwdDggiOv8=";
+   };
+ 
+   postPatch = ''
