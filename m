@@ -1,35 +1,52 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Bump GoLand and Datagrip.
-Date: Sat, 26 Jun 2021 12:07:16 +0000
-Message-ID: <128190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Bump GoLand and Datagrip.
+Date: Sat, 26 Jun 2021 12:07:17 +0000
+Message-ID: <128190.patch.4b064d11b15e@nixpkgs.nixlore.dev>
+In-Reply-To: <128190@nixpkgs.nixlore.dev>
+References: <128190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128190/commits/4b064d11b15ed470f30200435245acdab7637778
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump Jetbrains Goland and Datagrip.
-
-/!\ the `update.pl` script is failing, had to do this manually.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128190
-base-commit: 64d2892c925212675e307ba4b31268eba7064add
+ pkgs/applications/editors/jetbrains/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 38ea3054a60d..efe1004874e5 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -255,12 +255,12 @@ in
+ 
+   datagrip = buildDataGrip rec {
+     name = "datagrip-${version}";
+-    version = "2021.1.2"; /* updated by script */
++    version = "2021.1.3"; /* updated by script */
+     description = "Your Swiss Army Knife for Databases and SQL";
+     license = lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/datagrip/${name}.tar.gz";
+-      sha256 = "1znb4m7sv7xqi1mq3yw0m51m06wfwmhhxmvck0xkv8s0cfg18qim"; /* updated by script */
++      sha256 = "0lhi3vwhwb359va4sa17y071i03l4mfwqpsp7haqxjf900dcld7d"; /* updated by script */
+     };
+     wmClass = "jetbrains-datagrip";
+     update-channel = "DataGrip RELEASE";
+@@ -268,12 +268,12 @@ in
+ 
+   goland = buildGoland rec {
+     name = "goland-${version}";
+-    version = "2021.1.2"; /* updated by script */
++    version = "2021.1.3"; /* updated by script */
+     description = "Up and Coming Go IDE";
+     license = lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/go/${name}.tar.gz";
+-      sha256 = "0g20r7yn4r2h08wv3i8bnnma8x4jljixsbmfml8kixk0pzfhv4px"; /* updated by script */
++      sha256 = "0xy9k90v3kcm9sj48l809qn0vws4ygsxxyqwsg6y9a3r1raqgqxd"; /* updated by script */
+     };
+     wmClass = "jetbrains-goland";
+     update-channel = "GoLand RELEASE";
