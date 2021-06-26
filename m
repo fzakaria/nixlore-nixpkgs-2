@@ -1,18 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] imagemagick6: 6.9.12-16 -> 6.9.12-17
-Date: Sat, 26 Jun 2021 14:44:39 +0000
-Message-ID: <128209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick6: 6.9.12-16 -> 6.9.12-17
+Date: Sat, 26 Jun 2021 14:44:40 +0000
+Message-ID: <128178.c869013015@nixpkgs.nixlore.dev>
+In-Reply-To: <128178@nixpkgs.nixlore.dev>
+References: <128178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128178#issuecomment-869013015
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description
-Backport of #128178 to `release-21.05`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/128209
-base-commit: 9b0b85c868345eb84e65b838d2b97ef54fc19471
+Successfully created backport PR #128209 for `release-21.05`.
