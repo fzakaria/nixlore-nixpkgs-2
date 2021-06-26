@@ -1,34 +1,41 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] php: Multiple package and extension updates
-Date: Sat, 26 Jun 2021 12:12:17 +0000
-Message-ID: <128087.c868992508@nixpkgs.nixlore.dev>
-In-Reply-To: <128087@nixpkgs.nixlore.dev>
-References: <128087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/keepalived: Add secrets support
+Date: Sat, 26 Jun 2021 12:16:56 +0000
+Message-ID: <128192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128087#issuecomment-868992508
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128192
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then the person merging this should feel free to remove the backport label
-before merging :)
+###### Motivation for this change
 
-On Sat, Jun 26, 2021, 12:13 Jan Tojnar ***@***.***> wrote:
+Add option `secretFile`:
 
-> I don't know why they consider it a major version bump after reading that
-> because all I could find was big fixes and things that could fit in a minor
-> versions bump.
->
-> There are some BC breaks in option names and values. Also minimal PHP
-> version has changed.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/128087#issuecomment-868980035>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AADQZERFJJA6S42P3O2VTMLTUWR4NANCNFSM47JVUEWA>
-> .
->
+Environment variables from this file will be interpolated into the
+final config file using envsubst with this syntax: <literal>$ENVIRONMENT</literal>
+or <literal>''${VARIABLE}</literal>.
+The file should contain lines formatted as <literal>SECRET_VAR=SECRET_VALUE</literal>.
+This is useful to avoid putting secrets into the nix store.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128192
+base-commit: 74195d7b7f6fe84a0429a2781419fd19ad1b56c9
