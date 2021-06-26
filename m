@@ -1,53 +1,34 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Bump GoLand and Datagrip.
-Date: Sat, 26 Jun 2021 12:09:30 +0000
-Message-ID: <128191.patch.063ca1d83a7a@nixpkgs.nixlore.dev>
-In-Reply-To: <128191@nixpkgs.nixlore.dev>
-References: <128191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] php: Multiple package and extension updates
+Date: Sat, 26 Jun 2021 12:12:17 +0000
+Message-ID: <128087.c868992508@nixpkgs.nixlore.dev>
+In-Reply-To: <128087@nixpkgs.nixlore.dev>
+References: <128087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128191/commits/063ca1d83a7a11a8de4074b1cd6cd3a72a4baa64
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128087#issuecomment-868992508
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b064d11b15ed470f30200435245acdab7637778)
----
- pkgs/applications/editors/jetbrains/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Then the person merging this should feel free to remove the backport label
+before merging :)
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 38ea3054a60d..efe1004874e5 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -255,12 +255,12 @@ in
- 
-   datagrip = buildDataGrip rec {
-     name = "datagrip-${version}";
--    version = "2021.1.2"; /* updated by script */
-+    version = "2021.1.3"; /* updated by script */
-     description = "Your Swiss Army Knife for Databases and SQL";
-     license = lib.licenses.unfree;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/datagrip/${name}.tar.gz";
--      sha256 = "1znb4m7sv7xqi1mq3yw0m51m06wfwmhhxmvck0xkv8s0cfg18qim"; /* updated by script */
-+      sha256 = "0lhi3vwhwb359va4sa17y071i03l4mfwqpsp7haqxjf900dcld7d"; /* updated by script */
-     };
-     wmClass = "jetbrains-datagrip";
-     update-channel = "DataGrip RELEASE";
-@@ -268,12 +268,12 @@ in
- 
-   goland = buildGoland rec {
-     name = "goland-${version}";
--    version = "2021.1.2"; /* updated by script */
-+    version = "2021.1.3"; /* updated by script */
-     description = "Up and Coming Go IDE";
-     license = lib.licenses.unfree;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/go/${name}.tar.gz";
--      sha256 = "0g20r7yn4r2h08wv3i8bnnma8x4jljixsbmfml8kixk0pzfhv4px"; /* updated by script */
-+      sha256 = "0xy9k90v3kcm9sj48l809qn0vws4ygsxxyqwsg6y9a3r1raqgqxd"; /* updated by script */
-     };
-     wmClass = "jetbrains-goland";
-     update-channel = "GoLand RELEASE";
+On Sat, Jun 26, 2021, 12:13 Jan Tojnar ***@***.***> wrote:
+
+> I don't know why they consider it a major version bump after reading that
+> because all I could find was big fixes and things that could fit in a minor
+> versions bump.
+>
+> There are some BC breaks in option names and values. Also minimal PHP
+> version has changed.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/128087#issuecomment-868980035>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AADQZERFJJA6S42P3O2VTMLTUWR4NANCNFSM47JVUEWA>
+> .
+>
