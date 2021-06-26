@@ -1,27 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update ledger-autosync to 1.0.3
-Date: Sat, 26 Jun 2021 16:07:00 +0000
-Message-ID: <128203.rc659185246@nixpkgs.nixlore.dev>
-In-Reply-To: <128203.patch.fe090d4c1348@nixpkgs.nixlore.dev>
-References: <128203@nixpkgs.nixlore.dev> <128203.patch.fe090d4c1348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.rime: 1.4.0 -> 1.5.0
+Date: Sat, 26 Jun 2021 16:09:06 +0000
+Message-ID: <128181.rc659186251@nixpkgs.nixlore.dev>
+In-Reply-To: <128181.patch.851848fcbce2@nixpkgs.nixlore.dev>
+References: <128181@nixpkgs.nixlore.dev> <128181.patch.851848fcbce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128203#discussion_r659185246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128181#discussion_r659186251
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/ledger-autosync/default.nix b/pkgs/applications/office/ledger-autosync/default.nix
-> @@ -46,8 +51,11 @@ python3Packages.buildPythonApplication rec {
-> [...]
->    checkInputs = with python3Packages; [ ledger hledger nose mock ];
-> +
-> +  # Disable some non-passing tests:
-> +  # https://github.com/egh/ledger-autosync/issues/127
->    checkPhase = ''
-> -    nosetests -a generic -a ledger -a hledger
-> +    pytest -k 'not test_payee_match and not test_args_only'
->    '';
+> diff --git a/pkgs/data/misc/rime-data/fetchSchema.nix b/pkgs/data/misc/rime-data/fetchSchema.nix
+> @@ -0,0 +1,137 @@
+> +fetchFromGitHub:
+> +# Generated using https://gist.github.com/pmeiyu/c09a8f9547c9a0cdb0e1f610d41c0138
 
-Use pytestCheckHook instead.
+Please put this file into nixpkgs.
