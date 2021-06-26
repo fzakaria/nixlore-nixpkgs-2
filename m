@@ -1,36 +1,38 @@
-From: "musfay" <musfay@users.noreply.github.com>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <musfay@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-power-manager: depends on xfce4-panel
-Date: Sat, 26 Jun 2021 06:12:24 +0000
-Message-ID: <128168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-power-manager: depends on xfce4-panel
+Date: Sat, 26 Jun 2021 06:12:25 +0000
+Message-ID: <128168.patch.94c53c7a3b82@nixpkgs.nixlore.dev>
+In-Reply-To: <128168@nixpkgs.nixlore.dev>
+References: <128168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128168/commits/94c53c7a3b82cda5e836b2eb460eca32bb6e3c02
 X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`xfce4-power-manager` have its own panel plugin. Added `xfce4-panel` to buildInputs to enable it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @romildo for review
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128168
-base-commit: e85975942742a3728226ac22a3415f2355bfc897
+ pkgs/desktops/xfce/core/xfce4-power-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix b/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
+index 76672b660a17..9877027c4033 100644
+--- a/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
+@@ -1,5 +1,5 @@
+ { mkXfceDerivation, automakeAddFlags, exo, gtk3, libnotify
+-, libxfce4ui, libxfce4util, upower, xfconf }:
++, libxfce4ui, libxfce4util, upower, xfconf, xfce4-panel }:
+ 
+ mkXfceDerivation {
+   category = "xfce";
+@@ -9,7 +9,7 @@ mkXfceDerivation {
+   sha256 = "sha256-Qk++1db+agiU99p+QW8/WNnNqFVejV/BcnmgvfoB3OU=";
+ 
+   nativeBuildInputs = [ automakeAddFlags exo ];
+-  buildInputs = [ gtk3 libnotify libxfce4ui libxfce4util upower xfconf ];
++  buildInputs = [ gtk3 libnotify libxfce4ui libxfce4util upower xfconf xfce4-panel ];
+ 
+   postPatch = ''
+     substituteInPlace configure.ac.in --replace gio-2.0 gio-unix-2.0
