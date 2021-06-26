@@ -1,34 +1,39 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpd: 0.22.8 -> 0.22.9
-Date: Sat, 26 Jun 2021 23:38:48 +0000
-Message-ID: <128263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cantata: 2.4.2 -> 2021-06-14
+Date: Sat, 26 Jun 2021 23:38:49 +0000
+Message-ID: <128263.patch.efeb1ba31621@nixpkgs.nixlore.dev>
+In-Reply-To: <128263@nixpkgs.nixlore.dev>
+References: <128263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128263/commits/efeb1ba31621d32e27ec85cb36617253215bfaff
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest version at the time of making this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128263
-base-commit: b99a500a045e73fcabfb141b33fe0b9021966040
+ pkgs/applications/audio/cantata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/cantata/default.nix b/pkgs/applications/audio/cantata/default.nix
+index 45482c4de007..dda64edcca1b 100644
+--- a/pkgs/applications/audio/cantata/default.nix
++++ b/pkgs/applications/audio/cantata/default.nix
+@@ -78,13 +78,13 @@ let
+ in
+ mkDerivation rec {
+   pname = "cantata";
+-  version = "2.4.2";
++  version = "unstable-2021-06-14";
+ 
+   src = fetchFromGitHub {
+     owner = "CDrummond";
+     repo = "cantata";
+-    rev = "v${version}";
+-    sha256 = "15qfx9bpfdplxxs08inwf2j8kvf7g5cln5sv1wj1l2l41vbf1mjr";
++    rev = "b5775c77578ea147b327fc6076751a392c8e27b1";
++    sha256 = "fkYxoPGfjk0wnvVEJmIps0k+C0BZ1HzDkJurzk7ObWs=";
+   };
+ 
+   patches = [
