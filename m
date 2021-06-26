@@ -1,17 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nvidia_x11_beta: 465.31 -> 470.42.01
-Date: Sat, 26 Jun 2021 13:49:11 +0000
-Message-ID: <127812.r693310185@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 13:56:19 +0000
+Message-ID: <127812.r693310608@nixpkgs.nixlore.dev>
 In-Reply-To: <127812@nixpkgs.nixlore.dev>
 References: <127812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127812#pullrequestreview-693310185
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127812#pullrequestreview-693310608
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>
