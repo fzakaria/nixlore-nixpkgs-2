@@ -1,34 +1,61 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-06-23 -> 2021-06-24
-Date: Sat, 26 Jun 2021 02:27:12 +0000
-Message-ID: <128138.r693269088@nixpkgs.nixlore.dev>
-In-Reply-To: <128138@nixpkgs.nixlore.dev>
-References: <128138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydantic: 1.8.1 -> 1.8.2, python3Packages.fastapi: 0.65.0 -> 0.65.2
+Date: Sat, 26 Jun 2021 02:29:10 +0000
+Message-ID: <128133.c868930720@nixpkgs.nixlore.dev>
+In-Reply-To: <128133@nixpkgs.nixlore.dev>
+References: <128133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128138#pullrequestreview-693269088
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128133#issuecomment-868930720
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 128133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested on x86_64-linux
+  5 packages marked as broken and skipped:
 
-```
-[[...] /nixpkgs]$ ./result/bin/searchsploit Online Library Management System
-[...]
+- python38Packages.dftfit
+- python38Packages.lammps-cython
+- python38Packages.pymatgen-lammps
+- python39Packages.lammps-cython
+- python39Packages.pymatgen-lammps
 
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ ---------------------------------
- Exploit Title                                                                                                                                                                                                                                                                                                                                                                                       |  Path
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ ---------------------------------
-Online Library Management System 1.0 - 'Search' SQL Injection                                                                                                                                                                                                                                                                                                                                        | php/webapps/50053.txt
-Online Library Management System 1.0 - Arbitrary File Upload                                                                                                                                                                                                                                                                                                                                         | php/webapps/48928.txt
-Online Library Management System 1.0 - Arbitrary File Upload Remote Code Execution (Unauthenticated)                                                                                                                                                                                                                                                                                                 | php/webapps/50054.py
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ ---------------------------------
-Shellcodes: No Results
+  3 packages failed to build:
 
-```
+- dyndnsc
+- python38Packages.json-logging
+- python39Packages.json-logging
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+  29 packages built:
+
+- home-assistant
+- nimbo
+- python38Packages.castepxbin
+- python38Packages.dependency-injector
+- python38Packages.fastapi
+- python38Packages.hypothesis-auto
+- python38Packages.monty
+- python38Packages.pydantic
+- python38Packages.pymatgen
+- python38Packages.qcelemental
+- python38Packages.qcengine
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.sumo
+- python38Packages.textacy
+- python38Packages.thinc
+- python38Packages.xbox-webapi
+- python39Packages.castepxbin
+- python39Packages.dependency-injector
+- python39Packages.fastapi
+- python39Packages.hypothesis-auto
+- python39Packages.monty
+- python39Packages.pydantic
+- python39Packages.pymatgen
+- python39Packages.qcelemental
+- python39Packages.qcengine
+- python39Packages.sumo
+- python39Packages.thinc
+- python39Packages.xbox-webapi
