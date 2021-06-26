@@ -1,17 +1,23 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcloud: 1.9.2 -> 1.9.3
-Date: Sat, 26 Jun 2021 08:32:10 +0000
-Message-ID: <128174.r693291520@nixpkgs.nixlore.dev>
-In-Reply-To: <128174@nixpkgs.nixlore.dev>
-References: <128174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: support kraken component
+Date: Sat, 26 Jun 2021 08:45:31 +0000
+Message-ID: <128132.c868970448@nixpkgs.nixlore.dev>
+In-Reply-To: <128132@nixpkgs.nixlore.dev>
+References: <128132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128174#pullrequestreview-693291520
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128132#issuecomment-868970448
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 128132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+  5 packages built:
+
+- home-assistant
+- python38Packages.krakenex
+- python38Packages.pykrakenapi
+- python39Packages.krakenex
+- python39Packages.pykrakenapi
