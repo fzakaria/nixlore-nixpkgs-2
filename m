@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: help packaging the `Eclipse JDT Language Server` with nix, and placing it in nixpkgs:
-Date: Tue, 22 Jun 2021 15:23:23 +0000
-Message-ID: <97814.c866081009@nixpkgs.nixlore.dev>
-In-Reply-To: <97814@nixpkgs.nixlore.dev>
-References: <97814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: use cmake rules
+Date: Sat, 26 Jun 2021 00:12:10 +0000
+Message-ID: <97703.c868892131@nixpkgs.nixlore.dev>
+In-Reply-To: <97703@nixpkgs.nixlore.dev>
+References: <97703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97814#issuecomment-866081009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97703#issuecomment-868892131
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
