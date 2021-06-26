@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nats: init
-Date: Sat, 26 Jun 2021 18:02:31 +0000
-Message-ID: <128189.r693340544@nixpkgs.nixlore.dev>
-In-Reply-To: <128189@nixpkgs.nixlore.dev>
-References: <128189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Run nixpkgs-fmt on all php related files
+Date: Sat, 26 Jun 2021 18:03:04 +0000
+Message-ID: <128170.c869040185@nixpkgs.nixlore.dev>
+In-Reply-To: <128170@nixpkgs.nixlore.dev>
+References: <128170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128189#pullrequestreview-693340544
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128170#issuecomment-869040185
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Let me know if you have any questions or need a hand with any of this. Full bonus points awarded for the NixOS test!! :tada:
+Rebased on master to fix conflict
