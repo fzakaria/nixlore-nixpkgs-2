@@ -1,37 +1,75 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] calibre-web: 0.6.11 -> 0.6.12
-Date: Sat, 26 Jun 2021 23:57:46 +0000
-Message-ID: <128265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pypdf3: init at 1.0.5
+Date: Sat, 26 Jun 2021 23:57:47 +0000
+Message-ID: <128265.patch.fb81b076729e@nixpkgs.nixlore.dev>
+In-Reply-To: <128265@nixpkgs.nixlore.dev>
+References: <128265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128265/commits/fb81b076729e0675df8475ad340e7e275c1e8769
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The current version fails to build, bumping the version updates the dependency requirements such that it builds now.
-
-I am not sure about the packaging of PyPDF3, as it is mostly just a copy-paste of PyPDF2, notably I'm not sure why `glibclocales` is needed as a `buildInput`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128265
-base-commit: d9c207f8dcd6ea6688e5ca7d29b194c53bbf2c66
+ .../python-modules/pypdf3/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pypdf3/default.nix
+
+diff --git a/pkgs/development/python-modules/pypdf3/default.nix b/pkgs/development/python-modules/pypdf3/default.nix
+new file mode 100644
+index 000000000000..4970c0d527bb
+--- /dev/null
++++ b/pkgs/development/python-modules/pypdf3/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, glibcLocales
++, python
++, tqdm
++}:
++
++buildPythonPackage rec {
++  pname = "pypdf3";
++  version = "1.0.5";
++
++  src = fetchPypi {
++    pname = "PyPDF3";
++    inherit version;
++    sha256 = "sha256-DGKpR4p3z8tw4gKi5Hmj09svysD3Hkn4NklhgROmEAU=";
++  };
++
++  LC_ALL = "en_US.UTF-8";
++  buildInputs = [ glibcLocales ];
++
++  checkPhase = ''
++    ${python.interpreter} -m unittest tests/*.py
++  '';
++
++  propagatedBuildInputs = [
++    tqdm
++  ];
++
++  meta = with lib; {
++    description = "A Pure-Python library built as a PDF toolkit";
++    homepage = "https://github.com/sfneal/PyPDF3";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ambroisie ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b18a424ea36a..825a31bf65b3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6305,6 +6305,8 @@ in {
+ 
+   pypdf2 = callPackage ../development/python-modules/pypdf2 { };
+ 
++  pypdf3 = callPackage ../development/python-modules/pypdf3 { };
++
+   pypeg2 = callPackage ../development/python-modules/pypeg2 { };
+ 
+   pyperclip = callPackage ../development/python-modules/pyperclip { };
