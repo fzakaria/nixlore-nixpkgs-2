@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wpa_supplicant: allow disabling pcsclite dependency
-Date: Sun, 27 Jun 2021 16:36:16 +0000
-Message-ID: <128182.merged.1624811776@nixpkgs.nixlore.dev>
-In-Reply-To: <128182@nixpkgs.nixlore.dev>
-References: <128182@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 103: gitlab-13.12.4: 5 advisories [7.5]
+Date: Sun, 27 Jun 2021 16:36:18 +0000
+Message-ID: <128361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128182
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128361
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edba976506ba7dca308e7b01b554676b263534f6.
+[search](https://search.nix.gsc.io/?q=gitlab&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gitlab+in%3Apath&type=Code)
+
+* [x] [CVE-2021-22200](https://nvd.nist.gov/vuln/detail/CVE-2021-22200) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
+* [x] [CVE-2021-22201](https://nvd.nist.gov/vuln/detail/CVE-2021-22201) CVSSv3=6.5 (nixos-21.05, nixos-unstable)
+* [x] [CVE-2021-22196](https://nvd.nist.gov/vuln/detail/CVE-2021-22196) CVSSv3=5.4 (nixos-21.05, nixos-unstable)
+* [x] [CVE-2021-22197](https://nvd.nist.gov/vuln/detail/CVE-2021-22197) CVSSv3=4.3 (nixos-21.05, nixos-unstable)
+* [x] [CVE-2021-22198](https://nvd.nist.gov/vuln/detail/CVE-2021-22198) CVSSv3=4.3 (nixos-21.05, nixos-unstable)
+
+Scanned versions: nixos-21.05: 0b8b127125e; nixos-unstable: 1905f5f2e55.
+
+Cc @fpletz
+Cc @globin
+Cc @krav
+Cc @talyz
+Cc @yu-re-ka
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128361
