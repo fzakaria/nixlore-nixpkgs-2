@@ -1,39 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyrituals: 0.0.3 -> 0.0.4
-Date: Sun, 27 Jun 2021 15:02:59 +0000
-Message-ID: <128323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyrituals: 0.0.3 -> 0.0.4
+Date: Sun, 27 Jun 2021 15:03:00 +0000
+Message-ID: <128323.patch.3b9daa68280f@nixpkgs.nixlore.dev>
+In-Reply-To: <128323@nixpkgs.nixlore.dev>
+References: <128323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128323/commits/3b9daa68280f6b207291636db49e7872a7ab7f5b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.0.4
-
-Change log: https://github.com/milanmeu/pyrituals/releases/tag/0.0.4
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/52209
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128323
-base-commit: e34f40b92b77ea8346d413e6a40639dde71c200d
+ pkgs/development/python-modules/pyrituals/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyrituals/default.nix b/pkgs/development/python-modules/pyrituals/default.nix
+index f9f556dba52b..d9c8759798d7 100644
+--- a/pkgs/development/python-modules/pyrituals/default.nix
++++ b/pkgs/development/python-modules/pyrituals/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyrituals";
+-  version = "0.0.3";
++  version = "0.0.4";
+   format = "pyproject";
+   disabled = pythonOlder "3.8";
+ 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     owner = "milanmeu";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-oAxQRGP6GxiidnGshSJZEh2RD3XsZ/7kFGwcqaYaBnM=";
++    sha256 = "sha256-XJoSKGGwLoHMWxPGfXHeLg8VlIH1/j0ktzWe/pjd//0=";
+   };
+ 
+   propagatedBuildInputs = [ aiohttp ];
