@@ -1,13 +1,13 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] aws-client-vpn: init at 1.0.0
-Date: Sun, 27 Jun 2021 16:10:27 +0000
-Message-ID: <128262.rc659343543@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jun 2021 16:13:43 +0000
+Message-ID: <128262.rc659343984@nixpkgs.nixlore.dev>
 In-Reply-To: <128262.rc659340470@nixpkgs.nixlore.dev>
 References: <128262@nixpkgs.nixlore.dev> <128262.rc659340470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#discussion_r659343543
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#discussion_r659343984
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +                  "$out/awsvpnclient/Service/ACVC.GTK.Service"
 > +      do
 
-aren't the quotes needed for the first case at least? or would `$out/awsvpnclient/AWS\ VPN\ Client` or  `$out/awsvpnclient/"AWS VPN Client"` be preferable?
+> aren't the quotes needed for the first case at least?
+
+oh yeah, there are spaces. Missed that.
