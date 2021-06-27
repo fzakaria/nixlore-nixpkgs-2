@@ -1,71 +1,44 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libsoup: support cross by disabling gobject-introspection and vala
-Date: Sun, 27 Jun 2021 22:32:01 +0000
-Message-ID: <128467.patch.38d700f6b893@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] protobuf3_17: init at 3.17.3
+Date: Sun, 27 Jun 2021 22:32:02 +0000
+Message-ID: <128467.patch.c9e55f1c9037@nixpkgs.nixlore.dev>
 In-Reply-To: <128467@nixpkgs.nixlore.dev>
 References: <128467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128467/commits/38d700f6b893b29b43e22391a1f6cae6bb7229c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128467/commits/c9e55f1c903798f4167aa21920daf001c00a1b52
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libsoup/default.nix | 31 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/protobuf/3.17.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix              | 1 +
+ 2 files changed, 7 insertions(+)
+ create mode 100644 pkgs/development/libraries/protobuf/3.17.nix
 
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index 960591d1a22d..0cc4c8b3453a 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -1,6 +1,24 @@
--{ stdenv, lib, fetchurl, fetchpatch, glib, libxml2, meson, ninja, pkg-config, gnome, libsysprof-capture
--, gnomeSupport ? true, sqlite, glib-networking, gobject-introspection, vala
--, libpsl, python3, brotli
-+{ stdenv
-+, lib
-+, fetchurl
-+, glib
-+, libxml2
-+, meson
-+, ninja
-+, pkg-config
-+, gnome
-+, libsysprof-capture
-+, gnomeSupport ? true
-+, sqlite
-+, glib-networking
-+, gobject-introspection
-+, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
-+, vala
-+, withVala ? stdenv.buildPlatform == stdenv.hostPlatform
-+, libpsl
-+, python3
-+, brotli
-+, fetchpatch
- }:
+diff --git a/pkgs/development/libraries/protobuf/3.17.nix b/pkgs/development/libraries/protobuf/3.17.nix
+new file mode 100644
+index 000000000000..d869b9ce76ef
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/3.17.nix
+@@ -0,0 +1,6 @@
++{ callPackage, ... }:
++
++callPackage ./generic-v3.nix {
++  version = "3.17.3";
++  sha256 = "08644kaxhpjs38q5q4fp01yr0wakg1ijha4g3lzp2ifg7y3c465d";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3f9300bc16e..0b6fc613207a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17696,6 +17696,7 @@ in
  
- stdenv.mkDerivation rec {
-@@ -35,7 +53,9 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals stdenv.isLinux [
-     libsysprof-capture
-   ];
--  nativeBuildInputs = [ meson ninja pkg-config gobject-introspection vala glib ];
-+  nativeBuildInputs = [ meson ninja pkg-config glib ]
-+    ++ lib.optional withIntrospection gobject-introspection
-+    ++ lib.optional withVala vala;
-   propagatedBuildInputs = [ glib libxml2 ];
+   protobuf = protobuf3_16;
  
-   NIX_CFLAGS_COMPILE = [ "-lpthread" ];
-@@ -43,7 +63,8 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Dtls_check=false" # glib-networking is a runtime dependency, not a compile-time dependency
-     "-Dgssapi=disabled"
--    "-Dvapi=enabled"
-+    "-Dvapi=${if withVala then "enabled" else "disabled"}"
-+    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
-     "-Dgnome=${lib.boolToString gnomeSupport}"
-     "-Dntlm=disabled"
-   ] ++ lib.optionals (!stdenv.isLinux) [
++  protobuf3_17 = callPackage ../development/libraries/protobuf/3.17.nix { };
+   protobuf3_16 = callPackage ../development/libraries/protobuf/3.16.nix { };
+   protobuf3_15 = callPackage ../development/libraries/protobuf/3.15.nix { };
+   protobuf3_14 = callPackage ../development/libraries/protobuf/3.14.nix { };
