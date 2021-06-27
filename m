@@ -1,31 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update component-packages.nix
-Date: Sun, 27 Jun 2021 10:47:28 +0000
-Message-ID: <128296.patch.3a9eeac3c173@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: test synology_dsm component
+Date: Sun, 27 Jun 2021 10:47:29 +0000
+Message-ID: <128296.patch.654ca5242128@nixpkgs.nixlore.dev>
 In-Reply-To: <128296@nixpkgs.nixlore.dev>
 References: <128296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128296/commits/3a9eeac3c173f017199e045e1c6219ad72e93823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128296/commits/654ca524212865bc7f68a3c769b1857d86bb85d7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index b58525d5da46..7c6b6be10d66 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -828,7 +828,7 @@
-     "syncthing" = ps: with ps; [ aiosyncthing ];
-     "syncthru" = ps: with ps; [ url-normalize ]; # missing inputs: pysyncthru
-     "synology_chat" = ps: with ps; [ ];
--    "synology_dsm" = ps: with ps; [ ]; # missing inputs: synologydsm-api
-+    "synology_dsm" = ps: with ps; [ synologydsm-api ];
-     "synology_srm" = ps: with ps; [ ]; # missing inputs: synology-srm
-     "syslog" = ps: with ps; [ ];
-     "system_bridge" = ps: with ps; [ aiohttp-cors ifaddr systembridge zeroconf ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index b6d4229b0189..d1f5a1ea1c8c 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -682,6 +682,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "switch"
+     "switcher_kis"
+     "syncthing"
++    "synology_dsm"
+     "system_health"
+     "system_log"
+     "tado"
