@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.2.4 -> 2.2.14
-Date: Sun, 27 Jun 2021 15:49:14 +0000
-Message-ID: <128273.rc659340870@nixpkgs.nixlore.dev>
-In-Reply-To: <128273.patch.130932bacbb7@nixpkgs.nixlore.dev>
-References: <128273@nixpkgs.nixlore.dev> <128273.patch.130932bacbb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wio: 0.0.0+unstable=2021-06-01 -> 0.0.0+unstable=2021-06-27
+Date: Sun, 27 Jun 2021 15:49:33 +0000
+Message-ID: <128272.rc659340899@nixpkgs.nixlore.dev>
+In-Reply-To: <128272.patch.572c9219ad1f@nixpkgs.nixlore.dev>
+References: <128272@nixpkgs.nixlore.dev> <128272.patch.572c9219ad1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128273#discussion_r659340870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128272#discussion_r659340899
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-> @@ -18,29 +18,23 @@ let
+> diff --git a/pkgs/applications/window-managers/wio/default.nix b/pkgs/applications/window-managers/wio/default.nix
+> @@ -20,23 +20,15 @@
 > [...]
->      repo = "aws-cli";
->      rev = version;
-> -    sha256 = "sha256-MctW31X012DXY16qS6AP6nLiaAt/cuA8iMwGm0oXi6M=";
-> +    sha256 = "sha256-LU9Tqzdi8ULZ5y3FbfSXdrip4NcxFkXRCTpVGo05LcM=";
+> -    sha256 = "sha256-mCggAscQ+Ej3SNwhA6QxecV1nH6Rw8RDf8yAsbadqjE=";
+> +    rev = "e0b258777995055d69e61a0246a6a64985743f42";
+> +    sha256 = "sha256-8H9fOnZsNjjq9XvOv68F4RRglGNluxs5/jp/h4ROLiI=";
 >    };
 >  
->    postPatch = ''
-> +    substituteInPlace setup.py --replace "awscrt==0.11.13" "awscrt~=0.11.13"
+> -  patches = [
+> -    # Fix the build with wlroots 0.14:
+> -    (fetchpatch {
 
-Please combine all those substituteInPlace.
+Please remove the unused fetchpatch from inputs.
