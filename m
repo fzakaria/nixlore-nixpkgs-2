@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Init vikunja package and module
-Date: Sun, 27 Jun 2021 20:39:07 +0000
-Message-ID: <126531.rc659373289@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jun 2021 20:52:35 +0000
+Message-ID: <126531.rc659374800@nixpkgs.nixlore.dev>
 In-Reply-To: <126531.rc659164771@nixpkgs.nixlore.dev>
 References: <126531@nixpkgs.nixlore.dev> <126531.rc659164771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r659373289
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r659374800
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +- [vikunja](https://vikunja.io), an to-do list app. Available as
 > +  [services.vikunja](options.html#opt-services.vikunja.enable).
 
-The documentation system supports two kinds of links – internal and external. When you use just the hash fragment, it is considered an internal link that will be resolved to an anchor anywhere in the book. If you use file name, it will be considered an external link.
+Okay, thank you and sorry for not changing it before. Now I changed it in fc5dc6d77f4bee73a9b4fcc1a10c0871e240fcff.
