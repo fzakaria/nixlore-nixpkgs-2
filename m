@@ -1,62 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] olm: 3.2.2 -> 3.2.4
-Date: Sun, 27 Jun 2021 17:53:41 +0000
-Message-ID: <128441.c869202130@nixpkgs.nixlore.dev>
-In-Reply-To: <128441@nixpkgs.nixlore.dev>
-References: <128441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: requires setuptools
+Date: Sun, 27 Jun 2021 17:54:07 +0000
+Message-ID: <128449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128441#issuecomment-869202130
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128449
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128441` at 398c74fc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  18 packages built successfully:
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/128327
 
-- gomuks
-- matrix-commander
-- matrixcli
-- mautrix-signal
-- mautrix-whatsapp
-- mirage-im
-- mtxclient
-- neochat
-- nheko
-- opsdroid
-- pantalaimon
-- purple-matrix
-- python38Packages.matrix-nio
-- python38Packages.python-olm
-- python39Packages.matrix-nio
-- python39Packages.python-olm
-- weechatScripts.weechat-matrix
-- weechatScripts.weechat-matrix-bridge
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 128441` at 398c74fc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  19 packages built successfully:
-
-- gomuks
-- matrix-commander
-- matrixcli
-- mautrix-signal
-- mautrix-whatsapp
-- mirage-im
-- mtxclient
-- neochat
-- nheko
-- olm
-- opsdroid
-- pantalaimon
-- purple-matrix
-- python38Packages.matrix-nio
-- python38Packages.python-olm
-- python39Packages.matrix-nio
-- python39Packages.python-olm
-- weechatScripts.weechat-matrix
-- weechatScripts.weechat-matrix-bridge
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128449
+base-commit: 71057c930232306629c6b2ef1ea0c31fd6c01487
