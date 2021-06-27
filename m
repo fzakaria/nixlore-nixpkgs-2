@@ -1,15 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: gstreamer-1.16.3: 1 advisory [5.5]
-Date: Sun, 27 Jun 2021 16:36:32 +0000
-Message-ID: <128371.c869190993@nixpkgs.nixlore.dev>
-In-Reply-To: <128371@nixpkgs.nixlore.dev>
-References: <128371@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 103: gupnp-1.2.0: 1 advisory [8.1]
+Date: Sun, 27 Jun 2021 16:36:33 +0000
+Message-ID: <128372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128371#issuecomment-869190993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128372
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #124639
+[search](https://search.nix.gsc.io/?q=gupnp&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gupnp+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-33516](https://nvd.nist.gov/vuln/detail/CVE-2021-33516) CVSSv3=8.1 (nixos-20.09)
+
+Scanned versions: nixos-20.09: 86d3781c390.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128372
