@@ -1,35 +1,37 @@
-From: "Vanilla" <neko@hydev.org>
+From: "abueide" <abueide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add vanilla
-Date: Sun, 27 Jun 2021 06:27:05 +0000
-Message-ID: <128278.patch.3d10ca3afd5e@nixpkgs.nixlore.dev>
-In-Reply-To: <128278@nixpkgs.nixlore.dev>
-References: <128278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Godot 4.0 Package
+Date: Sun, 27 Jun 2021 06:27:17 +0000
+Message-ID: <128279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128278/commits/3d10ca3afd5e013a4d75908ad955b352ad182c36
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128279
+X-GitHub-Login: abueide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
+I wanted to be able to build & run godot 4 from the master branch. This package with some fixes applied lets us track specific master commits & also prepare for the godot 4 alpha.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7a5c9fcbd7f1..659bd87ade2c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10872,6 +10872,12 @@
-     githubId = 608417;
-     name = "Jos van den Oever";
-   };
-+  vanilla = {
-+    email = "neko@hydev.org";
-+    github = "VergeDX";
-+    githubId = 25173827;
-+    name = "Vanilla";
-+  };
-   vanschelven = {
-     email = "klaas@vanschelven.com";
-     github = "vanschelven";
+###### Things done
+Copied new godot package to a new godot4 package.
+Changed revision to latest master commit
+Updated patch file to fix build for godot 4.0
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128279
+base-commit: f5b9a25cdd21b4e45ab5f11c27b95dfe17384274
