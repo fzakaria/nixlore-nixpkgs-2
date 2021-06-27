@@ -1,31 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update component-packages.nix
-Date: Sun, 27 Jun 2021 11:57:02 +0000
-Message-ID: <128306.patch.e33db52206a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: test upcloud component
+Date: Sun, 27 Jun 2021 11:57:03 +0000
+Message-ID: <128306.patch.59245deb1468@nixpkgs.nixlore.dev>
 In-Reply-To: <128306@nixpkgs.nixlore.dev>
 References: <128306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128306/commits/e33db52206a359737f3479fa51d0be5306a4816d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128306/commits/59245deb146837de15f9b1e71335973cbc8d5449
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 4dcc6a32d058..5558073d576c 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -905,7 +905,7 @@
-     "universal" = ps: with ps; [ ];
-     "upb" = ps: with ps; [ upb-lib ];
-     "upc_connect" = ps: with ps; [ connect-box ];
--    "upcloud" = ps: with ps; [ ]; # missing inputs: upcloud-api
-+    "upcloud" = ps: with ps; [ upcloud-api ];
-     "updater" = ps: with ps; [ distro ];
-     "upnp" = ps: with ps; [ async-upnp-client ];
-     "uptime" = ps: with ps; [ ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index c31dde4fd3ed..2b483ece0089 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -717,6 +717,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "unifi_direct"
+     "universal"
+     "upb"
++    "upcloud"
+     "updater"
+     "upnp"
+     "uptime"
