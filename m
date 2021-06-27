@@ -1,52 +1,56 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "tscholak" <tscholak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ombi: 4.0.1345 -> 4.0.1430
-Date: Sun, 27 Jun 2021 13:19:16 +0000
-Message-ID: <128303.c869160476@nixpkgs.nixlore.dev>
-In-Reply-To: <128303@nixpkgs.nixlore.dev>
-References: <128303@nixpkgs.nixlore.dev>
+Subject: smbprotocol tests fail on macOS
+Date: Sun, 27 Jun 2021 13:20:41 +0000
+Message-ID: <128312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128303#issuecomment-869160476
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128312
+X-GitHub-Login: tscholak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128303` at 9ecc9078 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- ombi
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/ombi/default.nix:34:3:
+**Describe the bug**
+smbprotocol doesn't build on macOS due to numerous test failures:
 ```
-   |
-34 |   installPhase = ''
-   |   ^
+=========================== short test summary info ============================
+FAILED tests/test_smbclient_shutil.py::test_copymode_local_to_local_symlink_dont_follow
+FAILED tests/test_smbclient_shutil.py::test_copystat_local_to_local_symlink_dont_follow_fail
+FAILED tests/test_transport.py::test_recv_closed - OSError: [Errno 57] Socket...
+============ 3 failed, 505 passed, 495 skipped, 1 warning in 6.48s =============
+builder for '/nix/store/1bspkg9j4a4v8sq0ii7zcd1j0q0ki2b8-python3.8-smbprotocol-1.5.1.drv' failed with exit code 1
+cannot build derivation '/nix/store/lqn592bga41j80pjinsz57mv77bnx12s-python3-3.8.9-env.drv': 1 dependencies couldn't be built
 ```
---------
 
-Result of `nixpkgs-review pr 128303` at 9ecc9078 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**To Reproduce**
+Steps to reproduce the behavior:
+1. By on macOS.
+2. Get a nixpkgs rev that includes https://github.com/NixOS/nixpkgs/commit/52b3e47413be15d9798e78ef44d71e126f85c209
+3. Run `nix-shell -p 'python3.withPackages (ps: with ps; [ smbprotocol ])' -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/e85975942742a3728226ac22a3415f2355bfc897.tar.gz`
 
-  1 package built successfully:
+**Expected behavior**
+shell should build.
 
-- ombi
+**Notify maintainers**
+@fabaff
 
-  1 suggestion:
+**Metadata**
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 19.6.0, macOS 10.15.7`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(torsten.scholak): `"darwin, home-manager, nixpkgs-21.05pre291295.efee454783c"`
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+ - nixpkgs: `/Users/torsten.scholak/.nix-defexpr/channels/nixpkgs`
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/ombi/default.nix:34:3:
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
-   |
-34 |   installPhase = ''
-   |   ^
-```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128312
