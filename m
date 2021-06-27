@@ -1,36 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] languagetool: 5.3 -> 5.4
-Date: Sun, 27 Jun 2021 08:34:28 +0000
-Message-ID: <128283.patch.d1576d548a8a@nixpkgs.nixlore.dev>
-In-Reply-To: <128283@nixpkgs.nixlore.dev>
-References: <128283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flat-remix-gnome: init at 20210623
+Date: Sun, 27 Jun 2021 08:44:48 +0000
+Message-ID: <128278.rc659286271@nixpkgs.nixlore.dev>
+In-Reply-To: <128278.patch.d100db04d441@nixpkgs.nixlore.dev>
+References: <128278@nixpkgs.nixlore.dev> <128278.patch.d100db04d441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128283/commits/d1576d548a8a26939492f7965711d6a0fe2c8003
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128278#discussion_r659286271
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/languagetool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/themes/flat-remix-gnome/default.nix b/pkgs/data/themes/flat-remix-gnome/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  installPhase = ''
+> +    # https://github.com/daniruiz/flat-remix-gnome/blob/20210623/Makefile#L50
+> +    mkdir -p $out/share/gnome-shell/
+> +    touch $out/share/gnome-shell/gnome-shell-theme.gresource
+> +
+> +    make install PREFIX=$out
+> +    rm $out/share/gnome-shell/gnome-shell-theme.gresource.old
+> +  '';
 
-diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
-index 810e3feaa228..791d779bf833 100644
---- a/pkgs/tools/text/languagetool/default.nix
-+++ b/pkgs/tools/text/languagetool/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "LanguageTool";
--  version = "5.3";
-+  version = "5.4";
- 
-   src = fetchzip {
-     url = "https://www.languagetool.org/download/${pname}-${version}.zip";
--    sha256 = "1km20ajqb65vkhkrf94zy5srcss66ix8padp7ng59pa8pj11wmi2";
-+    sha256 = "sha256-2khadADfzwkW+J0uafPWJ6xUQRSQDm8seiBHueQGmKI=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ jre ];
+
+```suggestion
+  preInstall = ''
+    # https://github.com/daniruiz/flat-remix-gnome/blob/20210623/Makefile#L50
+    mkdir -p $out/share/gnome-shell/
+    touch $out/share/gnome-shell/gnome-shell-theme.gresource
+  '';
+  
+  postInstall = ''
+    rm $out/share/gnome-shell/gnome-shell-theme.gresource.old
+  '';
+```
+
+You can get a detail from [default intall phase in generic builder](https://github.com/NixOS/nixpkgs/blob/6ba632c2a442082f353bf2d7028fda11a888d099/pkgs/stdenv/generic/setup.sh#L1094-L1099)
