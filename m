@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.neorg: init at 2021-06-26
+Subject: Re: Vulnerability roundup 103: docker-20.10.2: 2 advisories [6.8]
 Date: Sun, 27 Jun 2021 16:29:34 +0000
-Message-ID: <128275.merged.1624811374@nixpkgs.nixlore.dev>
-In-Reply-To: <128275@nixpkgs.nixlore.dev>
-References: <128275@nixpkgs.nixlore.dev>
+Message-ID: <128354.c869190153@nixpkgs.nixlore.dev>
+In-Reply-To: <128354@nixpkgs.nixlore.dev>
+References: <128354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128275
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128354#issuecomment-869190153
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1056906cda69ea4ac80cb5353cf3b3593b803588.
+See also: #113430
