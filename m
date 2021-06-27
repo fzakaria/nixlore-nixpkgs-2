@@ -1,35 +1,38 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghostwriter: 2.0.1 -> 2.0.2
-Date: Sun, 27 Jun 2021 09:35:41 +0000
-Message-ID: <128289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostwriter: 2.0.1 -> 2.0.2
+Date: Sun, 27 Jun 2021 09:35:42 +0000
+Message-ID: <128289.patch.50e33ca4dd27@nixpkgs.nixlore.dev>
+In-Reply-To: <128289@nixpkgs.nixlore.dev>
+References: <128289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128289/commits/50e33ca4dd27839b1ea75fc7b1e53b96aca7e92d
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes](https://github.com/wereturtle/ghostwriter/releases/tag/2.0.2)
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128289
-base-commit: c2d88c93acb7f4e3c36841427dc5ed2a94abdb37
+ pkgs/applications/editors/ghostwriter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/ghostwriter/default.nix b/pkgs/applications/editors/ghostwriter/default.nix
+index d23b42811b89..f5d13442cce8 100644
+--- a/pkgs/applications/editors/ghostwriter/default.nix
++++ b/pkgs/applications/editors/ghostwriter/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "ghostwriter";
+-  version = "2.0.1";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "wereturtle";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-bNVhYwX60F3lrP9UmZSntfz83vbmHe9tu/4nUgzUWR4=";
++    sha256 = "sha256-kNt0IIAcblDJ81ENIkoJuJvrI+F+fdVgWUJ6g1YpjqU=";
+   };
+ 
+   nativeBuildInputs = [ qmake pkg-config qttools ];
