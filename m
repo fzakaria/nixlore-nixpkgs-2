@@ -1,87 +1,37 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] sway: 1.6 -> 1.6.1
-Date: Sun, 27 Jun 2021 20:14:15 +0000
-Message-ID: <128459.patch.a563a3c2d11b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Revert "libdrm: 2.4.105 -> 2.4.106"
+Date: Sun, 27 Jun 2021 20:14:16 +0000
+Message-ID: <128459.patch.4dab07340d3c@nixpkgs.nixlore.dev>
 In-Reply-To: <128459@nixpkgs.nixlore.dev>
 References: <128459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128459/commits/a563a3c2d11b5edc8054ed952462ccedde5ebb97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128459/commits/4dab07340d3c796164b70c3f15e90b6c6db07107
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since wlroots 0.14 setting WLR_RENDERER_ALLOW_SOFTWARE=1 to allow
-software rendering is now enforced [0].
-
-[0]: https://github.com/swaywm/wlroots/pull/2810
-
-(cherry picked from commit 73d7f08b4d89b1af213db5db34e6f39518d88634)
+This reverts commit edba06511cfd70edc7afe02dbe2bf62e26a90b0f.
 ---
- nixos/tests/sway.nix                               | 9 +++++++--
- pkgs/applications/window-managers/sway/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                    | 4 +---
- 3 files changed, 10 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/libdrm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/sway.nix b/nixos/tests/sway.nix
-index 1d23b0e94313..912475e3f7aa 100644
---- a/nixos/tests/sway.nix
-+++ b/nixos/tests/sway.nix
-@@ -15,7 +15,10 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
-       # For glinfo and wayland-info:
-       systemPackages = with pkgs; [ mesa-demos wayland-utils ];
-       # Use a fixed SWAYSOCK path (for swaymsg):
--      variables."SWAYSOCK" = "/tmp/sway-ipc.sock";
-+      variables = {
-+        "SWAYSOCK" = "/tmp/sway-ipc.sock";
-+        "WLR_RENDERER_ALLOW_SOFTWARE" = "1";
-+      };
-       # For convenience:
-       shellAliases = {
-         test-x11 = "glinfo | head -n 3 | tee /tmp/test-x11.out && touch /tmp/test-x11-exit-ok";
-@@ -101,6 +104,8 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
- 
-     # Exit Sway and verify process exit status 0:
-     machine.succeed("su - alice -c 'swaymsg exit || true'")
--    machine.wait_for_file("/tmp/sway-exit-ok")
-+    # TODO: Sway currently segfaults after "swaymsg exit" but only in this VM test:
-+    # machine # [  104.090032] sway[921]: segfault at 3f800008 ip 00007f7dbdc25f10 sp 00007ffe282182f8 error 4 in libwayland-server.so.0.1.0[7f7dbdc1f000+8000]
-+    # machine.wait_for_file("/tmp/sway-exit-ok")
-   '';
- })
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index 03abea94a2e9..4e91c35146f0 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
+index ca90750b8c24..b7fd94f9f123 100644
+--- a/pkgs/development/libraries/libdrm/default.nix
++++ b/pkgs/development/libraries/libdrm/default.nix
+@@ -5,11 +5,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "sway-unwrapped";
--  version = "1.6";
-+  version = "1.6.1";
+   pname = "libdrm";
+-  version = "2.4.106";
++  version = "2.4.105";
  
-   src = fetchFromGitHub {
-     owner = "swaywm";
-     repo = "sway";
-     rev = version;
--    sha256 = "0vnplva11yafhbijrk68wy7pw0psn9jm0caaymswq1s951xsn1c8";
-+    sha256 = "0j4sdbsrlvky1agacc0pcz9bwmaxjmrapjnzscbd2i0cria2fc5j";
+   src = fetchurl {
+     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "1m3vwpabjg3az84vmyxi96jyd7rrqm6qkhk1gq41w5wv89aarn4j";
++    sha256 = "0iiamypwdfiz250ki120nh598r48yyacmnndb4mkximdgi5h478x";
    };
  
-   patches = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 96c0721cd3e3..0ee5a72b5e38 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24190,9 +24190,7 @@ in
-   wlroots_0_12 = callPackage ../development/libraries/wlroots/0.12.nix {};
-   wlroots_0_13 = callPackage ../development/libraries/wlroots/0.13.nix {};
- 
--  sway-unwrapped = callPackage ../applications/window-managers/sway {
--    wlroots = wlroots_0_13;
--  };
-+  sway-unwrapped = callPackage ../applications/window-managers/sway { };
-   sway = callPackage ../applications/window-managers/sway/wrapper.nix { };
-   swaybg = callPackage ../applications/window-managers/sway/bg.nix { };
-   swayidle = callPackage ../applications/window-managers/sway/idle.nix { };
+   outputs = [ "out" "dev" "bin" ];
