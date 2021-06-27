@@ -1,25 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ytmdl: 2021.05.26 -> 2021.06.26
-Date: Sun, 27 Jun 2021 16:21:45 +0000
-Message-ID: <128256.rc659344879@nixpkgs.nixlore.dev>
-In-Reply-To: <128256.patch.d0f8baa017a1@nixpkgs.nixlore.dev>
-References: <128256@nixpkgs.nixlore.dev> <128256.patch.d0f8baa017a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] pan: fix build and format
+Date: Sun, 27 Jun 2021 16:22:10 +0000
+Message-ID: <128329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128256#discussion_r659344879
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128329
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ytmdl/default.nix b/pkgs/tools/misc/ytmdl/default.nix
-> @@ -1,14 +1,14 @@
-> -{ lib, fetchFromGitHub, buildPythonApplication, ffmpeg, ffmpeg-python, musicbrainzngs, rich, simber, pydes, youtube-search, unidecode, pyxdg, downloader-cli, beautifulsoup4, itunespy, mutagen, pysocks, youtube-dl }:
-> +{ lib, fetchFromGitHub, buildPythonApplication, ffmpeg, ffmpeg-python, musicbrainzngs, rich, simber, pydes, youtube-search, unidecode, pyxdg, downloader-cli, beautifulsoup4, itunespy, mutagen, pysocks, youtube-dl, ytmusicapi }:
+Bot-based backport to `release-21.05`, triggered by a label in #128313.
 
-```suggestion
-{ lib, fetchFromGitHub, buildPythonApplication, ffmpeg, ffmpeg-python, musicbrainzngs, rich, simber
-, pydes, youtube-search, unidecode, pyxdg, downloader-cli, beautifulsoup4, itunespy, mutagen, pysocks
-, youtube-dl, ytmusicapi
-}:
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128329
+base-commit: df8bcca5fb3cdf4119e815e1196cd0a24ea7ea97
