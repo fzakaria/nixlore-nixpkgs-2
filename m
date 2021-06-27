@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 2.8.0 -> 2.8.1
-Date: Sun, 27 Jun 2021 13:27:33 +0000
-Message-ID: <128295.r693417253@nixpkgs.nixlore.dev>
-In-Reply-To: <128295@nixpkgs.nixlore.dev>
-References: <128295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] python3Packages.pydantic: add patch for CVE-2021-29510
+Date: Sun, 27 Jun 2021 13:34:11 +0000
+Message-ID: <128195.r693417820@nixpkgs.nixlore.dev>
+In-Reply-To: <128195@nixpkgs.nixlore.dev>
+References: <128195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128295#pullrequestreview-693417253
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128195#pullrequestreview-693417820
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The binary works for me.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
