@@ -1,57 +1,17 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] calibre-web: 0.6.11 -> 0.6.12
-Date: Sat, 26 Jun 2021 23:57:48 +0000
-Message-ID: <128265.patch.62bdc5114a08@nixpkgs.nixlore.dev>
-In-Reply-To: <128265@nixpkgs.nixlore.dev>
-References: <128265@nixpkgs.nixlore.dev>
+Subject: Re: Backport action: Automatically delete old branches
+Date: Sun, 27 Jun 2021 00:10:46 +0000
+Message-ID: <128105.c869077504@nixpkgs.nixlore.dev>
+In-Reply-To: <128105@nixpkgs.nixlore.dev>
+References: <128105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128265/commits/62bdc5114a08040f2e03bac9f0c6a38f343ce29e
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128105#issuecomment-869077504
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/calibre-web/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+> In the project settings there is "Automatically delete head branches" which may also work. Description is "After pull requests are merged, you can have head branches deleted automatically." and it notes "Deleted branches will still be able to be restored."
 
-diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
-index 240aae229deb..ef322524ca92 100644
---- a/pkgs/servers/calibre-web/default.nix
-+++ b/pkgs/servers/calibre-web/default.nix
-@@ -7,22 +7,20 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "calibre-web";
--  version = "0.6.11";
-+  version = "0.6.12";
- 
-   src = fetchFromGitHub {
-     owner = "janeczku";
-     repo = "calibre-web";
-     rev = version;
--    sha256 = "10sjllhhcamswpa1wlim4mbm2zl4g804bwly5p4nmklg7n1v226g";
-+    sha256 = "sha256-IgS281qDxG302UznC63nZH8/ty4fgFtn+lLYdakGA4w=";
-   };
- 
-   prePatch = ''
-     substituteInPlace setup.cfg \
--        --replace "singledispatch>=3.4.0.0,<3.5.0.0" "" \
-         --replace "requests>=2.11.1,<2.25.0" "requests>=2.11.1,<2.26.0" \
--        --replace "unidecode>=0.04.19,<1.2.0" "unidecode>=0.04.19" \
-         --replace "cps = calibreweb:main" "calibre-web = calibreweb:main" \
--        --replace "Babel>=1.3, <2.9" "Babel>=1.3, <=2.9"
-+        --replace "PyPDF3>=1.0.0,<1.0.4" "PyPDF3>=1.0.0"
-   '';
- 
-   patches = [
-@@ -54,7 +52,7 @@ python3.pkgs.buildPythonApplication rec {
-     flask_login
-     flask_principal
-     iso-639
--    pypdf2
-+    pypdf3
-     requests
-     sqlalchemy
-     tornado
+This won't work because there are branches which would briefly (multiple hours) be head branches, but have PRs targeted against them, like `haskell-updates`. Deleting such a branch results in all PRs targeted against it being deleted.
