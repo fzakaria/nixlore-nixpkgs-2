@@ -1,99 +1,58 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tdesktop: 2.8.0 -> 2.8.1
-Date: Sun, 27 Jun 2021 10:39:40 +0000
-Message-ID: <128295.patch.b82a04747682@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tdesktop: Finalize the update script
+Date: Sun, 27 Jun 2021 10:39:41 +0000
+Message-ID: <128295.patch.160e104d431e@nixpkgs.nixlore.dev>
 In-Reply-To: <128295@nixpkgs.nixlore.dev>
 References: <128295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128295/commits/b82a04747682017188c5cfbe31608ca7da80cf9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128295/commits/160e104d431e0bf1445f2d00224feb15a98eba65
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also improves the packaging (see #128219).
+Now the fetchgit sources are properly prefetched.
 ---
- .../telegram/tdesktop/default.nix             | 13 +++++++-----
- .../telegram/tdesktop/tg_owt.nix              | 20 +++++--------------
- 2 files changed, 13 insertions(+), 20 deletions(-)
+ .../instant-messengers/telegram/tdesktop/update.py  | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index 3075b0d01c78..16f2c52e6446 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -1,4 +1,4 @@
--{ mkDerivation, lib, fetchurl, callPackage
-+{ mkDerivation, lib, fetchFromGitHub, callPackage
- , pkg-config, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook, removeReferencesTo
- , qtbase, qtimageformats, gtk3, libsForQt5, enchant2, lz4, xxHash
- , dee, ffmpeg, openalSoft, minizip, libopus, alsa-lib, libpulseaudio, range-v3
-@@ -23,12 +23,15 @@ let
-   tg_owt = callPackage ./tg_owt.nix {};
- in mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "2.8.0";
-+  version = "2.8.1";
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
+index cf06bb103c1f..8f39533e2986 100755
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i python3 -p python3 nix
++#! nix-shell -i python3 -p python3 nix nix-prefetch-git
  
-   # Telegram-Desktop with submodules
--  src = fetchurl {
--    url = "https://github.com/telegramdesktop/tdesktop/releases/download/v${version}/tdesktop-${version}-full.tar.gz";
--    sha256 = "0689bmdpsj8qmv9ih6ckay23mivhlps8c081qljb8wqplmf2c4ds";
-+  src = fetchFromGitHub {
-+    owner = "telegramdesktop";
-+    repo = "tdesktop";
-+    rev = "v${version}";
-+    fetchSubmodules = true;
-+    sha256 = "1wf9806al6mzyd8nr37cdk6q2r354acixdqyjchi4r58drm99yv0";
-   };
+ import fileinput
+ import json
+@@ -32,6 +32,13 @@ def get_commit_date(repo, sha):
+         return 'unstable-' + date
  
-   postPatch = ''
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
-index 416ae6ff92c9..46076bca68c3 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
-@@ -3,32 +3,21 @@
- , libjpeg, openssl, libopus, ffmpeg, alsa-lib, libpulseaudio, protobuf
- , xorg, libXtst, libXcomposite, libXdamage, libXext, libXrender, libXrandr
- , glib, abseil-cpp, pcre, util-linuxMinimal, libselinux, libsepol, pipewire
-+, libXi
- }:
  
- stdenv.mkDerivation {
-   pname = "tg_owt";
--  version = "unstable-2021-06-17";
-+  version = "unstable-2021-06-27";
- 
-   src = fetchFromGitHub {
-     owner = "desktop-app";
-     repo = "tg_owt";
--    rev = "f03ef05abf665437649a4f71886db1343590e862";
--    sha256 = "0s6ajw52b95lcq4mn6lv8gj6lhv62bvwjh43w7az2k5pbm14v7vv";
-+    rev = "91d836dc84a16584c6ac52b36c04c0de504d9c34";
-+    sha256 = "1ir4svv5mijpzr0rmx65088iikck83vhcdqrpf9dnk6yp4j9v4v2";
-     fetchSubmodules = true;
-   };
- 
--  patches = [
--    # Our libXtst seems broken:
--    # /nix/store/rd3swxwmzjgjvwhz8svyc8ghc0brq293-libXtst-1.2.3/include/X11/extensions/XTest.h:32:10: fatal error: X11/extensions/XInput.h: No such file or directory
--    (fetchpatch {
--      # Copy updated source files.
--      url = "https://github.com/desktop-app/tg_owt/commit/2c0fbe4d3d1c33d0cc9ff7c112b4db1963bea535.patch";
--      sha256 = "0apd6hfv3a1s3qy10kjwk4z8bg835cpk0ql9qxjnxf4gq183bhif";
--      revert = true;
--      includes = [ "src/modules/desktop_capture/linux/shared_x_display.cc" ];
--    })
--  ];
--
-   outputs = [ "out" "dev" ];
- 
-   nativeBuildInputs = [ pkg-config cmake ninja yasm ];
-@@ -37,6 +26,7 @@ stdenv.mkDerivation {
-     libjpeg openssl libopus ffmpeg alsa-lib libpulseaudio protobuf
-     xorg.libX11 libXtst libXcomposite libXdamage libXext libXrender libXrandr
-     glib abseil-cpp pcre util-linuxMinimal libselinux libsepol pipewire
-+    libXi
-   ];
- 
-   cmakeFlags = [
++def nix_prefetch_git(url, rev):
++    """Prefetches the requested Git revision (incl. submodules) of the given repository URL."""
++    print(f'nix-prefetch-git {url} {rev}')
++    out = subprocess.check_output(['nix-prefetch-git', '--quiet', '--url', url, '--rev', rev, '--fetch-submodules'])
++    return json.loads(out)['sha256']
++
++
+ def nix_prefetch_url(url, unpack=False):
+     """Prefetches the content of the given URL."""
+     print(f'nix-prefetch-url {url}')
+@@ -57,11 +64,11 @@ def update_file(relpath, version, sha256, rev=None):
+ if __name__ == "__main__":
+     tdesktop_tag = github_api_request('repos/telegramdesktop/tdesktop/releases/latest')['tag_name']
+     tdesktop_version = tdesktop_tag.lstrip('v')
+-    tdesktop_hash = nix_prefetch_url(f'https://github.com/telegramdesktop/tdesktop/releases/download/{tdesktop_tag}/tdesktop-{tdesktop_version}-full.tar.gz')
++    tdesktop_hash = nix_prefetch_git('https://github.com/telegramdesktop/tdesktop.git', tdesktop_tag)
+     update_file('default.nix', tdesktop_version, tdesktop_hash)
+     tg_owt_ref = github_api_request('repos/desktop-app/tg_owt/commits/master')['sha']
+     tg_owt_version = get_commit_date('desktop-app/tg_owt', tg_owt_ref)
+-    tg_owt_hash = 'TODO'
++    tg_owt_hash = nix_prefetch_git('https://github.com/desktop-app/tg_owt.git', tg_owt_ref)
+     update_file('tg_owt.nix', tg_owt_version, tg_owt_hash, tg_owt_ref)
+     tg_owt_ref = github_api_request('repos/desktop-app/tg_owt/commits/master')['sha']
+     libtgvoip_ref = github_api_request(f'repos/telegramdesktop/tdesktop/contents/Telegram/ThirdParty/libtgvoip?ref={tdesktop_tag}')['sha']
