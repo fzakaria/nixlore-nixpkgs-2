@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 103: ansible-2.8.14: 2 advisories [5.5]
-Date: Sun, 27 Jun 2021 16:29:13 +0000
-Message-ID: <128334@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 103: ansible-2.9.12: 2 advisories [5.5]
+Date: Sun, 27 Jun 2021 16:29:14 +0000
+Message-ID: <128335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128335
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Cc @joamaki
 Cc @mweinelt
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128334
+GitHub: https://github.com/NixOS/nixpkgs/issues/128335
