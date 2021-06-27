@@ -1,19 +1,19 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] libgcrypt: 1.8.6 -> 1.8.8
-Date: Sun, 27 Jun 2021 19:04:40 +0000
-Message-ID: <128450.c869210468@nixpkgs.nixlore.dev>
-In-Reply-To: <128450@nixpkgs.nixlore.dev>
-References: <128450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashrom: Install udev-rules file
+Date: Sun, 27 Jun 2021 19:12:46 +0000
+Message-ID: <128205.r693445670@nixpkgs.nixlore.dev>
+In-Reply-To: <128205@nixpkgs.nixlore.dev>
+References: <128205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128450#issuecomment-869210468
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128205#pullrequestreview-693445670
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well.. you should probably go tell debian and ubuntu that they're doing something inadvisable then.
+Approved.
 
-Some people use Nix because they don't like/agree with that 😅
+LGTM; compared with both rtl-sdr and dmrconfig module and package
 
-I don't know that there's a set policy, but I think when a release is available, we've generally preferred using that over pulling in patches? At least that's the impression I got.
+Reviewed-by: hax404 <hax404@users.noreply.github.com>
