@@ -1,36 +1,37 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] libgcrypt: 1.8.6 -> 1.8.8
-Date: Sun, 27 Jun 2021 17:54:45 +0000
-Message-ID: <128450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libgcrypt: 1.8.6 -> 1.8.7
+Date: Sun, 27 Jun 2021 17:54:46 +0000
+Message-ID: <128450.patch.6e291c8c4dee@nixpkgs.nixlore.dev>
+In-Reply-To: <128450@nixpkgs.nixlore.dev>
+References: <128450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128450/commits/6e291c8c4deeb47de211d2253a2c24091681bc37
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #128389
-
-1.8.7 -> 1.8.8 isn't a cherrypick as it was never in.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 081584d41cdb84e7374fd4c6bc60697d8931345c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128450
-base-commit: 9ae1d98b76a730954eaa867d464db0ec8c4edaef
+ pkgs/development/libraries/libgcrypt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
+index d49fa37325aa..2290d2fa07dc 100644
+--- a/pkgs/development/libraries/libgcrypt/default.nix
++++ b/pkgs/development/libraries/libgcrypt/default.nix
+@@ -6,11 +6,11 @@ assert enableCapabilities -> stdenv.isLinux;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgcrypt";
+-  version = "1.8.6";
++  version = "1.8.7";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/libgcrypt/${pname}-${version}.tar.bz2";
+-    sha256 = "0xdrsxgqw5v7szshjdgdv60rgpvzzaqic32ahqrzr6bvc402gfhc";
++    sha256 = "0j27jxhjay78by940d64778nxwbysxynv5mq6iq1nmlrh810zdq3";
+   };
+ 
+   outputs = [ "out" "dev" "info" ];
