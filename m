@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: support synology_dsm component
-Date: Sun, 27 Jun 2021 12:07:59 +0000
-Message-ID: <128296.r693409761@nixpkgs.nixlore.dev>
-In-Reply-To: <128296@nixpkgs.nixlore.dev>
-References: <128296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-tui: 0.23.0 -> 0.24.0
+Date: Sun, 27 Jun 2021 12:08:19 +0000
+Message-ID: <128299.merged.1624795699@nixpkgs.nixlore.dev>
+In-Reply-To: <128299@nixpkgs.nixlore.dev>
+References: <128299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128296#pullrequestreview-693409761
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128299
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Merged into master as 6234ff1caeb2198f1d2ae806d1ef4aa3e6560735.
