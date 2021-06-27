@@ -1,56 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastd: 21 -> 22
-Date: Sun, 27 Jun 2021 11:33:29 +0000
-Message-ID: <128301.patch.1aa91b6b840f@nixpkgs.nixlore.dev>
-In-Reply-To: <128301@nixpkgs.nixlore.dev>
-References: <128301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.veikk-linux-driver: mark broken for kernels older than 4.19
+Date: Sun, 27 Jun 2021 11:34:38 +0000
+Message-ID: <128302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128301/commits/1aa91b6b840f0d3abb5be900d24a2984905db427
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128302
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://fastd.readthedocs.io/en/latest/releases/v22.html
----
- pkgs/tools/networking/fastd/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://hydra.nixos.org/eval/1681910?filter=veikk-linux-driver&compare=1681881&full=#tabs-still-fail
 
-diff --git a/pkgs/tools/networking/fastd/default.nix b/pkgs/tools/networking/fastd/default.nix
-index 493112b93ac0..8d1594b8187d 100644
---- a/pkgs/tools/networking/fastd/default.nix
-+++ b/pkgs/tools/networking/fastd/default.nix
-@@ -5,6 +5,7 @@
- , meson
- , ninja
- , pkg-config
-+, libmnl
- , libuecc
- , libsodium
- , libcap
-@@ -14,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fastd";
--  version = "21";
-+  version = "22";
- 
-   src = fetchFromGitHub {
-     owner  = "Neoraider";
-     repo = "fastd";
-     rev = "v${version}";
--    sha256 = "1p4k50dk8byrghbr0fwmgwps8df6rlkgcd603r14i71m5g27z5gw";
-+    sha256 = "0qni32j7d3za9f87m68wq8zgalvfxdrx1zxi6l4x7vvmpcw5nhpq";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,6 +37,8 @@ stdenv.mkDerivation rec {
-     libsodium
-     libuecc
-     openssl
-+  ] ++ lib.optionals (stdenv.isLinux) [
-+    libmnl
-   ];
- 
-   # some options are only available on x86
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128302
+base-commit: 4ba70da807359ed01d662763a96c7b442762e5ef
