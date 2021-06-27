@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] [21.05] Staging next
-Date: Sun, 27 Jun 2021 07:02:34 +0000
-Message-ID: <128074.c869113333@nixpkgs.nixlore.dev>
-In-Reply-To: <128074@nixpkgs.nixlore.dev>
-References: <128074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Godot 4.0 Package
+Date: Sun, 27 Jun 2021 07:02:52 +0000
+Message-ID: <128279.rc659274404@nixpkgs.nixlore.dev>
+In-Reply-To: <128279.patch.ee97051a4dc3@nixpkgs.nixlore.dev>
+References: <128279@nixpkgs.nixlore.dev> <128279.patch.ee97051a4dc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128074#issuecomment-869113333
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128279#discussion_r659274404
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Sphinx build [regressed](https://hydra.nixos.org/build/146353092) on aarch64-linux, most likely due to the imagemagick updates.  I reproduced the problem on the community machine.  Many packages use it to build docs...
+> diff --git a/pkgs/development/tools/godot4/default.nix b/pkgs/development/tools/godot4/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  options = {
+> +    touch = libXi != null;
+> +    pulseaudio = false;
+> +    udev = withUdev;
+> +  };
+> +in stdenv.mkDerivation rec {
+> +  pname = "godot4";
+> +  version = "4.0-dev";
+
+I think the convention is 'unstable-<date>' for the version.
