@@ -1,28 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-move-transition: 2.3.0 -> 2.4.3
-Date: Sun, 27 Jun 2021 15:40:24 +0000
-Message-ID: <128270.rc659339687@nixpkgs.nixlore.dev>
-In-Reply-To: <128270.patch.8049e17bcffe@nixpkgs.nixlore.dev>
-References: <128270@nixpkgs.nixlore.dev> <128270.patch.8049e17bcffe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre-web: 0.6.11 -> 0.6.12
+Date: Sun, 27 Jun 2021 15:41:22 +0000
+Message-ID: <128265.rc659339848@nixpkgs.nixlore.dev>
+In-Reply-To: <128265.patch.fb81b076729e@nixpkgs.nixlore.dev>
+References: <128265@nixpkgs.nixlore.dev> <128265.patch.fb81b076729e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128270#discussion_r659339687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128265#discussion_r659339848
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/0001-Use-FindLibobs.cmake.patch b/pkgs/applications/video/obs-studio/0001-Use-FindLibobs.cmake.patch
-> @@ -1,13 +1,22 @@
+> diff --git a/pkgs/development/python-modules/pypdf3/default.nix b/pkgs/development/python-modules/pypdf3/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +From: Tristan Gosselin-Hane <starcraft66@gmail.com>
-> +Date: Sat, 26 Jun 2021 22:26:02 -0400
-> +Subject: [PATCH] Use FindLibobs.cmake
+> +  meta = with lib; {
+> +    description = "A Pure-Python library built as a PDF toolkit";
+> +    homepage = "https://github.com/sfneal/PyPDF3";
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ ambroisie ];
+> +  };
 > +
-> +---
-> + CMakeLists.txt | 19 ++++++++++++++++++-
-> + 1 file changed, 18 insertions(+), 1 deletion(-)
-> +
+> +}
 
 ```suggestion
+  };
+}
 ```
