@@ -1,17 +1,19 @@
-From: "frenck" <frenck@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wled: 0.6.0 -> 0.7.1
-Date: Sun, 27 Jun 2021 13:10:17 +0000
-Message-ID: <127796.c869159289@nixpkgs.nixlore.dev>
-In-Reply-To: <127796@nixpkgs.nixlore.dev>
-References: <127796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] dovecot: add patches for CVE-2021-29157 & CVE-2021-33515
+Date: Sun, 27 Jun 2021 13:32:14 +0000
+Message-ID: <127943.r693417673@nixpkgs.nixlore.dev>
+In-Reply-To: <127943@nixpkgs.nixlore.dev>
+References: <127943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127796#issuecomment-869159289
-X-GitHub-Login: frenck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127943#pullrequestreview-693417673
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the upstream author of this package, I want to record for future reference, that I do not support the way this project uses my packages.
+Approved.
 
-Thank you.
+Whew, what a mess. I quickly skimmed the upstream commits vs your cobbled together patch and ran the dovecot NixOS. More due diligence would be very expensive, so let's stop here and go for a merge. I don't expect any breakage honestly.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
