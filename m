@@ -1,30 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/home-assistant: silly comment change
-Date: Sun, 27 Jun 2021 17:32:34 +0000
-Message-ID: <128447.patch.425bd5aa540d@nixpkgs.nixlore.dev>
-In-Reply-To: <128447@nixpkgs.nixlore.dev>
-References: <128447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] tonelib-jam: init at 4.6.6 && tonelib-zoom: init at 4.3.1
+Date: Sun, 27 Jun 2021 17:32:35 +0000
+Message-ID: <128164.c869199197@nixpkgs.nixlore.dev>
+In-Reply-To: <128164@nixpkgs.nixlore.dev>
+References: <128164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128447/commits/425bd5aa540d52211562d01ca6dda2e06ef23907
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128164#issuecomment-869199197
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/home-assistant.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Well, I seem to have done everything right.
 
-diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index d68d7b05c173..cc4770dc4803 100644
---- a/nixos/modules/services/misc/home-assistant.nix
-+++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -64,6 +64,7 @@ let
- 
- in {
-   meta.maintainers = teams.home-assistant.members;
-+  # We are the maintainers, does ofBorg request our review for module changes?
- 
-   options.services.home-assistant = {
-     # Running home-assistant on NixOS is considered an installation method that is unsupported by the upstream project.
+You didn't squash the commits together.
