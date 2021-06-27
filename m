@@ -1,27 +1,15 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exfatprogs: init at 1.1.2
-Date: Sun, 27 Jun 2021 16:19:04 +0000
-Message-ID: <128314.rc659344603@nixpkgs.nixlore.dev>
-In-Reply-To: <128314.rc659342746@nixpkgs.nixlore.dev>
-References: <128314@nixpkgs.nixlore.dev> <128314.rc659342746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre-web: 0.6.11 -> 0.6.12
+Date: Sun, 27 Jun 2021 16:19:21 +0000
+Message-ID: <128265.merged.1624810761@nixpkgs.nixlore.dev>
+In-Reply-To: <128265@nixpkgs.nixlore.dev>
+References: <128265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128314#discussion_r659344603
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128265
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/exfatprogs/default.nix b/pkgs/tools/filesystems/exfatprogs/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  nativeBuildInputs = [ pkg-config autoconf automake libtool file ];
-> +
-> +  preConfigure = "./autogen.sh";
-> +
-> +  meta = with lib; {
-> +    description = "exFAT filesystem userspace utilities";
-> +    homepage    = "https://github.com/exfatprogs/exfatprogs";
-> +    license     = licenses.gpl2;
-
-gpl2Plus, fixed
+Merged into master as 54fb6ba935773b246538b80953b8dcc6e51c68fb.
