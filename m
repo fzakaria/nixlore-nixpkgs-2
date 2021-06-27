@@ -1,22 +1,15 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.poppler-qt5: reduce the amount of patching done to `pyproject.toml`
-Date: Sun, 27 Jun 2021 09:50:58 +0000
-Message-ID: <128293.c869134557@nixpkgs.nixlore.dev>
-In-Reply-To: <128293@nixpkgs.nixlore.dev>
-References: <128293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.gi-wnck: broken -> unbroken
+Date: Sun, 27 Jun 2021 09:53:57 +0000
+Message-ID: <128288.c869134945@nixpkgs.nixlore.dev>
+In-Reply-To: <128288@nixpkgs.nixlore.dev>
+References: <128288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128293#issuecomment-869134557
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128288#issuecomment-869134945
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128293` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- frescobaldi
-- krop
-- python38Packages.poppler-qt5
-- python39Packages.poppler-qt5
+Cherry-picked as fd6e91c0c70. Thanks!
