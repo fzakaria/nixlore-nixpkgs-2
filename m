@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-21.05] firefox, firefox-bin: 89.0 -> 89.0.1 [Moderate security fix]
-Date: Sun, 27 Jun 2021 08:20:29 +0000
-Message-ID: <127383.merged.1624782029@nixpkgs.nixlore.dev>
-In-Reply-To: <127383@nixpkgs.nixlore.dev>
-References: <127383@nixpkgs.nixlore.dev>
+Subject: Re: sway: regular segfaults
+Date: Sun, 27 Jun 2021 09:52:26 +0000
+Message-ID: <127413.c869134761@nixpkgs.nixlore.dev>
+In-Reply-To: <127413@nixpkgs.nixlore.dev>
+References: <127413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127383
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127413#issuecomment-869134761
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as a58ab1cef09f361b11469e5f55cb4197855a0a29.
+> if you're using amdgpu then #126771 might potentially be related (I have no recent enough AMD GPU so I have no idea what happens but after reading a notification it occurred to me that this could be related)
+
+Nope, I'm using an Intel GPU.
+
+I did a system update today and now I'm using latest wlroots with sway 1.6.1 (and also a newer Kernel and `libdrm` version), so let's see how this goes :) 
+
+If I don't have this problem for let's say 10 days, I'll consider it fixed.
