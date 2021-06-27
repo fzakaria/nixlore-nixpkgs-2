@@ -1,15 +1,24 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: wget-1.21.1: 1 advisory [6.1]
+Subject: Vulnerability roundup 103: wordpress-5.6.4: 3 advisories [8.8]
 Date: Sun, 27 Jun 2021 16:47:38 +0000
-Message-ID: <128433.c869192632@nixpkgs.nixlore.dev>
-In-Reply-To: <128433@nixpkgs.nixlore.dev>
-References: <128433@nixpkgs.nixlore.dev>
+Message-ID: <128434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128433#issuecomment-869192632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128434
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #124682
+[search](https://search.nix.gsc.io/?q=wordpress&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=wordpress+in%3Apath&type=Code)
+
+* [ ] [CVE-2018-19296](https://nvd.nist.gov/vuln/detail/CVE-2018-19296) CVSSv3=8.8 (nixos-20.09)
+* [ ] [CVE-2021-29447](https://nvd.nist.gov/vuln/detail/CVE-2021-29447) CVSSv3=6.5 (nixos-20.09)
+* [ ] [CVE-2021-29450](https://nvd.nist.gov/vuln/detail/CVE-2021-29450) CVSSv3=4.3 (nixos-20.09)
+
+Scanned versions: nixos-20.09: 86d3781c390.
+
+Cc @basvandijk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128434
