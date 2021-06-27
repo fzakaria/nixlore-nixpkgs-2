@@ -1,54 +1,119 @@
-From: "notusknot" <notusknot@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.neorg: init at 2021-06-26
-Date: Sun, 27 Jun 2021 05:24:28 +0000
-Message-ID: <128275.patch.8ca4f6c8520f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.neorg: init at 2021-06-26
+Date: Sun, 27 Jun 2021 05:51:18 +0000
+Message-ID: <128275.c869106193@nixpkgs.nixlore.dev>
 In-Reply-To: <128275@nixpkgs.nixlore.dev>
 References: <128275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128275/commits/8ca4f6c8520f1c1025c94bc27571b76c38151398
-X-GitHub-Login: notusknot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128275#issuecomment-869106193
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+Result of `nixpkgs-review pr 128275` at 8ca4f6c8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index d17f9d3c13ee..a004c77af45f 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3142,6 +3142,18 @@ final: prev:
-     meta.homepage = "https://github.com/Shougo/neomru.vim/";
-   };
- 
-+  neorg = buildVimPluginFrom2Nix {
-+    pname = "neorg";
-+    version = "2021-06-26";
-+    src = fetchFromGitHub {
-+      owner = "vhyrro";
-+      repo = "neorg";
-+      rev = "950ed23a61ba0b4bb455033f191f15b9b8170fd6";
-+      sha256 = "0c8zqkyjlkbz109k3321ys7jjggwk9w13p72907k64ypfmr70p30";
-+    };
-+    meta.homepage = "https://github.com/vhyrro/neorg/";
-+  };
-+
-   neosnippet-snippets = buildVimPluginFrom2Nix {
-     pname = "neosnippet-snippets";
-     version = "2021-05-05";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 846d41f4182d..22adf1de606a 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -727,6 +727,7 @@ urbit/hoon.vim
- Valloric/MatchTagAlways
- Valodim/deoplete-notmuch
- vhda/verilog_systemverilog.vim
-+vhyrro/neorg@main
- vigoux/LanguageTool.nvim
- vim-airline/vim-airline
- vim-airline/vim-airline-themes
+  2 packages built successfully:
+
+- spacevim
+- vimPlugins.vim-clap
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+--------
+
+Result of `nixpkgs-review pr 128275` at 8ca4f6c8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  47 packages built successfully:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.LeaderF
+- vimPlugins.chadtree
+- vimPlugins.coc-fzf
+- vimPlugins.coc-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.denite-nvim
+- vimPlugins.deol-nvim
+- vimPlugins.deoplete-fish
+- vimPlugins.deoplete-khard
+- vimPlugins.deoplete-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gruvbox-flat-nvim
+- vimPlugins.hop-nvim
+- vimPlugins.lf-vim
+- vimPlugins.lightspeed-nvim
+- vimPlugins.lsp_extensions-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.luasnip
+- vimPlugins.neoformat
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.nvcode-color-schemes-vim
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-base16
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-toggleterm-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.sideways-vim
+- vimPlugins.snap
+- vimPlugins.tagbar
+- vimPlugins.taskwiki
+- vimPlugins.trouble-nvim
+- vimPlugins.vim-clap
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-go
+- vimPlugins.vim-snippets
+- vimPlugins.vim-ultest
+- vimPlugins.vimspector
+- vimPlugins.vimtex
+- vimPlugins.which-key-nvim
+- vimPlugins.zig-vim
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
