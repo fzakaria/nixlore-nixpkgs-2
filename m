@@ -1,21 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway: regular segfaults
-Date: Sun, 27 Jun 2021 09:52:26 +0000
-Message-ID: <127413.c869134761@nixpkgs.nixlore.dev>
-In-Reply-To: <127413@nixpkgs.nixlore.dev>
-References: <127413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-20.09] connman: 1.39 -> 1.40
+Date: Sun, 27 Jun 2021 13:37:42 +0000
+Message-ID: <127421.r693418140@nixpkgs.nixlore.dev>
+In-Reply-To: <127421@nixpkgs.nixlore.dev>
+References: <127421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127413#issuecomment-869134761
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127421#pullrequestreview-693418140
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if you're using amdgpu then #126771 might potentially be related (I have no recent enough AMD GPU so I have no idea what happens but after reading a notification it occurred to me that this could be related)
+Approved.
 
-Nope, I'm using an Intel GPU.
+Only bugfixes according to the release notes, so bumping the package should be fine.
 
-I did a system update today and now I'm using latest wlroots with sway 1.6.1 (and also a newer Kernel and `libdrm` version), so let's see how this goes :) 
-
-If I don't have this problem for let's say 10 days, I'll consider it fixed.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
