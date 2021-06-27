@@ -1,22 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 103: zettlr-1.7.5: 1 advisory [6.1]
-Date: Sun, 27 Jun 2021 16:47:42 +0000
-Message-ID: <128438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fancy-motd: unstable-2021-05-26 -> unstable-2021-06-27
+Date: Sun, 27 Jun 2021 16:49:02 +0000
+Message-ID: <128309.merged.1624812542@nixpkgs.nixlore.dev>
+In-Reply-To: <128309@nixpkgs.nixlore.dev>
+References: <128309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128438
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128309
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=zettlr&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=zettlr+in%3Apath&type=Code)
-
-* [ ] [CVE-2021-20727](https://nvd.nist.gov/vuln/detail/CVE-2021-20727) CVSSv3=6.1 (nixos-20.09)
-
-Scanned versions: nixos-20.09: 86d3781c390.
-
-Cc @tfmoraes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/128438
+Merged into master as 887c37ead268180f7aed0fd9509e6af057b8355b.
