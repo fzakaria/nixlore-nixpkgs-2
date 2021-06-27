@@ -1,15 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] just: 0.9.5 -> 0.9.6
-Date: Sun, 27 Jun 2021 08:51:12 +0000
-Message-ID: <128248.merged.1624783872@nixpkgs.nixlore.dev>
-In-Reply-To: <128248@nixpkgs.nixlore.dev>
-References: <128248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: 0.1.21 -> weekly.2021.25
+Date: Sun, 27 Jun 2021 08:57:31 +0000
+Message-ID: <128197.c869126887@nixpkgs.nixlore.dev>
+In-Reply-To: <128197@nixpkgs.nixlore.dev>
+References: <128197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128248
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128197#issuecomment-869126887
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b385d52786f4b6ffab85c6044ac7ba45068d0e58.
+> I try to build package locally and it gives build error @nagy
+
+Yes I saw that as well. But it is just an error in one of the shipped examples. The build succeeds.
