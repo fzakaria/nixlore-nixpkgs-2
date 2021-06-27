@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] ghostwriter: 2.0.1 -> 2.0.2
-Date: Sun, 27 Jun 2021 11:46:45 +0000
-Message-ID: <128305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostwriter: 2.0.1 -> 2.0.2
+Date: Sun, 27 Jun 2021 11:46:46 +0000
+Message-ID: <128285.c869148287@nixpkgs.nixlore.dev>
+In-Reply-To: <128285@nixpkgs.nixlore.dev>
+References: <128285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128285#issuecomment-869148287
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #128285.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/128305
-base-commit: f77036342e2b690c61c97202bf48f2ce13acc022
+Successfully created backport PR #128305 for `release-21.05`.
