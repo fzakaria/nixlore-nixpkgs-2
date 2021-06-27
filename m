@@ -1,22 +1,22 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 103: spice-0.14.2: 1 advisory [5.3]
-Date: Sun, 27 Jun 2021 16:47:35 +0000
-Message-ID: <128431@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 103: tpm2-tools-4.1.3: 1 advisory [5.9]
+Date: Sun, 27 Jun 2021 16:47:36 +0000
+Message-ID: <128432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128432
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=spice&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=spice+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=tpm2-tools&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=tpm2-tools+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-20201](https://nvd.nist.gov/vuln/detail/CVE-2021-20201) CVSSv3=5.3 (nixos-20.09, nixos-21.05)
+* [ ] [CVE-2021-3565](https://nvd.nist.gov/vuln/detail/CVE-2021-3565) CVSSv3=5.9 (nixos-20.09)
 
-Scanned versions: nixos-20.09: 86d3781c390; nixos-21.05: 0b8b127125e.
+Scanned versions: nixos-20.09: 86d3781c390.
 
-Cc @bluescreen303
+Cc @delroth
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128431
+GitHub: https://github.com/NixOS/nixpkgs/issues/128432
