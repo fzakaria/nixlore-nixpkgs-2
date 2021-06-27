@@ -1,36 +1,15 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libgcrypt: 1.8.7 -> 1.8.8
-Date: Sun, 27 Jun 2021 17:54:47 +0000
-Message-ID: <128450.patch.bb0a3c5335b8@nixpkgs.nixlore.dev>
-In-Reply-To: <128450@nixpkgs.nixlore.dev>
-References: <128450@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 103: bento4-1.6.0-637: 1 advisory [5.5]
+Date: Sun, 27 Jun 2021 17:55:52 +0000
+Message-ID: <128341.c869202382@nixpkgs.nixlore.dev>
+In-Reply-To: <128341@nixpkgs.nixlore.dev>
+References: <128341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128450/commits/bb0a3c5335b8f69ca31bc361e8a4611ee410ce72
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128341#issuecomment-869202382
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgcrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
-index 2290d2fa07dc..a7eca010f6a4 100644
---- a/pkgs/development/libraries/libgcrypt/default.nix
-+++ b/pkgs/development/libraries/libgcrypt/default.nix
-@@ -6,11 +6,11 @@ assert enableCapabilities -> stdenv.isLinux;
- 
- stdenv.mkDerivation rec {
-   pname = "libgcrypt";
--  version = "1.8.7";
-+  version = "1.8.8";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/libgcrypt/${pname}-${version}.tar.bz2";
--    sha256 = "0j27jxhjay78by940d64778nxwbysxynv5mq6iq1nmlrh810zdq3";
-+    sha256 = "sha256-iV3iu5gd0Sfwgh0c4T+t99dg+fp3N2SLFfLB/hPMWvU=";
-   };
- 
-   outputs = [ "out" "dev" "info" ];
+looks like there is .378 now, i will prepare a PR
