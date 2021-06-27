@@ -1,17 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rajivr" <rajivr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.0.11-14 -> 7.1.0-0
-Date: Sun, 27 Jun 2021 08:33:14 +0000
-Message-ID: <126768.c869123376@nixpkgs.nixlore.dev>
-In-Reply-To: <126768@nixpkgs.nixlore.dev>
-References: <126768@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling SD card image for Rasperry Pi (armv6l) on `nixos-unstable` branch fails
+Date: Sun, 27 Jun 2021 11:54:16 +0000
+Message-ID: <126755.c869149243@nixpkgs.nixlore.dev>
+In-Reply-To: <126755@nixpkgs.nixlore.dev>
+References: <126755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126768#issuecomment-869123376
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126755#issuecomment-869149243
+X-GitHub-Login: rajivr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> unless they include a significant security fix
+Thanks @samueldr.
 
-There's no easy way to find out whether they do, so we view every update as security critical.
+Based on @cleverca22 suggestion (Thanks for the suggestion!), I was able to get this to work, with the following overlay to `nixpkgs`.
+
+```
+overlays = [
+  (final: super: {
+    makeModulesClosure = x:
+      super.makeModulesClosure (x // { allowMissing = true; });
+  })
+];
+```
