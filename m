@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.forecast-solar: init at 1.3.1
-Date: Sun, 27 Jun 2021 14:45:40 +0000
-Message-ID: <128310.c869175165@nixpkgs.nixlore.dev>
-In-Reply-To: <128310@nixpkgs.nixlore.dev>
-References: <128310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-generic-builder: support badPlatforms
+Date: Sun, 27 Jun 2021 14:45:42 +0000
+Message-ID: <128318.c869175175@nixpkgs.nixlore.dev>
+In-Reply-To: <128318@nixpkgs.nixlore.dev>
+References: <128318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128310#issuecomment-869175165
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128318#issuecomment-869175175
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Waiting for next release
-
-No need to wait. The new dependency will automatically be picked up upon updating Home Assistant.
+You might want to fix the commit title like I fixed the PR title.
