@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 103: arangodb-3.4.8: 1 advisory [6.1]
-Date: Sun, 27 Jun 2021 16:29:15 +0000
-Message-ID: <128337@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 103: arangodb-3.5.1: 1 advisory [6.1]
+Date: Sun, 27 Jun 2021 16:29:16 +0000
+Message-ID: <128338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128338
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Scanned versions: nixos-20.09: 86d3781c390; nixos-21.05: 0b8b127125e; nixos-unst
 Cc @flosse
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128337
+GitHub: https://github.com/NixOS/nixpkgs/issues/128338
