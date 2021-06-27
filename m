@@ -1,23 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "pkern" <pkern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
-Date: Sun, 27 Jun 2021 15:35:08 +0000
-Message-ID: <127736.c869182383@nixpkgs.nixlore.dev>
-In-Reply-To: <127736@nixpkgs.nixlore.dev>
-References: <127736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/prometheus: Fix match groups
+Date: Sun, 27 Jun 2021 15:59:26 +0000
+Message-ID: <127889.c869185960@nixpkgs.nixlore.dev>
+In-Reply-To: <127889@nixpkgs.nixlore.dev>
+References: <127889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#issuecomment-869182383
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127889#issuecomment-869185960
+X-GitHub-Login: pkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The astute observer will have remarked upon missing double quotes in the previous suggestion.
+Kudos to attempting to fix it this way and thanks a lot for pointing out the issue in the first place - and apologies for the work necessary to deal with it. I will admit that this PR actually fixed a bug in my configuration as well (`${1}` being wrongly expanded). I tested your change and it does what it says on the tin. There doesn't seem to be much prior art beyond one instance where `environmentVariables` is actually a map. I guess I'd also not necessarily have expected the variables to be prefixed with `$`.
 
-Here is the next error
-```
-         export NIX_CFLAGS_COMPILE${role_post}+=" -isystem $1/include"
-                 ^~~~~~~~~~~~~~~~~~
-/nix/store/sl1hh8zcx496w0kf39mwdla63lp65zwm-bootstrap-stage0-clang-wrapper-7.1.0/nix-support/setup-hook:143: fatal: Invalid variable name 'NIX_CFLAGS_COMPILE+= -isystem /nix/store/s423q4a78w84dh9f0m4xsd2aq8pyhdl0-python3-minimal-3.8.9/include'
-  source $stdenv/setup
-```
+As it looks like there was a recent effort to add token file support to all service discovery methods on the Prometheus side, a rollback of my change might actually be cleaner. That was still missing from 20.09, but 21.05 has a recent enough version (>2.25). So passwords and bearer tokens are solved by `password_file` and `bearer_token_file` respectively.
+
+(I'm not a maintainer though.)
