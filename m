@@ -1,15 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: hdf5-1.12.0: 4 advisories [5.5]
-Date: Sun, 27 Jun 2021 16:36:37 +0000
-Message-ID: <128375.c869191011@nixpkgs.nixlore.dev>
-In-Reply-To: <128375@nixpkgs.nixlore.dev>
-References: <128375@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 103: helm-3.3.4: 1 advisory [8.6]
+Date: Sun, 27 Jun 2021 16:36:38 +0000
+Message-ID: <128376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128375#issuecomment-869191011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128376
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #124640
+[search](https://search.nix.gsc.io/?q=helm&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=helm+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-32690](https://nvd.nist.gov/vuln/detail/CVE-2021-32690) CVSSv3=8.6 (nixos-20.09)
+
+Scanned versions: nixos-20.09: 86d3781c390.
+
+Cc @Chili-Man
+Cc @Frostman
+Cc @edude03
+Cc @kalbasit
+Cc @rlupton20
+Cc @saschagrunert
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128376
