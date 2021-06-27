@@ -1,11 +1,11 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chroma: 0.9.1 -> 0.9.2
+Subject: [PATCH 0/2] python3Packages.poppler-qt5: reduce the amount of patching done to `pyproject.toml`
 Date: Sun, 27 Jun 2021 09:49:14 +0000
-Message-ID: <128292@nixpkgs.nixlore.dev>
+Message-ID: <128293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128292
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128293
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -26,8 +26,8 @@ Content-Transfer-Encoding: 8bit
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128292
+GitHub: https://github.com/NixOS/nixpkgs/pull/128293
 base-commit: c2d88c93acb7f4e3c36841427dc5ed2a94abdb37
