@@ -1,19 +1,35 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "kittywitch" <kittywitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] go_1_16: 1.16.2 -> 1.16.5
-Date: Sun, 27 Jun 2021 21:20:13 +0000
-Message-ID: <128442.r693453972@nixpkgs.nixlore.dev>
-In-Reply-To: <128442@nixpkgs.nixlore.dev>
-References: <128442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fvwm: gestures -> enableGestures as of #118256
+Date: Sun, 27 Jun 2021 21:26:53 +0000
+Message-ID: <128461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128442#pullrequestreview-693453972
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128461
+X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-lgtm
+Fixes #125620. In #118256, the package argument was changed from `gestures` to `enableGestures`. Using the fvwm module causes a build error as shown in the issue linked.
 
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128461
+base-commit: 7f4a7acc0e22d28a2f5c45e5f36b2b7b0ecee792
