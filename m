@@ -1,91 +1,82 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] glsurf: use ocamlPackages_4_05
-Date: Sun, 27 Jun 2021 22:33:32 +0000
-Message-ID: <128467.patch.ba01fb866ab5@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] ocamlPackages.camlimages_4_1_2: remove at 4.1.2
+Date: Sun, 27 Jun 2021 22:33:33 +0000
+Message-ID: <128467.patch.17dc76ca7c28@nixpkgs.nixlore.dev>
 In-Reply-To: <128467@nixpkgs.nixlore.dev>
 References: <128467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128467/commits/ba01fb866ab52147f62eb68ffab89f73e32b5232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128467/commits/17dc76ca7c280e6ec46e5fd27ba059ed269bc6cd
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to somewhat newer OCaml, so we can hopefully retire older sets in
-the future.
+This was only used for glsurf which no longer needs it.
 ---
- .../science/math/glsurf/default.nix           | 32 +++++++++++++++----
- pkgs/top-level/all-packages.nix               |  3 +-
- 2 files changed, 27 insertions(+), 8 deletions(-)
+ .../ocaml-modules/camlimages/4.1.2.nix        | 37 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  7 ----
+ 2 files changed, 44 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/camlimages/4.1.2.nix
 
-diff --git a/pkgs/applications/science/math/glsurf/default.nix b/pkgs/applications/science/math/glsurf/default.nix
-index 208bb95f930e..58b2a617bd63 100644
---- a/pkgs/applications/science/math/glsurf/default.nix
-+++ b/pkgs/applications/science/math/glsurf/default.nix
-@@ -1,7 +1,12 @@
--{ lib, stdenv, fetchurl, ocamlPackages, libGLU, libGL, freeglut, giflib
--, libmysqlclient, mpfr, gmp, libtiff, libjpeg, libpng
-+{ lib, stdenv, fetchurl, ocamlPackages, makeWrapper
-+, libGLU, libGL, freeglut, mpfr, gmp
-+, pkgsHostTarget
- }:
+diff --git a/pkgs/development/ocaml-modules/camlimages/4.1.2.nix b/pkgs/development/ocaml-modules/camlimages/4.1.2.nix
+deleted file mode 100644
+index dba303afdf24..000000000000
+--- a/pkgs/development/ocaml-modules/camlimages/4.1.2.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib, stdenv, fetchFromGitLab, fetchpatch, omake, ocaml, findlib
+-, graphicsmagick, ghostscript
+-, freetype, giflib, libjpeg, libpng, libtiff, libXpm
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "camlimages";
+-  version = "4.1.2";
+-
+-  src = fetchFromGitLab {
+-    owner = "camlspotter";
+-    repo = "camlimages";
+-    rev = "98661d507e12ce91a51295a50f244cb8265b4439"; # no tag
+-    sha256 = "0kpxj8wm2m17wjq217jzjpfgv1d7sp4w1yd1gi8ipn5rj4sid2j8";
+-  };
+-
+-  buildInputs = [ ocaml omake findlib graphicsmagick ghostscript ];
+-  propagatedBuildInputs = [ libtiff libjpeg libpng giflib freetype libXpm ];
+-
+-  createFindlibDestdir = true;
+-
+-  buildPhase = ''
+-    omake
+-  '';
+-
+-  installPhase = ''
+-    omake install
+-  '';
+-
+-  meta = with lib; {
+-    branch = "4.1";
+-    homepage = "https://gitlab.com/camlspotter/camlimages";
+-    description = "OCaml image processing library";
+-    license = licenses.lgpl2;
+-    maintainers = [ maintainers.vbgl ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index d30be3da6fa1..6a48ff172b79 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -118,13 +118,6 @@ let
+       then callPackage ../development/ocaml-modules/camomile { }
+       else callPackage ../development/ocaml-modules/camomile/0.8.5.nix { };
  
-+let
-+  inherit (pkgsHostTarget.targetPackages.stdenv) cc;
-+in
-+
- stdenv.mkDerivation {
-   name = "glsurf-3.3.1";
+-    camlimages_4_1_2 =
+-      if lib.versionOlder "4.02" ocaml.version
+-      then null
+-      else callPackage ../development/ocaml-modules/camlimages/4.1.2.nix {
+-      libpng = pkgs.libpng12;
+-    };
+-
+     camlimages_4_2_4 = callPackage ../development/ocaml-modules/camlimages/4.2.4.nix { };
  
-@@ -10,17 +15,32 @@ stdenv.mkDerivation {
-     sha256 = "0w8xxfnw2snflz8wdr2ca9f5g91w5vbyp1hwlx1v7vg83d4bwqs7";
-   };
- 
--  buildInputs = [ freeglut libGLU libGL libmysqlclient mpfr giflib gmp
--    libtiff libjpeg libpng ]
--  ++ (with ocamlPackages; [
--    ocaml findlib ocaml_mysql lablgl camlimages_4_1_2 mlgmpidl
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ] ++ (with ocamlPackages; [
-+    ocaml findlib
-+  ]);
-+
-+  buildInputs = [
-+    freeglut libGL libGLU mpfr gmp
-+  ] ++ (with ocamlPackages; [
-+    camlp4 lablgl camlimages_4_2_4
-   ]);
- 
-+  postPatch = ''
-+    for f in callbacks*/Makefile src/Makefile; do
-+      substituteInPlace "$f" --replace "+camlp4" \
-+        "${ocamlPackages.camlp4}/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib/camlp4"
-+    done
-+  '';
-+
-   installPhase = ''
-     mkdir -p $out/bin $out/share/doc/glsurf
-     cp ./src/glsurf.opt $out/bin/glsurf
-     cp ./doc/doc.pdf $out/share/doc/glsurf
-     cp -r ./examples $out/share/doc/glsurf
-+
-+    wrapProgram "$out/bin/glsurf" --set CC "${cc}/bin/${cc.targetPrefix}cc"
-   '';
- 
-   meta = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3f0836216a73..37007241e7e4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15283,8 +15283,7 @@ in
-   glpk = callPackage ../development/libraries/glpk { };
- 
-   glsurf = callPackage ../applications/science/math/glsurf {
--    libpng = libpng12;
--    ocamlPackages = ocaml-ng.ocamlPackages_4_01_0;
-+    ocamlPackages = ocaml-ng.ocamlPackages_4_05;
-   };
- 
-   glui = callPackage ../development/libraries/glui {};
+     camlimages = callPackage ../development/ocaml-modules/camlimages { };
