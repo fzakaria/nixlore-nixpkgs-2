@@ -1,30 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.mauikit: only supports Qt>=5.15
-Date: Sun, 27 Jun 2021 13:17:43 +0000
-Message-ID: <128311.patch.a9d36bc6feaf@nixpkgs.nixlore.dev>
-In-Reply-To: <128311@nixpkgs.nixlore.dev>
-References: <128311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ombi: 4.0.1345 -> 4.0.1430
+Date: Sun, 27 Jun 2021 13:19:16 +0000
+Message-ID: <128303.c869160476@nixpkgs.nixlore.dev>
+In-Reply-To: <128303@nixpkgs.nixlore.dev>
+References: <128303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128311/commits/a9d36bc6feafed0928703c93fd4cfdd23d27ddcb
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128303#issuecomment-869160476
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mauikit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 128303` at 9ecc9078 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/mauikit/default.nix b/pkgs/development/libraries/mauikit/default.nix
-index 22155a7a52a6..3991ee5551f0 100644
---- a/pkgs/development/libraries/mauikit/default.nix
-+++ b/pkgs/development/libraries/mauikit/default.nix
-@@ -39,6 +39,6 @@ mkDerivation rec {
-     description = "Free and modular front-end framework for developing fast and compelling user experiences";
-     license = licenses.lgpl2Plus;
-     maintainers = with maintainers; [ dotlambda ];
--    broken = versionOlder qtbase.version "5.14.0";
-+    broken = versionOlder qtbase.version "5.15.0";
-   };
- }
+  1 package built successfully:
+
+- ombi
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/ombi/default.nix:34:3:
+```
+   |
+34 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 128303` at 9ecc9078 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- ombi
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/ombi/default.nix:34:3:
+```
+   |
+34 |   installPhase = ''
+   |   ^
+```
