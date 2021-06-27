@@ -1,15 +1,15 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plex-media-player is unable to initialize OpenGL
-Date: Sun, 27 Jun 2021 14:20:26 +0000
-Message-ID: <123173.c869171516@nixpkgs.nixlore.dev>
-In-Reply-To: <123173@nixpkgs.nixlore.dev>
-References: <123173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph-csi: init at 3.3.1
+Date: Sun, 27 Jun 2021 15:16:00 +0000
+Message-ID: <123472.merged.1624806960@nixpkgs.nixlore.dev>
+In-Reply-To: <123472@nixpkgs.nixlore.dev>
+References: <123472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123173#issuecomment-869171516
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123472
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this fixed by https://github.com/NixOS/nixpkgs/pull/126651? It works on my machine, but I haven't gone back to test the version before that PR.
+Merged into master as df7bc169742461f7aa7744bebc4881f5f3b76432.
