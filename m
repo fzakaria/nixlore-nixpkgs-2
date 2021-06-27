@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.mauikit: only supports Qt>=5.15
-Date: Sun, 27 Jun 2021 15:51:46 +0000
-Message-ID: <128311.merged.1624809106@nixpkgs.nixlore.dev>
-In-Reply-To: <128311@nixpkgs.nixlore.dev>
-References: <128311@nixpkgs.nixlore.dev>
+Subject: Re: Home Assistant NixOS test fails
+Date: Sun, 27 Jun 2021 15:53:17 +0000
+Message-ID: <128327.c869185123@nixpkgs.nixlore.dev>
+In-Reply-To: <128327@nixpkgs.nixlore.dev>
+References: <128327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128311
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128327#issuecomment-869185123
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d5e428f5bb9815727984d7b26579da1e6e5acbc.
+They don't mention it in their core requirements.txt though, annoying. They do reference pip though, so why not setuptools? 
+
+https://github.com/home-assistant/core/blob/dev/requirements.txt#L17
+
+Our pip package imports `setuptools` and then continues not using it.
