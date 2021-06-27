@@ -1,61 +1,34 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemrb: vlc is only needed on mac
-Date: Sun, 27 Jun 2021 06:02:09 +0000
-Message-ID: <128276.patch.14ec3c0a82dc@nixpkgs.nixlore.dev>
-In-Reply-To: <128276@nixpkgs.nixlore.dev>
-References: <128276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rpg-cli: 0.4.1 -> 0.5.0
+Date: Sun, 27 Jun 2021 06:25:29 +0000
+Message-ID: <128277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128276/commits/14ec3c0a82dc8e08effa12ae5a56cd63be036b1f
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128277
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/gemrb/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+###### Motivation for this change
+builds and runs for me
 
-diff --git a/pkgs/games/gemrb/default.nix b/pkgs/games/gemrb/default.nix
-index 77c9c7adaf9f..947957bc3af6 100644
---- a/pkgs/games/gemrb/default.nix
-+++ b/pkgs/games/gemrb/default.nix
-@@ -20,6 +20,10 @@ let
-   backend =
-     if (stdenv.isx86_32 || stdenv.isx86_64) then "OpenGL" else "GLES";
- 
-+  withVLC = stdenv.isDarwin;
-+
-+  inherit (lib) optional optionalString;
-+
- in
- stdenv.mkDerivation rec {
-   pname = "gemrb";
-@@ -39,19 +43,23 @@ stdenv.mkDerivation rec {
-     libGL
-     libiconv
-     libpng
--    libvlc
-     libvorbis
-     openal
-     python2
-     zlib
--  ];
-+  ]
-+  ++ optional withVLC libvlc;
- 
-   nativeBuildInputs = [ cmake ];
- 
--  LIBVLC_INCLUDE_PATH = "${lib.getDev libvlc}/include";
--  LIBVLC_LIBRARY_PATH = "${lib.getLib libvlc}/lib";
-+  # libvlc isn't being detected properly as of 0.9.0, so set it
-+  LIBVLC_INCLUDE_PATH = optionalString withVLC "${lib.getDev libvlc}/include";
-+  LIBVLC_LIBRARY_PATH = optionalString withVLC "${lib.getLib libvlc}/lib";
- 
-   cmakeFlags = [
-+    "-DDATA_DIR=${placeholder "out"}/share/gemrb"
-+    "-DEXAMPLE_CONF_DIR=${placeholder "out"}/share/doc/gemrb/examples"
-+    "-DSYSCONF_DIR=/etc"
-     # use the Mesa drivers for video on ARM (harmless on x86)
-     "-DDISABLE_VIDEOCORE=ON"
-     "-DLAYOUT=opt"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128277
+base-commit: f5b9a25cdd21b4e45ab5f11c27b95dfe17384274
