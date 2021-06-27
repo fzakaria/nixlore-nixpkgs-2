@@ -1,26 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wled: 0.6.0 -> 0.7.1
-Date: Sat, 26 Jun 2021 19:43:49 +0000
-Message-ID: <127796.c869052579@nixpkgs.nixlore.dev>
-In-Reply-To: <127796@nixpkgs.nixlore.dev>
-References: <127796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
+Date: Sun, 27 Jun 2021 02:04:05 +0000
+Message-ID: <127736.rc659249167@nixpkgs.nixlore.dev>
+In-Reply-To: <127736.rc659186992@nixpkgs.nixlore.dev>
+References: <127736@nixpkgs.nixlore.dev> <127736.rc659186992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127796#issuecomment-869052579
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#discussion_r659249167
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
+> @@ -4,18 +4,20 @@ for i in $initialPath; do
+>      PATH=$PATH${PATH:+:}$i/bin
+>  done
+>  
+> -mkdir $out
+> +mkdir "$out"
 
-Result of `nixpkgs-review pr 127796` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build and are new build failure:
-
-- home-assistant: plain log <https://termbin.com/p4zk>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/ab02468e0db6c9a02658f5f2c595df67/raw/index.html>
-
-2 packages built:
-
-- python38Packages.wled
-- python39Packages.wled
+Agreed, however IMO it's better to try to quote in every case you can, you don't lose anything by doing it.
+I feel this is more like a "style guide" than a real error.
+Just like using [ over [[. Sometimes you can, but overall having a single style would make readability easier I think.
