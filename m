@@ -1,40 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyrituals: 0.0.3 -> 0.0.4
-Date: Sun, 27 Jun 2021 15:03:00 +0000
-Message-ID: <128323.patch.3b9daa68280f@nixpkgs.nixlore.dev>
-In-Reply-To: <128323@nixpkgs.nixlore.dev>
-References: <128323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tribler: 7.4.4 -> 7.10.0
+Date: Sun, 27 Jun 2021 15:03:20 +0000
+Message-ID: <128145.rc659334854@nixpkgs.nixlore.dev>
+In-Reply-To: <128145.rc659191553@nixpkgs.nixlore.dev>
+References: <128145@nixpkgs.nixlore.dev> <128145.rc659191553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128323/commits/3b9daa68280f6b207291636db49e7872a7ab7f5b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#discussion_r659334854
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyrituals/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4068,6 +4074,8 @@ in {
+>  
+>    libtorrent-rasterbar = (toPythonModule (pkgs.libtorrent-rasterbar.override { inherit python; })).python;
+>  
+> +  libtorrent-rasterbar-1_2_x = (toPythonModule (pkgs.libtorrent-rasterbar-1_2_x.override { inherit python; })).python;
 
-diff --git a/pkgs/development/python-modules/pyrituals/default.nix b/pkgs/development/python-modules/pyrituals/default.nix
-index f9f556dba52b..d9c8759798d7 100644
---- a/pkgs/development/python-modules/pyrituals/default.nix
-+++ b/pkgs/development/python-modules/pyrituals/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyrituals";
--  version = "0.0.3";
-+  version = "0.0.4";
-   format = "pyproject";
-   disabled = pythonOlder "3.8";
- 
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = "milanmeu";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-oAxQRGP6GxiidnGshSJZEh2RD3XsZ/7kFGwcqaYaBnM=";
-+    sha256 = "sha256-XJoSKGGwLoHMWxPGfXHeLg8VlIH1/j0ktzWe/pjd//0=";
-   };
- 
-   propagatedBuildInputs = [ aiohttp ];
+It's a different libtorrent lib, not a different python.
