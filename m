@@ -1,36 +1,64 @@
-From: "jack-michaud" <jack-michaud@users.noreply.github.com>
+From: "Jack Michaud" <jack@lomz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/duplicati: add parameters-file option
-Date: Sun, 27 Jun 2021 16:41:50 +0000
-Message-ID: <128392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/duplicati: add parameters-file option
+Date: Sun, 27 Jun 2021 16:41:51 +0000
+Message-ID: <128392.patch.925549cf7445@nixpkgs.nixlore.dev>
+In-Reply-To: <128392@nixpkgs.nixlore.dev>
+References: <128392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128392/commits/925549cf74454c22d82e0bfb2d831d736b9a7936
 X-GitHub-Login: jack-michaud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding `parameters` allows the consumer to specify any command line argument to the duplicati command ran in the service.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-    - Not significant enough
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Allows specifying any parameter to the duplicati command
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128392
-base-commit: 25d2223859d27063c8f7d7baa68568a63801bcad
+ nixos/modules/services/backup/duplicati.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/backup/duplicati.nix b/nixos/modules/services/backup/duplicati.nix
+index cf5aebdecd28..bb47eab87304 100644
+--- a/nixos/modules/services/backup/duplicati.nix
++++ b/nixos/modules/services/backup/duplicati.nix
+@@ -35,10 +35,25 @@ in
+           Run as root with special care.
+         '';
+       };
++
++      parameters = mkOption {
++        default = "";
++        type = types.lines;
++        description = ''
++          This option can be used to store some or all of the options given to the
++          commandline client.
++          Each line in this option should be of the format --option=value.
++          The options in this file take precedence over the options provided
++          through command line arguments.
++          <link xlink:href="https://duplicati.readthedocs.io/en/latest/06-advanced-options/#parameters-file">Duplicati docs: parameters-file</link>
++        '';
++      };
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = let
++    parametersFile = pkgs.writeText "duplicati-parameters" cfg.parameters;
++  in mkIf cfg.enable {
+     environment.systemPackages = [ pkgs.duplicati ];
+ 
+     systemd.services.duplicati = {
+@@ -49,7 +64,7 @@ in
+         User = cfg.user;
+         Group = "duplicati";
+         StateDirectory = "duplicati";
+-        ExecStart = "${pkgs.duplicati}/bin/duplicati-server --webservice-interface=${cfg.interface} --webservice-port=${toString cfg.port} --server-datafolder=/var/lib/duplicati";
++        ExecStart = "${pkgs.duplicati}/bin/duplicati-server --webservice-interface=${cfg.interface} --webservice-port=${toString cfg.port} --server-datafolder=/var/lib/duplicati --parameters-file=${parametersFile}";
+         Restart = "on-failure";
+       };
+     };
+@@ -66,4 +81,3 @@ in
+ 
+   };
+ }
+-
