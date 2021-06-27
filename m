@@ -1,15 +1,24 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: singularity-3.6.4: 1 advisory [9.8]
+Subject: Vulnerability roundup 103: snort-2.9.16.1: 3 advisories [7.5]
 Date: Sun, 27 Jun 2021 16:47:34 +0000
-Message-ID: <128429.c869192619@nixpkgs.nixlore.dev>
-In-Reply-To: <128429@nixpkgs.nixlore.dev>
-References: <128429@nixpkgs.nixlore.dev>
+Message-ID: <128430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128429#issuecomment-869192619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128430
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #124678
+[search](https://search.nix.gsc.io/?q=snort&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=snort+in%3Apath&type=Code)
+
+* [x] [CVE-2021-1223](https://nvd.nist.gov/vuln/detail/CVE-2021-1223) CVSSv3=7.5 (nixos-21.05)
+* [x] [CVE-2021-1224](https://nvd.nist.gov/vuln/detail/CVE-2021-1224) CVSSv3=5.3 (nixos-21.05)
+* [x] [CVE-2021-1495](https://nvd.nist.gov/vuln/detail/CVE-2021-1495) CVSSv3=5.3 (nixos-21.05)
+
+Scanned versions: nixos-21.05: 0b8b127125e.
+
+Cc @aycanirican
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128430
