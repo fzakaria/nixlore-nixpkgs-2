@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Godot 4.0 Package
-Date: Sun, 27 Jun 2021 16:43:13 +0000
-Message-ID: <128279.rc659347260@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jun 2021 16:43:27 +0000
+Message-ID: <128279.rc659347269@nixpkgs.nixlore.dev>
 In-Reply-To: <128279.patch.ee97051a4dc3@nixpkgs.nixlore.dev>
 References: <128279@nixpkgs.nixlore.dev> <128279.patch.ee97051a4dc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128279#discussion_r659347260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128279#discussion_r659347269
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,7 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,18 @@
 > +{ godot, lib }:
 > +godot.overrideAttrs (oldAttrs: rec {
+> +  pname = "godot-server";
+> +  sconsFlags = "target=release platform=server tools=no";
 
-```suggestion
-{ godot, lib }:
-
-godot.overrideAttrs (oldAttrs: rec {
-```
+You are sure this is not an array?
