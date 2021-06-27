@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] aws-client-vpn: init at 1.0.0
-Date: Sun, 27 Jun 2021 06:47:08 +0000
-Message-ID: <128262.c869111821@nixpkgs.nixlore.dev>
-In-Reply-To: <128262@nixpkgs.nixlore.dev>
-References: <128262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] [21.05] Staging next
+Date: Sun, 27 Jun 2021 07:02:34 +0000
+Message-ID: <128074.c869113333@nixpkgs.nixlore.dev>
+In-Reply-To: <128074@nixpkgs.nixlore.dev>
+References: <128074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#issuecomment-869111821
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128074#issuecomment-869113333
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-in-distress/3604/43
+- [x] Sphinx build [regressed](https://hydra.nixos.org/build/146353092) on aarch64-linux, most likely due to the imagemagick updates.  I reproduced the problem on the community machine.  Many packages use it to build docs...
