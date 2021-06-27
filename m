@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] aws-client-vpn: init at 1.0.0
-Date: Sun, 27 Jun 2021 15:47:14 +0000
-Message-ID: <128262.rc659340595@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jun 2021 15:47:26 +0000
+Message-ID: <128262.rc659340624@nixpkgs.nixlore.dev>
 In-Reply-To: <128262.patch.baef5fe2a14b@nixpkgs.nixlore.dev>
 References: <128262@nixpkgs.nixlore.dev> <128262.patch.baef5fe2a14b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#discussion_r659340595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#discussion_r659340624
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/aws-client-vpn/default.nix b/pkgs/applications/networking/aws-client-vpn/default.nix
 > @@ -0,0 +1,81 @@
 > [...]
-> +  '';
+> +, libredirect
+> +, lttng-ust
+> +, wrapGAppsHook
+> +, zlib
+> +}:
 > +
-> +  installPhase = ''
-> +    mkdir -p $out
-> +    cp -av etc opt/awsvpnclient usr/share $out
-> +    mkdir -p $out/bin
-> +    ln -s "$out/awsvpnclient/AWS VPN Client" "$out/bin/AWS VPN Client"
-> +    ln -s "$out/awsvpnclient/Service/ACVC.GTK.Service" "$out/bin/ACVC.GTK.Service"
+> +stdenv.mkDerivation rec {
+> +  name = "aws-client-vpn-${version}";
 
-We cannot have $out/awsvpnclient
+```suggestion
+  pname = "aws-client-vpn";
+```
