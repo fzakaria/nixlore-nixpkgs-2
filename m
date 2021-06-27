@@ -1,31 +1,17 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages.nix
-Date: Sun, 27 Jun 2021 23:19:04 +0000
-Message-ID: <128468.patch.df4894bfce0b@nixpkgs.nixlore.dev>
-In-Reply-To: <128468@nixpkgs.nixlore.dev>
-References: <128468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] libgcrypt: 1.8.6 -> 1.8.8
+Date: Sun, 27 Jun 2021 23:35:58 +0000
+Message-ID: <128450.c869241079@nixpkgs.nixlore.dev>
+In-Reply-To: <128450@nixpkgs.nixlore.dev>
+References: <128450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128468/commits/df4894bfce0b84ec7758027448dc4c5d3f845932
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128450#issuecomment-869241079
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I suspect the number of people who use Nix because they don't find debian/ubuntu/RHEL/... dependable enough are quite few and far between compared to the number of people who'd like to be able to replace their use of these distros with Nix but don't find it stable enough.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index b1098a503846..5faf4e95e5de 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -436,7 +436,7 @@
-     "kulersky" = ps: with ps; [ pykulersky ];
-     "kwb" = ps: with ps; [ ]; # missing inputs: pykwb
-     "lacrosse" = ps: with ps; [ pylacrosse ];
--    "lametric" = ps: with ps; [ ]; # missing inputs: lmnotify
-+    "lametric" = ps: with ps; [ lmnotify ];
-     "lannouncer" = ps: with ps; [ ];
-     "lastfm" = ps: with ps; [ pylast ];
-     "launch_library" = ps: with ps; [ ]; # missing inputs: pylaunches
+But as I said, in this case I'm on the fence anyway and wouldn't have proposed patching if I hadn't seen it's exactly what debian had done.
