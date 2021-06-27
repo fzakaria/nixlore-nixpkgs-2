@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohomekit: 0.2.67 -> 0.3.0
-Date: Sun, 27 Jun 2021 16:59:56 +0000
-Message-ID: <128284.merged.1624813196@nixpkgs.nixlore.dev>
-In-Reply-To: <128284@nixpkgs.nixlore.dev>
-References: <128284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.2.4 -> 2.2.14
+Date: Sun, 27 Jun 2021 16:59:57 +0000
+Message-ID: <128273.rc659349143@nixpkgs.nixlore.dev>
+In-Reply-To: <128273.rc659340870@nixpkgs.nixlore.dev>
+References: <128273@nixpkgs.nixlore.dev> <128273.rc659340870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128284
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128273#discussion_r659349143
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41dc4bc97ff3ecb96b0d710a0ae8ca245e76df96.
+> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+> @@ -18,29 +18,23 @@ let
+> [...]
+>      repo = "aws-cli";
+>      rev = version;
+> -    sha256 = "sha256-MctW31X012DXY16qS6AP6nLiaAt/cuA8iMwGm0oXi6M=";
+> +    sha256 = "sha256-LU9Tqzdi8ULZ5y3FbfSXdrip4NcxFkXRCTpVGo05LcM=";
+>    };
+>  
+>    postPatch = ''
+> +    substituteInPlace setup.py --replace "awscrt==0.11.13" "awscrt~=0.11.13"
+
+Fixed.
