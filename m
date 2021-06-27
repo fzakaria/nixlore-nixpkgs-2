@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/periodic-merge: generalize from merge-staging
+Subject: [PATCH 084/100] Merge staging-next into staging
 Date: Sun, 27 Jun 2021 22:33:23 +0000
-Message-ID: <128300.rc659385187@nixpkgs.nixlore.dev>
-In-Reply-To: <128300.rc659384434@nixpkgs.nixlore.dev>
-References: <128300@nixpkgs.nixlore.dev> <128300.rc659384434@nixpkgs.nixlore.dev>
+Message-ID: <128467.patch.b7666646457e@nixpkgs.nixlore.dev>
+In-Reply-To: <128467@nixpkgs.nixlore.dev>
+References: <128467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128300#discussion_r659385187
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128467/commits/b7666646457ee97b8914a88c78e1ee202bb8e833
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
-> @@ -0,0 +1,49 @@
-> [...]
-> +        pairs:
-> +          - from: master
-> +            into: staging-next
-> +          - from: staging-next
-> +            into: staging
-> +          - from: release-21.05
-> +            into: staging-21.05-next
-> +          - from: staging-21.05-next
-
-Fixed.
+[nixlore: commit b7666646457ee97b8914a88c78e1ee202bb8e833 is a merge and has no patch of its own.]
