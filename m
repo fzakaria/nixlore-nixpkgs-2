@@ -1,19 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.forecast-solar: init at 1.3.1
-Date: Sun, 27 Jun 2021 14:06:50 +0000
-Message-ID: <128310.r693421113@nixpkgs.nixlore.dev>
-In-Reply-To: <128310@nixpkgs.nixlore.dev>
-References: <128310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [20.09] Staging
+Date: Sun, 27 Jun 2021 14:09:00 +0000
+Message-ID: <128315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128310#pullrequestreview-693421113
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128315
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a smol staging run, and likely the last one for release-20.09.
 
-Looks good to me.
+https://hydra.nixos.org/job/nixpkgs/staging-20.09/unstable#tabs-constituents
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Previous staging-20.09 run: https://github.com/NixOS/nixpkgs/pull/126555
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128315
+base-commit: 59b8d9cf24e9fcf10341a0923c9bdca088dca8c8
