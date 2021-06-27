@@ -1,45 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expenses: 0.2.1 -> 0.2.2
-Date: Sun, 27 Jun 2021 17:12:19 +0000
-Message-ID: <128443.patch.6816a0ef8d64@nixpkgs.nixlore.dev>
-In-Reply-To: <128443@nixpkgs.nixlore.dev>
-References: <128443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] go_1_15: 1.15.10 -> 1.15.13
+Date: Sun, 27 Jun 2021 17:15:53 +0000
+Message-ID: <128444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128443/commits/6816a0ef8d64162400e040cf636e4809d09136f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128444
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/expenses/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Fixes #128366
 
-diff --git a/pkgs/applications/misc/expenses/default.nix b/pkgs/applications/misc/expenses/default.nix
-index 63f942c2c593..cd40b381cb74 100644
---- a/pkgs/applications/misc/expenses/default.nix
-+++ b/pkgs/applications/misc/expenses/default.nix
-@@ -7,18 +7,18 @@
- 
- buildGoModule rec {
-   pname = "expenses";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "manojkarthick";
-     repo = "expenses";
-     rev = "v${version}";
--    sha256 = "11wxaqbnrrg0rykx5905chi6rhmai1nqggdbhh6hiappr5rksl0j";
-+    sha256 = "sha256-CaIbLtP7ziv9UBQE+QsNnqX65OV+6GIvkLwKm1G++iY=";
-   };
- 
--  vendorSha256 = "1kwj63wl4kb16zl3lmi9bzj1az7vi453asdy52na0mjx4ymmjyk1";
-+  vendorSha256 = "sha256-NWTFxF4QCH1q1xx+hmVmpvDeOlqH5Ai2+0ParE5px9M=";
- 
--  # package does not contain any tests as of v0.2.1
-+  # package does not contain any tests as of v0.2.2
-   doCheck = false;
- 
-   buildInputs = [ sqlite ];
+Backported without the bootstrapping changes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128444
+base-commit: 59b8d9cf24e9fcf10341a0923c9bdca088dca8c8
