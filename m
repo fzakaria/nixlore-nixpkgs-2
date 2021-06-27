@@ -1,46 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiomodernforms: 0.1.7 -> 0.1.8
-Date: Sun, 27 Jun 2021 14:58:18 +0000
-Message-ID: <128322.patch.e1dc1d6c3344@nixpkgs.nixlore.dev>
-In-Reply-To: <128322@nixpkgs.nixlore.dev>
-References: <128322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyrituals: 0.0.3 -> 0.0.4
+Date: Sun, 27 Jun 2021 15:02:59 +0000
+Message-ID: <128323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128322/commits/e1dc1d6c33441f933c2094d949c613aaf108a603
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128323
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wonderslug/aiomodernforms/releases/tag/v0.1.8
----
- .../python-modules/aiomodernforms/default.nix            | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.0.4
 
-diff --git a/pkgs/development/python-modules/aiomodernforms/default.nix b/pkgs/development/python-modules/aiomodernforms/default.nix
-index 0f7c954eafa1..ef3f86ad331d 100644
---- a/pkgs/development/python-modules/aiomodernforms/default.nix
-+++ b/pkgs/development/python-modules/aiomodernforms/default.nix
-@@ -11,20 +11,15 @@
- 
- buildPythonPackage rec {
-   pname = "aiomodernforms";
--  version = "0.1.7";
-+  version = "0.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "wonderslug";
-     repo = "aiomodernforms";
-     rev = "v${version}";
--    sha256 = "1yrs5q4ggasbjn6z8x04yamn2wra702i09iqyzj9aqq31bc9jnd1";
-+    sha256 = "sha256-Vx51WBjjNPIfLlwMnAuwHnGNljhnjKkU0tWB9M9rjsw=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "packaging" ""
--  '';
--
-   propagatedBuildInputs = [
-     aiohttp
-     backoff
+Change log: https://github.com/milanmeu/pyrituals/releases/tag/0.0.4
+
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/52209
+- Target Home Assistant release: current (only dependency update, no code changes)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128323
+base-commit: e34f40b92b77ea8346d413e6a40639dde71c200d
