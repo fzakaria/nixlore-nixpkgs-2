@@ -1,37 +1,69 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.lmnotify: init at 0.0.4
-Date: Sun, 27 Jun 2021 23:19:02 +0000
-Message-ID: <128468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.lmnotify: init at 0.0.4
+Date: Sun, 27 Jun 2021 23:19:03 +0000
+Message-ID: <128468.patch.86f22c6b2b04@nixpkgs.nixlore.dev>
+In-Reply-To: <128468@nixpkgs.nixlore.dev>
+References: <128468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128468/commits/86f22c6b2b0427327fd8bcf0e21b561ce3df225e
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add missing python package needed for [home-assistant LaMetric](https://github.com/home-assistant/core/blob/dev/homeassistant/components/lametric/manifest.json#L5) integration.
-
-[This](https://github.com/keans/lmnotify) project has not tests.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128468
-base-commit: dbf5cd2d90cbf8b281c1938632b431d1e61d3249
+ .../python-modules/lmnotify/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lmnotify/default.nix
+
+diff --git a/pkgs/development/python-modules/lmnotify/default.nix b/pkgs/development/python-modules/lmnotify/default.nix
+new file mode 100644
+index 000000000000..653527ee422b
+--- /dev/null
++++ b/pkgs/development/python-modules/lmnotify/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, oauthlib
++, requests
++, requests_oauthlib
++}:
++
++buildPythonPackage rec {
++  pname = "lmnotify";
++  version = "0.0.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1l0h4yab7ix8psf65iygc1wy5xwq3v2rwwjixvd8rwk46d2477dx";
++  };
++
++  propagatedBuildInputs = [ oauthlib requests requests_oauthlib ];
++
++  doCheck = false; # no tests exist
++
++  pythonImportsCheck = [ "lmnotify" ];
++
++  meta = with lib; {
++    description = "lmnotify is a package for sending notifications to LaMetric Time.";
++    homepage = "https://github.com/keans/lmnotify";
++    maintainers = with maintainers; [ rhoriguchi ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index defb2fa7f7fa..b896a68b59cf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4171,6 +4171,8 @@ in {
+ 
+   lml = callPackage ../development/python-modules/lml { };
+ 
++  lmnotify = callPackage ../development/python-modules/lmnotify { };
++
+   lmtpd = callPackage ../development/python-modules/lmtpd { };
+ 
+   localimport = callPackage ../development/python-modules/localimport { };
