@@ -1,33 +1,78 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support totalconnect component
-Date: Sun, 27 Jun 2021 10:29:18 +0000
-Message-ID: <128294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.total-connect-client: init at 0.58
+Date: Sun, 27 Jun 2021 10:29:19 +0000
+Message-ID: <128294.patch.8ee5356aa98e@nixpkgs.nixlore.dev>
+In-Reply-To: <128294@nixpkgs.nixlore.dev>
+References: <128294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128294/commits/8ee5356aa98e80d96183d374dc8affb8e754015a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128294
-base-commit: 4ba70da807359ed01d662763a96c7b442762e5ef
+ .../total-connect-client/default.nix          | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/total-connect-client/default.nix
+
+diff --git a/pkgs/development/python-modules/total-connect-client/default.nix b/pkgs/development/python-modules/total-connect-client/default.nix
+new file mode 100644
+index 000000000000..1347ecab3e24
+--- /dev/null
++++ b/pkgs/development/python-modules/total-connect-client/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, zeep
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "total-connect-client";
++  version = "0.58";
++
++  src = fetchFromGitHub {
++    owner = "craigjmidwinter";
++    repo = "total-connect-client";
++    rev = version;
++    sha256 = "1dqmgvgvwjh235wghygan2jnfvmn9vz789in2as3asig9cifix9z";
++  };
++
++  propagatedBuildInputs = [
++    zeep
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export PYTHONPATH="total_connect_client:$PYTHONPATH"
++  '';
++
++  pythonImportsCheck = [ "total_connect_client" ];
++
++  meta = with lib; {
++    description = "Interact with Total Connect 2 alarm systems";
++    homepage = "https://github.com/craigjmidwinter/total-connect-client";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb071289770f..72af595d3c1f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8617,6 +8617,8 @@ in {
+   # Used by streamlit, graphite_beacon, 2021-01-29
+   tornado_5 = callPackage ../development/python-modules/tornado/5.nix { };
+ 
++  total-connect-client = callPackage ../development/python-modules/total-connect-client { };
++
+   towncrier = callPackage ../development/python-modules/towncrier {
+     inherit (pkgs) git;
+   };
