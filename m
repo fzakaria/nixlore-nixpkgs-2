@@ -1,32 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/tests/home-assistant: disable package tests
-Date: Sun, 27 Jun 2021 17:32:33 +0000
-Message-ID: <128447.patch.a4d120bf5b46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/home-assistant: silly comment change
+Date: Sun, 27 Jun 2021 17:32:34 +0000
+Message-ID: <128447.patch.425bd5aa540d@nixpkgs.nixlore.dev>
 In-Reply-To: <128447@nixpkgs.nixlore.dev>
 References: <128447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128447/commits/a4d120bf5b462db6d93e077242d2a3ca467f61f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128447/commits/425bd5aa540d52211562d01ca6dda2e06ef23907
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- nixos/tests/home-assistant.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/misc/home-assistant.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
-index f8f8e9fd183f..4813fe863bfa 100644
---- a/nixos/tests/home-assistant.nix
-+++ b/nixos/tests/home-assistant.nix
-@@ -24,7 +24,7 @@ in {
-       inherit configDir;
-       enable = true;
-       # includes the package with all tests enabled
--      package = pkgs.home-assistant;
-+      #package = pkgs.home-assistant;
-       config = {
-         homeassistant = {
-           name = "Home";
+diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+index d68d7b05c173..cc4770dc4803 100644
+--- a/nixos/modules/services/misc/home-assistant.nix
++++ b/nixos/modules/services/misc/home-assistant.nix
+@@ -64,6 +64,7 @@ let
+ 
+ in {
+   meta.maintainers = teams.home-assistant.members;
++  # We are the maintainers, does ofBorg request our review for module changes?
+ 
+   options.services.home-assistant = {
+     # Running home-assistant on NixOS is considered an installation method that is unsupported by the upstream project.
