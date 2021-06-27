@@ -1,73 +1,49 @@
-From: "Elias Probst" <mail@eliasprobst.eu>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] imapsync: apply nixpkgs-fmt
-Date: Sun, 27 Jun 2021 21:29:21 +0000
-Message-ID: <128462.patch.ce75072b80cf@nixpkgs.nixlore.dev>
-In-Reply-To: <128462@nixpkgs.nixlore.dev>
-References: <128462@nixpkgs.nixlore.dev>
+Subject: unbound service broken
+Date: Sun, 27 Jun 2021 21:40:05 +0000
+Message-ID: <128463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128462/commits/ce75072b80cfb531a5c57d27f8d5a9560d16904b
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128463
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/imapsync/default.nix | 40 ++++++++++++++++++----
- 1 file changed, 34 insertions(+), 6 deletions(-)
+**Describe the bug**
+Unbound fails to start. Or more accurately it starts fine and works for 2 minutes but then  it fails with  `systemd[1]: unbound.service: start operation timed out. Terminating.`
 
-diff --git a/pkgs/tools/networking/imapsync/default.nix b/pkgs/tools/networking/imapsync/default.nix
-index ccd8d8795ed2..4dce6ac74cbd 100644
---- a/pkgs/tools/networking/imapsync/default.nix
-+++ b/pkgs/tools/networking/imapsync/default.nix
-@@ -1,4 +1,4 @@
--{lib, stdenv, makeWrapper, fetchFromGitHub, perl, openssl, perlPackages, procps }:
-+{ lib, stdenv, makeWrapper, fetchFromGitHub, perl, openssl, perlPackages, procps }:
- 
- stdenv.mkDerivation rec {
-   pname = "imapsync";
-@@ -23,11 +23,39 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  buildInputs = with perlPackages; [ perl openssl CGI EncodeIMAPUTF7 FileTail ModuleScanDeps PackageStashXS MailIMAPClient TermReadKey
--    IOSocketSSL DigestHMAC URI FileCopyRecursive IOTee UnicodeString
--    DataUniqid JSONWebToken TestMockGuard LWP CryptOpenSSLRSA
--    LWPProtocolHttps Readonly RegexpCommon SysMemInfo TestDeep TestFatal TestPod TestRequires TestMockObject ParseRecDescent
--    IOSocketInet6 NTLM
-+  buildInputs = with perlPackages; [
-+    perl
-+    openssl
-+    CGI
-+    EncodeIMAPUTF7
-+    FileTail
-+    ModuleScanDeps
-+    PackageStashXS
-+    MailIMAPClient
-+    TermReadKey
-+    IOSocketSSL
-+    DigestHMAC
-+    URI
-+    FileCopyRecursive
-+    IOTee
-+    UnicodeString
-+    DataUniqid
-+    JSONWebToken
-+    TestMockGuard
-+    LWP
-+    CryptOpenSSLRSA
-+    LWPProtocolHttps
-+    Readonly
-+    RegexpCommon
-+    SysMemInfo
-+    TestDeep
-+    TestFatal
-+    TestPod
-+    TestRequires
-+    TestMockObject
-+    ParseRecDescent
-+    IOSocketInet6
-+    NTLM
-   ] ++ [ procps ];
- 
-   meta = with lib; {
+This probably has something to do with the systemd service type beeing `Type=notify` for communication between unbound and systemd. It probably has something to do with unbound not beeing able to access the systemd socket out of some containerization constraints used in the systemd file or because of the option 'chroot: ""' beeing set by default in the unbound.conf
+
+**To Reproduce**
+```
+  services.unbound = {
+    enable = true;
+  };
+```
+**Notify maintainers**
+@rissson 
+@joachifm 
+@ehmry 
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.122, NixOS, 21.05.1205.b72bde7c4a1 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(root): `"nixos-21.05.1205.b72bde7c4a1, nixos-unstable-21.11pre297796.e1f8852faac"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: services.unbound
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128463
