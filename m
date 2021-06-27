@@ -1,40 +1,39 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] dhcp: 4.4.2 -> 4.4.2-P1
-Date: Sun, 27 Jun 2021 14:09:01 +0000
-Message-ID: <128315.patch.dbc2999b8365@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] imagemagick6: 6.9.12-15 -> 6.9.12-16
+Date: Sun, 27 Jun 2021 14:09:02 +0000
+Message-ID: <128315.patch.8343ebda5c85@nixpkgs.nixlore.dev>
 In-Reply-To: <128315@nixpkgs.nixlore.dev>
 References: <128315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128315/commits/dbc2999b836518be8d7cdc51a68cbb65584126dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128315/commits/8343ebda5c8554ea6efad78ec5cb323b73d8ea42
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-25217.
-https://kb.isc.org/docs/cve-2021-25217
-
-(cherry picked from commit efc86b71a4541e5901be42159a53aeaf34d66f26)
+(cherry picked from commit 4b1e53a46dd1315aee3639cad59c6fc66ea2597b)
 ---
- pkgs/tools/networking/dhcp/default.nix | 4 ++--
+ pkgs/applications/graphics/ImageMagick/6.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
-index 5222f731efb9..41bdcad16559 100644
---- a/pkgs/tools/networking/dhcp/default.nix
-+++ b/pkgs/tools/networking/dhcp/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
+index 6b4d4bca26fe..a77ee1bddc35 100644
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
++++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
+@@ -15,13 +15,13 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "dhcp";
--  version = "4.4.2";
-+  version = "4.4.2-P1";
+   pname = "imagemagick";
+-  version = "6.9.12-15";
++  version = "6.9.12-16";
  
-   src = fetchurl {
-     url = "https://ftp.isc.org/isc/dhcp/${version}/${pname}-${version}.tar.gz";
--    sha256 = "08a5003zdxgl41b29zjkxa92h2i40zyjgxg0npvnhpkfl5jcsz0s";
-+    sha256 = "06jsr0cg5rsmyibshrpcb9za0qgwvqccashdma7mlm1rflrh8pmh";
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick6";
+     rev = version;
+-    sha256 = "sha256-bel4p45eQfQPIp5/sawhTYTfyuYRQ5nFuGh4qqt1zDs=";
++    sha256 = "sha256-kg8vt88G6huRbJlVYztKxHiFPhGz/QHuNKtbhmai790=";
    };
  
-   patches =
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
