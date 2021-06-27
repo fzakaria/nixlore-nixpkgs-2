@@ -1,17 +1,24 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] obs-studio: add plugin wrapper
-Date: Sat, 26 Jun 2021 19:42:15 +0000
-Message-ID: <125308.c869052409@nixpkgs.nixlore.dev>
-In-Reply-To: <125308@nixpkgs.nixlore.dev>
-References: <125308@nixpkgs.nixlore.dev>
+Subject: Re: some firmware packages timestamped with 1980 in iso_minimal
+Date: Sun, 27 Jun 2021 17:43:19 +0000
+Message-ID: <125380.c869200798@nixpkgs.nixlore.dev>
+In-Reply-To: <125380@nixpkgs.nixlore.dev>
+References: <125380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125308#issuecomment-869052409
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125380#issuecomment-869200798
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, as I've mentioned in previous comments I'm writing a PR to have the home-manager module for `obs-studio` use `wrapOBS`
+> zd1211 is timestamped 1980 for the nixos-unstable iso as well, but is correctly 1970 in nixos-20.09 iso's - even recently-built ones
 
-The screenshot demos it working
+Hmm:
+
+20.09.4244.47e580e291f has zd1211fs 1970, https://hydra.nixos.org/build/126794772 cached from https://hydra.nixos.org/build/79087510
+20.09.4351.1fbbf2eda31 has zd1211fs 1980, https://hydra.nixos.org/build/143505001 cached from https://hydra.nixos.org/build/79087510
+20.09.4371.59b8d9cf24e has zd1211fs 1970, https://hydra.nixos.org/build/126794772 cahed from https://hydra.nixos.org/build/79087510
+21.05.1205.b72bde7c4a1 has zd1211fs 1980, https://hydra.nixos.org/build/126794772 cached from https://hydra.nixos.org/build/79087510
+
+so.. cached from the same build, but different dates on different builds. Perhaps depending on which hydra slave the squashfs image was built?
