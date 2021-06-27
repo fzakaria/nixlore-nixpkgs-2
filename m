@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 103: nginx-1.18.0: 1 advisory [9.8]
-Date: Sun, 27 Jun 2021 16:41:59 +0000
-Message-ID: <128399@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 103: nginx-1.19.2: 1 advisory [9.8]
+Date: Sun, 27 Jun 2021 16:42:00 +0000
+Message-ID: <128400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128400
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Cc @globin
 Cc @thoughtpolice
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128399
+GitHub: https://github.com/NixOS/nixpkgs/issues/128400
