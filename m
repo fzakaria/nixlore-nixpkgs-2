@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] Merge pull request #127775 from erictapen/imagemagick-7.1.0-1
-Date: Sun, 27 Jun 2021 22:33:22 +0000
-Message-ID: <128467.patch.f6ca26a30980@nixpkgs.nixlore.dev>
-In-Reply-To: <128467@nixpkgs.nixlore.dev>
-References: <128467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/periodic-merge: generalize from merge-staging
+Date: Sun, 27 Jun 2021 22:33:23 +0000
+Message-ID: <128300.rc659385187@nixpkgs.nixlore.dev>
+In-Reply-To: <128300.rc659384434@nixpkgs.nixlore.dev>
+References: <128300@nixpkgs.nixlore.dev> <128300.rc659384434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128467/commits/f6ca26a30980c0c87a86a51049efb88775d9694c
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128300#discussion_r659385187
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f6ca26a30980c0c87a86a51049efb88775d9694c is a merge and has no patch of its own.]
+> diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
+> @@ -0,0 +1,49 @@
+> [...]
+> +        pairs:
+> +          - from: master
+> +            into: staging-next
+> +          - from: staging-next
+> +            into: staging
+> +          - from: release-21.05
+> +            into: staging-21.05-next
+> +          - from: staging-21.05-next
+
+Fixed.
