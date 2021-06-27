@@ -1,26 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytibber: 0.17.1 -> 0.18.0
-Date: Sun, 27 Jun 2021 16:27:51 +0000
-Message-ID: <128320.c869189907@nixpkgs.nixlore.dev>
-In-Reply-To: <128320@nixpkgs.nixlore.dev>
-References: <128320@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 103: OctoPrint-1.5.3: 2 advisories [6.5]
+Date: Sun, 27 Jun 2021 16:29:09 +0000
+Message-ID: <128331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128320#issuecomment-869189907
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128331
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+[search](https://search.nix.gsc.io/?q=OctoPrint&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=OctoPrint+in%3Apath&type=Code)
 
-Result of `nixpkgs-review pr 128320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* [ ] [CVE-2021-32560](https://nvd.nist.gov/vuln/detail/CVE-2021-32560) CVSSv3=6.5 (nixos-21.05)
+* [ ] [CVE-2021-32561](https://nvd.nist.gov/vuln/detail/CVE-2021-32561) CVSSv3=6.1 (nixos-21.05)
 
-  1 package failed to build and are new build failure:
+Scanned versions: nixos-21.05: 0b8b127125e.
 
-- home-assistant: plain log <https://termbin.com/0g4r>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/37405a43250366553448318eab2a031e/raw/index.html>
+Cc @WhittlesJr
+Cc @abbradar
+Cc @gebner
 
-2 packages built:
-
-- python38Packages.pytibber
-- python39Packages.pytibber
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128331
