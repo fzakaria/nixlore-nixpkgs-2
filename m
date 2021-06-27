@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 103: postgresql-11.11: 1 advisory [8.8]
-Date: Sun, 27 Jun 2021 16:42:14 +0000
-Message-ID: <128413@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 103: postgresql-12.6: 1 advisory [8.8]
+Date: Sun, 27 Jun 2021 16:42:15 +0000
+Message-ID: <128414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128414
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Cc @ocharles
 Cc @thoughtpolice
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128413
+GitHub: https://github.com/NixOS/nixpkgs/issues/128414
