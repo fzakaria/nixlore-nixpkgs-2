@@ -1,33 +1,76 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support upcloud component
-Date: Sun, 27 Jun 2021 11:57:00 +0000
-Message-ID: <128306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.upcloud-api: init at 2.0.0
+Date: Sun, 27 Jun 2021 11:57:01 +0000
+Message-ID: <128306.patch.988677d741d6@nixpkgs.nixlore.dev>
+In-Reply-To: <128306@nixpkgs.nixlore.dev>
+References: <128306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128306/commits/988677d741d60787471474e4b77d6c9e34b4e037
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128306
-base-commit: 4ba70da807359ed01d662763a96c7b442762e5ef
+ .../python-modules/upcloud-api/default.nix    | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/upcloud-api/default.nix
+
+diff --git a/pkgs/development/python-modules/upcloud-api/default.nix b/pkgs/development/python-modules/upcloud-api/default.nix
+new file mode 100644
+index 000000000000..e70a49be5a87
+--- /dev/null
++++ b/pkgs/development/python-modules/upcloud-api/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++, pytestCheckHook
++, responses
++}:
++
++buildPythonPackage rec {
++  pname = "upcloud-api";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "UpCloudLtd";
++    repo = "upcloud-python-api";
++    rev = "v${version}";
++    sha256 = "1kkgrn97pw4k49ys97hjrvh2j8y2p2r9970v9csgrk5wci4562wm";
++  };
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    responses
++  ];
++
++  pythonImportsCheck = [ "upcloud_api" ];
++
++  meta = with lib; {
++    description = "UpCloud API Client";
++    homepage = "https://github.com/UpCloudLtd/upcloud-python-api";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb071289770f..0dee015a8b7a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8851,6 +8851,8 @@ in {
+ 
+   upb-lib = callPackage ../development/python-modules/upb-lib { };
+ 
++  upcloud-api = callPackage ../development/python-modules/upcloud-api { };
++
+   update_checker = callPackage ../development/python-modules/update_checker { };
+ 
+   update-copyright = callPackage ../development/python-modules/update-copyright { };
