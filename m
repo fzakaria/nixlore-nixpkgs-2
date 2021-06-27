@@ -1,37 +1,21 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Revert "libdrm: 2.4.105 -> 2.4.106"
-Date: Sun, 27 Jun 2021 20:14:16 +0000
-Message-ID: <128459.patch.4dab07340d3c@nixpkgs.nixlore.dev>
-In-Reply-To: <128459@nixpkgs.nixlore.dev>
-References: <128459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyrituals: 0.0.3 -> 0.0.4
+Date: Sun, 27 Jun 2021 20:34:47 +0000
+Message-ID: <128323.c869220372@nixpkgs.nixlore.dev>
+In-Reply-To: <128323@nixpkgs.nixlore.dev>
+References: <128323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128459/commits/4dab07340d3c796164b70c3f15e90b6c6db07107
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128323#issuecomment-869220372
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit edba06511cfd70edc7afe02dbe2bf62e26a90b0f.
----
- pkgs/development/libraries/libdrm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 128323` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index ca90750b8c24..b7fd94f9f123 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdrm";
--  version = "2.4.106";
-+  version = "2.4.105";
- 
-   src = fetchurl {
-     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1m3vwpabjg3az84vmyxi96jyd7rrqm6qkhk1gq41w5wv89aarn4j";
-+    sha256 = "0iiamypwdfiz250ki120nh598r48yyacmnndb4mkximdgi5h478x";
-   };
- 
-   outputs = [ "out" "dev" "bin" ];
+  3 packages built:
+
+- home-assistant
+- python38Packages.pyrituals
+- python39Packages.pyrituals
