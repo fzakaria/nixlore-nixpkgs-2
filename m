@@ -1,33 +1,39 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mangohud:_0.6.3_=E2=86=92_0.6.4?=
-Date: Sun, 27 Jun 2021 14:29:12 +0000
-Message-ID: <128317@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mangohud:_0.6.3_=E2=86=92_0.6.4?=
+Date: Sun, 27 Jun 2021 14:29:13 +0000
+Message-ID: <128317.patch.4a9f048d8964@nixpkgs.nixlore.dev>
+In-Reply-To: <128317@nixpkgs.nixlore.dev>
+References: <128317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128317/commits/4a9f048d8964307172e8f8be51d08b84a4fcccad
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the latest version: https://github.com/flightlessmango/MangoHud/releases/tag/v0.6.4
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128317
-base-commit: e34f40b92b77ea8346d413e6a40639dde71c200d
+ pkgs/tools/graphics/mangohud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+index c73a95057c5c..888a9a1e3a72 100644
+--- a/pkgs/tools/graphics/mangohud/default.nix
++++ b/pkgs/tools/graphics/mangohud/default.nix
+@@ -46,14 +46,14 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "mangohud";
+-  version = "0.6.3";
++  version = "0.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "flightlessmango";
+     repo = "MangoHud";
+     rev = "v${version}";
+-    sha256 = "wL+/wAqvVFph1QzuXPBbSEFjs33VA0S6euNWr/1J1Mk=";
+     fetchSubmodules = true;
++    sha256 = "S7FtO/VLZp6Al13i6IrEbIzsgP3kZ3VSNBLhwReZLqM=";
+   };
+ 
+   outputs = [ "out" "doc" "man" ];
