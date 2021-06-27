@@ -1,21 +1,27 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "cburstedde" <cburstedde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AWS Client VPN for Linux
-Date: Sun, 27 Jun 2021 10:48:28 +0000
-Message-ID: <128022.c869141292@nixpkgs.nixlore.dev>
-In-Reply-To: <128022@nixpkgs.nixlore.dev>
-References: <128022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] p4est, p4est-sc: init at current prev3-develop tip
+Date: Sun, 27 Jun 2021 11:08:43 +0000
+Message-ID: <128015.rc659304085@nixpkgs.nixlore.dev>
+In-Reply-To: <128015.rc658226384@nixpkgs.nixlore.dev>
+References: <128015@nixpkgs.nixlore.dev> <128015.rc658226384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128022#issuecomment-869141292
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128015#discussion_r659304085
+X-GitHub-Login: cburstedde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the tip about aws-vpn-client! I hadn't found that (we just switched to AWS VPN at work so I'm trying to make anything work right now 😅 )
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -32067,4 +32067,23 @@ in
+> [...]
+> +    p4est-sc = p4est-sc-prev3-develop;
+> +  };
+> +  p4est = p4est-prev3-develop;
+> +
+> +  p4est-dbg-prev3-develop = callPackage ../development/libraries/p4est {
+> +    p4est-sc = p4est-sc-dbg-prev3-develop;
+> +  };
+> +  p4est-dbg = p4est-dbg-prev3-develop;
 
-yeah, i struggled a bit too.
-
-employer granted with a mac, but i could not be satisfied that fast 😁
-
-let me push my changes later in a fork, maybe that will help you rolling with that software.
+I'd think this is addressed now except for the squash (yet).
