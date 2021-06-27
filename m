@@ -1,34 +1,41 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] go_1_16: 1.16.4 -> 1.16.5
-Date: Sun, 27 Jun 2021 17:22:46 +0000
-Message-ID: <128445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_16: 1.16.4 -> 1.16.5
+Date: Sun, 27 Jun 2021 17:22:47 +0000
+Message-ID: <128445.patch.d08b831a2c91@nixpkgs.nixlore.dev>
+In-Reply-To: <128445@nixpkgs.nixlore.dev>
+References: <128445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128445/commits/d08b831a2c91d78883ee36eb4db632fe387ced4a
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #128369
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b3a05d2ccb78b2c64d65f38b3516bfa84348a1b4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128445
-base-commit: df8bcca5fb3cdf4119e815e1196cd0a24ea7ea97
+ pkgs/development/compilers/go/1.16.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.16.nix b/pkgs/development/compilers/go/1.16.nix
+index 219f19ad27c7..93c9fa5c7788 100644
+--- a/pkgs/development/compilers/go/1.16.nix
++++ b/pkgs/development/compilers/go/1.16.nix
+@@ -11,7 +11,7 @@ let
+ 
+   inherit (lib) optionals optionalString;
+ 
+-  version = "1.16.4";
++  version = "1.16.5";
+ 
+   go_bootstrap = buildPackages.callPackage ./bootstrap.nix { };
+ 
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "sha256-rk9rbioWd9MYF5hGVadiB0tTVtpQ+1hyK5kQSHDUNQM=";
++    sha256 = "sha256-e/p+WQjHzJ512l3fMGbXy88/2fpRlFhRMl7rwX9QuoA=";
+   };
+ 
+   # perl is used for testing go vet
