@@ -1,37 +1,34 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] go_1_15: 1.15.12 -> 1.15.13
-Date: Sun, 27 Jun 2021 17:15:56 +0000
-Message-ID: <128444.patch.3100284c50a6@nixpkgs.nixlore.dev>
-In-Reply-To: <128444@nixpkgs.nixlore.dev>
-References: <128444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] go_1_16: 1.16.4 -> 1.16.5
+Date: Sun, 27 Jun 2021 17:22:46 +0000
+Message-ID: <128445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128444/commits/3100284c50a6a803ffc8b3b0672dae401344b70f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128445
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d038f9545034f237e83f1678ffd34e7b12adf955)
----
- pkgs/development/compilers/go/1.15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fixes #128369
 
-diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
-index ad86ec31ee13..62f882d0cbe6 100644
---- a/pkgs/development/compilers/go/1.15.nix
-+++ b/pkgs/development/compilers/go/1.15.nix
-@@ -31,11 +31,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.15.12";
-+  version = "1.15.13";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "sha256-HGkRk330onf6dOe378PQhZRJjExK3AtsSuNWYTdSgJE=";
-+    sha256 = "sha256-mQaeciNHnM5FU/hPh0uTRfb0BF8nz1CJSJtUbaYZokQ=";
-   };
- 
-   # perl is used for testing go vet
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128445
+base-commit: df8bcca5fb3cdf4119e815e1196cd0a24ea7ea97
