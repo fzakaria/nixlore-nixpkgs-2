@@ -1,21 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] home-assistant: support upcloud component
-Date: Sun, 27 Jun 2021 14:02:53 +0000
-Message-ID: <128306.c869168891@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jun 2021 14:03:55 +0000
+Message-ID: <128306.r693420793@nixpkgs.nixlore.dev>
 In-Reply-To: <128306@nixpkgs.nixlore.dev>
 References: <128306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128306#issuecomment-869168891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128306#pullrequestreview-693420793
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128306` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Looks good to me.
 
-- home-assistant
-- python38Packages.upcloud-api
-- python39Packages.upcloud-api
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
