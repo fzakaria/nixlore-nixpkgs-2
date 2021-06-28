@@ -1,15 +1,17 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop takes 30s to show the main window with pipewire
-Date: Mon, 28 Jun 2021 17:39:58 +0000
-Message-ID: <128514.c869881692@nixpkgs.nixlore.dev>
-In-Reply-To: <128514@nixpkgs.nixlore.dev>
-References: <128514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/periodic-merge: generalize from merge-staging
+Date: Mon, 28 Jun 2021 17:46:20 +0000
+Message-ID: <128300.c869888967@nixpkgs.nixlore.dev>
+In-Reply-To: <128300@nixpkgs.nixlore.dev>
+References: <128300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128514#issuecomment-869881692
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128300#issuecomment-869888967
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried pulseaudio without pipewire, and the issue is gone. So it is clearly related to pipewire's pulse emulation. I just updated the title and description.
+> Does this not only trigger a notification if the merge failed?
+
+You get one email per commit, usually.
