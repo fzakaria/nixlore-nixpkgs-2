@@ -1,19 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] volk: 2.4.1 -> 2.5.0
-Date: Mon, 28 Jun 2021 23:17:43 +0000
-Message-ID: <128494.r694465948@nixpkgs.nixlore.dev>
-In-Reply-To: <128494@nixpkgs.nixlore.dev>
-References: <128494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] olm: 3.2.2 -> 3.2.4
+Date: Mon, 28 Jun 2021 23:19:28 +0000
+Message-ID: <128441.c870110214@nixpkgs.nixlore.dev>
+In-Reply-To: <128441@nixpkgs.nixlore.dev>
+References: <128441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128494#pullrequestreview-694465948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128441#issuecomment-870110214
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+`nixpkgs-review` reveals no new breakage, macos 10.15.
