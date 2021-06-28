@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Akregator bug: Plugin library 'kde_grantlee_plugin' not found.
-Date: Wed, 16 Jun 2021 01:35:37 +0000
-Message-ID: <96255.c861942394@nixpkgs.nixlore.dev>
-In-Reply-To: <96255@nixpkgs.nixlore.dev>
-References: <96255@nixpkgs.nixlore.dev>
+Subject: Re: Request to add ocaml-print-intf
+Date: Mon, 28 Jun 2021 23:03:29 +0000
+Message-ID: <96376.c870102051@nixpkgs.nixlore.dev>
+In-Reply-To: <96376@nixpkgs.nixlore.dev>
+References: <96376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96255#issuecomment-861942394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96376#issuecomment-870102051
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
