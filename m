@@ -1,35 +1,31 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: fix typo
-Date: Mon, 28 Jun 2021 16:09:42 +0000
-Message-ID: <128522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: fix typo
+Date: Mon, 28 Jun 2021 16:09:43 +0000
+Message-ID: <128522.patch.3a30f5267615@nixpkgs.nixlore.dev>
+In-Reply-To: <128522@nixpkgs.nixlore.dev>
+References: <128522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128522/commits/3a30f526761528bc7b4dd609709e71b643a929ba
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tiny fix in module documentation
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128522
-base-commit: c8c84a5afc83d921b00d4035c2990f66999aa45c
+ nixos/modules/services/web-servers/nginx/vhost-options.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+index 1c7d40244797..bc18bcaa7b34 100644
+--- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
++++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+@@ -169,7 +169,7 @@ with lib;
+       description = ''
+         Whether to enable HTTP 3.
+         This requires using <literal>pkgs.nginxQuic</literal> package
+-        which can be achived by setting <literal>services.nginx.package = pkgs.nginxQuic;</literal>.
++        which can be achieved by setting <literal>services.nginx.package = pkgs.nginxQuic;</literal>.
+         Note that HTTP 3 support is experimental and
+         *not* yet recommended for production.
+         Read more at https://quic.nginx.org/
