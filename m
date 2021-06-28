@@ -1,33 +1,38 @@
-From: "Gabriel Fontes" <eu@misterio.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] flavours: specify buildInputs without unneeded concatenation
-Date: Mon, 28 Jun 2021 21:20:08 +0000
-Message-ID: <128558.patch.e7b0b69a834b@nixpkgs.nixlore.dev>
-In-Reply-To: <128558@nixpkgs.nixlore.dev>
-References: <128558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-ipmi: init at 0.5.1
+Date: Mon, 28 Jun 2021 21:26:50 +0000
+Message-ID: <128559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128558/commits/e7b0b69a834bbc10992bdf8c06b981ea800b67d8
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128559
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/misc/flavours/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+Python IPMI Library
 
-diff --git a/pkgs/applications/misc/flavours/default.nix b/pkgs/applications/misc/flavours/default.nix
-index 4cebb357a6bc..94fc91dfdb9c 100644
---- a/pkgs/applications/misc/flavours/default.nix
-+++ b/pkgs/applications/misc/flavours/default.nix
-@@ -11,8 +11,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "1bgi6p7l0bh9k4vkwvngk7q19ynia0z1ninb1cq8qnwwpll6kbya";
-   };
- 
--  buildInputs = [ ]
--    ++ lib.optionals stdenv.isDarwin [ libiconv ];
-+  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
- 
-   cargoSha256 = "07hwxhfcbqbwb3hz18w92h1lhdiwwy7abhwpimzx7syyavp4rmn4";
- 
+https://github.com/kontron/python-ipmi
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128559
+base-commit: caeed722c23b862d895446cd6df4691e63d00979
