@@ -1,23 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Init vikunja package and module
-Date: Sun, 27 Jun 2021 20:52:35 +0000
-Message-ID: <126531.rc659374800@nixpkgs.nixlore.dev>
-In-Reply-To: <126531.rc659164771@nixpkgs.nixlore.dev>
-References: <126531@nixpkgs.nixlore.dev> <126531.rc659164771@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
+Date: Mon, 28 Jun 2021 05:27:01 +0000
+Message-ID: <126141.c869368214@nixpkgs.nixlore.dev>
+In-Reply-To: <126141@nixpkgs.nixlore.dev>
+References: <126141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r659374800
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-869368214
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-> @@ -16,6 +16,9 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - [ucarp](https://download.pureftpd.org/pub/ucarp/README), an userspace implementation of the Common Address Redundancy Protocol (CARP). Available as [networking.ucarp](options.html#opt-networking.ucarp.enable).
->  
-> +- [vikunja](https://vikunja.io), an to-do list app. Available as
-> +  [services.vikunja](options.html#opt-services.vikunja.enable).
-
-Okay, thank you and sorry for not changing it before. Now I changed it in fc5dc6d77f4bee73a9b4fcc1a10c0871e240fcff.
+This happened to me with at least `beets` (but only when overridden with `enableExtraFiles`) and `google-fonts`. Using `nix-shell` indeed worked around it each time. This was with an install script that I used a few months back without issue.
