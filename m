@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gophernotes: 0.7.2 -> 0.7.3
-Date: Mon, 28 Jun 2021 18:38:14 +0000
-Message-ID: <128090.r694276836@nixpkgs.nixlore.dev>
-In-Reply-To: <128090@nixpkgs.nixlore.dev>
-References: <128090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
+Date: Mon, 28 Jun 2021 18:39:41 +0000
+Message-ID: <128503.rc660028687@nixpkgs.nixlore.dev>
+In-Reply-To: <128503.rc660005729@nixpkgs.nixlore.dev>
+References: <128503@nixpkgs.nixlore.dev> <128503.rc660005729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128090#pullrequestreview-694276836
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r660028687
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+> @@ -61,13 +63,41 @@ makeWrapper() {
+> [...]
+> +                    {
+> +                        # This abomination removes all occurences of the value that is to be prepended/appended.
+> +                        # We add (or re-add) the value later. This ensures it's always the last or first value.
+> +                        # As an example, adding /bin to a colon-separated environment variable would remove:
+> +                        # - /bin:*
+> +                        # - *:/bin:*
+> +                        # - *:/bin
+> +                        echo "OLDIFS=\$IFS"
 
-LGTM
-
-Result of nixpkgs-review pr 128090 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- gophernotes
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I mean https://tldp.org/LDP/abs/html/here-docs.html
