@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linuxPackages_5_13.perf: fix build
-Date: Mon, 28 Jun 2021 19:17:39 +0000
-Message-ID: <128537.rc660052148@nixpkgs.nixlore.dev>
-In-Reply-To: <128537.patch.a128e443c4cf@nixpkgs.nixlore.dev>
-References: <128537@nixpkgs.nixlore.dev> <128537.patch.a128e443c4cf@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jun 2021 19:18:57 +0000
+Message-ID: <128537.rc660052904@nixpkgs.nixlore.dev>
+In-Reply-To: <128537.rc660052148@nixpkgs.nixlore.dev>
+References: <128537@nixpkgs.nixlore.dev> <128537.rc660052148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128537#discussion_r660052148
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128537#discussion_r660052904
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,10 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  '' else ''
 > +    patchShebangs scripts
 
-Any harm in doing this?
-
-```suggestion
-  postPatch = ''
-    patchShebangs scripts
-  '';
-```
+probably not
