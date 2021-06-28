@@ -1,38 +1,32 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/kernel-generic: fix evaluation
-Date: Mon, 28 Jun 2021 22:43:05 +0000
-Message-ID: <128567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/kernel-generic: fix evaluation
+Date: Mon, 28 Jun 2021 22:43:06 +0000
+Message-ID: <128567.patch.0dccbe2729ef@nixpkgs.nixlore.dev>
+In-Reply-To: <128567@nixpkgs.nixlore.dev>
+References: <128567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128567/commits/0dccbe2729efbaee995605bff8de3c83ca61860f
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This is breaking the tarball build, because #128502 depends on this test
 existing. After this commit, nixpkgs.tarball once again evaluates.
-
-https://hydra.nixos.org/build/146697305
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128567
-base-commit: 0c556f31caba6f198b2d77f1e4b33d53dd58ee81
+ nixos/tests/kernel-generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
+index cb23bb2fc2d4..cd32049dff46 100644
+--- a/nixos/tests/kernel-generic.nix
++++ b/nixos/tests/kernel-generic.nix
+@@ -32,6 +32,7 @@ with pkgs; {
+   linux_5_4 = makeKernelTest "5.4" linuxPackages_5_4;
+   linux_5_10 = makeKernelTest "5.10" linuxPackages_5_10;
+   linux_5_12 = makeKernelTest "5.12" linuxPackages_5_12;
++  linux_5_13 = makeKernelTest "5.13" linuxPackages_5_13;
+ 
+   linux_testing = makeKernelTest "testing" linuxPackages_testing;
+ }
