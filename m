@@ -1,35 +1,82 @@
-From: "tuxinaut" <tuxinaut@users.noreply.github.com>
+From: =?utf-8?q?Denny_Sch=C3=A4fer?= <denny.schaefer@tuxinaut.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] complete-alias: init at 1.10.0
-Date: Mon, 28 Jun 2021 20:45:55 +0000
-Message-ID: <128551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] complete-alias: init at 1.10.0
+Date: Mon, 28 Jun 2021 20:45:56 +0000
+Message-ID: <128551.patch.a619e1bdd2bc@nixpkgs.nixlore.dev>
+In-Reply-To: <128551@nixpkgs.nixlore.dev>
+References: <128551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128551/commits/a619e1bdd2bc84770fc4eb24c5160bb50788a2a7
 X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Have [complete-alias](https://github.com/cykerway/complete-alias) available as nix package.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 128551"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128551
-base-commit: e4ee74de2d2003aa863177672b1383b55d40a7bf
+ pkgs/tools/misc/complete-alias/default.nix | 43 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/tools/misc/complete-alias/default.nix
+
+diff --git a/pkgs/tools/misc/complete-alias/default.nix b/pkgs/tools/misc/complete-alias/default.nix
+new file mode 100644
+index 000000000000..721e99427bb6
+--- /dev/null
++++ b/pkgs/tools/misc/complete-alias/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, fetchFromGitHub
++, stdenvNoCC
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "complete-alias";
++  version = "1.10.0";
++
++  src = fetchFromGitHub {
++    owner = "cykerway";
++    repo = pname;
++    rev = version;
++    sha256 = "1s0prdnmb2qnzc8d7ddldzqa53yc10qq0lbgx2l9dzmz8pdwylyc";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    # required for the patchShebangs setup hook
++    chmod +x complete_alias
++
++    patchShebangs complete_alias
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp -r complete_alias "$out"/bin
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Automagical shell alias completion";
++    homepage = "https://github.com/cykerway/complete-alias";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ tuxinaut ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5ff5b177760c..aa7530794d86 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23270,6 +23270,8 @@ in
+ 
+   communi = libsForQt5.callPackage ../applications/networking/irc/communi { };
+ 
++  complete-alias = callPackage ../tools/misc/complete-alias { };
++
+   confclerk = callPackage ../applications/misc/confclerk { };
+ 
+   copyq = libsForQt514.callPackage ../applications/misc/copyq { };
