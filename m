@@ -1,33 +1,56 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.ebuild-mode: init at 1.52
-Date: Mon, 28 Jun 2021 14:03:09 +0000
-Message-ID: <128507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.ebuild-mode: init at 1.52
+Date: Mon, 28 Jun 2021 14:03:10 +0000
+Message-ID: <128507.patch.ee8bdde2cea2@nixpkgs.nixlore.dev>
+In-Reply-To: <128507@nixpkgs.nixlore.dev>
+References: <128507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128507/commits/ee8bdde2cea283e4ca01736d07626852fda7d3bc
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128507
-base-commit: 2db14a9cb5a9477b80db549b302b15cbebc77b3d
+ .../elisp-packages/ebuild-mode/default.nix      | 17 +++++++++++++++++
+ .../emacs/elisp-packages/manual-packages.nix    |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix
+new file mode 100644
+index 000000000000..1e4036b4c27d
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix
+@@ -0,0 +1,17 @@
++{ lib, trivialBuild, fetchurl }:
++
++trivialBuild rec {
++  pname = "ebuild-mode";
++  version = "1.52";
++
++  src = fetchurl {
++    url = "https://dev.gentoo.org/~ulm/emacs/ebuild-mode-${version}.tar.xz";
++    sha256 = "10nikbbwh612qlnms2i31963a0h3ccyg85vrxlizdpsqs4cjpg6h";
++  };
++
++  meta = with lib; {
++    description = "Major modes for Gentoo package files";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ qyliss ];
++  };
++}
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 7ccd96a9ca08..b2a66c92aea2 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -199,6 +199,8 @@
+ 
+   # Packages made the classical callPackage way
+ 
++  ebuild-mode = callPackage ./ebuild-mode { };
++
+   emacspeak = callPackage ./emacspeak { };
+ 
+   ess-R-object-popup = callPackage ./ess-R-object-popup { };
