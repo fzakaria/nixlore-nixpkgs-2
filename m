@@ -1,17 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lmnotify: update description
-Date: Mon, 28 Jun 2021 12:17:08 +0000
-Message-ID: <128497.r693884911@nixpkgs.nixlore.dev>
-In-Reply-To: <128497@nixpkgs.nixlore.dev>
-References: <128497@nixpkgs.nixlore.dev>
+Subject: Re: onlyoffice-bin: Fail to start on Wayland, could not load plugin "wayland-egl"
+Date: Mon, 28 Jun 2021 12:28:41 +0000
+Message-ID: <128485.c869642809@nixpkgs.nixlore.dev>
+In-Reply-To: <128485@nixpkgs.nixlore.dev>
+References: <128485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128497#pullrequestreview-693884911
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128485#issuecomment-869642809
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Could you try with
+```bash
+QT_QPA_PLATFORM=wayland onlyoffice-desktopeditors
+```
+and
+```bash
+QT_QPA_PLATFORM=xcb onlyoffice-desktopeditors
+```
