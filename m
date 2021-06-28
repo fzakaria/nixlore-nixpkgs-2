@@ -1,32 +1,35 @@
-From: "Ben Kelly" <31394095+bezmuth@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Correction to version label
-Date: Mon, 28 Jun 2021 19:33:41 +0000
-Message-ID: <128541.patch.53de65b2a619@nixpkgs.nixlore.dev>
-In-Reply-To: <128541@nixpkgs.nixlore.dev>
-References: <128541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.matrix-nio: 0.18.1 -> 0.18.3
+Date: Mon, 28 Jun 2021 19:35:37 +0000
+Message-ID: <128542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128541/commits/53de65b2a6199b7840f5dad2aaa8e45fcaeffcd7
-X-GitHub-Login: bezmuth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128542
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/misc/emulators/citra/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/citra/default.nix b/pkgs/misc/emulators/citra/default.nix
-index 648f9f658d9a..354bb8bc7164 100644
---- a/pkgs/misc/emulators/citra/default.nix
-+++ b/pkgs/misc/emulators/citra/default.nix
-@@ -2,7 +2,7 @@
- 
- mkDerivation {
-   pname = "citra";
--  version = "2021-07-01";
-+  version = "unstable-2021-07-01";
- 
-   src = fetchFromGitHub {
-     owner = "citra-emu";
+Updated.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128542
+base-commit: 4fd01eb2ee0862712ced9907dca232daa8db0648
