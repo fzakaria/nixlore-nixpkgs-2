@@ -1,23 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsce/asciidoctor.asciidoctor-vscode: init at 2.8.9
-Date: Mon, 28 Jun 2021 05:59:30 +0000
-Message-ID: <128470.r693578299@nixpkgs.nixlore.dev>
-In-Reply-To: <128470@nixpkgs.nixlore.dev>
-References: <128470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-21.05] radare2: 5.3.0 -> 5.3.1
+Date: Mon, 28 Jun 2021 06:02:59 +0000
+Message-ID: <128478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128470#pullrequestreview-693578299
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128478
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(cherry picked from commit 9afd1530d735f58b169e6aaa690b9056817377cd)
 
-LGTM
+###### Motivation for this change
 
-Result of nixpkgs-review pr 128470 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+fixes https://github.com/NixOS/nixpkgs/issues/128421
 
-- vscode-extensions.asciidoctor.asciidoctor-vscode
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128478
+base-commit: 1d7058d82d18e4656bb75b4976b501caa63e4b66
