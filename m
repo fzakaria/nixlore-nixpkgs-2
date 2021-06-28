@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireless-regdb: 2020.04.29 -> 2021.04.21
-Date: Mon, 28 Jun 2021 12:11:00 +0000
-Message-ID: <128495.merged.1624882260@nixpkgs.nixlore.dev>
-In-Reply-To: <128495@nixpkgs.nixlore.dev>
-References: <128495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] ghostwriter: 2.0.1 -> 2.0.2
+Date: Mon, 28 Jun 2021 12:14:54 +0000
+Message-ID: <128305.merged.1624882494@nixpkgs.nixlore.dev>
+In-Reply-To: <128305@nixpkgs.nixlore.dev>
+References: <128305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128495
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128305
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61e5b67c99e877b327a2b3b1320b76b860c11b09.
+Merged into release-21.05 as bf3efb9692bcea50c2bc08d962ffa3e477ee4e62.
