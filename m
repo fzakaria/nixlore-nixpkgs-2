@@ -1,20 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vault-bin: wrap with gawk glibc
-Date: Mon, 28 Jun 2021 22:03:39 +0000
-Message-ID: <128516.c870075080@nixpkgs.nixlore.dev>
-In-Reply-To: <128516@nixpkgs.nixlore.dev>
-References: <128516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 2.2.3 -> 2.3.0
+Date: Mon, 28 Jun 2021 22:04:00 +0000
+Message-ID: <128520.r694430771@nixpkgs.nixlore.dev>
+In-Reply-To: <128520@nixpkgs.nixlore.dev>
+References: <128520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128516#issuecomment-870075080
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128520#pullrequestreview-694430771
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128516` at 634c9ac9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
+Built and briefly tested: Looks good.
 
-- vault
-- vault-bin
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
