@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libavif: 0.9.1 -> 0.9.2
-Date: Mon, 28 Jun 2021 15:22:25 +0000
-Message-ID: <128064.c869777441@nixpkgs.nixlore.dev>
-In-Reply-To: <128064@nixpkgs.nixlore.dev>
-References: <128064@nixpkgs.nixlore.dev>
+Subject: Re: tdesktop takes 30s to show the main window with pipewire
+Date: Mon, 28 Jun 2021 15:25:02 +0000
+Message-ID: <128514.c869779479@nixpkgs.nixlore.dev>
+In-Reply-To: <128514@nixpkgs.nixlore.dev>
+References: <128514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128064#issuecomment-869777441
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128514#issuecomment-869779479
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds simple enough patch to just pick: PR #128519
+The configuration snippet you posted ENABLES pulseaudio emulation in pipewire. There was indeed an issue like this in the pulse emulation but it was fixed over half a year ago. FWIW telegram-desktop opens its window in ~2s here.
