@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cling is packaged in a way that makes it slightly inconvenient to work with an external clang
-Date: Mon, 28 Jun 2021 23:03:30 +0000
-Message-ID: <107970.c870102066@nixpkgs.nixlore.dev>
-In-Reply-To: <107970@nixpkgs.nixlore.dev>
-References: <107970@nixpkgs.nixlore.dev>
+Subject: Re: Plasma: Install Discover by default
+Date: Mon, 28 Jun 2021 23:03:31 +0000
+Message-ID: <107988.c870102075@nixpkgs.nixlore.dev>
+In-Reply-To: <107988@nixpkgs.nixlore.dev>
+References: <107988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107970#issuecomment-870102066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107988#issuecomment-870102075
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
