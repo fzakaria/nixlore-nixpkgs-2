@@ -1,22 +1,19 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop takes 30s to show the main window with pipewire
-Date: Mon, 28 Jun 2021 16:37:33 +0000
-Message-ID: <128514.c869835041@nixpkgs.nixlore.dev>
-In-Reply-To: <128514@nixpkgs.nixlore.dev>
-References: <128514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gupnp: 1.2.4 -> 1.2.7
+Date: Mon, 28 Jun 2021 16:44:28 +0000
+Message-ID: <128448.r694173128@nixpkgs.nixlore.dev>
+In-Reply-To: <128448@nixpkgs.nixlore.dev>
+References: <128448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128514#issuecomment-869835041
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128448#pullrequestreview-694173128
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> X11 or Wayland?
+Approved.
 
-X11 with KDE.
-```
-KDE Plasma Version: 5.21.5
-KDE Frameworks Version: 5.81.0
-Qt Version: 5.15.2
-```
+LGTM.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
