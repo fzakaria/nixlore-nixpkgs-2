@@ -1,19 +1,20 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 3.2.2 -> 3.3.0
-Date: Mon, 28 Jun 2021 21:30:21 +0000
-Message-ID: <128556.r694410863@nixpkgs.nixlore.dev>
-In-Reply-To: <128556@nixpkgs.nixlore.dev>
-References: <128556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-ipmi: init at 0.5.1
+Date: Mon, 28 Jun 2021 21:31:24 +0000
+Message-ID: <128559.c870058874@nixpkgs.nixlore.dev>
+In-Reply-To: <128559@nixpkgs.nixlore.dev>
+References: <128559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128556#pullrequestreview-694410863
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128559#issuecomment-870058874
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 128559` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Did some super basic testing. If the `fishPlugins.pure` build failure is okay I approve.
+  2 packages built:
 
-Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
+- python38Packages.python-ipmi
+- python39Packages.python-ipmi
