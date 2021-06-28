@@ -1,15 +1,23 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Kernels 2021-06-28
-Date: Mon, 28 Jun 2021 18:34:05 +0000
-Message-ID: <128538.c869921932@nixpkgs.nixlore.dev>
-In-Reply-To: <128538@nixpkgs.nixlore.dev>
-References: <128538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
+Date: Mon, 28 Jun 2021 18:34:23 +0000
+Message-ID: <128503.rc660025440@nixpkgs.nixlore.dev>
+In-Reply-To: <128503.rc660018277@nixpkgs.nixlore.dev>
+References: <128503@nixpkgs.nixlore.dev> <128503.rc660018277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128538#issuecomment-869921932
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r660025440
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test kernel-latest kernel-lts latestKernel.login latestKernel.hardened
+> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+> @@ -23,6 +23,8 @@ assertExecutable() {
+>  
+>  # --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
+>  # --suffix
+> +# --prefix-dedup    ENV SEP VAL   : same as --prefix/--suffix, but adding the same value twice skips it
+> +# --suffix-dedup
+
+Maybe you should look at the comments in https://github.com/NixOS/nixpkgs/pull/127678
