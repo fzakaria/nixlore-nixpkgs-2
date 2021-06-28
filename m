@@ -1,26 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages_5_13.perf: fix build
-Date: Mon, 28 Jun 2021 18:32:11 +0000
-Message-ID: <128537.c869920827@nixpkgs.nixlore.dev>
-In-Reply-To: <128537@nixpkgs.nixlore.dev>
-References: <128537@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Kernels 2021-06-28
+Date: Mon, 28 Jun 2021 18:32:30 +0000
+Message-ID: <128538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128537#issuecomment-869920827
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128538
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/128537
+###### Motivation for this change
+recent kernels versions
 
-5 packages marked as broken and skipped:
-linuxPackages_4_14.perf linuxPackages_4_19.perf linuxPackages_4_4.perf linuxPackages_4_9.perf linuxPackages_hardkernel_4_14.perf
+###### Things done
 
-1 package failed to build:
-linuxPackages_xanmod.perf
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-10 packages built:
-cargo-flamegraph linuxPackages-libre.perf linuxPackages.perf linuxPackages_5_12.perf linuxPackages_5_13.perf linuxPackages_5_4.perf linuxPackages_latest-libre.perf linuxPackages_lqx.perf linuxPackages_testing_bcachefs.perf linuxPackages_zen.perf
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128538
+base-commit: a4acf6de68696a4696a93df5fa7db2fc4a7122df
