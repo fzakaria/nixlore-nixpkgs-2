@@ -1,35 +1,49 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdesktop: 2.8.1 -> 2.8.3
-Date: Mon, 28 Jun 2021 11:38:57 +0000
-Message-ID: <128496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tdesktop: 2.8.1 -> 2.8.3
+Date: Mon, 28 Jun 2021 11:38:58 +0000
+Message-ID: <128496.patch.3864c36b790f@nixpkgs.nixlore.dev>
+In-Reply-To: <128496@nixpkgs.nixlore.dev>
+References: <128496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128496/commits/3864c36b790f253e5109f833a788ece7e2dfbaa4
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-TODO: Test the binary (I should be able to test it in a few hours but new maintainers would be welcome).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128496
-base-commit: 76644811328298d6c715f17ec7ae8fb86376a8f1
+ .../instant-messengers/telegram/tdesktop/default.nix        | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index 16f2c52e6446..76d149048a3a 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -23,7 +23,8 @@ let
+   tg_owt = callPackage ./tg_owt.nix {};
+ in mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "2.8.1";
++  version = "2.8.3";
++  # Note: Update via pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
+ 
+   # Telegram-Desktop with submodules
+   src = fetchFromGitHub {
+@@ -31,7 +32,7 @@ in mkDerivation rec {
+     repo = "tdesktop";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "1wf9806al6mzyd8nr37cdk6q2r354acixdqyjchi4r58drm99yv0";
++    sha256 = "1ywxsy3a99sdibipriblbzskmkqbnxwrz3lavfdr134wq8w8rjf7";
+   };
+ 
+   postPatch = ''
+@@ -97,6 +98,7 @@ in mkDerivation rec {
+ 
+   passthru = {
+     inherit tg_owt;
++    updateScript = ./update.py;
+   };
+ 
+   meta = {
