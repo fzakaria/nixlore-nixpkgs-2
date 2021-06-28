@@ -1,25 +1,33 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-21.05] tdesktop: 2.7.5 -> 2.8.0 -> 2.8.1 -> 2.8.3 -> 2.8.4 -> 2.8.11
-Date: Mon, 28 Jun 2021 10:27:17 +0000
-Message-ID: <128484.c869568290@nixpkgs.nixlore.dev>
-In-Reply-To: <128484@nixpkgs.nixlore.dev>
-References: <128484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnuradio3_8: 3.8.3.0 -> 3.8.3.1
+Date: Mon, 28 Jun 2021 10:27:21 +0000
+Message-ID: <128491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128484#issuecomment-869568290
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128491
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @drupol as I noted in [#128219 (comment)](https://github.com/NixOS/nixpkgs/pull/128219#issuecomment-869049653) I still don't see a reason to backport this so we should document this (see also https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#backporting-changes: "4. When the reason to backport is not obvious from the original commit message, use git cherry-pick -xe and add a reason.").
+###### Motivation for this change
 
-The sole reason why I'm backporting this is just to have Telegram 2.8.1 for `release-21.05`. I haven't backported any other changes (https://github.com/NixOS/nixpkgs/commit/e9e5f5f84dedea81605e493ea6cec41275a9a8fd).
+###### Things done
 
-> Our criteria are pretty lax (https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes) but usually we only backport security updates and patch releases.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Yep, I saw this yesterday. Apparently, bumping/updating packages is part of the criteria for backport, so, I don't see why this would not be allowed now. Or I misunderstand something?
-
-> PS: [0d509d3](https://github.com/NixOS/nixpkgs/commit/0d509d366d4fc692a9dc81366445e29da81202e6) was part of #128219 and not "directly committed to master without PR". I don't mind but just as a FYI ;)
-
-Oops, you're right, please accept my apologies for that! I will fix the description and remove the irrelevant part.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128491
+base-commit: 4826d60ba2724b0e9f56438ae0394424e32efc6a
