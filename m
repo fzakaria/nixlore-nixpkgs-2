@@ -1,15 +1,20 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinc_pre: 1.1pre17 -> 1.1pre18
-Date: Mon, 28 Jun 2021 20:55:43 +0000
-Message-ID: <128479.merged.1624913743@nixpkgs.nixlore.dev>
-In-Reply-To: <128479@nixpkgs.nixlore.dev>
-References: <128479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2021.6.21 -> 2021.6.28
+Date: Mon, 28 Jun 2021 20:56:57 +0000
+Message-ID: <128554.c870035681@nixpkgs.nixlore.dev>
+In-Reply-To: <128554@nixpkgs.nixlore.dev>
+References: <128554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128479
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128554#issuecomment-870035681
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a167cb8124663fbe72bfc4b7233a9c68116f21a9.
+Result of `nixpkgs-review pr 128554` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.hstspreload
+- python39Packages.hstspreload
