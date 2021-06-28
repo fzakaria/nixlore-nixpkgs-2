@@ -1,36 +1,60 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages_5_13.perf: fix build
-Date: Mon, 28 Jun 2021 18:23:23 +0000
-Message-ID: <128537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages_5_13.perf: fix build
+Date: Mon, 28 Jun 2021 18:23:24 +0000
+Message-ID: <128537.patch.a128e443c4cf@nixpkgs.nixlore.dev>
+In-Reply-To: <128537@nixpkgs.nixlore.dev>
+References: <128537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128537/commits/a128e443c4cfaef1d2f13b0d91d3cc2d86804953
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Also add optional libcap and zstd
-
-The scripts directory was majorly changed, and  most than half the files needs to be patched to be usable.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128537
-base-commit: b11897615150d25e07b16ab00398accbce1b77f6
+ pkgs/os-specific/linux/kernel/perf.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/perf.nix b/pkgs/os-specific/linux/kernel/perf.nix
+index ae27839c8cd3..b58bca352e63 100644
+--- a/pkgs/os-specific/linux/kernel/perf.nix
++++ b/pkgs/os-specific/linux/kernel/perf.nix
+@@ -1,12 +1,14 @@
+ { lib, stdenv, kernel, elfutils, python2, python3, perl, newt, slang, asciidoc, xmlto, makeWrapper
+ , docbook_xsl, docbook_xml_dtd_45, libxslt, flex, bison, pkg-config, libunwind, binutils
+ , libiberty, audit, libbfd, libopcodes, openssl, systemtap, numactl
+-, zlib, withGtk ? false, gtk2 ? null
++, zlib
++, withGtk ? false, gtk2
++, withZstd ? true, zstd
++, withLibcap ? true, libcap
+ }:
+ 
+ with lib;
+ 
+-assert withGtk -> gtk2 != null;
+ assert versionAtLeast kernel.version "3.12";
+ 
+ stdenv.mkDerivation {
+@@ -42,7 +44,9 @@ stdenv.mkDerivation {
+     elfutils newt slang libunwind libbfd zlib openssl systemtap.stapBuild numactl
+     libopcodes python3 perl
+   ] ++ lib.optional withGtk gtk2
+-    ++ (if (versionAtLeast kernel.version "4.19") then [ python3 ] else [ python2 ]);
++    ++ (if (versionAtLeast kernel.version "4.19") then [ python3 ] else [ python2 ])
++    ++ lib.optional withZstd zstd
++    ++ lib.optional withLibcap libcap;
+ 
+   # Note: we don't add elfutils to buildInputs, since it provides a
+   # bad `ld' and other stuff.
+@@ -55,7 +59,7 @@ stdenv.mkDerivation {
+   ];
+ 
+   postPatch = ''
+-    patchShebangs scripts/bpf_helpers_doc.py
++    patchShebangs scripts
+   '';
+ 
+   doCheck = false; # requires "sparse"
