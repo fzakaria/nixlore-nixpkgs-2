@@ -1,31 +1,31 @@
 From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] linux: 5.10.45 -> 5.10.47
-Date: Mon, 28 Jun 2021 18:32:36 +0000
-Message-ID: <128538.patch.f52103a4e691@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] linux: 5.12.12 -> 5.12.14
+Date: Mon, 28 Jun 2021 18:32:37 +0000
+Message-ID: <128538.patch.d28212b0842f@nixpkgs.nixlore.dev>
 In-Reply-To: <128538@nixpkgs.nixlore.dev>
 References: <128538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128538/commits/f52103a4e69179631828d453ba0ca68add15952c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128538/commits/d28212b0842fea0e03376247320f7b41da4abef1
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.12.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
-index e11b5db3d303..deec1b3a475f 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.12.nix b/pkgs/os-specific/linux/kernel/linux-5.12.nix
+index 5cc25f4a6dac..93e7499c8dd0 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.12.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.12.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "5.10.45";
-+  version = "5.10.47";
+-  version = "5.12.12";
++  version = "5.12.14";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
@@ -33,8 +33,8 @@ index e11b5db3d303..deec1b3a475f 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "01rmw5rnxyybr8sh0v9rgamrg71ign2nr7m0ilrq9704k6dj9dzj";
-+    sha256 = "1ig1kb10729xyawm2zqzx8slpdbylgwms7b5vkhw3q6iwqpjmd9h";
+-    sha256 = "1a1ymbgkp8ngrkf7cfjrn56zb9qz1mm1j1pmd60g85ln7nyb4ai1";
++    sha256 = "1b3xnb62n53vm6larkvv2vzd9w7cjnqh8zh6jzq9lpcg12c3pjlh";
    };
  
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_10 ];
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_12 ];
