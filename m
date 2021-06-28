@@ -1,20 +1,35 @@
-From: "yesbox" <yesbox@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chia: unbreak
-Date: Mon, 28 Jun 2021 20:48:51 +0000
-Message-ID: <128498.c870031008@nixpkgs.nixlore.dev>
-In-Reply-To: <128498@nixpkgs.nixlore.dev>
-References: <128498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] shared-mime-info: fix cross build
+Date: Mon, 28 Jun 2021 20:51:39 +0000
+Message-ID: <128553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128498#issuecomment-870031008
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128553
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. Although I wonder, why not remove the specific version from the dependencies instead of replacing them? That looks less painful to maintain.
+###### Motivation for this change
 
-```
--    "click==7.1.2",  # For the CLI
-+    "click",  # For the CLI
-```
+An update broke it because the build relies on a binary that also gets compiled.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128553
+base-commit: ce8ca923bb62d896fac7b593f3abe2597d564d0c
