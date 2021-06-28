@@ -1,24 +1,35 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.portalocker: 1.7.0 -> 2.3.0
-Date: Mon, 28 Jun 2021 22:04:16 +0000
-Message-ID: <128562.rc660146125@nixpkgs.nixlore.dev>
-In-Reply-To: <128562.patch.1ca30a94b464@nixpkgs.nixlore.dev>
-References: <128562@nixpkgs.nixlore.dev> <128562.patch.1ca30a94b464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adoptopenjdk-bin: 11.0.10 -> 11.0.11, 16.0.0 -> 16.0.1, 8.0.282 -> 8.0.292
+Date: Mon, 28 Jun 2021 22:06:28 +0000
+Message-ID: <128563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128562#discussion_r660146125
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128563
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
-> @@ -6,7 +6,7 @@ let
->      prePatch = (attrs.prePatch or "") + ''
->        rm -f azure_bdist_wheel.py tox.ini
->        substituteInPlace setup.py \
-> -        --replace "cryptography>=2.3.1,<3.0.0" "cryptography"
-> +        --replace "cryptography>=3.2,<3.4" "cryptography"
+###### Motivation for this change
+Update to latest adoptopenjdk releases. fixes #128407
 
-updated this substituteInPlace https://hydra.nixos.org/build/146088369/nixlog/99
-`substituteStream(): WARNING: pattern 'cryptography>=2.3.1,<3.0.0' doesn't match anything in file 'setup.py'`
+###### Things done
+Executed `generate-sources.py`.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128563
+base-commit: 0c556f31caba6f198b2d77f1e4b33d53dd58ee81
