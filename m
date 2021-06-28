@@ -1,49 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdesktop: 2.8.1 -> 2.8.3
-Date: Mon, 28 Jun 2021 11:38:58 +0000
-Message-ID: <128496.patch.3864c36b790f@nixpkgs.nixlore.dev>
-In-Reply-To: <128496@nixpkgs.nixlore.dev>
-References: <128496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] languagetool: 5.3 -> 5.4
+Date: Mon, 28 Jun 2021 11:40:37 +0000
+Message-ID: <128283.r693854984@nixpkgs.nixlore.dev>
+In-Reply-To: <128283@nixpkgs.nixlore.dev>
+References: <128283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128496/commits/3864c36b790f253e5109f833a788ece7e2dfbaa4
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128283#pullrequestreview-693854984
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/telegram/tdesktop/default.nix        | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index 16f2c52e6446..76d149048a3a 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -23,7 +23,8 @@ let
-   tg_owt = callPackage ./tg_owt.nix {};
- in mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "2.8.1";
-+  version = "2.8.3";
-+  # Note: Update via pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
- 
-   # Telegram-Desktop with submodules
-   src = fetchFromGitHub {
-@@ -31,7 +32,7 @@ in mkDerivation rec {
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "1wf9806al6mzyd8nr37cdk6q2r354acixdqyjchi4r58drm99yv0";
-+    sha256 = "1ywxsy3a99sdibipriblbzskmkqbnxwrz3lavfdr134wq8w8rjf7";
-   };
- 
-   postPatch = ''
-@@ -97,6 +98,7 @@ in mkDerivation rec {
- 
-   passthru = {
-     inherit tg_owt;
-+    updateScript = ./update.py;
-   };
- 
-   meta = {
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
