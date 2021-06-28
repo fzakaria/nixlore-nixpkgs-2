@@ -1,19 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] natron: 2.3.15 -> 2.4.0
-Date: Mon, 28 Jun 2021 21:36:01 +0000
-Message-ID: <121212.rc660132908@nixpkgs.nixlore.dev>
-In-Reply-To: <121212.patch.2275ca80a8ac@nixpkgs.nixlore.dev>
-References: <121212@nixpkgs.nixlore.dev> <121212.patch.2275ca80a8ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
+Date: Mon, 28 Jun 2021 22:05:43 +0000
+Message-ID: <121518.c870076338@nixpkgs.nixlore.dev>
+In-Reply-To: <121518@nixpkgs.nixlore.dev>
+References: <121518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121212#discussion_r660132908
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-870076338
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/natron/default.nix b/pkgs/applications/video/natron/default.nix
-> @@ -1,21 +1,21 @@
->  { lib, stdenv, fetchurl, qt4, pkg-config, boost, expat, cairo, python2Packages,
+**Reminder: Please review!**
 
-Can we remove python2?
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
