@@ -1,34 +1,20 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shared-mime-info: prevent rebuilds
-Date: Mon, 28 Jun 2021 20:51:41 +0000
-Message-ID: <128553.patch.7d2f10e8d520@nixpkgs.nixlore.dev>
-In-Reply-To: <128553@nixpkgs.nixlore.dev>
-References: <128553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyfronius: init at 0.5.2
+Date: Mon, 28 Jun 2021 20:52:25 +0000
+Message-ID: <128552.c870033170@nixpkgs.nixlore.dev>
+In-Reply-To: <128552@nixpkgs.nixlore.dev>
+References: <128552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128553/commits/7d2f10e8d5202691ae9a78107511c2e63e156aaa
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128552#issuecomment-870033170
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/shared-mime-info/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 128552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/misc/shared-mime-info/default.nix b/pkgs/data/misc/shared-mime-info/default.nix
-index 21ea4bd9e38c..63b8467e6cc5 100644
---- a/pkgs/data/misc/shared-mime-info/default.nix
-+++ b/pkgs/data/misc/shared-mime-info/default.nix
-@@ -39,8 +39,10 @@ stdenv.mkDerivation rec {
-     pkg-config
-     gettext
-     itstool
-+  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     libxml2
--  ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) shared-mime-info;
-+    shared-mime-info
-+  ];
- 
-   buildInputs = [
-     libxml2
+  2 packages built:
+
+- python38Packages.pyfronius
+- python39Packages.pyfronius
