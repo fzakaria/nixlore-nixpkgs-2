@@ -1,41 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetty: 9.4.39.v20210325 -> 9.4.41.v20210516
-Date: Mon, 28 Jun 2021 08:33:09 +0000
-Message-ID: <128487.patch.5c4faf5e5a59@nixpkgs.nixlore.dev>
-In-Reply-To: <128487@nixpkgs.nixlore.dev>
-References: <128487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scrcpy: 1.17 -> 1.18
+Date: Mon, 28 Jun 2021 08:38:05 +0000
+Message-ID: <128488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128487/commits/5c4faf5e5a59b0b3941e593adae14f735ee765cc
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128488
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport jetty-9.4.41.v20210516 to nixos-21.05
-to address CVE-2021-28169.
+###### Motivation for this change
 
-Closes #128381
+Updates `scrcpy` to the [1.18 release](https://github.com/Genymobile/scrcpy/releases/tag/v1.18).
 
-(cherry picked from commit 8bfc237eb3bf79b42def350c5cf8b7c673deda79)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/http/jetty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
-index a8c45c488725..d9830df4f454 100644
---- a/pkgs/servers/http/jetty/default.nix
-+++ b/pkgs/servers/http/jetty/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jetty";
--  version = "9.4.39.v20210325";
-+  version = "9.4.41.v20210516";
-   src = fetchurl {
-     url = "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-distribution/${version}/jetty-distribution-${version}.tar.gz";
--    sha256 = "0mn3ranh599w946cnykj7sbkj4w7ddpdhly7njmalsgabfbk8qv5";
-+    sha256 = "sha256-hFQC1UiqZbbvyMf1FC3eqvVga3QdPWh0fbotatkVHBI=";
-   };
- 
-   dontBuild = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/128488
+base-commit: 536cb54f81045ab9658feb70fe5128d5f3086400
