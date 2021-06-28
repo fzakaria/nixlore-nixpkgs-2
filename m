@@ -1,27 +1,33 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
-Date: Mon, 28 Jun 2021 18:25:15 +0000
-Message-ID: <128503.rc660019998@nixpkgs.nixlore.dev>
-In-Reply-To: <128503.patch.c67f885fe4cf@nixpkgs.nixlore.dev>
-References: <128503@nixpkgs.nixlore.dev> <128503.patch.c67f885fe4cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] volk: 2.4.1 -> 2.5.0
+Date: Mon, 28 Jun 2021 18:27:13 +0000
+Message-ID: <128494.c869917487@nixpkgs.nixlore.dev>
+In-Reply-To: <128494@nixpkgs.nixlore.dev>
+References: <128494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r660019998
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128494#issuecomment-869917487
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -61,13 +63,41 @@ makeWrapper() {
-> [...]
-> +                        # As an example, adding /bin to a colon-separated environment variable would remove:
-> +                        # - /bin:*
-> +                        # - *:/bin:*
-> +                        # - *:/bin
-> +                        echo "OLDIFS=\$IFS"
-> +                        echo "value=${value@Q}"
-> +                        echo "IFS=${separator@Q}"
-> +                        echo "for v in \$value; do"
+> Not related to the update, but the Darwin build should succeed I think with:
+> 
+> ```diff
+> diff --git i/pkgs/development/libraries/volk/default.nix w/pkgs/development/libraries/volk/default.nix
+> index 574a90d2272..6a6cccdd47d 100644
+> --- i/pkgs/development/libraries/volk/default.nix
+> +++ w/pkgs/development/libraries/volk/default.nix
+> @@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>    cmakeFlags = lib.optionals (!enableModTool) [ "-DENABLE_MODTOOL=OFF" ];
+> -  postInstall = ''
+> +  postInstall = lib.optionalString stdenv.isDarwin ''
+>      ${removeReferencesTo}/bin/remove-references-to -t ${stdenv.cc} $(readlink -f $out/lib/libvolk.so)
+>    '';
+>  
+> ```
 
-Can't you unroll this loop at compile time? I.e. emit a line for each value, instead of looping at runtime.
+`stdenv.isDarwin` or `!stdenv.isDarwin`? Using `stdenv.isDarwin` won't cause any effect on darwin (but it will on linux)
