@@ -1,15 +1,35 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop takes 30s to show the main window with pipewire
-Date: Mon, 28 Jun 2021 15:25:02 +0000
-Message-ID: <128514.c869779479@nixpkgs.nixlore.dev>
-In-Reply-To: <128514@nixpkgs.nixlore.dev>
-References: <128514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add easystroke to available packages
+Date: Mon, 28 Jun 2021 15:28:51 +0000
+Message-ID: <128513.rc659891253@nixpkgs.nixlore.dev>
+In-Reply-To: <128513.patch.868b3d05b113@nixpkgs.nixlore.dev>
+References: <128513@nixpkgs.nixlore.dev> <128513.patch.868b3d05b113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128514#issuecomment-869779479
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128513#discussion_r659891253
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The configuration snippet you posted ENABLES pulseaudio emulation in pipewire. There was indeed an issue like this in the pulse emulation but it was fixed over half a year ago. FWIW telegram-desktop opens its window in ~2s here.
+> diff --git a/pkgs/applications/misc/easystroke/default.nix b/pkgs/applications/misc/easystroke/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "easystroke";
+> +  version = "patched-2018-12-05";
+> +  src = fetchTarball {
+> +    url = "https://github.com/thjaeger/easystroke/archive/refs/tags/0.6.0.tar.gz";
+> +    sha256 = "0kgzmwxqgbq3cgp2rvj09j9rk6h7ynbibim4mins3wzalgwy68dv";
+> +  };
+
+```suggestion
+  src = fetchFromGitHub {
+    owner = "thjaeger";
+    repo = "easystroke";
+    rev = "0.6.0";
+    sha256 = "0kgzmwxqgbq3cgp2rvj09j9rk6h7ynbibim4mins3wzalgwy68dv";
+  };
+```
+Per guidelines, the most specific function should be used. Also note that `fetchTarball` is not meant to be used to fetch sources anyway.
