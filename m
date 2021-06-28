@@ -1,15 +1,323 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-direnv: 1.2.6 -> 1.4.0
-Date: Mon, 28 Jun 2021 10:12:19 +0000
-Message-ID: <128489.merged.1624875139@nixpkgs.nixlore.dev>
-In-Reply-To: <128489@nixpkgs.nixlore.dev>
-References: <128489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] zeromq: 4.3.2 -> 4.3.3
+Date: Mon, 28 Jun 2021 10:19:09 +0000
+Message-ID: <128453.c869562987@nixpkgs.nixlore.dev>
+In-Reply-To: <128453@nixpkgs.nixlore.dev>
+References: <128453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128489
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128453#issuecomment-869562987
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0496656984b6035c2faf5568e4f0b5b0ff334850.
+Result of `nixpkgs-review pr 128453` at f4310567 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  238 packages marked as broken and skipped:
+
+- Literate
+- OVMF-CSM
+- acoustidFingerprinter
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-13
+- alephone
+- ams-lv2
+- anki
+- ankisyncd
+- apfelgrid
+- applgrid
+- artyFX
+- asymptote
+- autotrace
+- bareos
+- beignet
+- betaflight-configurator
+- betterlockscreen
+- blastem
+- bless
+- bomi
+- boogie
+- bookworm
+- cassandra_2_1
+- cassandra_2_2
+- cmus
+- colmapWithCuda
+- couchdb
+- cpp_ethereum
+- cuter
+- dafny
+- deeptools
+- devede
+- dotnetPackages.Boogie
+- dotnetPackages.Dafny
+- dtools
+- electron_3
+- electron_4
+- electron_5
+- embree2
+- erlangR18
+- erlangR19
+- eterm
+- evilvte
+- exodus
+- ffmpeg_2
+- ffmpeg_2_8
+- firestarter
+- forge
+- freicoin
+- gitAndTools.git-dit
+- globulation2
+- gmtk
+- gnome3.gnome-boxes
+- gnome_mplayer
+- gnustep.back
+- gnustep.gorm
+- gnustep.gworkspace
+- gnustep.projectcenter
+- gnustep.system_preferences
+- gogs
+- gopro
+- green-pdfviewer
+- gtkd
+- gtmess
+- guitone
+- hal-hardware-analyzer
+- haskellPackages.haskell-snake
+- haskellPackages.mplayer-spot
+- haskellPackages.nyx-game
+- haskellPackages.piyo
+- haskellPackages.sbv
+- haskellPackages.xmonad-extras
+- hopper
+- i3lock-fancy
+- intecture-cli
+- intel-compute-runtime
+- intel-media-driver
+- invoice2data
+- isabelle
+- jboss
+- jfbpdf
+- jfbview
+- k2pdfopt
+- k3d
+- k9copy
+- keyfinder
+- kino
+- kiwix
+- kst
+- lfe_1_2
+- libav
+- libav_0_8
+- libav_11
+- libav_12
+- libguestfs
+- libvmi
+- linuxPackages_hardkernel_4_14.xpadneo
+- linuxPackages_hardkernel_latest.xpadneo
+- linuxPackages_testing_bcachefs.xpadneo
+- luxcorerender
+- magma
+- mailpile
+- mame
+- meo
+- mnemosyne
+- modem-manager-gui
+- mrxvt
+- mupdf_1_17
+- nixui
+- obs-linuxbrowser
+- obs-ndi
+- onedrive
+- opentsdb
+- pcsxr
+- pdfdiff
+- pgadmin
+- pig
+- poedit
+- polymake
+- processing
+- pulseeffects
+- python27Packages.HTSeq
+- python27Packages.fipy
+- python27Packages.foundationdb51
+- python27Packages.foundationdb52
+- python27Packages.foundationdb60
+- python27Packages.foundationdb61
+- python27Packages.foxdot
+- python27Packages.guestfs
+- python37Packages.HTSeq
+- python37Packages.caffe
+- python37Packages.cnvkit
+- python37Packages.dask-gateway
+- python37Packages.dask-jobqueue
+- python37Packages.dask-ml
+- python37Packages.dask-mpi
+- python37Packages.dask-xgboost
+- python37Packages.datashader
+- python37Packages.dicom2nifti
+- python37Packages.fipy
+- python37Packages.foundationdb51
+- python37Packages.foundationdb52
+- python37Packages.foundationdb60
+- python37Packages.foundationdb61
+- python37Packages.foxdot
+- python37Packages.guestfs
+- python37Packages.heudiconv
+- python37Packages.ibis-framework
+- python37Packages.ignite
+- python37Packages.intake
+- python37Packages.kmapper
+- python37Packages.nilearn
+- python37Packages.nipy
+- python37Packages.nipype
+- python37Packages.nitime
+- python37Packages.optuna
+- python37Packages.pycuda
+- python37Packages.pynvml
+- python37Packages.pytorchWithCuda
+- python37Packages.scikit-tda
+- python37Packages.slither-analyzer
+- python37Packages.streamz
+- python37Packages.stumpy
+- python38Packages.HTSeq
+- python38Packages.caffe
+- python38Packages.cnvkit
+- python38Packages.dask-gateway
+- python38Packages.dask-jobqueue
+- python38Packages.dask-ml
+- python38Packages.dask-mpi
+- python38Packages.dask-xgboost
+- python38Packages.datashader
+- python38Packages.dicom2nifti
+- python38Packages.fipy
+- python38Packages.foundationdb51
+- python38Packages.foundationdb52
+- python38Packages.foundationdb60
+- python38Packages.foundationdb61
+- python38Packages.foxdot
+- python38Packages.guestfs
+- python38Packages.ignite
+- python38Packages.intake
+- python38Packages.kmapper
+- python38Packages.nilearn
+- python38Packages.nipy
+- python38Packages.nipype
+- python38Packages.pycuda
+- python38Packages.pynvml
+- python38Packages.pytorchWithCuda
+- python38Packages.scikit-tda
+- python38Packages.slither-analyzer
+- python38Packages.streamz
+- python38Packages.stumpy
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- qemu_xen_4_8
+- qemu_xen_4_8-light
+- qlandkartegt
+- qubes-core-vchan-xen
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- root5
+- shotgun
+- slither-analyzer
+- sogo
+- solc
+- sonic-pi
+- sope
+- spark
+- split2flac
+- spotifywm
+- spring
+- springLobby
+- stepmania
+- swift
+- teleprompter
+- termplay
+- thunderbird-68
+- thunderbird-bin-68
+- tilix
+- tlaps
+- twinkle
+- unetbootin
+- unicap
+- vagrant
+- vapoursynth-editor
+- vbam
+- vp
+- xfitter
+- xpdf
+- xsw
+- yaws
+- zandronum
+- zgv
+- zz
+
+  6169 packages skipped due to time constraints:
+
+- AusweisApp2
+- DisnixWebService
+- EmptyEpsilon
+- OVMF
+- OVMF-secureBoot
+- R
+- SDL2_gfx
+- SDL2_image
+- SDL2_mixer
+- SDL2_net
+- ...
+
+  50 packages built successfully:
+
+- SDL
+- SDL2
+- adoptopenjdk-bin (adoptopenjdk-hotspot-bin-11 ,openjdk11-bootstrap)
+- openjdk8-bootstrap (adoptopenjdk-hotspot-bin-8)
+- asciidoctor
+- at-spi2-atk
+- at-spi2-core
+- atk (gnome2.atk ,gnome3.atk)
+- cairo (gnome2.cairo)
+- cppzmq
+- dejavu_fonts
+- epoxy
+- fontconfig
+- fontforge (fontforge-fonttools ,python38Packages.fontforge)
+- freeglut
+- gd
+- gdk-pixbuf
+- glew
+- gnome2.GConf
+- libsoup (gnome2.libsoup)
+- pango (gnome2.pango)
+- gobject-introspection (gnome3.gobject-introspection)
+- libgudev (gnome3.libgudev)
+- harfbuzz
+- imlib2
+- json-glib
+- libGLU (mesa_glu)
+- libass
+- libcaca
+- libdevil
+- libical
+- libinput
+- libnotify
+- libva
+- libva-minimal
+- libwacom
+- mesa
+- polkit
+- python37Packages.pycairo
+- python38Packages.dbus-python
+- python38Packages.keyring
+- python38Packages.pycairo
+- python38Packages.pygobject3
+- tix
+- tk (tk-8_6)
+- wayland
+- wayland-protocols
+- xlibsWrapper (xorg.xlibsWrapper)
+- xorg.libXft
+- zeromq (zeromq4)
