@@ -1,56 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs.pkgs.ebuild-mode: init at 1.52
-Date: Mon, 28 Jun 2021 14:03:10 +0000
-Message-ID: <128507.patch.ee8bdde2cea2@nixpkgs.nixlore.dev>
-In-Reply-To: <128507@nixpkgs.nixlore.dev>
-References: <128507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-21.05] tdesktop: 2.7.5 -> 2.8.0 -> 2.8.1 -> 2.8.3 -> 2.8.4 -> 2.8.11
+Date: Mon, 28 Jun 2021 14:06:32 +0000
+Message-ID: <128484.c869715413@nixpkgs.nixlore.dev>
+In-Reply-To: <128484@nixpkgs.nixlore.dev>
+References: <128484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128507/commits/ee8bdde2cea283e4ca01736d07626852fda7d3bc
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128484#issuecomment-869715413
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/ebuild-mode/default.nix      | 17 +++++++++++++++++
- .../emacs/elisp-packages/manual-packages.nix    |  2 ++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix
-
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix
-new file mode 100644
-index 000000000000..1e4036b4c27d
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix
-@@ -0,0 +1,17 @@
-+{ lib, trivialBuild, fetchurl }:
-+
-+trivialBuild rec {
-+  pname = "ebuild-mode";
-+  version = "1.52";
-+
-+  src = fetchurl {
-+    url = "https://dev.gentoo.org/~ulm/emacs/ebuild-mode-${version}.tar.xz";
-+    sha256 = "10nikbbwh612qlnms2i31963a0h3ccyg85vrxlizdpsqs4cjpg6h";
-+  };
-+
-+  meta = with lib; {
-+    description = "Major modes for Gentoo package files";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ qyliss ];
-+  };
-+}
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 7ccd96a9ca08..b2a66c92aea2 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -199,6 +199,8 @@
- 
-   # Packages made the classical callPackage way
- 
-+  ebuild-mode = callPackage ./ebuild-mode { };
-+
-   emacspeak = callPackage ./emacspeak { };
- 
-   ess-R-object-popup = callPackage ./ess-R-object-popup { };
+You can try to add `-DNDEBUG` to libtgvoip CFLAGS/CXXFLAGS
