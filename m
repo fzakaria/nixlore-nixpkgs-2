@@ -1,17 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] volk: 2.4.1 -> 2.5.0
-Date: Mon, 28 Jun 2021 22:00:21 +0000
-Message-ID: <128494.c870073217@nixpkgs.nixlore.dev>
-In-Reply-To: <128494@nixpkgs.nixlore.dev>
-References: <128494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vault-bin: wrap with gawk glibc
+Date: Mon, 28 Jun 2021 22:03:39 +0000
+Message-ID: <128516.c870075080@nixpkgs.nixlore.dev>
+In-Reply-To: <128516@nixpkgs.nixlore.dev>
+References: <128516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128494#issuecomment-870073217
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128516#issuecomment-870075080
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed, `volk` builds, macos 10.15.
+Result of `nixpkgs-review pr 128516` at 634c9ac9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-None of is reverse dependencies do of course though.
+  2 packages built successfully:
+
+- vault
+- vault-bin
