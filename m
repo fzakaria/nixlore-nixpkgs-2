@@ -1,17 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/periodic-merge: generalize from merge-staging
-Date: Mon, 28 Jun 2021 15:36:02 +0000
-Message-ID: <128300.c869788062@nixpkgs.nixlore.dev>
-In-Reply-To: <128300@nixpkgs.nixlore.dev>
-References: <128300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: 2.2.3 -> 2.3.0
+Date: Mon, 28 Jun 2021 15:36:31 +0000
+Message-ID: <128520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128300#issuecomment-869788062
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128520
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout or just accept the avalanche >:)
+###### Motivation for this change
 
-![Selection_003](https://user-images.githubusercontent.com/7673602/123664053-da9de780-d7eb-11eb-8a7c-5e352c8942dc.jpg)
+Version bump
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128520
+base-commit: 2db14a9cb5a9477b80db549b302b15cbebc77b3d
