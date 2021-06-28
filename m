@@ -1,30 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dpdk: make myself maintainer
-Date: Mon, 28 Jun 2021 14:27:51 +0000
-Message-ID: <128509.patch.568ca86168da@nixpkgs.nixlore.dev>
-In-Reply-To: <128509@nixpkgs.nixlore.dev>
-References: <128509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-21.05] tdesktop: 2.7.5 -> 2.8.0 -> 2.8.1 -> 2.8.3 -> 2.8.4 -> 2.8.11
+Date: Mon, 28 Jun 2021 14:29:05 +0000
+Message-ID: <128484.c869734278@nixpkgs.nixlore.dev>
+In-Reply-To: <128484@nixpkgs.nixlore.dev>
+References: <128484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128509/commits/568ca86168da1cb778c4a1adec2f3f781f87d037
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128484#issuecomment-869734278
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/dpdk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index 32aa4b41f30b..a4bad12b7165 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -72,6 +72,6 @@ in stdenv.mkDerivation rec {
-     homepage = "http://dpdk.org/";
-     license = with licenses; [ lgpl21 gpl2 bsd2 ];
-     platforms =  platforms.linux;
--    maintainers = with maintainers; [ magenbluten orivej ];
-+    maintainers = with maintainers; [ magenbluten orivej mic92 ];
-   };
- }
+(personally I would say let tdesktop to build bundled libtgvoip with tg_owt instead of providing system one is the best variant)
