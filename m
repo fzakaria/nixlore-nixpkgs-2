@@ -1,15 +1,31 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 2.8.1 -> 2.8.3
-Date: Mon, 28 Jun 2021 17:48:25 +0000
-Message-ID: <128496.merged.1624902505@nixpkgs.nixlore.dev>
-In-Reply-To: <128496@nixpkgs.nixlore.dev>
-References: <128496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] volk: 2.4.1 -> 2.5.0
+Date: Mon, 28 Jun 2021 17:57:57 +0000
+Message-ID: <128494.c869896904@nixpkgs.nixlore.dev>
+In-Reply-To: <128494@nixpkgs.nixlore.dev>
+References: <128494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128496
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128494#issuecomment-869896904
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 498f4ee2436d5c4c2127864ecfcf2c5702211adc.
+Not related to the update, but the Darwin build should succeed I think with:
+
+```diff
+diff --git i/pkgs/development/libraries/volk/default.nix w/pkgs/development/libraries/volk/default.nix
+index 574a90d2272..6a6cccdd47d 100644
+--- i/pkgs/development/libraries/volk/default.nix
++++ w/pkgs/development/libraries/volk/default.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     })
+   ];
+   cmakeFlags = lib.optionals (!enableModTool) [ "-DENABLE_MODTOOL=OFF" ];
+-  postInstall = ''
++  postInstall = lib.optionalString stdenv.isDarwin ''
+     ${removeReferencesTo}/bin/remove-references-to -t ${stdenv.cc} $(readlink -f $out/lib/libvolk.so)
+   '';
+ 
+```
