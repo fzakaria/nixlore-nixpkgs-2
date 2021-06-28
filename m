@@ -1,15 +1,27 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.kimageformats: fix build after libavif update
-Date: Mon, 28 Jun 2021 22:05:32 +0000
-Message-ID: <128519.merged.1624917932@nixpkgs.nixlore.dev>
-In-Reply-To: <128519@nixpkgs.nixlore.dev>
-References: <128519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyfronius: init at 0.5.2
+Date: Mon, 28 Jun 2021 22:23:29 +0000
+Message-ID: <128552.rc660154274@nixpkgs.nixlore.dev>
+In-Reply-To: <128552.patch.524321e03776@nixpkgs.nixlore.dev>
+References: <128552@nixpkgs.nixlore.dev> <128552.patch.524321e03776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128519
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128552#discussion_r660154274
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c556f31caba6f198b2d77f1e4b33d53dd58ee81.
+> diff --git a/pkgs/development/python-modules/pyfronius/default.nix b/pkgs/development/python-modules/pyfronius/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    sha256 = "077h6qh3c3dp6wdd64137m1lwp8v74k1qqi6l5cc0wgrsq8b0m1x";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    aiohttp
+> +  ];
+> +
+> +  # Project has not published tests yet
+
+https://github.com/nielstron/pyfronius/tree/master/pyfronius/tests
