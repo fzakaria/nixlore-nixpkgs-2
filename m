@@ -1,17 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-21.05] olm: 3.2.2 -> 3.2.4
-Date: Mon, 28 Jun 2021 23:19:51 +0000
-Message-ID: <128441.r694466842@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jun 2021 23:19:57 +0000
+Message-ID: <128441.merged.1624922397@nixpkgs.nixlore.dev>
 In-Reply-To: <128441@nixpkgs.nixlore.dev>
 References: <128441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128441#pullrequestreview-694466842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128441
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into release-21.05 as 0c699a515d845f28c7cb16a60a707ccef7c95376.
