@@ -1,15 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "nielsegberts" <nielsegberts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: 9.4.39.v20210325 -> 9.4.41.v20210516
-Date: Mon, 28 Jun 2021 09:02:17 +0000
-Message-ID: <128487.c869507624@nixpkgs.nixlore.dev>
-In-Reply-To: <128487@nixpkgs.nixlore.dev>
-References: <128487@nixpkgs.nixlore.dev>
+Subject: Re: services.gitlab.enable causes `PostgreSQL >=12 is required to run GitLab 14.`
+Date: Mon, 28 Jun 2021 09:10:37 +0000
+Message-ID: <128304.c869514506@nixpkgs.nixlore.dev>
+In-Reply-To: <128304@nixpkgs.nixlore.dev>
+References: <128304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128487#issuecomment-869507624
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128304#issuecomment-869514506
+X-GitHub-Login: nielsegberts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, but I don't see a way to change the base branch in the PR.
+Thanks for that explanation! That makes a lot of sense.
