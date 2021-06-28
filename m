@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyfronius: init at 0.5.2
-Date: Mon, 28 Jun 2021 22:23:29 +0000
-Message-ID: <128552.rc660154274@nixpkgs.nixlore.dev>
-In-Reply-To: <128552.patch.524321e03776@nixpkgs.nixlore.dev>
-References: <128552@nixpkgs.nixlore.dev> <128552.patch.524321e03776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.2.4 -> 2.2.14
+Date: Mon, 28 Jun 2021 22:52:01 +0000
+Message-ID: <128273.c870097697@nixpkgs.nixlore.dev>
+In-Reply-To: <128273@nixpkgs.nixlore.dev>
+References: <128273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128552#discussion_r660154274
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128273#issuecomment-870097697
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyfronius/default.nix b/pkgs/development/python-modules/pyfronius/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    sha256 = "077h6qh3c3dp6wdd64137m1lwp8v74k1qqi6l5cc0wgrsq8b0m1x";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    aiohttp
-> +  ];
-> +
-> +  # Project has not published tests yet
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/nielstron/pyfronius/tree/master/pyfronius/tests
+https://discourse.nixos.org/t/updated-version-of-awscli2/13844/2
