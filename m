@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [20.09]: Jellyfin 10.7.1 backport
-Date: Sun, 27 Jun 2021 14:05:03 +0000
-Message-ID: <120523.c869169210@nixpkgs.nixlore.dev>
-In-Reply-To: <120523@nixpkgs.nixlore.dev>
-References: <120523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumake: use sh instead of /bin/sh by default
+Date: Mon, 28 Jun 2021 06:19:01 +0000
+Message-ID: <120501.merged.1624861141@nixpkgs.nixlore.dev>
+In-Reply-To: <120501@nixpkgs.nixlore.dev>
+References: <120501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120523#issuecomment-869169210
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120501
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried applying these changes as patches on top of the 10.6 series? This looks like quite some changes to backport otherwise.
+Merged into staging as 41902c2f7db9da1f5f0a324f6fa981bf94e38e5c.
