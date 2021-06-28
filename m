@@ -1,72 +1,36 @@
-From: "Alexandru Scvortov" <code@scvalex.net>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: fix conntrack-tools package name, missing dir, and tests
-Date: Mon, 28 Jun 2021 20:09:53 +0000
-Message-ID: <128546.patch.ab1567e8121d@nixpkgs.nixlore.dev>
-In-Reply-To: <128546@nixpkgs.nixlore.dev>
-References: <128546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apio: init at 0.7.4
+Date: Mon, 28 Jun 2021 20:25:54 +0000
+Message-ID: <128547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128546/commits/ab1567e8121dfcdb4f7a395b39a3a345f41c7474
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128547
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/cluster/kubernetes/pki.nix   | 1 +
- nixos/modules/services/cluster/kubernetes/proxy.nix | 2 +-
- nixos/tests/kubernetes/base.nix                     | 9 ++++++++-
- 3 files changed, 10 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add apio, so people can program their TinyFPGA boards without installing the package via pip.
 
-diff --git a/nixos/modules/services/cluster/kubernetes/pki.nix b/nixos/modules/services/cluster/kubernetes/pki.nix
-index 8de6a3ba0d80..d9311d3e3a04 100644
---- a/nixos/modules/services/cluster/kubernetes/pki.nix
-+++ b/nixos/modules/services/cluster/kubernetes/pki.nix
-@@ -189,6 +189,7 @@ in
-         # manually paste it in place. Just symlink.
-         # otherwise, create the target file, ready for users to insert the token
- 
-+        mkdir -p $(dirname ${certmgrAPITokenPath})
-         if [ -f "${cfsslAPITokenPath}" ]; then
-           ln -fs "${cfsslAPITokenPath}" "${certmgrAPITokenPath}"
-         else
-diff --git a/nixos/modules/services/cluster/kubernetes/proxy.nix b/nixos/modules/services/cluster/kubernetes/proxy.nix
-index 7aa449f9aa21..42729f54643b 100644
---- a/nixos/modules/services/cluster/kubernetes/proxy.nix
-+++ b/nixos/modules/services/cluster/kubernetes/proxy.nix
-@@ -59,7 +59,7 @@ in
-       description = "Kubernetes Proxy Service";
-       wantedBy = [ "kubernetes.target" ];
-       after = [ "kube-apiserver.service" ];
--      path = with pkgs; [ iptables conntrack_tools ];
-+      path = with pkgs; [ iptables conntrack-tools ];
-       serviceConfig = {
-         Slice = "kubernetes.slice";
-         ExecStart = ''${top.package}/bin/kube-proxy \
-diff --git a/nixos/tests/kubernetes/base.nix b/nixos/tests/kubernetes/base.nix
-index 8cfac10b6dc4..1f23ca55fb23 100644
---- a/nixos/tests/kubernetes/base.nix
-+++ b/nixos/tests/kubernetes/base.nix
-@@ -40,7 +40,7 @@ let
-                   allowedTCPPorts = [
-                     10250 # kubelet
-                   ];
--                  trustedInterfaces = ["docker0"];
-+                  trustedInterfaces = ["mynet"];
- 
-                   extraCommands = concatMapStrings  (node: ''
-                     iptables -A INPUT -s ${node.config.networking.primaryIPAddress} -j ACCEPT
-@@ -61,6 +61,13 @@ let
-                   advertiseAddress = master.ip;
-                 };
-                 masterAddress = "${masterName}.${config.networking.domain}";
-+                # workaround for:
-+                #   https://github.com/kubernetes/kubernetes/issues/102676
-+                #   (workaround from) https://github.com/kubernetes/kubernetes/issues/95488
-+                kubelet.extraOpts = ''\
-+                  --cgroups-per-qos=false \
-+                  --enforce-node-allocatable="" \
-+                '';
-               };
-             }
-             (optionalAttrs (any (role: role == "master") machine.roles) {
+I use this package for programming a TinyFPGA BX. It will probably not work with FPGAs which are not TinyFPGA boards, without modification.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128547
+base-commit: f102bcee7d1f3f607ad502dfe346f4d4066e534a
