@@ -1,42 +1,44 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.msal-extensions: add substituteInPlace for portalocker version
-Date: Mon, 28 Jun 2021 22:02:51 +0000
-Message-ID: <128562.patch.e0d5231718dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] azure-cli: replace portalocker version for azure-cli-telemetry
+Date: Mon, 28 Jun 2021 22:02:52 +0000
+Message-ID: <128562.patch.1ca30a94b464@nixpkgs.nixlore.dev>
 In-Reply-To: <128562@nixpkgs.nixlore.dev>
 References: <128562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128562/commits/e0d5231718dd17541caddd64b574274947b8609a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128562/commits/1ca30a94b464769688eff4c7ec4c439b134d5d7e
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/msal-extensions/default.nix            | 8 +++++++-
+ pkgs/tools/admin/azure-cli/python-packages.nix | 8 +++++++-
  1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/msal-extensions/default.nix b/pkgs/development/python-modules/msal-extensions/default.nix
-index 82ef6fc77f03..a673d96893fa 100644
---- a/pkgs/development/python-modules/msal-extensions/default.nix
-+++ b/pkgs/development/python-modules/msal-extensions/default.nix
-@@ -25,12 +25,18 @@ buildPythonPackage rec {
-     pathlib2
-   ];
+diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
+index 228fb4503cf6..64823278d6da 100644
+--- a/pkgs/tools/admin/azure-cli/python-packages.nix
++++ b/pkgs/tools/admin/azure-cli/python-packages.nix
+@@ -6,7 +6,7 @@ let
+     prePatch = (attrs.prePatch or "") + ''
+       rm -f azure_bdist_wheel.py tox.ini
+       substituteInPlace setup.py \
+-        --replace "cryptography>=2.3.1,<3.0.0" "cryptography"
++        --replace "cryptography>=3.2,<3.4" "cryptography"
+       sed -i "/azure-namespace-package/c\ " setup.cfg
+     '';
  
-+  # upstream doesn't update this requirement probably because they use pip
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "portalocker~=1.0" "portalocker"
-+  '';
+@@ -119,6 +119,12 @@ let
+           portalocker
+         ];
+ 
++        # upstream doesn't update this requirement probably because they use pip
++        postPatch = ''
++          substituteInPlace setup.py \
++            --replace "portalocker~=1.6" "portalocker"
++        '';
 +
-   # No tests found
-   doCheck = false;
- 
-   meta = with lib; {
-     description = "The Microsoft Authentication Library Extensions (MSAL-Extensions) for Python";
--    homepage = "https://github.com/AzureAD/microsoft-authentication-library-for-python";
-+    homepage = "https://github.com/AzureAD/microsoft-authentication-extensions-for-python";
-     license = licenses.mit;
-     maintainers = with maintainers; [
-       kamadorueda
+         # ignore flaky test
+         checkPhase = ''
+           cd azure
