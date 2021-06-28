@@ -1,21 +1,21 @@
-From: "frenck" <frenck@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wled: 0.6.0 -> 0.7.1
-Date: Sun, 27 Jun 2021 19:35:46 +0000
-Message-ID: <127796.c869213975@nixpkgs.nixlore.dev>
-In-Reply-To: <127796@nixpkgs.nixlore.dev>
-References: <127796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
+Date: Mon, 28 Jun 2021 01:19:10 +0000
+Message-ID: <127736.rc659408226@nixpkgs.nixlore.dev>
+In-Reply-To: <127736.rc659026320@nixpkgs.nixlore.dev>
+References: <127736@nixpkgs.nixlore.dev> <127736.rc659026320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127796#issuecomment-869213975
-X-GitHub-Login: frenck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#discussion_r659408226
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but have since decided that in the interest of our users
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1,11 +1,12 @@
+> +# shellcheck disable=SC2148
 
-I don't agree with that vision, hence my comment for future reference. IMHO this project gives an incorrect and generally broken conception of Home Assistant and thus the integration and package I both maintain.
-
-I really don't care this project is aware, I only want to log it for a person that is not aware that might read this in the future.
-
-Thank you also for understanding.
+I've just added a commit that adds a link for the shellcheck disable in setup.sh
+I don't want to go overboard on this yet, as I'm afraid this is going to get harder to merge.
+I personally like having a link, it's much more outsider friendly.
