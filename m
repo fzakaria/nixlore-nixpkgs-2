@@ -1,39 +1,141 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pipewire 0.3.31
-Date: Mon, 28 Jun 2021 19:23:43 +0000
-Message-ID: <128540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pipewire: 0.3.30 -> 0.3.31
+Date: Mon, 28 Jun 2021 19:23:44 +0000
+Message-ID: <128540.patch.eb7e40f9c9bb@nixpkgs.nixlore.dev>
+In-Reply-To: <128540@nixpkgs.nixlore.dev>
+References: <128540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128540/commits/eb7e40f9c9bbf0d9f54d0a65722480abcd28c9d0
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/0.3.31/NEWS
-
-Updated, and added config file that update.sh complained about.
-
-wireplumber is now an optional replacement session manager, but I've kept that out for now. Could be added later, though probably more appropriate as a separate derivation anyway?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128540
-base-commit: a6c2f5e6e7a0c5e99b841cf4c38be3b027bc9883
+ nixos/modules/services/desktops/pipewire/jack.conf.json  | 2 +-
+ .../pipewire/0055-pipewire-media-session-path.patch      | 7 ++-----
+ .../pipewire/0090-pipewire-config-template-paths.patch   | 8 ++++----
+ pkgs/development/libraries/pipewire/default.nix          | 9 +++++++--
+ 4 files changed, 14 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/modules/services/desktops/pipewire/jack.conf.json b/nixos/modules/services/desktops/pipewire/jack.conf.json
+index a6bd34917851..e36e04fffcf2 100644
+--- a/nixos/modules/services/desktops/pipewire/jack.conf.json
++++ b/nixos/modules/services/desktops/pipewire/jack.conf.json
+@@ -7,7 +7,7 @@
+   },
+   "context.modules": [
+     {
+-      "name": "libpipewire-module-rtkit",
++      "name": "libpipewire-module-rt",
+       "args": {},
+       "flags": [
+         "ifexists",
+diff --git a/pkgs/development/libraries/pipewire/0055-pipewire-media-session-path.patch b/pkgs/development/libraries/pipewire/0055-pipewire-media-session-path.patch
+index be6683c3e7b7..8290aec5dfc4 100644
+--- a/pkgs/development/libraries/pipewire/0055-pipewire-media-session-path.patch
++++ b/pkgs/development/libraries/pipewire/0055-pipewire-media-session-path.patch
+@@ -2,16 +2,13 @@ diff --git a/meson_options.txt b/meson_options.txt
+ index 93b5e2a9..1b915ac3 100644
+ --- a/meson_options.txt
+ +++ b/meson_options.txt
+-@@ -13,6 +13,9 @@ option('media-session',
+-        description: 'Build and install pipewire-media-session',
++@@ -200,3 +200,6 @@ option('media-session',
+         type: 'feature',
+         value: 'auto')
+ +option('media-session-prefix',
+ +       description: 'Install directory for pipewire-media-session and its support files',
+ +       type: 'string')
+- option('man',
+-        description: 'Build manpages',
+-        type: 'feature',
++ option('session-managers',
+ diff --git a/src/daemon/systemd/user/meson.build b/src/daemon/systemd/user/meson.build
+ index 1edebb2d..251270eb 100644
+ --- a/src/daemon/systemd/user/meson.build
+diff --git a/pkgs/development/libraries/pipewire/0090-pipewire-config-template-paths.patch b/pkgs/development/libraries/pipewire/0090-pipewire-config-template-paths.patch
+index 966cb9579777..1f1a98780e9c 100644
+--- a/pkgs/development/libraries/pipewire/0090-pipewire-config-template-paths.patch
++++ b/pkgs/development/libraries/pipewire/0090-pipewire-config-template-paths.patch
+@@ -6,8 +6,8 @@ index bbafa134..227d3e06 100644
+              # access.allowed to list an array of paths of allowed
+              # apps.
+              #access.allowed = [
+--            #    @media_session_path@
+-+            #    <media_session_path>
++-            #    @session_manager_path@
+++            #    <session_manager_path>
+              #]
+  
+              # An array of rejected paths.
+@@ -15,8 +15,8 @@ index bbafa134..227d3e06 100644
+      # but it is better to start it as a systemd service.
+      # Run the session manager with -h for options.
+      #
+--    @comment@{ path = "@media_session_path@"  args = "" }
+-+    @comment@{ path = "<media_session_path>"  args = "" }
++-    @comment@{ path = "@session_manager_path@"  args = "@session_manager_args@" }
+++    @comment@{ path = "<session_manager_path>"  args = "@session_manager_args@" }
+      #
+      # You can optionally start the pulseaudio-server here as well
+      # but it is better to start it as a systemd service.
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 8504d2669849..823ed69f066a 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -14,6 +14,7 @@
+ , dbus
+ , alsa-lib
+ , libjack2
++, libusb1
+ , udev
+ , libva
+ , libsndfile
+@@ -43,10 +44,11 @@ let
+   };
+ 
+   mesonEnable = b: if b then "enabled" else "disabled";
++  mesonList = l: "[" + lib.concatStringsSep "," l + "]";
+ 
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.30";
++    version = "0.3.31";
+ 
+     outputs = [
+       "out"
+@@ -64,7 +66,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-DnaPvZoDaegjtJNKBmCJEAZe5FQBnSER79FPnxiWQUE=";
++      sha256 = "1dirz69ami7bcgy6hhh0ffi9gzwcy9idg94nvknwvwkjw4zm8m79";
+     };
+ 
+     patches = [
+@@ -96,6 +98,7 @@ let
+       dbus
+       glib
+       libjack2
++      libusb1
+       libsndfile
+       ncurses
+       udev
+@@ -122,6 +125,7 @@ let
+       "-Dmedia-session-prefix=${placeholder "mediaSession"}"
+       "-Dlibjack-path=${placeholder "jack"}/lib"
+       "-Dlibcamera=disabled"
++      "-Droc=disabled"
+       "-Dlibpulse=${mesonEnable pulseTunnelSupport}"
+       "-Davahi=${mesonEnable zeroconfSupport}"
+       "-Dgstreamer=${mesonEnable gstreamerSupport}"
+@@ -133,6 +137,7 @@ let
+       "-Dbluez5-backend-hsphfpd=${mesonEnable hsphfpdSupport}"
+       "-Dsysconfdir=/etc"
+       "-Dpipewire_confdata_dir=${placeholder "lib"}/share/pipewire"
++      "-Dsession-managers=${mesonList (lib.optional withMediaSession "media-session")}"
+     ];
+ 
+     FONTCONFIG_FILE = fontsConf; # Fontconfig error: Cannot load default config file
