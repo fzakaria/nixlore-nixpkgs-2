@@ -1,109 +1,86 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "tyrion" <tyrion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apio: init at 0.7.4
-Date: Mon, 28 Jun 2021 20:25:55 +0000
-Message-ID: <128547.patch.db7aa804f52a@nixpkgs.nixlore.dev>
-In-Reply-To: <128547@nixpkgs.nixlore.dev>
-References: <128547@nixpkgs.nixlore.dev>
+Subject: Gnome Flashback Error while upgrading to 21.05
+Date: Mon, 28 Jun 2021 20:28:21 +0000
+Message-ID: <128548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128547/commits/db7aa804f52a66925b9880fe953eb5d323036719
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128548
+X-GitHub-Login: tyrion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use this package for programming a TinyFPGA BX. It will probably not work with FPGAs which are not TinyFPGA boards, without modification.
----
- pkgs/development/tools/misc/apio/default.nix | 69 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/tools/misc/apio/default.nix
+I am trying to upgrade to 21.05 from 20.09 and I cannot build the system because of a gnome-flashback error.
 
-diff --git a/pkgs/development/tools/misc/apio/default.nix b/pkgs/development/tools/misc/apio/default.nix
-new file mode 100644
-index 000000000000..b810910f7fec
---- /dev/null
-+++ b/pkgs/development/tools/misc/apio/default.nix
-@@ -0,0 +1,69 @@
-+{ lib
-+, buildPythonApplication
-+, fetchFromGitHub
-+, click
-+, semantic-version
-+, requests
-+, colorama
-+, pyserial
-+, wheel
-+, setuptools
-+, tinyprog
-+, pytestCheckHook
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "apio";
-+  version = "0.7.5";
-+  format = "flit";
-+
-+  src = fetchFromGitHub {
-+    owner = "FPGAwars";
-+    repo = "apio";
-+    rev = "v${version}";
-+    sha256 = "sha256-9f0q6tELUDo6FdjPG708d7BY3O5ZiZ0FwNFzBBiLQp4=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace apio/managers/scons.py --replace \
-+      'return "tinyprog --libusb --program"' \
-+      'return "${tinyprog}/bin/tinyprog --libusb --program"'
-+    substituteInPlace apio/util.py --replace \
-+      '_command = join(get_bin_dir(), "tinyprog")' \
-+      '_command = "${tinyprog}/bin/tinyprog"'
-+
-+    # semantic-version seems to not support version numbers like the one of tinyprog in Nixpkgs (1.0.24.dev114+gxxxxxxx).
-+    # See https://github.com/rbarrois/python-semanticversion/issues/47.
-+    # This leads to an error like "Error: Invalid version string: '1.0.24.dev114+g97f6353'"
-+    # when executing "apio upload" for a TinyFPGA.
-+    # Replace the dot with a dash to work around this problem.
-+    substituteInPlace apio/managers/scons.py --replace \
-+        'version = semantic_version.Version(pkg_version)' \
-+        'version = semantic_version.Version(pkg_version.replace(".dev", "-dev"))'
-+  '';
-+
-+  propagatedBuildInputs = [
-+    click
-+    semantic-version
-+    requests
-+    colorama
-+    pyserial
-+    wheel
-+    setuptools # needs pkg_resources at runtime (technically not needed when tinyprog is also in this list because of the propagatedBuildInputs of tinyprog)
-+
-+    tinyprog # needed for upload to TinyFPGA
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [ "--offline" ];
-+
-+  meta = with lib; {
-+    description = "Open source ecosystem for open FPGA boards";
-+    homepage = "https://github.com/FPGAwars/apio";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ Luflosi ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c15ef4e44140..127d8a721aa1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1147,6 +1147,8 @@ in
- 
-   arduino-mk = callPackage ../development/arduino/arduino-mk {};
- 
-+  apio = python3Packages.callPackage ../development/tools/misc/apio { };
-+
-   apitrace = libsForQt514.callPackage ../applications/graphics/apitrace {};
- 
-   argtable = callPackage ../development/libraries/argtable { };
+The relevant part of my configuration.nix is the following:
+```nix
+{ config, lib, pkgs, ... }:
+{
+  services.gnome.gnome-keyring.enable = true;
+  services.xserver = {
+    enable = true;
+    exportConfiguration = true; # export configuration to /etc/X11/xorg.conf
+    layout = "us";
+    xkbOptions = lib.mkDefault "eurosign:e, caps:swapescape, compose:ralt";
+    desktopManager = {
+      xterm.enable = false;
+      gnome = {
+        enable = true;
+        flashback.customSessions = [
+          {
+            wmCommand = "${pkgs.i3-gaps}/bin/i3";
+            wmLabel = "i3";
+            wmName = "i3";
+          }
+        ];
+      };
+    };
+    displayManager = {
+      defaultSession = lib.mkDefault "gnome-flashback-i3"; # xfce+i3
+      autoLogin = {
+        enable = true;
+        user = "tyrion";
+      };
+      gdm = {
+        enable = true;
+      };
+    };
+    windowManager.i3 = {
+      enable = true;
+      package = pkgs.i3-gaps;
+      extraPackages = with pkgs; [
+        arandr
+        rofi
+        dmenu
+        i3status
+        polybarFull
+        i3lock-fancy
+      ];
+      extraSessionCommands = ''
+        ${pkgs.xorg.xsetroot}/bin/xsetroot -solid black
+      '';
+    };
+  };
+  programs.seahorse.enable = true;
+}
+```
+
+Here is the error I get:
+```
+gnome-flashback-i3.target> cp: cannot stat '/nix/store/gp9vdsykwybvpiay3syay1m97n3vv4ym-gnome-flashback-3.40.0/lib/systemd/user/gnome-session-x11@gnome-flashback-metacity.target': No such file or directory
+error: --- Error --- build-remote
+build of '/nix/store/wv1vaawm9cwrb6kpmhka55ms2s3hi8vr-gnome-flashback-i3.target.drv' on 'ssh://tyrion@***' failed: error: --- Error --- nix-daemon
+builder for '/nix/store/wv1vaawm9cwrb6kpmhka55ms2s3hi8vr-gnome-flashback-i3.target.drv' failed with exit code 1; last 1 log lines:
+  cp: cannot stat '/nix/store/gp9vdsykwybvpiay3syay1m97n3vv4ym-gnome-flashback-3.40.0/lib/systemd/user/gnome-session-x11@gnome-flashback-metacity.target': No such file or directory
+error: --- Error ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix
+builder for '/nix/store/wv1vaawm9cwrb6kpmhka55ms2s3hi8vr-gnome-flashback-i3.target.drv' failed with exit code 1
+error: --- Error ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix
+1 dependencies of derivation '/nix/store/c11dgmyc3ah7cjqhnkani4rxyc8a4p1i-system-generators.drv' failed to build
+error: --- Error ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix
+1 dependencies of derivation '/nix/store/hxb0zc1n0md59lw039202klanlsdmcj1-etc.drv' failed to build
+```
+
+Unfortunately, I am not sure how to provide more reproducible steps. I tried to understand what was the problem but couldn't do it quickly, so meanwhile I am opening this issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128548
