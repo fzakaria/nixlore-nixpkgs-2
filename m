@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lmnotify: init at 0.0.4
-Date: Mon, 28 Jun 2021 05:43:51 +0000
-Message-ID: <128468.r693571529@nixpkgs.nixlore.dev>
-In-Reply-To: <128468@nixpkgs.nixlore.dev>
-References: <128468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsce/asciidoctor.asciidoctor-vscode: init at 2.8.9
+Date: Mon, 28 Jun 2021 05:59:30 +0000
+Message-ID: <128470.r693578299@nixpkgs.nixlore.dev>
+In-Reply-To: <128470@nixpkgs.nixlore.dev>
+References: <128470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128468#pullrequestreview-693571529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128470#pullrequestreview-693578299
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 128468 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 128470 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- python38Packages.lmnotify
-- python39Packages.lmnotify
+- vscode-extensions.asciidoctor.asciidoctor-vscode
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
