@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libjxl: init at 2021-06-22-409efe02 (jpeg-xl reference implementation)
-Date: Sat, 26 Jun 2021 16:12:04 +0000
-Message-ID: <103160.merged.1624723924@nixpkgs.nixlore.dev>
-In-Reply-To: <103160@nixpkgs.nixlore.dev>
-References: <103160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] copilot-cli: init at 0.6.0
+Date: Mon, 28 Jun 2021 11:43:34 +0000
+Message-ID: <103255.c869613976@nixpkgs.nixlore.dev>
+In-Reply-To: <103255@nixpkgs.nixlore.dev>
+References: <103255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103255#issuecomment-869613976
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85ff485ca9becc34b4fbee1e254f9c239771650b.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
