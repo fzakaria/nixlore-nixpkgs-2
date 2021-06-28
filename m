@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pam: ability to calls an external command
-Date: Wed, 16 Jun 2021 21:31:32 +0000
-Message-ID: <90488.c862740895@nixpkgs.nixlore.dev>
-In-Reply-To: <90488@nixpkgs.nixlore.dev>
-References: <90488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: Xonotic fix 2
+Date: Mon, 28 Jun 2021 11:43:31 +0000
+Message-ID: <90282.c869613949@nixpkgs.nixlore.dev>
+In-Reply-To: <90282@nixpkgs.nixlore.dev>
+References: <90282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90488#issuecomment-862740895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90282#issuecomment-869613949
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
