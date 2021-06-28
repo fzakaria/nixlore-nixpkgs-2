@@ -1,15 +1,17 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chia: unbreak
-Date: Mon, 28 Jun 2021 12:06:35 +0000
-Message-ID: <128493.closed.1624881995@nixpkgs.nixlore.dev>
-In-Reply-To: <128493@nixpkgs.nixlore.dev>
-References: <128493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireless-regdb: 2020.04.29 -> 2021.04.21
+Date: Mon, 28 Jun 2021 12:06:50 +0000
+Message-ID: <128495.r693876053@nixpkgs.nixlore.dev>
+In-Reply-To: <128495@nixpkgs.nixlore.dev>
+References: <128495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128493
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128495#pullrequestreview-693876053
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
