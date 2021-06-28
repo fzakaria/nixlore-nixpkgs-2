@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: add latestCompatibleLinuxPackages option
-Date: Mon, 28 Jun 2021 20:48:22 +0000
-Message-ID: <126980.rc660106460@nixpkgs.nixlore.dev>
-In-Reply-To: <126980.rc660028888@nixpkgs.nixlore.dev>
-References: <126980@nixpkgs.nixlore.dev> <126980.rc660028888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: dynamic inotify watches or higher defaults
+Date: Mon, 28 Jun 2021 22:20:28 +0000
+Message-ID: <126777.c870084656@nixpkgs.nixlore.dev>
+In-Reply-To: <126777@nixpkgs.nixlore.dev>
+References: <126777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126980#discussion_r660106460
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126777#issuecomment-870084656
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -14,6 +14,9 @@
->  # Kernel dependencies
->  , kernel ? null
->  , enablePython ? true
-> +
-> +# for determining the latest compatible linuxPackages
-> +, pkgs
-
-then again, it's only one line of code difference
+Cleaning up my follow-up list. Please anyone feel free to pick this up.
