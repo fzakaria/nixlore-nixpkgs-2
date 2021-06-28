@@ -1,23 +1,23 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add easystroke to available packages
-Date: Mon, 28 Jun 2021 15:50:26 +0000
-Message-ID: <128513.r694098315@nixpkgs.nixlore.dev>
-In-Reply-To: <128513@nixpkgs.nixlore.dev>
-References: <128513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/periodic-merge: generalize from merge-staging
+Date: Mon, 28 Jun 2021 15:52:57 +0000
+Message-ID: <128300.c869801200@nixpkgs.nixlore.dev>
+In-Reply-To: <128300@nixpkgs.nixlore.dev>
+References: <128300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128513#pullrequestreview-694098315
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128300#issuecomment-869801200
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I was talking about this with @maralorn on Matrix, but maybe it makes sense to post it here as well.
+> 
+> Making this run every 6 hours means that it will run 4 times a day. This means that people subscribed to these PRs could potentially get pinged an additional 4 times a day. This seems a little excessive, since these updates are mostly non-actionable and not interesting.
+> 
+> Is there any way to work around this, or possibly drop the frequency to once per day?
+> 
+> This affects me personally in the `haskell-updates` PRs (like #127833). Merging `master` into `haskell-updates` is mostly uninteresting (and I don't want to get notified about it), except in the case where `staging-next` has been merged into `master`. I _really_ don't want to increase my GitHub notifications, but I also don't want to have to unsubscribe from these PRs that I should be watching.
 
-Hi! Thank you for your contribution. I will use the [Contributing guidelines](https://nixos.org/manual/nixpkgs/stable/#reviewing-contributions-new-packages) to help you bring it up to Nixpkgs code standards.
-
-In particular, some of these patches seem unnecessary. It's also not clear at all who wrote them and why, and they don't seem (?) to have been contributed upstream. If they have been, you should get them using `fetchpatch`. If they haven't, you should give a quick explanation of why they are needed using a comment in the nix file.
-
-Your commit message should read "easystroke: init at 0.6.0"
-
-This derivation also lacks metadata, in particular, description, license, and maintainer are required. Please refer to [this bit of the manual](https://nixos.org/manual/nixpkgs/stable/#chap-meta). Please also add yourself as a maintainer using a separate commit.
+Does this not only trigger a notification if the merge failed?
