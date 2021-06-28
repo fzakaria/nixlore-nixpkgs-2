@@ -1,39 +1,35 @@
-From: "Gregor Pogacnik" <1640719+fiksn@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] malloc: scudo allocator - remove hardcoded x86_64
-Date: Mon, 28 Jun 2021 13:13:42 +0000
-Message-ID: <128504.patch.40983788ec6e@nixpkgs.nixlore.dev>
-In-Reply-To: <128504@nixpkgs.nixlore.dev>
-References: <128504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wire-desktop: linux 3.25.2940 -> 3.26.2941, mac 3.25.4095 -> 3.26.4145
+Date: Mon, 28 Jun 2021 13:24:27 +0000
+Message-ID: <128505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128504/commits/40983788ec6e31ddf5ed9b0588d9b91b0d027e07
-X-GitHub-Login: fiksn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128505
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/malloc.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
-index fc35993b5a81..be7c0a2d0617 100644
---- a/nixos/modules/config/malloc.nix
-+++ b/nixos/modules/config/malloc.nix
-@@ -3,6 +3,7 @@ with lib;
- 
- let
-   cfg = config.environment.memoryAllocator;
-+  arch = pkgs.stdenv.hostPlatform.uname.processor;
- 
-   # The set of alternative malloc(3) providers.
-   providers = {
-@@ -23,7 +24,7 @@ let
-     };
- 
-     scudo = {
--      libPath = "${pkgs.llvmPackages_latest.compiler-rt}/lib/linux/libclang_rt.scudo-x86_64.so";
-+      libPath = "${pkgs.llvmPackages_latest.compiler-rt}/lib/linux/libclang_rt.scudo-${arch}.so";
-       description = ''
-         A user-mode allocator based on LLVM Sanitizer’s CombinedAllocator,
-         which aims at providing additional mitigations against heap based
+Version bump.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128505
+base-commit: 6d66831d1391e63477009814b0d0557970d22b9b
