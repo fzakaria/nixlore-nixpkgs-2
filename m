@@ -1,21 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway does not start with EGL_NOT_INITIALIZED error
-Date: Mon, 28 Jun 2021 16:54:24 +0000
-Message-ID: <128469.c869846650@nixpkgs.nixlore.dev>
-In-Reply-To: <128469@nixpkgs.nixlore.dev>
-References: <128469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svt-av1: 0.8.6 -> 0.8.7
+Date: Mon, 28 Jun 2021 16:55:08 +0000
+Message-ID: <128528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128469#issuecomment-869846650
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128528
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another fix (for sway at least) is to set wayland.windowManager.sway.package to null and then enable the sway module in NixOS.
 
-Good idea. IMO that's preferable anyway. I once suggested that in https://github.com/nix-community/home-manager/issues/1288#issuecomment-636352427 but I'm not sure if it was ever documented.
+###### Motivation for this change
 
-> Although form what I understand while this allows sway to work other programs depending on mesa can also break?
+Updated and upstream moved from github to gitlab
 
-Yes, unfortunately (IIRC I also observed this issue with XWayland).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128528
+base-commit: 0d8cbf704cace86734d93d2b49a821e05b1d8bde
