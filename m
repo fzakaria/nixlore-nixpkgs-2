@@ -1,42 +1,45 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers: Allow string paths
-Date: Mon, 28 Jun 2021 20:41:21 +0000
-Message-ID: <128097.c870026263@nixpkgs.nixlore.dev>
-In-Reply-To: <128097@nixpkgs.nixlore.dev>
-References: <128097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minikube: 1.20.0 -> 1.21.0
+Date: Mon, 28 Jun 2021 20:41:44 +0000
+Message-ID: <128549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128097#issuecomment-870026263
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128549
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke pleroma:
+###### Motivation for this change
 
+https://github.com/kubernetes/minikube/releases/tag/v1.21.0
+
+###### Things done
+
+```bash
+$ NIXPKGS_ALLOW_UNFREE=1 nixpkgs-review rev minikube-1.21.0
+[...]
+2 packages updated:
+docker-machine-kvm2 (1.20.0 → 1.21.0) minikube (1.20.0 → 1.21.0)
+[...]
+2 packages built:
+docker-machine-kvm2 minikube
 ```
-$ nix-build nixos/tests/pleroma.nix
-these derivations will be built:
-  /nix/store/sar6ggdmwc7sfj7xmlj1j2lhv07rkkqr-pleromaStartPre.drv
-  /nix/store/sx03vrj5ghwnb095i2icg2blq6prkv91-unit-pleroma.service.drv
-  /nix/store/8clmk4xakfx5zk28lgbm9gdcqxb4pjka-system-units.drv
-  /nix/store/cs1l3zn5bmy17q2w1yzarkc0a1b6jrcw-etc.drv
-  /nix/store/7p7s9arbjc73y1s4nzjq85nf45wfsk15-nixos-system-pleroma-21.11pre-git.drv
-  /nix/store/v2wk22qgds52dgk7iv0fgr775mjvpnzg-closure-info.drv
-  /nix/store/rqn68617b135k4vjbx41v0v9bb16a91p-run-nixos-vm.drv
-  /nix/store/jn3dbnk3d2skiqm5c03hy7rn06rsqvsj-nixos-vm.drv
-  /nix/store/n33i6ypbkwps88rkh82fhlsx52lhqq5l-nixos-test-driver-pleroma.drv
-  /nix/store/00y3mx2j1y77750sw1r9angqcbvr7cn1-vm-test-run-pleroma.drv
-building '/nix/store/sar6ggdmwc7sfj7xmlj1j2lhv07rkkqr-pleromaStartPre.drv'...
-cat: '/nix/store/m2h64phg07rhzzcla0dl31qwb6qzfvvb-pleroma-2.3.50/bin/pleroma_ctl migrate': No such file or directory
-builder for '/nix/store/sar6ggdmwc7sfj7xmlj1j2lhv07rkkqr-pleromaStartPre.drv' failed with exit code 1
-cannot build derivation '/nix/store/sx03vrj5ghwnb095i2icg2blq6prkv91-unit-pleroma.service.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/8clmk4xakfx5zk28lgbm9gdcqxb4pjka-system-units.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/cs1l3zn5bmy17q2w1yzarkc0a1b6jrcw-etc.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/7p7s9arbjc73y1s4nzjq85nf45wfsk15-nixos-system-pleroma-21.11pre-git.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/jn3dbnk3d2skiqm5c03hy7rn06rsqvsj-nixos-vm.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/n33i6ypbkwps88rkh82fhlsx52lhqq5l-nixos-test-driver-pleroma.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/00y3mx2j1y77750sw1r9angqcbvr7cn1-vm-test-run-pleroma.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/00y3mx2j1y77750sw1r9angqcbvr7cn1-vm-test-run-pleroma.drv' failed
 
-$
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128549
+base-commit: e87001bbc0afec6561212473c7b2466fb74ad848
