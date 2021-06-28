@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: support starline component
-Date: Mon, 28 Jun 2021 21:51:47 +0000
-Message-ID: <128508.merged.1624917107@nixpkgs.nixlore.dev>
-In-Reply-To: <128508@nixpkgs.nixlore.dev>
-References: <128508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.2.4 -> 2.2.14
+Date: Mon, 28 Jun 2021 21:51:57 +0000
+Message-ID: <128273.r694423889@nixpkgs.nixlore.dev>
+In-Reply-To: <128273@nixpkgs.nixlore.dev>
+References: <128273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128508
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128273#pullrequestreview-694423889
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91f13012c587af0eb54caf3bb6b06346ab940b66.
+Approved.
+
+Looks sensible, `nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
