@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: electron-cash needs newer libsecp256k1
-Date: Mon, 28 Jun 2021 23:03:36 +0000
-Message-ID: <107960.c870102108@nixpkgs.nixlore.dev>
-In-Reply-To: <107960@nixpkgs.nixlore.dev>
-References: <107960@nixpkgs.nixlore.dev>
+Subject: Re: NOTICE: Invitations to join NixOS Organization are sending again.
+Date: Mon, 28 Jun 2021 23:03:44 +0000
+Message-ID: <107815.c870102175@nixpkgs.nixlore.dev>
+In-Reply-To: <107815@nixpkgs.nixlore.dev>
+References: <107815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107960#issuecomment-870102108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107815#issuecomment-870102175
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
