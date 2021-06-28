@@ -1,27 +1,36 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
-Date: Mon, 28 Jun 2021 18:22:26 +0000
-Message-ID: <128503.rc660018277@nixpkgs.nixlore.dev>
-In-Reply-To: <128503.patch.c67f885fe4cf@nixpkgs.nixlore.dev>
-References: <128503@nixpkgs.nixlore.dev> <128503.patch.c67f885fe4cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages_5_13.perf: fix build
+Date: Mon, 28 Jun 2021 18:23:23 +0000
+Message-ID: <128537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r660018277
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128537
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -23,6 +23,8 @@ assertExecutable() {
->  
->  # --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
->  # --suffix
-> +# --prefix-dedup    ENV SEP VAL   : same as --prefix/--suffix, but adding the same value twice skips it
-> +# --suffix-dedup
+###### Motivation for this change
+Also add optional libcap and zstd
 
-Are you sure `--suffix-dedup` should *move* the values to the end? What is the use case for that?
+The scripts directory was majorly changed, and  most than half the files needs to be patched to be usable.
 
-My instinct is that `--prefix` should always remove duplicates, and `--suffix` should do nothing for the values already present. I would only add the extra `-dedup` options if the performance hit is a concern.
+###### Things done
 
-(But take my opinions with a grain of salt, I am only here occasionally.)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128537
+base-commit: b11897615150d25e07b16ab00398accbce1b77f6
