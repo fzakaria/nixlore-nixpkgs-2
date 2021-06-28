@@ -1,34 +1,36 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.trezor: patch for updated dep
-Date: Mon, 28 Jun 2021 17:04:12 +0000
-Message-ID: <128530.patch.6edeec2b73dd@nixpkgs.nixlore.dev>
-In-Reply-To: <128530@nixpkgs.nixlore.dev>
-References: <128530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.trezor: fix build by easing click dependency
+Date: Mon, 28 Jun 2021 17:06:43 +0000
+Message-ID: <128531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128530/commits/6edeec2b73dd744b4eda7ef8247a427bec9068e5
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128531
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trezor/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
-index bb85ca6b6f3c..546989ef349d 100644
---- a/pkgs/development/python-modules/trezor/default.nix
-+++ b/pkgs/development/python-modules/trezor/default.nix
-@@ -33,6 +33,11 @@ buildPythonPackage rec {
-     sha256 = "0r0j0y0ii62ppawc8qqjyaq0fkmmb0zk1xb3f9navxp556w2dljv";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'click>=7,<8' 'click>=7,<9'
-+  '';
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-   propagatedBuildInputs = [
+- fix build after breakage caused by updating click to 8.x
+- https://github.com/NixOS/nixpkgs/pull/127151#issuecomment-869788446
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128531
+base-commit: 76644811328298d6c715f17ec7ae8fb86376a8f1
