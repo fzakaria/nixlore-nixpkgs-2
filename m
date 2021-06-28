@@ -1,75 +1,83 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.asynccmd: init at 0.2.4
-Date: Mon, 28 Jun 2021 15:06:57 +0000
-Message-ID: <128515.patch.525f5aba0075@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pyspcwebgw: init at 0.5.0
+Date: Mon, 28 Jun 2021 15:06:58 +0000
+Message-ID: <128515.patch.5dacc36aac78@nixpkgs.nixlore.dev>
 In-Reply-To: <128515@nixpkgs.nixlore.dev>
 References: <128515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128515/commits/525f5aba00752bb49fac836a6990156a2ec545c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128515/commits/5dacc36aac7875c956e6926283b0e03da2b1400c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asynccmd/default.nix       | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/asynccmd/default.nix
+ .../python-modules/pyspcwebgw/default.nix     | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyspcwebgw/default.nix
 
-diff --git a/pkgs/development/python-modules/asynccmd/default.nix b/pkgs/development/python-modules/asynccmd/default.nix
+diff --git a/pkgs/development/python-modules/pyspcwebgw/default.nix b/pkgs/development/python-modules/pyspcwebgw/default.nix
 new file mode 100644
-index 000000000000..9efbfc4c29d4
+index 000000000000..0d1b9be481f6
 --- /dev/null
-+++ b/pkgs/development/python-modules/asynccmd/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/pyspcwebgw/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
-+, pythonAtLeast
 +, fetchFromGitHub
-+, fetchpatch
++, aiohttp
++, asynccmd
++, aioresponses
++, pytest-asyncio
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "asynccmd";
-+  version = "0.2.4";
++  pname = "pyspcwebgw";
++  version = "0.5.0";
 +
-+  # https://github.com/valentinmk/asynccmd/pull/2
-+  disabled = pythonOlder "3.5" || pythonAtLeast "3.9";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "valentinmk";
-+    repo = "asynccmd";
-+    rev = version;
-+    sha256 = "02sa0k0zgwv0y8k00pd1yh4x7k7xqhdikk2c0avpih1204lcw26h";
++    owner = "mbrrg";
++    repo = "pyspcwebgw";
++    rev = "v${version}";
++    sha256 = "0pc25myjc2adqcx2lbns9kw0gy17x1qjgicmfj46n6fn0c786p9v";
 +  };
 +
++  propagatedBuildInputs = [
++    aiohttp
++    asynccmd
++  ];
++
 +  checkInputs = [
++    aioresponses
++    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "asynccmd" ];
++  pythonImportsCheck = [ "pyspcwebgw" ];
 +
 +  meta = with lib; {
-+    description = "Asyncio implementation of Cmd Python lib";
-+    homepage = "https://github.com/valentinmk/asynccmd";
-+    license = licenses.asl20;
++    description = "Python library for communicating with SPC Web Gateway";
++    homepage = "https://github.com/mbrrg/pyspcwebgw";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ec1b8aaad6f7..3cc47da450d5 100644
+index 3cc47da450d5..080fb544183d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -591,6 +591,8 @@ in {
+@@ -5349,6 +5349,8 @@ in {
  
-   async-lru = callPackage ../development/python-modules/async-lru { };
+   pysiaalarm = callPackage ../development/python-modules/pysiaalarm { };
  
-+  asynccmd = callPackage ../development/python-modules/asynccmd { };
++  pyspcwebgw = callPackage ../development/python-modules/pyspcwebgw { };
 +
-   asyncio-dgram = callPackage ../development/python-modules/asyncio-dgram { };
+   pysyncthru = callPackage ../development/python-modules/pysyncthru { };
  
-   asyncio-mqtt = callPackage ../development/python-modules/asyncio_mqtt { };
+   pytest-subprocess = callPackage ../development/python-modules/pytest-subprocess { };
