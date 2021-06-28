@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.ebuild-mode: init at 1.52
-Date: Mon, 28 Jun 2021 21:00:24 +0000
-Message-ID: <128507.merged.1624914024@nixpkgs.nixlore.dev>
-In-Reply-To: <128507@nixpkgs.nixlore.dev>
-References: <128507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] tinc_pre: 1.1pre17 -> 1.1pre18
+Date: Mon, 28 Jun 2021 21:01:04 +0000
+Message-ID: <128555.r694390456@nixpkgs.nixlore.dev>
+In-Reply-To: <128555@nixpkgs.nixlore.dev>
+References: <128555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128507
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128555#pullrequestreview-694390456
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3360c9e1667e6d26e192c183deaa785c893d4f5.
+Approved.
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
