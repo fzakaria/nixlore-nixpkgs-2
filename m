@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bochs: refactor and prepare it for next release
-Date: Mon, 28 Jun 2021 15:58:04 +0000
-Message-ID: <128477.merged.1624895884@nixpkgs.nixlore.dev>
-In-Reply-To: <128477@nixpkgs.nixlore.dev>
-References: <128477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vault-bin: wrap with gawk glibc
+Date: Mon, 28 Jun 2021 16:01:30 +0000
+Message-ID: <128516.c869807944@nixpkgs.nixlore.dev>
+In-Reply-To: <128516@nixpkgs.nixlore.dev>
+References: <128516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128477
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128516#issuecomment-869807944
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8c84a5afc83d921b00d4035c2990f66999aa45c.
+We noticed a regression. @manveru would know better
