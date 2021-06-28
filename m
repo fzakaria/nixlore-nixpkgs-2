@@ -1,33 +1,57 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vsce/asciidoctor.asciidoctor-vscode: init at 2.8.9
-Date: Mon, 28 Jun 2021 00:36:54 +0000
-Message-ID: <128470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vsce/asciidoctor.asciidoctor-vscode: init at 2.8.9
+Date: Mon, 28 Jun 2021 00:36:55 +0000
+Message-ID: <128470.patch.eabd08b4b43e@nixpkgs.nixlore.dev>
+In-Reply-To: <128470@nixpkgs.nixlore.dev>
+References: <128470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128470/commits/eabd08b4b43eb3471fe9e93ae598fc422a5cfdb8
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128470
-base-commit: dbf5cd2d90cbf8b281c1938632b431d1e61d3249
+ pkgs/misc/vscode-extensions/default.nix | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index e145543855aa..19b816fbc77e 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, buildEnv, callPackage, vscode-utils, nodePackages, jdk, llvmPackages_8, nixpkgs-fmt, jq, shellcheck }:
++{ config, lib, buildEnv, callPackage, vscode-utils, asciidoctor, nodePackages, jdk, llvmPackages_8, nixpkgs-fmt, jq, shellcheck }:
+ 
+ let
+   inherit (vscode-utils) buildVscodeMarketplaceExtension;
+@@ -109,6 +109,28 @@ let
+         };
+       };
+ 
++      asciidoctor.asciidoctor-vscode = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "asciidoctor-vscode";
++          publisher = "asciidoctor";
++          version = "2.8.9";
++          sha256 = "1xkxx5i3nhd0dzqhhdmx0li5jifsgfhv0p5h7xwsscz3gzgsdcyb";
++        };
++
++        postPatch = ''
++          substituteInPlace dist/src/text-parser.js \
++            --replace "get('asciidoctor_command', 'asciidoctor')" \
++                      "get('asciidoctor_command', '${asciidoctor}/bin/asciidoctor')"
++          substituteInPlace dist/src/commands/exportAsPDF.js \
++            --replace "get('asciidoctorpdf_command', 'asciidoctor-pdf')" \
++                      "get('asciidoctorpdf_command', '${asciidoctor}/bin/asciidoctor-pdf')"
++        '';
++
++        meta = with lib; {
++          license = licenses.mit;
++        };
++      };
++
+       ms-python.vscode-pylance = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "vscode-pylance";
