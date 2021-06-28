@@ -1,15 +1,28 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: fix absolute path usages
-Date: Mon, 28 Jun 2021 09:01:21 +0000
-Message-ID: <128208.c869506879@nixpkgs.nixlore.dev>
-In-Reply-To: <128208@nixpkgs.nixlore.dev>
-References: <128208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lmnotify: init at 0.0.4
+Date: Mon, 28 Jun 2021 09:02:16 +0000
+Message-ID: <128468.rc659608034@nixpkgs.nixlore.dev>
+In-Reply-To: <128468.patch.86f22c6b2b04@nixpkgs.nixlore.dev>
+References: <128468@nixpkgs.nixlore.dev> <128468.patch.86f22c6b2b04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128208#issuecomment-869506879
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128468#discussion_r659608034
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested Teams with this change and it works well. I don't use features such as autostart or desktop environment that shows icons, so I cannot really test whether the changes actually work :-)
+> diff --git a/pkgs/development/python-modules/lmnotify/default.nix b/pkgs/development/python-modules/lmnotify/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  propagatedBuildInputs = [ oauthlib requests requests_oauthlib ];
+> +
+> +  doCheck = false; # no tests exist
+> +
+> +  pythonImportsCheck = [ "lmnotify" ];
+> +
+> +  meta = with lib; {
+> +    description = "lmnotify is a package for sending notifications to LaMetric Time.";
+
+Descriptions shouldn't start with the package name or end with a period: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+Please fix that in a follow-up PR.
