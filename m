@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smlnj: fix x86_64-darwin build
-Date: Mon, 28 Jun 2021 21:36:31 +0000
-Message-ID: <128204.merged.1624916191@nixpkgs.nixlore.dev>
-In-Reply-To: <128204@nixpkgs.nixlore.dev>
-References: <128204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Kernels 2021-06-28
+Date: Mon, 28 Jun 2021 21:36:41 +0000
+Message-ID: <128538.c870061649@nixpkgs.nixlore.dev>
+In-Reply-To: <128538@nixpkgs.nixlore.dev>
+References: <128538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128204
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128538#issuecomment-870061649
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce8ca923bb62d896fac7b593f3abe2597d564d0c.
+It was fixed upstream. Use `git revert 24a08441d52480cf3332a100e24fdf9b83a8351a`.
+
+@fortuneteller2k: https://github.com/NixOS/nixpkgs/pull/128006 needs to be merged before this.
