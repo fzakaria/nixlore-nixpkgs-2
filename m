@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.utop:_2.7.0_=E2=86=92_2.8.0?=
-Date: Mon, 28 Jun 2021 06:48:48 +0000
-Message-ID: <128291.merged.1624862928@nixpkgs.nixlore.dev>
-In-Reply-To: <128291@nixpkgs.nixlore.dev>
-References: <128291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinc_pre: 1.1pre17 -> 1.1pre18
+Date: Mon, 28 Jun 2021 06:52:55 +0000
+Message-ID: <128479.c869409764@nixpkgs.nixlore.dev>
+In-Reply-To: <128479@nixpkgs.nixlore.dev>
+References: <128479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128291
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128479#issuecomment-869409764
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f3bc6aa7f333627e86d52dbef6d9686ca296b35.
+maybe we can remove the patch?
