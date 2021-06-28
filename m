@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] games: /s/name/pname&version/
-Date: Mon, 28 Jun 2021 21:39:30 +0000
-Message-ID: <127823.merged.1624916370@nixpkgs.nixlore.dev>
-In-Reply-To: <127823@nixpkgs.nixlore.dev>
-References: <127823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: make fortran support optional, disable fortran on aarch64-darwin
+Date: Mon, 28 Jun 2021 23:07:29 +0000
+Message-ID: <127694.c870104159@nixpkgs.nixlore.dev>
+In-Reply-To: <127694@nixpkgs.nixlore.dev>
+References: <127694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127823
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127694#issuecomment-870104159
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b4dfb1a88e07f03bb2120bb3d6d530e2f1dae7b.
+It's a bit frustrating to not directly fix the issue, but I haven't been able to get any feedback on its causes, so I feel like this PR might be a reasonable and expedient workaround in the meantime.
