@@ -1,12 +1,12 @@
 From: "Gabriel Fontes" <eu@misterio.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] flavours: install shell completions using process substitution
-Date: Mon, 28 Jun 2021 21:20:07 +0000
-Message-ID: <128558.patch.91bfe5b94866@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] flavours: specify buildInputs without unneeded concatenation
+Date: Mon, 28 Jun 2021 21:20:08 +0000
+Message-ID: <128558.patch.e7b0b69a834b@nixpkgs.nixlore.dev>
 In-Reply-To: <128558@nixpkgs.nixlore.dev>
 References: <128558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128558/commits/91bfe5b94866890f718ee402358216737d617068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128558/commits/e7b0b69a834bbc10992bdf8c06b981ea800b67d8
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/applications/misc/flavours/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/flavours/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/flavours/default.nix b/pkgs/applications/misc/flavours/default.nix
-index ae5a218f4707..4cebb357a6bc 100644
+index 4cebb357a6bc..94fc91dfdb9c 100644
 --- a/pkgs/applications/misc/flavours/default.nix
 +++ b/pkgs/applications/misc/flavours/default.nix
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ installShellFiles ];
+@@ -11,8 +11,7 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "1bgi6p7l0bh9k4vkwvngk7q19ynia0z1ninb1cq8qnwwpll6kbya";
+   };
  
-   postInstall = ''
--    $out/bin/flavours --completions bash > flavours.bash
--    $out/bin/flavours --completions fish > flavours.fish
--    $out/bin/flavours --completions zsh > _flavours
--    installShellCompletion --zsh _flavours --fish flavours.fish --bash flavours.bash
-+    installShellCompletion --cmd flavours \
-+      --zsh <($out/bin/flavours --completions zsh) \
-+      --fish <($out/bin/flavours --completions fish) \
-+      --bash <($out/bin/flavours --completions bash)
-   '';
+-  buildInputs = [ ]
+-    ++ lib.optionals stdenv.isDarwin [ libiconv ];
++  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
  
-   meta = with lib; {
+   cargoSha256 = "07hwxhfcbqbwb3hz18w92h1lhdiwwy7abhwpimzx7syyavp4rmn4";
+ 
