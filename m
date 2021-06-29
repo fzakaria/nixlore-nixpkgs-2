@@ -1,23 +1,15 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Situation of gnuradio 3.7
-Date: Tue, 29 Jun 2021 11:31:44 +0000
-Message-ID: <128620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.15 -> 0.0.15
+Date: Tue, 29 Jun 2021 11:34:21 +0000
+Message-ID: <128594.c870516818@nixpkgs.nixlore.dev>
+In-Reply-To: <128594@nixpkgs.nixlore.dev>
+References: <128594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128620
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128594#issuecomment-870516818
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While `gnuradio3_7Minimal` builds fine, full gnuradio 3.7 cannot be built on master or release-21.05:
-```
-error: certifi-2021.05.30 not supported for interpreter python2.7
-```
-
-Additionally, dependency `python2.7-Pillow-6.2.2` is marked as insecure.
-
-cc @doronbehar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/128620
+@ryantm everything about the title here looks wrong when looking at the actual diff
