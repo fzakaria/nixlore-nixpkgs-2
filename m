@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.loguru: 0.5.3 -> unstable-2021-03-19
-Date: Tue, 29 Jun 2021 17:43:23 +0000
-Message-ID: <128135.closed.1624988603@nixpkgs.nixlore.dev>
-In-Reply-To: <128135@nixpkgs.nixlore.dev>
-References: <128135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] aws-client-vpn: init at 1.0.0
+Date: Tue, 29 Jun 2021 18:19:32 +0000
+Message-ID: <128262.c870814386@nixpkgs.nixlore.dev>
+In-Reply-To: <128262@nixpkgs.nixlore.dev>
+References: <128262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128135
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#issuecomment-870814386
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+followed your steps, no clue yet.
+
+you probably want to add yourself to maintainers list: https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
