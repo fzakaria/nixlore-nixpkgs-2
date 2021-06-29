@@ -1,37 +1,41 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/filesystems: switch to exfatprogs if applicable kernel
-Date: Tue, 29 Jun 2021 12:16:25 +0000
-Message-ID: <128624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/filesystems/exfat: use "exfatprogs" instead of "exfat" if kernel > 5.7
+Date: Tue, 29 Jun 2021 12:16:26 +0000
+Message-ID: <128624.patch.a049d842292f@nixpkgs.nixlore.dev>
+In-Reply-To: <128624@nixpkgs.nixlore.dev>
+References: <128624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128624/commits/a049d842292fc891a13a80e8725df31657308195
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+5.7+ comes with a native exfat implementation, exfatprogs should be used instead.
 
-See https://github.com/NixOS/nixpkgs/issues/104430#issuecomment-869167296
-
-Fixes #104430.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The exfat package puts a "mount.exfat" binary in the path, which causes
+mount to prefer the FUSE version to the non-fuse one. There's no way to
+disable the binary, so switch to exfatprogs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128624
-base-commit: 002e0737ff526e15e30ce6be41fc0037d8e88ab7
+ nixos/modules/tasks/filesystems/exfat.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/exfat.nix b/nixos/modules/tasks/filesystems/exfat.nix
+index 1527f993fdd4..540b9b91c3ec 100644
+--- a/nixos/modules/tasks/filesystems/exfat.nix
++++ b/nixos/modules/tasks/filesystems/exfat.nix
+@@ -4,8 +4,10 @@ with lib;
+ 
+ {
+   config = mkIf (any (fs: fs == "exfat") config.boot.supportedFilesystems) {
+-
+-    system.fsPackages = [ pkgs.exfat ];
+-
++    system.fsPackages = if config.boot.kernelPackages.kernelOlder "5.7" then [
++      pkgs.exfat # FUSE
++    ] else [
++      pkgs.exfatprogs # non-FUSE
++    ];
+   };
+ }
