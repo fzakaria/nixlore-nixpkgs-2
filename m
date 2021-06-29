@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot: properly override the kernel in boot.kernelPatches
-Date: Tue, 29 Jun 2021 17:01:47 +0000
-Message-ID: <124486.merged.1624986107@nixpkgs.nixlore.dev>
-In-Reply-To: <124486@nixpkgs.nixlore.dev>
-References: <124486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpython: enable conservative performance improvement that doesn't harm reproducibility
+Date: Tue, 29 Jun 2021 17:39:52 +0000
+Message-ID: <124416.c870789625@nixpkgs.nixlore.dev>
+In-Reply-To: <124416@nixpkgs.nixlore.dev>
+References: <124416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124486
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124416#issuecomment-870789625
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34d960aecb709028f2d843b22b04c79935204f42.
+Fixed up the typo and rebased onto python-unstable.
