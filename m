@@ -1,79 +1,34 @@
-From: "byrongibson" <byrongibson@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nvidia driver causing boot to hang with networking error
-Date: Tue, 29 Jun 2021 05:31:17 +0000
-Message-ID: <128591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coreboot-toolchain: Init at 4.14
+Date: Tue, 29 Jun 2021 05:37:11 +0000
+Message-ID: <128592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128591
-X-GitHub-Login: byrongibson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128592
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Packaging the coreboot toolchain.
 
-Installing Nvidia driver causes weird networking bug on reboot, and hangs the boot process, preventing Gnome login screen from loading.  Booting hangs at this error:
-````
-Starting WPA supplicant...
-[ OK ] Started WPA supplicant.
-[30.007919] ieee80211 phy0: brcmf_inetaddr_changed: fail to get arp ip table err:-52
-````
+###### Things done
 
-Removing Nvidia driver from configuration.nix, rebuilding, and rebooting fixes the problem.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-
-1. Add `services.xserver.videoDrivers = [ "nvidia" ];` to configuration.nix
-2. run `nixos-rebuild boot`
-3. reboot.  error occurs during boot.
-
-(`nixos-rebuild switch` can complete without error, but shortly after the system will hang due to this bug.  rebooting into the prior working generation is required).
-
-Removing `services.xserver.videoDrivers = [ "nvidia" ];` from configuration.nix, rebuilding and rebooting fixes the problem.
-
-**Expected behavior**
-Re/booting should succeed without error and load Gnome login screen.
-
-**Screenshots**
-
-**Additional context**
-
-Xeon system with dual GeForce 1070 GPUs.
-
-[configuration.nix of broken config](https://gist.github.com/byrongibson/2d7b969cd774462f66fe516428a66435).
-
-[working hardware-configuration.nix](https://gist.github.com/byrongibson/c0c27c49bc335b481d3dded86fd24d10)
-
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-````
-$> nix-shell -p nix-info --run "nix-info -m"                                     
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/lp90qhw19dcp79cnlicjg09llgh7dzsz-bash-interactive-4.4-p23-dev
-copying path '/nix/store/lp90qhw19dcp79cnlicjg09llgh7dzsz-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.43, NixOS, 21.05.993.93963c27b93 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-````
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:  Possibly:
-nixos/modules/hardware/video/nvidia.nix
-nixos/modules/services/x11/xserver.nix
-nixos/modules/system/boot/kernel.nix
-pkgs/os-specific/linux/nvidia-x11/builder.sh
-
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128591
+GitHub: https://github.com/NixOS/nixpkgs/pull/128592
+base-commit: 73086069ebd402e85eaa39c06aef33c2b917f532
