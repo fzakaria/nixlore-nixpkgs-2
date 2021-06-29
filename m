@@ -1,43 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 6.1.0 -> 6.1.2
-Date: Tue, 29 Jun 2021 04:56:15 +0000
-Message-ID: <128187.c870234835@nixpkgs.nixlore.dev>
-In-Reply-To: <128187@nixpkgs.nixlore.dev>
-References: <128187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashrom: Install udev-rules file
+Date: Tue, 29 Jun 2021 05:07:53 +0000
+Message-ID: <128205.c870239403@nixpkgs.nixlore.dev>
+In-Reply-To: <128205@nixpkgs.nixlore.dev>
+References: <128205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128187#issuecomment-870234835
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128205#issuecomment-870239403
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build failure on linux
-```
-Successfully installed homeassistant-2021.6.6
-/tmp/nix-build-homeassistant-2021.6.6.drv-0/source
-Finished executing pipInstallPhase
-@nix { "action": "setPhase", "phase": "fixupPhase" }
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qbbllv468xipcrg67i85csln4p2fd8pb-homeassistant-2021.6.6
-patching script interpreter paths in /nix/store/qbbllv468xipcrg67i85csln4p2fd8pb-homeassistant-2021.6.6
-checking for references to /tmp/nix-build-homeassistant-2021.6.6.drv-0/ in /nix/store/qbbllv468xipcrg67i85csln4p2fd8pb-homeassistant-2021.6.6...
-Rewriting #!/nix/store/2nhfiak8a30vw67mxksc2kdb69np2jcw-python3-3.8.9/bin/python3.8 to #!/nix/store/2nhfiak8a30vw67mxksc2kdb69np2jcw-python3-3.8.9
-wrapping `/nix/store/qbbllv468xipcrg67i85csln4p2fd8pb-homeassistant-2021.6.6/bin/hass'...
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-@nix { "action": "setPhase", "phase": "installCheckPhase" }
-running install tests
-no Makefile or custom installCheckPhase, doing nothing
-@nix { "action": "setPhase", "phase": "pythonCatchConflictsPhase" }
-pythonCatchConflictsPhase
-@nix { "action": "setPhase", "phase": "pythonRemoveBinBytecodePhase" }
-pythonRemoveBinBytecodePhase
-@nix { "action": "setPhase", "phase": "pythonImportsCheckPhase" }
-pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-@nix { "action": "setPhase", "phase": "pytestCheckPhase" }
-pytestCheckPhase
-Executing pytestCheckPhase
-mkdir: cannot create directory ‘/build/media’: No such file or directory
-```
+> We don't have a system-wide plugdev group by default, and I don't believe it makes sense to bulk insert devices into such a group.
+
+@mweinelt Not sure if it really makes sense to use a seperate group for programmer devices, since people who connect a programmer to their computer are most likely the owner of it and using a programmer doesn't have any side-effects to the system they are connected to (which is different for internal programming, but this isn't covered by udev rules anyway).
+
+However, I don't care that much. I applied your suggestions and we can still change it later if we feel this is too overkill.
