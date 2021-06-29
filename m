@@ -1,55 +1,37 @@
-From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL: fix wrongly linking to Mesa on Darwin
-Date: Tue, 29 Jun 2021 19:39:47 +0000
-Message-ID: <128657.patch.dfa1e4ca37d4@nixpkgs.nixlore.dev>
-In-Reply-To: <128657@nixpkgs.nixlore.dev>
-References: <128657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.skidl: unstable-2020-09-15 -> 1.0.0
+Date: Tue, 29 Jun 2021 19:40:46 +0000
+Message-ID: <128658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128657/commits/dfa1e4ca37d4b9751806506c79e4403fc6f61fcc
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128658
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/SDL/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix            | 2 +-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
+don't use unreleased versions
 
-diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
-index bf76bc1e8570..225cadac8c60 100644
---- a/pkgs/development/libraries/SDL/default.nix
-+++ b/pkgs/development/libraries/SDL/default.nix
-@@ -5,7 +5,7 @@
- , x11Support ? !stdenv.isCygwin && !stdenv.hostPlatform.isAndroid
- , libXext, libICE, libXrandr
- , pulseaudioSupport ? config.pulseaudio or stdenv.isLinux && !stdenv.hostPlatform.isAndroid, libpulseaudio
--, OpenGL, CoreAudio, CoreServices, AudioUnit, Kernel, Cocoa
-+, OpenGL, GLUT, CoreAudio, CoreServices, AudioUnit, Kernel, Cocoa
- }:
- 
- # NOTE: When editing this expression see if the same change applies to
-@@ -16,7 +16,8 @@ with lib;
- let
-   extraPropagatedBuildInputs = [ ]
-     ++ optionals x11Support [ libXext libICE libXrandr ]
--    ++ optionals openglSupport [ libGL libGLU ]
-+    ++ optionals (openglSupport && stdenv.isLinux) [ libGL libGLU ]
-+    ++ optionals (openglSupport && stdenv.isDarwin) [ OpenGL GLUT ]
-     ++ optional alsaSupport alsa-lib
-     ++ optional pulseaudioSupport libpulseaudio
-     ++ optional stdenv.isDarwin Cocoa;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7107b3f4f9ae..fa594a704d35 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18102,7 +18102,7 @@ in
-   };
- 
-   SDL = callPackage ../development/libraries/SDL ({
--    inherit (darwin.apple_sdk.frameworks) OpenGL CoreAudio CoreServices AudioUnit Kernel Cocoa;
-+    inherit (darwin.apple_sdk.frameworks) OpenGL CoreAudio CoreServices AudioUnit Kernel Cocoa GLUT;
-   } // lib.optionalAttrs stdenv.hostPlatform.isAndroid {
-     # libGLU doesn’t work with Android’s SDL
-     libGLU = null;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I did not test whether this actually works.
+@matthuszagh Can you test it?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128658
+base-commit: 520da1d00f26d2f4d31eb3cd3c5dc8b3a1e998c6
