@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exiv2: 0.27.3 -> 0.27.4
-Date: Tue, 29 Jun 2021 21:15:06 +0000
-Message-ID: <127172.c870923635@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jun 2021 21:17:08 +0000
+Message-ID: <127172.c870924910@nixpkgs.nixlore.dev>
 In-Reply-To: <127172@nixpkgs.nixlore.dev>
 References: <127172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127172#issuecomment-870923635
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127172#issuecomment-870924910
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken on darwin.
+> Broken on darwin.
+
+Needs more information.
