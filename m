@@ -1,53 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.enturclient: 0.2.1 -> 0.2.2
-Date: Tue, 29 Jun 2021 22:54:31 +0000
-Message-ID: <128691.patch.6c61f0919364@nixpkgs.nixlore.dev>
-In-Reply-To: <128691@nixpkgs.nixlore.dev>
-References: <128691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py17track: init at 3.2.1
+Date: Tue, 29 Jun 2021 22:56:56 +0000
+Message-ID: <128564.rc661016991@nixpkgs.nixlore.dev>
+In-Reply-To: <128564.patch.6b1254e7d05d@nixpkgs.nixlore.dev>
+References: <128564@nixpkgs.nixlore.dev> <128564.patch.6b1254e7d05d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128691/commits/6c61f0919364d694acc07a613059080e350d855d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128564#discussion_r661016991
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/enturclient/default.nix           | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/py17track/default.nix b/pkgs/development/python-modules/py17track/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    aresponses
+> +    pytest-asyncio
+> +    pytestCheckHook
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace ">=19.3,<21.0" ">=19.3,<22.0"
 
-diff --git a/pkgs/development/python-modules/enturclient/default.nix b/pkgs/development/python-modules/enturclient/default.nix
-index 8ac474b6e5f8..f98b38396efc 100644
---- a/pkgs/development/python-modules/enturclient/default.nix
-+++ b/pkgs/development/python-modules/enturclient/default.nix
-@@ -3,21 +3,27 @@
- , async-timeout
- , buildPythonPackage
- , fetchFromGitHub
-+, poetry-core
- , pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "enturclient";
--  version = "0.2.1";
--  disabled = pythonOlder "3.7";
-+  version = "0.2.2";
-+  disabled = pythonOlder "3.8";
-+  format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "hfurubotten";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "158xzv9c2drjgrdhfqm0xzx2d34v45gr5rnjfsi94scffvprgwrg";
-+    sha256 = "1kl44ch8p31pr70yv6na2m0w40frackdwzph9rpb05sc83va701i";
-   };
- 
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-     async-timeout
+```suggestion
+      --replace "attrs = ">=19.3,<21.0"" "attrs = ">=19.3"
+```
