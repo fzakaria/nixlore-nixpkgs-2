@@ -1,12 +1,12 @@
 From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Pipewire 0.3.31
-Date: Tue, 29 Jun 2021 11:46:25 +0000
-Message-ID: <128540.rc660537193@nixpkgs.nixlore.dev>
-In-Reply-To: <128540.patch.ef532a044360@nixpkgs.nixlore.dev>
-References: <128540@nixpkgs.nixlore.dev> <128540.patch.ef532a044360@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jun 2021 11:55:52 +0000
+Message-ID: <128540.rc660543729@nixpkgs.nixlore.dev>
+In-Reply-To: <128540.rc660537193@nixpkgs.nixlore.dev>
+References: <128540@nixpkgs.nixlore.dev> <128540.rc660537193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128540#discussion_r660537193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128540#discussion_r660543729
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        "-Dpipewire_confdata_dir=${placeholder "lib"}/share/pipewire"
 > +      "-Dsession-managers=${mesonList (lib.optional withMediaSession "media-session")}"
 
-Is this really required? We are explicitly patching out the part from the config template where it substitutes the session manager binary.
+Ah right, this chooses which ones are built. `default-session-manager` is what gets written to the config. In that case it would be nice if we could stop building examples and just build the media session with this flag. Looks like that is not possible at the moment though.
