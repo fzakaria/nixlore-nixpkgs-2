@@ -1,10 +1,12 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] root: use pure CoreSymbolication on Darwin
-Date: Tue, 29 Jun 2021 02:04:16 +0000
-Message-ID: <128581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] root: use pure CoreSymbolication on Darwin
+Date: Tue, 29 Jun 2021 02:04:17 +0000
+Message-ID: <128581.patch.55dcd9985972@nixpkgs.nixlore.dev>
+In-Reply-To: <128581@nixpkgs.nixlore.dev>
+References: <128581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128581/commits/55dcd998597257714c4a5362c14845a9363dde66
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +17,68 @@ The current build works by linking against CoreSymbolication in
 newer versions of macOS.
 
 See https://github.com/NixOS/nixpkgs/issues/128576
-
-###### Motivation for this change
-
-Attempt at fixing #128576
-
-**Untested**
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128581
-base-commit: 16fbc036ef46d950c450c64071fad5e97f29435d
+ pkgs/applications/science/misc/root/default.nix | 8 ++++++--
+ pkgs/os-specific/darwin/apple-sdk/default.nix   | 2 +-
+ pkgs/top-level/all-packages.nix                 | 2 +-
+ 3 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index b3d0e96a5648..a97be6ec76fd 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -2,7 +2,7 @@
+ , libX11, libXpm, libXft, libXext, libGLU, libGL, libxml2, lz4, xz, pcre, nlohmann_json
+ , pkg-config, python, xxHash, zlib, zstd
+ , libAfterImage, giflib, libjpeg, libtiff, libpng
+-, Cocoa, OpenGL, noSplash ? false }:
++, Cocoa, CoreSymbolication, OpenGL, noSplash ? false }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "root";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ makeWrapper cmake pkg-config git ];
+   buildInputs = [ ftgl gl2ps glew pcre zlib zstd libxml2 lz4 xz gsl xxHash libAfterImage giflib libjpeg libtiff libpng nlohmann_json python.pkgs.numpy ]
+     ++ lib.optionals (!stdenv.isDarwin) [ libX11 libXpm libXft libXext libGLU libGL ]
+-    ++ lib.optionals (stdenv.isDarwin) [ Cocoa OpenGL ]
++    ++ lib.optionals (stdenv.isDarwin) [ Cocoa CoreSymbolication OpenGL ]
+     ;
+ 
+   patches = [
+@@ -38,6 +38,10 @@ stdenv.mkDerivation rec {
+     patchShebangs build/unix/
+   '' + lib.optionalString noSplash ''
+     substituteInPlace rootx/src/rootx.cxx --replace "gNoLogo = false" "gNoLogo = true"
++  '' + lib.optionalString stdenv.isDarwin ''
++    # Eliminate impure reference to /System/Library/PrivateFrameworks
++    substituteInPlace core/CMakeLists.txt \
++      --replace "-F/System/Library/PrivateFrameworks" ""
+   '';
+ 
+   cmakeFlags = [
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+index 1b60abf562b8..56b77fbf2148 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
+@@ -326,7 +326,7 @@ in rec {
+         "Versions/A/Frameworks/WebKitLegacy.framework/Versions/A/WebKitLegacy.tbd"
+       ];
+     });
+-  } // lib.genAttrs [ "ContactsPersistence" "GameCenter" "SkyLight" "UIFoundation" ] (x: tbdOnlyFramework x {});
++  } // lib.genAttrs [ "ContactsPersistence" "CoreSymbolication" "GameCenter" "SkyLight" "UIFoundation" ] (x: tbdOnlyFramework x {});
+ 
+   bareFrameworks = lib.mapAttrs framework (import ./frameworks.nix {
+     inherit frameworks libs;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5afb6fa3f613..80f7df1a29ea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30401,7 +30401,7 @@ in
+ 
+   root = callPackage ../applications/science/misc/root {
+     python = python3;
+-    inherit (darwin.apple_sdk.frameworks) Cocoa OpenGL;
++    inherit (darwin.apple_sdk.frameworks) Cocoa CoreSymbolication OpenGL;
+   };
+ 
+   root5 = lowPrio (callPackage ../applications/science/misc/root/5.nix {
