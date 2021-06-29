@@ -1,38 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-06-25 -> 2021-06-29
-Date: Tue, 29 Jun 2021 18:56:49 +0000
-Message-ID: <128655.patch.7b54a8b453ed@nixpkgs.nixlore.dev>
-In-Reply-To: <128655@nixpkgs.nixlore.dev>
-References: <128655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zsh: fix nixUnstable completions
+Date: Tue, 29 Jun 2021 18:58:04 +0000
+Message-ID: <128649.c870838298@nixpkgs.nixlore.dev>
+In-Reply-To: <128649@nixpkgs.nixlore.dev>
+References: <128649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128655/commits/7b54a8b453ed4f5de76e0efa28a3fa2cd0dafb4f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128649#issuecomment-870838298
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index d5d9138a15a4..ded48ffb273a 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-06-25";
-+  version = "2021-06-29";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-xaRk/H2jITtU+93+7KxrYTTl0cCObvqcd+F9NNhjMjo=";
-+    sha256 = "sha256-RF7+fo6I7rz7PTSHRDikeRpM0f4Bugn+Tt5Z7mjIKIM=";
-   };
- 
-   installPhase = ''
+https://discourse.nixos.org/t/prs-ready-for-review/3032/553
