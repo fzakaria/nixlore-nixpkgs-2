@@ -1,83 +1,66 @@
 From: "Ivan Tkachev" <ivan.tkachev@annalect.omd.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.sqlalchemy-jsonfield: init at 1.0.0
-Date: Tue, 29 Jun 2021 14:22:30 +0000
-Message-ID: <128632.patch.f41d6886eea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.python-nvd3: init at 0.15.0
+Date: Tue, 29 Jun 2021 14:22:31 +0000
+Message-ID: <128632.patch.f6d7ad53c4e3@nixpkgs.nixlore.dev>
 In-Reply-To: <128632@nixpkgs.nixlore.dev>
 References: <128632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632/commits/f41d6886eea46612fa905e603f14817bc1a8c784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632/commits/f6d7ad53c4e3ee696f82ce2743e85b003b27a344
 X-GitHub-Login: ivan-tkatchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sqlalchemy-jsonfield/default.nix          | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
+ .../python-modules/python-nvd3/default.nix    | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-nvd3/default.nix
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix b/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
+diff --git a/pkgs/development/python-modules/python-nvd3/default.nix b/pkgs/development/python-modules/python-nvd3/default.nix
 new file mode 100644
-index 000000000000..54962387967d
+index 000000000000..d4ecba5a4d95
 --- /dev/null
-+++ b/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, sqlalchemy
-+, setuptools-scm
-+, setuptools
-+, tox
-+, sphinx
-+, pytest
-+, pytest-cov
-+, pytest-html
-+, pytest-sugar
-+, coverage
-+, pymysql
-+, psycopg2 }:
++++ b/pkgs/development/python-modules/python-nvd3/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildPythonPackage, fetchFromGitHub, python-slugify, jinja2, setuptools, coverage }:
 +
 +buildPythonPackage rec {
-+  pname = "sqlalchemy-jsonfield";
-+  version = "1.0.0";
++  pname = "python-nvd3";
++  version = "0.15.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "penguinolog";
-+    repo = "sqlalchemy_jsonfield";
-+    rev = version;
-+    sha256 = "015pl4z84spfw8389hk1szlm37jgw2basvbmzmkacdqi0685zx24";
++    owner = "areski";
++    repo = "python-nvd3";
++    rev = "dc8e772597ed72f413b229856fc9a3318e57fcfc";
++    sha256 = "1vjnicszcc9j0rgb58104fk9sry5xad1xli64jana9bkx42c6x1v";
 +  };
 +
-+  SETUPTOOLS_SCM_PRETEND_VERSION = "v${version}";
-+
-+  nativeBuildInputs = [ setuptools-scm ];
-+  propagatedBuildInputs = [ sqlalchemy setuptools ];
-+  checkInputs = [ tox sphinx pytest pytest-cov pytest-html pytest-sugar coverage pymysql psycopg2 ];
++  propagatedBuildInputs = [ python-slugify jinja2 setuptools ];
++  checkInputs = [ coverage ];
 +
 +  checkPhase = ''
-+    TOX_TESTENV_PASSENV="PYTHONPATH SETUPTOOLS_SCM_PRETEND_VERSION" tox -e functional
++    coverage run --source=nvd3 setup.py test
 +  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/penguinolog/sqlalchemy_jsonfield";
-+    description = "SQLALchemy JSONField implementation for storing dicts at SQL independently from JSON type support";
-+    license = licenses.asl20;
++    homepage = "https://github.com/areski/python-nvd3";
++    description = "Python Wrapper for NVD3 - It's time for beautiful charts";
++    license = licenses.mit;
 +    maintainers = [ maintainers.ivan-tkatchev ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1728d9c8f947..37da17accc84 100644
+index 37da17accc84..a611194da821 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8238,6 +8238,8 @@ in {
+@@ -4888,6 +4888,8 @@ in {
  
-   SQLAlchemy-ImageAttach = callPackage ../development/python-modules/sqlalchemy-imageattach { };
+   nvchecker = callPackage ../development/python-modules/nvchecker { };
  
-+  sqlalchemy-jsonfield = callPackage ../development/python-modules/sqlalchemy-jsonfield { };
++  python-nvd3 = callPackage ../development/python-modules/python-nvd3 { };
 +
-   sqlalchemy_migrate = callPackage ../development/python-modules/sqlalchemy-migrate { };
+   nwdiag = callPackage ../development/python-modules/nwdiag { };
  
-   sqlalchemy-utils = callPackage ../development/python-modules/sqlalchemy-utils { };
+   oath = callPackage ../development/python-modules/oath { };
