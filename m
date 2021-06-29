@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python38: 3.8.9 -> 3.8.10; python39: 3.9.4 -> 3.9.5; python310: 3.10.0a5 -> 3.10.0b2
-Date: Tue, 29 Jun 2021 13:37:12 +0000
-Message-ID: <127171.c870607037@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jun 2021 14:27:02 +0000
+Message-ID: <127171.r695111415@nixpkgs.nixlore.dev>
 In-Reply-To: <127171@nixpkgs.nixlore.dev>
 References: <127171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127171#issuecomment-870607037
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127171#pullrequestreview-695111415
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python38.tests python39.tests
+Approved.
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
