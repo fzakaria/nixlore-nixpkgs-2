@@ -1,30 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test smarthab component
-Date: Tue, 29 Jun 2021 11:24:12 +0000
-Message-ID: <128618.patch.f5d90899d4de@nixpkgs.nixlore.dev>
-In-Reply-To: <128618@nixpkgs.nixlore.dev>
-References: <128618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.21.0 -> 1.21.1
+Date: Tue, 29 Jun 2021 11:24:45 +0000
+Message-ID: <128587.c870510838@nixpkgs.nixlore.dev>
+In-Reply-To: <128587@nixpkgs.nixlore.dev>
+References: <128587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128618/commits/f5d90899d4de88f4b4d881ad6e541dfb56575cba
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128587#issuecomment-870510838
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 128587` at 233e6c45 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 5542f9432953..e6e612aff554 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -657,6 +657,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "sleepiq"
-     "sma"
-     "smappee"
-+    "smarthab"
-     "smartthings"
-     "smarttub"
-     "smhi"
+  2 packages built successfully:
+
+- cri-o
+- cri-o-unwrapped
