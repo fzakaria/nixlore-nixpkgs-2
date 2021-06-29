@@ -1,24 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.loguru: 0.5.3 -> unstable-2021-03-19
-Date: Tue, 29 Jun 2021 15:18:28 +0000
-Message-ID: <128135.rc660722318@nixpkgs.nixlore.dev>
-In-Reply-To: <128135.rc659190375@nixpkgs.nixlore.dev>
-References: <128135@nixpkgs.nixlore.dev> <128135.rc659190375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] tonelib-jam: init at 4.6.6 && tonelib-zoom: init at 4.3.1
+Date: Tue, 29 Jun 2021 15:28:39 +0000
+Message-ID: <128164.c870699434@nixpkgs.nixlore.dev>
+In-Reply-To: <128164@nixpkgs.nixlore.dev>
+References: <128164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128135#discussion_r660722318
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128164#issuecomment-870699434
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/loguru/default.nix b/pkgs/development/python-modules/loguru/default.nix
-> @@ -1,7 +1,7 @@
->  { lib
->  , stdenv
->  , buildPythonPackage
-> -, fetchPypi
-> +, fetchFromGitHub
->  , fetchpatch
+> > @SuperSandro2000 If in one commit. That is the names of the commit tonelib-jam: init at 4.6.6 && tonelib-zoom: init at 4.3.1 Will it go?
+> 
+> No, in two commits. Right now this PR has 18.
 
-@evanjs Can you do this already?
+@SuperSandro2000 No, I mean. Will the names "tonelib-jam: init at 4.6.6 && tonelib-zoom: init at 4.3.1" be ok for one commit?
