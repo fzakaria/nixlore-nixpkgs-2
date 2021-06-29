@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.apache-airflow: 1.10.5 -> 2.1.1
-Date: Tue, 29 Jun 2021 21:55:32 +0000
-Message-ID: <128632.rc660990692@nixpkgs.nixlore.dev>
-In-Reply-To: <128632.patch.e6a4acc6ad48@nixpkgs.nixlore.dev>
-References: <128632@nixpkgs.nixlore.dev> <128632.patch.e6a4acc6ad48@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jun 2021 21:56:00 +0000
+Message-ID: <128632.rc660990897@nixpkgs.nixlore.dev>
+In-Reply-To: <128632.patch.a3510b8eb61e@nixpkgs.nixlore.dev>
+References: <128632@nixpkgs.nixlore.dev> <128632.patch.a3510b8eb61e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632#discussion_r660990692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632#discussion_r660990897
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/marshmallow-oneofschema/default.nix b/pkgs/development/python-modules/marshmallow-oneofschema/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/development/python-modules/flask-appbuilder/default.nix b/pkgs/development/python-modules/flask-appbuilder/default.nix
+> @@ -26,23 +26,15 @@
 > [...]
-> +  meta = with lib; {
-> +    homepage = "https://github.com/marshmallow-code/marshmallow-oneofschema";
-> +    description = "Marshmallow library extension that allows schema (de)multiplexing";
-> +    license = licenses.mit;
-> +    maintainers = [ maintainers.ivan-tkatchev ];
-> +  };
-> +}
-> +
+> -    (fetchpatch {
+> -      name = "flask_jwt_extended-and-pyjwt-patch";
+> -      url = "https://github.com/dpgaspar/Flask-AppBuilder/commit/7097a7b133f27c78d2b54d2a46e4a4c24478a066.patch";
+> -      sha256 = "sha256-ZpY8+2Hoz3z01GVtw2OIbQcsmAwa7iwilFWzgcGhY1w=";
+> -      includes = [ "flask_appbuilder/security/manager.py" "setup.py" ];
+> -    })
+> -  ];
+> +  patches = [ ./7097a7b133f27c78d2b54d2a46e4a4c24478a066.patch ];
 
-One final new line to much.
+Why are we not fetching this commit? Please name it a bit better than the commit sha.
