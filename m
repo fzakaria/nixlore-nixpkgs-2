@@ -1,31 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freac: 1.1.4 -> 1.1.5, smooth: 0.9.6 -> 0.9.8, boca: 1.0.4 -> 1.0.5
-Date: Tue, 29 Jun 2021 03:02:20 +0000
-Message-ID: <128539.c870192617@nixpkgs.nixlore.dev>
-In-Reply-To: <128539@nixpkgs.nixlore.dev>
-References: <128539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashrom: Install udev-rules file
+Date: Tue, 29 Jun 2021 03:16:17 +0000
+Message-ID: <128205.rc660250109@nixpkgs.nixlore.dev>
+In-Reply-To: <128205.patch.b7a2309786b7@nixpkgs.nixlore.dev>
+References: <128205@nixpkgs.nixlore.dev> <128205.patch.b7a2309786b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128539#issuecomment-870192617
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128205#discussion_r660250109
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128539` at 6429aa38 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+> @@ -16,6 +16,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - [ucarp](https://download.pureftpd.org/pub/ucarp/README), an userspace implementation of the Common Address Redundancy Protocol (CARP). Available as [networking.ucarp](options.html#opt-networking.ucarp.enable).
+>  
+> +- [programs.flashrom.enable](options.html#opt-programs.flashrom.enable) Installs flashrom and configures udev rules.
 
-  3 packages built successfully:
-
-- boca
-- freac
-- smooth
-
---------
-
-Result of `nixpkgs-review pr 128539` at 6429aa38 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- boca
-- freac
-- smooth
+```suggestion
+- Users of flashrom should migrate to [programs.flashrom.enable](options.html#opt-programs.flashrom.enable) and add themselves to the `flashrom` group to be able to access devices supported by flashrom.
+```
