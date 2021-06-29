@@ -1,15 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exfatprogs: init at 1.1.2
-Date: Tue, 29 Jun 2021 10:48:01 +0000
-Message-ID: <128314.merged.1624963681@nixpkgs.nixlore.dev>
-In-Reply-To: <128314@nixpkgs.nixlore.dev>
-References: <128314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
+Date: Tue, 29 Jun 2021 10:52:24 +0000
+Message-ID: <128503.rc660502408@nixpkgs.nixlore.dev>
+In-Reply-To: <128503.rc660019998@nixpkgs.nixlore.dev>
+References: <128503@nixpkgs.nixlore.dev> <128503.rc660019998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128314
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r660502408
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67641dc31a098e7e2a6defcdbceea18d0cf38c3e.
+> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+> @@ -61,13 +63,41 @@ makeWrapper() {
+> [...]
+> +                        # As an example, adding /bin to a colon-separated environment variable would remove:
+> +                        # - /bin:*
+> +                        # - *:/bin:*
+> +                        # - *:/bin
+> +                        echo "OLDIFS=\$IFS"
+> +                        echo "value=${value@Q}"
+> +                        echo "IFS=${separator@Q}"
+> +                        echo "for v in \$value; do"
+
+I've added a commit that does this now, but I'm not sure if it's an improvement. It's probably a bit harder to read and the performance difference is small, at least if you append a realistic amount of items in the wrapper.
