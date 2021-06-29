@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zwave-js-server-python: 0.26.1 -> 0.27.0
-Date: Tue, 29 Jun 2021 11:47:16 +0000
-Message-ID: <128622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zwave-js-server-python: 0.26.1 -> 0.27.0
+Date: Tue, 29 Jun 2021 11:47:17 +0000
+Message-ID: <128622.patch.577baa24a906@nixpkgs.nixlore.dev>
+In-Reply-To: <128622@nixpkgs.nixlore.dev>
+References: <128622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128622/commits/577baa24a90660fcda9afe2843da7317441150ea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.27.0
-
-Change log: https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/0.27.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128622
-base-commit: e717ab438957ead3bd9860601b6fb19b9e2d08c3
+ .../python-modules/zwave-js-server-python/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+index 2976c5e24bad..778f9c448ed5 100644
+--- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
++++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "zwave-js-server-python";
+-  version = "0.26.1";
++  version = "0.27.0";
+   disabled = pythonOlder "3.8";
+ 
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = pname;
+     rev = version;
+-    sha256 = "1rh6wim5hr9lygvgria7lr6x61sdyrv3drrrirgv9p9gl3rxcj6m";
++    sha256 = "sha256-ClZ9B20NphN5XewqEtHpUMNHuuVxs1RJBcxWi6TzT1Y=";
+   };
+ 
+   propagatedBuildInputs = [
