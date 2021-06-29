@@ -1,27 +1,21 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: Init at 4.14
-Date: Tue, 29 Jun 2021 09:46:25 +0000
-Message-ID: <128592.rc660456253@nixpkgs.nixlore.dev>
-In-Reply-To: <128592.patch.f0b20bad9cb4@nixpkgs.nixlore.dev>
-References: <128592@nixpkgs.nixlore.dev> <128592.patch.f0b20bad9cb4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: re-enable fortran on aarch64-darwin
+Date: Tue, 29 Jun 2021 09:49:13 +0000
+Message-ID: <128606.r694822602@nixpkgs.nixlore.dev>
+In-Reply-To: <128606@nixpkgs.nixlore.dev>
+References: <128606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128592#discussion_r660456253
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128606#pullrequestreview-694822602
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +  flex, gnat11, curl, perl, binutils,
-> +  coreutils
-> +}:
-> +
-> +let
-> +  version_coreboot	= "4.14";
-> +
-> +  # from util/crossgcc/buildgcc
+Approved.
 
-I would prefer if we could have an update-script like [this one](https://git.petabyte.dev/petabyteboy/corenix/raw/branch/main/pkgs/coreboot/update.sh)
+Probably, looks like giving more consistency among platforms.
+
+No idea why stackprotector triggers this.  I'd hope that it's about the platform being new and that upstreams will resolve such corner cases over time.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
