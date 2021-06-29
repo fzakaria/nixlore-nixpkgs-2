@@ -1,22 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] tonelib-jam: init at 4.6.6 && tonelib-zoom: init at 4.3.1
-Date: Tue, 29 Jun 2021 21:52:52 +0000
-Message-ID: <128164.c870943534@nixpkgs.nixlore.dev>
-In-Reply-To: <128164@nixpkgs.nixlore.dev>
-References: <128164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vault-bin: wrap with gawk glibc
+Date: Tue, 29 Jun 2021 21:58:18 +0000
+Message-ID: <128516.rc660992008@nixpkgs.nixlore.dev>
+In-Reply-To: <128516.patch.8161c0930504@nixpkgs.nixlore.dev>
+References: <128516@nixpkgs.nixlore.dev> <128516.patch.8161c0930504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128164#issuecomment-870943534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128516#discussion_r660992008
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > @SuperSandro2000 If in one commit. That is the names of the commit tonelib-jam: init at 4.6.6 && tonelib-zoom: init at 4.3.1 Will it go?
-> > 
-> > 
-> > No, in two commits. Right now this PR has 18.
-> 
-> @SuperSandro2000 No, I mean. Will the names "tonelib-jam: init at 4.6.6 && tonelib-zoom: init at 4.3.1" be ok for one commit?
+> diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+> @@ -15,13 +19,16 @@ buildGoPackage rec {
+> [...]
+>    buildFlagsArray = [ "-tags=vault" "-ldflags=-s -w -X ${goPackagePath}/sdk/version.GitCommit=${src.rev}" ];
+>  
+>    postInstall = ''
+>      echo "complete -C $out/bin/vault vault" > vault.bash
+>      installShellCompletion vault.bash
+> +
+> +    wrapProgram $out/bin/vault \
+> +      --set PATH ${lib.makeBinPath [ gawk glibc ]}
 
-No, those should be two commits.
+```suggestion
+      --prefix PATH : ${lib.makeBinPath [ gawk glibc ]}
+```
