@@ -1,19 +1,37 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.15 -> 0.0.15
-Date: Tue, 29 Jun 2021 15:15:27 +0000
-Message-ID: <128594.c870688808@nixpkgs.nixlore.dev>
-In-Reply-To: <128594@nixpkgs.nixlore.dev>
-References: <128594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fava: 1.18 -> 1.19
+Date: Tue, 29 Jun 2021 15:28:09 +0000
+Message-ID: <128637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128594#issuecomment-870688808
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128637
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm working on a fix of the update script.
-> 
-> @mohe2015 I think this might be a bug with nixpkgs-update, since I'm pretty sure the interface of `passthru.updateScript` is not supposed to include committing anything.
 
-It's not. See my [PR](https://github.com/NixOS/nixpkgs/pull/128633) and the old update script and you will see that it updated all editions of discord even if only the stable update was requested. So it couldn't work.
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/128570
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @alarsyo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128637
+base-commit: db6e089456cdddcd7e2c1d8dac37a505c797e8fa
