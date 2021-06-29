@@ -1,26 +1,22 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] strip-nondeterminism: file to propagatedBuildInput
-Date: Tue, 29 Jun 2021 06:48:43 +0000
-Message-ID: <128474.rc660326940@nixpkgs.nixlore.dev>
-In-Reply-To: <128474.patch.5bf8366bbbb4@nixpkgs.nixlore.dev>
-References: <128474@nixpkgs.nixlore.dev> <128474.patch.5bf8366bbbb4@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jun 2021 06:49:50 +0000
+Message-ID: <128474.r694647776@nixpkgs.nixlore.dev>
+In-Reply-To: <128474@nixpkgs.nixlore.dev>
+References: <128474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128474#discussion_r660326940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128474#pullrequestreview-694647776
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/perl-modules/strip-nondeterminism/default.nix b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
-> @@ -18,7 +18,8 @@ buildPerlPackage rec {
->    doCheck = false;
->  
->    nativeBuildInputs = lib.optionals stdenv.isDarwin [ shortenPerlShebang ];
-> -  buildInputs = [ ArchiveZip ArchiveCpio file ];
-> +  buildInputs = [ ArchiveZip ArchiveCpio ];
-> +  propagatedBuildInputs = [file];
+Approved.
 
-```suggestion
-  propagatedBuildInputs = [ file ];
-```
+* Confirmed the problem (in a `nix-shell -p strip-nondeterminism --pure`)
+* Confirmed the solution  (in a `nix-shell -p strip-nondeterminism --pure -I nixpkgs=/path/to/this/pr`)
+
+:+1:
+
+Reviewed-by: raboof <raboof@users.noreply.github.com>
