@@ -1,21 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py17track: init at 3.2.1
-Date: Tue, 29 Jun 2021 19:36:10 +0000
-Message-ID: <128564.c870861586@nixpkgs.nixlore.dev>
-In-Reply-To: <128564@nixpkgs.nixlore.dev>
-References: <128564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zsh: fix nixUnstable completions
+Date: Tue, 29 Jun 2021 19:37:28 +0000
+Message-ID: <128649.rc660910211@nixpkgs.nixlore.dev>
+In-Reply-To: <128649.patch.6dbf8c04097c@nixpkgs.nixlore.dev>
+References: <128649@nixpkgs.nixlore.dev> <128649.patch.6dbf8c04097c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128564#issuecomment-870861586
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128649#discussion_r660910211
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I don't see an upstream PR updating py17track.
+> diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+> @@ -279,7 +279,7 @@ in
+>      environment.etc.zinputrc.source = ./zinputrc;
+>  
+>      environment.systemPackages = [ pkgs.zsh ]
+> -      ++ optional cfg.enableCompletion pkgs.nix-zsh-completions;
+> +      ++ optional (cfg.enableCompletion && ! lib.versionAtLeast (lib.getVersion config.nix.package) "2.4pre") pkgs.nix-zsh-completions;
 
-https://github.com/home-assistant/core/pull/51057
-
-> Maybe we should pin it to 3.2.1?
-
-I guess that we have to not break the tests.
+```suggestion
+      ++ optional (cfg.enableCompletion && !lib.versionAtLeast (lib.getVersion config.nix.package) "2.4pre") pkgs.nix-zsh-completions;
+```
