@@ -1,22 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: enable metrics & systemd support
-Date: Tue, 29 Jun 2021 22:30:35 +0000
-Message-ID: <128629.rc661006294@nixpkgs.nixlore.dev>
-In-Reply-To: <128629.patch.f4e3ccdbb2cc@nixpkgs.nixlore.dev>
-References: <128629@nixpkgs.nixlore.dev> <128629.patch.f4e3ccdbb2cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pubnub: 5.1.3 -> 5.1.4
+Date: Tue, 29 Jun 2021 22:31:51 +0000
+Message-ID: <128681.c870962310@nixpkgs.nixlore.dev>
+In-Reply-To: <128681@nixpkgs.nixlore.dev>
+References: <128681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128629#discussion_r661006294
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128681#issuecomment-870962310
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
-> @@ -13,11 +13,17 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ cmake flex bison ];
->  
-> +  buildInputs = [ systemd ];
+Result of `nixpkgs-review pr 128681` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This package seems to have some basic darwin support (and `platforms.unix`), so I assume that `systemd` should only be a build-input for `stdenv.isLinux`?
+  7 packages built:
+
+- home-assistant
+- python38Packages.pubnub
+- python38Packages.pubnubsub-handler
+- python38Packages.yalexs
+- python39Packages.pubnub
+- python39Packages.pubnubsub-handler
+- python39Packages.yalexs
