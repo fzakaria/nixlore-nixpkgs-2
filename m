@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.faker: 6.6.3 -> 8.8.2
-Date: Tue, 29 Jun 2021 18:37:28 +0000
-Message-ID: <128645.c870825433@nixpkgs.nixlore.dev>
-In-Reply-To: <128645@nixpkgs.nixlore.dev>
-References: <128645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ansible-core: fix ansible-galaxy
+Date: Tue, 29 Jun 2021 18:38:13 +0000
+Message-ID: <128636.c870825898@nixpkgs.nixlore.dev>
+In-Reply-To: <128636@nixpkgs.nixlore.dev>
+References: <128636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128645#issuecomment-870825433
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128636#issuecomment-870825898
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But it would be better to also test whether those 500+ packages that depend on faker build with Python 3.9. Can you rebase on `git merge-base bump-faker python-unstable`?
+> You have to use `packageOverrides`.
+
+Sorry, I don't follow, can you expand on this? I only have basic familiarity with Python.
+
+I tried looking for `packageOverrides`, but only see it mentioned in the context of overlays, but I think that's not possible/desired in `python-modules/`? In code, I also cannot find precedent in the `python-modules/` namespace, only in packages outside it that use Python.
