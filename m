@@ -1,38 +1,20 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoc-gen-go: 1.27.0 -> 1.27.1
-Date: Tue, 29 Jun 2021 06:44:05 +0000
-Message-ID: <128595.patch.7262a1e04640@nixpkgs.nixlore.dev>
-In-Reply-To: <128595@nixpkgs.nixlore.dev>
-References: <128595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] qutebrowser: 2.2.3 -> 2.3.0
+Date: Tue, 29 Jun 2021 06:55:19 +0000
+Message-ID: <128596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128595/commits/7262a1e04640e20db991c115e20f4aaa3cb9bbd3
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128596
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/protoc-gen-go/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.05`, triggered by a label in #128520.
 
-diff --git a/pkgs/development/tools/protoc-gen-go/default.nix b/pkgs/development/tools/protoc-gen-go/default.nix
-index 063da92a6ad3..79f97ddd745c 100644
---- a/pkgs/development/tools/protoc-gen-go/default.nix
-+++ b/pkgs/development/tools/protoc-gen-go/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "protoc-gen-go";
--  version = "1.27.0";
-+  version = "1.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "protocolbuffers";
-     repo = "protobuf-go";
-     rev = "v${version}";
--    sha256 = "sha256-1L0GYXrtTYkk5eLXkfVxzbZMZKgyzSpkDaI8itb6NnA=";
-+    sha256 = "sha256-wkUvMsoJP38KMD5b3Fz65R1cnpeTtDcVqgE7tNlZXys=";
-   };
- 
-   vendorSha256 = "sha256-yb8l4ooZwqfvenlxDRg95rqiL+hmsn0weS/dPv/oD2Y=";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128596
+base-commit: 5079a07985c85553fcc07778fd8ed6041610db7f
