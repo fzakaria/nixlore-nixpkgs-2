@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Sat, 26 Jun 2021 17:46:26 +0000
-Message-ID: <108063.c869037869@nixpkgs.nixlore.dev>
-In-Reply-To: <108063@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.xml2rfc: Fix dependencies
+Date: Tue, 29 Jun 2021 18:30:50 +0000
+Message-ID: <108210.rc660867378@nixpkgs.nixlore.dev>
+In-Reply-To: <108210.patch.f3d0b31a3f57@nixpkgs.nixlore.dev>
+References: <108210@nixpkgs.nixlore.dev> <108210.patch.f3d0b31a3f57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-869037869
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108210#discussion_r660867378
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
+> @@ -1,11 +1,11 @@
+> [...]
+> +{ stdenv, fetchPypi, buildPythonPackage, pythonAtLeast, intervaltree, pyflakes, requests, lxml, google-i18n-address
+> +, pycountry, html5lib, six, kitchen, pypdf2, dict2xml, weasyprint, pyyaml, jinja2, ConfigArgParse, appdirs
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "xml2rfc";
+>    version = "3.5.0";
+> +  disabled = pythonAtLeast "3.9";
 
-https://discourse.nixos.org/t/happy-docsgiving/10214/28
+@SuperSandro2000 Do you remember why you set this?
