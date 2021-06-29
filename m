@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blueberry: 1.4.3 -> 1.4.4
-Date: Tue, 29 Jun 2021 02:21:55 +0000
-Message-ID: <128582.patch.0616d2a4634c@nixpkgs.nixlore.dev>
-In-Reply-To: <128582@nixpkgs.nixlore.dev>
-References: <128582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flavours: 0.4.0 -> 0.5.0
+Date: Tue, 29 Jun 2021 02:30:34 +0000
+Message-ID: <128558.rc660235767@nixpkgs.nixlore.dev>
+In-Reply-To: <128558.rc660211477@nixpkgs.nixlore.dev>
+References: <128558@nixpkgs.nixlore.dev> <128558.rc660211477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128582/commits/0616d2a4634c0102021a7ff01349d27a1f37b815
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128558#discussion_r660235767
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/bluetooth/blueberry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/flavours/default.nix b/pkgs/applications/misc/flavours/default.nix
+> @@ -1,20 +1,29 @@
+> [...]
+> +    sha256 = "1bgi6p7l0bh9k4vkwvngk7q19ynia0z1ninb1cq8qnwwpll6kbya";
+>    };
+>  
+>    buildInputs = [ ]
+>      ++ lib.optionals stdenv.isDarwin [ libiconv ];
+>  
+> -  cargoSha256 = "sha256-I8ZH35L2CVLy6ypmdOPd8VEG/sQeGaHyT1HWNdwyZVo=";
+> +  cargoSha256 = "sha256:07hwxhfcbqbwb3hz18w92h1lhdiwwy7abhwpimzx7syyavp4rmn4";
 
-diff --git a/pkgs/tools/bluetooth/blueberry/default.nix b/pkgs/tools/bluetooth/blueberry/default.nix
-index 9ff8394f0048..95413986e8a4 100644
---- a/pkgs/tools/bluetooth/blueberry/default.nix
-+++ b/pkgs/tools/bluetooth/blueberry/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "blueberry";
--  version = "1.4.3";
-+  version = "1.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-UkF50AIFKkvjUHJiemR0Hj5ECZeHQU6beIw2TGrOlbk=";
-+    sha256 = "sha256-dz0uGesyuQVXI7aEONCeOsa2vVw5yuStSFPnrqv2VcM=";
-   };
- 
-   nativeBuildInputs = [
+Thanks for the suggestion!
