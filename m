@@ -1,39 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.maestral: 1.4.4 -> 1.4.5
-Date: Tue, 29 Jun 2021 18:27:49 +0000
-Message-ID: <128651.patch.e97c8973583e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maestral-gui: 1.4.4 -> 1.4.5
+Date: Tue, 29 Jun 2021 18:27:50 +0000
+Message-ID: <128651.patch.a82cae55d30e@nixpkgs.nixlore.dev>
 In-Reply-To: <128651@nixpkgs.nixlore.dev>
 References: <128651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128651/commits/e97c8973583ecfdf2c179c07c16acadf1a99e6c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128651/commits/a82cae55d30e2ebc34ffe54cbe7c62a8936b6b29
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/maestral/default.nix | 4 ++--
+ pkgs/applications/networking/maestral-qt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
-index 86794cba4d14..d974038e7b0a 100644
---- a/pkgs/development/python-modules/maestral/default.nix
-+++ b/pkgs/development/python-modules/maestral/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
+index d35120e575be..53b439b9f715 100644
+--- a/pkgs/applications/networking/maestral-qt/default.nix
++++ b/pkgs/applications/networking/maestral-qt/default.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "maestral";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "maestral-qt";
 -  version = "1.4.4";
 +  version = "1.4.5";
-   disabled = pythonOlder "3.6";
+   disabled = python3.pkgs.pythonOlder "3.6";
  
    src = fetchFromGitHub {
      owner = "SamSchott";
-     repo = "maestral";
+     repo = "maestral-qt";
      rev = "v${version}";
--    sha256 = "03scg4y13jbi8n454hc4vq8p02isbhppqx0zhbady639p7l3ggfg";
-+    sha256 = "sha256-kyOBF+qsl/+9u0P+EmfxbuJNGMqPSLCWJUlcZMyKJH4=";
+-    sha256 = "sha256-4IrLwpdMepXBxjgR6euENuVKaPRU0dLiApJO45DB2C4=";
++    sha256 = "sha256-HaEQTmpyM1r/+rTkki93aStdzdnhNmkfNJTZRTPehTw=";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = with python3.pkgs; [
