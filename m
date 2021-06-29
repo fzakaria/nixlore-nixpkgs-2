@@ -1,35 +1,30 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Remove myself as a maintainer from packages I do not use
-Date: Tue, 29 Jun 2021 19:31:46 +0000
-Message-ID: <128656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cockroachdb: remove myself as maintainer
+Date: Tue, 29 Jun 2021 19:31:47 +0000
+Message-ID: <128656.patch.f9326f6c4c5f@nixpkgs.nixlore.dev>
+In-Reply-To: <128656@nixpkgs.nixlore.dev>
+References: <128656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128656/commits/f9326f6c4c5f7905cd1d6e0a89b1db612e0a5eb9
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Remove myself as a maintainer from packages I do not use
-Regarding mbed-cli, since there is no other maintainer and the package itself is severely outdated, perhaps we should just remove it? See https://github.com/NixOS/nixpkgs/pull/68947 also for my failed attempt to update it in the past.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128656
-base-commit: 520da1d00f26d2f4d31eb3cd3c5dc8b3a1e998c6
+ pkgs/servers/sql/cockroachdb/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
+index 63cbbf16b302..2026ad05f3ff 100644
+--- a/pkgs/servers/sql/cockroachdb/default.nix
++++ b/pkgs/servers/sql/cockroachdb/default.nix
+@@ -65,6 +65,6 @@ buildGoPackage rec {
+     description = "A scalable, survivable, strongly-consistent SQL database";
+     license     = licenses.bsl11;
+     platforms   = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
+-    maintainers = with maintainers; [ rushmorem thoughtpolice rvolosatovs ];
++    maintainers = with maintainers; [ rushmorem thoughtpolice ];
+   };
+ }
