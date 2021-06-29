@@ -1,15 +1,15 @@
-From: "jazmit" <jazmit@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] pythonPackages.certifi: does not support python2
-Date: Tue, 29 Jun 2021 09:50:39 +0000
-Message-ID: <127563.c870449231@nixpkgs.nixlore.dev>
-In-Reply-To: <127563@nixpkgs.nixlore.dev>
-References: <127563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy: 1.4.18 -> 1.4.19
+Date: Tue, 29 Jun 2021 12:31:50 +0000
+Message-ID: <127858.merged.1624969910@nixpkgs.nixlore.dev>
+In-Reply-To: <127858@nixpkgs.nixlore.dev>
+References: <127858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127563#issuecomment-870449231
-X-GitHub-Login: jazmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127858
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirming that I had the same problem on 21.05 and could work around by removing the nixops package from the system config
+Merged into staging as a4bd4b2380f7bb1929a2674bbe3c3255e8524611.
