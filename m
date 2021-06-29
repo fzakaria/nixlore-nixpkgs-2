@@ -1,21 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrfs: handle new checksum types in initrd
-Date: Mon, 28 Jun 2021 22:05:42 +0000
-Message-ID: <126158.c870076331@nixpkgs.nixlore.dev>
-In-Reply-To: <126158@nixpkgs.nixlore.dev>
-References: <126158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init vikunja package and module
+Date: Tue, 29 Jun 2021 08:29:55 +0000
+Message-ID: <126531.rc660397244@nixpkgs.nixlore.dev>
+In-Reply-To: <126531.rc651371866@nixpkgs.nixlore.dev>
+References: <126531@nixpkgs.nixlore.dev> <126531.rc651371866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126158#issuecomment-870076331
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r660397244
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
+> @@ -0,0 +1,235 @@
+> [...]
+> +      description = "The Hostname under which the frontend is running.";
+> +    };
+> +    extraConfig = mkOption {
+> +      type = types.attrs;
+> +      default = {};
+> +      description = "Extra config that fill directly be passed into the Vikunja config.";
+> +    };
+> +    config = {
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Hey @aanderse could you have a look at this question?
