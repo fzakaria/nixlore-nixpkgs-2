@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncurses: Enable --with-termlib
-Date: Mon, 28 Jun 2021 11:43:39 +0000
-Message-ID: <95141.c869614034@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jun 2021 02:26:33 +0000
+Message-ID: <95141.c870177733@nixpkgs.nixlore.dev>
 In-Reply-To: <95141@nixpkgs.nixlore.dev>
 References: <95141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95141#issuecomment-869614034
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95141#issuecomment-870177733
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+There’s still interest in this (see #126991).
