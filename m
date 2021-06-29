@@ -1,15 +1,17 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome Flashback Error while upgrading to 21.05
-Date: Tue, 29 Jun 2021 13:18:38 +0000
-Message-ID: <128548.c870592570@nixpkgs.nixlore.dev>
-In-Reply-To: <128548@nixpkgs.nixlore.dev>
-References: <128548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.loguru: 0.5.3 -> unstable-2021-03-19
+Date: Tue, 29 Jun 2021 15:05:55 +0000
+Message-ID: <128135.c870681063@nixpkgs.nixlore.dev>
+In-Reply-To: <128135@nixpkgs.nixlore.dev>
+References: <128135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128548#issuecomment-870592570
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128135#issuecomment-870681063
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those restrictions are also good though, since it doesn't work if you have an invalid filename.
+> Can we first ask upstream to make a release?
+
+https://github.com/Delgan/loguru/issues/473
