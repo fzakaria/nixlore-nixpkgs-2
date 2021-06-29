@@ -1,24 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.apache-airflow: 1.10.5 -> 2.1.1
-Date: Tue, 29 Jun 2021 21:54:31 +0000
-Message-ID: <128632.rc660990193@nixpkgs.nixlore.dev>
-In-Reply-To: <128632.patch.f41d6886eea4@nixpkgs.nixlore.dev>
-References: <128632@nixpkgs.nixlore.dev> <128632.patch.f41d6886eea4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytenable: 1.3.0 -> 1.3.1
+Date: Tue, 29 Jun 2021 21:54:38 +0000
+Message-ID: <128683.c870944420@nixpkgs.nixlore.dev>
+In-Reply-To: <128683@nixpkgs.nixlore.dev>
+References: <128683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632#discussion_r660990193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128683#issuecomment-870944420
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix b/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, buildPythonPackage, fetchPypi, sqlalchemy, setuptools_scm, setuptools }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "SQLAlchemy-JSONField";
+Result of `nixpkgs-review pr 128683` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  pname = "sqlalchemy-jsonfield";
-```
+  2 packages built:
+
+- python38Packages.pytenable
+- python39Packages.pytenable
