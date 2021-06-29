@@ -1,69 +1,209 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages_5_13.perf: fix build
-Date: Tue, 29 Jun 2021 03:35:36 +0000
-Message-ID: <128537.c870204539@nixpkgs.nixlore.dev>
-In-Reply-To: <128537@nixpkgs.nixlore.dev>
-References: <128537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
+Date: Tue, 29 Jun 2021 03:55:26 +0000
+Message-ID: <128503.c870210866@nixpkgs.nixlore.dev>
+In-Reply-To: <128503@nixpkgs.nixlore.dev>
+References: <128503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128537#issuecomment-870204539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#issuecomment-870210866
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128537` at b0b15156 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 128503` at d3a9a5f7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages failed to build:
+  168 packages marked as broken and skipped:
 
-- linuxPackages_4_14.perf <https://gist.github.com/64f6850c5049436e9be4389fc4ce59f8>
-- linuxPackages_4_19.perf <https://gist.github.com/1710ffffa788380ec08186006496f0f5>
-- linuxPackages_4_4.perf <https://gist.github.com/19bac1cb490489d007b9a491ef3e94dd>
-- linuxPackages_4_9.perf <https://gist.github.com/8cd19799322b3207a4736f5694364697>
-- linuxPackages_hardkernel_4_14.perf <https://gist.github.com/1ad0ad6a7e0c5e140ffdb1eea251b8a1> (linuxPackages_hardkernel_latest.perf)
-- linuxPackages_xanmod.perf <https://gist.github.com/9ac8eab3220c30c222c7d1e908d05b27>
+- adobe-reader
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- adoptopenjdk-jre-openj9-bin-13
+- adoptopenjdk-jre-openj9-bin-14
+- adoptopenjdk-openj9-bin-13
+- adoptopenjdk-openj9-bin-14
+- airtame
+- autotrace
+- blastem
+- cassandra_2_1
+- cassandra_2_2
+- clang-sierraHack
+- clang-sierraHack-stdenv
+- clickshare-csc1
+- curaByDagoma
+- cura_stable
+- darwin.CF
+- dcraw
+- displaycal
+- dvd-slideshow
+- eagle7
+- electron_3
+- electron_4
+- electron_5
+- epsxe
+- erlang_basho_R16B02
+- eterm
+- evilvte
+- ffmpeg_2
+- ffmpeg_2_8
+- ffmpeg_3
+- ffmpeg_3_4
+- git-dit
+- gitin
+- globalplatform
+- gnash
+- go_1_14
+- gogoclient
+- googleearth-pro
+- gppcscconnectionplugin
+- gpshell
+- grass
+- green-pdfviewer
+- gtmess
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- hplipWithPlugin_3_16_11
+- hplip_3_16_11
+- impressive
+- intecture-cli
+- invoice2data
+- jboss
+- jfbpdf
+- jfbview
+- julia
+- julia-bin
+- julia-lts
+- julia-lts-bin
+- julia_10
+- julia_10-bin
+- k2pdfopt
+- keyfinder
+- libav
+- libav_0_8
+- libav_11
+- libav_12
+- libgit2_0_27
+- libgroove
+- libnats-c
+- libvirt_5_9_0
+- linuxPackages_hardkernel_4_14.akvcam
+- linuxPackages_hardkernel_4_14.amdgpu-pro
+- linuxPackages_hardkernel_4_14.bcc
+- linuxPackages_hardkernel_4_14.bpftrace
+- linuxPackages_hardkernel_4_14.chipsec
+- linuxPackages_hardkernel_4_14.evdi
+- linuxPackages_hardkernel_4_14.nvidia_x11
+- linuxPackages_hardkernel_4_14.nvidia_x11_beta
+- linuxPackages_hardkernel_4_14.nvidia_x11_legacy340
+- linuxPackages_hardkernel_4_14.nvidia_x11_legacy390
+- linuxPackages_hardkernel_4_14.nvidia_x11_vulkan_beta
+- linuxPackages_hardkernel_4_14.openrazer
+- linuxPackages_hardkernel_4_14.prl-tools
+- linuxPackages_hardkernel_4_14.sysdig
+- linuxPackages_hardkernel_4_14.systemtap
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_4_14.virtualboxGuestAdditions
+- linuxPackages_hardkernel_4_14.xpadneo
+- linuxPackages_hardkernel_4_14.zfs
+- linuxPackages_hardkernel_4_14.zfsStable
+- linuxPackages_hardkernel_4_14.zfsUnstable
+- linuxPackages_hardkernel_latest.akvcam
+- linuxPackages_hardkernel_latest.amdgpu-pro
+- linuxPackages_hardkernel_latest.bcc
+- linuxPackages_hardkernel_latest.bpftrace
+- linuxPackages_hardkernel_latest.chipsec
+- linuxPackages_hardkernel_latest.evdi
+- linuxPackages_hardkernel_latest.nvidia_x11
+- linuxPackages_hardkernel_latest.nvidia_x11_beta
+- linuxPackages_hardkernel_latest.nvidia_x11_legacy340
+- linuxPackages_hardkernel_latest.nvidia_x11_legacy390
+- linuxPackages_hardkernel_latest.nvidia_x11_vulkan_beta
+- linuxPackages_hardkernel_latest.openrazer
+- linuxPackages_hardkernel_latest.prl-tools
+- linuxPackages_hardkernel_latest.sysdig
+- linuxPackages_hardkernel_latest.systemtap
+- linuxPackages_hardkernel_latest.virtualbox
+- linuxPackages_hardkernel_latest.virtualboxGuestAdditions
+- linuxPackages_hardkernel_latest.xpadneo
+- linuxPackages_hardkernel_latest.zfs
+- linuxPackages_hardkernel_latest.zfsStable
+- linuxPackages_hardkernel_latest.zfsUnstable
+- loxodo
+- metamorphose2
+- mfcl8690cdwcupswrapper
+- mrxvt
+- mupdf_1_17
+- nomad_0_12
+- obinskit
+- odpdown
+- odroid-xu3-bootloader
+- openrw
+- openssh_gssapi
+- openssh_hpn
+- opentsdb
+- oven-media-engine
+- ovftool
+- pbis-open
+- pcsxr
+- pdfdiff
+- pdfread
+- pgadmin
+- pig
+- plover.stable
+- riak
+- ring-daemon
+- rxvt
+- scallion
+- scribus
+- scyther
+- shellinabox
+- sipwitch
+- spark
+- staruml
+- stepmania
+- swftools
+- swift
+- termplay
+- thrift-0_10
+- torchat
+- tvheadend
+- twinkle
+- unicap
+- vdrPlugins.markad
+- vdrPlugins.vaapidevice
+- vdrPlugins.xineliboutput
+- vp
+- winpdb
+- xorg.libAppleWM
+- xpdf
+- xsw
+- yaxg
+- zgv
 
-  10 packages built successfully:
+  29088 packages skipped due to time constraints:
 
-- cargo-flamegraph
-- linuxPackages-libre.perf
-- linuxPackages.perf (linuxPackages_5_10.perf ,linuxPackages_hardened.perf)
-- linuxPackages_5_12.perf (linuxPackages_latest.perf ,linuxPackages_latest_hardened.perf)
-- linuxPackages_5_13.perf
-- linuxPackages_5_4.perf
-- linuxPackages_latest-libre.perf
-- linuxPackages_lqx.perf
-- linuxPackages_testing_bcachefs.perf
-- linuxPackages_zen.perf
+- AusweisApp2
+- CHOWTapeModel
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- Fabric (python38Packages.Fabric)
+- LAStools
+- LASzip
+- LASzip2
+- Literate
+- ...
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  6 packages built successfully:
 
---------
-
-Result of `nixpkgs-review pr 128537` at b0b15156 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages failed to build:
-
-- linuxPackages_4_14.perf <https://gist.github.com/a4fba9f973670740c3ce1859032f04f3>
-- linuxPackages_4_19.perf <https://gist.github.com/f22c692fbc659df4346cf4319d4f347c>
-- linuxPackages_4_4.perf <https://gist.github.com/5d014447bab83729b69a7ee8bd1476b5>
-- linuxPackages_4_9.perf <https://gist.github.com/17fed8a9e80392811a410d7c4ce92d54>
-- linuxPackages_hardkernel_4_14.perf <https://gist.github.com/730009f70e56d863968b9e9b3d8f24d1> (linuxPackages_hardkernel_latest.perf)
-- linuxPackages_xanmod.perf <https://gist.github.com/b7ec6769cf1ade41e46758acf35a5877>
-
-  10 packages built successfully:
-
-- cargo-flamegraph
-- linuxPackages-libre.perf
-- linuxPackages.perf (linuxPackages_5_10.perf ,linuxPackages_hardened.perf)
-- linuxPackages_5_12.perf (linuxPackages_latest.perf ,linuxPackages_latest_hardened.perf)
-- linuxPackages_5_13.perf
-- linuxPackages_5_4.perf
-- linuxPackages_latest-libre.perf
-- linuxPackages_lqx.perf
-- linuxPackages_testing_bcachefs.perf
-- linuxPackages_zen.perf
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- bash-supergenpass
+- chibi
+- darwin.sigtool
+- makeWrapper
+- openresolv
+- sbclBootstrap
