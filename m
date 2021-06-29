@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chia: unbreak
-Date: Tue, 29 Jun 2021 23:55:01 +0000
-Message-ID: <128498.rc661037733@nixpkgs.nixlore.dev>
-In-Reply-To: <128498.patch.59816778ad66@nixpkgs.nixlore.dev>
-References: <128498@nixpkgs.nixlore.dev> <128498.patch.59816778ad66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] aws-client-vpn: init at 1.0.0
+Date: Tue, 29 Jun 2021 23:56:07 +0000
+Message-ID: <128262.rc661038128@nixpkgs.nixlore.dev>
+In-Reply-To: <128262.rc661009487@nixpkgs.nixlore.dev>
+References: <128262@nixpkgs.nixlore.dev> <128262.rc661009487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128498#discussion_r661037733
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#discussion_r661038128
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
-> @@ -16,14 +16,14 @@ python3Packages.buildPythonApplication rec {
+> diff --git a/pkgs/applications/networking/aws-client-vpn/default.nix b/pkgs/applications/networking/aws-client-vpn/default.nix
+> @@ -62,17 +63,19 @@ stdenv.mkDerivation rec {
 > [...]
->      # Allow later websockets release, https://github.com/Chia-Network/chia-blockchain/pull/6304
->      (fetchpatch {
->        name = "later-websockets.patch";
->        url = "https://github.com/Chia-Network/chia-blockchain/commit/a188f161bf15a30e8e2efc5eec824e53e2a98a5b.patch";
->        sha256 = "1s5qjhd4kmi28z6ni7pc5n09czxvh8qnbwmnqsmms7cpw700g78s";
->      })
-> +    # tweak version requirements to what's available in Nixpkgs
-> +    ./dependencies.patch
+>            --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
+> -          --set NIX_REDIRECTS /opt/awsvpnclient=$out/awsvpnclient \
+> +          --set NIX_REDIRECTS /opt/awsvpnclient=$out/lib/awsvpnclient \
+>            "''${gappsWrapperArgs[@]}"
+>        done
+>      '';
+> 
+> +  dontStrip = true;
 
-Why not use substituteInPlace?
+Without this I get
+```
+Failed to create CoreCLR, HRESULT: 0x80004005
+```
+when trying to run the binary (I found this workaround mentioned [here](https://github.com/actions/runner/issues/918#issuecomment-774140470)). Admittedly I don't really understand the issue or why this fixes it; would be good to know if there's a better solution.
