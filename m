@@ -1,15 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: 3.9.1.0 -> 3.9.2.0
-Date: Tue, 29 Jun 2021 08:35:42 +0000
-Message-ID: <128492.c870395871@nixpkgs.nixlore.dev>
-In-Reply-To: <128492@nixpkgs.nixlore.dev>
-References: <128492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyfronius: init at 0.5.2
+Date: Tue, 29 Jun 2021 08:48:10 +0000
+Message-ID: <128552.c870404955@nixpkgs.nixlore.dev>
+In-Reply-To: <128552@nixpkgs.nixlore.dev>
+References: <128552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128492#issuecomment-870395871
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128552#issuecomment-870404955
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some changes upstream were not addressed. Testing them now.
+Result of `nixpkgs-review pr 128552` at 16cf8003 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pyfronius
+- python39Packages.pyfronius
