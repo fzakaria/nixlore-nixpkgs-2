@@ -1,41 +1,36 @@
-From: "Ivan Tkachev" <ivan.tkachev@annalect.omd.ru>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.cattrs: disable for python older than 3.7
-Date: Tue, 29 Jun 2021 14:22:35 +0000
-Message-ID: <128632.patch.2fee354ae4be@nixpkgs.nixlore.dev>
-In-Reply-To: <128632@nixpkgs.nixlore.dev>
-References: <128632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] discord: fix updater script
+Date: Tue, 29 Jun 2021 14:37:33 +0000
+Message-ID: <128633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632/commits/2fee354ae4be76a71bd0f4dc8b0a68cd6f55f9c0
-X-GitHub-Login: ivan-tkatchev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128633
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cattrs/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
+The update script produced the wrong commit message. This should be fixed now.
+Closes https://github.com/NixOS/nixpkgs/pull/128594
 
-diff --git a/pkgs/development/python-modules/cattrs/default.nix b/pkgs/development/python-modules/cattrs/default.nix
-index 7f51c89e3e4e..409fc7b28de5 100644
---- a/pkgs/development/python-modules/cattrs/default.nix
-+++ b/pkgs/development/python-modules/cattrs/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , attrs
- , bson
-+, pythonOlder
- , buildPythonPackage
- , fetchFromGitHub
- , hypothesis
-@@ -18,6 +19,10 @@ buildPythonPackage rec {
-   version = "1.7.0";
-   format = "pyproject";
- 
-+  # https://cattrs.readthedocs.io/en/latest/history.html#id33:
-+  # "Python 2, 3.5 and 3.6 support removal. If you need it, use a version below 1.1.0."
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "Tinche";
-     repo = pname;
+###### Things done
+The download url is minimally modified but I tested it and it still works like before.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128633
+base-commit: e7b52db30ceb1e1140a3cd544b9ec14b33332903
