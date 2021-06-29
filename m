@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: Fix build options
-Date: Tue, 29 Jun 2021 23:52:34 +0000
-Message-ID: <128693.merged.1625010754@nixpkgs.nixlore.dev>
-In-Reply-To: <128693@nixpkgs.nixlore.dev>
-References: <128693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] materia-kde-theme: 20210612 -> 20210624
+Date: Tue, 29 Jun 2021 23:53:31 +0000
+Message-ID: <128599.merged.1625010811@nixpkgs.nixlore.dev>
+In-Reply-To: <128599@nixpkgs.nixlore.dev>
+References: <128599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128599
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c132f53371f5d5f56fb44edbae9eb185e8fa98f.
+Merged into master as de9e89847d63c9824a82343d951c7f3ce7aa1039.
