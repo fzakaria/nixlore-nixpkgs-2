@@ -1,34 +1,48 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "Diego Rodriguez" <diego@noteable.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kubernetes-helm: 3.6.1 -> 3.6.2
-Date: Tue, 29 Jun 2021 17:23:32 +0000
-Message-ID: <128642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kubernetes-helm: 3.6.1 -> 3.6.2
+Date: Tue, 29 Jun 2021 17:23:33 +0000
+Message-ID: <128642.patch.1c53c5f0598b@nixpkgs.nixlore.dev>
+In-Reply-To: <128642@nixpkgs.nixlore.dev>
+References: <128642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128642/commits/1c53c5f0598b2d2265f988025a6f27d6bf6080a7
 X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/helm/helm/releases/tag/v3.6.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128642
-base-commit: 34d960aecb709028f2d843b22b04c79935204f42
+ pkgs/applications/networking/cluster/helm/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 6eb80edb99a7..34d4ea6e4fb1 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -2,20 +2,21 @@
+ 
+ buildGoModule rec {
+   pname = "helm";
+-  version = "3.6.1";
++  version = "3.6.2";
++  gitCommit = "ee407bdf364942bcb8e8c665f82e15aa28009b71";
+ 
+   src = fetchFromGitHub {
+     owner = "helm";
+     repo = "helm";
+     rev = "v${version}";
+-    sha256 = "sha256-MXMgCqdFNRMJaStoFMx8BO8OI1B7FqSETk0zW6a/vbE=";
++    sha256 = "1s40zbk83s1kylcglydw356282virf1828v9waj1zs1gjnjml69h";
+   };
+-  vendorSha256 = "sha256-PTAyRG6PZK+vaiheUd3oiu4iBGlnFjoCrci0CYbXjBk=";
++  vendorSha256 = "06ccsy30kd68ml13l5k7d4225vlax3fm2pi8dapsyr4gdr234c1x";
+ 
+   doCheck = false;
+ 
+   subPackages = [ "cmd/helm" ];
+-  buildFlagsArray = [ "-ldflags=-w -s -X helm.sh/helm/v3/internal/version.version=v${version}" ];
++  buildFlagsArray = [ "-ldflags=-w -s -X helm.sh/helm/v3/internal/version.version=v${version} -X helm.sh/helm/v3/internal/version.gitCommit=${gitCommit}" ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   postInstall = ''
