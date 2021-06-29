@@ -1,17 +1,15 @@
-From: "alexandre-lavoie" <alexandre-lavoie@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] CorsixTH
-Date: Mon, 28 Jun 2021 19:48:48 +0000
-Message-ID: <124286.c869982348@nixpkgs.nixlore.dev>
-In-Reply-To: <124286@nixpkgs.nixlore.dev>
-References: <124286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/boot: properly override the kernel in boot.kernelPatches
+Date: Tue, 29 Jun 2021 07:07:37 +0000
+Message-ID: <124486.c870330523@nixpkgs.nixlore.dev>
+In-Reply-To: <124486@nixpkgs.nixlore.dev>
+References: <124486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124286#issuecomment-869982348
-X-GitHub-Login: alexandre-lavoie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124486#issuecomment-870330523
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version has been bumped to latest release. Main game and additional programs are working as intended.
-
-Let me know if there is additional changes required for merging.
+cc @lheckemann
