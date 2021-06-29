@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyfronius: init at 0.5.2
-Date: Tue, 29 Jun 2021 23:54:41 +0000
-Message-ID: <128552.rc661037615@nixpkgs.nixlore.dev>
-In-Reply-To: <128552.rc660154274@nixpkgs.nixlore.dev>
-References: <128552@nixpkgs.nixlore.dev> <128552.rc660154274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chia: unbreak
+Date: Tue, 29 Jun 2021 23:55:01 +0000
+Message-ID: <128498.rc661037733@nixpkgs.nixlore.dev>
+In-Reply-To: <128498.patch.59816778ad66@nixpkgs.nixlore.dev>
+References: <128498@nixpkgs.nixlore.dev> <128498.patch.59816778ad66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128552#discussion_r661037615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128498#discussion_r661037733
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyfronius/default.nix b/pkgs/development/python-modules/pyfronius/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+> @@ -16,14 +16,14 @@ python3Packages.buildPythonApplication rec {
 > [...]
-> +    sha256 = "077h6qh3c3dp6wdd64137m1lwp8v74k1qqi6l5cc0wgrsq8b0m1x";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    aiohttp
-> +  ];
-> +
-> +  # Project has not published tests yet
+>      # Allow later websockets release, https://github.com/Chia-Network/chia-blockchain/pull/6304
+>      (fetchpatch {
+>        name = "later-websockets.patch";
+>        url = "https://github.com/Chia-Network/chia-blockchain/commit/a188f161bf15a30e8e2efc5eec824e53e2a98a5b.patch";
+>        sha256 = "1s5qjhd4kmi28z6ni7pc5n09czxvh8qnbwmnqsmms7cpw700g78s";
+>      })
+> +    # tweak version requirements to what's available in Nixpkgs
+> +    ./dependencies.patch
 
-Why not fetchFromGitHub? Also does ha has tests we can enable?
+Why not use substituteInPlace?
