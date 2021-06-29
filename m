@@ -1,15 +1,24 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: support spc component
-Date: Tue, 29 Jun 2021 15:14:07 +0000
-Message-ID: <128515.c870687771@nixpkgs.nixlore.dev>
-In-Reply-To: <128515@nixpkgs.nixlore.dev>
-References: <128515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.loguru: 0.5.3 -> unstable-2021-03-19
+Date: Tue, 29 Jun 2021 15:18:28 +0000
+Message-ID: <128135.rc660722318@nixpkgs.nixlore.dev>
+In-Reply-To: <128135.rc659190375@nixpkgs.nixlore.dev>
+References: <128135@nixpkgs.nixlore.dev> <128135.rc659190375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128515#issuecomment-870687771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128135#discussion_r660722318
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would cause problems once https://github.com/NixOS/nixpkgs/pull/128634 is merged, so I marked it as draft for now.
+> diff --git a/pkgs/development/python-modules/loguru/default.nix b/pkgs/development/python-modules/loguru/default.nix
+> @@ -1,7 +1,7 @@
+>  { lib
+>  , stdenv
+>  , buildPythonPackage
+> -, fetchPypi
+> +, fetchFromGitHub
+>  , fetchpatch
+
+@evanjs Can you do this already?
