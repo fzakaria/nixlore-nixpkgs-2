@@ -1,17 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tree-wide: rename nixos-rebuild to nixos-config
-Date: Mon, 28 Jun 2021 15:03:59 +0000
-Message-ID: <100578.c869761748@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jun 2021 00:37:36 +0000
+Message-ID: <100578.c870140845@nixpkgs.nixlore.dev>
 In-Reply-To: <100578@nixpkgs.nixlore.dev>
 References: <100578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100578#issuecomment-869761748
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100578#issuecomment-870140845
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm do you have capacity to tackle this anytime soon? Otherwise I'm happy to follow up with an up to date PR.
+I really don't think we should do this purely for the sake of renaming it. This renaming provides almost zero benefit at a huge cost.
 
-I think both `nixos-config` and `nixos` would be improvements. In the interest of keeping this separate from the Platonic ideal of a `nixos` top-level command though, I think I'd rather stay conservative/incremental and go with `nixos-config`. We can aim higher next time.
+Instead we should keep this possibility in mind for when we might do a bigger redesign of the NixOS CLI, such as perhaps with Flakes, or with a general modernization or UX improvement, similar to the Nix CLI. When that happens, a name change comes at no cost, as people will be relearning a new interface anyways.
