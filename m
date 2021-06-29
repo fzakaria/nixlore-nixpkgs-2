@@ -1,15 +1,29 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] development: /s/name/pname&version/
-Date: Tue, 29 Jun 2021 21:29:06 +0000
-Message-ID: <126993.c870931693@nixpkgs.nixlore.dev>
-In-Reply-To: <126993@nixpkgs.nixlore.dev>
-References: <126993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] applications/development: /s/name/pname&version/
+Date: Tue, 29 Jun 2021 21:36:47 +0000
+Message-ID: <126894.rc660980423@nixpkgs.nixlore.dev>
+In-Reply-To: <126894.patch.6f04cd0e6967@nixpkgs.nixlore.dev>
+References: <126894@nixpkgs.nixlore.dev> <126894.patch.6f04cd0e6967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993#issuecomment-870931693
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894#discussion_r660980423
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i know, that this has many rebuilds, but is there anything more to do?
+> diff --git a/pkgs/development/tools/misc/autobuild/default.nix b/pkgs/development/tools/misc/autobuild/default.nix
+> @@ -1,10 +1,11 @@
+> [...]
+>  stdenv.mkDerivation rec {
+> -  name = "autobuild-5.3";
+> +  pname = "autobuild";
+> +  version = "5.3";
+>  
+>    src = fetchurl {
+> -    url = "http://savannah.spinellicreations.com/autobuild/${name}.tar.gz";
+> +    url = "mirror://savannah.spinellicreations.com/${pname}/${pname}-${version}.tar.gz";
+
+```suggestion
+    url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
+```
