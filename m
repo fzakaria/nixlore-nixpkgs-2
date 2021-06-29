@@ -1,21 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashrom: Install udev-rules file
-Date: Tue, 29 Jun 2021 12:26:40 +0000
-Message-ID: <128205.c870556064@nixpkgs.nixlore.dev>
-In-Reply-To: <128205@nixpkgs.nixlore.dev>
-References: <128205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetty: 9.4.39.v20210325 -> 9.4.41.v20210516
+Date: Tue, 29 Jun 2021 12:26:59 +0000
+Message-ID: <128487.r694965012@nixpkgs.nixlore.dev>
+In-Reply-To: <128487@nixpkgs.nixlore.dev>
+References: <128487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128205#issuecomment-870556064
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128487#pullrequestreview-694965012
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretty sure that is a Debianism. And not a well matching one at that.
+Approved.
 
-> plugdev: Allows members to mount (only with the options nodev and nosuid, for security reasons) and umount removable devices through pmount. 
-
-https://wiki.debian.org/SystemGroups
-
-And yes, I think making access more granular is a security benefit, but you could also call me a hardening fanboy.
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
