@@ -1,25 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pubnub: 5.1.3 -> 5.1.4
-Date: Tue, 29 Jun 2021 22:31:51 +0000
-Message-ID: <128681.c870962310@nixpkgs.nixlore.dev>
-In-Reply-To: <128681@nixpkgs.nixlore.dev>
-References: <128681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] matrix-synapse: 1.36.0 -> 1.37.0
+Date: Tue, 29 Jun 2021 22:32:08 +0000
+Message-ID: <128686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128681#issuecomment-870962310
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128686
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128681` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.05`, triggered by a label in #128020.
 
-  7 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- home-assistant
-- python38Packages.pubnub
-- python38Packages.pubnubsub-handler
-- python38Packages.yalexs
-- python39Packages.pubnub
-- python39Packages.pubnubsub-handler
-- python39Packages.yalexs
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128686
+base-commit: 4ab914495c41231c91c6de7368194f1de8c2093c
