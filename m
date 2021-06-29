@@ -1,39 +1,77 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "yipengsun" <yipengsun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] katago: 1.8.2 -> 1.9.0
-Date: Tue, 29 Jun 2021 00:16:03 +0000
-Message-ID: <128575.patch.6b06737e5a01@nixpkgs.nixlore.dev>
-In-Reply-To: <128575@nixpkgs.nixlore.dev>
-References: <128575@nixpkgs.nixlore.dev>
+Subject: ROOT doesn't compile on Big Sur but the binary cache works
+Date: Tue, 29 Jun 2021 00:16:15 +0000
+Message-ID: <128576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128575/commits/6b06737e5a01aab9bb655cc69370e4e30da1b2fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128576
+X-GitHub-Login: yipengsun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/katago/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+I'm trying to get my colleagues (bosses, really) to start using `nix`. Both are on macOS; one on Big Sur, the other Catalina.
 
-diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
-index 7a91b698c1cb..1dffd3864de7 100644
---- a/pkgs/games/katago/default.nix
-+++ b/pkgs/games/katago/default.nix
-@@ -33,14 +33,14 @@ let
- 
- in env.mkDerivation rec {
-   pname = "katago";
--  version = "1.8.2";
-+  version = "1.9.0";
-   githash = "b846bddd88fbc5353e4a93fa514f6cbf45358362";
- 
-   src = fetchFromGitHub {
-     owner = "lightvector";
-     repo = "katago";
-     rev = "v${version}";
--    sha256 = "sha256-kL+y2rsEiC5GGDlWrbzxlJvLxHDCuvVT6CDOlUtXpDk=";
-+    sha256 = "sha256-6J1UY05NweXLw8D4kOXG3KkCxJRsrQ9NBYWu2Xzu9JI=";
-   };
- 
-   fakegit = writeShellScriptBin "git" "echo ${githash}";
+Because we need to apply patches to `root`, we need to compile it on both platforms. On Big Sur, I got the following error message when trying to compile `root` that comes straight from `nixpkgs`:
+```
+Scanning dependencies of target Cling
+[ 79%] Linking CXX shared library ../../../lib/libCling.so
+[ 79%] Built target Cling
+[ 79%] Built target G__Core
+Scanning dependencies of target Core
+[ 79%] Linking CXX shared library ../lib/libCore.so
+ld: framework not found CoreSymbolication
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+make[2]: *** [core/CMakeFiles/Core.dir/build.make:502: lib/libCore.so] Error 1
+make[1]: *** [CMakeFiles/Makefile2:24441: core/CMakeFiles/Core.dir/all] Error 2
+make: *** [Makefile:171: all] Error 2
+error: builder for '/nix/store/qvh9x3wys8lvw6lp02agr8qbcppd3bgw-root-6.24.00.drv' failed with exit code 2;
+       last 10 log lines:
+       > [ 79%] Linking CXX shared library ../../../lib/libCling.so
+       > [ 79%] Built target Cling
+       > [ 79%] Built target G__Core
+       > Scanning dependencies of target Core
+       > [ 79%] Linking CXX shared library ../lib/libCore.so
+       > ld: framework not found CoreSymbolication
+       > clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+       > make[2]: *** [core/CMakeFiles/Core.dir/build.make:502: lib/libCore.so] Error 1
+       > make[1]: *** [CMakeFiles/Makefile2:24441: core/CMakeFiles/Core.dir/all] Error 2
+       > make: *** [Makefile:171: all] Error 2
+       For full logs, run 'nix log /nix/store/qvh9x3wys8lvw6lp02agr8qbcppd3bgw-root-6.24.00.drv'.
+```
+But the binary cache works on Big Sur. On Catalina, both compilation and binary cache work fine.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-build --check -A root '<nixpkgs>'`
+
+**Expected behavior**
+`root` should build and link w/o problem.
+
+**Notify maintainers**
+
+@veprbl
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+This is on macOS Big Sur.
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.3.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4pre20210604_8e6ee1b`
+ - channels(root): `"nixpkgs-21.11pre295670.189a1368878"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128576
