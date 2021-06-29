@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: openjdk-11.0.9+11: 2 advisories [5.9]
-Date: Tue, 29 Jun 2021 22:33:15 +0000
-Message-ID: <128407.closed.1625005995@nixpkgs.nixlore.dev>
-In-Reply-To: <128407@nixpkgs.nixlore.dev>
-References: <128407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] aws-client-vpn: init at 1.0.0
+Date: Tue, 29 Jun 2021 22:38:26 +0000
+Message-ID: <128262.rc661009487@nixpkgs.nixlore.dev>
+In-Reply-To: <128262.patch.baef5fe2a14b@nixpkgs.nixlore.dev>
+References: <128262@nixpkgs.nixlore.dev> <128262.patch.baef5fe2a14b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#discussion_r661009487
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/networking/aws-client-vpn/default.nix b/pkgs/applications/networking/aws-client-vpn/default.nix
+> @@ -62,17 +63,19 @@ stdenv.mkDerivation rec {
+> [...]
+>            --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
+> -          --set NIX_REDIRECTS /opt/awsvpnclient=$out/awsvpnclient \
+> +          --set NIX_REDIRECTS /opt/awsvpnclient=$out/lib/awsvpnclient \
+>            "''${gappsWrapperArgs[@]}"
+>        done
+>      '';
+> 
+> +  dontStrip = true;
+
+Why?
