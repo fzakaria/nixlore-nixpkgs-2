@@ -1,121 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.portalocker: 1.7.0 -> 2.3.0
-Date: Tue, 29 Jun 2021 08:54:19 +0000
-Message-ID: <128562.c870409510@nixpkgs.nixlore.dev>
-In-Reply-To: <128562@nixpkgs.nixlore.dev>
-References: <128562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.svglite: Fix nativeBuildInputs
+Date: Tue, 29 Jun 2021 08:57:53 +0000
+Message-ID: <128602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128562#issuecomment-870409510
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128602
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128562` at 825d255e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+###### Things done
 
-- chia <https://gist.github.com/20f50ee79ee422db1299b47298a5f8d2>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  11 packages built successfully:
-
-- azure-cli
-- python38Packages.applicationinsights
-- python38Packages.azure-identity
-- python38Packages.concurrent-log-handler
-- python38Packages.msal-extensions
-- python38Packages.portalocker
-- python39Packages.applicationinsights
-- python39Packages.azure-identity
-- python39Packages.concurrent-log-handler
-- python39Packages.msal-extensions
-- python39Packages.portalocker
-
-  3 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `pytest-flake8`.
-Near pkgs/development/python-modules/portalocker/default.nix:4:3:
-```
-  |
-4 | , pytest-flake8
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `pytestcov`.
-Near pkgs/development/python-modules/portalocker/default.nix:3:3:
-```
-  |
-3 | , pytestcov
-  |   ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/msal-extensions/default.nix:39:0:
-```
-   |
-39 |     description = "The Microsoft Authentication Library Extensions (MSAL-Extensions) for Python";
-   | ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 128562` at 825d255e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- chia <https://gist.github.com/0618e40b1437253c9a692109566a67ef>
-
-  11 packages built successfully:
-
-- azure-cli
-- python38Packages.applicationinsights
-- python38Packages.azure-identity
-- python38Packages.concurrent-log-handler
-- python38Packages.msal-extensions
-- python38Packages.portalocker
-- python39Packages.applicationinsights
-- python39Packages.azure-identity
-- python39Packages.concurrent-log-handler
-- python39Packages.msal-extensions
-- python39Packages.portalocker
-
-  3 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `pytestcov`.
-Near pkgs/development/python-modules/portalocker/default.nix:3:3:
-```
-  |
-3 | , pytestcov
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `pytest-flake8`.
-Near pkgs/development/python-modules/portalocker/default.nix:4:3:
-```
-  |
-4 | , pytest-flake8
-  |   ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/msal-extensions/default.nix:39:0:
-```
-   |
-39 |     description = "The Microsoft Authentication Library Extensions (MSAL-Extensions) for Python";
-   | ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128602
+base-commit: e4053610c05ca27e513ee36048e0bdb49472fe59
