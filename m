@@ -1,15 +1,16 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] volk: 2.4.1 -> 2.5.0
-Date: Mon, 28 Jun 2021 23:57:18 +0000
-Message-ID: <128494.merged.1624924638@nixpkgs.nixlore.dev>
-In-Reply-To: <128494@nixpkgs.nixlore.dev>
-References: <128494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vault-bin: wrap with gawk glibc
+Date: Tue, 29 Jun 2021 00:05:45 +0000
+Message-ID: <128516.c870127473@nixpkgs.nixlore.dev>
+In-Reply-To: <128516@nixpkgs.nixlore.dev>
+References: <128516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128494
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128516#issuecomment-870127473
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7776f951e7d74743c141dcce8a1789dea3c76fe.
+The call comes from https://github.com/mitchellh/go-homedir/blob/master/homedir.go#L114
+So I guess this is an edge-case that we could work around by setting `HOME` instead.
