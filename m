@@ -1,27 +1,22 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-panel: init at 0.3.2
-Date: Tue, 29 Jun 2021 16:31:50 +0000
-Message-ID: <127163.rc660783846@nixpkgs.nixlore.dev>
-In-Reply-To: <127163.rc659349093@nixpkgs.nixlore.dev>
-References: <127163@nixpkgs.nixlore.dev> <127163.rc659349093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] plasma5: 5.21.5 -> 5.22
+Date: Tue, 29 Jun 2021 20:47:56 +0000
+Message-ID: <127389.rc660952737@nixpkgs.nixlore.dev>
+In-Reply-To: <127389.patch.ba8b2d4346c8@nixpkgs.nixlore.dev>
+References: <127389@nixpkgs.nixlore.dev> <127389.patch.ba8b2d4346c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127163#discussion_r660783846
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127389#discussion_r660952737
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nwg-panel/default.nix b/pkgs/applications/misc/nwg-panel/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  '';
-> +
-> +  preFixup = ''
-> +    gappsWrapperArgs+=(
-> +      --prefix XDG_DATA_DIRS : "$out/share"
-> +    )
-> +    makeWrapperArgs+=(
-> +      "''${gappsWrapperArgs[@]}"
+> diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
+> @@ -28,7 +28,7 @@ existing packages here and modify it as necessary.
+>  
+>  let
+>  
+> -  minQtVersion = "5.14";
 
-Is `gappsWrapperArgs` picking up `makeWrapperArgs` args?
+It seems `kimageformats` framework has a patch included which fails to apply when rebasing this on top of master because it was already included in `5.83`. Maybe they transformed the warning in an error?
