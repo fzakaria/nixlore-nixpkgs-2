@@ -1,17 +1,26 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Kernels 2021-06-28
-Date: Tue, 29 Jun 2021 06:40:41 +0000
-Message-ID: <128538.r694642084@nixpkgs.nixlore.dev>
-In-Reply-To: <128538@nixpkgs.nixlore.dev>
-References: <128538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strip-nondeterminism: file to propagatedBuildInput
+Date: Tue, 29 Jun 2021 06:48:43 +0000
+Message-ID: <128474.rc660326940@nixpkgs.nixlore.dev>
+In-Reply-To: <128474.patch.5bf8366bbbb4@nixpkgs.nixlore.dev>
+References: <128474@nixpkgs.nixlore.dev> <128474.patch.5bf8366bbbb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128538#pullrequestreview-694642084
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128474#discussion_r660326940
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/perl-modules/strip-nondeterminism/default.nix b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
+> @@ -18,7 +18,8 @@ buildPerlPackage rec {
+>    doCheck = false;
+>  
+>    nativeBuildInputs = lib.optionals stdenv.isDarwin [ shortenPerlShebang ];
+> -  buildInputs = [ ArchiveZip ArchiveCpio file ];
+> +  buildInputs = [ ArchiveZip ArchiveCpio ];
+> +  propagatedBuildInputs = [file];
 
-Reviewed-by: TredwellGit <TredwellGit@users.noreply.github.com>
+```suggestion
+  propagatedBuildInputs = [ file ];
+```
