@@ -1,70 +1,35 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: awscli2: broken by recent upgrade of python3Packages.awscrt
-Date: Tue, 29 Jun 2021 20:55:18 +0000
-Message-ID: <128665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: 1.11.2 -> 1.11.3
+Date: Tue, 29 Jun 2021 20:56:00 +0000
+Message-ID: <128666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128665
-X-GitHub-Login: neilmayhew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128666
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`awscli2` fails to build.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```shellsession
-$ git describe
-21.11-pre-7584-g520da1d00f2
-$ nix-build -A awscli2 .
-...
-ERROR: Could not find a version that satisfies the requirement awscrt==0.11.13 (from awscli)
-ERROR: No matching distribution found for awscrt==0.11.13
-```
-**Expected behavior**
-`awscli2` should build.
+Bump deno to `1.11.3`
 
-**Additional context**
+###### Things done
 
-This fixes it:
-```patch
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index 0824a26855d..b52cc80b7b1 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -41,6 +41,7 @@ with py.pkgs; buildPythonApplication rec {
-   };
- 
-   postPatch = ''
-+    substituteInPlace setup.py --replace "awscrt==0.11.13" "awscrt>=0.11.13"
-     substituteInPlace setup.py --replace "colorama>=0.2.5,<0.4.4" "colorama>=0.2.5"
-     substituteInPlace setup.py --replace "cryptography>=3.3.2,<3.4.0" "cryptography>=3.3.2"
-     substituteInPlace setup.py --replace "docutils>=0.10,<0.16" "docutils>=0.10"
-```
-**Notify maintainers**
-
-@bhipple @davegallant
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.122, NixOS, 20.09.4377.1b42ce6bead (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210503_6d2553a`
- - channels(root): `"nixos-20.09.4377.1b42ce6bead"`
- - channels(user): `"nixpkgs-21.11pre299363.e717ab43895"`
- - nixpkgs: `$HOME/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128665
+GitHub: https://github.com/NixOS/nixpkgs/pull/128666
+base-commit: 875aa03f415de05f0fcdfb8fdea0088989d59b40
