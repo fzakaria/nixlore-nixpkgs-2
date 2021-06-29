@@ -1,12 +1,12 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] development: /s/name/pname&version/
-Date: Tue, 29 Jun 2021 21:25:23 +0000
-Message-ID: <127003.c870929646@nixpkgs.nixlore.dev>
-In-Reply-To: <127003@nixpkgs.nixlore.dev>
-References: <127003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] development: /s/name/pname&version/
+Date: Tue, 29 Jun 2021 21:29:06 +0000
+Message-ID: <126993.c870931693@nixpkgs.nixlore.dev>
+In-Reply-To: <126993@nixpkgs.nixlore.dev>
+References: <126993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127003#issuecomment-870929646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993#issuecomment-870931693
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
