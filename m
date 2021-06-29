@@ -1,41 +1,33 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.11.2 -> 1.11.3
-Date: Tue, 29 Jun 2021 20:56:01 +0000
-Message-ID: <128666.patch.55017c227772@nixpkgs.nixlore.dev>
-In-Reply-To: <128666@nixpkgs.nixlore.dev>
-References: <128666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zsh: fix nixUnstable completions
+Date: Tue, 29 Jun 2021 20:57:11 +0000
+Message-ID: <128649.c870911653@nixpkgs.nixlore.dev>
+In-Reply-To: <128649@nixpkgs.nixlore.dev>
+References: <128649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128666/commits/55017c227772afa471c2e75062f1101d54e243f7
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128649#issuecomment-870911653
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 128649` at c49209fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 85f7c294e9d6..b469a49eb722 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -17,15 +17,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.11.2";
-+  version = "1.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-/dy+jAm9TioDF8rZtLNFlKcu7ASzvvoVq4dun4gkiCA=";
-+    sha256 = "sha256-Ru75eyyyaaFDD71AzDE5kgLsiB7thjqrJvvnA/PdvrA=";
-   };
--  cargoSha256 = "sha256-AUNDwbiGHiA+GADnLo/CmKAMhv68BPnvXsZaWacDJ2Y=";
-+  cargoSha256 = "sha256-8UnsmIDdFEKp4diJ6Cr/fsbPKlw7wGHmGjXu5oqh2HI=";
- 
-   # Install completions post-install
-   nativeBuildInputs = [ installShellFiles ];
+  4 packages built successfully:
+
+- hydra-unstable
+- nix-update
+- nixUnstable
+- nixpkgs-review
+
+--------
+
+Result of `nixpkgs-review pr 128649` at 7f1e4b51 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- hydra-unstable
+- nix-update
+- nixUnstable
+- nixpkgs-review
