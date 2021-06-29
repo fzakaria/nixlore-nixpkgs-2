@@ -1,15 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: move libxml2 to propagatedBuildInputs
-Date: Tue, 29 Jun 2021 08:30:41 +0000
-Message-ID: <128586.c870392269@nixpkgs.nixlore.dev>
-In-Reply-To: <128586@nixpkgs.nixlore.dev>
-References: <128586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.portalocker: 1.7.0 -> 2.3.0
+Date: Tue, 29 Jun 2021 08:44:21 +0000
+Message-ID: <128562.rc660408432@nixpkgs.nixlore.dev>
+In-Reply-To: <128562.patch.e0d5231718dd@nixpkgs.nixlore.dev>
+References: <128562@nixpkgs.nixlore.dev> <128562.patch.e0d5231718dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128586#issuecomment-870392269
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128562#discussion_r660408432
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's very definitely to be targeted at `staging`…
+> diff --git a/pkgs/development/python-modules/msal-extensions/default.nix b/pkgs/development/python-modules/msal-extensions/default.nix
+> @@ -25,6 +25,13 @@ buildPythonPackage rec {
+>      pathlib2
+>    ];
+>  
+> +  # upstream doesn't update this requirement probably because they use pip
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace "portalocker~=1.0" "portalocker" \
+> +      --replace "portalocker~=1.6" "portalocker"
+
+We don't care about Windows.
