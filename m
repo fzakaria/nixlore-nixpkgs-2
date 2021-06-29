@@ -1,15 +1,20 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openring: unstable-2021-04-03 -> unstable-2021-06-28
-Date: Tue, 29 Jun 2021 04:46:03 +0000
-Message-ID: <128529.merged.1624941963@nixpkgs.nixlore.dev>
-In-Reply-To: <128529@nixpkgs.nixlore.dev>
-References: <128529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium: 0.47.4 -> 0.47.5
+Date: Tue, 29 Jun 2021 04:48:03 +0000
+Message-ID: <128486.c870231960@nixpkgs.nixlore.dev>
+In-Reply-To: <128486@nixpkgs.nixlore.dev>
+References: <128486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128529
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128486#issuecomment-870231960
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e4d5fe23db7e3fc48049b5fe33b631cb4f8675a.
+Result of `nixpkgs-review pr 128486` at c19ba423 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- trilium-desktop
+- trilium-server
