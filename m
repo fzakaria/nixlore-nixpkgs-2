@@ -1,30 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test sonarr component
-Date: Tue, 29 Jun 2021 09:51:47 +0000
-Message-ID: <128609.patch.4bb462b8f86d@nixpkgs.nixlore.dev>
-In-Reply-To: <128609@nixpkgs.nixlore.dev>
-References: <128609@nixpkgs.nixlore.dev>
+Subject: Re: fava doesn't build on unstable
+Date: Tue, 29 Jun 2021 09:53:35 +0000
+Message-ID: <128570.c870451053@nixpkgs.nixlore.dev>
+In-Reply-To: <128570@nixpkgs.nixlore.dev>
+References: <128570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128609/commits/4bb462b8f86dd9b7e00aca4b5039812bac3e5540
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128570#issuecomment-870451053
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 5542f9432953..f4713a76b22f 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -665,6 +665,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "solaredge"
-     "soma"
-     "somfy"
-+    "sonarr"
-     "songpal"
-     "sonos"
-     "soundtouch"
+https://discourse.nixos.org/t/policy-for-acceptable-number-of-failures-in-a-jobset/13851/1
