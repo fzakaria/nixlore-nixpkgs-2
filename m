@@ -1,15 +1,38 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gxemul: 0.6.2 -> 0.7.0
-Date: Tue, 29 Jun 2021 03:00:17 +0000
-Message-ID: <128573.merged.1624935617@nixpkgs.nixlore.dev>
-In-Reply-To: <128573@nixpkgs.nixlore.dev>
-References: <128573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress: refactor
+Date: Tue, 29 Jun 2021 03:07:51 +0000
+Message-ID: <128584.c870194823@nixpkgs.nixlore.dev>
+In-Reply-To: <128584@nixpkgs.nixlore.dev>
+References: <128584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128573
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128584#issuecomment-870194823
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6e6cfaf764a51ddde632d3205cd620e393c9c34.
+can be tested with
+```nix
+{ config, pkgs, ...}:
+
+{
+  nixpkgs.overlays = let
+    # Replace with the rev of the latest commit
+    aRev = "b1ada8bd70a3cc0f7fdeea4003eac540946a7069";
+    pkgsArtturin = builtins.fetchTarball {
+      url = "https://github.com/Artturin/nixpkgs/archive/${aRev}.tar.gz";
+    };
+    artturinOverlay = self: super: {
+      artturin = super.callPackage pkgsArtturin { config = super.config; };
+    };
+  in [
+    artturinOverlay
+  ];
+
+  home.packages = with pkgs; [
+    artturin.dwarf-fortress-packages.dwarf-fortress-full
+  ];
+}
+```
+backup `$HOME/.local/share/df_linux` first
