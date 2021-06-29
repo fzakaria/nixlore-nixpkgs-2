@@ -1,19 +1,29 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop (telegram desktop): calls don't work on latest unstable (crash)
-Date: Tue, 29 Jun 2021 09:00:44 +0000
-Message-ID: <126285.c870413984@nixpkgs.nixlore.dev>
-In-Reply-To: <126285@nixpkgs.nixlore.dev>
-References: <126285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init vikunja package and module
+Date: Tue, 29 Jun 2021 11:02:00 +0000
+Message-ID: <126531.rc660508809@nixpkgs.nixlore.dev>
+In-Reply-To: <126531.rc651371866@nixpkgs.nixlore.dev>
+References: <126531@nixpkgs.nixlore.dev> <126531.rc651371866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126285#issuecomment-870413984
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r660508809
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`illegal hardware instruction` is interesting. That should normally only happen if your CPU doesn't support some instruction set extension that `tg_owt`(?) requires by default. Could you also paste the output of `/proc/cpuinfo`?
+> diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
+> @@ -0,0 +1,235 @@
+> [...]
+> +      description = "The Hostname under which the frontend is running.";
+> +    };
+> +    extraConfig = mkOption {
+> +      type = types.attrs;
+> +      default = {};
+> +      description = "Extra config that fill directly be passed into the Vikunja config.";
+> +    };
+> +    config = {
 
-If this instruction comes from https://github.com/desktop-app/tg_owt (a stack trace might be helpful to track down the source) then we could patch the source to avoid the extension set (a quick grep though the source-code reveals a lot of such conditionals).
+I'm sorry @em0lar I missed this comment. Thanks for pinging me. Sounds like it makes sense to add to both.
 
-Edit: Forgot to mention: The instruction could obviously also come from libtgviop or Telegram-Desktop (bundles a lot of 3rd party libraries). A stack trace might be required to track it down (vs. looking though all sources).
+By adding the test to the package the bot will run your test every time someone creates a PR to modify the package. It helps reviewers feel more confident to merge those PRs, seeing it didn't break basic functionality.
