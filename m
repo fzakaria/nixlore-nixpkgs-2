@@ -1,31 +1,55 @@
-From: "petrosagg" <petrosagg@users.noreply.github.com>
+From: "Petros Angelatos" <petrosagg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] materialize: 0.8.0 -> 0.8.1
-Date: Tue, 29 Jun 2021 15:35:02 +0000
-Message-ID: <128638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] materialize: 0.8.0 -> 0.8.1
+Date: Tue, 29 Jun 2021 15:35:03 +0000
+Message-ID: <128638.patch.82dad6764acb@nixpkgs.nixlore.dev>
+In-Reply-To: <128638@nixpkgs.nixlore.dev>
+References: <128638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128638/commits/82dad6764acb611c544ac4777ccd09921d03eaf9
 X-GitHub-Login: petrosagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Petros Angelatos <petrosagg@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128638
-base-commit: f78a648abc241a4b233b67d880914eed7680f517
+ pkgs/servers/sql/materialize/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
+index 5a2a3ad8ebfd..f2c6d59bd2ae 100644
+--- a/pkgs/servers/sql/materialize/default.nix
++++ b/pkgs/servers/sql/materialize/default.nix
+@@ -40,17 +40,17 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "materialize";
+-  version = "0.8.0";
+-  rev = "b2fe225f1afcfec4912976bdaa4a44caf3ca0842";
++  version = "0.8.1";
++  rev = "ef996c54db7c9504690b9f230a4a676ae1fb617f";
+ 
+   src = fetchFromGitHub {
+     owner = "MaterializeInc";
+     repo = pname;
+-    inherit rev;
+-    hash = "sha256:09q1bfgsp6j8l8wv2abgibndwfkg2w3nm4dif4qgdkd52fdg0kc5";
++    rev = "v${version}";
++    sha256 = "1lrv0q191rhdqk316557qk2a6b00vrf07j1g63ri6mp8ad1g8gk3";
+   };
+ 
+-  cargoSha256 = "sha256:0y2r4980dyajf2ql9vb2jxcsn0a2q0gd3f8v932fgjqw13ysmi0s";
++  cargoSha256 = "0fx7m1ci4zak7sm71kdiaj2l29rlqax15hd424i9yn4aj1bd358b";
+ 
+   nativeBuildInputs = [ cmake perl pkg-config ]
+     # Provides the mig command used by the krb5-src build script
+@@ -76,7 +76,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   MZ_DEV_BUILD_SHA = rev;
+-  cargoBuildFlags = [ "--package materialized" ];
++  cargoBuildFlags = [ "--bin materialized" ];
+ 
+   postInstall = ''
+     install --mode=444 -D ./misc/dist/materialized.service $out/etc/systemd/system/materialized.service
