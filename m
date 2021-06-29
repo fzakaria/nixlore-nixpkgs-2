@@ -1,38 +1,84 @@
 From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mimalloc: 2.0.0 -> 2.0.2
-Date: Tue, 29 Jun 2021 01:12:27 +0000
-Message-ID: <128579.patch.13034ba77aa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mimalloc: make use of MI_INSTALL_TOPLEVEL
+Date: Tue, 29 Jun 2021 01:12:28 +0000
+Message-ID: <128579.patch.58e6fa615a9e@nixpkgs.nixlore.dev>
 In-Reply-To: <128579@nixpkgs.nixlore.dev>
 References: <128579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128579/commits/13034ba77aa98f28c804d0b1638d9bab96d3e768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128579/commits/58e6fa615a9e7fe7a6f6ae7f8c705dabeab292ae
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes:
+- Gross file moving in postInstall (maintenance burden)
+- Usability of CMake files
+
+Also enables check phase
 ---
- pkgs/development/libraries/mimalloc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/mimalloc/default.nix            | 36 ++++++++-----------
+ 1 file changed, 15 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/development/libraries/mimalloc/default.nix b/pkgs/development/libraries/mimalloc/default.nix
-index 36abc9f3276e..c2d4423e2586 100644
+index c2d4423e2586..17c166c41ff0 100644
 --- a/pkgs/development/libraries/mimalloc/default.nix
 +++ b/pkgs/development/libraries/mimalloc/default.nix
-@@ -7,13 +7,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname   = "mimalloc";
--  version = "2.0.0";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner  = "microsoft";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-BMDCreY41CxJaPo9BdSRZlqh/YjtPC9aI/Zxt501e+0=";
-+    sha256 = "sha256-n4FGld3bq6ZOSLTzXcVlucCGbQ5/eSFbijU0dfBD/T0=";
+@@ -17,41 +17,35 @@ stdenv.mkDerivation rec {
    };
  
    nativeBuildInputs = [ cmake ninja ];
+-  cmakeFlags = lib.optional secureBuild [ "-DMI_SECURE=ON" ];
++  cmakeFlags = [ "-DMI_INSTALL_TOPLEVEL=ON" ] ++ lib.optional secureBuild [ "-DMI_SECURE=ON" ];
+ 
+   postInstall = let
+     rel = lib.versions.majorMinor version;
++    suffix = if stdenv.isLinux then "${soext}.${rel}" else ".${rel}${soext}";
+   in ''
+-    # first, install headers, that's easy
+-    mkdir -p $dev
+-    mv $out/lib/*/include $dev/include
++    # first, move headers and cmake files, that's easy
++    mkdir -p $dev/lib
++    mv $out/include $dev/include
++    mv $out/cmake $dev/lib/
+ 
+-    # move .a and .o files into place
+     find $out/lib
+-    mv $out/lib/mimalloc-${rel}/libmimalloc*.a           $out/lib/libmimalloc.a
+-    mv $out/lib/mimalloc-${rel}/mimalloc*.o              $out/lib/mimalloc.o
+-
+-  '' + (if secureBuild then ''
+-    mv $out/lib/mimalloc-${rel}/libmimalloc-secure${soext}.${rel} $out/lib/libmimalloc-secure${soext}.${rel}
+-    ln -sfv $out/lib/libmimalloc-secure${soext}.${rel} $out/lib/libmimalloc-secure${soext}
+-    ln -sfv $out/lib/libmimalloc-secure${soext}.${rel} $out/lib/libmimalloc${soext}
+-  '' else ''
+-    mv $out/lib/mimalloc-${rel}/libmimalloc${soext}.${rel} $out/lib/libmimalloc${soext}.${rel}
+-    ln -sfv $out/lib/libmimalloc${soext}.${rel} $out/lib/libmimalloc${soext}
+-  '') + ''
+-    # remote duplicate dir. FIXME: try to fix the .cmake file distribution
+-    # so we can re-use it for dependencies...
+-    rm -rf $out/lib/mimalloc-${rel}
+-  '';
++  '' + (lib.optionalString secureBuild ''
++    # pretend we're normal mimalloc
++    ln -sfv $out/lib/libmimalloc-secure${suffix} $out/lib/libmimalloc${suffix}
++    ln -sfv $out/lib/libmimalloc-secure${suffix} $out/lib/libmimalloc${soext}
++    ln -sfv $out/lib/libmimalloc-secure.a $out/lib/libmimalloc.a
++    ln -sfv $out/lib/mimalloc-secure.o $out/lib/mimalloc.o
++  '');
+ 
+   outputs = [ "out" "dev" ];
+ 
++  doCheck = true;
++
+   meta = with lib; {
+     description = "Compact, fast, general-purpose memory allocator";
+     homepage    = "https://github.com/microsoft/mimalloc";
+     license     = licenses.bsd2;
+     platforms   = platforms.unix;
+     maintainers = with maintainers; [ thoughtpolice ];
+-    badPlatforms = platforms.darwin;
+   };
+ }
