@@ -1,38 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.hikvision: init at 2.0.4
-Date: Tue, 29 Jun 2021 18:48:46 +0000
-Message-ID: <128653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.hikvision: init at 2.0.4
+Date: Tue, 29 Jun 2021 18:48:47 +0000
+Message-ID: <128653.patch.4eace804a520@nixpkgs.nixlore.dev>
+In-Reply-To: <128653@nixpkgs.nixlore.dev>
+References: <128653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128653/commits/4eace804a5209942e78456be3e2034438f0eef80
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for interacting with Hikvision IP Cameras
-
-https://github.com/fbradyirl/hikvision
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128653
-base-commit: e2508a8e57eb8a6478f2b39fc5c7106654cfea41
+ .../python-modules/hikvision/default.nix      | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hikvision/default.nix
+
+diff --git a/pkgs/development/python-modules/hikvision/default.nix b/pkgs/development/python-modules/hikvision/default.nix
+new file mode 100644
+index 000000000000..274157c9616d
+--- /dev/null
++++ b/pkgs/development/python-modules/hikvision/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "hikvision";
++  version = "2.0.4";
++
++  src = fetchFromGitHub {
++    owner = "fbradyirl";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1l0zvir4hf1pcwwcmrhkspbdljzmi4lknxar5bkipdanpsm588mn";
++  };
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "hikvision.api" ];
++
++  meta = with lib; {
++    description = "Python module for interacting with Hikvision IP Cameras";
++    homepage = "https://github.com/fbradyirl/hikvision";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 97c37464dfdc..4b4759026f95 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3246,6 +3246,8 @@ in {
+ 
+   hijri-converter = callPackage ../development/python-modules/hijri-converter { };
+ 
++  hikvision = callPackage ../development/python-modules/hikvision { };
++
+   hiredis = callPackage ../development/python-modules/hiredis { };
+ 
+   hiro = callPackage ../development/python-modules/hiro { };
