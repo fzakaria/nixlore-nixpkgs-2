@@ -1,38 +1,94 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.env-canada: init at 0.4.0
-Date: Tue, 29 Jun 2021 15:42:02 +0000
-Message-ID: <128639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.env-canada: init at 0.4.0
+Date: Tue, 29 Jun 2021 15:42:03 +0000
+Message-ID: <128639.patch.d6d0ec6e670f@nixpkgs.nixlore.dev>
+In-Reply-To: <128639@nixpkgs.nixlore.dev>
+References: <128639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128639/commits/d6d0ec6e670f86d2d267e4c516fa6a85992364f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library to get Environment Canada weather data
-
-https://github.com/michaeldavie/env_canada
-
-This is a HOme Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128639
-base-commit: db6e089456cdddcd7e2c1d8dac37a505c797e8fa
+ .../python-modules/env-canada/default.nix     | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/env-canada/default.nix
+
+diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
+new file mode 100644
+index 000000000000..3beb01e3b13e
+--- /dev/null
++++ b/pkgs/development/python-modules/env-canada/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, geopy
++, imageio
++, pillow
++, pytestCheckHook
++, python-dateutil
++}:
++
++buildPythonPackage rec {
++  pname = "env-canada";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "michaeldavie";
++    repo = "env_canada";
++    rev = "v${version}";
++    sha256 = "0y4yjzmg6ns7a13j1cxqvrff4fd6k97cpc1xjwqrwp7gq49rzhy7";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    geopy
++    imageio
++    pillow
++    python-dateutil
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Tests require network access
++    "test_get_aqhi_regions"
++    "test_update"
++    "test_get_hydro_sites"
++    "test_echydro"
++    "test_get_dimensions"
++    "test_get_latest_frame"
++    "test_get_loop"
++    "test_get_ec_sites"
++  ];
++
++  pythonImportsCheck = [ "env_canada" ];
++
++  meta = with lib; {
++    description = "Python library to get Environment Canada weather data";
++    homepage = "https://github.com/michaeldavie/env_canada";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f97c847dac53..97c37464dfdc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2297,6 +2297,8 @@ in {
+ 
+   enum-compat = callPackage ../development/python-modules/enum-compat { };
+ 
++  env-canada = callPackage ../development/python-modules/env-canada { };
++
+   envisage = callPackage ../development/python-modules/envisage { };
+ 
+   envs = callPackage ../development/python-modules/envs { };
