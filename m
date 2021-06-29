@@ -1,43 +1,35 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delta: 0.8.1 -> 0.8.2
-Date: Tue, 29 Jun 2021 20:24:39 +0000
-Message-ID: <128660.patch.5edaead2dc63@nixpkgs.nixlore.dev>
-In-Reply-To: <128660@nixpkgs.nixlore.dev>
-References: <128660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gh: 1.11.0 -> 1.12.0
+Date: Tue, 29 Jun 2021 20:24:42 +0000
+Message-ID: <128661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128660/commits/5edaead2dc639d6ce4d65106c0e667f335e255bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128661
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dandavison/delta/releases/tag/0.8.2
----
- .../version-management/git-and-tools/delta/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/cli/cli/releases/tag/v1.12.0
 
-diff --git a/pkgs/applications/version-management/git-and-tools/delta/default.nix b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-index 1afee7808978..72a27cf06016 100644
---- a/pkgs/applications/version-management/git-and-tools/delta/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "delta";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "dandavison";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-YS4XuP5V7HLhz6PTwbz4mqVdzRDQvpwwL7oYeQW8Xcs=";
-+    sha256 = "sha256-ztRwUf73ioygkgmE9t/EKJPerJJscJYG4YNeNdzXH1g=";
-   };
- 
--  cargoSha256 = "sha256-wX7x6SbbEWFBo5HeXTjb3r4IJ2leP4T0nVqf43Bl94k=";
-+  cargoSha256 = "sha256-cCMHMGHfI0JyIL8+q2fyzamBGGHZx3mc2FpwTUa4S9Y=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128661
+base-commit: 520da1d00f26d2f4d31eb3cd3c5dc8b3a1e998c6
