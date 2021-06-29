@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fava doesn't build on unstable
-Date: Tue, 29 Jun 2021 09:53:35 +0000
-Message-ID: <128570.c870451053@nixpkgs.nixlore.dev>
-In-Reply-To: <128570@nixpkgs.nixlore.dev>
-References: <128570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: re-enable fortran on aarch64-darwin
+Date: Tue, 29 Jun 2021 09:56:21 +0000
+Message-ID: <128606.r694829651@nixpkgs.nixlore.dev>
+In-Reply-To: <128606@nixpkgs.nixlore.dev>
+References: <128606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128570#issuecomment-870451053
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128606#pullrequestreview-694829651
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/policy-for-acceptable-number-of-failures-in-a-jobset/13851/1
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
