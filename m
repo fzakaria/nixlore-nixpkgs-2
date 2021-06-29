@@ -1,117 +1,79 @@
-From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <musfay@protonmail.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] multimc: hardcode jdk paths and use latest jdk by default
-Date: Tue, 29 Jun 2021 05:30:58 +0000
-Message-ID: <128590.patch.958384f7d511@nixpkgs.nixlore.dev>
-In-Reply-To: <128590@nixpkgs.nixlore.dev>
-References: <128590@nixpkgs.nixlore.dev>
+Subject: Nvidia driver causing boot to hang with networking error
+Date: Tue, 29 Jun 2021 05:31:17 +0000
+Message-ID: <128591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128590/commits/958384f7d5117da351a5526f77889fce6a416a72
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128591
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3fd51087800666bc8aa11545dd37c0325601dee6)
----
- .../multimc/0001-pick-latest-java-first.patch | 48 +++++++++++++++++++
- pkgs/games/multimc/default.nix                | 18 +++++--
- 2 files changed, 62 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/games/multimc/0001-pick-latest-java-first.patch
+**Describe the bug**
 
-diff --git a/pkgs/games/multimc/0001-pick-latest-java-first.patch b/pkgs/games/multimc/0001-pick-latest-java-first.patch
-new file mode 100644
-index 000000000000..31ab0497f8df
---- /dev/null
-+++ b/pkgs/games/multimc/0001-pick-latest-java-first.patch
-@@ -0,0 +1,48 @@
-+From 44e1b2a19a869b907b40e56c85c8a47aa6c22097 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Mustafa=20=C3=87al=C4=B1=C5=9Fkan?= <musfay@protonmail.com>
-+Date: Tue, 22 Jun 2021 21:50:11 +0300
-+Subject: [PATCH] pick latest java first
-+
-+---
-+ api/logic/java/JavaInstallList.cpp | 4 ++--
-+ api/logic/java/JavaUtils.cpp       | 2 +-
-+ 2 files changed, 3 insertions(+), 3 deletions(-)
-+
-+diff --git a/api/logic/java/JavaInstallList.cpp b/api/logic/java/JavaInstallList.cpp
-+index 0bded03c..40898e20 100644
-+--- a/api/logic/java/JavaInstallList.cpp
-++++ b/api/logic/java/JavaInstallList.cpp
-+@@ -120,8 +120,8 @@ void JavaInstallList::updateListData(QList<BaseVersionPtr> versions)
-+ 
-+ bool sortJavas(BaseVersionPtr left, BaseVersionPtr right)
-+ {
-+-    auto rleft = std::dynamic_pointer_cast<JavaInstall>(left);
-+-    auto rright = std::dynamic_pointer_cast<JavaInstall>(right);
-++    auto rleft = std::dynamic_pointer_cast<JavaInstall>(right);
-++    auto rright = std::dynamic_pointer_cast<JavaInstall>(left);
-+     return (*rleft) > (*rright);
-+ }
-+ 
-+diff --git a/api/logic/java/JavaUtils.cpp b/api/logic/java/JavaUtils.cpp
-+index 5f004a10..6d633631 100644
-+--- a/api/logic/java/JavaUtils.cpp
-++++ b/api/logic/java/JavaUtils.cpp
-+@@ -350,7 +350,6 @@ QList<QString> JavaUtils::FindJavaPaths()
-+     qDebug() << "Linux Java detection incomplete - defaulting to \"java\"";
-+ 
-+     QList<QString> javas;
-+-    javas.append(this->GetDefaultJava()->path);
-+     auto scanJavaDir = [&](const QString & dirPath)
-+     {
-+         QDir dir(dirPath);
-+@@ -379,6 +378,7 @@ QList<QString> JavaUtils::FindJavaPaths()
-+     // general locations used by distro packaging
-+     scanJavaDir("/usr/lib/jvm");
-+     scanJavaDir("/usr/lib32/jvm");
-++    javas.append(this->GetDefaultJava()->path);
-+     // javas stored in MultiMC's folder
-+     scanJavaDir("java");
-+     return javas;
-+-- 
-+2.31.1
-+
-diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
-index 4304128ac21d..aa32efaa9402 100644
---- a/pkgs/games/multimc/default.nix
-+++ b/pkgs/games/multimc/default.nix
-@@ -1,7 +1,6 @@
--{ lib, mkDerivation, fetchFromGitHub, cmake, jdk8, zlib, file, makeWrapper, xorg, libpulseaudio, qtbase, libGL }:
-+{ lib, mkDerivation, fetchFromGitHub, cmake, jdk8, jdk, zlib, file, makeWrapper, xorg, libpulseaudio, qtbase, libGL }:
- 
- let
--  jdk = jdk8;
-   libpath = with xorg; lib.makeLibraryPath [ libX11 libXext libXcursor libXrandr libXxf86vm libpulseaudio libGL ];
- in mkDerivation rec {
-   pname = "multimc";
-@@ -14,7 +13,16 @@ in mkDerivation rec {
-     fetchSubmodules = true;
-   };
-   nativeBuildInputs = [ cmake file makeWrapper ];
--  buildInputs = [ qtbase jdk zlib ];
-+  buildInputs = [ qtbase jdk8 zlib ];
-+
-+  patches = [ ./0001-pick-latest-java-first.patch ];
-+
-+  postPatch = ''
-+    # hardcode jdk paths
-+    substituteInPlace api/logic/java/JavaUtils.cpp \
-+      --replace 'scanJavaDir("/usr/lib/jvm")' 'javas.append("${jdk}/lib/openjdk/bin/java")' \
-+      --replace 'scanJavaDir("/usr/lib32/jvm")' 'javas.append("${jdk8}/lib/openjdk/bin/java")'
-+  '';
- 
-   cmakeFlags = [ "-DMultiMC_LAYOUT=lin-system" ];
- 
-@@ -23,7 +31,9 @@ in mkDerivation rec {
-     install -Dm755 ../application/package/linux/multimc.desktop $out/share/applications/multimc.desktop
- 
-     # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
--    wrapProgram $out/bin/multimc --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} --prefix PATH : ${jdk}/bin/:${xorg.xrandr}/bin/
-+    wrapProgram $out/bin/multimc \
-+      --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} \
-+      --prefix PATH : ${lib.makeBinPath [ xorg.xrandr ]}
-   '';
- 
-   meta = with lib; {
+Installing Nvidia driver causes weird networking bug on reboot, and hangs the boot process, preventing Gnome login screen from loading.  Booting hangs at this error:
+````
+Starting WPA supplicant...
+[ OK ] Started WPA supplicant.
+[30.007919] ieee80211 phy0: brcmf_inetaddr_changed: fail to get arp ip table err:-52
+````
+
+Removing Nvidia driver from configuration.nix, rebuilding, and rebooting fixes the problem.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+
+1. Add `services.xserver.videoDrivers = [ "nvidia" ];` to configuration.nix
+2. run `nixos-rebuild boot`
+3. reboot.  error occurs during boot.
+
+(`nixos-rebuild switch` can complete without error, but shortly after the system will hang due to this bug.  rebooting into the prior working generation is required).
+
+Removing `services.xserver.videoDrivers = [ "nvidia" ];` from configuration.nix, rebuilding and rebooting fixes the problem.
+
+**Expected behavior**
+Re/booting should succeed without error and load Gnome login screen.
+
+**Screenshots**
+
+**Additional context**
+
+Xeon system with dual GeForce 1070 GPUs.
+
+[configuration.nix of broken config](https://gist.github.com/byrongibson/2d7b969cd774462f66fe516428a66435).
+
+[working hardware-configuration.nix](https://gist.github.com/byrongibson/c0c27c49bc335b481d3dded86fd24d10)
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+````
+$> nix-shell -p nix-info --run "nix-info -m"                                     
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/lp90qhw19dcp79cnlicjg09llgh7dzsz-bash-interactive-4.4-p23-dev
+copying path '/nix/store/lp90qhw19dcp79cnlicjg09llgh7dzsz-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.43, NixOS, 21.05.993.93963c27b93 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+````
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:  Possibly:
+nixos/modules/hardware/video/nvidia.nix
+nixos/modules/services/x11/xserver.nix
+nixos/modules/system/boot/kernel.nix
+pkgs/os-specific/linux/nvidia-x11/builder.sh
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128591
