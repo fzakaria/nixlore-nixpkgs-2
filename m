@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlassian-confluence: 7.11.0 -> 7.12.2
-Date: Tue, 29 Jun 2021 21:51:46 +0000
-Message-ID: <128640.merged.1625003506@nixpkgs.nixlore.dev>
-In-Reply-To: <128640@nixpkgs.nixlore.dev>
-References: <128640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materialize: 0.8.0 -> 0.8.1
+Date: Tue, 29 Jun 2021 21:51:59 +0000
+Message-ID: <128638.rc660988993@nixpkgs.nixlore.dev>
+In-Reply-To: <128638.patch.82dad6764acb@nixpkgs.nixlore.dev>
+References: <128638@nixpkgs.nixlore.dev> <128638.patch.82dad6764acb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128638#discussion_r660988993
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19fd6178d4295ed445f7f8a74977cd1db6a39053.
+> diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
+> @@ -40,17 +40,17 @@ let
+> [...]
+> +  rev = "ef996c54db7c9504690b9f230a4a676ae1fb617f";
+>  
+>    src = fetchFromGitHub {
+>      owner = "MaterializeInc";
+>      repo = pname;
+>      inherit rev;
+> -    hash = "sha256:09q1bfgsp6j8l8wv2abgibndwfkg2w3nm4dif4qgdkd52fdg0kc5";
+> +    hash = "sha256:1lrv0q191rhdqk316557qk2a6b00vrf07j1g63ri6mp8ad1g8gk3";
+
+```suggestion
+    sha256 = "1lrv0q191rhdqk316557qk2a6b00vrf07j1g63ri6mp8ad1g8gk3";
+```
