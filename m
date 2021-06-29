@@ -1,37 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fava: 1.18 -> 1.19
-Date: Tue, 29 Jun 2021 15:28:09 +0000
-Message-ID: <128637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fava: 1.18 -> 1.19
+Date: Tue, 29 Jun 2021 15:28:10 +0000
+Message-ID: <128637.patch.9a6cc8c6a236@nixpkgs.nixlore.dev>
+In-Reply-To: <128637@nixpkgs.nixlore.dev>
+References: <128637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128637/commits/9a6cc8c6a23636c4569175a0581dc78385dc2fbc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/128570
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @alarsyo
-
+https://beancount.github.io/fava/changelog.html#v1-19-2021-05-18
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128637
-base-commit: db6e089456cdddcd7e2c1d8dac37a505c797e8fa
+ pkgs/applications/office/fava/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+index cdef23cff4c5..92f48eb91b82 100644
+--- a/pkgs/applications/office/fava/default.nix
++++ b/pkgs/applications/office/fava/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "fava";
+-  version = "1.18";
++  version = "1.19";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "21336b695708497e6f00cab77135b174c51feb2713b657e0e208282960885bf5";
++    sha256 = "def7c0210bf0ce8dfffdb46ce21b3efcf71eba5a4e903565258419e4c53c2d43";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [ setuptools-scm ];
