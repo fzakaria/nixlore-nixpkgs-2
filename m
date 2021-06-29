@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: Use os.path.realpath to fully resolve symlinks
-Date: Tue, 29 Jun 2021 15:27:40 +0000
-Message-ID: <128023.r695189160@nixpkgs.nixlore.dev>
-In-Reply-To: <128023@nixpkgs.nixlore.dev>
-References: <128023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.36.0 -> 1.37.0
+Date: Tue, 29 Jun 2021 22:27:49 +0000
+Message-ID: <128020.r695552932@nixpkgs.nixlore.dev>
+In-Reply-To: <128020@nixpkgs.nixlore.dev>
+References: <128020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128023#pullrequestreview-695189160
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128020#pullrequestreview-695552932
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM cc @Mic92
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
