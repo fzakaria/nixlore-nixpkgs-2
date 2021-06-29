@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flat-remix-gnome: init at 20210623
-Date: Tue, 29 Jun 2021 17:10:53 +0000
-Message-ID: <128278.rc660811127@nixpkgs.nixlore.dev>
-In-Reply-To: <128278.patch.d100db04d441@nixpkgs.nixlore.dev>
-References: <128278@nixpkgs.nixlore.dev> <128278.patch.d100db04d441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pipewire 0.3.31
+Date: Tue, 29 Jun 2021 17:14:22 +0000
+Message-ID: <128540.rc660813421@nixpkgs.nixlore.dev>
+In-Reply-To: <128540.rc660533530@nixpkgs.nixlore.dev>
+References: <128540@nixpkgs.nixlore.dev> <128540.rc660533530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128278#discussion_r660811127
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128540#discussion_r660813421
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/flat-remix-gnome/default.nix b/pkgs/data/themes/flat-remix-gnome/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix b/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix
+> @@ -15,13 +15,15 @@ let
 > [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ glib ];
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +  preInstall = ''
-> +    # https://github.com/daniruiz/flat-remix-gnome/blob/20210623/Makefile#L50
-> +    mkdir -p $out/share/gnome-shell/
-> +    touch $out/share/gnome-shell/gnome-shell-theme.gresource
+>      media-session = (builtins.fromJSON (builtins.readFile ./media-session.conf.json));
+>      v4l2-monitor = (builtins.fromJSON (builtins.readFile ./v4l2-monitor.conf.json));
+>    };
+>  
+>    configs = {
+>      alsa-monitor = recursiveUpdate defaults.alsa-monitor cfg.config.alsa-monitor;
+>      bluez-monitor = recursiveUpdate defaults.bluez-monitor cfg.config.bluez-monitor;
+> +    bluez-hardware = recursiveUpdate defaults.bluez-hardware cfg.config.bluez-hardware;
 
-Why touch it, though?
+I don't think that merges lists either?
