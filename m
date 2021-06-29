@@ -1,37 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.adafruit-platformdetect: 3.14.0 -> 3.14.2
-Date: Tue, 29 Jun 2021 21:46:10 +0000
-Message-ID: <128684.patch.53bdcb70be02@nixpkgs.nixlore.dev>
-In-Reply-To: <128684@nixpkgs.nixlore.dev>
-References: <128684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] [staging] python3: 3.8 -> 3.9
+Date: Tue, 29 Jun 2021 21:47:24 +0000
+Message-ID: <128634.r695530460@nixpkgs.nixlore.dev>
+In-Reply-To: <128634@nixpkgs.nixlore.dev>
+References: <128634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128684/commits/53bdcb70be02d2e455e4b9a55b8320d56642bc01
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128634#pullrequestreview-695530460
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index adb72d0cd03b..114130595339 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.14.0";
-+  version = "3.14.2";
- 
-   src = fetchPypi {
-     pname = "Adafruit-PlatformDetect";
-     inherit version;
--    sha256 = "1v33546cflsbm6k8mhmi1r5c8fqjlirvzmf62a604xns8wrxb88h";
-+    sha256 = "sha256-SFqSTNKZMETRf9RxSD6skzAVpxepmW+JG/gqZgFX06A=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+At least https://github.com/NixOS/nixpkgs/blob/fcf99ed10f2bc6e8fc1cc9ef4613770038311421/doc/languages-frameworks/python.section.md#L842 needs updating but we should probably convert all python38 to python3 in that file.
