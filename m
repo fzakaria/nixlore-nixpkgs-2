@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vault-bin: wrap with gawk glibc
-Date: Tue, 29 Jun 2021 21:58:29 +0000
-Message-ID: <128516.rc660992084@nixpkgs.nixlore.dev>
-In-Reply-To: <128516.patch.2c402cc76066@nixpkgs.nixlore.dev>
-References: <128516@nixpkgs.nixlore.dev> <128516.patch.2c402cc76066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] epson-escpr2: 1.1.25 -> 1.1.34
+Date: Tue, 29 Jun 2021 22:01:30 +0000
+Message-ID: <128465.merged.1625004090@nixpkgs.nixlore.dev>
+In-Reply-To: <128465@nixpkgs.nixlore.dev>
+References: <128465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128516#discussion_r660992084
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128465
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
-> @@ -41,6 +41,9 @@ in stdenv.mkDerivation {
->      mv vault $out/bin
->      echo "complete -C $out/bin/vault vault" > $out/share/bash-completion/completions/vault
->  
-> +    wrapProgram $out/bin/vault \
-> +      --set PATH ${lib.makeBinPath [ gawk glibc ]}
-
-```suggestion
-      --prefix PATH : ${lib.makeBinPath [ gawk glibc ]}
-```
+Merged into release-21.05 as 4ab914495c41231c91c6de7368194f1de8c2093c.
