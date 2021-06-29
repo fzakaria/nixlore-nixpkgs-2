@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.certifi: init at 2019.11.28
-Date: Tue, 29 Jun 2021 12:12:02 +0000
-Message-ID: <127453.c870542516@nixpkgs.nixlore.dev>
-In-Reply-To: <127453@nixpkgs.nixlore.dev>
-References: <127453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python38: 3.8.9 -> 3.8.10; python39: 3.9.4 -> 3.9.5; python310: 3.10.0a5 -> 3.10.0b2
+Date: Tue, 29 Jun 2021 13:37:12 +0000
+Message-ID: <127171.c870607037@nixpkgs.nixlore.dev>
+In-Reply-To: <127171@nixpkgs.nixlore.dev>
+References: <127171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127453#issuecomment-870542516
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127171#issuecomment-870607037
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will also fix gnuradio 3.7 shipped with nixos-21.05: https://github.com/NixOS/nixpkgs/issues/128620
+@GrahamcOfBorg build python38.tests python39.tests
