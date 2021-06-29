@@ -1,25 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macchina: 0.8.21 -> 0.9.2
-Date: Tue, 29 Jun 2021 12:23:28 +0000
-Message-ID: <128612.c870553947@nixpkgs.nixlore.dev>
-In-Reply-To: <128612@nixpkgs.nixlore.dev>
-References: <128612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/filesystems: switch to exfatprogs if applicable kernel
+Date: Tue, 29 Jun 2021 12:27:00 +0000
+Message-ID: <128624.rc660565541@nixpkgs.nixlore.dev>
+In-Reply-To: <128624.patch.57b933a91166@nixpkgs.nixlore.dev>
+References: <128624@nixpkgs.nixlore.dev> <128624.patch.57b933a91166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128612#issuecomment-870553947
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128624#discussion_r660565541
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+> @@ -331,6 +331,15 @@
+>            release instead of the old 2.31.0 version.
+>          </para>
+>        </listitem>
+> +      <listitem>
+> +        <para>
+> +          If <literal>exfat</literal> is included in
+> +          <literal>boot.supportedFilesystems</literal> and using a
+> +          kernel less than 5.7, the <literal>exfatprogs</literal>
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-128612-to-release-21.05 origin/release-21.05
-cd .worktree/backport-128612-to-release-21.05
-git checkout -b backport-128612-to-release-21.05
-ancref=$(git merge-base e717ab438957ead3bd9860601b6fb19b9e2d08c3 a0fbb879d8d858ab9742a72601233c1eacea299e)
-git cherry-pick -x $ancref..a0fbb879d8d858ab9742a72601233c1eacea299e
+```suggestion
+          <literal>boot.supportedFilesystems</literal> and when using
+          kernel 5.7 or later, the <literal>exfatprogs</literal>
 ```
