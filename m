@@ -1,109 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "414owen" <414owen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Coq: adapt for upcoming 8.14
-Date: Tue, 29 Jun 2021 10:52:14 +0000
-Message-ID: <128603.c870490000@nixpkgs.nixlore.dev>
-In-Reply-To: <128603@nixpkgs.nixlore.dev>
-References: <128603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] macchina: 0.8.21 -> 0.9.2
+Date: Tue, 29 Jun 2021 11:03:17 +0000
+Message-ID: <128612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128603#issuecomment-870490000
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128612
+X-GitHub-Login: 414owen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128603` at 53c902b1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  40 packages skipped due to time constraints:
+###### Things done
 
-- compcert (coqPackages.compcert)
-- coqPackages.CoLoR
-- coqPackages.ITree
-- coqPackages.QuickChick
-- coqPackages.VST
-- coqPackages.Verdi
-- coqPackages.coq-bits
-- coqPackages.coq-elpi
-- coqPackages.coqeal
-- coqPackages.coqhammer
-- ...
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  29 packages built successfully:
-
-- coq (coqPackages.coq ,coq_8_13)
-- coqPackages.Cheerios
-- coqPackages.InfSeqExt
-- coqPackages.StructTact
-- coqPackages.aac-tactics
-- coqPackages.autosubst
-- coqPackages.bignums
-- coqPackages.coq-ext-lib
-- coqPackages.dpdgraph
-- coqPackages.equations
-- coqPackages.mathcomp-algebra
-- coqPackages.mathcomp-bigenough
-- coqPackages.mathcomp-fingroup
-- coqPackages.mathcomp-finmap
-- coqPackages.ssreflect (coqPackages.mathcomp-ssreflect)
-- coqPackages.mathcomp-zify
-- coqPackages.multinomials
-- coqPackages.paco
-- coqPackages.paramcoq
-- coqPackages.pocklington
-- coqPackages.reglang
-- coqPackages.relation-algebra
-- coqPackages.semantics
-- coqPackages.simple-io
-- coqPackages.topology
-- coqPackages.zorns-lemma
-- coq_8_5
-- coq_8_7
-- coq_8_8
-
---------
-
-Result of `nixpkgs-review pr 128603` at 53c902b1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  40 packages skipped due to time constraints:
-
-- coqPackages.Cheerios
-- coqPackages.CoLoR
-- coqPackages.ITree
-- coqPackages.QuickChick
-- coqPackages.Verdi
-- coqPackages.bignums
-- coqPackages.coq-bits
-- coqPackages.coq-elpi
-- coqPackages.coqeal
-- coqPackages.coqhammer
-- ...
-
-  27 packages built successfully:
-
-- coq (coqPackages.coq ,coq_8_13)
-- coqPackages.InfSeqExt
-- coqPackages.StructTact
-- coqPackages.aac-tactics
-- coqPackages.autosubst
-- coqPackages.coq-ext-lib
-- coqPackages.dpdgraph
-- coqPackages.equations
-- coqPackages.mathcomp-algebra
-- coqPackages.mathcomp-bigenough
-- coqPackages.mathcomp-fingroup
-- coqPackages.mathcomp-finmap
-- coqPackages.ssreflect (coqPackages.mathcomp-ssreflect)
-- coqPackages.mathcomp-zify
-- coqPackages.multinomials
-- coqPackages.paco
-- coqPackages.paramcoq
-- coqPackages.pocklington
-- coqPackages.reglang
-- coqPackages.relation-algebra
-- coqPackages.semantics
-- coqPackages.simple-io
-- coqPackages.topology
-- coqPackages.zorns-lemma
-- coq_8_10
-- coq_8_7
-- coq_8_8
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128612
+base-commit: e717ab438957ead3bd9860601b6fb19b9e2d08c3
