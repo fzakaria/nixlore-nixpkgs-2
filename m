@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.apache-airflow: 1.10.5 -> 2.1.1
-Date: Tue, 29 Jun 2021 21:57:47 +0000
-Message-ID: <128632.r695534305@nixpkgs.nixlore.dev>
-In-Reply-To: <128632@nixpkgs.nixlore.dev>
-References: <128632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.05] volk: 2.4.1 -> 2.5.0
+Date: Tue, 29 Jun 2021 21:58:09 +0000
+Message-ID: <128616.c870946478@nixpkgs.nixlore.dev>
+In-Reply-To: <128616@nixpkgs.nixlore.dev>
+References: <128616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632#pullrequestreview-695534305
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128616#issuecomment-870946478
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please follow the contributing guide when naming commits.
+Is this a security fix? By what means does it meet the criteria for backporting?
