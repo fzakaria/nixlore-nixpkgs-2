@@ -1,35 +1,38 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mimalloc: 2.0.0 -> 2.0.2
-Date: Tue, 29 Jun 2021 01:12:26 +0000
-Message-ID: <128579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mimalloc: 2.0.0 -> 2.0.2
+Date: Tue, 29 Jun 2021 01:12:27 +0000
+Message-ID: <128579.patch.13034ba77aa9@nixpkgs.nixlore.dev>
+In-Reply-To: <128579@nixpkgs.nixlore.dev>
+References: <128579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128579/commits/13034ba77aa98f28c804d0b1638d9bab96d3e768
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-General update; Fix macOS support
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128579
-base-commit: a7776f951e7d74743c141dcce8a1789dea3c76fe
+ pkgs/development/libraries/mimalloc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mimalloc/default.nix b/pkgs/development/libraries/mimalloc/default.nix
+index 36abc9f3276e..c2d4423e2586 100644
+--- a/pkgs/development/libraries/mimalloc/default.nix
++++ b/pkgs/development/libraries/mimalloc/default.nix
+@@ -7,13 +7,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname   = "mimalloc";
+-  version = "2.0.0";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner  = "microsoft";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "sha256-BMDCreY41CxJaPo9BdSRZlqh/YjtPC9aI/Zxt501e+0=";
++    sha256 = "sha256-n4FGld3bq6ZOSLTzXcVlucCGbQ5/eSFbijU0dfBD/T0=";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja ];
