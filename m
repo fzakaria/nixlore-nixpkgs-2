@@ -1,114 +1,67 @@
-From: "Tristan Gosselin-Hane" <starcraft66@gmail.com>
+From: "htower" <htower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-move-transition: fix patch path
-Date: Wed, 30 Jun 2021 05:28:30 +0000
-Message-ID: <128733.patch.fb80827e8882@nixpkgs.nixlore.dev>
-In-Reply-To: <128733@nixpkgs.nixlore.dev>
-References: <128733@nixpkgs.nixlore.dev>
+Subject: zabbix.agent2: Collecting custom metrics with using 'UserParameter' does not work
+Date: Wed, 30 Jun 2021 05:41:14 +0000
+Message-ID: <128734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128733/commits/fb80827e88824e26f4040c30f7a121703867c496
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128734
+X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-Use-FindLibobs.cmake.patch           | 33 ------------------
- ...move-transition-use-FindLibobs.cmake.patch | 34 +++++++++++++++++++
- .../plugins/obs-move-transition.nix           |  2 +-
- 3 files changed, 35 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/applications/video/obs-studio/0001-Use-FindLibobs.cmake.patch
- create mode 100644 pkgs/applications/video/obs-studio/plugins/obs-move-transition-use-FindLibobs.cmake.patch
+**Describe the bug**
+Collecting custom metrics with using `UserParameter` does not work for zabbix.agent2.
 
-diff --git a/pkgs/applications/video/obs-studio/0001-Use-FindLibobs.cmake.patch b/pkgs/applications/video/obs-studio/0001-Use-FindLibobs.cmake.patch
-deleted file mode 100644
-index db7d5b4b31f4..000000000000
---- a/pkgs/applications/video/obs-studio/0001-Use-FindLibobs.cmake.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index f6d8fa3..5f0657d 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -1,6 +1,17 @@
--+if (POLICY CMP0048)
--+	cmake_policy(SET CMP0048 NEW)
--+endif (POLICY CMP0048)
--+
-- project(move-transition VERSION 2.4.3)
-- set(PROJECT_FULL_NAME "Move Transition")
-- 
--+include(FindLibobs.cmake)
--+find_package(LibObs REQUIRED)
--+
--+include_directories(
--+	"${LIBOBS_INCLUDE_DIR}/../plugins/obs-transitions"
--+	"${LIBOBS_INCLUDE_DIR}/../UI/obs-frontend-api")
--+
-- configure_file(${CMAKE_CURRENT_SOURCE_DIR}/version.h.in ${CMAKE_CURRENT_SOURCE_DIR}/version.h)
-- set(move-transition_HEADERS
--@@ -38,4 +49,10 @@ target_link_libraries(move-transition
-- 	libobs)
-- 
-- set_target_properties(move-transition PROPERTIES FOLDER "plugins/exeldro")
---install_obs_plugin_with_data(move-transition data)
--+set_target_properties(move-transition PROPERTIES PREFIX "")
--+
--+install(TARGETS move-transition
--+	LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/obs-plugins)
--+
--+install(DIRECTORY data/locale/
--+	DESTINATION "${CMAKE_INSTALL_PREFIX}/share/obs/obs-plugins/move-transition/locale")
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-move-transition-use-FindLibobs.cmake.patch b/pkgs/applications/video/obs-studio/plugins/obs-move-transition-use-FindLibobs.cmake.patch
-new file mode 100644
-index 000000000000..bc082de0bd5e
---- /dev/null
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-move-transition-use-FindLibobs.cmake.patch
-@@ -0,0 +1,34 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index f6d8fa3..5f0657d 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -1,6 +1,17 @@
-++if (POLICY CMP0048)
-++	cmake_policy(SET CMP0048 NEW)
-++endif (POLICY CMP0048)
-++
-+ project(move-transition VERSION 2.4.3)
-+ set(PROJECT_FULL_NAME "Move Transition")
-+ 
-++include(FindLibobs.cmake)
-++find_package(LibObs REQUIRED)
-++
-++include_directories(
-++	"${LIBOBS_INCLUDE_DIR}/../plugins/obs-transitions"
-++	"${LIBOBS_INCLUDE_DIR}/../UI/obs-frontend-api")
-++
-+ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/version.h.in ${CMAKE_CURRENT_SOURCE_DIR}/version.h)
-+
-+ set(move-transition_HEADERS
-+@@ -38,4 +49,10 @@ target_link_libraries(move-transition
-+ 	libobs)
-+ 
-+ set_target_properties(move-transition PROPERTIES FOLDER "plugins/exeldro")
-+-install_obs_plugin_with_data(move-transition data)
-++set_target_properties(move-transition PROPERTIES PREFIX "")
-++
-++install(TARGETS move-transition
-++	LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/obs-plugins)
-++
-++install(DIRECTORY data/locale/
-++	DESTINATION "${CMAKE_INSTALL_PREFIX}/share/obs/obs-plugins/move-transition/locale")
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix b/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix
-index 90a0a56971a2..b1f3e680ef2a 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     cp ${obs-studio.src}/cmake/external/FindLibobs.cmake FindLibobs.cmake
-   '';
- 
--  patches = [ ./0001-Use-FindLibobs.cmake.patch ];
-+  patches = [ ./obs-move-transition-use-FindLibobs.cmake.patch ];
- 
-   postPatch = ''
-     substituteInPlace move-source-filter.c --replace '<../UI/obs-frontend-api/obs-frontend-api.h>' '<obs-frontend-api.h>'
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Add some custom `UserParameter` to agent's config:
+```
+services.zabbixAgent = {
+  enable = true;
+  server = "example.com";
+  package = pkgs.zabbix.agent2;
+  openFirewall = true;
+  settings = {
+    UserParameter = "test,uname"; 
+  };
+}
+```
+3. In the Zabbix web interface, add the corresponding data item (or dicovery rule) to the template used by our node.
+3. Try to execute it (in the Zabbix web interface): "Test" button -> "Get value and test" button.
+4. We get an error (in the Zabbix web interface): `Cannot execute command: exec: "sh": executable file not found in $PATH`.
+
+**Expected behavior**
+Normal execution of commands specified with `UserParameter`.
+
+**Additional context**
+`UserParameter` values are processed here:
+https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/src/go/internal/agent/plugin_userparameter.go#117
+
+And the actual command call is performed here:
+https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/src/go/pkg/zbxcmd/zbxcmd_nix.go#36
+
+**Notify maintainers**
+@aanderse
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.45, NixOS, 21.05.1240.71326cd12dd (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(root): `"nixos-21.05.1240.71326cd12dd"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+<!--
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+-->
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128734
