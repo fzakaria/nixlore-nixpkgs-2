@@ -1,13 +1,13 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skopeo: 1.3.0 -> 1.3.1
-Date: Wed, 30 Jun 2021 05:54:44 +0000
-Message-ID: <128728.r695720240@nixpkgs.nixlore.dev>
-In-Reply-To: <128728@nixpkgs.nixlore.dev>
-References: <128728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxp: 1.7.2 -> 1.9.2
+Date: Wed, 30 Jun 2021 06:00:59 +0000
+Message-ID: <128721.r695723298@nixpkgs.nixlore.dev>
+In-Reply-To: <128721@nixpkgs.nixlore.dev>
+References: <128721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128728#pullrequestreview-695720240
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128721#pullrequestreview-695723298
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,11 @@ Approved.
 
 LGTM
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+```
+https://github.com/NixOS/nixpkgs/pull/128721
+
+1 package built:
+tmuxp
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
