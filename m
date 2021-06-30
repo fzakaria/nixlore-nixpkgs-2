@@ -1,23 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherrytree: 0.99.37 -> 0.99.38
-Date: Wed, 30 Jun 2021 06:57:03 +0000
-Message-ID: <127856.r695758306@nixpkgs.nixlore.dev>
-In-Reply-To: <127856@nixpkgs.nixlore.dev>
-References: <127856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Qemu restoration
+Date: Wed, 30 Jun 2021 21:30:11 +0000
+Message-ID: <127933.c871740865@nixpkgs.nixlore.dev>
+In-Reply-To: <127933@nixpkgs.nixlore.dev>
+References: <127933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127856#pullrequestreview-695758306
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127933#issuecomment-871740865
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 127856 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- cherrytree
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I fixed another bug introduced with the qemu-common renaming.
+I also tested `nixos-rebuild build-vm` and run a bunch of `nixosTest`s: at this point I'm fairly certain it should break too many things.
