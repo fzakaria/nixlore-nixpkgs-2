@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libwebrtc
-Date: Sat, 26 Jun 2021 00:12:01 +0000
-Message-ID: <100062.c868892102@nixpkgs.nixlore.dev>
-In-Reply-To: <100062@nixpkgs.nixlore.dev>
-References: <100062@nixpkgs.nixlore.dev>
+Subject: Re: Disabling gdm.autoSuspend still auto suspends
+Date: Wed, 30 Jun 2021 04:30:43 +0000
+Message-ID: <100390.closed.1625027443@nixpkgs.nixlore.dev>
+In-Reply-To: <100390@nixpkgs.nixlore.dev>
+References: <100390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100062#issuecomment-868892102
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100390
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
