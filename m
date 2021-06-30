@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] WIP: virt-manager: enable aarch64-darwin
-Date: Wed, 30 Jun 2021 23:55:34 +0000
-Message-ID: <128767.rc661882431@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jun 2021 23:55:38 +0000
+Message-ID: <128767.rc661882451@nixpkgs.nixlore.dev>
 In-Reply-To: <128767.patch.2b9dc5de8fd6@nixpkgs.nixlore.dev>
 References: <128767@nixpkgs.nixlore.dev> <128767.patch.2b9dc5de8fd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128767#discussion_r661882431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128767#discussion_r661882451
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  checkInputs = with python3Packages; [ cpio cdrtools pytestCheckHook ];
 > +  doCheck = false;
-> +  checkInputs = with python3Packages; [ cpio pytestCheckHook ] ++ lib.optional stdenv.isLinux cdrtool;
 
-```suggestion
-  checkInputs = with python3Packages; [ cpio pytestCheckHook ]
-    ++ lib.optional stdenv.isLinux cdrtools;
-```
+Do the tests not work on aarch64-darwin?
