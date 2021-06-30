@@ -1,35 +1,35 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shared-mime-info: strictdeps
-Date: Wed, 30 Jun 2021 18:25:58 +0000
-Message-ID: <128803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "shared-mime-info: prevent rebuilds"
+Date: Wed, 30 Jun 2021 18:25:59 +0000
+Message-ID: <128803.patch.1c96f3448b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <128803@nixpkgs.nixlore.dev>
+References: <128803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128803/commits/1c96f3448b9c5ad92a8e2b624d2c131873f9d7eb
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The second commit of #128553 felt a little dirty because it specified an incomplete dependency list in order to avoid triggering rebuilds when not cross-compiling. This reverts the change and also sets `strictDeps` now because we can.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 7d2f10e8d5202691ae9a78107511c2e63e156aaa.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128803
-base-commit: b1baf6bf698883c1252055df57e57b4d99b9c6dc
+ pkgs/data/misc/shared-mime-info/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/data/misc/shared-mime-info/default.nix b/pkgs/data/misc/shared-mime-info/default.nix
+index 63b8467e6cc5..21ea4bd9e38c 100644
+--- a/pkgs/data/misc/shared-mime-info/default.nix
++++ b/pkgs/data/misc/shared-mime-info/default.nix
+@@ -39,10 +39,8 @@ stdenv.mkDerivation rec {
+     pkg-config
+     gettext
+     itstool
+-  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     libxml2
+-    shared-mime-info
+-  ];
++  ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) shared-mime-info;
+ 
+   buildInputs = [
+     libxml2
