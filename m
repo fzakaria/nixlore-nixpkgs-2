@@ -1,17 +1,27 @@
-From: "mikepurvis" <mikepurvis@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poco: propagate buildInputs
-Date: Tue, 29 Jun 2021 20:52:41 +0000
-Message-ID: <125468.c870908985@nixpkgs.nixlore.dev>
-In-Reply-To: <125468@nixpkgs.nixlore.dev>
-References: <125468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiln: init at 0.2.1
+Date: Wed, 30 Jun 2021 22:48:48 +0000
+Message-ID: <125268.rc661859286@nixpkgs.nixlore.dev>
+In-Reply-To: <125268.rc646047508@nixpkgs.nixlore.dev>
+References: <125268@nixpkgs.nixlore.dev> <125268.rc646047508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125468#issuecomment-870908985
-X-GitHub-Login: mikepurvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125268#discussion_r661859286
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bunch of overlap here with #98186, though that change also enables a separate `dev` output to help control the overall footprint.
+> diff --git a/pkgs/applications/misc/kiln/default.nix b/pkgs/applications/misc/kiln/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    hash = "sha256-ERDStRh5M2X2Nnvut97IhN0PjZvS9ePMEscsLCiXWiI=";
+> +  };
+> +
+> +  nativeBuildInputs = [ scdoc ];
+> +
+> +  vendorSha256 = "sha256-bMpzebwbVHAbBtw0uuGyWd4wnM9z6tlsEQN4S/iucgk=";
+> +
+> +  doBuild = false;
 
-Would be great to get one of these merged.
+Upstream makefile not only builds binary, but builds man page using scdoc, install man to proper location. What is the reason to duplicate it?
