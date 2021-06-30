@@ -1,15 +1,30 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-install: build system using local nix store first
-Date: Wed, 30 Jun 2021 06:35:59 +0000
-Message-ID: <128698.c871135995@nixpkgs.nixlore.dev>
-In-Reply-To: <128698@nixpkgs.nixlore.dev>
-References: <128698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtpms: 0.8.3 -> 0.8.4
+Date: Wed, 30 Jun 2021 06:37:31 +0000
+Message-ID: <128659.r695744745@nixpkgs.nixlore.dev>
+In-Reply-To: <128659@nixpkgs.nixlore.dev>
+References: <128659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128698#issuecomment-871135995
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128659#pullrequestreview-695744745
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure it's a good idea to use the local store: when I tried it it filled up the disk pretty much immediately and nearly OOMed.
+Approved.
+
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/128659
+
+1 package failed to build:
+swtpm
+
+1 package built:
+libtpms
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
