@@ -1,12 +1,12 @@
 From: "petrosagg" <petrosagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] materialize: 0.8.0 -> 0.8.1
-Date: Wed, 30 Jun 2021 08:51:14 +0000
-Message-ID: <128638.rc661261579@nixpkgs.nixlore.dev>
-In-Reply-To: <128638.rc660989290@nixpkgs.nixlore.dev>
-References: <128638@nixpkgs.nixlore.dev> <128638.rc660989290@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jun 2021 08:51:57 +0000
+Message-ID: <128638.rc661262139@nixpkgs.nixlore.dev>
+In-Reply-To: <128638.rc660989030@nixpkgs.nixlore.dev>
+References: <128638@nixpkgs.nixlore.dev> <128638.rc660989030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128638#discussion_r661261579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128638#discussion_r661262139
 X-GitHub-Login: petrosagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
 > @@ -40,17 +40,17 @@ let
 > [...]
-> -  rev = "b2fe225f1afcfec4912976bdaa4a44caf3ca0842";
-> +  version = "0.8.1";
-> +  rev = "ef996c54db7c9504690b9f230a4a676ae1fb617f";
->  
->    src = fetchFromGitHub {
->      owner = "MaterializeInc";
 >      repo = pname;
 >      inherit rev;
+> -    hash = "sha256:09q1bfgsp6j8l8wv2abgibndwfkg2w3nm4dif4qgdkd52fdg0kc5";
+> +    hash = "sha256:1lrv0q191rhdqk316557qk2a6b00vrf07j1g63ri6mp8ad1g8gk3";
+>    };
+>  
+> -  cargoSha256 = "sha256:0y2r4980dyajf2ql9vb2jxcsn0a2q0gd3f8v932fgjqw13ysmi0s";
+> +  cargoSha256 = "sha256:0fx7m1ci4zak7sm71kdiaj2l29rlqax15hd424i9yn4aj1bd358b";
 
-I'd like to leave it as is because the commit hash is compiled into the binary (see the `MZ_DEV_BUILD_SHA` attribute further down) and this ensures they are in sync.
+Do all packages need to have this new hash syntax now?
