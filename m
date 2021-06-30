@@ -1,34 +1,21 @@
-From: "Peter Jones" <pjones@devalot.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elpaBuild: Delay src evaluation so it can be overridden
-Date: Wed, 30 Jun 2021 15:03:56 +0000
-Message-ID: <128786.patch.46d4bb5d0117@nixpkgs.nixlore.dev>
-In-Reply-To: <128786@nixpkgs.nixlore.dev>
-References: <128786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.parsedatetime: skip impure tests
+Date: Wed, 30 Jun 2021 15:06:37 +0000
+Message-ID: <128781.c871485848@nixpkgs.nixlore.dev>
+In-Reply-To: <128781@nixpkgs.nixlore.dev>
+References: <128781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128786/commits/46d4bb5d01175feefbe8f3fdaee68701801e9741
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128781#issuecomment-871485848
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change allows ELPA packages to have their src attribute updated
-by overrideAttrs.  Without this change the installPhase references the
-original src attribute and overriding is not possible.
----
- pkgs/build-support/emacs/elpa.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > Can you switch to `pytestCheckHook` and disable just the impure tests using `disabledTests`?
+> > Also, `pythonImportsCheck` would be nice.
+> > The commit message should be something like `pythonPackages.parsedatetime: skip impure tests`.
+> 
+> Sure thing. Thanks for the quick review. Can you refer me to the documentation for pytestCheckHook, disabledTests, and pythonImportsCheck?
 
-diff --git a/pkgs/build-support/emacs/elpa.nix b/pkgs/build-support/emacs/elpa.nix
-index 41a0670d0c84..61960ed22c6c 100644
---- a/pkgs/build-support/emacs/elpa.nix
-+++ b/pkgs/build-support/emacs/elpa.nix
-@@ -28,7 +28,7 @@ import ./generic.nix { inherit lib stdenv emacs texinfo writeText; } ({
- 
-     emacs --batch -Q -l ${./elpa2nix.el} \
-         -f elpa2nix-install-package \
--        "${src}" "$out/share/emacs/site-lisp/elpa"
-+        "$src" "$out/share/emacs/site-lisp/elpa"
- 
-     runHook postInstall
-   '';
+https://nixos.org/manual/nixpkgs/unstable/#python has a section of both `pytestCheckHook` and `pythonImportsCheck`.
