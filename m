@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.38.0 -> 0.38.1
-Date: Wed, 30 Jun 2021 01:34:08 +0000
-Message-ID: <128708.patch.92850f7b619a@nixpkgs.nixlore.dev>
-In-Reply-To: <128708@nixpkgs.nixlore.dev>
-References: <128708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flavours: 0.4.0 -> 0.5.0
+Date: Wed, 30 Jun 2021 01:36:27 +0000
+Message-ID: <128558.rc661068933@nixpkgs.nixlore.dev>
+In-Reply-To: <128558.patch.e7b0b69a834b@nixpkgs.nixlore.dev>
+References: <128558@nixpkgs.nixlore.dev> <128558.patch.e7b0b69a834b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128708/commits/92850f7b619acbddcba065e859ddb9f29840c799
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128558#discussion_r661068933
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnsproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/flavours/default.nix b/pkgs/applications/misc/flavours/default.nix
+> @@ -1,20 +1,29 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
+> +    $out/bin/flavours --completions bash > flavours.bash
+> +    $out/bin/flavours --completions fish > flavours.fish
+> +    $out/bin/flavours --completions zsh > _flavours
+> +    installShellCompletion --zsh _flavours --fish flavours.fish --bash flavours.bash
 
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-index 093863f21c15..c28e94a8218c 100644
---- a/pkgs/tools/networking/dnsproxy/default.nix
-+++ b/pkgs/tools/networking/dnsproxy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dnsproxy";
--  version = "0.38.0";
-+  version = "0.38.1";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-dltCZ6g5Ta/M2N95TRkdLRr3T0YeKdkY88zE306AtDg=";
-+    sha256 = "sha256-H0K38SX/mKsVjdQEa6vzx5TNRhqqomYk28+5Wl5H0sA=";
-   };
- 
-   vendorSha256 = null;
+```suggestion
+    installShellCompletion --cmd flavours \
+      --zsh <($out/bin/flavours --completions zsh) \
+      --fish <($out/bin/flavours --completions fish) \
+      --bash <($out/bin/flavours --completions bash)
+```
