@@ -1,35 +1,41 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pomerium: 0.14.4 -> 0.14.7
-Date: Wed, 30 Jun 2021 01:56:47 +0000
-Message-ID: <128711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pomerium: 0.14.4 -> 0.14.7
+Date: Wed, 30 Jun 2021 01:56:48 +0000
+Message-ID: <128711.patch.7d281f26d30d@nixpkgs.nixlore.dev>
+In-Reply-To: <128711@nixpkgs.nixlore.dev>
+References: <128711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128711/commits/7d281f26d30db05f081ddff8b971cbf2f85e2738
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/pomerium/pomerium/releases
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128711
-base-commit: a3274dca8852385469d0b89a1661a0e52ccbd0ff
+ pkgs/servers/http/pomerium/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/http/pomerium/default.nix b/pkgs/servers/http/pomerium/default.nix
+index 036e44ca621e..ea9628417d7d 100644
+--- a/pkgs/servers/http/pomerium/default.nix
++++ b/pkgs/servers/http/pomerium/default.nix
+@@ -11,15 +11,15 @@ let
+ in
+ buildGoModule rec {
+   pname = "pomerium";
+-  version = "0.14.4";
++  version = "0.14.7";
+   src = fetchFromGitHub {
+     owner = "pomerium";
+     repo = "pomerium";
+     rev = "v${version}";
+-    hash = "sha256:097csr8f43cn0iq030ajvvpwnwcfmjxyyk6pcisdy937axlrzska";
++    hash = "sha256:1jb96jk5qmary4fi1z9zwmppdyskj0qb6qii8s8mwazjjxqj1z2s";
+   };
+ 
+-  vendorSha256 = "sha256:0n45xvwjiqyh41dsm4z1rnkgkycf5wfmacm804hqnd5rz7xk2shf";
++  vendorSha256 = "sha256:1daabi9qc9nx8bafn26iw6rv4vx2xpd0nnk06265aqaksx26db0s";
+   subPackages = [
+     "cmd/pomerium"
+     "cmd/pomerium-cli"
