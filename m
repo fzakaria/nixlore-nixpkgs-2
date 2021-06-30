@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minio: replace deprecated variables
-Date: Wed, 30 Jun 2021 06:10:27 +0000
-Message-ID: <123834.merged.1625033427@nixpkgs.nixlore.dev>
-In-Reply-To: <123834@nixpkgs.nixlore.dev>
-References: <123834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pytest-randomly: 3.6.0 -> 3.10.1
+Date: Wed, 30 Jun 2021 09:39:07 +0000
+Message-ID: <123573.c871250472@nixpkgs.nixlore.dev>
+In-Reply-To: <123573@nixpkgs.nixlore.dev>
+References: <123573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123834
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123573#issuecomment-871250472
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69f2fd97210f60d5a51d7d2abd9a6635e2f5836b.
+@ofborg build python3Packages.httplib2 python3Packages.fonttools python3Packages.mlrose
