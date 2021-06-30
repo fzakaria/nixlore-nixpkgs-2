@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build linux-headers on armv6l
-Date: Tue, 29 Jun 2021 14:40:08 +0000
-Message-ID: <107386.closed.1624977608@nixpkgs.nixlore.dev>
-In-Reply-To: <107386@nixpkgs.nixlore.dev>
-References: <107386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ydotool: init module
+Date: Wed, 30 Jun 2021 02:07:11 +0000
+Message-ID: <107210.c871042363@nixpkgs.nixlore.dev>
+In-Reply-To: <107210@nixpkgs.nixlore.dev>
+References: <107210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107386
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107210#issuecomment-871042363
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
