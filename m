@@ -1,16 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyyaml: 5.4.1 -> 5.4.1.1
-Date: Wed, 30 Jun 2021 17:53:36 +0000
-Message-ID: <128754.c871610926@nixpkgs.nixlore.dev>
-In-Reply-To: <128754@nixpkgs.nixlore.dev>
-References: <128754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiomusiccast: init at 0.8.0
+Date: Wed, 30 Jun 2021 17:53:47 +0000
+Message-ID: <128782.c871611008@nixpkgs.nixlore.dev>
+In-Reply-To: <128782@nixpkgs.nixlore.dev>
+References: <128782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128754#issuecomment-871610926
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128782#issuecomment-871611008
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed base so ofborg will produce a result. Will change back later.
-@ofborg build python2.pkgs.pyyaml python3.pkgs.pyyaml
+Result of `nixpkgs-review pr 128782` at 96d70d7b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.aiomusiccast
+- python39Packages.aiomusiccast
+
+--------
+
+Result of `nixpkgs-review pr 128782` at 96d70d7b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.aiomusiccast
+- python39Packages.aiomusiccast
