@@ -1,33 +1,74 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support point component
-Date: Wed, 30 Jun 2021 21:51:54 +0000
-Message-ID: <128821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pypoint: init at 2.1.0
+Date: Wed, 30 Jun 2021 21:51:55 +0000
+Message-ID: <128821.patch.e17572e3d1d5@nixpkgs.nixlore.dev>
+In-Reply-To: <128821@nixpkgs.nixlore.dev>
+References: <128821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128821/commits/e17572e3d1d524c72ba4ab1480e77dccd86fa679
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128821
-base-commit: 6bb13c3479cc0fcae80d9082f62e48ce52a1e920
+ .../python-modules/pypoint/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pypoint/default.nix
+
+diff --git a/pkgs/development/python-modules/pypoint/default.nix b/pkgs/development/python-modules/pypoint/default.nix
+new file mode 100644
+index 000000000000..be487199b38b
+--- /dev/null
++++ b/pkgs/development/python-modules/pypoint/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, authlib
++, httpx
++}:
++
++buildPythonPackage rec {
++  pname = "pypoint";
++  version = "2.1.0";
++
++  src = fetchFromGitHub {
++    owner = "fredrike";
++    repo = "pypoint";
++    rev = "v${version}";
++    sha256 = "13p68d2qxfj31lfjv94wzpigjfgjw03yjpl2h16zgxbka2k8zf3x";
++  };
++
++  propagatedBuildInputs = [
++    authlib
++    httpx
++  ];
++
++  # upstream has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "pypoint" ];
++
++  meta = with lib; {
++    description = "API for Minut Point";
++    homepage = "https://github.com/fredrike/pypoint";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 79b17a44d90e..d166332109a0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5349,6 +5349,8 @@ in {
+ 
+   pynx584 = callPackage ../development/python-modules/pynx584 { };
+ 
++  pypoint = callPackage ../development/python-modules/pypoint { };
++
+   pyrfxtrx = callPackage ../development/python-modules/pyrfxtrx { };
+ 
+   pyrogram = callPackage ../development/python-modules/pyrogram { };
