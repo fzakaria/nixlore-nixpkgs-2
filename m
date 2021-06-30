@@ -1,47 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tarpaulin: 0.17.0 -> 0.18.0
-Date: Wed, 30 Jun 2021 00:29:50 +0000
-Message-ID: <128701.patch.3acbd4de9fe6@nixpkgs.nixlore.dev>
-In-Reply-To: <128701@nixpkgs.nixlore.dev>
-References: <128701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kirc: init at 0.2.7
+Date: Wed, 30 Jun 2021 00:33:16 +0000
+Message-ID: <128702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128701/commits/3acbd4de9fe68f4a094e1ece25c593a4f1a2d997
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128702
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/cargo-tarpaulin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-index 66f2db280685..ebbfa619fed3 100644
---- a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-+++ b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tarpaulin";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "xd009642";
-     repo = "tarpaulin";
-     rev = version;
--    sha256 = "1z104cd3wg718x1d89znppx4h6f0c6icgmpcllyrd0d19lb71a2b";
-+    sha256 = "sha256-j5VLxtu8Xg1fwDYWYJXGFUkfpgauG/5NauSniSZ7G2w=";
-   };
- 
-   nativeBuildInputs = [
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   ];
-   buildInputs = [ openssl ];
- 
--  cargoSha256 = "1hpi9aifn3g19yqkb58lphyw8cbsqllhg5dzbqx15hcfvrb7ip4k";
-+  cargoSha256 = "sha256-1lFGczzcN4QPsIpEVQiSmNS7L+9rlSfxi+gopt2E7Ec=";
-   #checkFlags = [ "--test-threads" "1" ];
-   doCheck = false;
- 
+New package
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128702
+base-commit: 4ff1a6f91a003c50247990dfa2a335304ca0aabb
