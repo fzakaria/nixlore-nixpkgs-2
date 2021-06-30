@@ -1,15 +1,27 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: make tests pass by fixing a conntrack-tools dep and a missing dir
-Date: Wed, 30 Jun 2021 07:32:46 +0000
-Message-ID: <128546.c871166558@nixpkgs.nixlore.dev>
-In-Reply-To: <128546@nixpkgs.nixlore.dev>
-References: <128546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chia: unbreak
+Date: Wed, 30 Jun 2021 07:39:04 +0000
+Message-ID: <128498.rc661208980@nixpkgs.nixlore.dev>
+In-Reply-To: <128498.rc661037733@nixpkgs.nixlore.dev>
+References: <128498@nixpkgs.nixlore.dev> <128498.rc661037733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128546#issuecomment-871166558
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128498#discussion_r661208980
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could somebody with the right permissions add the `backport release-21.05` tag, please?
+> diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+> @@ -16,14 +16,14 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>      # Allow later websockets release, https://github.com/Chia-Network/chia-blockchain/pull/6304
+>      (fetchpatch {
+>        name = "later-websockets.patch";
+>        url = "https://github.com/Chia-Network/chia-blockchain/commit/a188f161bf15a30e8e2efc5eec824e53e2a98a5b.patch";
+>        sha256 = "1s5qjhd4kmi28z6ni7pc5n09czxvh8qnbwmnqsmms7cpw700g78s";
+>      })
+> +    # tweak version requirements to what's available in Nixpkgs
+> +    ./dependencies.patch
+
+That'd be just as fragile, wouldn't it?
