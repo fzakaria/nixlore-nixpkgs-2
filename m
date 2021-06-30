@@ -1,34 +1,44 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "Mrinal Purohit" <github@mrinalpurohit.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-cloud-sdk: 345.0.0 -> 347.0.0
-Date: Wed, 30 Jun 2021 03:14:57 +0000
-Message-ID: <128719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-cloud-sdk: 345.0.0 -> 347.0.0
+Date: Wed, 30 Jun 2021 03:14:58 +0000
+Message-ID: <128719.patch.766ab4876e12@nixpkgs.nixlore.dev>
+In-Reply-To: <128719@nixpkgs.nixlore.dev>
+References: <128719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128719/commits/766ab4876e1218dfee4c7745fead1276873fb43f
 X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128719
-base-commit: 0d8cbf704cace86734d93d2b49a821e05b1d8bde
+ pkgs/tools/admin/google-cloud-sdk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+index d5e8897af9b8..e0c0f061ecb9 100644
+--- a/pkgs/tools/admin/google-cloud-sdk/default.nix
++++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
+@@ -21,18 +21,18 @@ let
+   sources = name: system: {
+     x86_64-darwin = {
+       url = "${baseUrl}/${name}-darwin-x86_64.tar.gz";
+-      sha256 = "1p8iv2axb5i8xnzm58dmmahxfwplj4r115mz63cl5q0iyy12npbh";
++      sha256 = "0viiwimnk26jfi4ypkvclqqxw8anlmch10zscjw69d8x1pyqczcd";
+     };
+ 
+     x86_64-linux = {
+       url = "${baseUrl}/${name}-linux-x86_64.tar.gz";
+-      sha256 = "0zcf9zabdg2r7d9vafxn4wf0j09im5lhycylf91g734zzh6vc267";
++      sha256 = "11113l8pyhq6vbsh79m5anh6ljss94zhnp33ghds9rn1gxa83hnb";
+     };
+   }.${system};
+ 
+ in stdenv.mkDerivation rec {
+   pname = "google-cloud-sdk";
+-  version = "345.0.0";
++  version = "347.0.0";
+ 
+   src = fetchurl (sources "${pname}-${version}" stdenv.hostPlatform.system);
+ 
