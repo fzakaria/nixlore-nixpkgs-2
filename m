@@ -1,36 +1,27 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3: only enable LTO for 64bit builds
-Date: Wed, 30 Jun 2021 23:40:46 +0000
-Message-ID: <128832.patch.d57fe3547d5a@nixpkgs.nixlore.dev>
-In-Reply-To: <128832@nixpkgs.nixlore.dev>
-References: <128832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchNodeModules: init
+Date: Wed, 30 Jun 2021 23:45:34 +0000
+Message-ID: <128749.rc661879184@nixpkgs.nixlore.dev>
+In-Reply-To: <128749.rc661860579@nixpkgs.nixlore.dev>
+References: <128749@nixpkgs.nixlore.dev> <128749.rc661860579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128832/commits/d57fe3547d5a8d15af224309d005c420dcc0a1ff
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r661879184
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoid failures with 32bit builds:
-```
-cc1: error: LTO support has not been enabled in this configuration
-```
----
- pkgs/development/interpreters/python/cpython/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/fetchnodemodules/default.nix b/pkgs/build-support/fetchnodemodules/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +        # Produce a deterministic tarball
+> +        tar -czf $out --owner=0 --group=0 --numeric-owner --format=gnu \
+> +            --mtime="@$SOURCE_DATE_EPOCH" --sort=name \
+> +            node_modules
+> +    else
+> +        # Copy all modules into a directory
+> +        mkdir $out
+> +        cp -r node_modules $out
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 4ee67a452fea..842d132fd44c 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -42,7 +42,8 @@
- # enableNoSemanticInterposition is a subset of the enableOptimizations flag that doesn't harm reproducibility.
- , enableNoSemanticInterposition ? true
- # enableLTO is a subset of the enableOptimizations flag that doesn't harm reproducibility.
--, enableLTO ? true
-+# enabling LTO on 32bit arch causes downstream packages to fail when linking
-+, enableLTO ? stdenv.is64bit
- , reproducibleBuild ? true
- , pythonAttr ? "python${sourceVersion.major}${sourceVersion.minor}"
- }:
+Sure, it makes sense to follow the conventions since we are having a `bin` (if `exposeBin` is set) as well. Could you also test if you can reproduce the problem that I'm seeing with `exposeBin`?
