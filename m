@@ -1,36 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-cases: 3.6.1 -> 3.6.2
-Date: Wed, 30 Jun 2021 07:21:57 +0000
-Message-ID: <128743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-cases: 3.6.1 -> 3.6.2
+Date: Wed, 30 Jun 2021 07:21:58 +0000
+Message-ID: <128743.patch.3d6532039d24@nixpkgs.nixlore.dev>
+In-Reply-To: <128743@nixpkgs.nixlore.dev>
+References: <128743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128743/commits/3d6532039d2453156ca676fb30dd34a0aa179620
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.6.2
-
-Change log: https://smarie.github.io/python-pytest-cases/changelog.html#362-qualimetry
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128743
-base-commit: cd3ed54f6ea1c13d45c6772b4752ae6d2ff35997
+ pkgs/development/python-modules/pytest-cases/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-cases/default.nix b/pkgs/development/python-modules/pytest-cases/default.nix
+index 018ca0c46de9..9bee3808c5a7 100644
+--- a/pkgs/development/python-modules/pytest-cases/default.nix
++++ b/pkgs/development/python-modules/pytest-cases/default.nix
+@@ -10,12 +10,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-cases";
+-  version = "3.6.1";
++  version = "3.6.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2009845554d3169dca99a7397d9904e5dbb58726c7417e8c308dda86f8966311";
++    sha256 = "1hipm73s97dx37la57aif1x7myidirfslr1k6apvwyc2929y2lsk";
+   };
+ 
+   nativeBuildInputs = [
