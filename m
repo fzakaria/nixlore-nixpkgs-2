@@ -1,31 +1,29 @@
-From: "Max Hille" <mh@lambdasoup.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trezor-suite: remove sandbox startup
-Date: Wed, 30 Jun 2021 13:19:03 +0000
-Message-ID: <128770.patch.ca3af0a389d6@nixpkgs.nixlore.dev>
-In-Reply-To: <128770@nixpkgs.nixlore.dev>
-References: <128770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skidl: unstable-2020-09-15 -> 1.0.0
+Date: Wed, 30 Jun 2021 13:19:44 +0000
+Message-ID: <128658.c871398305@nixpkgs.nixlore.dev>
+In-Reply-To: <128658@nixpkgs.nixlore.dev>
+References: <128658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128770/commits/ca3af0a389d6e5fa92a54bae0345195735360836
-X-GitHub-Login: maxhille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128658#issuecomment-871398305
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/trezor-suite/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 128658` at 5b85a6b1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
-index bd9e26ae73ab..4bb5f1f7a6b4 100644
---- a/pkgs/applications/blockchains/trezor-suite/default.nix
-+++ b/pkgs/applications/blockchains/trezor-suite/default.nix
-@@ -46,7 +46,7 @@ appimageTools.wrapType2 rec {
-     install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/512x512/apps/${pname}.png
-     install -m 444 -D ${appimageContents}/resources/images/icons/512x512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
-     substituteInPlace $out/share/applications/${pname}.desktop \
--      --replace 'Exec=AppRun' 'Exec=${pname}'
-+      --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
- 
-     # symlink system binaries instead bundled ones
-     mkdir -p $out/share/${pname}/resources/bin/{bridge,tor}
+  2 packages built successfully:
+
+- python38Packages.skidl
+- python39Packages.skidl
+
+--------
+
+Result of `nixpkgs-review pr 128658` at 5b85a6b1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.skidl
+- python39Packages.skidl
