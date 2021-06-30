@@ -1,15 +1,21 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_latest: 5.12.12 -> 5.13
-Date: Wed, 30 Jun 2021 16:59:14 +0000
-Message-ID: <128785.c871575279@nixpkgs.nixlore.dev>
-In-Reply-To: <128785@nixpkgs.nixlore.dev>
-References: <128785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 2.1.0-rc7 -> 2.1.0-rc8
+Date: Wed, 30 Jun 2021 17:03:15 +0000
+Message-ID: <128793.r696418622@nixpkgs.nixlore.dev>
+In-Reply-To: <128793@nixpkgs.nixlore.dev>
+References: <128793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128785#issuecomment-871575279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128793#pullrequestreview-696418622
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, was going to to use the _latest bump to also mark related modules as failing.
+Approved.
+
+LGTM
+
+tests passed
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
