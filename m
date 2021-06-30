@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "maxhille" <maxhille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.drumstick: 2.2.1 -> 2.3.0
-Date: Wed, 30 Jun 2021 13:13:01 +0000
-Message-ID: <128769.patch.6f03c528c8c5@nixpkgs.nixlore.dev>
-In-Reply-To: <128769@nixpkgs.nixlore.dev>
-References: <128769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trezor-suite: remove sandbox startup
+Date: Wed, 30 Jun 2021 13:19:02 +0000
+Message-ID: <128770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128769/commits/6f03c528c8c5648556430f442923220e258ccf4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128770
+X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/drumstick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
-index ba3768227f32..b65886a8854a 100644
---- a/pkgs/development/libraries/drumstick/default.nix
-+++ b/pkgs/development/libraries/drumstick/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drumstick";
--  version = "2.2.1";
-+  version = "2.3.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/drumstick/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-UxXUEkO5qXPIjw99BdkAspikR9Nlu32clf28cTyf+W4=";
-+    sha256 = "sha256-Eyq5r3UEk56x/9NQDYnkSEvCWR6MWt4KLyqH5KyeCoo=";
-   };
- 
-   patches = [
+Trezor Suite would not start for me anymore from the `.desktop` file. Removing the sandbox parameter works for me.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128770
+base-commit: 5165af0033eb17bc9668f21215833aa1eb203f01
