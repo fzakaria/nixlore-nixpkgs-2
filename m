@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.construct: 2.10.63 -> 2.10.67
-Date: Tue, 29 Jun 2021 20:34:17 +0000
-Message-ID: <124016.closed.1624998857@nixpkgs.nixlore.dev>
-In-Reply-To: <124016@nixpkgs.nixlore.dev>
-References: <124016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iwd: add settings option
+Date: Wed, 30 Jun 2021 04:15:33 +0000
+Message-ID: <123747.closed.1625026533@nixpkgs.nixlore.dev>
+In-Reply-To: <123747@nixpkgs.nixlore.dev>
+References: <123747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124016
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123747
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
