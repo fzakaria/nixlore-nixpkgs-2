@@ -1,21 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.guppy3: 3.1.0 -> 3.1.1
-Date: Wed, 30 Jun 2021 11:01:48 +0000
-Message-ID: <128740.c871304306@nixpkgs.nixlore.dev>
-In-Reply-To: <128740@nixpkgs.nixlore.dev>
-References: <128740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-install: build system using local nix store first
+Date: Wed, 30 Jun 2021 11:01:59 +0000
+Message-ID: <128698.rc661353415@nixpkgs.nixlore.dev>
+In-Reply-To: <128698.patch.ac6b3596f427@nixpkgs.nixlore.dev>
+References: <128698@nixpkgs.nixlore.dev> <128698.patch.ac6b3596f427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128740#issuecomment-871304306
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128698#discussion_r661353415
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128740` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -147,6 +147,14 @@ if [[ -z $system ]]; then
+>      outLink="$tmpdir/system"
+>      if [[ -z $flake ]]; then
+>          echo "building the configuration in $NIXOS_CONFIG..."
+> +
+> +        # We build the flake twice to populate the local nix store with
 
-  3 packages built:
-
-- home-assistant
-- python38Packages.guppy3
-- python39Packages.guppy3
+Note that this is the *non-flake* code path.
