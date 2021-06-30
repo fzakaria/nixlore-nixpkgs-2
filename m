@@ -1,38 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.extractcode-libarchive: 21.4.4 -> 21.5.31
-Date: Wed, 30 Jun 2021 07:16:50 +0000
-Message-ID: <128741.patch.e55754884603@nixpkgs.nixlore.dev>
-In-Reply-To: <128741@nixpkgs.nixlore.dev>
-References: <128741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] firefox, firefox-bin: 89.0.1 -> 89.0.2
+Date: Wed, 30 Jun 2021 07:17:46 +0000
+Message-ID: <128647.r695774992@nixpkgs.nixlore.dev>
+In-Reply-To: <128647@nixpkgs.nixlore.dev>
+References: <128647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128741/commits/e55754884603cf0ceefba3c5282f078472c0a692
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128647#pullrequestreview-695774992
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/extractcode/libarchive.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/extractcode/libarchive.nix b/pkgs/development/python-modules/extractcode/libarchive.nix
-index 8e89c3d6a8e3..2cff60f3d811 100644
---- a/pkgs/development/python-modules/extractcode/libarchive.nix
-+++ b/pkgs/development/python-modules/extractcode/libarchive.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "extractcode-libarchive";
--  version = "21.4.4";
-+  version = "21.5.31";
- 
-   src = fetchFromGitHub {
-     owner = "nexB";
-     repo = "scancode-plugins";
-     rev = "v${version}";
--    sha256 = "xnUGDMS34iMVMGo/nZwRarGzzbj3X4Rt+YHvvKpmy6A=";
-+    sha256 = "02qinla281fc6pmg5xzsrmqnf9js76f2qcbf98zq7m2dkn70as4w";
-   };
- 
-   sourceRoot = "source/builtins/extractcode_libarchive-linux";
+LGTM
+
+Result of nixpkgs-review pr 128647 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
+
+- adoptopenjdk-icedtea-web
+- dropbox
+- dropbox-cli
+- firefox-bin-unwrapped
+- xulrunner (firefox-unwrapped)
+- mate.caja-dropbox
+- slimerjs
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
