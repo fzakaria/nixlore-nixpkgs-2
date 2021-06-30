@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/periodic-merge-*: Tiny improvements
-Date: Wed, 30 Jun 2021 23:02:54 +0000
-Message-ID: <128828.merged.1625094174@nixpkgs.nixlore.dev>
-In-Reply-To: <128828@nixpkgs.nixlore.dev>
-References: <128828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: hardcode ppdc path to fix #44230 and add -n to gzip to improve reproducibility
+Date: Wed, 30 Jun 2021 23:03:20 +0000
+Message-ID: <128812.rc661864787@nixpkgs.nixlore.dev>
+In-Reply-To: <128812.patch.1422563f5468@nixpkgs.nixlore.dev>
+References: <128812@nixpkgs.nixlore.dev> <128812.patch.1422563f5468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128828
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128812#discussion_r661864787
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19405a60e4ef0eaef10756897b8f895f8f3499af.
+> diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
+> @@ -102,6 +102,11 @@ python3Packages.buildPythonApplication {
+>    ];
+>  
+>    prePatch = ''
+> +    # issue 44230
+
+Please link the full issue.
