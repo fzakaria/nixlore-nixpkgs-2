@@ -1,47 +1,17 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpufetch: 0.94 -> 0.98
-Date: Wed, 30 Jun 2021 10:54:54 +0000
-Message-ID: <128764.patch.6e17ea907c03@nixpkgs.nixlore.dev>
-In-Reply-To: <128764@nixpkgs.nixlore.dev>
-References: <128764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-install: build system using local nix store first
+Date: Wed, 30 Jun 2021 10:55:48 +0000
+Message-ID: <128698.c871300599@nixpkgs.nixlore.dev>
+In-Reply-To: <128698@nixpkgs.nixlore.dev>
+References: <128698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128764/commits/6e17ea907c03221b62d671e8e428b5cfe72c58d2
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128698#issuecomment-871300599
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cpufetch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Well, this solution seems strictly speaking worse, because it turns a potential failure due to a bug (not sure what's going on in #126141) into a guaranteed OOM if the configuration doesn't fit into RAM. Seems better to fix the bug than work around it.
 
-diff --git a/pkgs/tools/misc/cpufetch/default.nix b/pkgs/tools/misc/cpufetch/default.nix
-index 37a6dfdc9dd5..4473738ac76c 100644
---- a/pkgs/tools/misc/cpufetch/default.nix
-+++ b/pkgs/tools/misc/cpufetch/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpufetch";
--  version = "0.94";
-+  version = "0.98";
- 
-   src = fetchFromGitHub {
-     owner  = "Dr-Noob";
-     repo   = "cpufetch";
-     rev    = "v${version}";
--    sha256 = "1gncgkhqd8bnz254qa30yyl10qm28dwx6aif0dwrj38z5ql40ck9";
-+    sha256 = "060hmkwmb5ybcrj9jfx9681zk92489kq71nl6nacn8nfqrcn3qdb";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     mkdir $out
-     install -Dm755 cpufetch   $out/bin/cpufetch
-     install -Dm644 LICENSE    $out/share/licenses/cpufetch/LICENSE
--    installManPage cpufetch.8
-+    installManPage cpufetch.1
- 
-     runHook postInstall
-   '';
+It also makes the installation slower, because it builds the configuration in one store and then needs to copy it over.
