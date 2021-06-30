@@ -1,35 +1,40 @@
-From: "superwhiskers" <superwhiskers@users.noreply.github.com>
+From: "superwhiskers" <whiskerdev@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencolorio: combine `dev` and `out` outputs of expat when building
-Date: Wed, 30 Jun 2021 19:44:13 +0000
-Message-ID: <128808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencolorio: combine `dev` and `out` outputs of expat when building
+Date: Wed, 30 Jun 2021 19:44:14 +0000
+Message-ID: <128808.patch.7d82e18159f0@nixpkgs.nixlore.dev>
+In-Reply-To: <128808@nixpkgs.nixlore.dev>
+References: <128808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128808/commits/7d82e18159f0e3d3655cda8f2c162a0d33d6c0fb
 X-GitHub-Login: superwhiskers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#127522 broke the opencolorio build on some systems. this fixes the error emitted by cmake about libexpat lacking shared libraries
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128808
-base-commit: 42f7a84275457d3a2c794cdb96b1db626f29fe10
+ pkgs/development/libraries/opencolorio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
+index 522c8cfa4a13..b93e517def66 100644
+--- a/pkgs/development/libraries/opencolorio/default.nix
++++ b/pkgs/development/libraries/opencolorio/default.nix
+@@ -1,5 +1,5 @@
+ {
+-  stdenv, lib, fetchFromGitHub,
++  stdenv, lib, fetchFromGitHub, symlinkJoin,
+   cmake, expat, libyamlcpp, ilmbase, pystring, # Base dependencies
+ 
+   glew, freeglut, # Only required on Linux
+@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
+     sha256 = "194j9jp5c8ws0fryiz936wyinphnpzwpqnzvw9ryx6rbiwrba487";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ expat libyamlcpp ilmbase pystring ]
++  nativeBuildInputs = [ cmake (symlinkJoin { name = "expat"; paths = [ expat.out expat.dev ]; }) ];
++  buildInputs = [ expat.out libyamlcpp ilmbase pystring ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [ glew freeglut ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ Carbon GLUT Cocoa ]
+     ++ lib.optionals pythonBindings [ python3Packages.python python3Packages.pybind11 ]
