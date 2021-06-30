@@ -1,31 +1,27 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] aws-client-vpn: init at 1.0.0
-Date: Tue, 29 Jun 2021 23:56:07 +0000
-Message-ID: <128262.rc661038128@nixpkgs.nixlore.dev>
-In-Reply-To: <128262.rc661009487@nixpkgs.nixlore.dev>
-References: <128262@nixpkgs.nixlore.dev> <128262.rc661009487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flat-remix-gnome: init at 20210623
+Date: Wed, 30 Jun 2021 00:01:54 +0000
+Message-ID: <128278.rc661040054@nixpkgs.nixlore.dev>
+In-Reply-To: <128278.rc660811127@nixpkgs.nixlore.dev>
+References: <128278@nixpkgs.nixlore.dev> <128278.rc660811127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#discussion_r661038128
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128278#discussion_r661040054
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/aws-client-vpn/default.nix b/pkgs/applications/networking/aws-client-vpn/default.nix
-> @@ -62,17 +63,19 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/data/themes/flat-remix-gnome/default.nix b/pkgs/data/themes/flat-remix-gnome/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
->            --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
-> -          --set NIX_REDIRECTS /opt/awsvpnclient=$out/awsvpnclient \
-> +          --set NIX_REDIRECTS /opt/awsvpnclient=$out/lib/awsvpnclient \
->            "''${gappsWrapperArgs[@]}"
->        done
->      '';
-> 
-> +  dontStrip = true;
+> +  };
+> +
+> +  nativeBuildInputs = [ glib ];
+> +  makeFlags = [ "PREFIX=$(out)" ];
+> +  preInstall = ''
+> +    # https://github.com/daniruiz/flat-remix-gnome/blob/20210623/Makefile#L50
+> +    mkdir -p $out/share/gnome-shell/
+> +    touch $out/share/gnome-shell/gnome-shell-theme.gresource
 
-Without this I get
-```
-Failed to create CoreCLR, HRESULT: 0x80004005
-```
-when trying to run the binary (I found this workaround mentioned [here](https://github.com/actions/runner/issues/918#issuecomment-774140470)). Admittedly I don't really understand the issue or why this fixes it; would be good to know if there's a better solution.
+Explanation comment added : )
