@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaec: 1.0.4 -> 1.0.5
-Date: Wed, 30 Jun 2021 06:44:46 +0000
-Message-ID: <127433.r695749604@nixpkgs.nixlore.dev>
-In-Reply-To: <127433@nixpkgs.nixlore.dev>
-References: <127433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/netdata: Disable PrivateTmp setting for Netdata service
+Date: Wed, 30 Jun 2021 13:24:06 +0000
+Message-ID: <127382.c871401661@nixpkgs.nixlore.dev>
+In-Reply-To: <127382@nixpkgs.nixlore.dev>
+References: <127382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127433#pullrequestreview-695749604
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127382#issuecomment-871401661
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Right, how would you like me to proceed? Should I force-push your suggested changes, revert mine and then apply yours, or create an entirely new PR?
 
-LGTM
-
-Result of nixpkgs-review pr 127433 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- libaec
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Just force-push the patch here.
