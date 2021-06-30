@@ -1,36 +1,20 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.37.0 -> 1.37.1
-Date: Wed, 30 Jun 2021 14:14:56 +0000
-Message-ID: <128777.patch.9d694395a863@nixpkgs.nixlore.dev>
-In-Reply-To: <128777@nixpkgs.nixlore.dev>
-References: <128777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seafile-shared: 8.0.1 -> 8.0.3, seafile-client: 8.0.1 -> 8.0.3
+Date: Wed, 30 Jun 2021 14:16:05 +0000
+Message-ID: <128776.c871444598@nixpkgs.nixlore.dev>
+In-Reply-To: <128776@nixpkgs.nixlore.dev>
+References: <128776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128777/commits/9d694395a863e4b4a0441f792dbb320aa3c53fe4
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128776#issuecomment-871444598
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 128776` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 1e87bb436e3e..7940b560b5a7 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -12,11 +12,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.37.0";
-+  version = "1.37.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-BWGbfDBB1jX0PJSR8WCZE3FE1pDs0fRg8/fML3FsJHA=";
-+    sha256 = "sha256-KxDHJrKm/QUZtOzI6MEpIUb4hTtxtIPLFuD1as3j4EA=";
-   };
- 
-   patches = [
+  2 packages built:
+
+- seafile-client
+- seafile-shared
