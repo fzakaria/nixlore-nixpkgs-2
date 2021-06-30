@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.05] volk: 2.4.1 -> 2.5.0
-Date: Wed, 30 Jun 2021 18:33:11 +0000
-Message-ID: <128616.c871636068@nixpkgs.nixlore.dev>
-In-Reply-To: <128616@nixpkgs.nixlore.dev>
-References: <128616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 2.1.0-rc7 -> 2.1.0-rc8
+Date: Wed, 30 Jun 2021 18:35:14 +0000
+Message-ID: <128793.r696498451@nixpkgs.nixlore.dev>
+In-Reply-To: <128793@nixpkgs.nixlore.dev>
+References: <128793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128616#issuecomment-871636068
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128793#pullrequestreview-696498451
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we can realistically make the claim (that it doesn't cause user regressions) about a release that changes at least one function name, adds extra `#IFDEF` checks that could prevent compilation of code that previously built, changes the algorithm some functions use... this is not my idea of "stability".
+Approved.
+
+Reviewed-by: hmenke <hmenke@users.noreply.github.com>
