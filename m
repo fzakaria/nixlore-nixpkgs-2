@@ -1,67 +1,34 @@
-From: "htower" <htower@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zabbix.agent2: Collecting custom metrics with using 'UserParameter' does not work
-Date: Wed, 30 Jun 2021 05:41:14 +0000
-Message-ID: <128734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] r-modules: fix R packages
+Date: Wed, 30 Jun 2021 05:43:42 +0000
+Message-ID: <128735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128734
-X-GitHub-Login: htower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128735
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Collecting custom metrics with using `UserParameter` does not work for zabbix.agent2.
+###### Motivation for this change
+Some R packages were not building and installing.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add some custom `UserParameter` to agent's config:
-```
-services.zabbixAgent = {
-  enable = true;
-  server = "example.com";
-  package = pkgs.zabbix.agent2;
-  openFirewall = true;
-  settings = {
-    UserParameter = "test,uname"; 
-  };
-}
-```
-3. In the Zabbix web interface, add the corresponding data item (or dicovery rule) to the template used by our node.
-3. Try to execute it (in the Zabbix web interface): "Test" button -> "Get value and test" button.
-4. We get an error (in the Zabbix web interface): `Cannot execute command: exec: "sh": executable file not found in $PATH`.
+###### Things done
 
-**Expected behavior**
-Normal execution of commands specified with `UserParameter`.
-
-**Additional context**
-`UserParameter` values are processed here:
-https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/src/go/internal/agent/plugin_userparameter.go#117
-
-And the actual command call is performed here:
-https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/src/go/pkg/zbxcmd/zbxcmd_nix.go#36
-
-**Notify maintainers**
-@aanderse
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.45, NixOS, 21.05.1240.71326cd12dd (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.05.1240.71326cd12dd"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-<!--
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
--->
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128734
+GitHub: https://github.com/NixOS/nixpkgs/pull/128735
+base-commit: c7743fe58faca4819bf459b383b2c31b195acd24
