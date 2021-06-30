@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/netdata: Disable PrivateTmp setting for Netdata service
-Date: Wed, 30 Jun 2021 13:24:06 +0000
-Message-ID: <127382.c871401661@nixpkgs.nixlore.dev>
-In-Reply-To: <127382@nixpkgs.nixlore.dev>
-References: <127382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blender: Switch to OpenColorIO 2.x
+Date: Wed, 30 Jun 2021 19:19:29 +0000
+Message-ID: <127522.c871664394@nixpkgs.nixlore.dev>
+In-Reply-To: <127522@nixpkgs.nixlore.dev>
+References: <127522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127382#issuecomment-871401661
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522#issuecomment-871664394
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right, how would you like me to proceed? Should I force-push your suggested changes, revert mine and then apply yours, or create an entirely new PR?
+I can confirm that it doesn't build, and it breaks Blender for me. @rytone could you please have a look?
 
-Just force-push the patch here.
+EDIT: I'm on NixOS, btw, not Darwin, which seems to build fine according to @veprbl's nixpkgs-review.
