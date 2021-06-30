@@ -1,19 +1,52 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.async-dns: 1.1.9 -> 1.1.10
-Date: Wed, 30 Jun 2021 22:20:42 +0000
-Message-ID: <128739.r696664874@nixpkgs.nixlore.dev>
-In-Reply-To: <128739@nixpkgs.nixlore.dev>
-References: <128739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: hardcode ppdc path to fix #44230 and add -n to gzip to improve reproducibility
+Date: Wed, 30 Jun 2021 22:21:05 +0000
+Message-ID: <128812.c871764889@nixpkgs.nixlore.dev>
+In-Reply-To: <128812@nixpkgs.nixlore.dev>
+References: <128812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128739#pullrequestreview-696664874
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128812#issuecomment-871764889
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 128812` at 0e087952 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nixpkgs-review` happy, nixos x86_64, LGTM
+  2 packages built successfully:
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+- hplip
+- hplipWithPlugin
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `coreutils`.
+Near pkgs/misc/drivers/hplip/default.nix:6:9:
+```
+  |
+6 | , bash, coreutils, util-linux
+  |         ^
+```
+--------
+
+Result of `nixpkgs-review pr 128812` at 9e3424ae run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- hplip
+- hplipWithPlugin
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `coreutils`.
+Near pkgs/misc/drivers/hplip/default.nix:6:9:
+```
+  |
+6 | , bash, coreutils, util-linux
+  |         ^
+```
