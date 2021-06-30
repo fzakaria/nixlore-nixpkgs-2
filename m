@@ -1,73 +1,38 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxp: 1.7.2 -> 1.9.2
-Date: Wed, 30 Jun 2021 03:42:11 +0000
-Message-ID: <128721.patch.cf6c60b404d2@nixpkgs.nixlore.dev>
-In-Reply-To: <128721@nixpkgs.nixlore.dev>
-References: <128721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] weidu: init at 247
+Date: Wed, 30 Jun 2021 03:59:33 +0000
+Message-ID: <128722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128721/commits/cf6c60b404d2e7d95be822a3ff9cb669d8225cac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128722
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tmuxp/default.nix | 32 ++++++++++++++-----------------
- 1 file changed, 14 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/tools/misc/tmuxp/default.nix b/pkgs/tools/misc/tmuxp/default.nix
-index 9e97f0d892bf..5820cbbba2c0 100644
---- a/pkgs/tools/misc/tmuxp/default.nix
-+++ b/pkgs/tools/misc/tmuxp/default.nix
-@@ -1,36 +1,32 @@
--{ lib, python }:
-+{ lib, python3Packages }:
- 
--with python.pkgs;
-+let
-+  pypkgs = python3Packages;
- 
--buildPythonApplication rec {
-+in
-+pypkgs.buildPythonApplication rec {
-   pname = "tmuxp";
--  version = "1.7.2";
-+  version = "1.9.2";
- 
--  src = fetchPypi {
-+  src = pypkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "14296b62db260420d4600dcd805408ea908b3a78d4ea0a6a403d092fdbf6d075";
-+    sha256 = "sha256-3RlTbIq7UGvEESMvncq97bhjJw8O4m+0aFVZgBQOwkM=";
-   };
- 
--  postPatch = ''
--    sed -i 's/==.*$//' requirements/base.txt requirements/test.txt
--  '';
--
--  checkInputs = [
--    pytest
--    pytest-rerunfailures
--  ];
--
-   # No tests in archive
-   doCheck = false;
- 
--  propagatedBuildInputs = [
--    click colorama kaptan libtmux
-+  propagatedBuildInputs = with pypkgs; [
-+    click
-+    colorama
-+    kaptan
-+    libtmux
-   ];
- 
-   meta = with lib; {
-     description = "Manage tmux workspaces from JSON and YAML";
-     homepage = "https://tmuxp.git-pull.com/";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ peterhoeg ];
-   };
- }
+###### Motivation for this change
+
+WeiDU is the main modding tool for Infinity Engine based games.
+
+Also includes elkhound.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128722
+base-commit: 59ef8087a3d95bf6c69767c126bbc0b7ced89e32
