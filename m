@@ -1,21 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.parsedatetime: skip impure tests
-Date: Wed, 30 Jun 2021 15:06:37 +0000
-Message-ID: <128781.c871485848@nixpkgs.nixlore.dev>
-In-Reply-To: <128781@nixpkgs.nixlore.dev>
-References: <128781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest: 5.12.12 -> 5.13
+Date: Wed, 30 Jun 2021 15:14:27 +0000
+Message-ID: <128785.r696296714@nixpkgs.nixlore.dev>
+In-Reply-To: <128785@nixpkgs.nixlore.dev>
+References: <128785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128781#issuecomment-871485848
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128785#pullrequestreview-696296714
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Can you switch to `pytestCheckHook` and disable just the impure tests using `disabledTests`?
-> > Also, `pythonImportsCheck` would be nice.
-> > The commit message should be something like `pythonPackages.parsedatetime: skip impure tests`.
-> 
-> Sure thing. Thanks for the quick review. Can you refer me to the documentation for pytestCheckHook, disabledTests, and pythonImportsCheck?
+Approved.
 
-https://nixos.org/manual/nixpkgs/unstable/#python has a section of both `pytestCheckHook` and `pythonImportsCheck`.
+I was not sure as now we have testing and latest pointing to the same kernel 😉 I haven't found any instructions/policies on how/when to update.
+Thanks for the heads up!
+
+Reviewed-by: ymatsiuk <ymatsiuk@users.noreply.github.com>
