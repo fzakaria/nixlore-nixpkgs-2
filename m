@@ -1,15 +1,15 @@
 From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: minio: access key is not properly set
+Subject: Re: [PATCH 0/1] nixos/minio: replace deprecated variables
 Date: Wed, 30 Jun 2021 06:10:27 +0000
-Message-ID: <123759.closed.1625033427@nixpkgs.nixlore.dev>
-In-Reply-To: <123759@nixpkgs.nixlore.dev>
-References: <123759@nixpkgs.nixlore.dev>
+Message-ID: <123834.merged.1625033427@nixpkgs.nixlore.dev>
+In-Reply-To: <123834@nixpkgs.nixlore.dev>
+References: <123834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123834
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 69f2fd97210f60d5a51d7d2abd9a6635e2f5836b.
