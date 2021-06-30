@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpufetch: 0.94 -> 0.98
-Date: Wed, 30 Jun 2021 22:42:27 +0000
-Message-ID: <128764.merged.1625092947@nixpkgs.nixlore.dev>
-In-Reply-To: <128764@nixpkgs.nixlore.dev>
-References: <128764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] trvial-builders.nix: nixpkgs-fmt
+Date: Wed, 30 Jun 2021 22:43:32 +0000
+Message-ID: <128730.c871773740@nixpkgs.nixlore.dev>
+In-Reply-To: <128730@nixpkgs.nixlore.dev>
+References: <128730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128764
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128730#issuecomment-871773740
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as debdcc96679058bc68232ef4c7ad49d77b6b9bc4.
+https://github.com/NixOS/nixpkgs/pull/128467 may conflict with this PR and should take priority. Maybe try again when staging-next has been merged. At that time, also fix the typo in the commit message and PR title.
