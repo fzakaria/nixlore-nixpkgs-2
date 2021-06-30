@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-confinement: use /var/empty as chroot mountpoint
-Date: Wed, 30 Jun 2021 02:07:13 +0000
-Message-ID: <108028.c871042373@nixpkgs.nixlore.dev>
-In-Reply-To: <108028@nixpkgs.nixlore.dev>
-References: <108028@nixpkgs.nixlore.dev>
+Subject: Re: update firmware partition with generic-extlinux-compatible
+Date: Wed, 30 Jun 2021 02:07:28 +0000
+Message-ID: <108048.c871042459@nixpkgs.nixlore.dev>
+In-Reply-To: <108048@nixpkgs.nixlore.dev>
+References: <108048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108028#issuecomment-871042373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108048#issuecomment-871042459
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
