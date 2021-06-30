@@ -1,30 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test point component
-Date: Wed, 30 Jun 2021 21:51:57 +0000
-Message-ID: <128821.patch.fa89d0d8be3b@nixpkgs.nixlore.dev>
-In-Reply-To: <128821@nixpkgs.nixlore.dev>
-References: <128821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ploticus: Use gd from Nixpkgs instead of the vendored one
+Date: Wed, 30 Jun 2021 21:54:29 +0000
+Message-ID: <128718.r696650018@nixpkgs.nixlore.dev>
+In-Reply-To: <128718@nixpkgs.nixlore.dev>
+References: <128718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128821/commits/fa89d0d8be3b6737adeb2f054c695516f30d5c1f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128718#pullrequestreview-696650018
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 4b23b4a2bc42..3f15056391bf 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -606,6 +606,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "plant"
-     "plex"
-     "plugwise"
-+    "point"
-     "poolsense"
-     "profiler"
-     "prometheus"
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
