@@ -1,33 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arping: 2.21 -> 2.22
-Date: Wed, 30 Jun 2021 08:33:24 +0000
-Message-ID: <128752.r695845623@nixpkgs.nixlore.dev>
-In-Reply-To: <128752@nixpkgs.nixlore.dev>
-References: <128752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyyaml: 5.4.1 -> 5.4.1.1
+Date: Wed, 30 Jun 2021 08:37:49 +0000
+Message-ID: <128754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128752#pullrequestreview-695845623
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128754
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+There are actually no changes for us, but it shouldn't show as outdated on Repology.
 
-- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/128752#issuecomment-871204076)
-- [ ] all depending packages build
-- [x] tested on x86_64
+###### Things done
 
-```bash
-...ew/pr-128752]$ sudo ./results/arping/bin/arping -c 1 192.168.1.1
-ARPING 192.168.1.1
-60 bytes from b4:11:1d:3b:f5:21 (192.168.1.1): index=0 time=454.196 usec
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
---- 192.168.1.1 statistics ---
-1 packets transmitted, 1 packets received,   0% unanswered (0 extra)
-rtt min/avg/max/std-dev = 0.454/0.454/0.454/0.000 ms
-```
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128754
+base-commit: 6d5723178d062e0fae5bc56f1421946e09661e7f
