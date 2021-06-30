@@ -1,26 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flat-remix-gnome: init at 20210623
-Date: Wed, 30 Jun 2021 02:53:35 +0000
-Message-ID: <128278.r695652678@nixpkgs.nixlore.dev>
-In-Reply-To: <128278@nixpkgs.nixlore.dev>
-References: <128278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxp: 1.7.2 -> 1.9.2
+Date: Wed, 30 Jun 2021 03:46:18 +0000
+Message-ID: <128525.c871073568@nixpkgs.nixlore.dev>
+In-Reply-To: <128525@nixpkgs.nixlore.dev>
+References: <128525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128278#pullrequestreview-695652678
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128525#issuecomment-871073568
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Do you mind adding yourself as a maintainer?
 
-diff LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/128278
-
-1 package built:
-flat-remix-gnome
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Honestly I barely use the package myself and have no interest in maintaining it, sorry.
