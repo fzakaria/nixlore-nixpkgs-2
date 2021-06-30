@@ -1,38 +1,24 @@
-From: "Eric Bailey" <e.bailey@sportradar.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helm-secrets: 3.7.0 -> 3.8.1
-Date: Wed, 30 Jun 2021 18:37:41 +0000
-Message-ID: <128805.patch.d09e4efd1caf@nixpkgs.nixlore.dev>
-In-Reply-To: <128805@nixpkgs.nixlore.dev>
-References: <128805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.backports-entry-points-selectable: 1.0.4 -> 1.1.0
+Date: Wed, 30 Jun 2021 18:42:52 +0000
+Message-ID: <128762.c871642070@nixpkgs.nixlore.dev>
+In-Reply-To: <128762@nixpkgs.nixlore.dev>
+References: <128762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128805/commits/d09e4efd1cafb462c833a6130bb875703015a7d0
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128762#issuecomment-871642070
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/helm/plugins/helm-secrets.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+That works for me, too. I was meaning to wait with the update after merging the pytest-randomly update so it couldn’t break anything, but I would be even happier if I don’t need to maintain it anymore :)
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-index 4d7e170c2018..ec3f21c69d15 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "helm-secrets";
--  version = "3.7.0";
-+  version = "3.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "jkroepke";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-AM+TLeSrXjn10DiQzXSqSwTqsc7CjTdnf6TWetden7g=";
-+    hash = "sha256-UZu3jChEK59UrtUR2ze68Kkc6MkHRtTsfTOS/B96sLM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+> On 30. Jun 2021, at 20:05, Jonathan Ringer ***@***.***> wrote:
+> 
+> ﻿
+> actually, this is only used in pytest-randomly and it's getting removed in #123573. could we also just remove the package as a whole in #123573?
+> 
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub, or unsubscribe.
