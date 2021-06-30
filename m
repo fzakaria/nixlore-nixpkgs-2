@@ -1,39 +1,54 @@
 From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] seafile-shared: 8.0.1 -> 8.0.3
-Date: Wed, 30 Jun 2021 14:14:23 +0000
-Message-ID: <128776.patch.7644ef6f57d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] seafile-client: 8.0.1 -> 8.0.3
+Date: Wed, 30 Jun 2021 14:14:24 +0000
+Message-ID: <128776.patch.004d1683b883@nixpkgs.nixlore.dev>
 In-Reply-To: <128776@nixpkgs.nixlore.dev>
 References: <128776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128776/commits/7644ef6f57d005a47da37b8eb73df72f3f3b1256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128776/commits/004d1683b883b126b0a604eb769757f41f098764
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/seafile-shared/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/seafile-client/default.nix       | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
-index 15a129246e18..a94964d888d5 100644
---- a/pkgs/misc/seafile-shared/default.nix
-+++ b/pkgs/misc/seafile-shared/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
+index 6b73f03531d0..f17d1fa3ae7e 100644
+--- a/pkgs/applications/networking/seafile-client/default.nix
++++ b/pkgs/applications/networking/seafile-client/default.nix
+@@ -1,27 +1,18 @@
+-{ mkDerivation, lib, fetchFromGitHub, fetchpatch, pkg-config, cmake, qtbase, qttools
++{ mkDerivation, lib, fetchFromGitHub, pkg-config, cmake, qtbase, qttools
+ , seafile-shared, jansson, libsearpc
+ , withShibboleth ? true, qtwebengine }:
  
- stdenv.mkDerivation rec {
-   pname = "seafile-shared";
+ mkDerivation rec {
+   pname = "seafile-client";
 -  version = "8.0.1";
 +  version = "8.0.3";
  
    src = fetchFromGitHub {
      owner = "haiwen";
-     repo = "seafile";
--    rev = "d34499a2aafa024623a4210fe7f663cef13fe9a6";
--    sha256 = "VKoGr3CTDFg3Q0X+MTlwa4BbfLB+28FeTyTJRCq37RA=";
+     repo = "seafile-client";
+-    rev = "b4b944921c7efef13a93d693c45c997943899dec";
+-    sha256 = "2vV+6ZXjVg81JVLfWeD0UK+RdmpBxBU2Ozx790WFSyw=";
 +    rev = "v${version}";
-+    sha256 = "F6kLPWZb7FttyAP7pNEn+aRcAjvZlMNXrmuHMYa0Xig=";
++    sha256 = "lhdKbR19ScNeezICf7vwZaeJikPjwbqrz42bo4lhxJs=";
    };
  
-   nativeBuildInputs = [
+-  patches = [
+-    # Fix compilation failure with "error: template with C linkage", fixes #122505
+-    (fetchpatch {
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix_build_with_glib2.diff?h=seafile-client&id=7be253aaa2bdb6771721f45aa08bc875c8001c5a";
+-      name = "fix_build_with_glib2.diff";
+-      sha256 = "0hl7rcqfr8k62c1pr133bp3j63b905izaaggmgvr1af4jibal05v";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkg-config cmake ];
+   buildInputs = [ qtbase qttools seafile-shared jansson libsearpc ]
+     ++ lib.optional withShibboleth qtwebengine;
