@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyfronius: init at 0.5.2
-Date: Wed, 30 Jun 2021 06:46:26 +0000
-Message-ID: <128552.rc661175978@nixpkgs.nixlore.dev>
-In-Reply-To: <128552.rc660154274@nixpkgs.nixlore.dev>
-References: <128552@nixpkgs.nixlore.dev> <128552.rc660154274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: make tests pass by fixing a conntrack-tools dep and a missing dir
+Date: Wed, 30 Jun 2021 07:32:46 +0000
+Message-ID: <128546.c871166558@nixpkgs.nixlore.dev>
+In-Reply-To: <128546@nixpkgs.nixlore.dev>
+References: <128546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128552#discussion_r661175978
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128546#issuecomment-871166558
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyfronius/default.nix b/pkgs/development/python-modules/pyfronius/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    sha256 = "077h6qh3c3dp6wdd64137m1lwp8v74k1qqi6l5cc0wgrsq8b0m1x";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    aiohttp
-> +  ];
-> +
-> +  # Project has not published tests yet
-
-Maybe the comment could state that the tests are not published on PyPI and GitHub has no tags?
+Could somebody with the right permissions add the `backport release-21.05` tag, please?
