@@ -1,23 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-install: build system using local nix store first
-Date: Wed, 30 Jun 2021 11:01:59 +0000
-Message-ID: <128698.rc661353415@nixpkgs.nixlore.dev>
-In-Reply-To: <128698.patch.ac6b3596f427@nixpkgs.nixlore.dev>
-References: <128698@nixpkgs.nixlore.dev> <128698.patch.ac6b3596f427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonotic: fix url
+Date: Wed, 30 Jun 2021 11:03:39 +0000
+Message-ID: <128628.c871305490@nixpkgs.nixlore.dev>
+In-Reply-To: <128628@nixpkgs.nixlore.dev>
+References: <128628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128698#discussion_r661353415
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128628#issuecomment-871305490
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -147,6 +147,14 @@ if [[ -z $system ]]; then
->      outLink="$tmpdir/system"
->      if [[ -z $flake ]]; then
->          echo "building the configuration in $NIXOS_CONFIG..."
-> +
-> +        # We build the flake twice to populate the local nix store with
-
-Note that this is the *non-flake* code path.
+`xonotic-${version}.zip` != `xonotic-${version}-source.zip`
