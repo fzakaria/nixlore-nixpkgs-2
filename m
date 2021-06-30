@@ -1,66 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyyaml: 5.4.1 -> 5.4.1.1
-Date: Wed, 30 Jun 2021 08:37:50 +0000
-Message-ID: <128754.patch.92d207f9af47@nixpkgs.nixlore.dev>
-In-Reply-To: <128754@nixpkgs.nixlore.dev>
-References: <128754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] subtitleeditor: cleanup using rec
+Date: Wed, 30 Jun 2021 08:38:04 +0000
+Message-ID: <128755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128754/commits/92d207f9af47bb8b71c910a902c7d1f55e28c280
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128755
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyyaml/default.nix         | 31 +++++++++++++++----
- 1 file changed, 25 insertions(+), 6 deletions(-)
+###### Motivation for this change
+very little cleanup
 
-diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
-index 93cfad78d50e..10073176aeb4 100644
---- a/pkgs/development/python-modules/pyyaml/default.nix
-+++ b/pkgs/development/python-modules/pyyaml/default.nix
-@@ -1,18 +1,37 @@
--{ lib, buildPythonPackage, fetchPypi, cython, libyaml, buildPackages }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, cython
-+, libyaml
-+, isPy27
-+, python
-+}:
- 
- buildPythonPackage rec {
-   pname = "PyYAML";
--  version = "5.4.1";
-+  version = "5.4.1.1";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "607774cbba28732bfa802b54baa7484215f530991055bb562efbed5b2f20a45e";
-+  src = fetchFromGitHub {
-+    owner = "yaml";
-+    repo = "pyyaml";
-+    rev = version;
-+    sha256 = "1v386gzdvsjg0mgix6v03rd0cgs9dl81qvn3m547849jm8r41dx8";
-   };
- 
--  nativeBuildInputs = [ cython buildPackages.stdenv.cc ];
-+  nativeBuildInputs = [ cython ];
- 
-   buildInputs = [ libyaml ];
- 
-+  checkPhase = let
-+    testdir = if isPy27 then "tests/lib" else "tests/lib3";
-+  in ''
-+    runHook preCheck
-+    PYTHONPATH="${testdir}:$PYTHONPATH" ${python.interpreter} -m test_all
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [ "yaml" ];
-+
-   meta = with lib; {
-     description = "The next generation YAML parser and emitter for Python";
-     homepage = "https://github.com/yaml/pyyaml";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128755
+base-commit: cd3ed54f6ea1c13d45c6772b4752ae6d2ff35997
