@@ -1,49 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dua: 2.13.1 -> 2.14.1
-Date: Wed, 30 Jun 2021 14:06:04 +0000
-Message-ID: <128775.patch.52e944823244@nixpkgs.nixlore.dev>
-In-Reply-To: <128775@nixpkgs.nixlore.dev>
-References: <128775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] seafile-shared: 8.0.1 -> 8.0.3, seafile-client: 8.0.1 -> 8.0.3
+Date: Wed, 30 Jun 2021 14:14:22 +0000
+Message-ID: <128776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128775/commits/52e944823244527175ff4ac342c2fae640a07504
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128776
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dua/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/dua/default.nix b/pkgs/tools/misc/dua/default.nix
-index 20288bf3f5e7..d097beca9114 100644
---- a/pkgs/tools/misc/dua/default.nix
-+++ b/pkgs/tools/misc/dua/default.nix
-@@ -2,7 +2,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dua";
--  version = "2.13.1";
-+  version = "2.14.1";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
- 
-@@ -10,7 +10,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "Byron";
-     repo = "dua-cli";
-     rev = "v${version}";
--    sha256 = "sha256-6xSRsLM1DD1xMjOGzHMDVLibrJlu9lN9OoSV7B/WMT0=";
-+    sha256 = "sha256-46azJ7q0Ix/8wdg01hYQ2V2E4tBD/NDdHpexnFBD5so=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     extraPostFetch = ''
-@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage rec {
-     '';
-   };
- 
--  cargoSha256 = "sha256-udz1EtPchEHxkvvVFnkwSOpFz4XEBGOXRz8qWREyzvc=";
-+  cargoSha256 = "sha256-hCf6Ih2bJrMX2ntWbIrX3Dk8wI5tio+OcN4WNWuU7j4=";
- 
-   doCheck = false;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128776
+base-commit: 2d03841467e0b5ef11ca0b0cd1e239041d9466af
