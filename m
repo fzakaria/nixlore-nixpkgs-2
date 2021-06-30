@@ -1,17 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonotic: fix url
-Date: Wed, 30 Jun 2021 11:08:15 +0000
-Message-ID: <128628.c871308601@nixpkgs.nixlore.dev>
-In-Reply-To: <128628@nixpkgs.nixlore.dev>
-References: <128628@nixpkgs.nixlore.dev>
+Subject: Re: zabbix.agent2: Collecting custom metrics with using 'UserParameter' does not work
+Date: Wed, 30 Jun 2021 11:12:18 +0000
+Message-ID: <128734.c871311639@nixpkgs.nixlore.dev>
+In-Reply-To: <128734@nixpkgs.nixlore.dev>
+References: <128734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128628#issuecomment-871308601
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128734#issuecomment-871311639
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `xonotic-${version}.zip` != `xonotic-${version}-source.zip`
+We could backport https://github.com/NixOS/nixpkgs/pull/126284 or you could add `systemd.services.zabbix-agent.path = [ pkgs.bash ];` to your configuration until `21.11` comes out.
 
-https://github.com/NixOS/nixpkgs/pull/127823#discussion_r657875987
+Do you mind opening a backport PR where you cherry-pick the commit?
