@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] samba: fix cross-compilation
-Date: Mon, 28 Jun 2021 21:37:35 +0000
-Message-ID: <113263.r694415352@nixpkgs.nixlore.dev>
-In-Reply-To: <113263@nixpkgs.nixlore.dev>
-References: <113263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misc/vscode-extensions: improve scripts for updating VSC extensions
+Date: Wed, 30 Jun 2021 20:54:02 +0000
+Message-ID: <113280.c871720284@nixpkgs.nixlore.dev>
+In-Reply-To: <113280@nixpkgs.nixlore.dev>
+References: <113280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113263#pullrequestreview-694415352
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113280#issuecomment-871720284
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+ping @jonringer  (or should I ping someone else?)
