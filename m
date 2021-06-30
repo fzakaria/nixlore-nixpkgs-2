@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cpython: enable conservative performance improvement that doesn't harm reproducibility
-Date: Tue, 29 Jun 2021 20:44:21 +0000
-Message-ID: <124416.merged.1624999461@nixpkgs.nixlore.dev>
-In-Reply-To: <124416@nixpkgs.nixlore.dev>
-References: <124416@nixpkgs.nixlore.dev>
+Subject: Re: glibc should be patched to look for /etc/protocols in /nix/store
+Date: Wed, 30 Jun 2021 15:57:10 +0000
+Message-ID: <124401.c871526572@nixpkgs.nixlore.dev>
+In-Reply-To: <124401@nixpkgs.nixlore.dev>
+References: <124401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124416
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124401#issuecomment-871526572
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-unstable as 821c633d860b9c346fbfc055d940c0c042c37c42.
+Wow; I spent time trying to dig through the glibc code @Mic92 -- intense.
+The getproto code is very macro heavy
