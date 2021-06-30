@@ -1,21 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysyncobj: 0.3.7 -> 0.3.8
-Date: Wed, 30 Jun 2021 20:51:58 +0000
-Message-ID: <128814.c871719156@nixpkgs.nixlore.dev>
-In-Reply-To: <128814@nixpkgs.nixlore.dev>
-References: <128814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] matrix-synapse: 1.37.0 -> 1.37.1
+Date: Wed, 30 Jun 2021 20:52:15 +0000
+Message-ID: <128815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128814#issuecomment-871719156
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128815
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.05`, triggered by a label in #128777.
 
-  3 packages built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- patroni
-- python38Packages.pysyncobj
-- python39Packages.pysyncobj
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128815
+base-commit: 1534df8902851a7eadbc75c4d2365820fbb90c5d
