@@ -1,31 +1,27 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
-Date: Wed, 30 Jun 2021 22:25:34 +0000
-Message-ID: <128503.rc661850202@nixpkgs.nixlore.dev>
-In-Reply-To: <128503.rc660018277@nixpkgs.nixlore.dev>
-References: <128503@nixpkgs.nixlore.dev> <128503.rc660018277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chia: unbreak
+Date: Wed, 30 Jun 2021 22:41:38 +0000
+Message-ID: <128498.rc661856600@nixpkgs.nixlore.dev>
+In-Reply-To: <128498.rc661037733@nixpkgs.nixlore.dev>
+References: <128498@nixpkgs.nixlore.dev> <128498.rc661037733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r661850202
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128498#discussion_r661856600
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -23,6 +23,8 @@ assertExecutable() {
->  
->  # --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
->  # --suffix
-> +# --prefix-dedup    ENV SEP VAL   : same as --prefix/--suffix, but adding the same value twice skips it
-> +# --suffix-dedup
+> diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+> @@ -16,14 +16,14 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>      # Allow later websockets release, https://github.com/Chia-Network/chia-blockchain/pull/6304
+>      (fetchpatch {
+>        name = "later-websockets.patch";
+>        url = "https://github.com/Chia-Network/chia-blockchain/commit/a188f161bf15a30e8e2efc5eec824e53e2a98a5b.patch";
+>        sha256 = "1s5qjhd4kmi28z6ni7pc5n09czxvh8qnbwmnqsmms7cpw700g78s";
+>      })
+> +    # tweak version requirements to what's available in Nixpkgs
+> +    ./dependencies.patch
 
-The regex and `BASH_REMATCH` are a bit ugly, but for instance
-```bash
-if [[ $PATH =~ ^((.*):)?"$newPath"(:(.*))?$ ]] ; then
- export PATH="$newPath${BASH_REMATCH[2]:+:${BASH_REMATCH[2]}}${BASH_REMATCH[4]:+:${BASH_REMATCH[4]}}"
-else
-  export PATH="$newPath${PATH:+:$PATH}"
-fi
-```
-does the job without loops. Let's start with: does that fix the issue you want to address?
+It is actually less fragile because it does not break when surrounding lines change. Also it keeps the repo smaller.
