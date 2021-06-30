@@ -1,39 +1,69 @@
 From: "Khushraj Rathod" <khushraj.rathod@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add khushraj
-Date: Wed, 30 Jun 2021 14:55:20 +0000
-Message-ID: <128784.patch.448bfa6e5168@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dprint: init at 0.15.0
+Date: Wed, 30 Jun 2021 14:55:21 +0000
+Message-ID: <128784.patch.b5b2f19c222f@nixpkgs.nixlore.dev>
 In-Reply-To: <128784@nixpkgs.nixlore.dev>
 References: <128784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128784/commits/448bfa6e51683a0a734f3e8879107a1c3ed1bd69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128784/commits/b5b2f19c222fc8ca6cc792746e7af8ba8568b0f3
 X-GitHub-Login: khrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/tools/dprint/default.nix | 30 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/tools/dprint/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 99bddfb36e16..8fa707948222 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5422,6 +5422,16 @@
-     githubId = 788813;
-     name = "Bryan Gardiner";
-   };
-+  khushraj = {
-+    email = "khushraj.rathod@gmail.com";
-+    github = "KhushrajRathod";
-+    githubId = 44947946;
-+    name = "Khushraj Rathod";
-+    keys = [{
-+      longkeyid = "rsa2048/0xB77B2A40E7702F19";
-+      fingerprint = "1988 3FD8 EA2E B4EC 0A93  1E22 B77B 2A40 E770 2F19";
-+    }];
+diff --git a/pkgs/development/tools/dprint/default.nix b/pkgs/development/tools/dprint/default.nix
+new file mode 100644
+index 000000000000..7ac81b236dbe
+--- /dev/null
++++ b/pkgs/development/tools/dprint/default.nix
+@@ -0,0 +1,30 @@
++{ lib, fetchCrate, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "dprint";
++  version = "0.15.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-1DUGp+HiiY03fyZ+b8hNUBIfuQV5Z/gEcOxc/vG3YiA=";
 +  };
-   KibaFox = {
-     email = "kiba.fox@foxypossibilities.com";
-     github = "KibaFox";
++
++  cargoSha256 = "sha256-twFXA8A+vP1n6IFJO78fKNs+FC2ui46rj1JmJ/eq3wc=";
++
++  # Tests fail because they expect a test WASM plugin. Tests already run for
++  # every commit upstream on GitHub Actions
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Code formatting platform written in Rust";
++    longDescription = ''
++      dprint is a pluggable and configurable code formatting platform written in Rust.
++      It offers multiple WASM plugins to support various languages. It's written in
++      Rust, so it’s small, fast, and portable.
++    '';
++    changelog = "https://github.com/dprint/dprint/releases/tag/${version}";
++    homepage = "https://dprint.dev";
++    license = licenses.mit;
++    maintainers = with maintainers; [ khushraj ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5ff5b177760c..86a4596fc53e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13299,6 +13299,8 @@ in
+     inherit (llvmPackages_11) llvm libclang;
+   };
+ 
++  dprint = callPackage ../development/tools/dprint { };
++
+   libcxx = llvmPackages.libcxx;
+   libcxxabi = llvmPackages.libcxxabi;
+ 
