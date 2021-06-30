@@ -1,104 +1,33 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] weidu: init at 247
-Date: Wed, 30 Jun 2021 03:59:35 +0000
-Message-ID: <128722.patch.9bf8cea055a7@nixpkgs.nixlore.dev>
-In-Reply-To: <128722@nixpkgs.nixlore.dev>
-References: <128722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update
+Date: Wed, 30 Jun 2021 04:08:38 +0000
+Message-ID: <128723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128722/commits/9bf8cea055a77659bf7cd5e3839cd7c619bd3d01
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128723
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/games/weidu/default.nix | 65 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/tools/games/weidu/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/games/weidu/default.nix b/pkgs/tools/games/weidu/default.nix
-new file mode 100644
-index 000000000000..d325746dc8ca
---- /dev/null
-+++ b/pkgs/tools/games/weidu/default.nix
-@@ -0,0 +1,65 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, elkhound
-+, ocaml-ng
-+, perl
-+, which
-+}:
-+
-+let
-+  # 1. Needs ocaml >= 4.04 and <= 4.11
-+  # 2. ocaml 4.10 defaults to safe (immutable) strings so we need a version with
-+  #    that disabled as weidu is strongly dependent on mutable strings
-+  ocaml' = ocaml-ng.ocamlPackages_4_10.ocaml.overrideAttrs (old: {
-+    configureFlags = old.configureFlags ++ [
-+      # https://github.com/WeiDUorg/weidu/issues/197
-+      "--disable-force-safe-string"
-+    ];
-+  });
-+
-+in
-+stdenv.mkDerivation rec {
-+  pname = "weidu";
-+  version = "247.00";
-+
-+  src = fetchFromGitHub {
-+    owner = "WeiDUorg";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-vAIIYn0urQnnL82mdfwJtahrS3uWPFferm+0F13TKcw=";
-+  };
-+
-+  postPatch = ''
-+    substitute sample.Configuration Configuration \
-+      --replace /usr/bin ${lib.makeBinPath [ ocaml' ]} \
-+      --replace elkhound ${elkhound}/bin/elkhound
-+
-+    mkdir -p obj/{.depend,x86_LINUX}
-+  '';
-+
-+  nativeBuildInputs = [ elkhound ocaml' perl which ];
-+
-+  buildFlags = [ "weidu" "weinstall" "tolower" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    for b in tolower weidu weinstall; do
-+      install -Dm555 $b.asm.exe $out/bin/$b
-+    done
-+
-+    install -Dm444 -t $out/share/doc/weidu README* COPYING
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "InfinityEngine Modding Engine";
-+    homepage = "https://weidu.org";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ peterhoeg ];
-+    # should work fine on both Darwin and Windows
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f37dd9ae38b1..8b4853f42667 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -871,6 +871,8 @@ in
- 
-   elkhound = callPackage ../development/tools/elkhound { };
- 
-+  weidu = callPackage ../tools/games/weidu { };
-+
-   gfshare = callPackage ../tools/security/gfshare { };
- 
-   gobgp = callPackage ../tools/networking/gobgp { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128723
+base-commit: 3987b0e48124cc0117783ae8f5b8edec501711cb
