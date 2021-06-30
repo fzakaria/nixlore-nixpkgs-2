@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helix: init at 0.3.0
-Date: Wed, 30 Jun 2021 01:54:42 +0000
-Message-ID: <126208.merged.1625018082@nixpkgs.nixlore.dev>
-In-Reply-To: <126208@nixpkgs.nixlore.dev>
-References: <126208@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
+Date: Wed, 30 Jun 2021 11:16:55 +0000
+Message-ID: <126141.c871314614@nixpkgs.nixlore.dev>
+In-Reply-To: <126141@nixpkgs.nixlore.dev>
+References: <126141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126208
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-871314614
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3274dca8852385469d0b89a1661a0e52ccbd0ff.
+> The bug comes from nixos-install invoking nix-store with a --store path that is not /. I strongly believe that this is a nix bug and not a nixos-install bug.
+
+Yes, definitely a Nix bug. Note that the screenshots show that it's trying to substitute from `cache.nixos.org` (not `local`!) and then gets ENOENT on a path that isn't supposed to exist.
