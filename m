@@ -1,32 +1,41 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Wed, 30 Jun 2021 07:58:55 +0000
-Message-ID: <128749.c871182264@nixpkgs.nixlore.dev>
-In-Reply-To: <128749@nixpkgs.nixlore.dev>
-References: <128749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weidu: init at 247
+Date: Wed, 30 Jun 2021 07:59:27 +0000
+Message-ID: <128722.c871182611@nixpkgs.nixlore.dev>
+In-Reply-To: <128722@nixpkgs.nixlore.dev>
+References: <128722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-871182264
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128722#issuecomment-871182611
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this is just a draft implementation. One thing that is puzzling me right now is that with the following expression, the output directory simply disappears after build:
+Result of `nixpkgs-review pr 128722` at 3a971a65 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-pkgs.nodePackages.fetchNodeModules {
-  src = pkgs.fetchFromGitHub {
-    owner = "nttgin";
-    repo = "BGPalerter";
-    rev = "v1.28.1";
-    sha256 = "sha256-Y0atkJfZxjUOGPQ3goXS/YD5SsX9ZjpbM0Nc5IuaFP4=";
-  };
+  2 packages built successfully:
 
-  makeTarball = false;
-  exposeBin = true;
-  sha256 = "sha256-T9W96csyA+/fwFs1eNccslx5qcbVTpAtqLM1Xd32tk4=";
-}
+- elkhound
+- weidu
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/elkhound/default.nix:29:3:
 ```
+   |
+29 |   installPhase = ''
+   |   ^
+```
+--------
 
-Would like to know if this problem is reproducible by others and what the solution is.
+Result of `nixpkgs-review pr 128722` at 9bf8cea0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- elkhound
+- weidu
