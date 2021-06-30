@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dprint: init at 0.15.0
-Date: Wed, 30 Jun 2021 23:49:24 +0000
-Message-ID: <128784.rc661880486@nixpkgs.nixlore.dev>
-In-Reply-To: <128784.patch.b5b2f19c222f@nixpkgs.nixlore.dev>
-References: <128784@nixpkgs.nixlore.dev> <128784.patch.b5b2f19c222f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seafile-shared: 8.0.1 -> 8.0.3, seafile-client: 8.0.1 -> 8.0.3
+Date: Wed, 30 Jun 2021 23:50:09 +0000
+Message-ID: <128776.rc661880789@nixpkgs.nixlore.dev>
+In-Reply-To: <128776.patch.004d1683b883@nixpkgs.nixlore.dev>
+References: <128776@nixpkgs.nixlore.dev> <128776.patch.004d1683b883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128784#discussion_r661880486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128776#discussion_r661880789
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/dprint/default.nix b/pkgs/development/tools/dprint/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
+> @@ -4,24 +4,15 @@
 > [...]
-> +    inherit pname version;
-> +    sha256 = "sha256-1DUGp+HiiY03fyZ+b8hNUBIfuQV5Z/gEcOxc/vG3YiA=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-twFXA8A+vP1n6IFJO78fKNs+FC2ui46rj1JmJ/eq3wc=";
-> +
-> +  # Tests fail because they expect a test WASM plugin. Tests already run for
-> +  # every commit upstream on GitHub Actions
+> -    sha256 = "2vV+6ZXjVg81JVLfWeD0UK+RdmpBxBU2Ozx790WFSyw=";
+> +    rev = "v${version}";
+> +    sha256 = "lhdKbR19ScNeezICf7vwZaeJikPjwbqrz42bo4lhxJs=";
+>    };
+>  
+> -  patches = [
+> -    # Fix compilation failure with "error: template with C linkage", fixes #122505
+> -    (fetchpatch {
 
-It is still nice to know if the program works in the nix environment, too.
+Please remove the unused fetchpatch from inputs.
