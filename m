@@ -1,15 +1,36 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] trvial-builders.nix: nixpkgs-fmt
-Date: Wed, 30 Jun 2021 22:43:32 +0000
-Message-ID: <128730.c871773740@nixpkgs.nixlore.dev>
-In-Reply-To: <128730@nixpkgs.nixlore.dev>
-References: <128730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/workflows/periodic-merge-*: Tiny improvements
+Date: Wed, 30 Jun 2021 22:46:38 +0000
+Message-ID: <128828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128730#issuecomment-871773740
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128828
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/128467 may conflict with this PR and should take priority. Maybe try again when staging-next has been merged. At that time, also fix the typo in the commit message and PR title.
+###### Motivation for this change
+
+1. I think `0` is clearer than `*/24`.
+2. Add hour labels to disambiguate in the list of workflows that github displays.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128828
+base-commit: bbe66636f4dee107b6e710eefca4b4dd3f691ef4
