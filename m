@@ -1,33 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virglrenderer: 0.8.2 -> 0.9.1
-Date: Wed, 30 Jun 2021 17:29:32 +0000
-Message-ID: <128797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virglrenderer: 0.8.2 -> 0.9.1
+Date: Wed, 30 Jun 2021 17:29:33 +0000
+Message-ID: <128797.patch.457f156535de@nixpkgs.nixlore.dev>
+In-Reply-To: <128797@nixpkgs.nixlore.dev>
+References: <128797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128797/commits/457f156535de40695557a1a59c251bbe37a0dd0c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128797
-base-commit: 5ef8322daa6007ef0256460c0de339f70d718e50
+ pkgs/development/libraries/virglrenderer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/virglrenderer/default.nix b/pkgs/development/libraries/virglrenderer/default.nix
+index 38688d90246e..4c4af6b2c1f8 100644
+--- a/pkgs/development/libraries/virglrenderer/default.nix
++++ b/pkgs/development/libraries/virglrenderer/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "virglrenderer";
+-  version = "0.8.2";
++  version = "0.9.1";
+ 
+   src = fetchurl {
+     url = "https://gitlab.freedesktop.org/virgl/virglrenderer/-/archive/virglrenderer-${version}/virglrenderer-virglrenderer-${version}.tar.bz2";
+-    sha256 = "07vfzg99wq92yg2phza9jc0zvps34yy9gc8v4hibqchdl77fmspx";
++    sha256 = "1h76a1ylhh4niq33sa5knx033sr4k2816vibh4m58j54y7qc6346";
+   };
+ 
+   buildInputs = [ libGLU epoxy libX11 libdrm mesa ];
