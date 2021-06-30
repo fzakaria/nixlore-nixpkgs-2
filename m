@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL: fix wrongly linking to Mesa on Darwin
-Date: Wed, 30 Jun 2021 06:37:59 +0000
-Message-ID: <128657.merged.1625035079@nixpkgs.nixlore.dev>
-In-Reply-To: <128657@nixpkgs.nixlore.dev>
-References: <128657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] yaxg: use ffmpeg instead of ffmpeg_3
+Date: Wed, 30 Jun 2021 06:39:36 +0000
+Message-ID: <128699.c871137760@nixpkgs.nixlore.dev>
+In-Reply-To: <128699@nixpkgs.nixlore.dev>
+References: <128699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128657
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128699#issuecomment-871137760
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b98bbf304fbdddae4799a6b178227ff2d6d85bc.
+@neonfuz Please review.
