@@ -1,36 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3: only enable LTO for 64bit builds
-Date: Wed, 30 Jun 2021 23:40:45 +0000
-Message-ID: <128832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3: only enable LTO for 64bit builds
+Date: Wed, 30 Jun 2021 23:40:46 +0000
+Message-ID: <128832.patch.d57fe3547d5a@nixpkgs.nixlore.dev>
+In-Reply-To: <128832@nixpkgs.nixlore.dev>
+References: <128832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128832/commits/d57fe3547d5a8d15af224309d005c420dcc0a1ff
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fix: https://hydra.nixos.org/build/146749840/nixlog/311
-
-cc @mweinelt
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Avoid failures with 32bit builds:
+```
+cc1: error: LTO support has not been enabled in this configuration
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128832
-base-commit: 3a6e5106a6902ad7033f71b78b065d8c017d6177
+ pkgs/development/interpreters/python/cpython/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 4ee67a452fea..842d132fd44c 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -42,7 +42,8 @@
+ # enableNoSemanticInterposition is a subset of the enableOptimizations flag that doesn't harm reproducibility.
+ , enableNoSemanticInterposition ? true
+ # enableLTO is a subset of the enableOptimizations flag that doesn't harm reproducibility.
+-, enableLTO ? true
++# enabling LTO on 32bit arch causes downstream packages to fail when linking
++, enableLTO ? stdenv.is64bit
+ , reproducibleBuild ? true
+ , pythonAttr ? "python${sourceVersion.major}${sourceVersion.minor}"
+ }:
