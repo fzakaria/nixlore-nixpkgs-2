@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ydotool: init module
-Date: Wed, 30 Jun 2021 02:07:11 +0000
-Message-ID: <107210.c871042363@nixpkgs.nixlore.dev>
-In-Reply-To: <107210@nixpkgs.nixlore.dev>
-References: <107210@nixpkgs.nixlore.dev>
+Subject: Re: Apache Airflow Service
+Date: Wed, 30 Jun 2021 02:07:32 +0000
+Message-ID: <107162.c871042482@nixpkgs.nixlore.dev>
+In-Reply-To: <107162@nixpkgs.nixlore.dev>
+References: <107162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107210#issuecomment-871042363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107162#issuecomment-871042482
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
