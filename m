@@ -1,28 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package request: vignette
-Date: Wed, 30 Jun 2021 00:40:00 +0000
-Message-ID: <128704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adoptopenjdk-bin: 11.0.10 -> 11.0.11, 16.0.0 -> 16.0.1, 8.0.282 -> 8.0.292
+Date: Wed, 30 Jun 2021 00:40:51 +0000
+Message-ID: <128563.r695606305@nixpkgs.nixlore.dev>
+In-Reply-To: <128563@nixpkgs.nixlore.dev>
+References: <128563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128704
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128563#pullrequestreview-695606305
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-https://github.com/vignette-project/vignette
+Approved.
 
-> The open source VTuber toolkit. heart 
+diff LGTM
 
-It's a .NET Core 5 application afaict. Not sure what our packaging story for those applications look like...
-
-**Metadata**
-
-* homepage URL:  https://github.com/vignette-project/vignette
-* source URL: https://github.com/vignette-project/vignette
-* license: NPOSLv3
-* platforms: ?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/128704
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
