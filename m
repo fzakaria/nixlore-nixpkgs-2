@@ -1,88 +1,103 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] elkhound: init at unstable-2020-04-13
-Date: Wed, 30 Jun 2021 03:59:34 +0000
-Message-ID: <128722.patch.7046ee9476e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] weidu: init at 247
+Date: Wed, 30 Jun 2021 03:59:35 +0000
+Message-ID: <128722.patch.9bf8cea055a7@nixpkgs.nixlore.dev>
 In-Reply-To: <128722@nixpkgs.nixlore.dev>
 References: <128722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128722/commits/7046ee9476e2408f1e83746c8d4d1e2660f5914b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128722/commits/9bf8cea055a77659bf7cd5e3839cd7c619bd3d01
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/elkhound/default.nix | 50 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/tools/elkhound/default.nix
+ pkgs/tools/games/weidu/default.nix | 65 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/tools/games/weidu/default.nix
 
-diff --git a/pkgs/development/tools/elkhound/default.nix b/pkgs/development/tools/elkhound/default.nix
+diff --git a/pkgs/tools/games/weidu/default.nix b/pkgs/tools/games/weidu/default.nix
 new file mode 100644
-index 000000000000..5c29b10a6139
+index 000000000000..d325746dc8ca
 --- /dev/null
-+++ b/pkgs/development/tools/elkhound/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/tools/games/weidu/default.nix
+@@ -0,0 +1,65 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
-+, bison
-+, cmake
-+, flex
++, elkhound
++, ocaml-ng
 +, perl
++, which
 +}:
 +
++let
++  # 1. Needs ocaml >= 4.04 and <= 4.11
++  # 2. ocaml 4.10 defaults to safe (immutable) strings so we need a version with
++  #    that disabled as weidu is strongly dependent on mutable strings
++  ocaml' = ocaml-ng.ocamlPackages_4_10.ocaml.overrideAttrs (old: {
++    configureFlags = old.configureFlags ++ [
++      # https://github.com/WeiDUorg/weidu/issues/197
++      "--disable-force-safe-string"
++    ];
++  });
++
++in
 +stdenv.mkDerivation rec {
-+  pname = "elkhound";
-+  version = "unstable-2020-04-13";
++  pname = "weidu";
++  version = "247.00";
 +
 +  src = fetchFromGitHub {
 +    owner = "WeiDUorg";
 +    repo = pname;
-+    rev = "a7eb4bb2151c00cc080613a770d37560f62a285c";
-+    sha256 = "sha256-Y96OFpBNrD3vrKoEZ4KdJuI1Q4RmYANsu7H3ZzfaA6g=";
++    rev = "v${version}";
++    sha256 = "sha256-vAIIYn0urQnnL82mdfwJtahrS3uWPFferm+0F13TKcw=";
 +  };
 +
 +  postPatch = ''
-+    patchShebangs scripts
++    substitute sample.Configuration Configuration \
++      --replace /usr/bin ${lib.makeBinPath [ ocaml' ]} \
++      --replace elkhound ${elkhound}/bin/elkhound
++
++    mkdir -p obj/{.depend,x86_LINUX}
 +  '';
 +
-+  sourceRoot = "source/src";
++  nativeBuildInputs = [ elkhound ocaml' perl which ];
 +
-+  nativeBuildInputs = [ bison cmake flex perl ];
++  buildFlags = [ "weidu" "weinstall" "tolower" ];
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -Dm555 -t $out/bin ast/astgen elkhound/elkhound
-+    for d in ast elkhound smbase; do
-+      install -Dm444 -t $out/lib $d/*.a
-+      install -Dm444 -t $out/include/$d $src/src/$d/*.h
++    for b in tolower weidu weinstall; do
++      install -Dm555 $b.asm.exe $out/bin/$b
 +    done
-+    install -Dm444 -t $out/share/doc/${pname} $src/src/elkhound/*.txt
++
++    install -Dm444 -t $out/share/doc/weidu README* COPYING
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = with lib; {
-+    description = "A parser generator which emits GLR parsers, either in OCaml or C++";
-+    homepage = "https://scottmcpeak.com/elkhound/";
-+    license = licenses.bsd3;
++    description = "InfinityEngine Modding Engine";
++    homepage = "https://weidu.org";
++    license = licenses.gpl2Only;
 +    maintainers = with maintainers; [ peterhoeg ];
-+    # possibly works on Darwin
++    # should work fine on both Darwin and Windows
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5afb6fa3f613..f37dd9ae38b1 100644
+index f37dd9ae38b1..8b4853f42667 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -869,6 +869,8 @@ in
-     libgamemode32 = pkgsi686Linux.gamemode.lib;
-   };
+@@ -871,6 +871,8 @@ in
  
-+  elkhound = callPackage ../development/tools/elkhound { };
+   elkhound = callPackage ../development/tools/elkhound { };
+ 
++  weidu = callPackage ../tools/games/weidu { };
 +
    gfshare = callPackage ../tools/security/gfshare { };
  
