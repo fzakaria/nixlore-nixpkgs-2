@@ -1,35 +1,71 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Zettlr: 1.7.5 -> 1.8.9 (backport)
-Date: Wed, 30 Jun 2021 14:30:22 +0000
-Message-ID: <128779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Zettlr: 1.7.5 -> 1.8.9
+Date: Wed, 30 Jun 2021 14:30:23 +0000
+Message-ID: <128779.patch.efd82d812423@nixpkgs.nixlore.dev>
+In-Reply-To: <128779@nixpkgs.nixlore.dev>
+References: <128779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128779/commits/efd82d812423cfdc8602044396ec2771c438fc59
 X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix  #128438
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128779
-base-commit: 6953332fb7b302d5e0836f92ce78276cd89b1138
+ pkgs/applications/misc/zettlr/default.nix | 25 +++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
+index 3d762d9ab2a7..77ff11b98622 100644
+--- a/pkgs/applications/misc/zettlr/default.nix
++++ b/pkgs/applications/misc/zettlr/default.nix
+@@ -1,18 +1,26 @@
+-{ appimageTools, lib, fetchurl, gtk3, gsettings-desktop-schemas}:
++{ appimageTools
++, lib
++, fetchurl
++, gtk3
++, gsettings-desktop-schemas
++, texlive
++, pandoc
++}:
+ 
+ # Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
+ let
+   pname = "zettlr";
+-  version = "1.7.5";
++  version = "1.8.9";
+   name = "${pname}-${version}";
+   src = fetchurl {
+     url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
+-    sha256 = "040lx01ywdpla34d4abkmh51kchr11s17la6fk6yq77y8zb87xzi";
++    sha256 = "sha256-1cU9HdPXrJ4ibSjOitO8iJfMIaGub/jjlb2lssYFfcU=";
+   };
+   appimageContents = appimageTools.extractType2 {
+     inherit name src;
+   };
+-in appimageTools.wrapType2 rec {
++in
++appimageTools.wrapType2 rec {
+   inherit name src;
+ 
+   profile = ''
+@@ -20,12 +28,13 @@ in appimageTools.wrapType2 rec {
+   '';
+ 
+   multiPkgs = null; # no 32bit needed
+-  extraPkgs = appimageTools.defaultFhsEnvArgs.multiPkgs;
++  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [ texlive pandoc ];
+   extraInstallCommands = ''
+     mv $out/bin/{${name},${pname}}
+-    install -m 444 -D ${appimageContents}/zettlr.desktop $out/share/applications/zettlr.desktop
+-    install -m 444 -D ${appimageContents}/zettlr.png $out/share/icons/hicolor/512x512/apps/zettlr.png
+-    substituteInPlace $out/share/applications/zettlr.desktop --replace 'Exec=AppRun' 'Exec=${pname}'
++    install -m 444 -D ${appimageContents}/Zettlr.desktop $out/share/applications/zettlr.desktop
++    install -m 444 -D ${appimageContents}/Zettlr.png $out/share/icons/hicolor/512x512/apps/zettlr.png
++    substituteInPlace $out/share/applications/zettlr.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
+   '';
+ 
+   meta = with lib; {
