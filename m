@@ -1,36 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiocoap: 0.4b3 -> 0.4.1
-Date: Wed, 30 Jun 2021 21:23:08 +0000
-Message-ID: <128816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiocoap: 0.4b3 -> 0.4.1
+Date: Wed, 30 Jun 2021 21:23:09 +0000
+Message-ID: <128816.patch.b119d02fbbb0@nixpkgs.nixlore.dev>
+In-Reply-To: <128816@nixpkgs.nixlore.dev>
+References: <128816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128816/commits/b119d02fbbb0485d5d65f846b338a0b6ee7a55e2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.4.1
-
-Change log: https://github.com/chrysn/aiocoap/blob/master/NEWS
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128816
-base-commit: 82cd8a16795244b117baea3ab61e56c04ee8fead
+ .../python-modules/aiocoap/default.nix        | 32 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiocoap/default.nix b/pkgs/development/python-modules/aiocoap/default.nix
+index dd74a21bf9b8..e169b886f88e 100644
+--- a/pkgs/development/python-modules/aiocoap/default.nix
++++ b/pkgs/development/python-modules/aiocoap/default.nix
+@@ -1,24 +1,42 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, python
++, pytestCheckHook
++, pygments
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiocoap";
+-  version = "0.4b3";
++  version = "0.4.1";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "chrysn";
+     repo = pname;
+     rev = version;
+-    sha256 = "1zjg475xgvi19rqg7jmfgy5nfabq50aph0231p9jba211ps7cmxw";
++    sha256 = "0k7ii2l3n139f8712ja6w3z73xiwlfsjgdc4k5c514ni2w6w2yjc";
+   };
+ 
+-  checkPhase = ''
+-    ${python.interpreter} -m aiocoap.cli.defaults
+-    ${python.interpreter} -m unittest discover -v
+-  '';
++  propagatedBuildInputs = [
++    pygments
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # Don't test the plugins
++    "tests/test_tls.py"
++    "tests/test_reverseproxy.py"
++    "tests/test_oscore_plugtest.py"
++  ];
++
++  disabledTests = [
++    # Communication is not properly mocked
++    "test_uri_parser"
++  ];
+ 
+   pythonImportsCheck = [ "aiocoap" ];
+ 
