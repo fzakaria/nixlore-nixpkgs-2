@@ -1,54 +1,52 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] river: 2021-06-06 -> 2021-06-27
-Date: Wed, 30 Jun 2021 02:53:43 +0000
-Message-ID: <128716.patch.c93206e21a52@nixpkgs.nixlore.dev>
-In-Reply-To: <128716@nixpkgs.nixlore.dev>
-References: <128716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.38.0 -> 0.38.1
+Date: Wed, 30 Jun 2021 02:56:06 +0000
+Message-ID: <128708.c871057889@nixpkgs.nixlore.dev>
+In-Reply-To: <128708@nixpkgs.nixlore.dev>
+References: <128708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128716/commits/c93206e21a52decb9e9f07a9ae14fe5f541d5180
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128708#issuecomment-871057889
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/river/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 128708` at 92850f7b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
-index 6fbcf1b28703..317c08c5d894 100644
---- a/pkgs/applications/window-managers/river/default.nix
-+++ b/pkgs/applications/window-managers/river/default.nix
-@@ -12,19 +12,20 @@
- , pixman
- , udev
- , libevdev
-+, libinput
- , libX11
- , libGL
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "river";
--  version = "unstable-2021-06-06";
-+  version = "unstable-2021-06-27";
- 
-   src = fetchFromGitHub {
-     owner = "ifreund";
-     repo = pname;
--    rev = "0e9dc089d14e2b5c923d483c62d342af29493cf0";
--    sha256 = "sha256-2rIZYr9Y+IBrox5MVrPpHeI8OVSXHsMZmcCagsX56lU=";
-+    rev = "39578db1344ca298f2bb2fe2278a35108d5f2b66";
-+    sha256 = "sha256-DQroN+FV7sq0PyczERZgnW73YKAVvj2JJQjfzidlBI8=";
-     fetchSubmodules = true;
-   };
- 
-@@ -38,6 +39,7 @@ stdenv.mkDerivation rec {
-     pixman
-     udev
-     libevdev
-+    libinput
-     libX11
-     libGL
-   ];
+  1 package built successfully:
+
+- dnsproxy
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 128708` at 92850f7b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- dnsproxy
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
