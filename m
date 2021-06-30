@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "khrj" <khrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.6.2 -> 5.7.0
-Date: Wed, 30 Jun 2021 13:33:59 +0000
-Message-ID: <128619.c871409064@nixpkgs.nixlore.dev>
-In-Reply-To: <128619@nixpkgs.nixlore.dev>
-References: <128619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] maintainers: add khushraj
+Date: Wed, 30 Jun 2021 13:34:14 +0000
+Message-ID: <128765.c871409252@nixpkgs.nixlore.dev>
+In-Reply-To: <128765@nixpkgs.nixlore.dev>
+References: <128765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128619#issuecomment-871409064
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128765#issuecomment-871409252
+X-GitHub-Login: khrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #128771 for `release-21.05`.
+Hmm I think the pull bot messed it up? It pulled some commit from upstream into the fork, and since the commit was already in upstream GitHub marked it as merged. Anyway I've lost my changes so I'll make those again and open a new PR :)
