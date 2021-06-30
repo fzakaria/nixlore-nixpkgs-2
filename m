@@ -1,79 +1,100 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_ploticus:_2.41_=E2=86=92_2.42?=
-Date: Wed, 30 Jun 2021 03:12:53 +0000
-Message-ID: <128718.patch.fbc4b41e692f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ploticus: Use gd from Nixpkgs instead of the vendored one
+Date: Wed, 30 Jun 2021 03:12:54 +0000
+Message-ID: <128718.patch.b236fe3d52d8@nixpkgs.nixlore.dev>
 In-Reply-To: <128718@nixpkgs.nixlore.dev>
 References: <128718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128718/commits/fbc4b41e692f04511f063d1ec2b438c4d47775eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128718/commits/b236fe3d52d86143446e215bdf92121ee119a7f1
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/65f1e8e048db75be3e97048fecb99ed39b0ce2e5 bumped the version but forgot to update the tarball URL.
+The gd version shipped with ploticus only contains a single font
+that does not support anything but ASCII.
 
-Unfortunately, this version does not seem to ship makefiles.
+In order for the package to be able to render Unicode texts,
+we need freetype support:
+
+http://ploticus.sourceforge.net/doc/fonts.html
 ---
- pkgs/tools/graphics/ploticus/default.nix        | 10 +++-------
- .../graphics/ploticus/set-prefabs-dir.patch     | 17 +++++++++--------
- 2 files changed, 12 insertions(+), 15 deletions(-)
+ pkgs/tools/graphics/ploticus/default.nix      |  9 +++++
+ .../graphics/ploticus/use-gd-package.patch    | 34 +++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/graphics/ploticus/use-gd-package.patch
 
 diff --git a/pkgs/tools/graphics/ploticus/default.nix b/pkgs/tools/graphics/ploticus/default.nix
-index e5d9f7160789..6b1b50bca02b 100644
+index 6b1b50bca02b..50b7aad48a04 100644
 --- a/pkgs/tools/graphics/ploticus/default.nix
 +++ b/pkgs/tools/graphics/ploticus/default.nix
-@@ -6,13 +6,13 @@
+@@ -4,6 +4,8 @@
+ , zlib
+ , libX11
  , libpng
++, gd
++, freetype
  }:
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "ploticus";
-   version = "2.42";
+ stdenv.mkDerivation rec {
+@@ -21,12 +23,19 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
--    url = "mirror://sourceforge/ploticus/ploticus/2.41/pl241src.tar.gz";
--    sha256 = "1065r0nizjixi9sxxfxrnwg10r458i6fgsd23nrxa200rypvdk7c";
-+    url = "mirror://sourceforge/ploticus/ploticus/${version}/ploticus${lib.replaceStrings [ "." ] [ "" ] version}_src.tar.gz";
-+    sha256 = "PynkufQFIDqT7+yQDlgW2eG0OBghiB4kHAjKt91m4LA=";
-   };
+     # Set the location of the PREFABS directory.
+     ./set-prefabs-dir.patch
++
++    # Use gd from Nixpkgs instead of the vendored one.
++    # This is required for non-ASCII fonts to work:
++    # http://ploticus.sourceforge.net/doc/fonts.html
++    ./use-gd-package.patch
+   ];
  
-   patches = [
-@@ -46,11 +46,7 @@ stdenv.mkDerivation {
-     mkdir -p "$out/share/ploticus/prefabs"
-     cp -rv prefabs/* "$out/share/ploticus/prefabs"
+   buildInputs = [
+     zlib
+     libX11
+     libpng
++    gd
++    freetype
+   ];
  
--    # Install the man pages.
--    cp -rv man $out/share
--
-     # Add aliases for backwards compatibility.
--    ln -s "pl.1" "$out/share/man/man1/ploticus.1"
-     ln -s "pl" "$out/bin/ploticus"
-   '';
- 
-diff --git a/pkgs/tools/graphics/ploticus/set-prefabs-dir.patch b/pkgs/tools/graphics/ploticus/set-prefabs-dir.patch
-index 3955d34972e5..82871654fdea 100644
---- a/pkgs/tools/graphics/ploticus/set-prefabs-dir.patch
-+++ b/pkgs/tools/graphics/ploticus/set-prefabs-dir.patch
-@@ -1,10 +1,11 @@
----- a/src/Makefile
--+++ b/src/Makefile
--@@ -133,6 +133,6 @@
-- #### To set a hard-coded directory for prefabs files, uncomment & edit the following..
-- #### If done, users won't be required to have PLOTICUS_PREFABS environment variable defined.
-- #### This option not available for win32
---# PREFABS_DIR = "/usr/lib/ploticus/prefabs"
--+PREFABS_DIR = "$(out)/share/ploticus/prefabs"
-+--- a/src/pl.h
-++++ b/src/pl.h
-+@@ -8,7 +8,7 @@
-+ #include <stdlib.h>
-+ #include "plg.h"
-  
-+-#define PREFABS_DIR ""  	 /* INSTALLERS can set this to a valid pathname, so that users don't need to set PLOTICUS_PREFABS env var */
-++#define PREFABS_DIR "@out@/share/ploticus/prefabs"  	 /* INSTALLERS can set this to a valid pathname, so that users don't need to set PLOTICUS_PREFABS env var */
+   hardeningDisable = [ "format" ];
+diff --git a/pkgs/tools/graphics/ploticus/use-gd-package.patch b/pkgs/tools/graphics/ploticus/use-gd-package.patch
+new file mode 100644
+index 000000000000..9a72489ddaad
+--- /dev/null
++++ b/pkgs/tools/graphics/ploticus/use-gd-package.patch
+@@ -0,0 +1,34 @@
++--- a/src/Makefile
+++++ b/src/Makefile
++@@ -91,10 +91,10 @@
 + 
-+ #define PLVERSION "2.42-May2013" /* see also the Copyright page, and page headers and footers */
-  
++ 
++ ########### Option 1: use bundled GD16 (PNG only).  Requires libpng and zlib.
++-exetarget: plpng 
++-GD16LIBS = -lpng -lz
++-GD16H =  -I/usr/local/include
++-ZFLAG = -DWZ
+++# exetarget: plpng 
+++# GD16LIBS = -lpng -lz
+++# GD16H =  -I/usr/local/include
+++# ZFLAG = -DWZ
++ ### These should remain commented unless your libs are not in usual places, then alter to suit...
++ ### GD16LIBS = /home/scg/lib/libpng.a /home/scg/lib/libz.a
++ ### GD16H = -I/home/scg/lib
++@@ -111,11 +111,11 @@
++ 
++ ########### Option 4: use your own GD resource with FreeType2 (ttf) fonts enabled.  
++ ###########           Requires GD 1.84+, libpng, zlib, libjpeg and libfreetype
++-# exetarget: plgd18 
++-# GD18LIBS = -lgd -lpng -lz -ljpeg -lfreetype
++-# GD18H = 
++-# GDFREETYPE = -DGDFREETYPE
++-# ZFLAG = -DWZ
+++exetarget: plgd18 
+++GD18LIBS = -lgd -lpng -lz -ljpeg -lfreetype
+++GD18H = 
+++GDFREETYPE = -DGDFREETYPE
+++ZFLAG = -DWZ
++ 
++ ########### Option 5: don't use GD at all.
++ # exetarget: plnogd 
