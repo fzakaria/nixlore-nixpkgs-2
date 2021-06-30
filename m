@@ -1,10 +1,12 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nixos/prometheus: Support environmentFile (#97933)"
-Date: Wed, 30 Jun 2021 05:08:47 +0000
-Message-ID: <128731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nixos/prometheus: Support environmentFile (#97933)"
+Date: Wed, 30 Jun 2021 05:08:48 +0000
+Message-ID: <128731.patch.64d68b6c1f78@nixpkgs.nixlore.dev>
+In-Reply-To: <128731@nixpkgs.nixlore.dev>
+References: <128731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128731/commits/64d68b6c1f7821eedb05d98b185f0d86f0060586
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,29 +15,86 @@ Content-Transfer-Encoding: 8bit
 This reverts commit ec6b0950efcafeb6b431de068a7f61eca7797a85.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/126083
-
-###### Motivation for this change
-
-According to the comment here https://github.com/NixOS/nixpkgs/pull/127889#issuecomment-869185960 this is likely a preferable fix to https://github.com/NixOS/nixpkgs/pull/127889 since Prometheus now has native support for secret files.
-
-This needs to be backported to 21.05.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128731
-base-commit: 44b9dc75591cce0105d2621a38ffdf130e213c2f
+ .../monitoring/prometheus/default.nix         | 48 +------------------
+ 1 file changed, 1 insertion(+), 47 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index 8fe689ef3dbb..e6ff2bfe1fa8 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -47,7 +47,7 @@ let
+ 
+   cmdlineArgs = cfg.extraFlags ++ [
+     "--storage.tsdb.path=${workingDir}/data/"
+-    "--config.file=/run/prometheus/prometheus-substituted.yaml"
++    "--config.file=${prometheusYml}"
+     "--web.listen-address=${cfg.listenAddress}:${builtins.toString cfg.port}"
+     "--alertmanager.notification-queue-capacity=${toString cfg.alertmanagerNotificationQueueCapacity}"
+     "--alertmanager.timeout=${toString cfg.alertmanagerTimeout}s"
+@@ -733,45 +733,6 @@ in {
+       '';
+     };
+ 
+-    environmentFile = mkOption {
+-      type = types.nullOr types.path;
+-      default = null;
+-      example = "/root/prometheus.env";
+-      description = ''
+-        Environment file as defined in <citerefentry>
+-        <refentrytitle>systemd.exec</refentrytitle><manvolnum>5</manvolnum>
+-        </citerefentry>.
+-
+-        Secrets may be passed to the service without adding them to the
+-        world-readable Nix store, by specifying placeholder variables as
+-        the option value in Nix and setting these variables accordingly in the
+-        environment file.
+-
+-        Environment variables from this file will be interpolated into the
+-        config file using envsubst with this syntax:
+-        <literal>$ENVIRONMENT ''${VARIABLE}</literal>
+-
+-        <programlisting>
+-          # Example scrape config entry handling an OAuth bearer token
+-          {
+-            job_name = "home_assistant";
+-            metrics_path = "/api/prometheus";
+-            scheme = "https";
+-            bearer_token = "\''${HOME_ASSISTANT_BEARER_TOKEN}";
+-            [...]
+-          }
+-        </programlisting>
+-
+-        <programlisting>
+-          # Content of the environment file
+-          HOME_ASSISTANT_BEARER_TOKEN=someoauthbearertoken
+-        </programlisting>
+-
+-        Note that this file needs to be available on the host on which
+-        <literal>Prometheus</literal> is running.
+-      '';
+-    };
+-
+     configText = mkOption {
+       type = types.nullOr types.lines;
+       default = null;
+@@ -930,19 +891,12 @@ in {
+     systemd.services.prometheus = {
+       wantedBy = [ "multi-user.target" ];
+       after    = [ "network.target" ];
+-      preStart = ''
+-         ${lib.getBin pkgs.envsubst}/bin/envsubst -o "/run/prometheus/prometheus-substituted.yaml" \
+-                                                  -i "${prometheusYml}"
+-      '';
+       serviceConfig = {
+         ExecStart = "${cfg.package}/bin/prometheus" +
+           optionalString (length cmdlineArgs != 0) (" \\\n  " +
+             concatStringsSep " \\\n  " cmdlineArgs);
+         User = "prometheus";
+         Restart  = "always";
+-        EnvironmentFile = mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
+-        RuntimeDirectory = "prometheus";
+-        RuntimeDirectoryMode = "0700";
+         WorkingDirectory = workingDir;
+         StateDirectory = cfg.stateDir;
+         StateDirectoryMode = "0700";
