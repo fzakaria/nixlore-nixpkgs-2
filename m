@@ -1,17 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Gnome on recent master: Bluetooth links lost on boot
-Date: Wed, 30 Jun 2021 11:20:18 +0000
-Message-ID: <105365.c871316900@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jun 2021 12:18:00 +0000
+Message-ID: <105365.c871353370@nixpkgs.nixlore.dev>
 In-Reply-To: <105365@nixpkgs.nixlore.dev>
 References: <105365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105365#issuecomment-871316900
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105365#issuecomment-871353370
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rmcgibbo is that patch working for you? If so, any idea about if it will be included in vanilla kernels?
-
-In stable, it has gotten worse for me, now I need to restart bluetooth.service before anything will work.
+Yeah, that patch worked for me. Also upgrading past 5.9 also fixed it. I’m on 5.12 now, with no Bluetooth problems.
