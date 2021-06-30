@@ -1,19 +1,15 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.ceph: test bluestore and ceph-volume
-Date: Tue, 29 Jun 2021 22:11:26 +0000
-Message-ID: <107822.c870953185@nixpkgs.nixlore.dev>
-In-Reply-To: <107822@nixpkgs.nixlore.dev>
-References: <107822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-confinement: use /var/empty as chroot mountpoint
+Date: Wed, 30 Jun 2021 02:07:13 +0000
+Message-ID: <108028.c871042373@nixpkgs.nixlore.dev>
+In-Reply-To: <108028@nixpkgs.nixlore.dev>
+References: <108028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107822#issuecomment-870953185
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108028#issuecomment-871042373
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since bfc11c643d9e0bd2d79c5de86d0bddce589b56d0 added bluestore tests, I'm not sure how useful this MR is any more.
-
-This does use `ceph-volume` but it doesn't seem optimal since it has to be run with `--no-systemd` to avoid it trying to edit systemd files, which on NixOS are managed by Nix...
-
-Is it worth trying to update this, or should I just close it? I've been a bit low on time, but should have some time next week when I might be able to revisit it.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
