@@ -1,34 +1,32 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coq: fix issue introduced in #128603
-Date: Wed, 30 Jun 2021 07:41:53 +0000
-Message-ID: <128747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coq: fix issue introduced in #128603
+Date: Wed, 30 Jun 2021 07:41:54 +0000
+Message-ID: <128747.patch.a8e47053dee6@nixpkgs.nixlore.dev>
+In-Reply-To: <128747@nixpkgs.nixlore.dev>
+References: <128747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128747/commits/a8e47053dee641e230f0f561c5ba17e510712466
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This triggerred coq-community/coq-nix-toolbox#42.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128747
-base-commit: cd3ed54f6ea1c13d45c6772b4752ae6d2ff35997
+ pkgs/applications/science/logic/coq/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index 69753fcef2d0..b5c66289c9d3 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -130,7 +130,7 @@ self = stdenv.mkDerivation {
+       (if versionAtLeast "8.10"
+        then [ ocamlPackages.lablgtk3-sourceview3 glib gnome.adwaita-icon-theme wrapGAppsHook ]
+        else [ ocamlPackages.lablgtk ])
+-    ++ optional (versionAtLeast "8.14") [ ocamlPackages.dune_2 ]
++    ++ optional (versionAtLeast "8.14") ocamlPackages.dune_2
+   ;
+ 
+   postPatch = ''
