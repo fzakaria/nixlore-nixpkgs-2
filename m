@@ -1,29 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "superwhiskers" <superwhiskers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fontmath: 0.7.0 -> 0.8.0
-Date: Wed, 30 Jun 2021 19:43:27 +0000
-Message-ID: <128763.c871678505@nixpkgs.nixlore.dev>
-In-Reply-To: <128763@nixpkgs.nixlore.dev>
-References: <128763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencolorio: combine `dev` and `out` outputs of expat when building
+Date: Wed, 30 Jun 2021 19:44:13 +0000
+Message-ID: <128808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128763#issuecomment-871678505
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128808
+X-GitHub-Login: superwhiskers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind rebasing on top of `python-unstable`?
-```
-builder for '/nix/store/y4asdnw62vvxcfsxfgrnynhdyf1hxmci-python3.9-Faker-6.6.3.drv' failed with exit code 1; last 10 log lines:
-    File "/nix/store/37mfsqv7yqdikbkhy76iczlxp7nkpfqs-python3.9-Faker-6.6.3/lib/python3.9/site-packages/faker/utils/loading.py", line 35, in <listcomp>
-      return [name for _, name, is_pkg in pkgutil.iter_modules([path]) if is_pkg]
-    File "/nix/store/9qcqx6s645q8hri8i4ygj2s429w3nqw8-python3-3.9.5/lib/python3.9/pkgutil.py", line 130, in iter_modules
-      for i in importers:
-    File "/nix/store/9qcqx6s645q8hri8i4ygj2s429w3nqw8-python3-3.9.5/lib/python3.9/pkgutil.py", line 420, in get_importer
-      importer = path_hook(path_item)
-    File "<frozen importlib._bootstrap_external>", line 1601, in path_hook_for_FileFinder
-    File "<frozen importlib._bootstrap_external>", line 1476, in __init__
-    File "<frozen importlib._bootstrap_external>", line 177, in _path_isabs
-  AttributeError: 'PosixPath' object has no attribute 'startswith'
-```
-should be fixed.
+###### Motivation for this change
+
+#127522 broke the opencolorio build on some systems. this fixes the error emitted by cmake about libexpat lacking shared libraries
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128808
+base-commit: 42f7a84275457d3a2c794cdb96b1db626f29fe10
