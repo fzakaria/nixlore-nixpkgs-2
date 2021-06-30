@@ -1,15 +1,17 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: zettlr-1.7.5: 1 advisory [6.1]
-Date: Wed, 30 Jun 2021 14:32:05 +0000
-Message-ID: <128438.c871457906@nixpkgs.nixlore.dev>
-In-Reply-To: <128438@nixpkgs.nixlore.dev>
-References: <128438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_5_13: init at 5.13
+Date: Wed, 30 Jun 2021 15:00:08 +0000
+Message-ID: <128502.c871480593@nixpkgs.nixlore.dev>
+In-Reply-To: <128502@nixpkgs.nixlore.dev>
+References: <128502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128438#issuecomment-871457906
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128502#issuecomment-871480593
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ckauhaus I submitted this PR https://github.com/NixOS/nixpkgs/pull/128779
+You forgot to update `linuxPackages_latest` :)
+
+I opened #128785 to do that.
