@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tern: fix build
-Date: Wed, 30 Jun 2021 21:03:22 +0000
-Message-ID: <128809.c871725662@nixpkgs.nixlore.dev>
-In-Reply-To: <128809@nixpkgs.nixlore.dev>
-References: <128809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] maintainers: add khushraj
+Date: Wed, 30 Jun 2021 21:13:50 +0000
+Message-ID: <128765.c871731761@nixpkgs.nixlore.dev>
+In-Reply-To: <128765@nixpkgs.nixlore.dev>
+References: <128765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128809#issuecomment-871725662
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128765#issuecomment-871731761
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :)
+In the future please cherry-pick the commit into the PR where you are adding yourself as a maintainer to a package. This makes sure all maintainers entries are actually used and we do not collect stale ones.
