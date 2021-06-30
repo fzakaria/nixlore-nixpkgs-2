@@ -1,33 +1,39 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] seafile-shared: 8.0.1 -> 8.0.3, seafile-client: 8.0.1 -> 8.0.3
-Date: Wed, 30 Jun 2021 14:14:22 +0000
-Message-ID: <128776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] seafile-shared: 8.0.1 -> 8.0.3
+Date: Wed, 30 Jun 2021 14:14:23 +0000
+Message-ID: <128776.patch.7644ef6f57d0@nixpkgs.nixlore.dev>
+In-Reply-To: <128776@nixpkgs.nixlore.dev>
+References: <128776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128776/commits/7644ef6f57d005a47da37b8eb73df72f3f3b1256
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128776
-base-commit: 2d03841467e0b5ef11ca0b0cd1e239041d9466af
+ pkgs/misc/seafile-shared/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
+index 15a129246e18..a94964d888d5 100644
+--- a/pkgs/misc/seafile-shared/default.nix
++++ b/pkgs/misc/seafile-shared/default.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "seafile-shared";
+-  version = "8.0.1";
++  version = "8.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "haiwen";
+     repo = "seafile";
+-    rev = "d34499a2aafa024623a4210fe7f663cef13fe9a6";
+-    sha256 = "VKoGr3CTDFg3Q0X+MTlwa4BbfLB+28FeTyTJRCq37RA=";
++    rev = "v${version}";
++    sha256 = "F6kLPWZb7FttyAP7pNEn+aRcAjvZlMNXrmuHMYa0Xig=";
+   };
+ 
+   nativeBuildInputs = [
