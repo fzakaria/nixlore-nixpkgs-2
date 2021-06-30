@@ -1,15 +1,15 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.36.0 -> 1.37.0
-Date: Tue, 29 Jun 2021 23:11:32 +0000
-Message-ID: <128020.c870977433@nixpkgs.nixlore.dev>
-In-Reply-To: <128020@nixpkgs.nixlore.dev>
-References: <128020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] p4est, p4est-sc: init at current prev3-develop tip
+Date: Wed, 30 Jun 2021 01:31:41 +0000
+Message-ID: <128015.merged.1625016701@nixpkgs.nixlore.dev>
+In-Reply-To: <128015@nixpkgs.nixlore.dev>
+References: <128015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128020#issuecomment-870977433
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128015
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we are going to have a pretty quick point release: https://github.com/matrix-org/synapse/releases/tag/v1.37.1rc1 due to issues arrising from: https://mobile.twitter.com/matrixdotorg/status/1409873992454967304
+Merged into master as 458c98507315be74532de9f36d2bc5f927a6fd78.
