@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] discourse: Fix plugin support
-Date: Wed, 30 Jun 2021 22:03:57 +0000
-Message-ID: <127931.merged.1625090637@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jun 2021 22:07:34 +0000
+Message-ID: <127931.c871758559@nixpkgs.nixlore.dev>
 In-Reply-To: <127931@nixpkgs.nixlore.dev>
 References: <127931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127931
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127931#issuecomment-871758559
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 272773e1cbdd2f55f174b9b842669a39a64a700d.
+Successfully created backport PR #128823 for `release-21.05`.
