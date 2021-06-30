@@ -1,47 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k9s: 0.24.11 -> 0.24.12
-Date: Wed, 30 Jun 2021 06:16:00 +0000
-Message-ID: <128736.patch.3d4f23b0a859@nixpkgs.nixlore.dev>
-In-Reply-To: <128736@nixpkgs.nixlore.dev>
-References: <128736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phd2: 2.6.9dev1 -> 2.6.10
+Date: Wed, 30 Jun 2021 06:20:45 +0000
+Message-ID: <128737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128736/commits/3d4f23b0a859ae511dcf143ed15901c56953ebd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128737
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k9s/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update phd2 to newest upstream release, support all Linux platforms, and cleanup the derivation.
 
-diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-index cb2ca48b9077..b2788f8b0701 100644
---- a/pkgs/applications/networking/cluster/k9s/default.nix
-+++ b/pkgs/applications/networking/cluster/k9s/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "k9s";
--  version = "0.24.11";
-+  version = "0.24.12";
- 
-   src = fetchFromGitHub {
-     owner  = "derailed";
-     repo   = "k9s";
-     rev    = "v${version}";
--    sha256 = "sha256-UWY4r7pasFsmlRRKFANyxPIoNNuMPNg1gMXrAXEcqdw=";
-+    sha256 = "sha256-GuN+OAzuNus1B32ZSsnrJPrE7MQ0ZqNKDmoNe7Sa7Zs=";
-   };
- 
-   buildFlagsArray = ''
-@@ -18,7 +18,7 @@ buildGoModule rec {
-       -X github.com/derailed/k9s/cmd.commit=${src.rev}
-   '';
- 
--  vendorSha256 = "sha256-EEN3nKQBtAGG7MAa9h11KFPZ9g7xtNxhFB1i/2QS66g=";
-+  vendorSha256 = "sha256-JBWQxRaMvIbUiOD7sJiZH1SHNCdysgh5FeSmYf+FdG4=";
- 
-   doCheck = false;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128737
+base-commit: 69f2fd97210f60d5a51d7d2abd9a6635e2f5836b
