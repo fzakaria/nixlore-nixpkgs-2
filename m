@@ -1,17 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.backports-entry-points-selectable: 1.0.4 -> 1.1.0
-Date: Wed, 30 Jun 2021 17:20:59 +0000
-Message-ID: <128762.c871590023@nixpkgs.nixlore.dev>
-In-Reply-To: <128762@nixpkgs.nixlore.dev>
-References: <128762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greenfoot: 3.6.1 -> 3.7.0
+Date: Wed, 30 Jun 2021 17:22:11 +0000
+Message-ID: <128795.r696435714@nixpkgs.nixlore.dev>
+In-Reply-To: <128795@nixpkgs.nixlore.dev>
+References: <128795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128762#issuecomment-871590023
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128795#pullrequestreview-696435714
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... those non-existent release notes...
+Approved.
 
-also jaraco commonly does breaking changes in minor versions....
+Tested execution and basic functionality (creating a project, running, editing).
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
