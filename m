@@ -1,35 +1,31 @@
-From: "maxhille" <maxhille@users.noreply.github.com>
+From: "Max Hille" <mh@lambdasoup.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trezor-suite: remove sandbox startup
-Date: Wed, 30 Jun 2021 13:19:02 +0000
-Message-ID: <128770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trezor-suite: remove sandbox startup
+Date: Wed, 30 Jun 2021 13:19:03 +0000
+Message-ID: <128770.patch.ca3af0a389d6@nixpkgs.nixlore.dev>
+In-Reply-To: <128770@nixpkgs.nixlore.dev>
+References: <128770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128770/commits/ca3af0a389d6e5fa92a54bae0345195735360836
 X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trezor Suite would not start for me anymore from the `.desktop` file. Removing the sandbox parameter works for me.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128770
-base-commit: 5165af0033eb17bc9668f21215833aa1eb203f01
+ pkgs/applications/blockchains/trezor-suite/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
+index bd9e26ae73ab..4bb5f1f7a6b4 100644
+--- a/pkgs/applications/blockchains/trezor-suite/default.nix
++++ b/pkgs/applications/blockchains/trezor-suite/default.nix
+@@ -46,7 +46,7 @@ appimageTools.wrapType2 rec {
+     install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/512x512/apps/${pname}.png
+     install -m 444 -D ${appimageContents}/resources/images/icons/512x512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
+     substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
++      --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
+ 
+     # symlink system binaries instead bundled ones
+     mkdir -p $out/share/${pname}/resources/bin/{bridge,tor}
