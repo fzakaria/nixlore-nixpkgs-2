@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] weidu: init at 247
-Date: Wed, 30 Jun 2021 22:27:07 +0000
-Message-ID: <128722.rc661850788@nixpkgs.nixlore.dev>
-In-Reply-To: <128722.patch.9bf8cea055a7@nixpkgs.nixlore.dev>
-References: <128722@nixpkgs.nixlore.dev> <128722.patch.9bf8cea055a7@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jun 2021 22:27:42 +0000
+Message-ID: <128722.rc661851020@nixpkgs.nixlore.dev>
+In-Reply-To: <128722.patch.7046ee9476e2@nixpkgs.nixlore.dev>
+References: <128722@nixpkgs.nixlore.dev> <128722.patch.7046ee9476e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128722#discussion_r661850788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128722#discussion_r661851020
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/weidu/default.nix b/pkgs/tools/games/weidu/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/development/tools/elkhound/default.nix b/pkgs/development/tools/elkhound/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +      --replace elkhound ${elkhound}/bin/elkhound
+> +    done
+> +    install -Dm444 -t $out/share/doc/${pname} $src/src/elkhound/*.txt
 > +
-> +    mkdir -p obj/{.depend,x86_LINUX}
+> +    runHook postInstall
 > +  '';
 > +
-> +  nativeBuildInputs = [ elkhound ocaml' perl which ];
-> +
-> +  buildFlags = "weidu weinstall tolower";
+> +  meta = with lib; {
+> +    description = "A parser generator which emits GLR parsers, either in OCaml or C++.";
 
 ```suggestion
-  buildFlags = [ "weidu" "weinstall" "tolower" ];
+    description = "A parser generator which emits GLR parsers, either in OCaml or C++";
 ```
