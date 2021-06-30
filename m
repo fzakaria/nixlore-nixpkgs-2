@@ -1,26 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] checkra1n: init at 0.12.4
-Date: Wed, 30 Jun 2021 22:48:59 +0000
-Message-ID: <128798.rc661859359@nixpkgs.nixlore.dev>
-In-Reply-To: <128798.patch.abf071d84191@nixpkgs.nixlore.dev>
-References: <128798@nixpkgs.nixlore.dev> <128798.patch.abf071d84191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchNodeModules: init
+Date: Wed, 30 Jun 2021 22:51:40 +0000
+Message-ID: <128749.rc661860446@nixpkgs.nixlore.dev>
+In-Reply-To: <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
+References: <128749@nixpkgs.nixlore.dev> <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128798#discussion_r661859359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r661860446
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/checkra1n/default.nix b/pkgs/development/mobile/checkra1n/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib, stdenv, fetchurl }:
+> diff --git a/pkgs/build-support/fetchnodemodules/default.nix b/pkgs/build-support/fetchnodemodules/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    fi
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "checkra1n";
-> +  version = "0.12.4";
+> +    echo "Running npm ci $NPM_FLAGS"
+> +    npm ci $NPM_FLAGS
+> +  '';
 > +
-> +  src = fetchurl {
-> +    url = "https://assets.checkra.in/downloads/linux/cli/x86_64/dac9968939ea6e6bfbdedeb41d7e2579c4711dc2c5083f91dced66ca397dc51d/checkra1n";
+> +  installPhase = ''
+> +    if [[ ! -z $makeTarball ]]; then
 
-I don't like that there is no versioned download or update script.
+```suggestion
+    if [[ -n $makeTarball ]]; then
+```
