@@ -1,36 +1,53 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/workflows/periodic-merge-*: Tiny improvements
-Date: Wed, 30 Jun 2021 22:46:38 +0000
-Message-ID: <128828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/workflows/periodic-merge-*: Tiny improvements
+Date: Wed, 30 Jun 2021 22:46:39 +0000
+Message-ID: <128828.patch.4acf281f00ac@nixpkgs.nixlore.dev>
+In-Reply-To: <128828@nixpkgs.nixlore.dev>
+References: <128828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128828/commits/4acf281f00accf0533a78eff7f2f876aff1195b2
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1. I think `0` is clearer than `*/24`.
-2. Add hour labels to disambiguate in the list of workflows that github displays.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128828
-base-commit: bbe66636f4dee107b6e710eefca4b4dd3f691ef4
+ .github/workflows/periodic-merge-24h.yml | 4 ++--
+ .github/workflows/periodic-merge-6h.yml  | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index 3ad8f5cf5bea..adc8fa1e3ea4 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -5,14 +5,14 @@
+ #  * and make sure that all major rebuilds happen before the staging
+ #    branch get’s merged back into its base branch.
+ 
+-name: "Periodic Merges"
++name: "Periodic Merges (24h)"
+ 
+ 
+ on:
+   schedule:
+     # * is a special character in YAML so you have to quote this string
+     # Merge every 6 hours
+-    - cron:  '0 */24 * * *'
++    - cron:  '0 0 * * *'
+ 
+ jobs:
+   periodic-merge:
+diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
+index bbf62cb5dbcc..8ec4da1d8773 100644
+--- a/.github/workflows/periodic-merge-6h.yml
++++ b/.github/workflows/periodic-merge-6h.yml
+@@ -5,7 +5,7 @@
+ #  * and make sure that all major rebuilds happen before the staging
+ #    branch get’s merged back into its base branch.
+ 
+-name: "Periodic Merges"
++name: "Periodic Merges (6h)"
+ 
+ 
+ on:
