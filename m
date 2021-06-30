@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] ois: 1.5 -> 1.5.1
-Date: Tue, 29 Jun 2021 08:29:27 +0000
-Message-ID: <122891.c870391403@nixpkgs.nixlore.dev>
-In-Reply-To: <122891@nixpkgs.nixlore.dev>
-References: <122891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: add -D flag to prevent forking into a separate process
+Date: Wed, 30 Jun 2021 11:05:40 +0000
+Message-ID: <122844.r695991140@nixpkgs.nixlore.dev>
+In-Reply-To: <122844@nixpkgs.nixlore.dev>
+References: <122844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122891#issuecomment-870391403
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122844#pullrequestreview-695991140
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, so the bugfix update does manage to break detection by stuntrally… annoyinh
+Approved.
+
+This change makes sense and we see another project using it. The only unfortunate part is that we don't explicitly understand why `Type = "forking";` doesn't work... 🤔 Anyone care to dig into that for a few minutes to solve the mystery? Regardless, if this has been tested well enough I think we're good to merge.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
