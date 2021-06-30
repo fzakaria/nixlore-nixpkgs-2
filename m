@@ -1,24 +1,20 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Coq: adapt for upcoming 8.14
-Date: Wed, 30 Jun 2021 07:34:48 +0000
-Message-ID: <128603.rc661206032@nixpkgs.nixlore.dev>
-In-Reply-To: <128603.rc661205835@nixpkgs.nixlore.dev>
-References: <128603@nixpkgs.nixlore.dev> <128603.rc661205835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-dns: 1.1.9 -> 1.1.10
+Date: Wed, 30 Jun 2021 07:36:46 +0000
+Message-ID: <128739.c871168787@nixpkgs.nixlore.dev>
+In-Reply-To: <128739@nixpkgs.nixlore.dev>
+References: <128739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128603#discussion_r661206032
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128739#issuecomment-871168787
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-> @@ -129,14 +129,15 @@ self = stdenv.mkDerivation {
->      ++ optionals buildIde
->        (if versionAtLeast "8.10"
->         then [ ocamlPackages.lablgtk3-sourceview3 glib gnome.adwaita-icon-theme wrapGAppsHook ]
-> -       else [ ocamlPackages.lablgtk ]);
-> +       else [ ocamlPackages.lablgtk ])
-> +    ++ optional (versionAtLeast "8.14") [ ocamlPackages.dune_2 ]
+Result of `nixpkgs-review pr 128739` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@Zimmi48
+  2 packages built:
+
+- python38Packages.async-dns
+- python39Packages.async-dns
