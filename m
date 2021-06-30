@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.svglite: Fix nativeBuildInputs
-Date: Wed, 30 Jun 2021 17:15:55 +0000
-Message-ID: <128602.c871586693@nixpkgs.nixlore.dev>
-In-Reply-To: <128602@nixpkgs.nixlore.dev>
-References: <128602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.pyahocorasick: 1.4.0 -> 1.4.1
+Date: Wed, 30 Jun 2021 17:20:42 +0000
+Message-ID: <128741.c871589826@nixpkgs.nixlore.dev>
+In-Reply-To: <128741@nixpkgs.nixlore.dev>
+References: <128741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128602#issuecomment-871586693
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128741#issuecomment-871589826
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's inline with all of the other rPackages, so it's at least consistent in it's current state.
-
-Maybe all of rPackages should be revisited? At the very least, it seems to work.
+What's the community policy about grouping several packages update in a single PR?
