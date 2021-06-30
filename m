@@ -1,53 +1,20 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.drumstick: 2.2.1 -> 2.3.0
-Date: Wed, 30 Jun 2021 21:25:24 +0000
-Message-ID: <128769.c871738460@nixpkgs.nixlore.dev>
-In-Reply-To: <128769@nixpkgs.nixlore.dev>
-References: <128769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] kubernetes: make tests pass by fixing a conntrack-tools dep and a missing dir
+Date: Wed, 30 Jun 2021 21:26:29 +0000
+Message-ID: <128818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128769#issuecomment-871738460
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128818
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128769` at 6f03c528 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.05`, triggered by a label in #128546.
 
-  1 package failed to build:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- libsForQt512.minuet <https://gist.github.com/f03573f23d5356111cccb83964a50001>
-
-  7 packages built successfully:
-
-- kmetronome
-- libsForQt5.drumstick (libsForQt515.drumstick ,plasma5Packages.drumstick)
-- libsForQt5.minuet (libsForQt515.minuet ,plasma5Packages.minuet)
-- libsForQt512.drumstick
-- libsForQt514.drumstick
-- libsForQt514.minuet
-- vmpk
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 128769` at 6f03c528 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- libsForQt512.minuet <https://gist.github.com/69950d329281eec24e7f7de4394f04cd>
-
-  7 packages built successfully:
-
-- kmetronome
-- libsForQt5.drumstick (libsForQt515.drumstick ,plasma5Packages.drumstick)
-- libsForQt5.minuet (libsForQt515.minuet ,plasma5Packages.minuet)
-- libsForQt512.drumstick
-- libsForQt514.drumstick
-- libsForQt514.minuet
-- vmpk
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128818
+base-commit: beb05a45aad4a4dce9d42baaf38f616a7514c642
