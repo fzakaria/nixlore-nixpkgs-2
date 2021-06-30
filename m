@@ -1,19 +1,19 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kmail: fix calling ext. applications
-Date: Mon, 21 Jun 2021 12:10:38 +0000
-Message-ID: <108824.c864982525@nixpkgs.nixlore.dev>
-In-Reply-To: <108824@nixpkgs.nixlore.dev>
-References: <108824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Octave modules
+Date: Wed, 30 Jun 2021 13:03:13 +0000
+Message-ID: <108562.c871385270@nixpkgs.nixlore.dev>
+In-Reply-To: <108562@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108824#issuecomment-864982525
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#issuecomment-871385270
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, those patches are quite NixOS-specific (hardcoding the binary path for external applications called via `QStandardPaths::findExecutable()` to their store path), as on all other distros, said external applications should be located dynamically based on the runtime environment's `$PATH`.
+Hey, @doronbehar. Sorry for the ping, and i know this isn't exactly the right place to ask, but i've looked around and couldn't get `symbolic` working using nix at all.
 
-Auto-patching all usages of `QStandardPaths::findExecutable()` during buildtime (even for all other Qt applications) won't work as well, as there's no proper way to always determine the application to be executed.
+Should `nix-shell -p octave octavePackages.symbolic` be enough to get octave to load symbolic, or am i missing something?
 
-So wrapping `kmail` + `kontact` seperately seems to be most reasonable approach IMHO.
+I'd love to help document this if at all possible, too.
