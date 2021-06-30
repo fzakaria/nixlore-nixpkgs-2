@@ -1,50 +1,30 @@
-From: "Austin Butler" <austinabutler@gmail.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.identify: 1.6.1 -> 2.2.10
-Date: Wed, 30 Jun 2021 05:08:27 +0000
-Message-ID: <128730.patch.36d6e428ad41@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Apply suggestions from code review
+Date: Wed, 30 Jun 2021 05:08:28 +0000
+Message-ID: <128730.patch.a31fe49b96b1@nixpkgs.nixlore.dev>
 In-Reply-To: <128730@nixpkgs.nixlore.dev>
 References: <128730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128730/commits/36d6e428ad4157c0a4d0dbecd0ddfea609cdcc9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128730/commits/a31fe49b96b10e59a4bfd76f67a18ed7a0f3ad97
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/identify/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/editdistance-s/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-index cb4d538da3dd..15850707b187 100644
---- a/pkgs/development/python-modules/identify/default.nix
-+++ b/pkgs/development/python-modules/identify/default.nix
-@@ -2,23 +2,23 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pytestCheckHook
--, editdistance
-+, editdistance-s
- }:
+diff --git a/pkgs/development/python-modules/editdistance-s/default.nix b/pkgs/development/python-modules/editdistance-s/default.nix
+index b3659e0710d9..8d9be707f9b4 100644
+--- a/pkgs/development/python-modules/editdistance-s/default.nix
++++ b/pkgs/development/python-modules/editdistance-s/default.nix
+@@ -9,7 +9,6 @@ buildPythonPackage rec {
+   pname = "editdistance-s";
+   version = "1.0.0";
  
- buildPythonPackage rec {
-   pname = "identify";
--  version = "1.6.1";
-+  version = "2.2.10";
- 
- 
+-
    src = fetchFromGitHub {
-     owner = "pre-commit";
+     owner = "asottile";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "1sqhqqjp53dwm8yq4nrgggxbvzs3szbg49z5sj2ss9xzlgmimclm";
-+    sha256 = "017xcwm8m42a1v3v0fs8v3m2sga97rx9a7vk0cb2g14777f4w4si";
-   };
- 
-   checkInputs = [
--    editdistance
-+    editdistance-s
-     pytestCheckHook
-   ];
- 
