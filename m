@@ -1,17 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.pyahocorasick: 1.4.0 -> 1.4.1
-Date: Wed, 30 Jun 2021 18:52:54 +0000
-Message-ID: <128741.c871648243@nixpkgs.nixlore.dev>
-In-Reply-To: <128741@nixpkgs.nixlore.dev>
-References: <128741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] pantheon.notes-up: 2.0.2 -> unstable-2020-12-29
+Date: Wed, 30 Jun 2021 18:58:06 +0000
+Message-ID: <128707.c871651347@nixpkgs.nixlore.dev>
+In-Reply-To: <128707@nixpkgs.nixlore.dev>
+References: <128707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128741#issuecomment-871648243
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128707#issuecomment-871651347
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the community policy about grouping several packages update in a single PR?
+Result of `nixpkgs-review pr 128707` at 6a033a0b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think that there is one. My personal view is to keep all commits together which are fixing build failures or are needed in one way or another by the packages that are re-rebuilt because of the first commit.
+  2 packages built successfully:
+
+- notes-up
+- pantheon.notes-up
+
+--------
+
+Result of `nixpkgs-review pr 128707` at 6a033a0b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- notes-up
+- pantheon.notes-up
