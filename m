@@ -1,35 +1,70 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] praat: 6.0.43 -> 6.1.50
-Date: Wed, 30 Jun 2021 13:59:50 +0000
-Message-ID: <128774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] praat: 6.0.43 -> 6.1.50
+Date: Wed, 30 Jun 2021 13:59:51 +0000
+Message-ID: <128774.patch.505468f48d41@nixpkgs.nixlore.dev>
+In-Reply-To: <128774@nixpkgs.nixlore.dev>
+References: <128774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128774/commits/505468f48d415dc1c6bbd1185411b3b7eeb135f5
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix build, switch to GTK 3, enable pulseaudio (without it praat is silent until reconfigured).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128774
-base-commit: 8a6ccd44f2f9937d4e78b2748921bd63b6011281
+ pkgs/applications/audio/praat/default.nix | 30 +++++++++++++----------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/audio/praat/default.nix b/pkgs/applications/audio/praat/default.nix
+index 239b62a40266..66a14fa05b28 100644
+--- a/pkgs/applications/audio/praat/default.nix
++++ b/pkgs/applications/audio/praat/default.nix
+@@ -1,30 +1,34 @@
+-{ lib, stdenv, fetchurl, alsa-lib, gtk2, pkg-config }:
++{ lib, stdenv, fetchFromGitHub, pkg-config, wrapGAppsHook, alsa-lib, gtk3, libpulseaudio }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "praat";
+-  version = "6.0.43";
++  version = "6.1.50";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/praat/praat/archive/v${version}.tar.gz";
+-    sha256 = "1l13bvnl7sv8v6s5z63201bhzavnj6bnqcj446akippsam13z4sf";
++  src = fetchFromGitHub {
++    owner = "praat";
++    repo = "praat";
++    rev = "v${version}";
++    sha256 = "11cw4292pml71hdnfy8y91blwyh45dyam1ywr09355zk44c5njpq";
+   };
+ 
+   configurePhase = ''
+-    cp makefiles/makefile.defs.linux.alsa makefile.defs
++    cp makefiles/makefile.defs.linux.pulse makefile.defs
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp praat $out/bin
++    install -Dt $out/bin praat
+   '';
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ alsa-lib gtk2 ];
++  nativeBuildInputs = [ pkg-config wrapGAppsHook ];
++  buildInputs = [ alsa-lib gtk3 libpulseaudio ];
+ 
+-  meta = {
++  enableParallelBuilding = true;
++
++  meta = with lib; {
+     description = "Doing phonetics by computer";
+     homepage = "https://www.fon.hum.uva.nl/praat/";
+-    license = lib.licenses.gpl2Plus; # Has some 3rd-party code in it though
+-    platforms = lib.platforms.linux;
++    license = licenses.gpl2Plus; # Has some 3rd-party code in it though
++    maintainers = with maintainers; [ orivej ];
++    platforms = platforms.linux;
+   };
+ }
