@@ -1,70 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 93.0.4549.3 -> 93.0.4557.4
-Date: Wed, 30 Jun 2021 18:18:56 +0000
-Message-ID: <128802.patch.5cae43456679@nixpkgs.nixlore.dev>
-In-Reply-To: <128802@nixpkgs.nixlore.dev>
-References: <128802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] shared-mime-info: strictdeps
+Date: Wed, 30 Jun 2021 18:25:58 +0000
+Message-ID: <128803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128802/commits/5cae43456679428a675fb7074b48ceb5aa3f73e4
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128803
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would need to temporarily remove "ffmpeg" from gnSystemLibraries and
-disable use_thin_lto to fix the build (theoretically).
----
- .../networking/browsers/chromium/common.nix          | 12 ------------
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 2 files changed, 6 insertions(+), 18 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index e8664690df29..18565f31a2fb 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -175,18 +175,6 @@ let
-         sha256 = "1bxdhxmiy6h4acq26lq43x2mxx6rawmfmlgsh5j7w8kyhkw5af0c";
-         revert = true;
-       })
--      # To fix build errors with the older system FFmpeg:
--      (githubPatch {
--        # unbundle: add libavcodec/packet.h to shim headers
--        commit = "e4d228ec30607b06bf3fed77497abef89c29966a";
--        sha256 = "02jg2bdmgjcpmk6alb72jc93wy3nf2fpa72hb4aarq337i2mwn4v";
--      })
--      (githubPatch {
--        # Roll src/third_party/ffmpeg/ 7e1d53a09..cf7ee6598 (1000 commits)
--        commit = "3ec3b2992238d4b4764f99f04605e154688c7990";
--        sha256 = "1fwb154s5qcis490rvcvm14zrmaj59g5lg9zg8ada36vw9hycbrf";
--        revert = true;
--      })
-     ];
- 
-     postPatch = ''
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index bca947df473b..9dc9c40df0c1 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,15 +31,15 @@
-     }
-   },
-   "dev": {
--    "version": "93.0.4549.3",
--    "sha256": "0bkr67n1d75ayd1d9sa57c99j85r83gadzfs8iw7kwiha9g0mjgp",
--    "sha256bin64": "1hac6m668nrdzvfqx3vyc74pnx8lf973m1jxnm3cfy83g7wynphz",
-+    "version": "93.0.4557.4",
-+    "sha256": "06397k5mkrrdrmd7icyvd1ifnmhincgw5nskgc3m436qzzifsab9",
-+    "sha256bin64": "1q2c2dhx1yya6vhr82asf7h2zrv6kjzjv1a0zlfxkp3i6lnivgrd",
-     "deps": {
-       "gn": {
--        "version": "2021-06-18",
-+        "version": "2021-06-25",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "170c2dba1e0c0299fe8c6a441caf2f2352a42ae0",
--        "sha256": "1ylx8a5fxq7aciqs0mx7fld763sqkqn39lb9k951w6gksm15lrn3"
-+        "rev": "4d207c94eab41f09c9a8505eb47f3d2919e47943",
-+        "sha256": "1jfgksa7rifh3ynnmd7m8xxggwxckz0jnwjaq9m5xapksb89hbn1"
-       }
-     }
-   },
+The second commit of #128553 felt a little dirty because it specified an incomplete dependency list in order to avoid triggering rebuilds when not cross-compiling. This reverts the change and also sets `strictDeps` now because we can.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128803
+base-commit: b1baf6bf698883c1252055df57e57b4d99b9c6dc
