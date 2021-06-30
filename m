@@ -1,24 +1,56 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.backports-entry-points-selectable: 1.0.4 -> 1.1.0
-Date: Wed, 30 Jun 2021 18:42:52 +0000
-Message-ID: <128762.c871642070@nixpkgs.nixlore.dev>
-In-Reply-To: <128762@nixpkgs.nixlore.dev>
-References: <128762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.pyahocorasick: 1.4.0 -> 1.4.1
+Date: Wed, 30 Jun 2021 18:46:32 +0000
+Message-ID: <128741.c871644344@nixpkgs.nixlore.dev>
+In-Reply-To: <128741@nixpkgs.nixlore.dev>
+References: <128741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128762#issuecomment-871642070
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128741#issuecomment-871644344
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That works for me, too. I was meaning to wait with the update after merging the pytest-randomly update so it couldn’t break anything, but I would be even happier if I don’t need to maintain it anymore :)
+Result of `nixpkgs-review pr 128741` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> On 30. Jun 2021, at 20:05, Jonathan Ringer ***@***.***> wrote:
-> 
-> ﻿
-> actually, this is only used in pytest-randomly and it's getting removed in #123573. could we also just remove the package as a whole in #123573?
-> 
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub, or unsubscribe.
+  2 packages failed to build:
+
+- python38Packages.tern
+- python39Packages.tern
+
+  33 packages built:
+
+- detect-secrets
+- python38Packages.angr
+- python38Packages.angrop
+- python38Packages.cle
+- python38Packages.debian-inspector
+- python38Packages.extractcode
+- python38Packages.extractcode-7z
+- python38Packages.extractcode-libarchive
+- python38Packages.karton-autoit-ripper
+- python38Packages.karton-config-extractor
+- python38Packages.malduck
+- python38Packages.pefile
+- python38Packages.pyahocorasick
+- python38Packages.pyimpfuzzy
+- python38Packages.qiling
+- python38Packages.scancode-toolkit
+- python39Packages.angr
+- python39Packages.angrop
+- python39Packages.cle
+- python39Packages.debian-inspector
+- python39Packages.extractcode
+- python39Packages.extractcode-7z
+- python39Packages.extractcode-libarchive
+- python39Packages.karton-autoit-ripper
+- python39Packages.karton-config-extractor
+- python39Packages.malduck
+- python39Packages.pefile
+- python39Packages.pyahocorasick
+- python39Packages.pyimpfuzzy
+- python39Packages.qiling
+- python39Packages.scancode-toolkit
+- xorex
+- yarGen
