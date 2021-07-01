@@ -1,19 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/doc/configuration/adding-custom-packages to CommonMark
-Date: Thu, 01 Jul 2021 11:49:52 +0000
-Message-ID: <128222.c872178697@nixpkgs.nixlore.dev>
-In-Reply-To: <128222@nixpkgs.nixlore.dev>
-References: <128222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
+Date: Thu, 01 Jul 2021 12:24:59 +0000
+Message-ID: <128503.rc662242366@nixpkgs.nixlore.dev>
+In-Reply-To: <128503.rc660018277@nixpkgs.nixlore.dev>
+References: <128503@nixpkgs.nixlore.dev> <128503.rc660018277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128222#issuecomment-872178697
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r662242366
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR for #128222 and #128225 :
+> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+> @@ -23,6 +23,8 @@ assertExecutable() {
+>  
+>  # --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
+>  # --suffix
+> +# --prefix-dedup    ENV SEP VAL   : same as --prefix/--suffix, but adding the same value twice skips it
+> +# --suffix-dedup
 
-#128878
-
-PTAL, thanks in advance for reviewing :-)
+Yeah, with proper regexes all my issues are solvable. I've cleaned this up, making it as readable as I could, and fit it into the current solution.
