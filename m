@@ -1,24 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
-Date: Thu, 01 Jul 2021 05:31:16 +0000
-Message-ID: <127736.rc661986360@nixpkgs.nixlore.dev>
-In-Reply-To: <127736.rc661055548@nixpkgs.nixlore.dev>
-References: <127736@nixpkgs.nixlore.dev> <127736.rc661055548@nixpkgs.nixlore.dev>
+Subject: Re: Screen recording on Plasma/Wayland does not work
+Date: Thu, 01 Jul 2021 09:30:15 +0000
+Message-ID: <127849.c872086127@nixpkgs.nixlore.dev>
+In-Reply-To: <127849@nixpkgs.nixlore.dev>
+References: <127849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#discussion_r661986360
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127849#issuecomment-872086127
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -629,7 +647,7 @@ export NIX_INDENT_MAKE=1
-> 
->  if [ -z "${NIX_BUILD_CORES:-}" ]; then
->    NIX_BUILD_CORES="1"
-> -elif [ "$NIX_BUILD_CORES" -le 0 ]; then
-> +elif (( "$NIX_BUILD_CORES" <= 0 )); then
-
-the "recommended" way to do arithmetic is to use ((...))
-I'm happy to revert that commit if you feel strongly about not using that syntax
+Screensharing does not work in firefox either. It displays the permission request popup which shows the option to "select window or screen" but that option is disabled.
