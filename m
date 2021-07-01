@@ -1,82 +1,62 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.itauto: init at 8.13+no
-Date: Thu, 01 Jul 2021 10:53:48 +0000
-Message-ID: <128869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.itauto: init at 8.13+no
+Date: Thu, 01 Jul 2021 10:53:49 +0000
+Message-ID: <128869.patch.9fd32c912106@nixpkgs.nixlore.dev>
+In-Reply-To: <128869@nixpkgs.nixlore.dev>
+References: <128869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128869/commits/9fd32c9121069f07a53c88863969e290d4d0a211
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add [itauto](https://gitlab.inria.fr/fbesson/itauto) as seen at ITP 2021.
-
-Example shell session:
-```coq
-$ coqtop
-Welcome to Coq 8.13.2 (January 1980)
-
-Coq < Require Import Cdcl.Itauto.
-[Loading ML file ring_plugin.cmxs ... done]
-[Loading ML file zify_plugin.cmxs ... done]
-[Loading ML file micromega_plugin.cmxs ... done]
-[Loading ML file omega_plugin.cmxs ... done]
-[Loading ML file int63_syntax_plugin.cmxs ... done]
-[Loading ML file cdcl_plugin.cmxs ... done]
-
-Coq < Goal forall {A: Type} (x y z: A) (p: Prop), x = y -> y = z -> (x = z -> p) -> p.
-1 subgoal
-  
-  ============================
-  forall (A : Type) (x y z : A) (p : Prop),
-  x = y -> y = z -> (x = z -> p) -> p
-
-Unnamed_thm < intros. Fail intuition congruence.
-1 subgoal
-  
-  A : Type
-  x, y, z : A
-  p : Prop
-  H : x = y
-  H0 : y = z
-  H1 : x = z -> p
-  ============================
-  p
-
-The command has indeed failed with message:
-Tactic failure: congruence failed.
-
-Unnamed_thm < Undo. Undo.
-
-1 subgoal
-  
-  ============================
-  forall (A : Type) (x y z : A) (p : Prop),
-  x = y -> y = z -> (x = z -> p) -> p
-
-Unnamed_thm < itauto congruence.
-No more subgoals.
-
-Unnamed_thm < Qed.
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128869
-base-commit: c3d5131e30a879e6b42dc65779890bbf95c73b74
+ .../coq-modules/itauto/default.nix            | 24 +++++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  1 +
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/itauto/default.nix
+
+diff --git a/pkgs/development/coq-modules/itauto/default.nix b/pkgs/development/coq-modules/itauto/default.nix
+new file mode 100644
+index 000000000000..66791b130614
+--- /dev/null
++++ b/pkgs/development/coq-modules/itauto/default.nix
+@@ -0,0 +1,24 @@
++{ lib, mkCoqDerivation, coq, version ? null }:
++with lib;
++
++mkCoqDerivation rec {
++  pname = "itauto";
++  owner = "fbesson";
++  domain = "gitlab.inria.fr";
++
++  release."8.13+no".sha256 = "sha256-gXoxtLcHPoyjJkt7WqvzfCMCQlh6kL2KtCGe3N6RC/A=";
++  inherit version;
++  defaultVersion = with versions; switch coq.coq-version [
++    { case = isGe "8.13"; out = "8.13+no"; }
++  ] null;
++
++  mlPlugin = true;
++  extraBuildInputs = (with coq.ocamlPackages; [ ocamlbuild ]);
++  enableParallelBuilding = false;
++
++  meta = {
++    description = "A reflexive SAT solver parameterised by a leaf tactic and Nelson-Oppen support";
++    maintainers = with maintainers; [ siraben ];
++    license = licenses.gpl3Plus;
++  };
++}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index f0e54a9ce1d1..6fc0500ed53e 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -49,6 +49,7 @@ let
+       interval = callPackage ../development/coq-modules/interval {};
+       InfSeqExt = callPackage ../development/coq-modules/InfSeqExt {};
+       iris = callPackage ../development/coq-modules/iris {};
++      itauto = callPackage ../development/coq-modules/itauto { };
+       ITree = callPackage ../development/coq-modules/ITree { };
+       ltac2 = callPackage ../development/coq-modules/ltac2 {};
+       math-classes = callPackage ../development/coq-modules/math-classes { };
