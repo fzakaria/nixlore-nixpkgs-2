@@ -1,26 +1,20 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helm-secrets: 3.7.0 -> 3.8.1
-Date: Thu, 01 Jul 2021 03:09:56 +0000
-Message-ID: <128805.rc661939576@nixpkgs.nixlore.dev>
-In-Reply-To: <128805.rc661886646@nixpkgs.nixlore.dev>
-References: <128805@nixpkgs.nixlore.dev> <128805.rc661886646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] zabbixAgent: add bash to $PATH
+Date: Thu, 01 Jul 2021 03:11:30 +0000
+Message-ID: <128840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128805#discussion_r661939576
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128840
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-> @@ -2,7 +2,7 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "helm-secrets";
-> -  version = "3.7.0";
-> +  version = "3.8.1";
->  
->    src = fetchFromGitHub {
->      owner = "jkroepke";
+Bot-based backport to `release-21.05`, triggered by a label in #126284.
 
-I had to use nix-prefetch-github. Weird.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128840
+base-commit: beb05a45aad4a4dce9d42baaf38f616a7514c642
