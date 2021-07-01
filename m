@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.05] vault-bin: wrap with gawk glibc
-Date: Thu, 01 Jul 2021 15:40:11 +0000
-Message-ID: <128849.c872349886@nixpkgs.nixlore.dev>
-In-Reply-To: <128849@nixpkgs.nixlore.dev>
-References: <128849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dua: 2.13.1 -> 2.14.1
+Date: Thu, 01 Jul 2021 15:44:16 +0000
+Message-ID: <128775.merged.1625154256@nixpkgs.nixlore.dev>
+In-Reply-To: <128775@nixpkgs.nixlore.dev>
+References: <128775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128849#issuecomment-872349886
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128775
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests passed
+Merged into staging as 8a6e3215ce084fef54d927a292198b44d4258c9c.
