@@ -1,34 +1,44 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] php74: 7.4.20 -> 7.4.21
-Date: Thu, 01 Jul 2021 12:14:06 +0000
-Message-ID: <128881.patch.cf9fe3942e90@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] phpPackages.dom: drop patch
+Date: Thu, 01 Jul 2021 12:14:07 +0000
+Message-ID: <128881.patch.4c424870e62a@nixpkgs.nixlore.dev>
 In-Reply-To: <128881@nixpkgs.nixlore.dev>
 References: <128881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128881/commits/cf9fe3942e90eb6f97cfb69daa391b83f9868883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128881/commits/4c424870e62a5095896b48a12e9903835f6a5e53
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2021-21705 and CVE-2021-21704
+does not apply to to 7.4.21 and 8.0.8 anymore
 ---
- pkgs/development/interpreters/php/7.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/php-packages.nix | 14 --------------
+ 1 file changed, 14 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/7.4.nix b/pkgs/development/interpreters/php/7.4.nix
-index 7640e6bc6463..1e72f7b48b4a 100644
---- a/pkgs/development/interpreters/php/7.4.nix
-+++ b/pkgs/development/interpreters/php/7.4.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "7.4.20";
--    sha256 = "0d5ncz97y0271dsmz269wl4721vhq2fn6pmm9rxglc756p36pnha";
-+    version = "7.4.21";
-+    sha256 = "0al2697d5hwq0f39rgncl1pwfxzzpc0afmr0fjvw5qjpww163v1n";
-   });
- 
- in
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 16d3c71d5248..3ceaf784af3b 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -257,20 +257,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+         {
+           name = "dom";
+           buildInputs = [ libxml2 ];
+-          patches = [
+-            # https://github.com/php/php-src/pull/7030
+-            (fetchpatch {
+-              url = "https://github.com/php/php-src/commit/4cc261aa6afca2190b1b74de39c3caa462ec6f0b.patch";
+-              sha256 = "11qsdiwj1zmpfc2pgh6nr0sn7qa1nyjg4jwf69cgwnd57qfjcy4k";
+-              excludes = [ "ext/dom/tests/bug43364.phpt" "ext/dom/tests/bug80268.phpt" ];
+-            })
+-          ];
+-          # For some reason `patch` fails to remove these files correctly.
+-          # Since `postPatch` is already used in `mkExtension`, we have to make it here.
+-          preCheck = ''
+-            rm tests/bug43364.phpt
+-            rm tests/bug80268.phpt
+-          '';
+           configureFlags = [ "--enable-dom" ]
+             # Required to build on darwin.
+             ++ lib.optionals (lib.versionOlder php.version "7.4") [ "--with-libxml-dir=${libxml2.dev}" ];
