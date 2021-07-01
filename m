@@ -1,176 +1,198 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] nixos: nixos/doc/manual/configuration/ipv4-config.xml to CommonMark
-Date: Thu, 01 Jul 2021 15:24:55 +0000
-Message-ID: <128892.patch.3d423e2b1563@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] nixos: nixos/doc/manual/configuration/ipv6-config.xml to CommonMark
+Date: Thu, 01 Jul 2021 15:24:56 +0000
+Message-ID: <128892.patch.dbd2d379da8a@nixpkgs.nixlore.dev>
 In-Reply-To: <128892@nixpkgs.nixlore.dev>
 References: <128892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128892/commits/3d423e2b1563ef4d38d0bb190935a26b58409b67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128892/commits/dbd2d379da8aafc41a2bdaff0a7226dd88527b9e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration/ipv4-config.section.md      | 35 +++++++++++++++
- .../doc/manual/configuration/ipv4-config.xml  | 43 -------------------
+ .../configuration/ipv6-config.section.md      | 42 +++++++++++++++
+ .../doc/manual/configuration/ipv6-config.xml  | 54 -------------------
  nixos/doc/manual/configuration/networking.xml |  2 +-
- .../configuration/ipv4-config.section.xml     | 43 +++++++++++++++++++
- 4 files changed, 79 insertions(+), 44 deletions(-)
- create mode 100644 nixos/doc/manual/configuration/ipv4-config.section.md
- delete mode 100644 nixos/doc/manual/configuration/ipv4-config.xml
- create mode 100644 nixos/doc/manual/from_md/configuration/ipv4-config.section.xml
+ .../configuration/ipv6-config.section.xml     | 47 ++++++++++++++++
+ 4 files changed, 90 insertions(+), 55 deletions(-)
+ create mode 100644 nixos/doc/manual/configuration/ipv6-config.section.md
+ delete mode 100644 nixos/doc/manual/configuration/ipv6-config.xml
+ create mode 100644 nixos/doc/manual/from_md/configuration/ipv6-config.section.xml
 
-diff --git a/nixos/doc/manual/configuration/ipv4-config.section.md b/nixos/doc/manual/configuration/ipv4-config.section.md
+diff --git a/nixos/doc/manual/configuration/ipv6-config.section.md b/nixos/doc/manual/configuration/ipv6-config.section.md
 new file mode 100644
-index 000000000000..8a870df60945
+index 000000000000..6d51a21aa64a
 --- /dev/null
-+++ b/nixos/doc/manual/configuration/ipv4-config.section.md
-@@ -0,0 +1,35 @@
-+# IPv4 Configuration {#sec-ipv4}
++++ b/nixos/doc/manual/configuration/ipv6-config.section.md
+@@ -0,0 +1,42 @@
++# IPv6 Configuration {#sec-ipv6}
 +
-+By default, NixOS uses DHCP (specifically, `dhcpcd`) to automatically
-+configure network interfaces. However, you can configure an interface
-+manually as follows:
++IPv6 is enabled by default. Stateless address autoconfiguration is used
++to automatically assign IPv6 addresses to all interfaces, and Privacy
++Extensions (RFC 4946) are enabled by default. You can adjust the default
++for this by setting [`networking.tempAddresses`](options.html#opt-networking.tempAddresses). This option
++may be overridden on a per-interface basis by
++[`networking.interfaces.<name>.tempAddress`](options.html#opt-networking.interfaces._name_.tempAddress). You can disable
++IPv6 support globally by setting:
 +
 +```nix
-+networking.interfaces.eth0.ipv4.addresses = [ {
-+  address = "192.168.1.2";
-+  prefixLength = 24;
++networking.enableIPv6 = false;
++```
++
++You can disable IPv6 on a single interface using a normal sysctl (in
++this example, we use interface `eth0`):
++
++```nix
++boot.kernel.sysctl."net.ipv6.conf.eth0.disable_ipv6" = true;
++```
++
++As with IPv4 networking interfaces are automatically configured via
++DHCPv6. You can configure an interface manually:
++
++```nix
++networking.interfaces.eth0.ipv6.addresses = [ {
++  address = "fe00:aa:bb:cc::2";
++  prefixLength = 64;
 +} ];
 +```
 +
-+Typically you'll also want to set a default gateway and set of name
-+servers:
++For configuring a gateway, optionally with explicitly specified
++interface:
 +
 +```nix
-+networking.defaultGateway = "192.168.1.1";
-+networking.nameservers = [ "8.8.8.8" ];
++networking.defaultGateway6 = {
++  address = "fe00::1";
++  interface = "enp0s3";
++};
 +```
 +
-+::: {.note}
-+Statically configured interfaces are set up by the systemd service
-+`interface-name-cfg.service`. The default gateway and name server
-+configuration is performed by `network-setup.service`.
-+:::
-+
-+The host name is set using [`networking.hostName`](options.html#opt-networking.hostName):
-+
-+```nix
-+networking.hostName = "cartman";
-+```
-+
-+The default host name is `nixos`. Set it to the empty string (`""`) to
-+allow the DHCP server to provide the host name.
-diff --git a/nixos/doc/manual/configuration/ipv4-config.xml b/nixos/doc/manual/configuration/ipv4-config.xml
++See [](#sec-ipv4) for similar examples and additional information.
+diff --git a/nixos/doc/manual/configuration/ipv6-config.xml b/nixos/doc/manual/configuration/ipv6-config.xml
 deleted file mode 100644
-index 884becf0979a..000000000000
---- a/nixos/doc/manual/configuration/ipv4-config.xml
+index 45e85dbf3dfd..000000000000
+--- a/nixos/doc/manual/configuration/ipv6-config.xml
 +++ /dev/null
-@@ -1,43 +0,0 @@
+@@ -1,54 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="sec-ipv4">
-- <title>IPv4 Configuration</title>
+-         xml:id="sec-ipv6">
+- <title>IPv6 Configuration</title>
 -
 - <para>
--  By default, NixOS uses DHCP (specifically, <command>dhcpcd</command>) to
--  automatically configure network interfaces. However, you can configure an
--  interface manually as follows:
+-  IPv6 is enabled by default. Stateless address autoconfiguration is used to
+-  automatically assign IPv6 addresses to all interfaces, and Privacy
+-  Extensions (RFC 4946) are enabled by default. You can adjust the default
+-  for this by setting <xref linkend="opt-networking.tempAddresses"/>.
+-  This option may be overridden on a per-interface basis by
+-  <xref linkend="opt-networking.interfaces._name_.tempAddress"/>.
+-  You can disable IPv6 support globally by setting:
 -<programlisting>
--<link linkend="opt-networking.interfaces._name_.ipv4.addresses">networking.interfaces.eth0.ipv4.addresses</link> = [ {
--  address = "192.168.1.2";
--  prefixLength = 24;
--} ];
--</programlisting>
--  Typically you’ll also want to set a default gateway and set of name
--  servers:
--<programlisting>
--<xref linkend="opt-networking.defaultGateway"/> = "192.168.1.1";
--<xref linkend="opt-networking.nameservers"/> = [ "8.8.8.8" ];
+-<xref linkend="opt-networking.enableIPv6"/> = false;
 -</programlisting>
 - </para>
 -
-- <note>
--  <para>
--   Statically configured interfaces are set up by the systemd service
--   <replaceable>interface-name</replaceable><literal>-cfg.service</literal>.
--   The default gateway and name server configuration is performed by
--   <literal>network-setup.service</literal>.
--  </para>
-- </note>
+- <para>
+-  You can disable IPv6 on a single interface using a normal sysctl (in this
+-  example, we use interface <varname>eth0</varname>):
+-<programlisting>
+-<xref linkend="opt-boot.kernel.sysctl"/>."net.ipv6.conf.eth0.disable_ipv6" = true;
+-</programlisting>
+- </para>
 -
 - <para>
--  The host name is set using <xref linkend="opt-networking.hostName"/>:
+-  As with IPv4 networking interfaces are automatically configured via DHCPv6.
+-  You can configure an interface manually:
 -<programlisting>
--<xref linkend="opt-networking.hostName"/> = "cartman";
+-<link linkend="opt-networking.interfaces._name_.ipv6.addresses">networking.interfaces.eth0.ipv6.addresses</link> = [ {
+-  address = "fe00:aa:bb:cc::2";
+-  prefixLength = 64;
+-} ];
 -</programlisting>
--  The default host name is <literal>nixos</literal>. Set it to the empty string
--  (<literal>""</literal>) to allow the DHCP server to provide the host name.
+- </para>
+-
+- <para>
+-  For configuring a gateway, optionally with explicitly specified interface:
+-<programlisting>
+-<xref linkend="opt-networking.defaultGateway6"/> = {
+-  address = "fe00::1";
+-  interface = "enp0s3";
+-};
+-</programlisting>
+- </para>
+-
+- <para>
+-  See <xref linkend='sec-ipv4' /> for similar examples and additional
+-  information.
 - </para>
 -</section>
 diff --git a/nixos/doc/manual/configuration/networking.xml b/nixos/doc/manual/configuration/networking.xml
-index c326785dbe3f..6203d2ba8dca 100644
+index 6203d2ba8dca..102659224327 100644
 --- a/nixos/doc/manual/configuration/networking.xml
 +++ b/nixos/doc/manual/configuration/networking.xml
-@@ -10,7 +10,7 @@
-  </para>
+@@ -11,7 +11,7 @@
   <xi:include href="../from_md/configuration/network-manager.section.xml" />
   <xi:include href="../from_md/configuration/ssh.section.xml" />
-- <xi:include href="ipv4-config.xml" />
-+ <xi:include href="../from_md/configuration/ipv4-config.section.xml" />
-  <xi:include href="ipv6-config.xml" />
+  <xi:include href="../from_md/configuration/ipv4-config.section.xml" />
+- <xi:include href="ipv6-config.xml" />
++ <xi:include href="../from_md/configuration/ipv6-config.section.xml" />
   <xi:include href="firewall.xml" />
   <xi:include href="wireless.xml" />
-diff --git a/nixos/doc/manual/from_md/configuration/ipv4-config.section.xml b/nixos/doc/manual/from_md/configuration/ipv4-config.section.xml
+  <xi:include href="ad-hoc-network-config.xml" />
+diff --git a/nixos/doc/manual/from_md/configuration/ipv6-config.section.xml b/nixos/doc/manual/from_md/configuration/ipv6-config.section.xml
 new file mode 100644
-index 000000000000..06a70b65cfbc
+index 000000000000..ac3c2cd4b21c
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/configuration/ipv4-config.section.xml
-@@ -0,0 +1,43 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-ipv4">
-+  <title>IPv4 Configuration</title>
++++ b/nixos/doc/manual/from_md/configuration/ipv6-config.section.xml
+@@ -0,0 +1,47 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-ipv6">
++  <title>IPv6 Configuration</title>
 +  <para>
-+    By default, NixOS uses DHCP (specifically,
-+    <literal>dhcpcd</literal>) to automatically configure network
-+    interfaces. However, you can configure an interface manually as
-+    follows:
++    IPv6 is enabled by default. Stateless address autoconfiguration is
++    used to automatically assign IPv6 addresses to all interfaces, and
++    Privacy Extensions (RFC 4946) are enabled by default. You can adjust
++    the default for this by setting
++    <link xlink:href="options.html#opt-networking.tempAddresses"><literal>networking.tempAddresses</literal></link>.
++    This option may be overridden on a per-interface basis by
++    <link xlink:href="options.html#opt-networking.interfaces._name_.tempAddress"><literal>networking.interfaces.&lt;name&gt;.tempAddress</literal></link>.
++    You can disable IPv6 support globally by setting:
 +  </para>
 +  <programlisting language="bash">
-+networking.interfaces.eth0.ipv4.addresses = [ {
-+  address = &quot;192.168.1.2&quot;;
-+  prefixLength = 24;
++networking.enableIPv6 = false;
++</programlisting>
++  <para>
++    You can disable IPv6 on a single interface using a normal sysctl (in
++    this example, we use interface <literal>eth0</literal>):
++  </para>
++  <programlisting language="bash">
++boot.kernel.sysctl.&quot;net.ipv6.conf.eth0.disable_ipv6&quot; = true;
++</programlisting>
++  <para>
++    As with IPv4 networking interfaces are automatically configured via
++    DHCPv6. You can configure an interface manually:
++  </para>
++  <programlisting language="bash">
++networking.interfaces.eth0.ipv6.addresses = [ {
++  address = &quot;fe00:aa:bb:cc::2&quot;;
++  prefixLength = 64;
 +} ];
 +</programlisting>
 +  <para>
-+    Typically you’ll also want to set a default gateway and set of name
-+    servers:
++    For configuring a gateway, optionally with explicitly specified
++    interface:
 +  </para>
 +  <programlisting language="bash">
-+networking.defaultGateway = &quot;192.168.1.1&quot;;
-+networking.nameservers = [ &quot;8.8.8.8&quot; ];
-+</programlisting>
-+  <note>
-+    <para>
-+      Statically configured interfaces are set up by the systemd service
-+      <literal>interface-name-cfg.service</literal>. The default gateway
-+      and name server configuration is performed by
-+      <literal>network-setup.service</literal>.
-+    </para>
-+  </note>
-+  <para>
-+    The host name is set using
-+    <link xlink:href="options.html#opt-networking.hostName"><literal>networking.hostName</literal></link>:
-+  </para>
-+  <programlisting language="bash">
-+networking.hostName = &quot;cartman&quot;;
++networking.defaultGateway6 = {
++  address = &quot;fe00::1&quot;;
++  interface = &quot;enp0s3&quot;;
++};
 +</programlisting>
 +  <para>
-+    The default host name is <literal>nixos</literal>. Set it to the
-+    empty string (<literal>&quot;&quot;</literal>) to allow the DHCP
-+    server to provide the host name.
++    See <xref linkend="sec-ipv4" /> for similar examples and additional
++    information.
 +  </para>
 +</section>
