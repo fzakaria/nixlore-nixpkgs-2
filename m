@@ -1,23 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
-Date: Thu, 01 Jul 2021 14:02:53 +0000
-Message-ID: <111616.c872274351@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jul 2021 14:46:04 +0000
+Message-ID: <111616.c872308602@nixpkgs.nixlore.dev>
 In-Reply-To: <111616@nixpkgs.nixlore.dev>
 References: <111616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-872274351
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-872308602
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  What do you think? 
-
-I'm not quite sure (though I also don't consider myself sufficiently qualified to take such a decision on my own). A few notes:
-
-* IIRC this didn't happen on each glibc bump (the last time we updated bootstrap tools was IIRC when doing `glibc: 2.27 -> 2.30`) or is this kind of a new problem?
-* Is the GCC build which is selecting the wrong libc an issue with our build-system or an upstream-bug (or is there a good reason for this I'm not aware of?).
-* Could we run into problems (in the next bootstrapping stage at least) because of a potential mixup of libc versions (or is gcc in fact the only problematic program here)?
-
-But I guess it's perhaps easier to go that route when everything's clarified :)
+- I suspect it depends on which symbols get added by glibc.
+- Well, noone counts on a linker plugin being loaded against a different libc than the `ld` loading that plugin.  I'd say that's specific to Nix*, really.  Glibc should be quite resilient on upgrades but not on downgrades; `ld` is first and thus sets the libc, so the plugin experiences a libc downgrade.
+- I'm not aware of such a possibility (and see up/down above), and the whole bootstrap succeeded for me.  The final stdenv or anything later shouldn't be affected by the hack.
