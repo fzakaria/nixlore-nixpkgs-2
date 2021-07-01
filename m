@@ -1,124 +1,176 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] nixos: nixos/doc/manual/configuration/ssh.xml to CommonMark
-Date: Thu, 01 Jul 2021 15:24:54 +0000
-Message-ID: <128892.patch.83fc29ffb907@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] nixos: nixos/doc/manual/configuration/ipv4-config.xml to CommonMark
+Date: Thu, 01 Jul 2021 15:24:55 +0000
+Message-ID: <128892.patch.3d423e2b1563@nixpkgs.nixlore.dev>
 In-Reply-To: <128892@nixpkgs.nixlore.dev>
 References: <128892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128892/commits/83fc29ffb90742fb341a24aa27d2ad344b97a754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128892/commits/3d423e2b1563ef4d38d0bb190935a26b58409b67
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
+ .../configuration/ipv4-config.section.md      | 35 +++++++++++++++
+ .../doc/manual/configuration/ipv4-config.xml  | 43 -------------------
  nixos/doc/manual/configuration/networking.xml |  2 +-
- nixos/doc/manual/configuration/ssh.section.md | 19 +++++++++++++
- nixos/doc/manual/configuration/ssh.xml        | 27 -------------------
- .../from_md/configuration/ssh.section.xml     | 23 ++++++++++++++++
- 4 files changed, 43 insertions(+), 28 deletions(-)
- create mode 100644 nixos/doc/manual/configuration/ssh.section.md
- delete mode 100644 nixos/doc/manual/configuration/ssh.xml
- create mode 100644 nixos/doc/manual/from_md/configuration/ssh.section.xml
+ .../configuration/ipv4-config.section.xml     | 43 +++++++++++++++++++
+ 4 files changed, 79 insertions(+), 44 deletions(-)
+ create mode 100644 nixos/doc/manual/configuration/ipv4-config.section.md
+ delete mode 100644 nixos/doc/manual/configuration/ipv4-config.xml
+ create mode 100644 nixos/doc/manual/from_md/configuration/ipv4-config.section.xml
 
-diff --git a/nixos/doc/manual/configuration/networking.xml b/nixos/doc/manual/configuration/networking.xml
-index 6b078bb3b6cb..c326785dbe3f 100644
---- a/nixos/doc/manual/configuration/networking.xml
-+++ b/nixos/doc/manual/configuration/networking.xml
-@@ -9,7 +9,7 @@
-   machine.
-  </para>
-  <xi:include href="../from_md/configuration/network-manager.section.xml" />
-- <xi:include href="ssh.xml" />
-+ <xi:include href="../from_md/configuration/ssh.section.xml" />
-  <xi:include href="ipv4-config.xml" />
-  <xi:include href="ipv6-config.xml" />
-  <xi:include href="firewall.xml" />
-diff --git a/nixos/doc/manual/configuration/ssh.section.md b/nixos/doc/manual/configuration/ssh.section.md
+diff --git a/nixos/doc/manual/configuration/ipv4-config.section.md b/nixos/doc/manual/configuration/ipv4-config.section.md
 new file mode 100644
-index 000000000000..9390108ad8b2
+index 000000000000..8a870df60945
 --- /dev/null
-+++ b/nixos/doc/manual/configuration/ssh.section.md
-@@ -0,0 +1,19 @@
-+# Secure Shell Access {#sec-ssh}
++++ b/nixos/doc/manual/configuration/ipv4-config.section.md
+@@ -0,0 +1,35 @@
++# IPv4 Configuration {#sec-ipv4}
 +
-+Secure shell (SSH) access to your machine can be enabled by setting:
-+
-+```nix
-+services.openssh.enable = true;
-+```
-+
-+By default, root logins using a password are disallowed. They can be
-+disabled entirely by setting
-+[`services.openssh.permitRootLogin`](options.html#opt-services.openssh.permitRootLogin) to `"no"`.
-+
-+You can declaratively specify authorised RSA/DSA public keys for a user
-+as follows:
++By default, NixOS uses DHCP (specifically, `dhcpcd`) to automatically
++configure network interfaces. However, you can configure an interface
++manually as follows:
 +
 +```nix
-+users.users.alice.openssh.authorizedKeys.keys =
-+  [ "ssh-dss AAAAB3NzaC1kc3MAAACBAPIkGWVEt4..." ];
++networking.interfaces.eth0.ipv4.addresses = [ {
++  address = "192.168.1.2";
++  prefixLength = 24;
++} ];
 +```
-diff --git a/nixos/doc/manual/configuration/ssh.xml b/nixos/doc/manual/configuration/ssh.xml
++
++Typically you'll also want to set a default gateway and set of name
++servers:
++
++```nix
++networking.defaultGateway = "192.168.1.1";
++networking.nameservers = [ "8.8.8.8" ];
++```
++
++::: {.note}
++Statically configured interfaces are set up by the systemd service
++`interface-name-cfg.service`. The default gateway and name server
++configuration is performed by `network-setup.service`.
++:::
++
++The host name is set using [`networking.hostName`](options.html#opt-networking.hostName):
++
++```nix
++networking.hostName = "cartman";
++```
++
++The default host name is `nixos`. Set it to the empty string (`""`) to
++allow the DHCP server to provide the host name.
+diff --git a/nixos/doc/manual/configuration/ipv4-config.xml b/nixos/doc/manual/configuration/ipv4-config.xml
 deleted file mode 100644
-index 95ad3edff935..000000000000
---- a/nixos/doc/manual/configuration/ssh.xml
+index 884becf0979a..000000000000
+--- a/nixos/doc/manual/configuration/ipv4-config.xml
 +++ /dev/null
-@@ -1,27 +0,0 @@
+@@ -1,43 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="sec-ssh">
-- <title>Secure Shell Access</title>
+-         xml:id="sec-ipv4">
+- <title>IPv4 Configuration</title>
 -
 - <para>
--  Secure shell (SSH) access to your machine can be enabled by setting:
+-  By default, NixOS uses DHCP (specifically, <command>dhcpcd</command>) to
+-  automatically configure network interfaces. However, you can configure an
+-  interface manually as follows:
 -<programlisting>
--<xref linkend="opt-services.openssh.enable"/> = true;
+-<link linkend="opt-networking.interfaces._name_.ipv4.addresses">networking.interfaces.eth0.ipv4.addresses</link> = [ {
+-  address = "192.168.1.2";
+-  prefixLength = 24;
+-} ];
 -</programlisting>
--  By default, root logins using a password are disallowed. They can be disabled
--  entirely by setting <xref linkend="opt-services.openssh.permitRootLogin"/> to
--  <literal>"no"</literal>.
+-  Typically you’ll also want to set a default gateway and set of name
+-  servers:
+-<programlisting>
+-<xref linkend="opt-networking.defaultGateway"/> = "192.168.1.1";
+-<xref linkend="opt-networking.nameservers"/> = [ "8.8.8.8" ];
+-</programlisting>
 - </para>
 -
+- <note>
+-  <para>
+-   Statically configured interfaces are set up by the systemd service
+-   <replaceable>interface-name</replaceable><literal>-cfg.service</literal>.
+-   The default gateway and name server configuration is performed by
+-   <literal>network-setup.service</literal>.
+-  </para>
+- </note>
+-
 - <para>
--  You can declaratively specify authorised RSA/DSA public keys for a user as
--  follows:
--<!-- FIXME: this might not work if the user is unmanaged. -->
+-  The host name is set using <xref linkend="opt-networking.hostName"/>:
 -<programlisting>
--<link linkend="opt-users.users._name_.openssh.authorizedKeys.keys">users.users.alice.openssh.authorizedKeys.keys</link> =
--  [ "ssh-dss AAAAB3NzaC1kc3MAAACBAPIkGWVEt4..." ];
+-<xref linkend="opt-networking.hostName"/> = "cartman";
 -</programlisting>
+-  The default host name is <literal>nixos</literal>. Set it to the empty string
+-  (<literal>""</literal>) to allow the DHCP server to provide the host name.
 - </para>
 -</section>
-diff --git a/nixos/doc/manual/from_md/configuration/ssh.section.xml b/nixos/doc/manual/from_md/configuration/ssh.section.xml
+diff --git a/nixos/doc/manual/configuration/networking.xml b/nixos/doc/manual/configuration/networking.xml
+index c326785dbe3f..6203d2ba8dca 100644
+--- a/nixos/doc/manual/configuration/networking.xml
++++ b/nixos/doc/manual/configuration/networking.xml
+@@ -10,7 +10,7 @@
+  </para>
+  <xi:include href="../from_md/configuration/network-manager.section.xml" />
+  <xi:include href="../from_md/configuration/ssh.section.xml" />
+- <xi:include href="ipv4-config.xml" />
++ <xi:include href="../from_md/configuration/ipv4-config.section.xml" />
+  <xi:include href="ipv6-config.xml" />
+  <xi:include href="firewall.xml" />
+  <xi:include href="wireless.xml" />
+diff --git a/nixos/doc/manual/from_md/configuration/ipv4-config.section.xml b/nixos/doc/manual/from_md/configuration/ipv4-config.section.xml
 new file mode 100644
-index 000000000000..46046064535e
+index 000000000000..06a70b65cfbc
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/configuration/ssh.section.xml
-@@ -0,0 +1,23 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-ssh">
-+  <title>Secure Shell Access</title>
++++ b/nixos/doc/manual/from_md/configuration/ipv4-config.section.xml
+@@ -0,0 +1,43 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-ipv4">
++  <title>IPv4 Configuration</title>
 +  <para>
-+    Secure shell (SSH) access to your machine can be enabled by setting:
++    By default, NixOS uses DHCP (specifically,
++    <literal>dhcpcd</literal>) to automatically configure network
++    interfaces. However, you can configure an interface manually as
++    follows:
 +  </para>
 +  <programlisting language="bash">
-+services.openssh.enable = true;
++networking.interfaces.eth0.ipv4.addresses = [ {
++  address = &quot;192.168.1.2&quot;;
++  prefixLength = 24;
++} ];
 +</programlisting>
 +  <para>
-+    By default, root logins using a password are disallowed. They can be
-+    disabled entirely by setting
-+    <link xlink:href="options.html#opt-services.openssh.permitRootLogin"><literal>services.openssh.permitRootLogin</literal></link>
-+    to <literal>&quot;no&quot;</literal>.
-+  </para>
-+  <para>
-+    You can declaratively specify authorised RSA/DSA public keys for a
-+    user as follows:
++    Typically you’ll also want to set a default gateway and set of name
++    servers:
 +  </para>
 +  <programlisting language="bash">
-+users.users.alice.openssh.authorizedKeys.keys =
-+  [ &quot;ssh-dss AAAAB3NzaC1kc3MAAACBAPIkGWVEt4...&quot; ];
++networking.defaultGateway = &quot;192.168.1.1&quot;;
++networking.nameservers = [ &quot;8.8.8.8&quot; ];
 +</programlisting>
++  <note>
++    <para>
++      Statically configured interfaces are set up by the systemd service
++      <literal>interface-name-cfg.service</literal>. The default gateway
++      and name server configuration is performed by
++      <literal>network-setup.service</literal>.
++    </para>
++  </note>
++  <para>
++    The host name is set using
++    <link xlink:href="options.html#opt-networking.hostName"><literal>networking.hostName</literal></link>:
++  </para>
++  <programlisting language="bash">
++networking.hostName = &quot;cartman&quot;;
++</programlisting>
++  <para>
++    The default host name is <literal>nixos</literal>. Set it to the
++    empty string (<literal>&quot;&quot;</literal>) to allow the DHCP
++    server to provide the host name.
++  </para>
 +</section>
