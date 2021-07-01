@@ -1,39 +1,35 @@
-From: "musfay" <musfay@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc: 3.0.12 -> 3.0.16
-Date: Thu, 01 Jul 2021 16:23:12 +0000
-Message-ID: <128891.c872383264@nixpkgs.nixlore.dev>
-In-Reply-To: <128891@nixpkgs.nixlore.dev>
-References: <128891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 8.0.3 -> 8.0.4
+Date: Thu, 01 Jul 2021 16:25:20 +0000
+Message-ID: <128899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128891#issuecomment-872383264
-X-GitHub-Login: musfay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128899
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128891` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+###### Motivation for this change
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v8.0.4
 
-- libsForQt512.elisa
-- libsForQt512.phonon-backend-vlc
-- libsForQt514.elisa
-- tribler
+###### Things done
 
-  14 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- elisa (libsForQt5.elisa)
-- libsForQt5.phonon-backend-vlc
-- libsForQt514.phonon-backend-vlc
-- libvlc
-- megaglest
-- minitube
-- obs-studio
-- openlpFull
-- pympress
-- python38Packages.python-vlc
-- python39Packages.python-vlc
-- reaper
-- strawberry
-- vlc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128899
+base-commit: e5d7a292d1b00c7301d00037d3a1ec6903068c0d
