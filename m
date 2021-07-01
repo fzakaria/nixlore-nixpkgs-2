@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] change various expressions to use pname and version
-Date: Thu, 01 Jul 2021 05:26:59 +0000
-Message-ID: <128843.rc661984836@nixpkgs.nixlore.dev>
-In-Reply-To: <128843.patch.5ec78c03ce0e@nixpkgs.nixlore.dev>
-References: <128843@nixpkgs.nixlore.dev> <128843.patch.5ec78c03ce0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyyaml: 5.4.1 -> 5.4.1.1
+Date: Thu, 01 Jul 2021 05:43:17 +0000
+Message-ID: <128754.c871938588@nixpkgs.nixlore.dev>
+In-Reply-To: <128754@nixpkgs.nixlore.dev>
+References: <128754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128843#discussion_r661984836
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128754#issuecomment-871938588
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/literate-programming/funnelweb/default.nix b/pkgs/development/tools/literate-programming/funnelweb/default.nix
-> @@ -2,7 +2,9 @@
->  
->  stdenv.mkDerivation rec {
+> I'm running `nix-build -A pkgsCross.aarch64-multiplatform.python3.pkgs.pyyaml` right now. If that fails, I'll add back `buildPackages.stdenv.cc`.
 
-```suggestion
-stdenv.mkDerivation rec {
-```
+Doesn't seem to be needed anymore.
