@@ -1,29 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tonelib-jam: init at 4.6.6 and tonelib-zoom: init at 4.3.1
-Date: Thu, 01 Jul 2021 10:22:14 +0000
-Message-ID: <128861.c872118281@nixpkgs.nixlore.dev>
-In-Reply-To: <128861@nixpkgs.nixlore.dev>
-References: <128861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
+Date: Thu, 01 Jul 2021 10:25:36 +0000
+Message-ID: <128856.c872120307@nixpkgs.nixlore.dev>
+In-Reply-To: <128856@nixpkgs.nixlore.dev>
+References: <128856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128861#issuecomment-872118281
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#issuecomment-872120307
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128861` at e43844bb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@cburstedde awesome to have some senior academics on board :) Are you aware of `nixfmt`? I'm kind of torn here, on the one hand I'd like to have everything formatted canonical (using `nixfmt`, for example), on the other hand I totally get why you would want to organize the arguments attributes each in a new line... Keep the formatting at your choice, just be aware of the tool if it every comes handy :smile: 
 
-  2 packages built successfully:
+__But__: This seems to break the build of `getdp` for me. I'm not yet entirely sure why, yet. My tip, you could use `nix-review pr 128856` to spot these kind of errors - IIRC it build all packages which depend on the changed one. If you are already using flakes, that would be `nix run nixpkgs#nixpkgs-review pr 128856`.
 
-- tonelib-jam
-- tonelib-zoom
-
---------
-
-Result of `nixpkgs-review pr 128861` at e43844bb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- tonelib-jam
-- tonelib-zoom
+I really appreciate that you volunteer to be a maintainer for `petsc`, but we have to fix the build error on `getdp`.
