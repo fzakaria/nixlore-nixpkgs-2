@@ -1,19 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.13.0 -> 0.14.0
-Date: Thu, 01 Jul 2021 07:17:41 +0000
-Message-ID: <128853.c871991133@nixpkgs.nixlore.dev>
-In-Reply-To: <128853@nixpkgs.nixlore.dev>
-References: <128853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: virt-manager: enable aarch64-darwin
+Date: Thu, 01 Jul 2021 07:18:40 +0000
+Message-ID: <128767.rc662041201@nixpkgs.nixlore.dev>
+In-Reply-To: <128767.rc661881914@nixpkgs.nixlore.dev>
+References: <128767@nixpkgs.nixlore.dev> <128767.rc661881914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128853#issuecomment-871991133
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128767#discussion_r662041201
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+> @@ -76,7 +78,7 @@ in stdenv.mkDerivation rec {
+>    ] ++ optionals enableGlusterfs [
+>      glusterfs
+>    ] ++ optionals stdenv.isDarwin [
+> -    libiconv gmp
+> +    libiconv gmp gnumake Carbon AppKit
 
-  1 package built:
-
-- grype
+Could be. libvirt expects gnumake as gmake. Added this as debugging.
