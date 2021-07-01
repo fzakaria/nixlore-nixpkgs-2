@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeciv: 2.6.4 -> 2.6.5
-Date: Thu, 01 Jul 2021 20:32:04 +0000
-Message-ID: <128268.r697632159@nixpkgs.nixlore.dev>
-In-Reply-To: <128268@nixpkgs.nixlore.dev>
-References: <128268@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 103: privoxy-3.0.28: 1 advisory [7.5]
+Date: Thu, 01 Jul 2021 21:01:50 +0000
+Message-ID: <128418.c872547357@nixpkgs.nixlore.dev>
+In-Reply-To: <128418@nixpkgs.nixlore.dev>
+References: <128418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128268#pullrequestreview-697632159
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128418#issuecomment-872547357
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/128268
-
-3 packages built:
-freeciv freeciv_gtk freeciv_qt
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+20.09 is not maintained anymore but it was a pretty easy backport.
