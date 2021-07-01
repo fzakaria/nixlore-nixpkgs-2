@@ -1,23 +1,35 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mold: init at 0.9.2
-Date: Thu, 01 Jul 2021 16:54:09 +0000
-Message-ID: <128889.rc662451328@nixpkgs.nixlore.dev>
-In-Reply-To: <128889.patch.c64bc214efe7@nixpkgs.nixlore.dev>
-References: <128889@nixpkgs.nixlore.dev> <128889.patch.c64bc214efe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.splinter: 0.14.0 -> 0.15.0
+Date: Thu, 01 Jul 2021 16:54:33 +0000
+Message-ID: <128905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#discussion_r662451328
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128905
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
-> @@ -0,0 +1,14 @@
-> +{ stdenv, fetchgit, clang_12, cmake, lld_12, tbb, xxHash, zlib, openssl, git }:
-> +stdenv.mkDerivation {
 
-```suggestion
+###### Motivation for this change
+https://github.com/cobrateam/splinter/releases/tag/0.15.0
 
-stdenv.mkDerivation rec {
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128905
+base-commit: 4a9d725c2ff59ec09ded906c2469c1946578b1bb
