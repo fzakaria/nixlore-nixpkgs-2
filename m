@@ -1,35 +1,24 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zabbixAgent: add bash to $PATH
-Date: Thu, 01 Jul 2021 03:11:31 +0000
-Message-ID: <128840.patch.0315b6a3c7fa@nixpkgs.nixlore.dev>
-In-Reply-To: <128840@nixpkgs.nixlore.dev>
-References: <128840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kops: 1.20.1 -> 1.20.2
+Date: Thu, 01 Jul 2021 03:12:29 +0000
+Message-ID: <128801.rc661940288@nixpkgs.nixlore.dev>
+In-Reply-To: <128801.rc661802096@nixpkgs.nixlore.dev>
+References: <128801@nixpkgs.nixlore.dev> <128801.rc661802096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128840/commits/0315b6a3c7fa2c31287232c2423ce172474718a4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128801#discussion_r661940288
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0a11fd22c5786aa7c0f025115506c6a83221951)
----
- nixos/modules/services/monitoring/zabbix-agent.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+> @@ -65,7 +65,7 @@ rec {
+>    };
+>  
+>    kops_1_20 = mkKops rec {
+> -    version = "1.20.1";
+> +    version = "1.20.2";
+>      sha256 = "sha256-k6ODXbh7Bh+rBw6bjSNLxLY0fz7JLnrmJibnXz5qnSc=";
 
-diff --git a/nixos/modules/services/monitoring/zabbix-agent.nix b/nixos/modules/services/monitoring/zabbix-agent.nix
-index e7dd9e3393d0..7eb6449e384d 100644
---- a/nixos/modules/services/monitoring/zabbix-agent.nix
-+++ b/nixos/modules/services/monitoring/zabbix-agent.nix
-@@ -157,7 +157,10 @@ in
- 
-       wantedBy = [ "multi-user.target" ];
- 
--      path = [ "/run/wrappers" ] ++ cfg.extraPackages;
-+      # https://www.zabbix.com/documentation/current/manual/config/items/userparameters
-+      # > User parameters are commands executed by Zabbix agent.
-+      # > /bin/sh is used as a command line interpreter under UNIX operating systems.
-+      path = with pkgs; [ bash "/run/wrappers" ] ++ cfg.extraPackages;
- 
-       serviceConfig = {
-         ExecStart = "@${cfg.package}/sbin/zabbix_agentd zabbix_agentd -f --config ${configFile}";
+For some reason I had to use `nix-prefetch-github` to get (presumably) the correct hash... Both work on my machine somehow.
