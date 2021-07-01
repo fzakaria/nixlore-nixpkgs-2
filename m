@@ -1,45 +1,37 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wp-cli: 2.4.0 -> 2.5.0
-Date: Thu, 01 Jul 2021 07:53:38 +0000
-Message-ID: <128854.patch.bd1e2288d422@nixpkgs.nixlore.dev>
-In-Reply-To: <128854@nixpkgs.nixlore.dev>
-References: <128854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssmtp: give example to create authPassFile
+Date: Thu, 01 Jul 2021 07:54:21 +0000
+Message-ID: <128855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128854/commits/bd1e2288d422224af157498ef02f6f2641ee5127
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128855
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 298f1b18cb114f0f4d9c5a5eda8566a4946ae480)
----
- pkgs/development/tools/wp-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes https://github.com/NixOS/nixpkgs/issues/104502
 
-diff --git a/pkgs/development/tools/wp-cli/default.nix b/pkgs/development/tools/wp-cli/default.nix
-index 901435bb631f..8d8b1a004d5e 100644
---- a/pkgs/development/tools/wp-cli/default.nix
-+++ b/pkgs/development/tools/wp-cli/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, lib, fetchurl, writeText, php, makeWrapper }:
- let
--  version = "2.4.0";
-+  version = "2.5.0";
- 
-   completion = fetchurl {
-     url = "https://raw.githubusercontent.com/wp-cli/wp-cli/v${version}/utils/wp-completion.bash";
--    sha256 = "15d330x6d3fizrm6ckzmdknqg6wjlx5fr87bmkbd5s6a1ihs0g24";
-+    sha256 = "sha256-RDygYQzK6NLWrOug7EqnkpuH7Wz1T2Zq/tGNZjoYo5U=";
-   };
- 
-   ini = writeText "php.ini" ''
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/wp-cli/wp-cli/releases/download/v${version}/${pname}-${version}.phar";
--    sha256 = "0h5mjxrw4z3648v4wb4pvapz2a1mlmbszgggg4b7bvrrxn3cr78k";
-+    sha256 = "sha256-vghT6fRD84SFZgcIcdNE6K2B6x4V0V3PkyS0p14nJ4k=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Motivation for this change
+
+Setting up ssmtp requires now a password file without line break at the end of the password. It is helpful for users to give an example on how to create such a password file.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128855
+base-commit: 2d03841467e0b5ef11ca0b0cd1e239041d9466af
