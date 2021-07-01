@@ -1,26 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mdformat: 0.7.6 -> 0.7.7
-Date: Thu, 01 Jul 2021 21:09:43 +0000
-Message-ID: <128876.r697656922@nixpkgs.nixlore.dev>
-In-Reply-To: <128876@nixpkgs.nixlore.dev>
-References: <128876@nixpkgs.nixlore.dev>
+Subject: Re: Permissions on /var/cache/locatedb prevent mlocate from being used except by root
+Date: Thu, 01 Jul 2021 21:19:01 +0000
+Message-ID: <128880.c872556906@nixpkgs.nixlore.dev>
+In-Reply-To: <128880@nixpkgs.nixlore.dev>
+References: <128880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128876#pullrequestreview-697656922
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128880#issuecomment-872556906
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For me, mlocate works even when run by non-root users because it is executed via a setgid wrapper:
 
-LGTM
+https://github.com/NixOS/nixpkgs/blob/bc0d605cf19cef46ad2c82b4d2bb931a96b7c275/nixos/modules/misc/locate.nix#L176-L185
 
+My system behaves like this (and I think this is the default):
+```console
+$ ls -l $(which locate)                                                                                                                                                                                                                                                                                        
+-r-x--s--x 1 root mlocate 17688 Jun 30 10:17 /run/wrappers/bin/locate
 ```
-https://github.com/NixOS/nixpkgs/pull/128876
 
-4 packages built:
-python38Packages.mdformat python38Packages.mypy-boto3-builder python39Packages.mdformat python39Packages.mypy-boto3-builder
-```
+Where is your locate binary?
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The wrappers seems to be created in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/wrappers/default.nix, but from the first look, I don't see any way to disable generation of the wrappers. Does your `$PATH` contain `/run/wrappers/bin`?
