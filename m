@@ -1,23 +1,22 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: virt-manager: enable aarch64-darwin
-Date: Thu, 01 Jul 2021 07:18:40 +0000
-Message-ID: <128767.rc662041201@nixpkgs.nixlore.dev>
-In-Reply-To: <128767.rc661881914@nixpkgs.nixlore.dev>
-References: <128767@nixpkgs.nixlore.dev> <128767.rc661881914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: Enable cephfs-shell and use system liburing
+Date: Thu, 01 Jul 2021 07:24:43 +0000
+Message-ID: <128794.rc662044959@nixpkgs.nixlore.dev>
+In-Reply-To: <128794.rc661838086@nixpkgs.nixlore.dev>
+References: <128794@nixpkgs.nixlore.dev> <128794.rc661838086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128767#discussion_r662041201
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128794#discussion_r662044959
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-> @@ -76,7 +78,7 @@ in stdenv.mkDerivation rec {
->    ] ++ optionals enableGlusterfs [
->      glusterfs
->    ] ++ optionals stdenv.isDarwin [
-> -    libiconv gmp
-> +    libiconv gmp gnumake Carbon AppKit
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -67,6 +67,7 @@ let
+>    optLibaio = shouldUsePkg libaio;
+>    optLibxfs = shouldUsePkg libxfs;
+>    optZfs = shouldUsePkg zfs;
+> +  optUring = shouldUsePkg liburing;
 
-Could be. libvirt expects gnumake as gmake. Added this as debugging.
+Good point :+1: I was already getting annoyed from these ;)
