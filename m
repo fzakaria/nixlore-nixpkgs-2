@@ -1,198 +1,163 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos: nixos/doc/manual/configuration/ipv6-config.xml to CommonMark
-Date: Thu, 01 Jul 2021 15:24:56 +0000
-Message-ID: <128892.patch.dbd2d379da8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] nixos: nixos/doc/manual/configuration/firewall.xml to CommonMark
+Date: Thu, 01 Jul 2021 15:24:57 +0000
+Message-ID: <128892.patch.97bfa927fae7@nixpkgs.nixlore.dev>
 In-Reply-To: <128892@nixpkgs.nixlore.dev>
 References: <128892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128892/commits/dbd2d379da8aafc41a2bdaff0a7226dd88527b9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128892/commits/97bfa927fae7362f8c11f70abe6f71dc7c31aa40
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration/ipv6-config.section.md      | 42 +++++++++++++++
- .../doc/manual/configuration/ipv6-config.xml  | 54 -------------------
+ .../manual/configuration/firewall.section.md  | 32 +++++++++++++++
+ nixos/doc/manual/configuration/firewall.xml   | 37 ------------------
  nixos/doc/manual/configuration/networking.xml |  2 +-
- .../configuration/ipv6-config.section.xml     | 47 ++++++++++++++++
- 4 files changed, 90 insertions(+), 55 deletions(-)
- create mode 100644 nixos/doc/manual/configuration/ipv6-config.section.md
- delete mode 100644 nixos/doc/manual/configuration/ipv6-config.xml
- create mode 100644 nixos/doc/manual/from_md/configuration/ipv6-config.section.xml
+ .../configuration/firewall.section.xml        | 39 +++++++++++++++++++
+ 4 files changed, 72 insertions(+), 38 deletions(-)
+ create mode 100644 nixos/doc/manual/configuration/firewall.section.md
+ delete mode 100644 nixos/doc/manual/configuration/firewall.xml
+ create mode 100644 nixos/doc/manual/from_md/configuration/firewall.section.xml
 
-diff --git a/nixos/doc/manual/configuration/ipv6-config.section.md b/nixos/doc/manual/configuration/ipv6-config.section.md
+diff --git a/nixos/doc/manual/configuration/firewall.section.md b/nixos/doc/manual/configuration/firewall.section.md
 new file mode 100644
-index 000000000000..6d51a21aa64a
+index 000000000000..40f7fb7c6d51
 --- /dev/null
-+++ b/nixos/doc/manual/configuration/ipv6-config.section.md
-@@ -0,0 +1,42 @@
-+# IPv6 Configuration {#sec-ipv6}
++++ b/nixos/doc/manual/configuration/firewall.section.md
+@@ -0,0 +1,32 @@
++# Firewall {#sec-firewall}
 +
-+IPv6 is enabled by default. Stateless address autoconfiguration is used
-+to automatically assign IPv6 addresses to all interfaces, and Privacy
-+Extensions (RFC 4946) are enabled by default. You can adjust the default
-+for this by setting [`networking.tempAddresses`](options.html#opt-networking.tempAddresses). This option
-+may be overridden on a per-interface basis by
-+[`networking.interfaces.<name>.tempAddress`](options.html#opt-networking.interfaces._name_.tempAddress). You can disable
-+IPv6 support globally by setting:
++NixOS has a simple stateful firewall that blocks incoming connections
++and other unexpected packets. The firewall applies to both IPv4 and IPv6
++traffic. It is enabled by default. It can be disabled as follows:
 +
 +```nix
-+networking.enableIPv6 = false;
++networking.firewall.enable = false;
 +```
 +
-+You can disable IPv6 on a single interface using a normal sysctl (in
-+this example, we use interface `eth0`):
++If the firewall is enabled, you can open specific TCP ports to the
++outside world:
 +
 +```nix
-+boot.kernel.sysctl."net.ipv6.conf.eth0.disable_ipv6" = true;
++networking.firewall.allowedTCPPorts = [ 80 443 ];
 +```
 +
-+As with IPv4 networking interfaces are automatically configured via
-+DHCPv6. You can configure an interface manually:
++Note that TCP port 22 (ssh) is opened automatically if the SSH daemon is
++enabled (`services.openssh.enable = true`). UDP ports can be opened through
++[`networking.firewall.allowedUDPPorts`](options.html#opt-networking.firewall.allowedUDPPorts).
++
++To open ranges of TCP ports:
 +
 +```nix
-+networking.interfaces.eth0.ipv6.addresses = [ {
-+  address = "fe00:aa:bb:cc::2";
-+  prefixLength = 64;
-+} ];
++networking.firewall.allowedTCPPortRanges = [
++  { from = 4000; to = 4007; }
++  { from = 8000; to = 8010; }
++];
 +```
 +
-+For configuring a gateway, optionally with explicitly specified
-+interface:
-+
-+```nix
-+networking.defaultGateway6 = {
-+  address = "fe00::1";
-+  interface = "enp0s3";
-+};
-+```
-+
-+See [](#sec-ipv4) for similar examples and additional information.
-diff --git a/nixos/doc/manual/configuration/ipv6-config.xml b/nixos/doc/manual/configuration/ipv6-config.xml
++Similarly, UDP port ranges can be opened through
++[`networking.firewall.allowedUDPPortRanges`](options.html#opt-networking.firewall.allowedUDPPortRanges).
+diff --git a/nixos/doc/manual/configuration/firewall.xml b/nixos/doc/manual/configuration/firewall.xml
 deleted file mode 100644
-index 45e85dbf3dfd..000000000000
---- a/nixos/doc/manual/configuration/ipv6-config.xml
+index 47a19ac82c0f..000000000000
+--- a/nixos/doc/manual/configuration/firewall.xml
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,37 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="sec-ipv6">
-- <title>IPv6 Configuration</title>
+-         xml:id="sec-firewall">
+- <title>Firewall</title>
 -
 - <para>
--  IPv6 is enabled by default. Stateless address autoconfiguration is used to
--  automatically assign IPv6 addresses to all interfaces, and Privacy
--  Extensions (RFC 4946) are enabled by default. You can adjust the default
--  for this by setting <xref linkend="opt-networking.tempAddresses"/>.
--  This option may be overridden on a per-interface basis by
--  <xref linkend="opt-networking.interfaces._name_.tempAddress"/>.
--  You can disable IPv6 support globally by setting:
+-  NixOS has a simple stateful firewall that blocks incoming connections and
+-  other unexpected packets. The firewall applies to both IPv4 and IPv6 traffic.
+-  It is enabled by default. It can be disabled as follows:
 -<programlisting>
--<xref linkend="opt-networking.enableIPv6"/> = false;
+-<xref linkend="opt-networking.firewall.enable"/> = false;
 -</programlisting>
+-  If the firewall is enabled, you can open specific TCP ports to the outside
+-  world:
+-<programlisting>
+-<xref linkend="opt-networking.firewall.allowedTCPPorts"/> = [ 80 443 ];
+-</programlisting>
+-  Note that TCP port 22 (ssh) is opened automatically if the SSH daemon is
+-  enabled (<option><xref linkend="opt-services.openssh.enable"/> =
+-  true</option>). UDP ports can be opened through
+-  <xref linkend="opt-networking.firewall.allowedUDPPorts"/>.
 - </para>
 -
 - <para>
--  You can disable IPv6 on a single interface using a normal sysctl (in this
--  example, we use interface <varname>eth0</varname>):
+-  To open ranges of TCP ports:
 -<programlisting>
--<xref linkend="opt-boot.kernel.sysctl"/>."net.ipv6.conf.eth0.disable_ipv6" = true;
+-<xref linkend="opt-networking.firewall.allowedTCPPortRanges"/> = [
+-  { from = 4000; to = 4007; }
+-  { from = 8000; to = 8010; }
+-];
 -</programlisting>
-- </para>
--
-- <para>
--  As with IPv4 networking interfaces are automatically configured via DHCPv6.
--  You can configure an interface manually:
--<programlisting>
--<link linkend="opt-networking.interfaces._name_.ipv6.addresses">networking.interfaces.eth0.ipv6.addresses</link> = [ {
--  address = "fe00:aa:bb:cc::2";
--  prefixLength = 64;
--} ];
--</programlisting>
-- </para>
--
-- <para>
--  For configuring a gateway, optionally with explicitly specified interface:
--<programlisting>
--<xref linkend="opt-networking.defaultGateway6"/> = {
--  address = "fe00::1";
--  interface = "enp0s3";
--};
--</programlisting>
-- </para>
--
-- <para>
--  See <xref linkend='sec-ipv4' /> for similar examples and additional
--  information.
+-  Similarly, UDP port ranges can be opened through
+-  <xref linkend="opt-networking.firewall.allowedUDPPortRanges"/>.
 - </para>
 -</section>
 diff --git a/nixos/doc/manual/configuration/networking.xml b/nixos/doc/manual/configuration/networking.xml
-index 6203d2ba8dca..102659224327 100644
+index 102659224327..c24f87afc57e 100644
 --- a/nixos/doc/manual/configuration/networking.xml
 +++ b/nixos/doc/manual/configuration/networking.xml
-@@ -11,7 +11,7 @@
-  <xi:include href="../from_md/configuration/network-manager.section.xml" />
+@@ -12,7 +12,7 @@
   <xi:include href="../from_md/configuration/ssh.section.xml" />
   <xi:include href="../from_md/configuration/ipv4-config.section.xml" />
-- <xi:include href="ipv6-config.xml" />
-+ <xi:include href="../from_md/configuration/ipv6-config.section.xml" />
-  <xi:include href="firewall.xml" />
+  <xi:include href="../from_md/configuration/ipv6-config.section.xml" />
+- <xi:include href="firewall.xml" />
++ <xi:include href="../from_md/configuration/firewall.section.xml" />
   <xi:include href="wireless.xml" />
   <xi:include href="ad-hoc-network-config.xml" />
-diff --git a/nixos/doc/manual/from_md/configuration/ipv6-config.section.xml b/nixos/doc/manual/from_md/configuration/ipv6-config.section.xml
+  <xi:include href="renaming-interfaces.xml" />
+diff --git a/nixos/doc/manual/from_md/configuration/firewall.section.xml b/nixos/doc/manual/from_md/configuration/firewall.section.xml
 new file mode 100644
-index 000000000000..ac3c2cd4b21c
+index 000000000000..ebb121f75ffb
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/configuration/ipv6-config.section.xml
-@@ -0,0 +1,47 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-ipv6">
-+  <title>IPv6 Configuration</title>
++++ b/nixos/doc/manual/from_md/configuration/firewall.section.xml
+@@ -0,0 +1,39 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-firewall">
++  <title>Firewall</title>
 +  <para>
-+    IPv6 is enabled by default. Stateless address autoconfiguration is
-+    used to automatically assign IPv6 addresses to all interfaces, and
-+    Privacy Extensions (RFC 4946) are enabled by default. You can adjust
-+    the default for this by setting
-+    <link xlink:href="options.html#opt-networking.tempAddresses"><literal>networking.tempAddresses</literal></link>.
-+    This option may be overridden on a per-interface basis by
-+    <link xlink:href="options.html#opt-networking.interfaces._name_.tempAddress"><literal>networking.interfaces.&lt;name&gt;.tempAddress</literal></link>.
-+    You can disable IPv6 support globally by setting:
++    NixOS has a simple stateful firewall that blocks incoming
++    connections and other unexpected packets. The firewall applies to
++    both IPv4 and IPv6 traffic. It is enabled by default. It can be
++    disabled as follows:
 +  </para>
 +  <programlisting language="bash">
-+networking.enableIPv6 = false;
++networking.firewall.enable = false;
 +</programlisting>
 +  <para>
-+    You can disable IPv6 on a single interface using a normal sysctl (in
-+    this example, we use interface <literal>eth0</literal>):
++    If the firewall is enabled, you can open specific TCP ports to the
++    outside world:
 +  </para>
 +  <programlisting language="bash">
-+boot.kernel.sysctl.&quot;net.ipv6.conf.eth0.disable_ipv6&quot; = true;
++networking.firewall.allowedTCPPorts = [ 80 443 ];
 +</programlisting>
 +  <para>
-+    As with IPv4 networking interfaces are automatically configured via
-+    DHCPv6. You can configure an interface manually:
++    Note that TCP port 22 (ssh) is opened automatically if the SSH
++    daemon is enabled
++    (<literal>services.openssh.enable = true</literal>). UDP ports can
++    be opened through
++    <link xlink:href="options.html#opt-networking.firewall.allowedUDPPorts"><literal>networking.firewall.allowedUDPPorts</literal></link>.
++  </para>
++  <para>
++    To open ranges of TCP ports:
 +  </para>
 +  <programlisting language="bash">
-+networking.interfaces.eth0.ipv6.addresses = [ {
-+  address = &quot;fe00:aa:bb:cc::2&quot;;
-+  prefixLength = 64;
-+} ];
++networking.firewall.allowedTCPPortRanges = [
++  { from = 4000; to = 4007; }
++  { from = 8000; to = 8010; }
++];
 +</programlisting>
 +  <para>
-+    For configuring a gateway, optionally with explicitly specified
-+    interface:
-+  </para>
-+  <programlisting language="bash">
-+networking.defaultGateway6 = {
-+  address = &quot;fe00::1&quot;;
-+  interface = &quot;enp0s3&quot;;
-+};
-+</programlisting>
-+  <para>
-+    See <xref linkend="sec-ipv4" /> for similar examples and additional
-+    information.
++    Similarly, UDP port ranges can be opened through
++    <link xlink:href="options.html#opt-networking.firewall.allowedUDPPortRanges"><literal>networking.firewall.allowedUDPPortRanges</literal></link>.
 +  </para>
 +</section>
