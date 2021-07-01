@@ -1,66 +1,64 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] solanum: remove obsolete BANDB settings/patches
-Date: Thu, 01 Jul 2021 06:22:07 +0000
-Message-ID: <128850.patch.0a8684caddcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] nixos/solanum: implement reload and allow config changes
+Date: Thu, 01 Jul 2021 06:22:08 +0000
+Message-ID: <128850.patch.6ee61426da64@nixpkgs.nixlore.dev>
 In-Reply-To: <128850@nixpkgs.nixlore.dev>
 References: <128850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/0a8684caddccb10f7f8e1470d8d7b5b952c837d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/6ee61426da640dfb9813c3791cd245dc0bc4b6de
 X-GitHub-Login: heisenberg33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8eb5701aaf0eb7ad842a67f09e2f80826ac1ce80)
+Reload only works with a static configuration path as there is no way to
+pass the dynamically generated config path to a running solanum
+instance, therefore we symlink the configuration to
+/etc/solanum/ircd.conf.
+
+But that will prevent reloads of the ircd, because the systemd unit
+wouldn't change when the configuration changes. That is why we add the
+actual location of the config file to restartTriggers and enable
+reloadIfChanged, so changes will not restart, but reload on changes.
+
+(cherry picked from commit 60c62214f5a3c7db6aa30d8a8e02c863b6abcf0a)
 ---
- nixos/modules/services/networking/solanum.nix |  3 ---
- pkgs/servers/irc/solanum/bandb.patch          | 12 ------------
- pkgs/servers/irc/solanum/default.nix          |  1 -
- 3 files changed, 16 deletions(-)
- delete mode 100644 pkgs/servers/irc/solanum/bandb.patch
+ nixos/modules/services/networking/solanum.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
-index 989621b204ce..b6496fb8b35a 100644
+index b6496fb8b35a..dc066a245494 100644
 --- a/nixos/modules/services/networking/solanum.nix
 +++ b/nixos/modules/services/networking/solanum.nix
-@@ -82,9 +82,6 @@ in
+@@ -2,7 +2,7 @@
+ 
+ let
+   inherit (lib) mkEnableOption mkIf mkOption types;
+-  inherit (pkgs) solanum;
++  inherit (pkgs) solanum util-linux;
+   cfg = config.services.solanum;
+ 
+   configFile = pkgs.writeText "solanum.conf" cfg.config;
+@@ -78,12 +78,20 @@ in
+ 
+   config = mkIf cfg.enable (lib.mkMerge [
+     {
++
++      environment.etc."solanum/ircd.conf".source = configFile;
++
+       systemd.services.solanum = {
          description = "Solanum IRC daemon";
          after = [ "network.target" ];
          wantedBy = [ "multi-user.target" ];
--        environment = {
--          BANDB_DBPATH = "/var/lib/solanum/ban.db";
--        };
++        reloadIfChanged = true;
++        restartTriggers = [
++          configFile
++        ];
          serviceConfig = {
-           ExecStart   = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile ${configFile} -pidfile /run/solanum/ircd.pid";
+-          ExecStart   = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile ${configFile} -pidfile /run/solanum/ircd.pid";
++          ExecStart = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile /etc/solanum/ircd.conf -pidfile /run/solanum/ircd.pid";
++          ExecReload = "${util-linux}/bin/kill -HUP $MAINPID";
            DynamicUser = true;
-diff --git a/pkgs/servers/irc/solanum/bandb.patch b/pkgs/servers/irc/solanum/bandb.patch
-deleted file mode 100644
-index 7d204398b991..000000000000
---- a/pkgs/servers/irc/solanum/bandb.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/ircd/bandbi.c b/ircd/bandbi.c
--index 29a3bfa2..16a40f17 100644
----- a/ircd/bandbi.c
--+++ b/ircd/bandbi.c
--@@ -83,7 +83,6 @@ start_bandb(void)
-- 	const char *suffix = "";
-- #endif
-- 
---	rb_setenv("BANDB_DBPATH", ircd_paths[IRCD_PATH_BANDB], 1);
-- 	if(bandb_path == NULL)
-- 	{
-- 		snprintf(fullpath, sizeof(fullpath), "%s%cbandb%s", ircd_paths[IRCD_PATH_LIBEXEC], RB_PATH_SEPARATOR, suffix);
-diff --git a/pkgs/servers/irc/solanum/default.nix b/pkgs/servers/irc/solanum/default.nix
-index 2fa85072854a..b6678271c31f 100644
---- a/pkgs/servers/irc/solanum/default.nix
-+++ b/pkgs/servers/irc/solanum/default.nix
-@@ -23,7 +23,6 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./dont-create-logdir.patch
--    ./bandb.patch # https://github.com/solanum-ircd/solanum/issues/156
-   ];
- 
-   postPatch = ''
+           User = "solanum";
+           StateDirectory = "solanum";
