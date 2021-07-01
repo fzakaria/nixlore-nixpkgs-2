@@ -1,19 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] development: /s/name/pname&version/
-Date: Thu, 01 Jul 2021 04:19:10 +0000
-Message-ID: <127003.c871904449@nixpkgs.nixlore.dev>
-In-Reply-To: <127003@nixpkgs.nixlore.dev>
-References: <127003@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jul 2021 05:08:03 +0000
+Message-ID: <127003.rc661978463@nixpkgs.nixlore.dev>
+In-Reply-To: <127003.patch.58a2d4b666be@nixpkgs.nixlore.dev>
+References: <127003@nixpkgs.nixlore.dev> <127003.patch.58a2d4b666be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127003#issuecomment-871904449
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127003#discussion_r661978463
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building the minimal ISO
+> diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
+> @@ -1,11 +1,12 @@
+> [...]
+> -  name = "portaudio-190600-20161030";
+> +stdenv.mkDerivation rec {
+> +  pname = "portaudio";
+> +  version = "190600-20161030";
+>  
+>    src = fetchurl {
+> -    url = "http://www.portaudio.com/archives/pa_stable_v190600_20161030.tgz";
+> +    url = "http://www.portaudio.com/archives/pa_stable_v${version}.tgz";
 
-```ShellSession
-$ nix-build ./nixos/release-combined.nix -A nixos.iso_minimal.x86_64-linux
-```
+Replace dash with underscore in the URL.
