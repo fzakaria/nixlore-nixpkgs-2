@@ -1,19 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.0.50 -> 6.0.51
-Date: Thu, 01 Jul 2021 20:56:59 +0000
-Message-ID: <128918.c872544786@nixpkgs.nixlore.dev>
-In-Reply-To: <128918@nixpkgs.nixlore.dev>
-References: <128918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.09] privoxy: 3.0.28 -> 3.0.32
+Date: Thu, 01 Jul 2021 21:00:28 +0000
+Message-ID: <128919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128918#issuecomment-872544786
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128919
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128918` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+Fix https://github.com/NixOS/nixpkgs/issues/128418
 
-- msf (metasploit)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via backporting `nixosTests.privoxy`
+- [x] Tested compilation of all pkgs that depend on this change (`privoxy`)
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128919
+base-commit: 6953332fb7b302d5e0836f92ce78276cd89b1138
