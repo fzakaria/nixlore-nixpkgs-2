@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] GlobalProtect-OpenConnect: init at 1.2.6
-Date: Mon, 28 Jun 2021 01:59:12 +0000
-Message-ID: <106465.c869278296@nixpkgs.nixlore.dev>
-In-Reply-To: <106465@nixpkgs.nixlore.dev>
-References: <106465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/clamav-unofficial-sigs: init at 7.2
+Date: Thu, 01 Jul 2021 02:23:51 +0000
+Message-ID: <106453.c871861665@nixpkgs.nixlore.dev>
+In-Reply-To: <106453@nixpkgs.nixlore.dev>
+References: <106453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#issuecomment-869278296
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106453#issuecomment-871861665
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gack -- whoops, good catch!  Fix is in #128473.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
