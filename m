@@ -1,22 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
-Date: Thu, 01 Jul 2021 10:54:53 +0000
-Message-ID: <128856.c872136910@nixpkgs.nixlore.dev>
-In-Reply-To: <128856@nixpkgs.nixlore.dev>
-References: <128856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] matrix-synapse: 1.37.0 -> 1.37.1
+Date: Thu, 01 Jul 2021 10:55:15 +0000
+Message-ID: <128815.r697102968@nixpkgs.nixlore.dev>
+In-Reply-To: <128815@nixpkgs.nixlore.dev>
+References: <128815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#issuecomment-872136910
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128815#pullrequestreview-697102968
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128856` at 72c23a34 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
-
-- getdp <https://gist.github.com/2fa4b4dc62cd00130ccc3ce175d6a291>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
