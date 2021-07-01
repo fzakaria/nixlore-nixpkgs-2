@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: only enable LTO for 64bit builds
-Date: Thu, 01 Jul 2021 09:52:22 +0000
-Message-ID: <128832.merged.1625133142@nixpkgs.nixlore.dev>
-In-Reply-To: <128832@nixpkgs.nixlore.dev>
-References: <128832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: 0.19.5 -> 0.20.0
+Date: Thu, 01 Jul 2021 10:00:43 +0000
+Message-ID: <128759.c872104267@nixpkgs.nixlore.dev>
+In-Reply-To: <128759@nixpkgs.nixlore.dev>
+References: <128759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128832
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128759#issuecomment-872104267
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-unstable as 504cf22c73f1a95de2723f84bc46faf893f2a6dc.
+This would be very useful to merge before Friday's neovim 0.5.0 release (#110837)
