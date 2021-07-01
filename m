@@ -1,39 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.token-bucket: 0.2.0 -> 0.3.0
-Date: Thu, 01 Jul 2021 16:46:42 +0000
-Message-ID: <128904.patch.11c96d8bdf81@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.hijri-converter: 2.1.2 -> 2.1.3
+Date: Thu, 01 Jul 2021 16:46:43 +0000
+Message-ID: <128904.patch.19066ea979b0@nixpkgs.nixlore.dev>
 In-Reply-To: <128904@nixpkgs.nixlore.dev>
 References: <128904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128904/commits/11c96d8bdf81cb64ae924fb86cc6f6d78f351172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128904/commits/19066ea979b0406fa7b84edee751721594d81852
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/token-bucket/default.nix | 4 ++--
+ pkgs/development/python-modules/hijri-converter/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/token-bucket/default.nix b/pkgs/development/python-modules/token-bucket/default.nix
-index ac614d53fd5a..f1e90114ac6d 100644
---- a/pkgs/development/python-modules/token-bucket/default.nix
-+++ b/pkgs/development/python-modules/token-bucket/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/hijri-converter/default.nix b/pkgs/development/python-modules/hijri-converter/default.nix
+index d7ae17ed61a8..e9ce708b2cba 100644
+--- a/pkgs/development/python-modules/hijri-converter/default.nix
++++ b/pkgs/development/python-modules/hijri-converter/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "token-bucket";
--  version = "0.2.0";
-+  version = "0.3.0";
-   format = "setuptools";
+   pname = "hijri-converter";
+-  version = "2.1.2";
++  version = "2.1.3";
  
-   src = fetchFromGitHub {
-     owner = "falconry";
-     repo = pname;
-     rev = version;
--    sha256 = "0kv8j2ab4knvzik2di66bgjwjxdslm2i0hjy35kn9z0dazni585s";
-+    sha256 = "0a703y2d09kvv2l9vq7vc97l4pi2wwq1f2hq783mbw2238jymb3m";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "43b5ac566e7a7deeab364a2397e94405a65fd24ea786073eb3d4c740ebda7b9b";
++    sha256 = "1cq67v0fjk7cd8kbppg2kl31a5i6jm8qrkcdqxx6vxwmx65l68ks";
    };
  
-   nativeBuildInputs = [
+   checkInputs = [ pytestCheckHook ];
