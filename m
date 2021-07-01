@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] development: /s/name/pname&version/
-Date: Thu, 01 Jul 2021 05:08:03 +0000
-Message-ID: <127003.rc661978463@nixpkgs.nixlore.dev>
-In-Reply-To: <127003.patch.58a2d4b666be@nixpkgs.nixlore.dev>
-References: <127003@nixpkgs.nixlore.dev> <127003.patch.58a2d4b666be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roswell: 21.01.14.108 -> 21.05.14.109
+Date: Thu, 01 Jul 2021 07:59:57 +0000
+Message-ID: <126914.c872017411@nixpkgs.nixlore.dev>
+In-Reply-To: <126914@nixpkgs.nixlore.dev>
+References: <126914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127003#discussion_r661978463
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126914#issuecomment-872017411
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
-> @@ -1,11 +1,12 @@
-> [...]
-> -  name = "portaudio-190600-20161030";
-> +stdenv.mkDerivation rec {
-> +  pname = "portaudio";
-> +  version = "190600-20161030";
->  
->    src = fetchurl {
-> -    url = "http://www.portaudio.com/archives/pa_stable_v190600_20161030.tgz";
-> +    url = "http://www.portaudio.com/archives/pa_stable_v${version}.tgz";
-
-Replace dash with underscore in the URL.
+bump :)
