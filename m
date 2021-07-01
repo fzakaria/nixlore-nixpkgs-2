@@ -1,30 +1,54 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.evdi: 2021-04-01 -> 2021-06-11, fix 5.13 build
-Date: Thu, 01 Jul 2021 20:36:20 +0000
-Message-ID: <128790.rc662576785@nixpkgs.nixlore.dev>
-In-Reply-To: <128790.patch.60b1a047b724@nixpkgs.nixlore.dev>
-References: <128790@nixpkgs.nixlore.dev> <128790.patch.60b1a047b724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 8.0.3 -> 8.0.4
+Date: Thu, 01 Jul 2021 20:40:14 +0000
+Message-ID: <128899.c872536357@nixpkgs.nixlore.dev>
+In-Reply-To: <128899@nixpkgs.nixlore.dev>
+References: <128899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128790#discussion_r662576785
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128899#issuecomment-872536357
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-> @@ -2,15 +2,23 @@
-> [...]
-> +    sha256 = "sha256-81IfdYKadKT7vRdkmxzfGo4KHa4UJ8uJ0K6djQCr22U=";
->    };
->  
-> +  patches = [
-> +    # Linux 5.13 support
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/DisplayLink/evdi/pull/284.patch";
-> +      sha256 = "sha256-IjgYhwTG7UYrSN2ZqfTLs27G5n8ZZY5LEH27fF/bF/E=";
+Result of `nixpkgs-review pr 128899` at 5ec46687 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-this isn't a stable url they are able to push changes. please use a stable url. E.g.
+  1 package built successfully:
+
+- grafana
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/monitoring/grafana/default.nix:60:5:
 ```
-https://github.com/DisplayLink/evdi/pull/284/commits/c5f5441d0a115d2cfc8125b8bafaa05b2edc7938.patch
+   |
+60 |     license = licenses.agpl3;
+   |     ^
 ```
+--------
+
+Result of `nixpkgs-review pr 128899` at 5ec46687 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- grafana <https://gist.github.com/10a9a46197560b211c7e016a25654f4d>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/monitoring/grafana/default.nix:60:5:
+```
+   |
+60 |     license = licenses.agpl3;
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
