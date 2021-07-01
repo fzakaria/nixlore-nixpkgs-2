@@ -1,35 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows: fix documentation for periodic 24 hours merge
-Date: Thu, 01 Jul 2021 11:17:17 +0000
-Message-ID: <128874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows: fix documentation for periodic 24 hours merge
+Date: Thu, 01 Jul 2021 11:17:18 +0000
+Message-ID: <128874.patch.4b16b8c76bfb@nixpkgs.nixlore.dev>
+In-Reply-To: <128874@nixpkgs.nixlore.dev>
+References: <128874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128874/commits/4b16b8c76bfbc33f082c980b21d2e7f2a605a5cd
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes a small mistake in the docs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128874
-base-commit: dd9790a83f3e88d4fc1ca809ec53a48d0d10662e
+ .github/workflows/periodic-merge-24h.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index adc8fa1e3ea4..341656d93925 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -11,7 +11,7 @@ name: "Periodic Merges (24h)"
+ on:
+   schedule:
+     # * is a special character in YAML so you have to quote this string
+-    # Merge every 6 hours
++    # Merge every 24 hours
+     - cron:  '0 0 * * *'
+ 
+ jobs:
