@@ -1,39 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyeight: 0.1.5 -> 0.1.7
-Date: Thu, 01 Jul 2021 18:30:04 +0000
-Message-ID: <128908.patch.f2e4b44c3f44@nixpkgs.nixlore.dev>
-In-Reply-To: <128908@nixpkgs.nixlore.dev>
-References: <128908@nixpkgs.nixlore.dev>
+Subject: clangd: binary not present
+Date: Thu, 01 Jul 2021 18:42:55 +0000
+Message-ID: <128909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128908/commits/f2e4b44c3f44abe651417a7e834aa430f2f2aaff
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128909
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyeight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
+```
+/nix/store/sjvafn1hkr1cksby9dalrvmli6ymdb1z-clang-tools-12.0.0/bin/clangd: line 27: /nix/store/scx436nnh1nrfkwk7fla0rhf1ax5ys4k-clang-12.0.0/bin/clangd: No such file or directory
+```
+and
+```
+ls /nix/store/scx436nnh1nrfkwk7fla0rhf1ax5ys4k-clang-12.0.0/bin/
+clang    clang-12     clang-cl   clang-extdef-mapping  clang-offload-bundler  clang-refactor  clang-scan-deps  diagtool  scan-build
+clang++  clang-check  clang-cpp  clang-format          clang-offload-wrapper  clang-rename    cpp              hmaptool
+```
+**To Reproduce**
+ 1. `nix-shell -p clang-tools`
+ 2. `clangd`
 
-diff --git a/pkgs/development/python-modules/pyeight/default.nix b/pkgs/development/python-modules/pyeight/default.nix
-index b3a2de5ed404..a714bbfaba95 100644
---- a/pkgs/development/python-modules/pyeight/default.nix
-+++ b/pkgs/development/python-modules/pyeight/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyeight";
--  version = "0.1.5";
-+  version = "0.1.7";
-   disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-     owner = "mezz64";
-     repo = "pyEight";
-     rev = version;
--    sha256 = "1wzmjqs8zx611b71ip7a0phyas96vxpq8xpnhrirfi9l09kdjgsw";
-+    sha256 = "sha256-kTxd6nRsPvCjrXApjKcoghOISIMho5x9/kK7OvHjKQM=";
-   };
- 
-   propagatedBuildInputs = [
+**Expected behavior**
+Clangd should launch.
+
+**Notify maintainers**
+@aherrmann
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.12.9-zen1, NixOS, 21.11pre299299.3a8d7958a61 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(root): `"nixos-21.11pre299299.3a8d7958a61, nixos-stable-20.03.3328.6d1a044fc9f, nixos-unstable"`
+ - channels(hiro): `"nixos-21.11pre299299.3a8d7958a61"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128909
