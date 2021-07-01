@@ -1,19 +1,39 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
-Date: Thu, 01 Jul 2021 10:25:36 +0000
-Message-ID: <128856.c872120307@nixpkgs.nixlore.dev>
-In-Reply-To: <128856@nixpkgs.nixlore.dev>
-References: <128856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.xknx: 0.18.7 -> 0.18.8
+Date: Thu, 01 Jul 2021 10:26:53 +0000
+Message-ID: <128868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#issuecomment-872120307
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128868
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cburstedde awesome to have some senior academics on board :) Are you aware of `nixfmt`? I'm kind of torn here, on the one hand I'd like to have everything formatted canonical (using `nixfmt`, for example), on the other hand I totally get why you would want to organize the arguments attributes each in a new line... Keep the formatting at your choice, just be aware of the tool if it every comes handy :smile: 
+###### Motivation for this change
+Update to latest upstream release 0.18.8
 
-__But__: This seems to break the build of `getdp` for me. I'm not yet entirely sure why, yet. My tip, you could use `nix-review pr 128856` to spot these kind of errors - IIRC it build all packages which depend on the changed one. If you are already using flakes, that would be `nix run nixpkgs#nixpkgs-review pr 128856`.
+Change log: https://github.com/XKNX/xknx/releases/tag/0.18.8
 
-I really appreciate that you volunteer to be a maintainer for `petsc`, but we have to fix the build error on `getdp`.
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/52340
+- Target Home Assistant release: current (only dependency update, no code changes)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128868
+base-commit: dd9790a83f3e88d4fc1ca809ec53a48d0d10662e
