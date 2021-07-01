@@ -1,62 +1,22 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.itauto: init at 8.13+no
-Date: Thu, 01 Jul 2021 10:53:49 +0000
-Message-ID: <128869.patch.9fd32c912106@nixpkgs.nixlore.dev>
-In-Reply-To: <128869@nixpkgs.nixlore.dev>
-References: <128869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
+Date: Thu, 01 Jul 2021 10:54:53 +0000
+Message-ID: <128856.c872136910@nixpkgs.nixlore.dev>
+In-Reply-To: <128856@nixpkgs.nixlore.dev>
+References: <128856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128869/commits/9fd32c9121069f07a53c88863969e290d4d0a211
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#issuecomment-872136910
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../coq-modules/itauto/default.nix            | 24 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  1 +
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/coq-modules/itauto/default.nix
+Result of `nixpkgs-review pr 128856` at 72c23a34 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/coq-modules/itauto/default.nix b/pkgs/development/coq-modules/itauto/default.nix
-new file mode 100644
-index 000000000000..66791b130614
---- /dev/null
-+++ b/pkgs/development/coq-modules/itauto/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, mkCoqDerivation, coq, version ? null }:
-+with lib;
-+
-+mkCoqDerivation rec {
-+  pname = "itauto";
-+  owner = "fbesson";
-+  domain = "gitlab.inria.fr";
-+
-+  release."8.13+no".sha256 = "sha256-gXoxtLcHPoyjJkt7WqvzfCMCQlh6kL2KtCGe3N6RC/A=";
-+  inherit version;
-+  defaultVersion = with versions; switch coq.coq-version [
-+    { case = isGe "8.13"; out = "8.13+no"; }
-+  ] null;
-+
-+  mlPlugin = true;
-+  extraBuildInputs = (with coq.ocamlPackages; [ ocamlbuild ]);
-+  enableParallelBuilding = false;
-+
-+  meta = {
-+    description = "A reflexive SAT solver parameterised by a leaf tactic and Nelson-Oppen support";
-+    maintainers = with maintainers; [ siraben ];
-+    license = licenses.gpl3Plus;
-+  };
-+}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index f0e54a9ce1d1..6fc0500ed53e 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -49,6 +49,7 @@ let
-       interval = callPackage ../development/coq-modules/interval {};
-       InfSeqExt = callPackage ../development/coq-modules/InfSeqExt {};
-       iris = callPackage ../development/coq-modules/iris {};
-+      itauto = callPackage ../development/coq-modules/itauto { };
-       ITree = callPackage ../development/coq-modules/ITree { };
-       ltac2 = callPackage ../development/coq-modules/ltac2 {};
-       math-classes = callPackage ../development/coq-modules/math-classes { };
+  1 package failed to build:
+
+- getdp <https://gist.github.com/2fa4b4dc62cd00130ccc3ce175d6a291>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
