@@ -1,63 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.aioesphomeapi: 2.9.0 -> 4.1.0
-Date: Thu, 01 Jul 2021 16:32:14 +0000
-Message-ID: <128901.patch.f28e1475cdd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] octoprint: update zeroconf override
+Date: Thu, 01 Jul 2021 16:32:15 +0000
+Message-ID: <128901.patch.a492f1944d28@nixpkgs.nixlore.dev>
 In-Reply-To: <128901@nixpkgs.nixlore.dev>
 References: <128901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128901/commits/f28e1475cdd80b0a80b48f25b9c15ab273d3bb70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128901/commits/a492f1944d28b1b7ce7cd41d2f6fa0a3e7ffcc2d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aioesphomeapi/default.nix  | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+Required so it still works with the latest changes to the derivation.
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 896b9c71a707..5def5b1d13f8 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -1,22 +1,34 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k, attrs, protobuf, zeroconf }:
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, protobuf
-+, zeroconf
-+}:
+Does not make octoprint build, this would require further overrides
+around the flask/werkzeug ecosystem.
+---
+ pkgs/applications/misc/octoprint/default.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index 750043d4a9e3..d7393313c151 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -50,19 +50,25 @@ let
+           }
+         )
  
- buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "2.9.0";
-+  version = "4.1.0";
-+  format = "setuptools";
- 
--  disabled = !isPy3k;
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "11259cd1f115d31b91512a209779fa813dded747408100805bc8ecf7c1c1fa82";
-+    sha256 = "0210l2d5g76pllr2vh990k9shfv3zrknx5d2dmgqb5y90142cp76";
-   };
- 
--  propagatedBuildInputs = [ attrs protobuf zeroconf ];
-+  propagatedBuildInputs = [
-+    protobuf
-+    zeroconf
-+  ];
- 
-   # no tests implemented
-   doCheck = false;
- 
--  pythonImportsCheck = [ "aioesphomeapi" ];
-+  pythonImportsCheck = [
-+    "aioesphomeapi"
-+  ];
- 
-   meta = with lib; {
-     description = "Python Client for ESPHome native API";
+-        # Octoprint needs zeroconf >=0.24 <0.25. While this should be done in
+-        # the mkOverride aboves, this package also has broken tests, so we need
+-        # a proper override.
++        # Octoprint needs zeroconf >=0.24 <0.25. This can't be done via mkOverride, because in zeroconf 0.32
++        # the super package was migrated to fetchFromGitHub.
+         (
+           self: super: {
+             zeroconf = super.zeroconf.overrideAttrs (oldAttrs: rec {
+               version = "0.24.5";
+-              src = oldAttrs.src.override {
++              src = super.fetchPypi {
++                inherit (oldAttrs) pname;
+                 inherit version;
+                 sha256 = "0jpgd0rk91si93857mjrizan5gc42kj1q4fi4160qgk68la88fl9";
+               };
+-              buildInputs = [ self.nose ];
+-              checkPhase = "nosetests";
++              pythonImportsCheck = [
++                "zeroconf"
++              ];
++              buildInputs = with self; [
++                pytestCheckHook
++                nose
++              ];
++              pytestFlagsArray = [ "zeroconf/test.py" ];
+             });
+           }
+         )
