@@ -1,56 +1,57 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] ptcollab: 0.4.0 -> 0.4.1
-Date: Thu, 01 Jul 2021 06:22:32 +0000
-Message-ID: <128850.patch.213c7f5bbeff@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] doc/gnome: document GIO modules
+Date: Thu, 01 Jul 2021 06:22:33 +0000
+Message-ID: <128850.patch.0e9cfa787fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <128850@nixpkgs.nixlore.dev>
 References: <128850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/213c7f5bbeffc71cf89e4f73be7e712c97146c8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/0e9cfa787fb4a65c046601d95ae2cabbc8ed8758
 X-GitHub-Login: heisenberg33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dffffdc912c6dfc3690f31edb55a51c2becffa6a)
----
- pkgs/applications/audio/ptcollab/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+In particular, that glib-networking is required for TLS support.
 
-diff --git a/pkgs/applications/audio/ptcollab/default.nix b/pkgs/applications/audio/ptcollab/default.nix
-index f5752dd96f4a..c5b9f2b804e8 100644
---- a/pkgs/applications/audio/ptcollab/default.nix
-+++ b/pkgs/applications/audio/ptcollab/default.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , nix-update-script
- , qmake
-+, pkg-config
- , qtbase
- , qtmultimedia
- , libvorbis
-@@ -12,21 +13,16 @@
+(cherry picked from commit 653bd18d5192d79254ef6961a54dea01f7bb11f2)
+---
+ doc/languages-frameworks/gnome.section.md | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
+index 732b529cc22f..8bdf4fbcd9a1 100644
+--- a/doc/languages-frameworks/gnome.section.md
++++ b/doc/languages-frameworks/gnome.section.md
+@@ -8,12 +8,30 @@ Programs in the GNOME universe are written in various languages but they all use
  
- mkDerivation rec {
-   pname = "ptcollab";
--  version = "0.4.0";
-+  version = "0.4.1";
+ [GSettings](https://developer.gnome.org/gio/stable/GSettings.html) API is often used for storing settings. GSettings schemas are required, to know the type and other metadata of the stored values. GLib looks for `glib-2.0/schemas/gschemas.compiled` files inside the directories of `XDG_DATA_DIRS`.
  
-   src = fetchFromGitHub {
-     owner = "yuxshao";
-     repo = "ptcollab";
-     rev = "v${version}";
--    sha256 = "1yfnf47saxxj17x0vyxihr343kp7gz3fashzky79j80sqlm6ng85";
-+    sha256 = "sha256-98v9it9M5FXCsOpWvO10uKYmEH15v1FEH1hH73XHa7w=";
-   };
+-On Linux, GSettings API is implemented using [dconf](https://wiki.gnome.org/Projects/dconf) backend. You will need to add `dconf` GIO module to `GIO_EXTRA_MODULES` variable, otherwise the `memory` backend will be used and the saved settings will not be persistent.
++On Linux, GSettings API is implemented using [dconf](https://wiki.gnome.org/Projects/dconf) backend. You will need to add `dconf` [GIO module](#ssec-gnome-gio-modules) to `GIO_EXTRA_MODULES` variable, otherwise the `memory` backend will be used and the saved settings will not be persistent.
  
--  postPatch = ''
--    substituteInPlace src/editor.pro \
--      --replace '/usr/include/rtmidi' '${rtmidi}/include/rtmidi'
--  '';
--
--  nativeBuildInputs = [ qmake ];
-+  nativeBuildInputs = [ qmake pkg-config ];
+ Last you will need the dconf database D-Bus service itself. You can enable it using `programs.dconf.enable`.
  
-   buildInputs = [ qtbase qtmultimedia libvorbis rtmidi ];
+ Some applications will also require `gsettings-desktop-schemas` for things like reading proxy configuration or user interface customization. This dependency is often not mentioned by upstream, you should grep for `org.gnome.desktop` and `org.gnome.system` to see if the schemas are needed.
  
++### GIO modules {#ssec-gnome-gio-modules}
++
++GLib’s [GIO](https://developer.gnome.org/gio/stable/ch01.html) library supports several [extension points](https://developer.gnome.org/gio/stable/extending-gio.html). Notably, they allow:
++
++* implementing settings backends (already [mentioned](#ssec-gnome-settings))
++* adding TLS support
++* proxy settings
++* virtual file systems
++
++The modules are typically installed to `lib/gio/modules/` directory of a package and you need to add them to `GIO_EXTRA_MODULES` if you need any of those features.
++
++In particular, we recommend:
++
++* adding `dconf.lib` for any software on Linux that reads [GSettings](#ssec-gnome-settings) (even transitivily through e.g. GTK’s file manager)
++* adding `glib-networking` for any software that accesses network using GIO or libsoup – glib-networking contains a module that implements TLS support and loads system-wide proxy settings
++
++To allow software to use various virtual file systems, `gvfs` package can be also added. But that is usually an optional feature so we typically use `gvfs` from the system (e.g. installed globally using NixOS module).
++
+ ### GdkPixbuf loaders {#ssec-gnome-gdk-pixbuf-loaders}
+ 
+ GTK applications typically use [GdkPixbuf](https://developer.gnome.org/gdk-pixbuf/stable/) to load images. But `gdk-pixbuf` package only supports basic bitmap formats like JPEG, PNG or TIFF, requiring to use third-party loader modules for other formats. This is especially painful since GTK itself includes SVG icons, which cannot be rendered without a loader provided by `librsvg`.
