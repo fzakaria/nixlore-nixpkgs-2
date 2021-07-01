@@ -1,34 +1,34 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] php.extensions.igbinary: 3.2.1 -> 3.2.2
-Date: Thu, 01 Jul 2021 06:21:16 +0000
-Message-ID: <128850.patch.43a783ebdfac@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] php.extensions.ast: 1.0.10 -> 1.0.12
+Date: Thu, 01 Jul 2021 06:21:17 +0000
+Message-ID: <128850.patch.0c09dcb45f18@nixpkgs.nixlore.dev>
 In-Reply-To: <128850@nixpkgs.nixlore.dev>
 References: <128850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/43a783ebdfac1caf16e7cb69f70e7e6f07c5ee44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/0c09dcb45f18fcc328d18809120ae20f3fc1d3d3
 X-GitHub-Login: heisenberg33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8307e75f8056e72b89ee444bf20399982cbf3c76)
+(cherry picked from commit c082df8e6284b668b2e19bb40e69d782f14afc7a)
 ---
- pkgs/development/php-packages/igbinary/default.nix | 4 ++--
+ pkgs/development/php-packages/ast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/igbinary/default.nix b/pkgs/development/php-packages/igbinary/default.nix
-index 7a321cc90b4e..ce44339e6696 100644
---- a/pkgs/development/php-packages/igbinary/default.nix
-+++ b/pkgs/development/php-packages/igbinary/default.nix
+diff --git a/pkgs/development/php-packages/ast/default.nix b/pkgs/development/php-packages/ast/default.nix
+index fb609b9f04f2..cc3c21c92b71 100644
+--- a/pkgs/development/php-packages/ast/default.nix
++++ b/pkgs/development/php-packages/ast/default.nix
 @@ -3,8 +3,8 @@
  buildPecl {
-   pname = "igbinary";
+   pname = "ast";
  
--  version = "3.2.1";
--  sha256 = "sha256-YBYgz/07PlWWIAmcBWm4xCR/Ap7BitwCBr8m+ONXU9s=";
-+  version = "3.2.2";
-+  sha256 = "0321pb0298fa67qwj5nhhabkjiaxna5mag15ljyrqzpivimvny92";
+-  version = "1.0.10";
+-  sha256 = "13s5r1szd80g1mqickghdd38mvjkwss221322mmbrykcfgp4fs30";
++  version = "1.0.12";
++  sha256 = "1mcfx989yrakixlsx2d8v6kyxawfwhig4mra9ccpjasfhad0d31x";
  
-   configureFlags = [ "--enable-igbinary" ];
-   makeFlags = [ "phpincludedir=$(dev)/include" ];
+   meta.maintainers = lib.teams.php.members;
+ }
