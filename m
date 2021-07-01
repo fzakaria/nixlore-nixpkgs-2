@@ -1,36 +1,39 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] discord-canary: 0.0.124 -> 0.0.125
-Date: Thu, 01 Jul 2021 06:22:34 +0000
-Message-ID: <128850.patch.2629acdcb0fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] microcodeIntel: 20210216 -> 20210608
+Date: Thu, 01 Jul 2021 06:22:35 +0000
+Message-ID: <128850.patch.a21b8237f188@nixpkgs.nixlore.dev>
 In-Reply-To: <128850@nixpkgs.nixlore.dev>
 References: <128850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/2629acdcb0fa7c77ec1d05e8ad9575d7cd04c487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/a21b8237f188505209b8795c9483e7d39a287f70
 X-GitHub-Login: heisenberg33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7c7adc7b20aaf99b611b3ce666616f776bd21fee)
+(cherry picked from commit d94f35f69bff4eff7655279d45793003338f5c3c)
 ---
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index e486cd9de62a..f7435aa3ae3b 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -27,10 +27,10 @@ in {
-     pname = "discord-canary";
-     binaryName = "DiscordCanary";
-     desktopName = "Discord Canary";
--    version = "0.0.124";
-+    version = "0.0.125";
-     src = fetchurl {
-       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--      sha256 = "060ypr9rn5yl8iwh4v3ax1v6501yaq72sx50q47sm0wyxn7gpv91";
-+      sha256 = "0ly5a6l7rvl54mc39xma14jrcrf11q3ndnkkr16by5hy3palmz9g";
-     };
+diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
+index 3ac8e6dcd4af..f8bb7c67d8e5 100644
+--- a/pkgs/os-specific/linux/microcode/intel.nix
++++ b/pkgs/os-specific/linux/microcode/intel.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "microcode-intel";
+-  version = "20210216";
++  version = "20210608";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+     rev = "microcode-${version}";
+-    sha256 = "17wrfp7h7xbvncgm1fp103zkyz9n1f820jy6yca1aq208264hjkv";
++    sha256 = "08nk353z2lcqsjbm2qdsfapfgrvlfw0rj7r9scr9pllzkjj5n9x3";
    };
- }.${branch}
+ 
+   nativeBuildInputs = [ iucode-tool libarchive ];
