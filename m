@@ -1,62 +1,75 @@
 From: "Alexander Bakker" <ab@alexbakker.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libcotp: init at 1.2.3
-Date: Thu, 01 Jul 2021 19:48:23 +0000
-Message-ID: <128915.patch.ba0adb2bfc7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] otpclient: init at 2.4.4
+Date: Thu, 01 Jul 2021 19:48:24 +0000
+Message-ID: <128915.patch.8d631f1ebe10@nixpkgs.nixlore.dev>
 In-Reply-To: <128915@nixpkgs.nixlore.dev>
 References: <128915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128915/commits/ba0adb2bfc7c35451c424fbdc40d50208863df48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128915/commits/8d631f1ebe106c6706b9b7fff748d905501e915b
 X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libcotp/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/libraries/libcotp/default.nix
+ pkgs/applications/misc/otpclient/default.nix | 36 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/misc/otpclient/default.nix
 
-diff --git a/pkgs/development/libraries/libcotp/default.nix b/pkgs/development/libraries/libcotp/default.nix
+diff --git a/pkgs/applications/misc/otpclient/default.nix b/pkgs/applications/misc/otpclient/default.nix
 new file mode 100644
-index 000000000000..986890102dc6
+index 000000000000..b15eb1a78b42
 --- /dev/null
-+++ b/pkgs/development/libraries/libcotp/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, libgcrypt, libbaseencode }:
++++ b/pkgs/applications/misc/otpclient/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, pkg-config
++, gtk3
++, wrapGAppsHook
++, jansson
++, libgcrypt
++, libzip
++, libpng
++, libcotp
++, zbar
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libcotp";
-+  version = "1.2.3";
++  pname = "otpclient";
++  version = "2.4.4";
 +
 +  src = fetchFromGitHub {
 +    owner = "paolostivanin";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "1qq4shwiz1if9vys052dnsbm4dfw1ynlj6nsb0v4zjly3ndspfsk";
++    sha256 = "0zjvhcx9q8nsf97zikddxriky0kghi4j4i7312s94pl8c7kb4abr";
 +  };
 +
-+  buildInputs = [ libbaseencode libgcrypt ];
-+  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [ gtk3 jansson libgcrypt libzip libpng libcotp zbar ];
++  nativeBuildInputs = [ cmake pkg-config wrapGAppsHook ];
 +
 +  meta = with lib; {
-+    description = "C library that generates TOTP and HOTP";
-+    homepage = "https://github.com/paolostivanin/libcotp";
-+    license = licenses.asl20;
++    description = "Highly secure and easy to use OTP client written in C/GTK that supports both TOTP and HOTP";
++    homepage = "https://github.com/paolostivanin/OTPClient";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ alexbakker ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd2cf5823ccb..359d963684cb 100644
+index 359d963684cb..784099855b44 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16151,6 +16151,8 @@ in
+@@ -7668,6 +7668,8 @@ in
  
-   libctemplate = callPackage ../development/libraries/libctemplate { };
+   otfcc = callPackage ../tools/misc/otfcc { };
  
-+  libcotp = callPackage ../development/libraries/libcotp { };
++  otpclient = callPackage ../applications/misc/otpclient { };
 +
-   libcouchbase = callPackage ../development/libraries/libcouchbase { };
+   otpw = callPackage ../os-specific/linux/otpw { };
  
-   libcue = callPackage ../development/libraries/libcue { };
+   ovftool = callPackage ../tools/virtualization/ovftool { };
