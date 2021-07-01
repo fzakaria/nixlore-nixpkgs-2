@@ -1,33 +1,29 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] networkmanager: 1.30.4 -> 1.32.4
-Date: Wed, 30 Jun 2021 23:12:57 +0000
-Message-ID: <127461.c871785458@nixpkgs.nixlore.dev>
-In-Reply-To: <127461@nixpkgs.nixlore.dev>
-References: <127461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/netdata: Disable PrivateTmp setting for Netdata service
+Date: Thu, 01 Jul 2021 05:12:13 +0000
+Message-ID: <127382.rc661979779@nixpkgs.nixlore.dev>
+In-Reply-To: <127382.patch.67c858965b42@nixpkgs.nixlore.dev>
+References: <127382@nixpkgs.nixlore.dev> <127382.patch.67c858965b42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127461#issuecomment-871785458
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127382#discussion_r661979779
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to 1.32.2
+> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+> @@ -42,6 +42,10 @@ in stdenv.mkDerivation rec {
+>      # required to prevent plugins from relying on /etc
+>      # and /var
+>      ./no-files-in-etc-and-var.patch
+> +    # required to put IPC socket in globally accessible
+> +    # directory, until a proper solurion is provided
+> +    # upstream
 
+```suggestion
+    # The current IPC location is unsafe as it writes
+    # a fixed path in /tmp, which is world-writable.
+    # Therefore we put it into `/run/netdata`, which is owned
+    # by netdata only.
 ```
-=============================================
-NetworkManager-1.32.2
-Overview of changes since NetworkManager-1.32
-=============================================
-
-* hostname: prefer IPv4 addresses for reverse DNS lookup.
-* dhcp: ignore unauthenticated FORCERENEW messages with
-  internal, systemd-based DHCPv4 plugin (CVE-2020-13529).
-  This plugin is not used, unless the undocumented dhcp=systemd
-  option was set.
-* cloud-setup: preserve IP addresses, routes and rules from
-  currently active connection profile.
-* Various bugfixes and performance improvements.
-```
-
-I was running 1.32.0 for about ~10 days (I rolled back today to make keeping up updates easier) without issue, though obviously I didn't really extensively test all features.
