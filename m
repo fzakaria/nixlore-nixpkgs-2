@@ -1,19 +1,33 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 7.0 -> 7.1
-Date: Thu, 01 Jul 2021 19:12:07 +0000
-Message-ID: <128882.c872487284@nixpkgs.nixlore.dev>
-In-Reply-To: <128882@nixpkgs.nixlore.dev>
-References: <128882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update elisp packages 2021-07-01
+Date: Thu, 01 Jul 2021 19:12:55 +0000
+Message-ID: <128912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128882#issuecomment-872487284
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128912
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I downloaded the [official binary distribution](https://gradle.org/releases/) and looked at the version of the included native-platform package files :)
+###### Motivation for this change
 
-The native platform has a [repository here](https://github.com/gradle/native-platform), which probably can tell you more about its purpose than I could.
+###### Things done
 
-It might be possible to be a bit cleverer about [this bit](https://github.com/NixOS/nixpkgs/blob/3b6c3bee9174dfe56fd0e586449457467abe7116/pkgs/development/tools/build-managers/gradle/default.nix#L33-L36) in such a way that it didn’t need to be told about the native version…
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128912
+base-commit: 9e2a8a2f4a93a27e005dafe0dd6ed9524cc03d2b
