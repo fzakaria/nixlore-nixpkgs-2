@@ -1,677 +1,487 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos: nixos/doc/manual/configuration/config-file.xml to CommonMark
-Date: Thu, 01 Jul 2021 13:22:38 +0000
-Message-ID: <128885.patch.07ca0e237ee4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos: nixos/doc/manual/configuration/modularity.xml to CommonMark
+Date: Thu, 01 Jul 2021 13:22:39 +0000
+Message-ID: <128885.patch.6122fb4123c9@nixpkgs.nixlore.dev>
 In-Reply-To: <128885@nixpkgs.nixlore.dev>
 References: <128885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128885/commits/07ca0e237ee479ff2b430989391179568b952864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128885/commits/6122fb4123c98cbc39276c97d7d307dc82d32c58
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration/config-file.section.md      | 175 +++++++++++++
- .../doc/manual/configuration/config-file.xml  | 216 ----------------
- .../manual/configuration/config-syntax.xml    |   2 +-
- .../configuration/config-file.section.xml     | 231 ++++++++++++++++++
- 4 files changed, 407 insertions(+), 217 deletions(-)
- create mode 100644 nixos/doc/manual/configuration/config-file.section.md
- delete mode 100644 nixos/doc/manual/configuration/config-file.xml
- create mode 100644 nixos/doc/manual/from_md/configuration/config-file.section.xml
+ .../manual/configuration/config-syntax.xml    |   3 +-
+ .../configuration/modularity.section.md       | 133 +++++++++++++++
+ nixos/doc/manual/configuration/modularity.xml | 146 -----------------
+ .../configuration/modularity.section.xml      | 154 ++++++++++++++++++
+ 4 files changed, 288 insertions(+), 148 deletions(-)
+ create mode 100644 nixos/doc/manual/configuration/modularity.section.md
+ delete mode 100644 nixos/doc/manual/configuration/modularity.xml
+ create mode 100644 nixos/doc/manual/from_md/configuration/modularity.section.xml
 
-diff --git a/nixos/doc/manual/configuration/config-file.section.md b/nixos/doc/manual/configuration/config-file.section.md
-new file mode 100644
-index 000000000000..9254544177cc
---- /dev/null
-+++ b/nixos/doc/manual/configuration/config-file.section.md
-@@ -0,0 +1,175 @@
-+# NixOS Configuration File {#sec-configuration-file}
-+
-+The NixOS configuration file generally looks like this:
-+
-+```nix
-+{ config, pkgs, ... }:
-+
-+{ option definitions
-+}
-+```
-+
-+The first line (`{ config, pkgs, ... }:`) denotes that this is actually
-+a function that takes at least the two arguments `config` and `pkgs`.
-+(These are explained later, in chapter [](#sec-writing-modules)) The
-+function returns a *set* of option definitions (`{ ... }`).
-+These definitions have the form `name = value`, where `name` is the
-+name of an option and `value` is its value. For example,
-+
-+```nix
-+{ config, pkgs, ... }:
-+
-+{ services.httpd.enable = true;
-+  services.httpd.adminAddr = "alice@example.org";
-+  services.httpd.virtualHosts.localhost.documentRoot = "/webroot";
-+}
-+```
-+
-+defines a configuration with three option definitions that together
-+enable the Apache HTTP Server with `/webroot` as the document root.
-+
-+Sets can be nested, and in fact dots in option names are shorthand for
-+defining a set containing another set. For instance,
-+[`services.httpd.enable`](options.html#opt-services.httpd.enable) defines a set named
-+`services` that contains a set named `httpd`, which in turn contains an
-+option definition named `enable` with value `true`. This means that the
-+example above can also be written as:
-+
-+```nix
-+{ config, pkgs, ... }:
-+
-+{ services = {
-+    httpd = {
-+      enable = true;
-+      adminAddr = "alice@example.org";
-+      virtualHosts = {
-+        localhost = {
-+          documentRoot = "/webroot";
-+        };
-+      };
-+    };
-+  };
-+}
-+```
-+
-+which may be more convenient if you have lots of option definitions that
-+share the same prefix (such as `services.httpd`).
-+
-+NixOS checks your option definitions for correctness. For instance, if
-+you try to define an option that doesn't exist (that is, doesn't have a
-+corresponding *option declaration*), `nixos-rebuild` will give an error
-+like:
-+
-+```plain
-+The option `services.httpd.enable' defined in `/etc/nixos/configuration.nix' does not exist.
-+```
-+
-+Likewise, values in option definitions must have a correct type. For
-+instance, `services.httpd.enable` must be a Boolean (`true` or `false`).
-+Trying to give it a value of another type, such as a string, will cause
-+an error:
-+
-+```plain
-+The option value `services.httpd.enable' in `/etc/nixos/configuration.nix' is not a boolean.
-+```
-+
-+Options have various types of values. The most important are:
-+
-+Strings
-+
-+:   Strings are enclosed in double quotes, e.g.
-+
-+    ```nix
-+    networking.hostName = "dexter";
-+    ```
-+
-+    Special characters can be escaped by prefixing them with a backslash
-+    (e.g. `\"`).
-+
-+    Multi-line strings can be enclosed in *double single quotes*, e.g.
-+
-+    ```nix
-+    networking.extraHosts =
-+      ''
-+        127.0.0.2 other-localhost
-+        10.0.0.1 server
-+      '';
-+    ```
-+
-+    The main difference is that it strips from each line a number of
-+    spaces equal to the minimal indentation of the string as a whole
-+    (disregarding the indentation of empty lines), and that characters
-+    like `"` and `\` are not special (making it more convenient for
-+    including things like shell code). See more info about this in the
-+    Nix manual [here](https://nixos.org/nix/manual/#ssec-values).
-+
-+Booleans
-+
-+:   These can be `true` or `false`, e.g.
-+
-+    ```nix
-+    networking.firewall.enable = true;
-+    networking.firewall.allowPing = false;
-+    ```
-+
-+Integers
-+
-+:   For example,
-+
-+    ```nix
-+    boot.kernel.sysctl."net.ipv4.tcp_keepalive_time" = 60;
-+    ```
-+
-+    (Note that here the attribute name `net.ipv4.tcp_keepalive_time` is
-+    enclosed in quotes to prevent it from being interpreted as a set
-+    named `net` containing a set named `ipv4`, and so on. This is
-+    because it's not a NixOS option but the literal name of a Linux
-+    kernel setting.)
-+
-+Sets
-+
-+:   Sets were introduced above. They are name/value pairs enclosed in
-+    braces, as in the option definition
-+
-+    ```nix
-+    fileSystems."/boot" =
-+      { device = "/dev/sda1";
-+        fsType = "ext4";
-+        options = [ "rw" "data=ordered" "relatime" ];
-+      };
-+    ```
-+
-+Lists
-+
-+:   The important thing to note about lists is that list elements are
-+    separated by whitespace, like this:
-+
-+    ```nix
-+    boot.kernelModules = [ "fuse" "kvm-intel" "coretemp" ];
-+    ```
-+
-+    List elements can be any other type, e.g. sets:
-+
-+    ```nix
-+    swapDevices = [ { device = "/dev/disk/by-label/swap"; } ];
-+    ```
-+
-+Packages
-+
-+:   Usually, the packages you need are already part of the Nix Packages
-+    collection, which is a set that can be accessed through the function
-+    argument `pkgs`. Typical uses:
-+
-+    ```nix
-+    environment.systemPackages =
-+      [ pkgs.thunderbird
-+        pkgs.emacs
-+      ];
-+
-+    services.postgresql.package = pkgs.postgresql_10;
-+    ```
-+
-+    The latter option definition changes the default PostgreSQL package
-+    used by NixOS's PostgreSQL service to 10.x. For more information on
-+    packages, including how to add new ones, see
-+    [](#sec-custom-packages).
-diff --git a/nixos/doc/manual/configuration/config-file.xml b/nixos/doc/manual/configuration/config-file.xml
-deleted file mode 100644
-index 19cfb57920df..000000000000
---- a/nixos/doc/manual/configuration/config-file.xml
-+++ /dev/null
-@@ -1,216 +0,0 @@
--<section xmlns="http://docbook.org/ns/docbook"
--    xmlns:xlink="http://www.w3.org/1999/xlink"
--    xmlns:xi="http://www.w3.org/2001/XInclude"
--    version="5.0"
--    xml:id="sec-configuration-file">
-- <title>NixOS Configuration File</title>
--
-- <para>
--  The NixOS configuration file generally looks like this:
--<programlisting>
--{ config, pkgs, ... }:
--
--{ <replaceable>option definitions</replaceable>
--}
--</programlisting>
--  The first line (<literal>{ config, pkgs, ... }:</literal>) denotes that this
--  is actually a function that takes at least the two arguments
--  <varname>config</varname> and <varname>pkgs</varname>. (These are explained
--  later, in chapter <xref linkend="sec-writing-modules" />) The function returns
--  a <emphasis>set</emphasis> of option definitions (<literal>{
--  <replaceable>...</replaceable> }</literal>). These definitions have the form
--  <literal><replaceable>name</replaceable> =
--  <replaceable>value</replaceable></literal>, where
--  <replaceable>name</replaceable> is the name of an option and
--  <replaceable>value</replaceable> is its value. For example,
--<programlisting>
--{ config, pkgs, ... }:
--
--{ <xref linkend="opt-services.httpd.enable"/> = true;
--  <xref linkend="opt-services.httpd.adminAddr"/> = "alice@example.org";
--  <link linkend="opt-services.httpd.virtualHosts">services.httpd.virtualHosts.localhost.documentRoot</link> = "/webroot";
--}
--</programlisting>
--  defines a configuration with three option definitions that together enable
--  the Apache HTTP Server with <filename>/webroot</filename> as the document
--  root.
-- </para>
--
-- <para>
--  Sets can be nested, and in fact dots in option names are shorthand for
--  defining a set containing another set. For instance,
--  <xref linkend="opt-services.httpd.enable"/> defines a set named
--  <varname>services</varname> that contains a set named
--  <varname>httpd</varname>, which in turn contains an option definition named
--  <varname>enable</varname> with value <literal>true</literal>. This means that
--  the example above can also be written as:
--<programlisting>
--{ config, pkgs, ... }:
--
--{ services = {
--    httpd = {
--      enable = true;
--      adminAddr = "alice@example.org";
--      virtualHosts = {
--        localhost = {
--          documentRoot = "/webroot";
--        };
--      };
--    };
--  };
--}
--</programlisting>
--  which may be more convenient if you have lots of option definitions that
--  share the same prefix (such as <literal>services.httpd</literal>).
-- </para>
--
-- <para>
--  NixOS checks your option definitions for correctness. For instance, if you
--  try to define an option that doesn’t exist (that is, doesn’t have a
--  corresponding <emphasis>option declaration</emphasis>),
--  <command>nixos-rebuild</command> will give an error like:
--<screen>
--The option `services.httpd.enable' defined in `/etc/nixos/configuration.nix' does not exist.
--</screen>
--  Likewise, values in option definitions must have a correct type. For
--  instance, <option>services.httpd.enable</option> must be a Boolean
--  (<literal>true</literal> or <literal>false</literal>). Trying to give it a
--  value of another type, such as a string, will cause an error:
--<screen>
--The option value `services.httpd.enable' in `/etc/nixos/configuration.nix' is not a boolean.
--</screen>
-- </para>
--
-- <para>
--  Options have various types of values. The most important are:
--  <variablelist>
--   <varlistentry>
--    <term>
--     Strings
--    </term>
--    <listitem>
--     <para>
--      Strings are enclosed in double quotes, e.g.
--<programlisting>
--<xref linkend="opt-networking.hostName"/> = "dexter";
--</programlisting>
--      Special characters can be escaped by prefixing them with a backslash
--      (e.g. <literal>\"</literal>).
--     </para>
--     <para>
--      Multi-line strings can be enclosed in <emphasis>double single
--      quotes</emphasis>, e.g.
--<programlisting>
--<xref linkend="opt-networking.extraHosts"/> =
--  ''
--    127.0.0.2 other-localhost
--    10.0.0.1 server
--  '';
--</programlisting>
--      The main difference is that it strips from each line a number of spaces
--      equal to the minimal indentation of the string as a whole (disregarding
--      the indentation of empty lines), and that characters like
--      <literal>"</literal> and <literal>\</literal> are not special (making it
--      more convenient for including things like shell code). See more info
--      about this in the Nix manual
--      <link
--      xlink:href="https://nixos.org/nix/manual/#ssec-values">here</link>.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     Booleans
--    </term>
--    <listitem>
--     <para>
--      These can be <literal>true</literal> or <literal>false</literal>, e.g.
--<programlisting>
--<xref linkend="opt-networking.firewall.enable"/> = true;
--<xref linkend="opt-networking.firewall.allowPing"/> = false;
--</programlisting>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     Integers
--    </term>
--    <listitem>
--     <para>
--      For example,
--<programlisting>
--<xref linkend="opt-boot.kernel.sysctl"/>."net.ipv4.tcp_keepalive_time" = 60;
--</programlisting>
--      (Note that here the attribute name
--      <literal>net.ipv4.tcp_keepalive_time</literal> is enclosed in quotes to
--      prevent it from being interpreted as a set named <literal>net</literal>
--      containing a set named <literal>ipv4</literal>, and so on. This is
--      because it’s not a NixOS option but the literal name of a Linux kernel
--      setting.)
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     Sets
--    </term>
--    <listitem>
--     <para>
--      Sets were introduced above. They are name/value pairs enclosed in braces,
--      as in the option definition
--<programlisting>
--<xref linkend="opt-fileSystems"/>."/boot" =
--  { device = "/dev/sda1";
--    fsType = "ext4";
--    options = [ "rw" "data=ordered" "relatime" ];
--  };
--</programlisting>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     Lists
--    </term>
--    <listitem>
--     <para>
--      The important thing to note about lists is that list elements are
--      separated by whitespace, like this:
--<programlisting>
--<xref linkend="opt-boot.kernelModules"/> = [ "fuse" "kvm-intel" "coretemp" ];
--</programlisting>
--      List elements can be any other type, e.g. sets:
--<programlisting>
--swapDevices = [ { device = "/dev/disk/by-label/swap"; } ];
--</programlisting>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     Packages
--    </term>
--    <listitem>
--     <para>
--      Usually, the packages you need are already part of the Nix Packages
--      collection, which is a set that can be accessed through the function
--      argument <varname>pkgs</varname>. Typical uses:
--<programlisting>
--<xref linkend="opt-environment.systemPackages"/> =
--  [ pkgs.thunderbird
--    pkgs.emacs
--  ];
--
--<xref linkend="opt-services.postgresql.package"/> = pkgs.postgresql_10;
--</programlisting>
--      The latter option definition changes the default PostgreSQL package used
--      by NixOS’s PostgreSQL service to 10.x. For more information on
--      packages, including how to add new ones, see
--      <xref linkend="sec-custom-packages"/>.
--     </para>
--    </listitem>
--   </varlistentry>
--  </variablelist>
-- </para>
--</section>
 diff --git a/nixos/doc/manual/configuration/config-syntax.xml b/nixos/doc/manual/configuration/config-syntax.xml
-index a374c6a87074..518d8eb627f8 100644
+index 518d8eb627f8..430ecb4d7918 100644
 --- a/nixos/doc/manual/configuration/config-syntax.xml
 +++ b/nixos/doc/manual/configuration/config-syntax.xml
-@@ -18,7 +18,7 @@ xlink:href="https://nixos.org/nix/manual/#chap-writing-nix-expressions">Nix
-   manual</link>, but here we give a short overview of the most important
-   constructs useful in NixOS configuration files.
+@@ -20,6 +20,5 @@ xlink:href="https://nixos.org/nix/manual/#chap-writing-nix-expressions">Nix
   </para>
-- <xi:include href="config-file.xml" />
-+ <xi:include href="../from_md/configuration/config-file.section.xml" />
+  <xi:include href="../from_md/configuration/config-file.section.xml" />
   <xi:include href="../from_md/configuration/abstractions.section.xml" />
-  <xi:include href="modularity.xml" />
-  <xi:include href="summary.xml" />
-diff --git a/nixos/doc/manual/from_md/configuration/config-file.section.xml b/nixos/doc/manual/from_md/configuration/config-file.section.xml
+- <xi:include href="modularity.xml" />
+- <xi:include href="summary.xml" />
++ <xi:include href="../from_md/configuration/modularity.section.xml" />
+ </chapter>
+diff --git a/nixos/doc/manual/configuration/modularity.section.md b/nixos/doc/manual/configuration/modularity.section.md
 new file mode 100644
-index 000000000000..b7ba17b8ceec
+index 000000000000..23854cb503e0
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/configuration/config-file.section.xml
-@@ -0,0 +1,231 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-configuration-file">
-+  <title>NixOS Configuration File</title>
++++ b/nixos/doc/manual/configuration/modularity.section.md
+@@ -0,0 +1,133 @@
++# Modularity {#sec-modularity}
++
++The NixOS configuration mechanism is modular. If your
++`configuration.nix` becomes too big, you can split it into multiple
++files. Likewise, if you have multiple NixOS configurations (e.g. for
++different computers) with some commonality, you can move the common
++configuration into a shared file.
++
++Modules have exactly the same syntax as `configuration.nix`. In fact,
++`configuration.nix` is itself a module. You can use other modules by
++including them from `configuration.nix`, e.g.:
++
++```nix
++{ config, pkgs, ... }:
++
++{ imports = [ ./vpn.nix ./kde.nix ];
++  services.httpd.enable = true;
++  environment.systemPackages = [ pkgs.emacs ];
++  ...
++}
++```
++
++Here, we include two modules from the same directory, `vpn.nix` and
++`kde.nix`. The latter might look like this:
++
++```nix
++{ config, pkgs, ... }:
++
++{ services.xserver.enable = true;
++  services.xserver.displayManager.sddm.enable = true;
++  services.xserver.desktopManager.plasma5.enable = true;
++  environment.systemPackages = [ pkgs.vim ];
++}
++```
++
++Note that both `configuration.nix` and `kde.nix` define the option
++[`environment.systemPackages`](options.html#opt-environment.systemPackages). When multiple modules define an
++option, NixOS will try to *merge* the definitions. In the case of
++[`environment.systemPackages`](options.html#opt-environment.systemPackages), that's easy: the lists of
++packages can simply be concatenated. The value in `configuration.nix` is
++merged last, so for list-type options, it will appear at the end of the
++merged list. If you want it to appear first, you can use `mkBefore`:
++
++```nix
++boot.kernelModules = mkBefore [ "kvm-intel" ];
++```
++
++This causes the `kvm-intel` kernel module to be loaded before any other
++kernel modules.
++
++For other types of options, a merge may not be possible. For instance,
++if two modules define [`services.httpd.adminAddr`](options.html#opt-services.httpd.adminAddr),
++`nixos-rebuild` will give an error:
++
++```plain
++The unique option `services.httpd.adminAddr' is defined multiple times, in `/etc/nixos/httpd.nix' and `/etc/nixos/configuration.nix'.
++```
++
++When that happens, it's possible to force one definition take precedence
++over the others:
++
++```nix
++services.httpd.adminAddr = pkgs.lib.mkForce "bob@example.org";
++```
++
++When using multiple modules, you may need to access configuration values
++defined in other modules. This is what the `config` function argument is
++for: it contains the complete, merged system configuration. That is,
++`config` is the result of combining the configurations returned by every
++module [^1] . For example, here is a module that adds some packages to
++[`environment.systemPackages`](options.html#opt-environment.systemPackages) only if
++[`services.xserver.enable`](options.html#opt-services.xserver.enable) is set to `true` somewhere else:
++
++```nix
++{ config, pkgs, ... }:
++
++{ environment.systemPackages =
++    if config.services.xserver.enable then
++      [ pkgs.firefox
++        pkgs.thunderbird
++      ]
++    else
++      [ ];
++}
++```
++
++With multiple modules, it may not be obvious what the final value of a
++configuration option is. The command `nixos-option` allows you to find
++out:
++
++```ShellSession
++$ nixos-option services.xserver.enable
++true
++
++$ nixos-option boot.kernelModules
++[ "tun" "ipv6" "loop" ... ]
++```
++
++Interactive exploration of the configuration is possible using `nix
++  repl`, a read-eval-print loop for Nix expressions. A typical use:
++
++```ShellSession
++$ nix repl '<nixpkgs/nixos>'
++
++nix-repl> config.networking.hostName
++"mandark"
++
++nix-repl> map (x: x.hostName) config.services.httpd.virtualHosts
++[ "example.org" "example.gov" ]
++```
++
++While abstracting your configuration, you may find it useful to generate
++modules using code, instead of writing files. The example below would
++have the same effect as importing a file which sets those options.
++
++```nix
++{ config, pkgs, ... }:
++
++let netConfig = hostName: {
++  networking.hostName = hostName;
++  networking.useDHCP = false;
++};
++
++in
++
++{ imports = [ (netConfig "nixos.localdomain") ]; }
++```
++
++[^1]: If you're wondering how it's possible that the (indirect) *result*
++    of a function is passed as an *input* to that same function: that's
++    because Nix is a "lazy" language --- it only computes values when
++    they are needed. This works as long as no individual configuration
++    value depends on itself.
+diff --git a/nixos/doc/manual/configuration/modularity.xml b/nixos/doc/manual/configuration/modularity.xml
+deleted file mode 100644
+index d6eee4e9d76e..000000000000
+--- a/nixos/doc/manual/configuration/modularity.xml
++++ /dev/null
+@@ -1,146 +0,0 @@
+-<section xmlns="http://docbook.org/ns/docbook"
+-         xmlns:xlink="http://www.w3.org/1999/xlink"
+-         xmlns:xi="http://www.w3.org/2001/XInclude"
+-         version="5.0"
+-         xml:id="sec-modularity">
+- <title>Modularity</title>
+-
+- <para>
+-  The NixOS configuration mechanism is modular. If your
+-  <filename>configuration.nix</filename> becomes too big, you can split it into
+-  multiple files. Likewise, if you have multiple NixOS configurations (e.g. for
+-  different computers) with some commonality, you can move the common
+-  configuration into a shared file.
+- </para>
+-
+- <para>
+-  Modules have exactly the same syntax as
+-  <filename>configuration.nix</filename>. In fact,
+-  <filename>configuration.nix</filename> is itself a module. You can use other
+-  modules by including them from <filename>configuration.nix</filename>, e.g.:
+-<programlisting>
+-{ config, pkgs, ... }:
+-
+-{ imports = [ ./vpn.nix ./kde.nix ];
+-  <xref linkend="opt-services.httpd.enable"/> = true;
+-  <xref linkend="opt-environment.systemPackages"/> = [ pkgs.emacs ];
+-  <replaceable>...</replaceable>
+-}
+-</programlisting>
+-  Here, we include two modules from the same directory,
+-  <filename>vpn.nix</filename> and <filename>kde.nix</filename>. The latter
+-  might look like this:
+-<programlisting>
+-{ config, pkgs, ... }:
+-
+-{ <xref linkend="opt-services.xserver.enable"/> = true;
+-  <xref linkend="opt-services.xserver.displayManager.sddm.enable"/> = true;
+-  <xref linkend="opt-services.xserver.desktopManager.plasma5.enable"/> = true;
+-  <xref linkend="opt-environment.systemPackages"/> = [ pkgs.vim ];
+-}
+-</programlisting>
+-  Note that both <filename>configuration.nix</filename> and
+-  <filename>kde.nix</filename> define the option
+-  <xref linkend="opt-environment.systemPackages"/>. When multiple modules
+-  define an option, NixOS will try to <emphasis>merge</emphasis> the
+-  definitions. In the case of <xref linkend="opt-environment.systemPackages"/>,
+-  that’s easy: the lists of packages can simply be concatenated. The value in
+-  <filename>configuration.nix</filename> is merged last, so for list-type
+-  options, it will appear at the end of the merged list. If you want it to
+-  appear first, you can use <varname>mkBefore</varname>:
+-<programlisting>
+-<xref linkend="opt-boot.kernelModules"/> = mkBefore [ "kvm-intel" ];
+-</programlisting>
+-  This causes the <literal>kvm-intel</literal> kernel module to be loaded
+-  before any other kernel modules.
+- </para>
+-
+- <para>
+-  For other types of options, a merge may not be possible. For instance, if two
+-  modules define <xref linkend="opt-services.httpd.adminAddr"/>,
+-  <command>nixos-rebuild</command> will give an error:
+-<screen>
+-The unique option `services.httpd.adminAddr' is defined multiple times, in `/etc/nixos/httpd.nix' and `/etc/nixos/configuration.nix'.
+-</screen>
+-  When that happens, it’s possible to force one definition take precedence
+-  over the others:
+-<programlisting>
+-<xref linkend="opt-services.httpd.adminAddr"/> = pkgs.lib.mkForce "bob@example.org";
+-</programlisting>
+- </para>
+-
+- <para>
+-  When using multiple modules, you may need to access configuration values
+-  defined in other modules. This is what the <varname>config</varname> function
+-  argument is for: it contains the complete, merged system configuration. That
+-  is, <varname>config</varname> is the result of combining the configurations
+-  returned by every module
+-  <footnote xml:id="footnote-nix-is-lazy">
+-   <para>
+-    If you’re wondering how it’s possible that the (indirect)
+-    <emphasis>result</emphasis> of a function is passed as an
+-    <emphasis>input</emphasis> to that same function: that’s because Nix is a
+-    “lazy” language — it only computes values when they are needed. This
+-    works as long as no individual configuration value depends on itself.
+-   </para>
+-  </footnote>
+-  . For example, here is a module that adds some packages to
+-  <xref linkend="opt-environment.systemPackages"/> only if
+-  <xref linkend="opt-services.xserver.enable"/> is set to
+-  <literal>true</literal> somewhere else:
+-<programlisting>
+-{ config, pkgs, ... }:
+-
+-{ <xref linkend="opt-environment.systemPackages"/> =
+-    if config.<xref linkend="opt-services.xserver.enable"/> then
+-      [ pkgs.firefox
+-        pkgs.thunderbird
+-      ]
+-    else
+-      [ ];
+-}
+-</programlisting>
+- </para>
+-
+- <para>
+-  With multiple modules, it may not be obvious what the final value of a
+-  configuration option is. The command <option>nixos-option</option> allows you
+-  to find out:
+-<screen>
+-<prompt>$ </prompt>nixos-option <xref linkend="opt-services.xserver.enable"/>
+-true
+-
+-<prompt>$ </prompt>nixos-option <xref linkend="opt-boot.kernelModules"/>
+-[ "tun" "ipv6" "loop" <replaceable>...</replaceable> ]
+-</screen>
+-  Interactive exploration of the configuration is possible using <command>nix
+-  repl</command>, a read-eval-print loop for Nix expressions. A typical use:
+-<screen>
+-<prompt>$ </prompt>nix repl '&lt;nixpkgs/nixos>'
+-
+-<prompt>nix-repl> </prompt>config.<xref linkend="opt-networking.hostName"/>
+-"mandark"
+-
+-<prompt>nix-repl> </prompt>map (x: x.hostName) config.<xref linkend="opt-services.httpd.virtualHosts"/>
+-[ "example.org" "example.gov" ]
+-</screen>
+- </para>
+-
+- <para>
+-  While abstracting your configuration, you may find it useful to generate
+-  modules using code, instead of writing files. The example below would have
+-  the same effect as importing a file which sets those options.
+-<programlisting>
+-{ config, pkgs, ... }:
+-
+-let netConfig = hostName: {
+-  networking.hostName = hostName;
+-  networking.useDHCP = false;
+-};
+-
+-in
+-
+-{ imports = [ (netConfig "nixos.localdomain") ]; }
+-</programlisting>
+- </para>
+-</section>
+diff --git a/nixos/doc/manual/from_md/configuration/modularity.section.xml b/nixos/doc/manual/from_md/configuration/modularity.section.xml
+new file mode 100644
+index 000000000000..d5db37c13cfb
+--- /dev/null
++++ b/nixos/doc/manual/from_md/configuration/modularity.section.xml
+@@ -0,0 +1,154 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-modularity">
++  <title>Modularity</title>
 +  <para>
-+    The NixOS configuration file generally looks like this:
++    The NixOS configuration mechanism is modular. If your
++    <literal>configuration.nix</literal> becomes too big, you can split
++    it into multiple files. Likewise, if you have multiple NixOS
++    configurations (e.g. for different computers) with some commonality,
++    you can move the common configuration into a shared file.
++  </para>
++  <para>
++    Modules have exactly the same syntax as
++    <literal>configuration.nix</literal>. In fact,
++    <literal>configuration.nix</literal> is itself a module. You can use
++    other modules by including them from
++    <literal>configuration.nix</literal>, e.g.:
 +  </para>
 +  <programlisting language="bash">
 +{ config, pkgs, ... }:
 +
-+{ option definitions
++{ imports = [ ./vpn.nix ./kde.nix ];
++  services.httpd.enable = true;
++  environment.systemPackages = [ pkgs.emacs ];
++  ...
 +}
 +</programlisting>
 +  <para>
-+    The first line (<literal>{ config, pkgs, ... }:</literal>) denotes
-+    that this is actually a function that takes at least the two
-+    arguments <literal>config</literal> and <literal>pkgs</literal>.
-+    (These are explained later, in chapter
-+    <xref linkend="sec-writing-modules" />) The function returns a
-+    <emphasis>set</emphasis> of option definitions
-+    (<literal>{ ... }</literal>). These definitions have the form
-+    <literal>name = value</literal>, where <literal>name</literal> is
-+    the name of an option and <literal>value</literal> is its value. For
-+    example,
++    Here, we include two modules from the same directory,
++    <literal>vpn.nix</literal> and <literal>kde.nix</literal>. The
++    latter might look like this:
 +  </para>
 +  <programlisting language="bash">
 +{ config, pkgs, ... }:
 +
-+{ services.httpd.enable = true;
-+  services.httpd.adminAddr = &quot;alice@example.org&quot;;
-+  services.httpd.virtualHosts.localhost.documentRoot = &quot;/webroot&quot;;
++{ services.xserver.enable = true;
++  services.xserver.displayManager.sddm.enable = true;
++  services.xserver.desktopManager.plasma5.enable = true;
++  environment.systemPackages = [ pkgs.vim ];
 +}
 +</programlisting>
 +  <para>
-+    defines a configuration with three option definitions that together
-+    enable the Apache HTTP Server with <literal>/webroot</literal> as
-+    the document root.
-+  </para>
-+  <para>
-+    Sets can be nested, and in fact dots in option names are shorthand
-+    for defining a set containing another set. For instance,
-+    <link xlink:href="options.html#opt-services.httpd.enable"><literal>services.httpd.enable</literal></link>
-+    defines a set named <literal>services</literal> that contains a set
-+    named <literal>httpd</literal>, which in turn contains an option
-+    definition named <literal>enable</literal> with value
-+    <literal>true</literal>. This means that the example above can also
-+    be written as:
++    Note that both <literal>configuration.nix</literal> and
++    <literal>kde.nix</literal> define the option
++    <link xlink:href="options.html#opt-environment.systemPackages"><literal>environment.systemPackages</literal></link>.
++    When multiple modules define an option, NixOS will try to
++    <emphasis>merge</emphasis> the definitions. In the case of
++    <link xlink:href="options.html#opt-environment.systemPackages"><literal>environment.systemPackages</literal></link>,
++    that’s easy: the lists of packages can simply be concatenated. The
++    value in <literal>configuration.nix</literal> is merged last, so for
++    list-type options, it will appear at the end of the merged list. If
++    you want it to appear first, you can use
++    <literal>mkBefore</literal>:
 +  </para>
 +  <programlisting language="bash">
-+{ config, pkgs, ... }:
-+
-+{ services = {
-+    httpd = {
-+      enable = true;
-+      adminAddr = &quot;alice@example.org&quot;;
-+      virtualHosts = {
-+        localhost = {
-+          documentRoot = &quot;/webroot&quot;;
-+        };
-+      };
-+    };
-+  };
-+}
++boot.kernelModules = mkBefore [ &quot;kvm-intel&quot; ];
 +</programlisting>
 +  <para>
-+    which may be more convenient if you have lots of option definitions
-+    that share the same prefix (such as
-+    <literal>services.httpd</literal>).
++    This causes the <literal>kvm-intel</literal> kernel module to be
++    loaded before any other kernel modules.
 +  </para>
 +  <para>
-+    NixOS checks your option definitions for correctness. For instance,
-+    if you try to define an option that doesn’t exist (that is, doesn’t
-+    have a corresponding <emphasis>option declaration</emphasis>),
-+    <literal>nixos-rebuild</literal> will give an error like:
++    For other types of options, a merge may not be possible. For
++    instance, if two modules define
++    <link xlink:href="options.html#opt-services.httpd.adminAddr"><literal>services.httpd.adminAddr</literal></link>,
++    <literal>nixos-rebuild</literal> will give an error:
 +  </para>
 +  <programlisting>
-+The option `services.httpd.enable' defined in `/etc/nixos/configuration.nix' does not exist.
++The unique option `services.httpd.adminAddr' is defined multiple times, in `/etc/nixos/httpd.nix' and `/etc/nixos/configuration.nix'.
 +</programlisting>
 +  <para>
-+    Likewise, values in option definitions must have a correct type. For
-+    instance, <literal>services.httpd.enable</literal> must be a Boolean
-+    (<literal>true</literal> or <literal>false</literal>). Trying to
-+    give it a value of another type, such as a string, will cause an
-+    error:
++    When that happens, it’s possible to force one definition take
++    precedence over the others:
++  </para>
++  <programlisting language="bash">
++services.httpd.adminAddr = pkgs.lib.mkForce &quot;bob@example.org&quot;;
++</programlisting>
++  <para>
++    When using multiple modules, you may need to access configuration
++    values defined in other modules. This is what the
++    <literal>config</literal> function argument is for: it contains the
++    complete, merged system configuration. That is,
++    <literal>config</literal> is the result of combining the
++    configurations returned by every module <footnote>
++      <para>
++        If you’re wondering how it’s possible that the (indirect)
++        <emphasis>result</emphasis> of a function is passed as an
++        <emphasis>input</emphasis> to that same function: that’s because
++        Nix is a <quote>lazy</quote> language — it only computes values
++        when they are needed. This works as long as no individual
++        configuration value depends on itself.
++      </para>
++    </footnote> . For example, here is a module that adds some packages
++    to
++    <link xlink:href="options.html#opt-environment.systemPackages"><literal>environment.systemPackages</literal></link>
++    only if
++    <link xlink:href="options.html#opt-services.xserver.enable"><literal>services.xserver.enable</literal></link>
++    is set to <literal>true</literal> somewhere else:
++  </para>
++  <programlisting language="bash">
++{ config, pkgs, ... }:
++
++{ environment.systemPackages =
++    if config.services.xserver.enable then
++      [ pkgs.firefox
++        pkgs.thunderbird
++      ]
++    else
++      [ ];
++}
++</programlisting>
++  <para>
++    With multiple modules, it may not be obvious what the final value of
++    a configuration option is. The command
++    <literal>nixos-option</literal> allows you to find out:
 +  </para>
 +  <programlisting>
-+The option value `services.httpd.enable' in `/etc/nixos/configuration.nix' is not a boolean.
++$ nixos-option services.xserver.enable
++true
++
++$ nixos-option boot.kernelModules
++[ &quot;tun&quot; &quot;ipv6&quot; &quot;loop&quot; ... ]
 +</programlisting>
 +  <para>
-+    Options have various types of values. The most important are:
++    Interactive exploration of the configuration is possible using
++    <literal>nix repl</literal>, a read-eval-print loop for Nix
++    expressions. A typical use:
 +  </para>
-+  <variablelist>
-+    <varlistentry>
-+      <term>
-+        Strings
-+      </term>
-+      <listitem>
-+        <para>
-+          Strings are enclosed in double quotes, e.g.
-+        </para>
-+        <programlisting language="bash">
-+networking.hostName = &quot;dexter&quot;;
-+</programlisting>
-+        <para>
-+          Special characters can be escaped by prefixing them with a
-+          backslash (e.g. <literal>\&quot;</literal>).
-+        </para>
-+        <para>
-+          Multi-line strings can be enclosed in <emphasis>double single
-+          quotes</emphasis>, e.g.
-+        </para>
-+        <programlisting language="bash">
-+networking.extraHosts =
-+  ''
-+    127.0.0.2 other-localhost
-+    10.0.0.1 server
-+  '';
-+</programlisting>
-+        <para>
-+          The main difference is that it strips from each line a number
-+          of spaces equal to the minimal indentation of the string as a
-+          whole (disregarding the indentation of empty lines), and that
-+          characters like <literal>&quot;</literal> and
-+          <literal>\</literal> are not special (making it more
-+          convenient for including things like shell code). See more
-+          info about this in the Nix manual
-+          <link xlink:href="https://nixos.org/nix/manual/#ssec-values">here</link>.
-+        </para>
-+      </listitem>
-+    </varlistentry>
-+    <varlistentry>
-+      <term>
-+        Booleans
-+      </term>
-+      <listitem>
-+        <para>
-+          These can be <literal>true</literal> or
-+          <literal>false</literal>, e.g.
-+        </para>
-+        <programlisting language="bash">
-+networking.firewall.enable = true;
-+networking.firewall.allowPing = false;
-+</programlisting>
-+      </listitem>
-+    </varlistentry>
-+    <varlistentry>
-+      <term>
-+        Integers
-+      </term>
-+      <listitem>
-+        <para>
-+          For example,
-+        </para>
-+        <programlisting language="bash">
-+boot.kernel.sysctl.&quot;net.ipv4.tcp_keepalive_time&quot; = 60;
-+</programlisting>
-+        <para>
-+          (Note that here the attribute name
-+          <literal>net.ipv4.tcp_keepalive_time</literal> is enclosed in
-+          quotes to prevent it from being interpreted as a set named
-+          <literal>net</literal> containing a set named
-+          <literal>ipv4</literal>, and so on. This is because it’s not a
-+          NixOS option but the literal name of a Linux kernel setting.)
-+        </para>
-+      </listitem>
-+    </varlistentry>
-+    <varlistentry>
-+      <term>
-+        Sets
-+      </term>
-+      <listitem>
-+        <para>
-+          Sets were introduced above. They are name/value pairs enclosed
-+          in braces, as in the option definition
-+        </para>
-+        <programlisting language="bash">
-+fileSystems.&quot;/boot&quot; =
-+  { device = &quot;/dev/sda1&quot;;
-+    fsType = &quot;ext4&quot;;
-+    options = [ &quot;rw&quot; &quot;data=ordered&quot; &quot;relatime&quot; ];
-+  };
-+</programlisting>
-+      </listitem>
-+    </varlistentry>
-+    <varlistentry>
-+      <term>
-+        Lists
-+      </term>
-+      <listitem>
-+        <para>
-+          The important thing to note about lists is that list elements
-+          are separated by whitespace, like this:
-+        </para>
-+        <programlisting language="bash">
-+boot.kernelModules = [ &quot;fuse&quot; &quot;kvm-intel&quot; &quot;coretemp&quot; ];
-+</programlisting>
-+        <para>
-+          List elements can be any other type, e.g. sets:
-+        </para>
-+        <programlisting language="bash">
-+swapDevices = [ { device = &quot;/dev/disk/by-label/swap&quot;; } ];
-+</programlisting>
-+      </listitem>
-+    </varlistentry>
-+    <varlistentry>
-+      <term>
-+        Packages
-+      </term>
-+      <listitem>
-+        <para>
-+          Usually, the packages you need are already part of the Nix
-+          Packages collection, which is a set that can be accessed
-+          through the function argument <literal>pkgs</literal>. Typical
-+          uses:
-+        </para>
-+        <programlisting language="bash">
-+environment.systemPackages =
-+  [ pkgs.thunderbird
-+    pkgs.emacs
-+  ];
++  <programlisting>
++$ nix repl '&lt;nixpkgs/nixos&gt;'
 +
-+services.postgresql.package = pkgs.postgresql_10;
++nix-repl&gt; config.networking.hostName
++&quot;mandark&quot;
++
++nix-repl&gt; map (x: x.hostName) config.services.httpd.virtualHosts
++[ &quot;example.org&quot; &quot;example.gov&quot; ]
 +</programlisting>
-+        <para>
-+          The latter option definition changes the default PostgreSQL
-+          package used by NixOS’s PostgreSQL service to 10.x. For more
-+          information on packages, including how to add new ones, see
-+          <xref linkend="sec-custom-packages" />.
-+        </para>
-+      </listitem>
-+    </varlistentry>
-+  </variablelist>
++  <para>
++    While abstracting your configuration, you may find it useful to
++    generate modules using code, instead of writing files. The example
++    below would have the same effect as importing a file which sets
++    those options.
++  </para>
++  <programlisting language="bash">
++{ config, pkgs, ... }:
++
++let netConfig = hostName: {
++  networking.hostName = hostName;
++  networking.useDHCP = false;
++};
++
++in
++
++{ imports = [ (netConfig &quot;nixos.localdomain&quot;) ]; }
++</programlisting>
 +</section>
