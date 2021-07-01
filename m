@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex-mpv-shim: 1.9.0 -> 1.10.0
-Date: Sun, 27 Jun 2021 16:03:35 +0000
-Message-ID: <117729.merged.1624809815@nixpkgs.nixlore.dev>
-In-Reply-To: <117729@nixpkgs.nixlore.dev>
-References: <117729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitflowers: init at 2.0
+Date: Thu, 01 Jul 2021 15:57:00 +0000
+Message-ID: <117846.closed.1625155020@nixpkgs.nixlore.dev>
+In-Reply-To: <117846@nixpkgs.nixlore.dev>
+References: <117846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117729
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117846
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebed6e7931cabb51da1fbba4eb05b08ee30f9433.
+Closed without merging.
