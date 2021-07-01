@@ -1,56 +1,35 @@
-From: "heisenberg33" <45217677+heisenberg33@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Added tappingDrag to libinput touchpad options
-Date: Thu, 01 Jul 2021 06:46:00 +0000
-Message-ID: <128851.patch.11eaa0ecc2a1@nixpkgs.nixlore.dev>
-In-Reply-To: <128851@nixpkgs.nixlore.dev>
-References: <128851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] phosh: 0.11.0 -> 0.12.0, phoc: 0.7.0 -> 0.7.1
+Date: Thu, 01 Jul 2021 07:05:49 +0000
+Message-ID: <128852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128851/commits/11eaa0ecc2a16171f2c3198210b8a15f6cdb4fc6
-X-GitHub-Login: heisenberg33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128852
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/hardware/libinput.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
-index 439708bc47ed..9858fbfecfac 100644
---- a/nixos/modules/services/x11/hardware/libinput.nix
-+++ b/nixos/modules/services/x11/hardware/libinput.nix
-@@ -152,6 +152,17 @@ let cfg = config.services.xserver.libinput;
-           '';
-       };
- 
-+      tappingDrag = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description =
-+          ''
-+            Enables or disables drag during tapping behavior ("tap-and-drag"). When enabled, a tap
-+            followed by a finger held down causes a single button down only, all motions of that finger
-+            thus translate into dragging motion. Tap-and-drag requires option Tapping to be enabled.
-+          '';
-+      };
-+
-       tappingDragLock = mkOption {
-         type = types.bool;
-         default = true;
-@@ -205,6 +216,7 @@ let cfg = config.services.xserver.libinput;
-       Option "HorizontalScrolling" "${xorgBool cfg.${deviceType}.horizontalScrolling}"
-       Option "SendEventsMode" "${cfg.${deviceType}.sendEventsMode}"
-       Option "Tapping" "${xorgBool cfg.${deviceType}.tapping}"
-+      Option "TappingDrag" "${xorgBool cfg.${deviceType}.tappingDrag}"
-       Option "TappingDragLock" "${xorgBool cfg.${deviceType}.tappingDragLock}"
-       Option "DisableWhileTyping" "${xorgBool cfg.${deviceType}.disableWhileTyping}"
-       ${cfg.${deviceType}.additionalOptions}
-@@ -226,6 +238,7 @@ in {
-       "horizontalScrolling"
-       "sendEventsMode"
-       "tapping"
-+      "tappingDrag"
-       "tappingDragLock"
-       "disableWhileTyping"
-       "additionalOptions"
+See changelogs for [Phosh](https://source.puri.sm/Librem5/phosh/-/tags/v0.12.0) and [Phoc](https://source.puri.sm/Librem5/phoc/-/tags/v0.7.1).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128852
+base-commit: f75e2a648c76976c8b2d5e9e147a1eaa0a84f3d8
