@@ -1,43 +1,37 @@
-From: "Serhii Zhuravel" <1804871+dxops@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Allow to extend PHP_INI_SCAN_DIR
-Date: Thu, 01 Jul 2021 06:22:14 +0000
-Message-ID: <128850.patch.c46cf1c4e6b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] matrix-synapse: 1.35.1 -> 1.36.0
+Date: Thu, 01 Jul 2021 06:22:15 +0000
+Message-ID: <128850.patch.3840b4082c99@nixpkgs.nixlore.dev>
 In-Reply-To: <128850@nixpkgs.nixlore.dev>
 References: <128850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/c46cf1c4e6b58870c2531f13ddb1334d1a818946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/3840b4082c99dd34bc8960e505b755753e156861
 X-GitHub-Login: heisenberg33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #109383
-Master 9fb4d19c2ec8d86439457e4cc10bc12becdc7268
+(cherry picked from commit 3acb9eb23f4e7f8557fd1bf5b0fad98568a1ceac)
 ---
- pkgs/development/interpreters/php/generic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index 13fd811c4ea8..46ca2e6ebdaf 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -125,15 +125,15 @@ let
-                   ln -s ${extraInit} $out/lib/php.ini
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 0fce99819671..c65627311439 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -12,11 +12,11 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.35.1";
++  version = "1.36.0";
  
-                   if test -e $out/bin/php; then
--                    wrapProgram $out/bin/php --set PHP_INI_SCAN_DIR $out/lib
-+                    wrapProgram $out/bin/php --prefix PHP_INI_SCAN_DIR : $out/lib
-                   fi
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-MJ3RG60rWbcfQxhj34k99AFg8TsPd3ECEw/x2+xU1js=";
++    sha256 = "sha256-OMbSd64mD2+6GVUxGL4lvQlKAiBuen0PjvyVdk/ePbI=";
+   };
  
-                   if test -e $out/bin/php-fpm; then
--                    wrapProgram $out/bin/php-fpm --set PHP_INI_SCAN_DIR $out/lib
-+                    wrapProgram $out/bin/php-fpm --prefix PHP_INI_SCAN_DIR : $out/lib
-                   fi
- 
-                   if test -e $out/bin/phpdbg; then
--                    wrapProgram $out/bin/phpdbg --set PHP_INI_SCAN_DIR $out/lib
-+                    wrapProgram $out/bin/phpdbg --prefix PHP_INI_SCAN_DIR : $out/lib
-                   fi
-                 '';
-               };
+   patches = [
