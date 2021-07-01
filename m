@@ -1,33 +1,47 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kile-wl: 2021-06-01 -> 2021-06-24
-Date: Thu, 01 Jul 2021 08:30:21 +0000
-Message-ID: <128857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kile-wl: 2021-06-01 -> 2021-06-24
+Date: Thu, 01 Jul 2021 08:30:22 +0000
+Message-ID: <128857.patch.1e9314766240@nixpkgs.nixlore.dev>
+In-Reply-To: <128857@nixpkgs.nixlore.dev>
+References: <128857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128857/commits/1e9314766240113bd69e63102cc0aace5c9d64bd
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128857
-base-commit: a6c2f5e6e7a0c5e99b841cf4c38be3b027bc9883
+ pkgs/applications/misc/kile-wl/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/kile-wl/default.nix b/pkgs/applications/misc/kile-wl/default.nix
+index a9e44964d459..9146f38df369 100644
+--- a/pkgs/applications/misc/kile-wl/default.nix
++++ b/pkgs/applications/misc/kile-wl/default.nix
+@@ -2,20 +2,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "kile-wl";
+-  version = "unstable-2021-06-01";
++  version = "unstable-2021-06-24";
+ 
+   src = fetchFromGitLab {
+     owner = "snakedye";
+     repo = "kile";
+-    rev = "28235f85ece148e7010c5d6ac088688100a18e04";
+-    sha256 = "sha256-UTfYYywOwa728zLkLWQaz6wN0TM/4OzbHQGedjdHGSI=";
++    rev = "6a306b0b5af0f250135eb88e0e72a5038fccd6a8";
++    sha256 = "sha256-DznIDzI5rNrlKJdXjpOpsLL8IO6tuIvW0pNdRN8N6Go=";
+   };
+ 
+   passthru.updateScript = unstableGitUpdater {
+     url = "https://gitlab.com/snakedye/kile.git";
+   };
+ 
+-  cargoSha256 = "sha256-dzOkiZYHQu5AuwkbWEtIJAyZ1TNIGYkfz+S3q6K384w=";
++  cargoSha256 = "sha256-LFRqhgvziQ7a8OWRzXqNIfziP6bRHTe2oF55N09rFy8=";
+ 
+   nativeBuildInputs = [ scdoc ];
+ 
