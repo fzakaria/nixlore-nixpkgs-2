@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] zabbixAgent: add bash to $PATH
-Date: Thu, 01 Jul 2021 03:11:30 +0000
-Message-ID: <128840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zabbixAgent: add bash to $PATH
+Date: Thu, 01 Jul 2021 03:11:31 +0000
+Message-ID: <128840.patch.0315b6a3c7fa@nixpkgs.nixlore.dev>
+In-Reply-To: <128840@nixpkgs.nixlore.dev>
+References: <128840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128840/commits/0315b6a3c7fa2c31287232c2423ce172474718a4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #126284.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit a0a11fd22c5786aa7c0f025115506c6a83221951)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128840
-base-commit: beb05a45aad4a4dce9d42baaf38f616a7514c642
+ nixos/modules/services/monitoring/zabbix-agent.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/zabbix-agent.nix b/nixos/modules/services/monitoring/zabbix-agent.nix
+index e7dd9e3393d0..7eb6449e384d 100644
+--- a/nixos/modules/services/monitoring/zabbix-agent.nix
++++ b/nixos/modules/services/monitoring/zabbix-agent.nix
+@@ -157,7 +157,10 @@ in
+ 
+       wantedBy = [ "multi-user.target" ];
+ 
+-      path = [ "/run/wrappers" ] ++ cfg.extraPackages;
++      # https://www.zabbix.com/documentation/current/manual/config/items/userparameters
++      # > User parameters are commands executed by Zabbix agent.
++      # > /bin/sh is used as a command line interpreter under UNIX operating systems.
++      path = with pkgs; [ bash "/run/wrappers" ] ++ cfg.extraPackages;
+ 
+       serviceConfig = {
+         ExecStart = "@${cfg.package}/sbin/zabbix_agentd zabbix_agentd -f --config ${configFile}";
