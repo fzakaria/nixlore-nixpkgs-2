@@ -1,26 +1,33 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] checkra1n: init at 0.12.4
-Date: Thu, 01 Jul 2021 08:34:36 +0000
-Message-ID: <128798.rc662093220@nixpkgs.nixlore.dev>
-In-Reply-To: <128798.rc661859359@nixpkgs.nixlore.dev>
-References: <128798@nixpkgs.nixlore.dev> <128798.rc661859359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 92.0.4515.70 -> 92.0.4515.80
+Date: Thu, 01 Jul 2021 08:34:45 +0000
+Message-ID: <128859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128798#discussion_r662093220
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128859
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/checkra1n/default.nix b/pkgs/development/mobile/checkra1n/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib, stdenv, fetchurl }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "checkra1n";
-> +  version = "0.12.4";
-> +
-> +  src = fetchurl {
-> +    url = "https://assets.checkra.in/downloads/linux/cli/x86_64/dac9968939ea6e6bfbdedeb41d7e2579c4711dc2c5083f91dced66ca397dc51d/checkra1n";
+###### Motivation for this change
 
-I'll see if they provide versioned downloads, but I'm not sure
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128859
+base-commit: 2d03841467e0b5ef11ca0b0cd1e239041d9466af
