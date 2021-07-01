@@ -1,36 +1,59 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.{textfsm,hijri-converrter,token-bucket}: update
-Date: Thu, 01 Jul 2021 16:46:40 +0000
-Message-ID: <128904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.textfsm: 1.1.1 -> 1.1.2
+Date: Thu, 01 Jul 2021 16:46:41 +0000
+Message-ID: <128904.patch.020db0535b2a@nixpkgs.nixlore.dev>
+In-Reply-To: <128904@nixpkgs.nixlore.dev>
+References: <128904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128904/commits/020db0535b2ad9fb9b9a37fb62639bf34f6d0492
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/google/textfsm/releases/tag/v1.1.2
-https://github.com/falconry/token-bucket/releases/tag/0.3.0
-https://github.com/dralshehri/hijri-converter/releases/tag/v2.1.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128904
-base-commit: 4a9d725c2ff59ec09ded906c2469c1946578b1bb
+ .../python-modules/textfsm/default.nix        | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/textfsm/default.nix b/pkgs/development/python-modules/textfsm/default.nix
+index 04bc47913d8f..fed2f7c3e3fe 100644
+--- a/pkgs/development/python-modules/textfsm/default.nix
++++ b/pkgs/development/python-modules/textfsm/default.nix
+@@ -9,26 +9,25 @@
+ 
+ buildPythonPackage rec {
+   pname = "textfsm";
+-  version = "1.1.1";
++  version = "1.1.2";
++  format = "setuptools";
++
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0fq2hphd89hns11nh0yifcp6brg6yy4n4hbvfk6avbjd7s40789a";
++    sha256 = "1cbczg3h2841v1xk2s2xg540c69vsrkwxljm758fyr65kshrzlhm";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # remove pytest-runner dependency
+-      url = "https://github.com/google/textfsm/commit/212db75fea4a79aca0f8f85a78954ffbc5667096.patch";
+-      sha256 = "0n6qh3sz9wy5gdpq9jjxx8firis48ypr20yacs5bqri59sziwjp0";
+-    })
++  propagatedBuildInputs = [
++    six
++    future
+   ];
+ 
+-  propagatedBuildInputs = [ six future ];
+-
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     description = "Python module for parsing semi-structured text into python tables";
