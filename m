@@ -1,32 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pinnwand: relax token-bucket pin
-Date: Thu, 01 Jul 2021 16:46:44 +0000
-Message-ID: <128904.patch.bcd5b09634ff@nixpkgs.nixlore.dev>
-In-Reply-To: <128904@nixpkgs.nixlore.dev>
-References: <128904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: 3.0.12 -> 3.0.16
+Date: Thu, 01 Jul 2021 16:50:39 +0000
+Message-ID: <128891.c872401127@nixpkgs.nixlore.dev>
+In-Reply-To: <128891@nixpkgs.nixlore.dev>
+References: <128891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128904/commits/bcd5b09634ff12cb426661c125b44984e27ef576
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128891#issuecomment-872401127
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pinnwand/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 128891` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/pinnwand/default.nix b/pkgs/servers/pinnwand/default.nix
-index 3962ce97110e..f8e3dfbc01c9 100644
---- a/pkgs/servers/pinnwand/default.nix
-+++ b/pkgs/servers/pinnwand/default.nix
-@@ -21,7 +21,8 @@ with python3.pkgs; buildPythonApplication rec {
-     substituteInPlace pyproject.toml \
-       --replace 'click = "^7.0"' 'click = "*"' \
-       --replace 'docutils = "^0.16"' 'docutils = "*"' \
--      --replace 'sqlalchemy = "^1.3"' 'sqlalchemy = "*"'
-+      --replace 'sqlalchemy = "^1.3"' 'sqlalchemy = "*"' \
-+      --replace 'token-bucket = "^0.2.0"' 'token-bucket = "*"'
-   '';
- 
-   nativeBuildInputs = [
+  4 packages marked as broken and skipped:
+
+- libsForQt512.elisa
+- libsForQt512.phonon-backend-vlc
+- libsForQt514.elisa
+- tribler
+
+  13 packages built:
+
+- libsForQt5.elisa (libsForQt515.elisa ,plasma5Packages.elisa)
+- libsForQt5.phonon-backend-vlc (libsForQt515.phonon-backend-vlc ,plasma5Packages.phonon-backend-vlc)
+- libsForQt514.phonon-backend-vlc
+- libvlc
+- megaglest
+- minitube
+- obs-studio
+- pympress
+- python38Packages.python-vlc
+- python39Packages.python-vlc
+- reaper
+- strawberry
+- vlc (vlc_qt5)
