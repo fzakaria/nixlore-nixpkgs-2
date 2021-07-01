@@ -1,36 +1,35 @@
-From: "superwhiskers" <superwhiskers@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: combine `dev` and `out` outputs of expat when building
-Date: Thu, 01 Jul 2021 00:16:10 +0000
-Message-ID: <128808.rc661888917@nixpkgs.nixlore.dev>
-In-Reply-To: <128808.rc661866762@nixpkgs.nixlore.dev>
-References: <128808@nixpkgs.nixlore.dev> <128808.rc661866762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wp-cli: 2.4.0 -> 2.5.0
+Date: Thu, 01 Jul 2021 00:27:26 +0000
+Message-ID: <128834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128808#discussion_r661888917
-X-GitHub-Login: superwhiskers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128834
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
-> @@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
->      sha256 = "194j9jp5c8ws0fryiz936wyinphnpzwpqnzvw9ryx6rbiwrba487";
->    };
->  
-> -  nativeBuildInputs = [ cmake ];
-> -  buildInputs = [ expat libyamlcpp ilmbase pystring ]
-> +  nativeBuildInputs = [ cmake (symlinkJoin { name = "expat"; paths = [ expat.out expat.dev ]; }) ];
+###### Motivation for this change
 
-it would lack the expat cmake files, returning something like this
-```
-CMake Error at /nix/store/d57wa2g6c84fyskymws68qr2633a2hc1-cmake-3.19.7/share/cmake-3.19/Modules/FindPackageHandleStandardArgs.cmake:218 (message):
-  Could NOT find expat (missing: expat_INCLUDE_DIR) (Required is at least
-  version "2.2.8")
-Call Stack (most recent call first):
-  /nix/store/d57wa2g6c84fyskymws68qr2633a2hc1-cmake-3.19.7/share/cmake-3.19/Modules/FindPackageHandleStandardArgs.cmake:582 (_FPHSA_FAILURE_MESSAGE)
-  share/cmake/modules/Findexpat.cmake:113 (find_package_handle_standard_args)
-  share/cmake/modules/FindExtPackages.cmake:29 (find_package)
-  CMakeLists.txt:239 (include)
-```
+Fixes #128435
 
-if you remove `expat.out`, it would lack the expat shared libraries
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128834
+base-commit: 59ef8087a3d95bf6c69767c126bbc0b7ced89e32
