@@ -1,52 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechatScripts.buffer_autoset: init at 1.2
-Date: Thu, 01 Jul 2021 20:29:21 +0000
-Message-ID: <128890.c872530428@nixpkgs.nixlore.dev>
-In-Reply-To: <128890@nixpkgs.nixlore.dev>
-References: <128890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-secrets: 3.7.0 -> 3.8.1
+Date: Thu, 01 Jul 2021 20:34:05 +0000
+Message-ID: <128805.rc662575560@nixpkgs.nixlore.dev>
+In-Reply-To: <128805.rc661886646@nixpkgs.nixlore.dev>
+References: <128805@nixpkgs.nixlore.dev> <128805.rc661886646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128890#issuecomment-872530428
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128805#discussion_r662575560
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128890` at 5760674b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
+> @@ -2,7 +2,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "helm-secrets";
+> -  version = "3.7.0";
+> +  version = "3.8.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "jkroepke";
 
-  1 package built successfully:
-
-- weechatScripts.buffer_autoset
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/irc/weechat/scripts/buffer_autoset/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 128890` at 5760674b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- weechatScripts.buffer_autoset
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/irc/weechat/scripts/buffer_autoset/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
+common issue with FOD, hash defines it, not anything else. You need to invalidate it to get a new one
