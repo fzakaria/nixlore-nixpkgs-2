@@ -1,22 +1,35 @@
-From: "heisenberg33" <heisenberg33@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `dmesg --human` doesn't work (no paging)
-Date: Thu, 01 Jul 2021 19:46:15 +0000
-Message-ID: <128914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] otpclient: init at 2.4.4
+Date: Thu, 01 Jul 2021 19:48:21 +0000
+Message-ID: <128915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128914
-X-GitHub-Login: heisenberg33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128915
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/issues/13470#issuecomment-680702220:
+###### Motivation for this change
 
-> `dmesg -H` (or `dmesg --human`) spawns `less` by default, or the executable pointed to by the `PAGER` env var.  It **won't work** with the current value of `less -R`, because no executable can be found with that exact name.  See [1] for the actual logic.
+New package for OTPClient, and two other new packages for libraries that it depends on.
 
-> So, +1 to this PR, which fixes the issue.
+###### Things done
 
-> 1: https://github.com/karelzak/util-linux/blob/master/lib/pager.c#L210
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128914
+GitHub: https://github.com/NixOS/nixpkgs/pull/128915
+base-commit: 296627fab36bee30ff6483b9785c7301b5fe5596
