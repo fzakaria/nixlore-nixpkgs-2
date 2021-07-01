@@ -1,30 +1,15 @@
-From: "dbarrosop" <dbarrosop@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Support for Apple Silicon (aarch64-darwin)
-Date: Thu, 01 Jul 2021 18:36:42 +0000
-Message-ID: <95903.c872465071@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jul 2021 20:11:49 +0000
+Message-ID: <95903.c872520094@nixpkgs.nixlore.dev>
 In-Reply-To: <95903@nixpkgs.nixlore.dev>
 References: <95903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-872465071
-X-GitHub-Login: dbarrosop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-872520094
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nix 2.1.13 was released so installation should be simple as:
-
-@domenkozar I am failing to install 2.1.13 for arm using your instructions. Checking the shell script I don't see arm supported yet:
-
-
-
-```
-# https://nixos.org/nix/install
-...
-    Darwin.x86_64) system=x86_64-darwin; hash=81cc3f2d5b06162b43a4695b37952ef569318d44c999558b8c54a925bab24ded;;
-    # eventually maybe: system=arm64-darwin; hash=@binaryTarball_arm64-darwin@;;
-    Darwin.arm64) system=x86_64-darwin; hash=81cc3f2d5b06162b43a4695b37952ef569318d44c999558b8c54a925bab24ded;;
-...
-```
-
-And a quick look to the releases seems to confirm arm isn't supported yet: https://releases.nixos.org/?prefix=nix/nix-2.3.13/
+I'm not certain, but it looks like the install.in change in https://github.com/NixOS/nix/pull/4865/files#diff-35b540b0d1c59f2b7bcff2aa56ff2a57b3948a8e7c8c4d9521a5d604528a3d0a got left out of the port (https://github.com/NixOS/nix/pull/4867/files).
