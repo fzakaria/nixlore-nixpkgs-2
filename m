@@ -1,15 +1,15 @@
-From: "pmeiyu" <pmeiyu@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.rime: 1.4.0 -> 1.5.0
-Date: Thu, 01 Jul 2021 06:22:27 +0000
-Message-ID: <128181.c871957714@nixpkgs.nixlore.dev>
-In-Reply-To: <128181@nixpkgs.nixlore.dev>
-References: <128181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] tonelib-jam: init at 4.6.6 && tonelib-zoom: init at 4.3.1
+Date: Thu, 01 Jul 2021 07:01:08 +0000
+Message-ID: <128164.closed.1625122868@nixpkgs.nixlore.dev>
+In-Reply-To: <128164@nixpkgs.nixlore.dev>
+References: <128164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128181#issuecomment-871957714
-X-GitHub-Login: pmeiyu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128164
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Ping.
+Closed without merging.
