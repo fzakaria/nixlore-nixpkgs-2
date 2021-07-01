@@ -1,69 +1,36 @@
-From: "mkgvt" <mkgvt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Permissions on /var/cache/locatedb prevent mlocate from being used except by root
-Date: Thu, 01 Jul 2021 12:13:21 +0000
-Message-ID: <128880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] php80: 8.0.7 -> 8.0.8, php74: 7.4.20 -> 7.4.21
+Date: Thu, 01 Jul 2021 12:14:03 +0000
+Message-ID: <128881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128880
-X-GitHub-Login: mkgvt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128881
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A non-root user cannot access the database for mlocate due to incorrect permissions.
+###### Motivation for this change
+fixes CVE-2021-21705 and CVE-2021-21704
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Set `services.locate.locate = pkgs.mlocate` and `nixos-rebuild switch`.
-2. Attempting to find a file as a non-root user ends in an error.
-```
-$ locate subgid
-/run/current-system/sw/bin/locate: can not open `/var/cache/locatedb': Permission denied
-/run/current-system/sw/bin/locate: can not open `/var/cache/locatedb': Permission denied
-```
-3. The permissions for locatedb show why:
-```
-$ ls -l /var/cache/locatedb
-47777 -rw-r----- 1 root mlocate 127221472 Jul  1 02:15 /var/cache/locatedb
-```
-4. Changing the permissions solves the problem:
-```
-$ sudo chmod o+r /var/cache/locatedb
-$ ls -l /var/cache/locatedb
-47777 -rw-r--r-- 1 root mlocate 127221472 Jul  1 02:15 /var/cache/locatedb
-$ locate subgid
-/etc/subgid
-```
-Related issues
-* Obliquely mentioned in [#31485](https://github.com/NixOS/nixpkgs/issues/31485#issuecomment-343729661).
-* [#124081](https://github.com/NixOS/nixpkgs/issues/124081) discusses using plocate which will also need to have correct permissions to operate.
-* [#53925](https://github.com/NixOS/nixpkgs/issues/53925) discusses changing the default locate from findutils to mlocate as the former can expose private paths.
+Changelog for 7.4 has not been posted yet, only 8.0 and 7.3 (which we don't have anymore), so far.
 
-**Expected behavior**
-A non-root user must be able to use mlocate or there is no reason for installing it.
+###### Things done
 
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-$ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.122, NixOS, 20.09.4379.6953332fb7b (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - channels(root): `"nixos-20.09.4379.6953332fb7b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128880
+GitHub: https://github.com/NixOS/nixpkgs/pull/128881
+base-commit: bf413e4630a20ad47913501b18d6f25e28009786
