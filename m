@@ -1,487 +1,657 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos: nixos/doc/manual/configuration/modularity.xml to CommonMark
-Date: Thu, 01 Jul 2021 13:22:39 +0000
-Message-ID: <128885.patch.6122fb4123c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos: nixos/doc/manual/configuration/summary.xml to CommonMark
+Date: Thu, 01 Jul 2021 13:22:40 +0000
+Message-ID: <128885.patch.800c1f15a3ad@nixpkgs.nixlore.dev>
 In-Reply-To: <128885@nixpkgs.nixlore.dev>
 References: <128885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128885/commits/6122fb4123c98cbc39276c97d7d307dc82d32c58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128885/commits/800c1f15a3ad3cbbce948d652b46406adeb2fc56
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/configuration/config-syntax.xml    |   3 +-
- .../configuration/modularity.section.md       | 133 +++++++++++++++
- nixos/doc/manual/configuration/modularity.xml | 146 -----------------
- .../configuration/modularity.section.xml      | 154 ++++++++++++++++++
- 4 files changed, 288 insertions(+), 148 deletions(-)
- create mode 100644 nixos/doc/manual/configuration/modularity.section.md
- delete mode 100644 nixos/doc/manual/configuration/modularity.xml
- create mode 100644 nixos/doc/manual/from_md/configuration/modularity.section.xml
+ .../manual/configuration/config-syntax.xml    |   1 +
+ .../manual/configuration/summary.section.md   |  46 +++
+ nixos/doc/manual/configuration/summary.xml    | 227 ------------
+ .../from_md/configuration/summary.section.xml | 332 ++++++++++++++++++
+ 4 files changed, 379 insertions(+), 227 deletions(-)
+ create mode 100644 nixos/doc/manual/configuration/summary.section.md
+ delete mode 100644 nixos/doc/manual/configuration/summary.xml
+ create mode 100644 nixos/doc/manual/from_md/configuration/summary.section.xml
 
 diff --git a/nixos/doc/manual/configuration/config-syntax.xml b/nixos/doc/manual/configuration/config-syntax.xml
-index 518d8eb627f8..430ecb4d7918 100644
+index 430ecb4d7918..d1351ff934e5 100644
 --- a/nixos/doc/manual/configuration/config-syntax.xml
 +++ b/nixos/doc/manual/configuration/config-syntax.xml
-@@ -20,6 +20,5 @@ xlink:href="https://nixos.org/nix/manual/#chap-writing-nix-expressions">Nix
-  </para>
+@@ -21,4 +21,5 @@ xlink:href="https://nixos.org/nix/manual/#chap-writing-nix-expressions">Nix
   <xi:include href="../from_md/configuration/config-file.section.xml" />
   <xi:include href="../from_md/configuration/abstractions.section.xml" />
-- <xi:include href="modularity.xml" />
-- <xi:include href="summary.xml" />
-+ <xi:include href="../from_md/configuration/modularity.section.xml" />
+  <xi:include href="../from_md/configuration/modularity.section.xml" />
++ <xi:include href="../from_md/configuration/summary.section.xml" />
  </chapter>
-diff --git a/nixos/doc/manual/configuration/modularity.section.md b/nixos/doc/manual/configuration/modularity.section.md
+diff --git a/nixos/doc/manual/configuration/summary.section.md b/nixos/doc/manual/configuration/summary.section.md
 new file mode 100644
-index 000000000000..23854cb503e0
+index 000000000000..8abbbe257fd9
 --- /dev/null
-+++ b/nixos/doc/manual/configuration/modularity.section.md
-@@ -0,0 +1,133 @@
-+# Modularity {#sec-modularity}
++++ b/nixos/doc/manual/configuration/summary.section.md
+@@ -0,0 +1,46 @@
++# Syntax Summary {#sec-nix-syntax-summary}
 +
-+The NixOS configuration mechanism is modular. If your
-+`configuration.nix` becomes too big, you can split it into multiple
-+files. Likewise, if you have multiple NixOS configurations (e.g. for
-+different computers) with some commonality, you can move the common
-+configuration into a shared file.
++Below is a summary of the most important syntactic constructs in the Nix
++expression language. It's not complete. In particular, there are many
++other built-in functions. See the [Nix
++manual](https://nixos.org/nix/manual/#chap-writing-nix-expressions) for
++the rest.
 +
-+Modules have exactly the same syntax as `configuration.nix`. In fact,
-+`configuration.nix` is itself a module. You can use other modules by
-+including them from `configuration.nix`, e.g.:
-+
-+```nix
-+{ config, pkgs, ... }:
-+
-+{ imports = [ ./vpn.nix ./kde.nix ];
-+  services.httpd.enable = true;
-+  environment.systemPackages = [ pkgs.emacs ];
-+  ...
-+}
-+```
-+
-+Here, we include two modules from the same directory, `vpn.nix` and
-+`kde.nix`. The latter might look like this:
-+
-+```nix
-+{ config, pkgs, ... }:
-+
-+{ services.xserver.enable = true;
-+  services.xserver.displayManager.sddm.enable = true;
-+  services.xserver.desktopManager.plasma5.enable = true;
-+  environment.systemPackages = [ pkgs.vim ];
-+}
-+```
-+
-+Note that both `configuration.nix` and `kde.nix` define the option
-+[`environment.systemPackages`](options.html#opt-environment.systemPackages). When multiple modules define an
-+option, NixOS will try to *merge* the definitions. In the case of
-+[`environment.systemPackages`](options.html#opt-environment.systemPackages), that's easy: the lists of
-+packages can simply be concatenated. The value in `configuration.nix` is
-+merged last, so for list-type options, it will appear at the end of the
-+merged list. If you want it to appear first, you can use `mkBefore`:
-+
-+```nix
-+boot.kernelModules = mkBefore [ "kvm-intel" ];
-+```
-+
-+This causes the `kvm-intel` kernel module to be loaded before any other
-+kernel modules.
-+
-+For other types of options, a merge may not be possible. For instance,
-+if two modules define [`services.httpd.adminAddr`](options.html#opt-services.httpd.adminAddr),
-+`nixos-rebuild` will give an error:
-+
-+```plain
-+The unique option `services.httpd.adminAddr' is defined multiple times, in `/etc/nixos/httpd.nix' and `/etc/nixos/configuration.nix'.
-+```
-+
-+When that happens, it's possible to force one definition take precedence
-+over the others:
-+
-+```nix
-+services.httpd.adminAddr = pkgs.lib.mkForce "bob@example.org";
-+```
-+
-+When using multiple modules, you may need to access configuration values
-+defined in other modules. This is what the `config` function argument is
-+for: it contains the complete, merged system configuration. That is,
-+`config` is the result of combining the configurations returned by every
-+module [^1] . For example, here is a module that adds some packages to
-+[`environment.systemPackages`](options.html#opt-environment.systemPackages) only if
-+[`services.xserver.enable`](options.html#opt-services.xserver.enable) is set to `true` somewhere else:
-+
-+```nix
-+{ config, pkgs, ... }:
-+
-+{ environment.systemPackages =
-+    if config.services.xserver.enable then
-+      [ pkgs.firefox
-+        pkgs.thunderbird
-+      ]
-+    else
-+      [ ];
-+}
-+```
-+
-+With multiple modules, it may not be obvious what the final value of a
-+configuration option is. The command `nixos-option` allows you to find
-+out:
-+
-+```ShellSession
-+$ nixos-option services.xserver.enable
-+true
-+
-+$ nixos-option boot.kernelModules
-+[ "tun" "ipv6" "loop" ... ]
-+```
-+
-+Interactive exploration of the configuration is possible using `nix
-+  repl`, a read-eval-print loop for Nix expressions. A typical use:
-+
-+```ShellSession
-+$ nix repl '<nixpkgs/nixos>'
-+
-+nix-repl> config.networking.hostName
-+"mandark"
-+
-+nix-repl> map (x: x.hostName) config.services.httpd.virtualHosts
-+[ "example.org" "example.gov" ]
-+```
-+
-+While abstracting your configuration, you may find it useful to generate
-+modules using code, instead of writing files. The example below would
-+have the same effect as importing a file which sets those options.
-+
-+```nix
-+{ config, pkgs, ... }:
-+
-+let netConfig = hostName: {
-+  networking.hostName = hostName;
-+  networking.useDHCP = false;
-+};
-+
-+in
-+
-+{ imports = [ (netConfig "nixos.localdomain") ]; }
-+```
-+
-+[^1]: If you're wondering how it's possible that the (indirect) *result*
-+    of a function is passed as an *input* to that same function: that's
-+    because Nix is a "lazy" language --- it only computes values when
-+    they are needed. This works as long as no individual configuration
-+    value depends on itself.
-diff --git a/nixos/doc/manual/configuration/modularity.xml b/nixos/doc/manual/configuration/modularity.xml
++| Example                                       | Description                                                                                                        |
++|-----------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
++| *Basic values*                                |                                                                                                                    |
++| `"Hello world"`                               | A string                                                                                                           |
++| `"${pkgs.bash}/bin/sh"`                       | A string containing an expression (expands to `"/nix/store/hash-bash-version/bin/sh"`)                             |
++| `true`, `false`                               | Booleans                                                                                                           |
++| `123`                                         | An integer                                                                                                         |
++| `./foo.png`                                   | A path (relative to the containing Nix expression)                                                                 |
++| *Compound values*                             |                                                                                                                    |
++| `{ x = 1; y = 2; }`                           | A set with attributes named `x` and `y`                                                                            |
++| `{ foo.bar = 1; }`                            | A nested set, equivalent to `{ foo = { bar = 1; }; }`                                                              |
++| `rec { x = "foo"; y = x + "bar"; }`           | A recursive set, equivalent to `{ x = "foo"; y = "foobar"; }`                                                      |
++| `[ "foo" "bar" ]`                             | A list with two elements                                                                                           |
++| *Operators*                                   |                                                                                                                    |
++| `"foo" + "bar"`                               | String concatenation                                                                                               |
++| `1 + 2`                                       | Integer addition                                                                                                   |
++| `"foo" == "f" + "oo"`                         | Equality test (evaluates to `true`)                                                                                |
++| `"foo" != "bar"`                              | Inequality test (evaluates to `true`)                                                                              |
++| `!true`                                       | Boolean negation                                                                                                   |
++| `{ x = 1; y = 2; }.x`                         | Attribute selection (evaluates to `1`)                                                                             |
++| `{ x = 1; y = 2; }.z or 3`                    | Attribute selection with default (evaluates to `3`)                                                                |
++| `{ x = 1; y = 2; } // { z = 3; }`             | Merge two sets (attributes in the right-hand set taking precedence)                                                |
++| *Control structures*                          |                                                                                                                    |
++| `if 1 + 1 == 2 then "yes!" else "no!"`        | Conditional expression                                                                                             |
++| `assert 1 + 1 == 2; "yes!"`                   | Assertion check (evaluates to `"yes!"`). See [](#sec-assertions) for using assertions in modules                   |
++| `let x = "foo"; y = "bar"; in x + y`          | Variable definition                                                                                                |
++| `with pkgs.lib; head [ 1 2 3 ]`               | Add all attributes from the given set to the scope (evaluates to `1`)                                              |
++| *Functions (lambdas)*                         |                                                                                                                    |
++| `x: x + 1`                                    | A function that expects an integer and returns it increased by 1                                                   |
++| `(x: x + 1) 100`                              | A function call (evaluates to 101)                                                                                 |
++| `let inc = x: x + 1; in inc (inc (inc 100))`  | A function bound to a variable and subsequently called by name (evaluates to 103)                                  |
++| `{ x, y }: x + y`                             | A function that expects a set with required attributes `x` and `y` and concatenates them                           |
++| `{ x, y ? "bar" }: x + y`                     | A function that expects a set with required attribute `x` and optional `y`, using `"bar"` as default value for `y` |
++| `{ x, y, ... }: x + y`                        | A function that expects a set with required attributes `x` and `y` and ignores any other attributes                |
++| `{ x, y } @ args: x + y`                      | A function that expects a set with required attributes `x` and `y`, and binds the whole set to `args`              |
++| *Built-in functions*                          |                                                                                                                    |
++| `import ./foo.nix`                            | Load and return Nix expression in given file                                                                       |
++| `map (x: x + x) [ 1 2 3 ]`                    | Apply a function to every element of a list (evaluates to `[ 2 4 6 ]`)                                             |
+diff --git a/nixos/doc/manual/configuration/summary.xml b/nixos/doc/manual/configuration/summary.xml
 deleted file mode 100644
-index d6eee4e9d76e..000000000000
---- a/nixos/doc/manual/configuration/modularity.xml
+index 289face16de9..000000000000
+--- a/nixos/doc/manual/configuration/summary.xml
 +++ /dev/null
-@@ -1,146 +0,0 @@
+@@ -1,227 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
--         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xmlns:xi="http://www.w3.org/2001/XInclude"
--         version="5.0"
--         xml:id="sec-modularity">
-- <title>Modularity</title>
+-    xmlns:xlink="http://www.w3.org/1999/xlink"
+-    xmlns:xi="http://www.w3.org/2001/XInclude"
+-    version="5.0"
+-    xml:id="sec-nix-syntax-summary">
+- <title>Syntax Summary</title>
 -
 - <para>
--  The NixOS configuration mechanism is modular. If your
--  <filename>configuration.nix</filename> becomes too big, you can split it into
--  multiple files. Likewise, if you have multiple NixOS configurations (e.g. for
--  different computers) with some commonality, you can move the common
--  configuration into a shared file.
+-  Below is a summary of the most important syntactic constructs in the Nix
+-  expression language. It’s not complete. In particular, there are many other
+-  built-in functions. See the
+-  <link
+-xlink:href="https://nixos.org/nix/manual/#chap-writing-nix-expressions">Nix
+-  manual</link> for the rest.
 - </para>
 -
-- <para>
--  Modules have exactly the same syntax as
--  <filename>configuration.nix</filename>. In fact,
--  <filename>configuration.nix</filename> is itself a module. You can use other
--  modules by including them from <filename>configuration.nix</filename>, e.g.:
--<programlisting>
--{ config, pkgs, ... }:
--
--{ imports = [ ./vpn.nix ./kde.nix ];
--  <xref linkend="opt-services.httpd.enable"/> = true;
--  <xref linkend="opt-environment.systemPackages"/> = [ pkgs.emacs ];
--  <replaceable>...</replaceable>
--}
--</programlisting>
--  Here, we include two modules from the same directory,
--  <filename>vpn.nix</filename> and <filename>kde.nix</filename>. The latter
--  might look like this:
--<programlisting>
--{ config, pkgs, ... }:
--
--{ <xref linkend="opt-services.xserver.enable"/> = true;
--  <xref linkend="opt-services.xserver.displayManager.sddm.enable"/> = true;
--  <xref linkend="opt-services.xserver.desktopManager.plasma5.enable"/> = true;
--  <xref linkend="opt-environment.systemPackages"/> = [ pkgs.vim ];
--}
--</programlisting>
--  Note that both <filename>configuration.nix</filename> and
--  <filename>kde.nix</filename> define the option
--  <xref linkend="opt-environment.systemPackages"/>. When multiple modules
--  define an option, NixOS will try to <emphasis>merge</emphasis> the
--  definitions. In the case of <xref linkend="opt-environment.systemPackages"/>,
--  that’s easy: the lists of packages can simply be concatenated. The value in
--  <filename>configuration.nix</filename> is merged last, so for list-type
--  options, it will appear at the end of the merged list. If you want it to
--  appear first, you can use <varname>mkBefore</varname>:
--<programlisting>
--<xref linkend="opt-boot.kernelModules"/> = mkBefore [ "kvm-intel" ];
--</programlisting>
--  This causes the <literal>kvm-intel</literal> kernel module to be loaded
--  before any other kernel modules.
-- </para>
--
-- <para>
--  For other types of options, a merge may not be possible. For instance, if two
--  modules define <xref linkend="opt-services.httpd.adminAddr"/>,
--  <command>nixos-rebuild</command> will give an error:
--<screen>
--The unique option `services.httpd.adminAddr' is defined multiple times, in `/etc/nixos/httpd.nix' and `/etc/nixos/configuration.nix'.
--</screen>
--  When that happens, it’s possible to force one definition take precedence
--  over the others:
--<programlisting>
--<xref linkend="opt-services.httpd.adminAddr"/> = pkgs.lib.mkForce "bob@example.org";
--</programlisting>
-- </para>
--
-- <para>
--  When using multiple modules, you may need to access configuration values
--  defined in other modules. This is what the <varname>config</varname> function
--  argument is for: it contains the complete, merged system configuration. That
--  is, <varname>config</varname> is the result of combining the configurations
--  returned by every module
--  <footnote xml:id="footnote-nix-is-lazy">
--   <para>
--    If you’re wondering how it’s possible that the (indirect)
--    <emphasis>result</emphasis> of a function is passed as an
--    <emphasis>input</emphasis> to that same function: that’s because Nix is a
--    “lazy” language — it only computes values when they are needed. This
--    works as long as no individual configuration value depends on itself.
--   </para>
--  </footnote>
--  . For example, here is a module that adds some packages to
--  <xref linkend="opt-environment.systemPackages"/> only if
--  <xref linkend="opt-services.xserver.enable"/> is set to
--  <literal>true</literal> somewhere else:
--<programlisting>
--{ config, pkgs, ... }:
--
--{ <xref linkend="opt-environment.systemPackages"/> =
--    if config.<xref linkend="opt-services.xserver.enable"/> then
--      [ pkgs.firefox
--        pkgs.thunderbird
--      ]
--    else
--      [ ];
--}
--</programlisting>
-- </para>
--
-- <para>
--  With multiple modules, it may not be obvious what the final value of a
--  configuration option is. The command <option>nixos-option</option> allows you
--  to find out:
--<screen>
--<prompt>$ </prompt>nixos-option <xref linkend="opt-services.xserver.enable"/>
--true
--
--<prompt>$ </prompt>nixos-option <xref linkend="opt-boot.kernelModules"/>
--[ "tun" "ipv6" "loop" <replaceable>...</replaceable> ]
--</screen>
--  Interactive exploration of the configuration is possible using <command>nix
--  repl</command>, a read-eval-print loop for Nix expressions. A typical use:
--<screen>
--<prompt>$ </prompt>nix repl '&lt;nixpkgs/nixos>'
--
--<prompt>nix-repl> </prompt>config.<xref linkend="opt-networking.hostName"/>
--"mandark"
--
--<prompt>nix-repl> </prompt>map (x: x.hostName) config.<xref linkend="opt-services.httpd.virtualHosts"/>
--[ "example.org" "example.gov" ]
--</screen>
-- </para>
--
-- <para>
--  While abstracting your configuration, you may find it useful to generate
--  modules using code, instead of writing files. The example below would have
--  the same effect as importing a file which sets those options.
--<programlisting>
--{ config, pkgs, ... }:
--
--let netConfig = hostName: {
--  networking.hostName = hostName;
--  networking.useDHCP = false;
--};
--
--in
--
--{ imports = [ (netConfig "nixos.localdomain") ]; }
--</programlisting>
-- </para>
+- <informaltable frame='none'>
+-  <tgroup cols='2'>
+-   <colspec colname='c1' rowsep='1' colsep='1' />
+-   <colspec colname='c2' rowsep='1' />
+-   <thead>
+-    <row>
+-     <entry>Example</entry>
+-     <entry>Description</entry>
+-    </row>
+-   </thead>
+-   <tbody>
+-    <row>
+-     <entry namest="c1" nameend="c2"><emphasis>Basic values</emphasis>
+-     </entry>
+-    </row>
+-    <row>
+-     <entry><literal>"Hello world"</literal>
+-     </entry>
+-     <entry>A string</entry>
+-    </row>
+-    <row>
+-     <entry><literal>"${pkgs.bash}/bin/sh"</literal>
+-     </entry>
+-     <entry>A string containing an expression (expands to <literal>"/nix/store/<replaceable>hash</replaceable>-bash-<replaceable>version</replaceable>/bin/sh"</literal>)</entry>
+-    </row>
+-    <row>
+-     <entry><literal>true</literal>, <literal>false</literal>
+-     </entry>
+-     <entry>Booleans</entry>
+-    </row>
+-    <row>
+-     <entry><literal>123</literal>
+-     </entry>
+-     <entry>An integer</entry>
+-    </row>
+-    <row>
+-     <entry><literal>./foo.png</literal>
+-     </entry>
+-     <entry>A path (relative to the containing Nix expression)</entry>
+-    </row>
+-    <row>
+-     <entry namest="c1" nameend="c2"><emphasis>Compound values</emphasis>
+-     </entry>
+-    </row>
+-    <row>
+-     <entry><literal>{ x = 1; y = 2; }</literal>
+-     </entry>
+-     <entry>A set with attributes named <literal>x</literal> and <literal>y</literal>
+-     </entry>
+-    </row>
+-    <row>
+-     <entry><literal>{ foo.bar = 1; }</literal>
+-     </entry>
+-     <entry>A nested set, equivalent to <literal>{ foo = { bar = 1; }; }</literal>
+-     </entry>
+-    </row>
+-    <row>
+-     <entry><literal>rec { x = "foo"; y = x + "bar"; }</literal>
+-     </entry>
+-     <entry>A recursive set, equivalent to <literal>{ x = "foo"; y = "foobar"; }</literal>
+-     </entry>
+-    </row>
+-    <row>
+-     <entry><literal>[ "foo" "bar" ]</literal>
+-     </entry>
+-     <entry>A list with two elements</entry>
+-    </row>
+-    <row>
+-     <entry namest="c1" nameend="c2"><emphasis>Operators</emphasis>
+-     </entry>
+-    </row>
+-    <row>
+-     <entry><literal>"foo" + "bar"</literal>
+-     </entry>
+-     <entry>String concatenation</entry>
+-    </row>
+-    <row>
+-     <entry><literal>1 + 2</literal>
+-     </entry>
+-     <entry>Integer addition</entry>
+-    </row>
+-    <row>
+-     <entry><literal>"foo" == "f" + "oo"</literal>
+-     </entry>
+-     <entry>Equality test (evaluates to <literal>true</literal>)</entry>
+-    </row>
+-    <row>
+-     <entry><literal>"foo" != "bar"</literal>
+-     </entry>
+-     <entry>Inequality test (evaluates to <literal>true</literal>)</entry>
+-    </row>
+-    <row>
+-     <entry><literal>!true</literal>
+-     </entry>
+-     <entry>Boolean negation</entry>
+-    </row>
+-    <row>
+-     <entry><literal>{ x = 1; y = 2; }.x</literal>
+-     </entry>
+-     <entry>Attribute selection (evaluates to <literal>1</literal>)</entry>
+-    </row>
+-    <row>
+-     <entry><literal>{ x = 1; y = 2; }.z or 3</literal>
+-     </entry>
+-     <entry>Attribute selection with default (evaluates to <literal>3</literal>)</entry>
+-    </row>
+-    <row>
+-     <entry><literal>{ x = 1; y = 2; } // { z = 3; }</literal>
+-     </entry>
+-     <entry>Merge two sets (attributes in the right-hand set taking precedence)</entry>
+-    </row>
+-    <row>
+-     <entry namest="c1" nameend="c2"><emphasis>Control structures</emphasis>
+-     </entry>
+-    </row>
+-    <row>
+-     <entry><literal>if 1 + 1 == 2 then "yes!" else "no!"</literal>
+-     </entry>
+-     <entry>Conditional expression</entry>
+-    </row>
+-    <row>
+-     <entry><literal>assert 1 + 1 == 2; "yes!"</literal>
+-     </entry>
+-     <entry>Assertion check (evaluates to <literal>"yes!"</literal>). See <xref
+-    linkend="sec-assertions"/> for using assertions in modules</entry>
+-    </row>
+-    <row>
+-     <entry><literal>let x = "foo"; y = "bar"; in x + y</literal>
+-     </entry>
+-     <entry>Variable definition</entry>
+-    </row>
+-    <row>
+-     <entry><literal>with pkgs.lib; head [ 1 2 3 ]</literal>
+-     </entry>
+-     <entry>Add all attributes from the given set to the scope
+-        (evaluates to <literal>1</literal>)</entry>
+-    </row>
+-    <row>
+-     <entry namest="c1" nameend="c2"><emphasis>Functions (lambdas)</emphasis>
+-     </entry>
+-    </row>
+-    <row>
+-     <entry><literal>x: x + 1</literal>
+-     </entry>
+-     <entry>A function that expects an integer and returns it increased by 1</entry>
+-    </row>
+-    <row>
+-     <entry><literal>(x: x + 1) 100</literal>
+-     </entry>
+-     <entry>A function call (evaluates to 101)</entry>
+-    </row>
+-    <row>
+-     <entry><literal>let inc = x: x + 1; in inc (inc (inc 100))</literal>
+-     </entry>
+-     <entry>A function bound to a variable and subsequently called by name (evaluates to 103)</entry>
+-    </row>
+-    <row>
+-     <entry><literal>{ x, y }: x + y</literal>
+-     </entry>
+-     <entry>A function that expects a set with required attributes
+-        <literal>x</literal> and <literal>y</literal> and concatenates
+-        them</entry>
+-    </row>
+-    <row>
+-     <entry><literal>{ x, y ? "bar" }: x + y</literal>
+-     </entry>
+-     <entry>A function that expects a set with required attribute
+-        <literal>x</literal> and optional <literal>y</literal>, using
+-        <literal>"bar"</literal> as default value for
+-        <literal>y</literal>
+-     </entry>
+-    </row>
+-    <row>
+-     <entry><literal>{ x, y, ... }: x + y</literal>
+-     </entry>
+-     <entry>A function that expects a set with required attributes
+-        <literal>x</literal> and <literal>y</literal> and ignores any
+-        other attributes</entry>
+-    </row>
+-    <row>
+-     <entry><literal>{ x, y } @ args: x + y</literal>
+-     </entry>
+-     <entry>A function that expects a set with required attributes
+-        <literal>x</literal> and <literal>y</literal>, and binds the
+-        whole set to <literal>args</literal>
+-     </entry>
+-    </row>
+-    <row>
+-     <entry namest="c1" nameend="c2"><emphasis>Built-in functions</emphasis>
+-     </entry>
+-    </row>
+-    <row>
+-     <entry><literal>import ./foo.nix</literal>
+-     </entry>
+-     <entry>Load and return Nix expression in given file</entry>
+-    </row>
+-    <row>
+-     <entry><literal>map (x: x + x) [ 1 2 3 ]</literal>
+-     </entry>
+-     <entry>Apply a function to every element of a list (evaluates to <literal>[ 2 4 6 ]</literal>)</entry>
+-    </row>
+-<!--
+-      <row>
+-        <entry><literal>throw "Urgh"</literal></entry>
+-        <entry>Raise an error condition</entry>
+-      </row>
+-      -->
+-   </tbody>
+-  </tgroup>
+- </informaltable>
 -</section>
-diff --git a/nixos/doc/manual/from_md/configuration/modularity.section.xml b/nixos/doc/manual/from_md/configuration/modularity.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/summary.section.xml b/nixos/doc/manual/from_md/configuration/summary.section.xml
 new file mode 100644
-index 000000000000..d5db37c13cfb
+index 000000000000..96a178c4930e
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/configuration/modularity.section.xml
-@@ -0,0 +1,154 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-modularity">
-+  <title>Modularity</title>
++++ b/nixos/doc/manual/from_md/configuration/summary.section.xml
+@@ -0,0 +1,332 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-nix-syntax-summary">
++  <title>Syntax Summary</title>
 +  <para>
-+    The NixOS configuration mechanism is modular. If your
-+    <literal>configuration.nix</literal> becomes too big, you can split
-+    it into multiple files. Likewise, if you have multiple NixOS
-+    configurations (e.g. for different computers) with some commonality,
-+    you can move the common configuration into a shared file.
++    Below is a summary of the most important syntactic constructs in the
++    Nix expression language. It’s not complete. In particular, there are
++    many other built-in functions. See the
++    <link xlink:href="https://nixos.org/nix/manual/#chap-writing-nix-expressions">Nix
++    manual</link> for the rest.
 +  </para>
-+  <para>
-+    Modules have exactly the same syntax as
-+    <literal>configuration.nix</literal>. In fact,
-+    <literal>configuration.nix</literal> is itself a module. You can use
-+    other modules by including them from
-+    <literal>configuration.nix</literal>, e.g.:
-+  </para>
-+  <programlisting language="bash">
-+{ config, pkgs, ... }:
-+
-+{ imports = [ ./vpn.nix ./kde.nix ];
-+  services.httpd.enable = true;
-+  environment.systemPackages = [ pkgs.emacs ];
-+  ...
-+}
-+</programlisting>
-+  <para>
-+    Here, we include two modules from the same directory,
-+    <literal>vpn.nix</literal> and <literal>kde.nix</literal>. The
-+    latter might look like this:
-+  </para>
-+  <programlisting language="bash">
-+{ config, pkgs, ... }:
-+
-+{ services.xserver.enable = true;
-+  services.xserver.displayManager.sddm.enable = true;
-+  services.xserver.desktopManager.plasma5.enable = true;
-+  environment.systemPackages = [ pkgs.vim ];
-+}
-+</programlisting>
-+  <para>
-+    Note that both <literal>configuration.nix</literal> and
-+    <literal>kde.nix</literal> define the option
-+    <link xlink:href="options.html#opt-environment.systemPackages"><literal>environment.systemPackages</literal></link>.
-+    When multiple modules define an option, NixOS will try to
-+    <emphasis>merge</emphasis> the definitions. In the case of
-+    <link xlink:href="options.html#opt-environment.systemPackages"><literal>environment.systemPackages</literal></link>,
-+    that’s easy: the lists of packages can simply be concatenated. The
-+    value in <literal>configuration.nix</literal> is merged last, so for
-+    list-type options, it will appear at the end of the merged list. If
-+    you want it to appear first, you can use
-+    <literal>mkBefore</literal>:
-+  </para>
-+  <programlisting language="bash">
-+boot.kernelModules = mkBefore [ &quot;kvm-intel&quot; ];
-+</programlisting>
-+  <para>
-+    This causes the <literal>kvm-intel</literal> kernel module to be
-+    loaded before any other kernel modules.
-+  </para>
-+  <para>
-+    For other types of options, a merge may not be possible. For
-+    instance, if two modules define
-+    <link xlink:href="options.html#opt-services.httpd.adminAddr"><literal>services.httpd.adminAddr</literal></link>,
-+    <literal>nixos-rebuild</literal> will give an error:
-+  </para>
-+  <programlisting>
-+The unique option `services.httpd.adminAddr' is defined multiple times, in `/etc/nixos/httpd.nix' and `/etc/nixos/configuration.nix'.
-+</programlisting>
-+  <para>
-+    When that happens, it’s possible to force one definition take
-+    precedence over the others:
-+  </para>
-+  <programlisting language="bash">
-+services.httpd.adminAddr = pkgs.lib.mkForce &quot;bob@example.org&quot;;
-+</programlisting>
-+  <para>
-+    When using multiple modules, you may need to access configuration
-+    values defined in other modules. This is what the
-+    <literal>config</literal> function argument is for: it contains the
-+    complete, merged system configuration. That is,
-+    <literal>config</literal> is the result of combining the
-+    configurations returned by every module <footnote>
-+      <para>
-+        If you’re wondering how it’s possible that the (indirect)
-+        <emphasis>result</emphasis> of a function is passed as an
-+        <emphasis>input</emphasis> to that same function: that’s because
-+        Nix is a <quote>lazy</quote> language — it only computes values
-+        when they are needed. This works as long as no individual
-+        configuration value depends on itself.
-+      </para>
-+    </footnote> . For example, here is a module that adds some packages
-+    to
-+    <link xlink:href="options.html#opt-environment.systemPackages"><literal>environment.systemPackages</literal></link>
-+    only if
-+    <link xlink:href="options.html#opt-services.xserver.enable"><literal>services.xserver.enable</literal></link>
-+    is set to <literal>true</literal> somewhere else:
-+  </para>
-+  <programlisting language="bash">
-+{ config, pkgs, ... }:
-+
-+{ environment.systemPackages =
-+    if config.services.xserver.enable then
-+      [ pkgs.firefox
-+        pkgs.thunderbird
-+      ]
-+    else
-+      [ ];
-+}
-+</programlisting>
-+  <para>
-+    With multiple modules, it may not be obvious what the final value of
-+    a configuration option is. The command
-+    <literal>nixos-option</literal> allows you to find out:
-+  </para>
-+  <programlisting>
-+$ nixos-option services.xserver.enable
-+true
-+
-+$ nixos-option boot.kernelModules
-+[ &quot;tun&quot; &quot;ipv6&quot; &quot;loop&quot; ... ]
-+</programlisting>
-+  <para>
-+    Interactive exploration of the configuration is possible using
-+    <literal>nix repl</literal>, a read-eval-print loop for Nix
-+    expressions. A typical use:
-+  </para>
-+  <programlisting>
-+$ nix repl '&lt;nixpkgs/nixos&gt;'
-+
-+nix-repl&gt; config.networking.hostName
-+&quot;mandark&quot;
-+
-+nix-repl&gt; map (x: x.hostName) config.services.httpd.virtualHosts
-+[ &quot;example.org&quot; &quot;example.gov&quot; ]
-+</programlisting>
-+  <para>
-+    While abstracting your configuration, you may find it useful to
-+    generate modules using code, instead of writing files. The example
-+    below would have the same effect as importing a file which sets
-+    those options.
-+  </para>
-+  <programlisting language="bash">
-+{ config, pkgs, ... }:
-+
-+let netConfig = hostName: {
-+  networking.hostName = hostName;
-+  networking.useDHCP = false;
-+};
-+
-+in
-+
-+{ imports = [ (netConfig &quot;nixos.localdomain&quot;) ]; }
-+</programlisting>
++  <informaltable>
++    <tgroup cols="2">
++      <colspec align="left" />
++      <colspec align="left" />
++      <thead>
++        <row>
++          <entry>
++            Example
++          </entry>
++          <entry>
++            Description
++          </entry>
++        </row>
++      </thead>
++      <tbody>
++        <row>
++          <entry>
++            <emphasis>Basic values</emphasis>
++          </entry>
++          <entry>
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>&quot;Hello world&quot;</literal>
++          </entry>
++          <entry>
++            A string
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>&quot;${pkgs.bash}/bin/sh&quot;</literal>
++          </entry>
++          <entry>
++            A string containing an expression (expands to
++            <literal>&quot;/nix/store/hash-bash-version/bin/sh&quot;</literal>)
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>true</literal>, <literal>false</literal>
++          </entry>
++          <entry>
++            Booleans
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>123</literal>
++          </entry>
++          <entry>
++            An integer
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>./foo.png</literal>
++          </entry>
++          <entry>
++            A path (relative to the containing Nix expression)
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <emphasis>Compound values</emphasis>
++          </entry>
++          <entry>
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>{ x = 1; y = 2; }</literal>
++          </entry>
++          <entry>
++            A set with attributes named <literal>x</literal> and
++            <literal>y</literal>
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>{ foo.bar = 1; }</literal>
++          </entry>
++          <entry>
++            A nested set, equivalent to
++            <literal>{ foo = { bar = 1; }; }</literal>
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>rec { x = &quot;foo&quot;; y = x + &quot;bar&quot;; }</literal>
++          </entry>
++          <entry>
++            A recursive set, equivalent to
++            <literal>{ x = &quot;foo&quot;; y = &quot;foobar&quot;; }</literal>
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>[ &quot;foo&quot; &quot;bar&quot; ]</literal>
++          </entry>
++          <entry>
++            A list with two elements
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <emphasis>Operators</emphasis>
++          </entry>
++          <entry>
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>&quot;foo&quot; + &quot;bar&quot;</literal>
++          </entry>
++          <entry>
++            String concatenation
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>1 + 2</literal>
++          </entry>
++          <entry>
++            Integer addition
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>&quot;foo&quot; == &quot;f&quot; + &quot;oo&quot;</literal>
++          </entry>
++          <entry>
++            Equality test (evaluates to <literal>true</literal>)
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>&quot;foo&quot; != &quot;bar&quot;</literal>
++          </entry>
++          <entry>
++            Inequality test (evaluates to <literal>true</literal>)
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>!true</literal>
++          </entry>
++          <entry>
++            Boolean negation
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>{ x = 1; y = 2; }.x</literal>
++          </entry>
++          <entry>
++            Attribute selection (evaluates to <literal>1</literal>)
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>{ x = 1; y = 2; }.z or 3</literal>
++          </entry>
++          <entry>
++            Attribute selection with default (evaluates to
++            <literal>3</literal>)
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>{ x = 1; y = 2; } // { z = 3; }</literal>
++          </entry>
++          <entry>
++            Merge two sets (attributes in the right-hand set taking
++            precedence)
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <emphasis>Control structures</emphasis>
++          </entry>
++          <entry>
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>if 1 + 1 == 2 then &quot;yes!&quot; else &quot;no!&quot;</literal>
++          </entry>
++          <entry>
++            Conditional expression
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>assert 1 + 1 == 2; &quot;yes!&quot;</literal>
++          </entry>
++          <entry>
++            Assertion check (evaluates to
++            <literal>&quot;yes!&quot;</literal>). See
++            <xref linkend="sec-assertions" /> for using assertions in
++            modules
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>let x = &quot;foo&quot;; y = &quot;bar&quot;; in x + y</literal>
++          </entry>
++          <entry>
++            Variable definition
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>with pkgs.lib; head [ 1 2 3 ]</literal>
++          </entry>
++          <entry>
++            Add all attributes from the given set to the scope
++            (evaluates to <literal>1</literal>)
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <emphasis>Functions (lambdas)</emphasis>
++          </entry>
++          <entry>
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>x: x + 1</literal>
++          </entry>
++          <entry>
++            A function that expects an integer and returns it increased
++            by 1
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>(x: x + 1) 100</literal>
++          </entry>
++          <entry>
++            A function call (evaluates to 101)
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>let inc = x: x + 1; in inc (inc (inc 100))</literal>
++          </entry>
++          <entry>
++            A function bound to a variable and subsequently called by
++            name (evaluates to 103)
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>{ x, y }: x + y</literal>
++          </entry>
++          <entry>
++            A function that expects a set with required attributes
++            <literal>x</literal> and <literal>y</literal> and
++            concatenates them
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>{ x, y ? &quot;bar&quot; }: x + y</literal>
++          </entry>
++          <entry>
++            A function that expects a set with required attribute
++            <literal>x</literal> and optional <literal>y</literal>,
++            using <literal>&quot;bar&quot;</literal> as default value
++            for <literal>y</literal>
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>{ x, y, ... }: x + y</literal>
++          </entry>
++          <entry>
++            A function that expects a set with required attributes
++            <literal>x</literal> and <literal>y</literal> and ignores
++            any other attributes
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>{ x, y } @ args: x + y</literal>
++          </entry>
++          <entry>
++            A function that expects a set with required attributes
++            <literal>x</literal> and <literal>y</literal>, and binds the
++            whole set to <literal>args</literal>
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <emphasis>Built-in functions</emphasis>
++          </entry>
++          <entry>
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>import ./foo.nix</literal>
++          </entry>
++          <entry>
++            Load and return Nix expression in given file
++          </entry>
++        </row>
++        <row>
++          <entry>
++            <literal>map (x: x + x) [ 1 2 3 ]</literal>
++          </entry>
++          <entry>
++            Apply a function to every element of a list (evaluates to
++            <literal>[ 2 4 6 ]</literal>)
++          </entry>
++        </row>
++      </tbody>
++    </tgroup>
++  </informaltable>
 +</section>
