@@ -1,31 +1,15 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modules/luksroot: add note about AE to allowDiscards
-Date: Thu, 01 Jul 2021 21:40:28 +0000
-Message-ID: <128920.patch.8e48b24d7665@nixpkgs.nixlore.dev>
-In-Reply-To: <128920@nixpkgs.nixlore.dev>
-References: <128920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: import sphinx and sympy update patches, update pari 2.13 patch
+Date: Thu, 01 Jul 2021 21:42:08 +0000
+Message-ID: <128831.merged.1625175728@nixpkgs.nixlore.dev>
+In-Reply-To: <128831@nixpkgs.nixlore.dev>
+References: <128831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128920/commits/8e48b24d7665e08965170cedb916b253926a3474
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128831
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/luksroot.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 8c82b4bcf5db..f87d3b07a360 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -621,6 +621,8 @@ in
-               Whether to allow TRIM requests to the underlying device. This option
-               has security implications; please read the LUKS documentation before
-               activating it.
-+              This option is incompatible with authenticated encryption (dm-crypt
-+              stacked over dm-integrity).
-             '';
-           };
- 
+Merged into master as 980ebd8f1effccb1dd63981dcd8bac132f27b203.
