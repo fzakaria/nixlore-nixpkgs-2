@@ -1,41 +1,36 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] linux: 5.4.125 -> 5.4.126
-Date: Thu, 01 Jul 2021 06:22:46 +0000
-Message-ID: <128850.patch.60151d59c354@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] linux/hardened/patches/4.14: 4.14.236-hardened1 -> 4.14.237-hardened1
+Date: Thu, 01 Jul 2021 06:22:47 +0000
+Message-ID: <128850.patch.c96a2fc4c9d4@nixpkgs.nixlore.dev>
 In-Reply-To: <128850@nixpkgs.nixlore.dev>
 References: <128850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/60151d59c3549125cbba5eb2c0d79866bd56ec91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/c96a2fc4c9d4a53be71bb0c534edecb06a102f9d
 X-GitHub-Login: heisenberg33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d0860fef8831535bccae0273bfde5eb19841acfc)
+(cherry picked from commit a7b1c72c5ec814f49dea2bae5e6f413dfbec9efb)
 ---
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index 94d5f6bd3ff6..751295f435d2 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.4.125";
-+  version = "5.4.126";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,7 +13,7 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0g73xfkmj4sahrk7gx72hm2i4m98gqghswqyf8yqh77b9857bvhp";
-+    sha256 = "0xsjcdgiix8slykzi9c12pl5hk2fnz1bqrxxdcr79d9nmfc7kzf7";
-   };
- 
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_4 ];
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index f9c25f123688..dc92f61162bb 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -1,9 +1,9 @@
+ {
+     "4.14": {
+         "extra": "-hardened1",
+-        "name": "linux-hardened-4.14.236-hardened1.patch",
+-        "sha256": "08wnc1acx8fnnrpaz5hxw9gakgk7qxf3kq1pycljl7396dnsy6xg",
+-        "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.236-hardened1/linux-hardened-4.14.236-hardened1.patch"
++        "name": "linux-hardened-4.14.237-hardened1.patch",
++        "sha256": "0iz7q29dazp11ii1f2kcffkpi14765w0ryrn6dsb8mlqcsw639lc",
++        "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.237-hardened1/linux-hardened-4.14.237-hardened1.patch"
+     },
+     "4.19": {
+         "extra": "-hardened1",
