@@ -1,59 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.textfsm: 1.1.1 -> 1.1.2
-Date: Thu, 01 Jul 2021 16:46:41 +0000
-Message-ID: <128904.patch.020db0535b2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.token-bucket: 0.2.0 -> 0.3.0
+Date: Thu, 01 Jul 2021 16:46:42 +0000
+Message-ID: <128904.patch.11c96d8bdf81@nixpkgs.nixlore.dev>
 In-Reply-To: <128904@nixpkgs.nixlore.dev>
 References: <128904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128904/commits/020db0535b2ad9fb9b9a37fb62639bf34f6d0492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128904/commits/11c96d8bdf81cb64ae924fb86cc6f6d78f351172
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/textfsm/default.nix        | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/token-bucket/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textfsm/default.nix b/pkgs/development/python-modules/textfsm/default.nix
-index 04bc47913d8f..fed2f7c3e3fe 100644
---- a/pkgs/development/python-modules/textfsm/default.nix
-+++ b/pkgs/development/python-modules/textfsm/default.nix
-@@ -9,26 +9,25 @@
+diff --git a/pkgs/development/python-modules/token-bucket/default.nix b/pkgs/development/python-modules/token-bucket/default.nix
+index ac614d53fd5a..f1e90114ac6d 100644
+--- a/pkgs/development/python-modules/token-bucket/default.nix
++++ b/pkgs/development/python-modules/token-bucket/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "textfsm";
--  version = "1.1.1";
-+  version = "1.1.2";
-+  format = "setuptools";
-+
+   pname = "token-bucket";
+-  version = "0.2.0";
++  version = "0.3.0";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "google";
+     owner = "falconry";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "0fq2hphd89hns11nh0yifcp6brg6yy4n4hbvfk6avbjd7s40789a";
-+    sha256 = "1cbczg3h2841v1xk2s2xg540c69vsrkwxljm758fyr65kshrzlhm";
+     rev = version;
+-    sha256 = "0kv8j2ab4knvzik2di66bgjwjxdslm2i0hjy35kn9z0dazni585s";
++    sha256 = "0a703y2d09kvv2l9vq7vc97l4pi2wwq1f2hq783mbw2238jymb3m";
    };
  
--  patches = [
--    (fetchpatch {
--      # remove pytest-runner dependency
--      url = "https://github.com/google/textfsm/commit/212db75fea4a79aca0f8f85a78954ffbc5667096.patch";
--      sha256 = "0n6qh3sz9wy5gdpq9jjxx8firis48ypr20yacs5bqri59sziwjp0";
--    })
-+  propagatedBuildInputs = [
-+    six
-+    future
-   ];
- 
--  propagatedBuildInputs = [ six future ];
--
--  checkInputs = [ pytestCheckHook ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     description = "Python module for parsing semi-structured text into python tables";
+   nativeBuildInputs = [
