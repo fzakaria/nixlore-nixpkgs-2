@@ -1,47 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.splinter: 0.14.0 -> 0.15.0
-Date: Thu, 01 Jul 2021 16:54:34 +0000
-Message-ID: <128905.patch.8eb295882272@nixpkgs.nixlore.dev>
-In-Reply-To: <128905@nixpkgs.nixlore.dev>
-References: <128905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] vk-cli: init at 0.7.6
+Date: Thu, 01 Jul 2021 16:54:51 +0000
+Message-ID: <128906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128905/commits/8eb295882272e97ebccbcc7cd93c48d02ccd78a0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128906
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cobrateam/splinter/releases/tag/0.15.0
----
- pkgs/development/python-modules/splinter/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/splinter/default.nix b/pkgs/development/python-modules/splinter/default.nix
-index 1ae05cab9738..cb63f8d11ba4 100644
---- a/pkgs/development/python-modules/splinter/default.nix
-+++ b/pkgs/development/python-modules/splinter/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "splinter";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "cobrateam";
-     repo = "splinter";
-     rev = version;
--    sha256 = "0480bqprv8581cvnc80ls91rz9780wvdnfw99zsw44hvy2yg15a6";
-+    sha256 = "sha256-y87Cnci4gJHrttThGPeOS/h6VK8x95cQA9nZs1fBfAw=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -32,6 +32,7 @@ buildPythonPackage rec {
-     "samples"
-     "tests/test_djangoclient.py"
-     "tests/test_flaskclient.py"
-+    "tests/test_popups.py"
-     "tests/test_webdriver.py"
-     "tests/test_webdriver_chrome.py"
-     "tests/test_webdriver_firefox.py"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128906
+base-commit: 4a9d725c2ff59ec09ded906c2469c1946578b1bb
