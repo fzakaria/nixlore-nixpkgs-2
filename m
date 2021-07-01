@@ -1,34 +1,57 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gentium:_5.000_=E2=86=92_6.000?=
-Date: Thu, 01 Jul 2021 08:49:30 +0000
-Message-ID: <128862@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gentium:_5.000_=E2=86=92_6.000?=
+Date: Thu, 01 Jul 2021 08:49:31 +0000
+Message-ID: <128862.patch.a10845efda30@nixpkgs.nixlore.dev>
+In-Reply-To: <128862@nixpkgs.nixlore.dev>
+References: <128862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128862/commits/a10845efda3049dc81a8556c91521fe1b4269815
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://software.sil.org/gentium/release-6-000/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128862
-base-commit: 2d03841467e0b5ef11ca0b0cd1e239041d9466af
+ pkgs/data/fonts/gentium/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/data/fonts/gentium/default.nix b/pkgs/data/fonts/gentium/default.nix
+index 3622e1c3b3c7..9d0daf7182d5 100644
+--- a/pkgs/data/fonts/gentium/default.nix
++++ b/pkgs/data/fonts/gentium/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "5.000";
++  version = "6.000";
+ in fetchzip rec {
+   name = "gentium-${version}";
+ 
+@@ -10,12 +10,20 @@ in fetchzip rec {
+   postFetch = ''
+     mkdir -p $out/share/{doc,fonts}
+     unzip -l $downloadedFile
+-    unzip -j $downloadedFile \*.ttf                                          -d $out/share/fonts/truetype
+-    unzip -j $downloadedFile \*/FONTLOG.txt \*/GENTIUM-FAQ.txt \*/README.txt -d $out/share/doc/${name}
+-    unzip -j $downloadedFile \*/documentation/\*                             -d $out/share/doc/${name}/documentation
++    unzip -j $downloadedFile \*.ttf \
++      -d $out/share/fonts/truetype
++    unzip -j $downloadedFile \
++      \*/FONTLOG.txt \
++      \*/README.txt \
++      -d $out/share/doc/${name}
++    unzip -j $downloadedFile \
++      \*/documentation/\*.html \
++      \*/documentation/\*.txt \
++      -x \*/documentation/source/\* \
++      -d $out/share/doc/${name}/documentation
+   '';
+ 
+-  sha256 = "1qr2wjdmm93167b0w9cidlf3wwsyjx4838ja9jmm4jkyian5whhp";
++  sha256 = "zhSpAYK3Lfzsx6Z1IA6aRFNNXdDGq/jWxsQ20c2HcxI=";
+ 
+   meta = with lib; {
+     homepage = "https://software.sil.org/gentium/";
