@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "neirenoir" <neirenoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: 5.6.1 -> 5.7.1
-Date: Thu, 01 Jul 2021 20:21:22 +0000
-Message-ID: <128002.r697623459@nixpkgs.nixlore.dev>
-In-Reply-To: <128002@nixpkgs.nixlore.dev>
-References: <128002@nixpkgs.nixlore.dev>
+Subject: Re: Dota 2 no longer works on NixOS after nemestice update
+Date: Thu, 01 Jul 2021 21:37:30 +0000
+Message-ID: <128021.c872566687@nixpkgs.nixlore.dev>
+In-Reply-To: <128021@nixpkgs.nixlore.dev>
+References: <128021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128002#pullrequestreview-697623459
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128021#issuecomment-872566687
+X-GitHub-Login: neirenoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-```
-https://github.com/NixOS/nixpkgs/pull/128002
-
-2 packages built:
-kbfs keybase
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I'm getting the same issue on ALL Proton games too. Final Fantasy XIV manages to launch up to the launcher, but after trying to log in and boot up the actual game, it crashes. Same happens with Risk of Rain 2 and others. This happened after upgrading my NixOS yesterday and the issue can be fixed by rolling back to the previous generation, so it is definitely something in our end.
