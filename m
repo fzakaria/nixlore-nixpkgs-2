@@ -1,39 +1,42 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_070/100]_ocamlPackages.lwt:_5.4.0_=E2=86=92_5.4.1?=
-Date: Thu, 01 Jul 2021 06:22:25 +0000
-Message-ID: <128850.patch.9420363b9552@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] deno: 1.11.0 -> 1.11.1
+Date: Thu, 01 Jul 2021 06:22:26 +0000
+Message-ID: <128850.patch.7de7910c12bd@nixpkgs.nixlore.dev>
 In-Reply-To: <128850@nixpkgs.nixlore.dev>
 References: <128850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/9420363b95521e65a76eb5153de1eaee4a2e41c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/7de7910c12bd3cb386aaf3c11587350ac7b49199
 X-GitHub-Login: heisenberg33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 13e6c217524f53e44e65a55d58461b12fadc2043)
+(cherry picked from commit a58e5facde96ec107ac4b92cffbd48a231a75fc5)
 ---
- pkgs/development/ocaml-modules/lwt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/deno/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
-index ee0c3b5b00cc..b0f73546eed9 100644
---- a/pkgs/development/ocaml-modules/lwt/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt/default.nix
-@@ -8,13 +8,13 @@ let inherit (lib) optional versionAtLeast; in
+diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+index dee8ad0c9b84..1211440b6b43 100644
+--- a/pkgs/development/web/deno/default.nix
++++ b/pkgs/development/web/deno/default.nix
+@@ -17,15 +17,15 @@
  
- buildDunePackage rec {
-   pname = "lwt";
--  version = "5.4.0";
-+  version = "5.4.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "deno";
+-  version = "1.11.0";
++  version = "1.11.1";
  
-   useDune2 = true;
- 
-   src = fetchzip {
-     url = "https://github.com/ocsigen/${pname}/archive/${version}.tar.gz";
--    sha256 = "1ay1zgadnw19r9hl2awfjr22n37l7rzxd9v73pjbahavwm2ay65d";
-+    sha256 = "0cq2qy23sa1a5zk6nja3c652mp29i84yfrkcwks6i8sdqwli36jy";
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-rsQ9MdMgYPqnLzMfW4rwDpx5QKVDm6TMCCHqJzvTpjw=";
++    sha256 = "sha256-+EXkWtqJihNx5wvEhRycVpPDs1QxfoqcbMW5aLrofI8=";
    };
+-  cargoSha256 = "sha256-nKbc73bEKb0XzuBZApu21E1OzkgU9sqbCaaWhUMiWdQ=";
++  cargoSha256 = "sha256-j/1NJlGRq1MuE+EU7VstwSMmRYfudBmv3nAe3bAyv+U=";
  
-   nativeBuildInputs = [ pkg-config ];
+   # Install completions post-install
+   nativeBuildInputs = [ installShellFiles ];
