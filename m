@@ -1,71 +1,66 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] discourse: 2.7.0 -> 2.7.4
-Date: Thu, 01 Jul 2021 06:22:06 +0000
-Message-ID: <128850.patch.4eec52ae4ec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] solanum: remove obsolete BANDB settings/patches
+Date: Thu, 01 Jul 2021 06:22:07 +0000
+Message-ID: <128850.patch.0a8684caddcc@nixpkgs.nixlore.dev>
 In-Reply-To: <128850@nixpkgs.nixlore.dev>
 References: <128850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/4eec52ae4ec574dda63a7bf981d9fa608bebc14e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850/commits/0a8684caddccb10f7f8e1470d8d7b5b952c837d7
 X-GitHub-Login: heisenberg33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f7fb0d20a624c4d7fa12ba8a6e6d551655106a29)
+(cherry picked from commit 8eb5701aaf0eb7ad842a67f09e2f80826ac1ce80)
 ---
- pkgs/servers/web-apps/discourse/default.nix          | 4 ++--
- pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock | 2 +-
- pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix   | 4 ++--
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/networking/solanum.nix |  3 ---
+ pkgs/servers/irc/solanum/bandb.patch          | 12 ------------
+ pkgs/servers/irc/solanum/default.nix          |  1 -
+ 3 files changed, 16 deletions(-)
+ delete mode 100644 pkgs/servers/irc/solanum/bandb.patch
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index 12ae858ea3a4..5e7c4d5368a4 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -6,13 +6,13 @@
- }:
+diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
+index 989621b204ce..b6496fb8b35a 100644
+--- a/nixos/modules/services/networking/solanum.nix
++++ b/nixos/modules/services/networking/solanum.nix
+@@ -82,9 +82,6 @@ in
+         description = "Solanum IRC daemon";
+         after = [ "network.target" ];
+         wantedBy = [ "multi-user.target" ];
+-        environment = {
+-          BANDB_DBPATH = "/var/lib/solanum/ban.db";
+-        };
+         serviceConfig = {
+           ExecStart   = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile ${configFile} -pidfile /run/solanum/ircd.pid";
+           DynamicUser = true;
+diff --git a/pkgs/servers/irc/solanum/bandb.patch b/pkgs/servers/irc/solanum/bandb.patch
+deleted file mode 100644
+index 7d204398b991..000000000000
+--- a/pkgs/servers/irc/solanum/bandb.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/ircd/bandbi.c b/ircd/bandbi.c
+-index 29a3bfa2..16a40f17 100644
+---- a/ircd/bandbi.c
+-+++ b/ircd/bandbi.c
+-@@ -83,7 +83,6 @@ start_bandb(void)
+- 	const char *suffix = "";
+- #endif
+- 
+--	rb_setenv("BANDB_DBPATH", ircd_paths[IRCD_PATH_BANDB], 1);
+- 	if(bandb_path == NULL)
+- 	{
+- 		snprintf(fullpath, sizeof(fullpath), "%s%cbandb%s", ircd_paths[IRCD_PATH_LIBEXEC], RB_PATH_SEPARATOR, suffix);
+diff --git a/pkgs/servers/irc/solanum/default.nix b/pkgs/servers/irc/solanum/default.nix
+index 2fa85072854a..b6678271c31f 100644
+--- a/pkgs/servers/irc/solanum/default.nix
++++ b/pkgs/servers/irc/solanum/default.nix
+@@ -23,7 +23,6 @@ stdenv.mkDerivation rec {
  
- let
--  version = "2.7.0";
-+  version = "2.7.4";
+   patches = [
+     ./dont-create-logdir.patch
+-    ./bandb.patch # https://github.com/solanum-ircd/solanum/issues/156
+   ];
  
-   src = fetchFromGitHub {
-     owner = "discourse";
-     repo = "discourse";
-     rev = "v${version}";
--    sha256 = "sha256-w26pwGDL2j7qbporUzZATgw7E//E6xwahCbXv35QNnc=";
-+    sha256 = "sha256-3cvrdWBXRM5F8qFEqbe8ru1U0wBqCkRxK7GAV0beJNk=";
-   };
- 
-   runtimeDeps = [
-diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
-index d3f999d34f47..af968cdf3313 100644
---- a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
-+++ b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
-@@ -232,7 +232,7 @@ GEM
-     multipart-post (2.1.1)
-     mustache (1.1.1)
-     nio4r (2.5.7)
--    nokogiri (1.11.3)
-+    nokogiri (1.11.5)
-       mini_portile2 (~> 2.5.0)
-       racc (~> 1.4)
-     nokogumbo (2.0.5)
-diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix b/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
-index 4b3ce8ce2192..974df1ed4eae 100644
---- a/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
-+++ b/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
-@@ -1284,10 +1284,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "19d78mdg2lbz9jb4ph6nk783c9jbsdm8rnllwhga6pd53xffp6x0";
-+      sha256 = "1i80ny61maqzqr1fq5wgpkijmh5j8abisrmhn16kv7mzmxqg5w0m";
-       type = "gem";
-     };
--    version = "1.11.3";
-+    version = "1.11.5";
-   };
-   nokogumbo = {
-     dependencies = ["nokogiri"];
+   postPatch = ''
