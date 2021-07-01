@@ -1,31 +1,36 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] php: drop left-over 7.3 check
-Date: Thu, 01 Jul 2021 12:14:04 +0000
-Message-ID: <128881.patch.1e6a414cad30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] php80: 8.0.7 -> 8.0.8
+Date: Thu, 01 Jul 2021 12:14:05 +0000
+Message-ID: <128881.patch.d0c10fc34c57@nixpkgs.nixlore.dev>
 In-Reply-To: <128881@nixpkgs.nixlore.dev>
 References: <128881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128881/commits/1e6a414cad304c410fc983f6a2d47945cc06fdba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128881/commits/d0c10fc34c575c83bc6716a42afe6044fc3730ea
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes CVE-2021-21705 and CVE-2021-21704
+also various other bugs, see https://www.php.net/ChangeLog-8.php#8.0.8
+for a complete changelog
 ---
- pkgs/development/interpreters/php/generic.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/interpreters/php/8.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index f181db108a45..dbe01acb6dfd 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -195,8 +195,6 @@ let
+diff --git a/pkgs/development/interpreters/php/8.0.nix b/pkgs/development/interpreters/php/8.0.nix
+index 294f100dedd3..82d78d95314e 100644
+--- a/pkgs/development/interpreters/php/8.0.nix
++++ b/pkgs/development/interpreters/php/8.0.nix
+@@ -2,8 +2,8 @@
  
-         # PCRE
-         ++ lib.optionals (lib.versionAtLeast version "7.4") [ "--with-external-pcre=${pcre2.dev}" ]
--        ++ lib.optionals (lib.versions.majorMinor version == "7.3") [ "--with-pcre-regex=${pcre2.dev}" ]
--        ++ lib.optionals (lib.versionOlder version "7.3") [ "--with-pcre-regex=${pcre2.dev}" ]
-         ++ [ "PCRE_LIBDIR=${pcre2}" ]
+ let
+   base = callPackage ./generic.nix (_args // {
+-    version = "8.0.7";
+-    sha256 = "0yazcc9x66xg1gmi3rpgk891g6s3mm7aywcadqfqnx1mdz4z5ckj";
++    version = "8.0.8";
++    sha256 = "0vyi9hhy7yl4l589dniwb3gq29sp3giq7ni4nca3x54q3bbpgg8l";
+   });
  
- 
+ in
