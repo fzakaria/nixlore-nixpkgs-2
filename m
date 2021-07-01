@@ -1,97 +1,27 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flashrom: Install udev-rules file
-Date: Thu, 01 Jul 2021 00:55:26 +0000
-Message-ID: <128836.patch.c636384e36b4@nixpkgs.nixlore.dev>
-In-Reply-To: <128836@nixpkgs.nixlore.dev>
-References: <128836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materialize: 0.8.0 -> 0.8.1
+Date: Thu, 01 Jul 2021 01:01:23 +0000
+Message-ID: <128638.rc661902406@nixpkgs.nixlore.dev>
+In-Reply-To: <128638.rc660989030@nixpkgs.nixlore.dev>
+References: <128638@nixpkgs.nixlore.dev> <128638.rc660989030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128836/commits/c636384e36b4d6aef6db95120f939141136ae308
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128638#discussion_r661902406
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the udev-rules file from flashrom source to the out directory. The
-file contains rules for programmers used by flashrom. Members of the
-`flashrom` system group are allowed to access these devices.
+> diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
+> @@ -40,17 +40,17 @@ let
+> [...]
+>      repo = pname;
+>      inherit rev;
+> -    hash = "sha256:09q1bfgsp6j8l8wv2abgibndwfkg2w3nm4dif4qgdkd52fdg0kc5";
+> +    hash = "sha256:1lrv0q191rhdqk316557qk2a6b00vrf07j1g63ri6mp8ad1g8gk3";
+>    };
+>  
+> -  cargoSha256 = "sha256:0y2r4980dyajf2ql9vb2jxcsn0a2q0gd3f8v932fgjqw13ysmi0s";
+> +  cargoSha256 = "sha256:0fx7m1ci4zak7sm71kdiaj2l29rlqax15hd424i9yn4aj1bd358b";
 
-Also, add a module for installing flashrom and adding flashrom to udev
-packages. The module can be used by setting `programs.flashrom.enable`
-to `true`.
-
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
-(cherry picked from commit b7a2309786b75989fb31816439f7e52a31cc64b3)
----
- nixos/modules/module-list.nix        |  1 +
- nixos/modules/programs/flashrom.nix  | 26 ++++++++++++++++++++++++++
- pkgs/tools/misc/flashrom/default.nix |  6 ++++++
- 3 files changed, 33 insertions(+)
- create mode 100644 nixos/modules/programs/flashrom.nix
-
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 326428b95c3d..c2e127db3bf7 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -136,6 +136,7 @@
-   ./programs/file-roller.nix
-   ./programs/firejail.nix
-   ./programs/fish.nix
-+  ./programs/flashrom.nix
-   ./programs/flexoptix-app.nix
-   ./programs/freetds.nix
-   ./programs/fuse.nix
-diff --git a/nixos/modules/programs/flashrom.nix b/nixos/modules/programs/flashrom.nix
-new file mode 100644
-index 000000000000..f026c2e31cda
---- /dev/null
-+++ b/nixos/modules/programs/flashrom.nix
-@@ -0,0 +1,26 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.programs.flashrom;
-+in
-+{
-+  options.programs.flashrom = {
-+    enable = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Installs flashrom and configures udev rules for programmers
-+        used by flashrom. Grants access to users in the "flashrom"
-+        group.
-+      '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    services.udev.packages = [ pkgs.flashrom ];
-+    environment.systemPackages = [ pkgs.flashrom ];
-+    users.groups.flashrom = { };
-+  };
-+}
-diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
-index 66a8b213403c..07a2d02b0b2a 100644
---- a/pkgs/tools/misc/flashrom/default.nix
-+++ b/pkgs/tools/misc/flashrom/default.nix
-@@ -19,11 +19,17 @@ stdenv.mkDerivation rec {
-     sha256 = "0ax4kqnh7kd3z120ypgp73qy1knz47l6qxsqzrfkd97mh5cdky71";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace util/z60_flashrom.rules \
-+      --replace "plugdev" "flashrom"
-+  '';
-+
-   # Meson build doesn't build and install manpage. Only Makefile can.
-   # Build manpage from source directory. Here we're inside the ./build subdirectory
-   postInstall = ''
-     make flashrom.8 -C ..
-     installManPage ../flashrom.8
-+    install -Dm644 ../util/z60_flashrom.rules $out/etc/udev/rules.d/flashrom.rules
-   '';
- 
-   mesonFlags = lib.optionals stdenv.isAarch64 [ "-Dpciutils=false" ];
+``sha256:`` shouldn't be used. Either use ``hash = sha256-...`` or ``sha256 = ..``.
