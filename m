@@ -1,35 +1,35 @@
-From: "nitsky" <nitsky@users.noreply.github.com>
+From: "David Yamnitsky" <david@yamnitsky.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mold: init at 0.9.2
-Date: Thu, 01 Jul 2021 14:27:19 +0000
-Message-ID: <128889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add nitsky
+Date: Thu, 01 Jul 2021 14:27:20 +0000
+Message-ID: <128889.patch.3704c86d1509@nixpkgs.nixlore.dev>
+In-Reply-To: <128889@nixpkgs.nixlore.dev>
+References: <128889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889/commits/3704c86d15099ae431ac6e1c5e4c4d84b3fac543
 X-GitHub-Login: nitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [mold](https://github.com/rui314/mold), a fast linker for x86_64 linux. Fixes #128706.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128889
-base-commit: 6fb85f6a03626f946076050d918e4b47eb668c58
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ef102e3a7a3d..974f44f0fabe 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7608,6 +7608,12 @@
+       fingerprint = "B956 C6A4 22AF 86A0 8F77  A8CA DE3B ADFE CD31 A89D";
+     }];
+   };
++  nitsky = {
++    name = "nitsky";
++    email = "492793+nitsky@users.noreply.github.com";
++    github = "nitsky";
++    githubId = 492793;
++  };
+   nkpvk = {
+     email = "niko.pavlinek@gmail.com";
+     github = "nkpvk";
