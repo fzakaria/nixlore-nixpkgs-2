@@ -1,29 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "heisenberg33" <heisenberg33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.packages.laravel-installer: init at 4.2.7
-Date: Thu, 01 Jul 2021 06:16:36 +0000
-Message-ID: <128796.c871954639@nixpkgs.nixlore.dev>
-In-Reply-To: <128796@nixpkgs.nixlore.dev>
-References: <128796@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Add tappingDrag option to libinput touchpad
+Date: Thu, 01 Jul 2021 06:21:15 +0000
+Message-ID: <128850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128796#issuecomment-871954639
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128850
+X-GitHub-Login: heisenberg33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128796` at 736f2b68 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+extremely sus that there'd be one and not the other tbvqh fam, very basic and common libinput option (smdh)
 
-  2 packages built successfully:
-
-- php74Packages.laravel
-- php80Packages.laravel
-
---------
-
-Result of `nixpkgs-review pr 128796` at 736f2b68 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- php74Packages.laravel
-- php80Packages.laravel
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128850
+base-commit: f75e2a648c76976c8b2d5e9e147a1eaa0a84f3d8
