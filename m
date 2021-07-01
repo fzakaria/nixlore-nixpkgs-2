@@ -1,41 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetty: 9.4.39.v20210325 -> 9.4.41.v20210516
-Date: Thu, 01 Jul 2021 04:49:22 +0000
-Message-ID: <128846.patch.205ee4a477f1@nixpkgs.nixlore.dev>
-In-Reply-To: <128846@nixpkgs.nixlore.dev>
-References: <128846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tut: 0.0.17 -> 0.0.20
+Date: Thu, 01 Jul 2021 04:53:45 +0000
+Message-ID: <128847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128846/commits/205ee4a477f152c42e095afccea78dca77004eee
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128847
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport jetty-9.4.41.v20210516 to nixos-20.09
-to address CVE-2021-28169.
+###### Motivation for this change
 
-Closes #128380
+There have been a few new realeases: https://github.com/RasmusLindroth/tut/releases/tag/0.0.20
 
-(cherry picked from commit 8bfc237eb3bf79b42def350c5cf8b7c673deda79)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+**NOTE:** Running `tut --version` outputs `tut version 0.0.19`, but I double-checked and this is version 0.0.20
+
 ---
- pkgs/servers/http/jetty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
-index 3420e739012e..3d839cb18c41 100644
---- a/pkgs/servers/http/jetty/default.nix
-+++ b/pkgs/servers/http/jetty/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jetty";
--  version = "9.4.36.v20210114";
-+  version = "9.4.41.v20210516";
-   src = fetchurl {
-     url = "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-distribution/${version}/jetty-distribution-${version}.tar.gz";
--    sha256 = "1bsqxzjcdgdg2qdgc64pvrimkn9j2di2s3prlgdpbwi566744q54";
-+    sha256 = "sha256-hFQC1UiqZbbvyMf1FC3eqvVga3QdPWh0fbotatkVHBI=";
-   };
- 
-   dontBuild = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/128847
+base-commit: c7e7f90108ff7bb7924e6f70136dd72c0f916954
