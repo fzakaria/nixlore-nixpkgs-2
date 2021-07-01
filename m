@@ -1,35 +1,61 @@
-From: "alexbakker" <alexbakker@users.noreply.github.com>
+From: "Alexander Bakker" <ab@alexbakker.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] otpclient: init at 2.4.4
-Date: Thu, 01 Jul 2021 19:48:21 +0000
-Message-ID: <128915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libbaseencode: init at 1.0.11
+Date: Thu, 01 Jul 2021 19:48:22 +0000
+Message-ID: <128915.patch.94112a5c0db8@nixpkgs.nixlore.dev>
+In-Reply-To: <128915@nixpkgs.nixlore.dev>
+References: <128915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128915/commits/94112a5c0db8d8aff28def20b41081312d9688cb
 X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New package for OTPClient, and two other new packages for libraries that it depends on.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128915
-base-commit: 296627fab36bee30ff6483b9785c7301b5fe5596
+ .../libraries/libbaseencode/default.nix       | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/libraries/libbaseencode/default.nix
+
+diff --git a/pkgs/development/libraries/libbaseencode/default.nix b/pkgs/development/libraries/libbaseencode/default.nix
+new file mode 100644
+index 000000000000..c40f9bafb476
+--- /dev/null
++++ b/pkgs/development/libraries/libbaseencode/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, lib, fetchFromGitHub, cmake }:
++
++stdenv.mkDerivation rec {
++  pname = "libbaseencode";
++  version = "1.0.11";
++
++  src = fetchFromGitHub {
++    owner = "paolostivanin";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1f52yh052z8k90d1ag6nk01p1gf4i1zxp1daw8mashs8avqr2m7g";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    description = "Library written in C for encoding and decoding data using base32 or base64 (RFC-4648)";
++    homepage = "https://github.com/paolostivanin/libbaseencode";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ alexbakker ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3425dfa9ddf0..cd2cf5823ccb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16036,6 +16036,8 @@ in
+     inherit (ocaml-ng.ocamlPackages) bap ocaml findlib ctypes;
+   };
+ 
++  libbaseencode = callPackage ../development/libraries/libbaseencode { };
++
+   libbass = (callPackage ../development/libraries/audio/libbass { }).bass;
+   libbass_fx = (callPackage ../development/libraries/audio/libbass { }).bass_fx;
+ 
