@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/xidlehook: new service
-Date: Wed, 30 Jun 2021 16:44:32 +0000
-Message-ID: <103857.r696397252@nixpkgs.nixlore.dev>
-In-Reply-To: <103857@nixpkgs.nixlore.dev>
-References: <103857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python3: Fix clang / llvm build with optimizations
+Date: Thu, 01 Jul 2021 02:23:51 +0000
+Message-ID: <103715.c871861657@nixpkgs.nixlore.dev>
+In-Reply-To: <103715@nixpkgs.nixlore.dev>
+References: <103715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103857#pullrequestreview-696397252
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103715#issuecomment-871861657
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
