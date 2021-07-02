@@ -1,37 +1,77 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] pgadmin4: init at 5.4
-Date: Fri, 02 Jul 2021 12:24:51 +0000
-Message-ID: <128986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] flask-gravatar: init at 0.5.0
+Date: Fri, 02 Jul 2021 12:24:52 +0000
+Message-ID: <128986.patch.b09d6bc10981@nixpkgs.nixlore.dev>
+In-Reply-To: <128986@nixpkgs.nixlore.dev>
+References: <128986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128986/commits/b09d6bc10981d33e18969187f6f5f6c751fdbe23
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-An attempt to package pgadmin4
-
-NOTE: Currently does not work, but it's pretty close
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128986
-base-commit: 357d2c8f6087685fe35cb1889a005a4dd4cce7b8
+ .../python-modules/flask-gravatar/default.nix | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-gravatar/default.nix
+
+diff --git a/pkgs/development/python-modules/flask-gravatar/default.nix b/pkgs/development/python-modules/flask-gravatar/default.nix
+new file mode 100644
+index 000000000000..8b981d8816b3
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-gravatar/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonAtLeast
++, flask
++, pytest-runner
++}:
++
++buildPythonPackage rec {
++  pname = "Flask-Gravatar";
++  version = "0.5.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "YGZfMcLGEokdto/4Aek+06CIHGyOw0arxk0qmSP1YuE=";
++  };
++
++  # depends on pytest-pep8 which is abandoned, not going to bother
++  doCheck = false;
++
++  preBuild = ''
++    sed "s|tests_require=tests_require,||g" -i setup.py
++    sed "s|extras_require=extras_require,||g" -i setup.py
++    sed "s|setup_requires=setup_requires,||g" -i setup.py
++  '';
++
++  propagatedBuildInputs = [
++    flask
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/zzzsochi/Flask-Gravatar";
++    description = "Small and simple integration of gravatar into flask";
++    license = licenses.bsd3;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ mkg20001 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ec1b8aaad6f7..81fd872e773b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2577,6 +2577,8 @@ in {
+ 
+   flask_elastic = callPackage ../development/python-modules/flask-elastic { };
+ 
++  flask-gravatar = callPackage ../development/python-modules/flask-gravatar { };
++
+   flask-httpauth = callPackage ../development/python-modules/flask-httpauth { };
+ 
+   flask-jwt-extended = callPackage ../development/python-modules/flask-jwt-extended { };
