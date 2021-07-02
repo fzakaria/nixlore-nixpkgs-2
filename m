@@ -1,62 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dugong: 3.7.5 -> 3.8.1
-Date: Fri, 02 Jul 2021 20:44:43 +0000
-Message-ID: <129036.patch.a227fe027d7b@nixpkgs.nixlore.dev>
-In-Reply-To: <129036@nixpkgs.nixlore.dev>
-References: <129036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs*: bump
+Date: Fri, 02 Jul 2021 20:49:42 +0000
+Message-ID: <129026.c873249795@nixpkgs.nixlore.dev>
+In-Reply-To: <129026@nixpkgs.nixlore.dev>
+References: <129026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129036/commits/a227fe027d7b752b769d053a221737062d44097d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129026#issuecomment-873249795
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dugong/default.nix         | 32 +++++++++++++++----
- 1 file changed, 25 insertions(+), 7 deletions(-)
+```
+https://github.com/NixOS/nixpkgs/pull/129026
 
-diff --git a/pkgs/development/python-modules/dugong/default.nix b/pkgs/development/python-modules/dugong/default.nix
-index 09a0f25e18fd..5130ea3b0043 100644
---- a/pkgs/development/python-modules/dugong/default.nix
-+++ b/pkgs/development/python-modules/dugong/default.nix
-@@ -1,14 +1,32 @@
--{ buildPythonPackage, fetchPypi, pythonOlder }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, pytestCheckHook
-+}:
- 
- buildPythonPackage rec {
-   pname = "dugong";
--  version = "3.7.5";
-+  version = "3.8.1";
-+  disabled = pythonOlder "3.3";
- 
--  disabled = pythonOlder "3.3"; # Library does not support versions older than 3.3
-+  src = fetchFromGitHub {
-+    owner = "python-dugong";
-+    repo = "python-dugong";
-+    rev = "release-${version}";
-+    sha256 = "1063c1779idc5nrjzfv5w1xqvyy3crapb2a2xll9y6xphxclnkjc";
-+  };
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "dugong" ];
- 
--  src = fetchPypi {
--    inherit pname version;
--    extension = "tar.bz2";
--    sha256 = "10vjdp21m0gzm096lgl84z184s5l9iz69ppj6acgsc125037dl6h";
-+  meta = with lib; {
-+    description = "HTTP 1.1 client designed for REST-ful APIs";
-+    homepage = "https://github.com/python-dugong/python-dugong/";
-+    license = with licenses; [ psfl asl20 ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+5 packages marked as broken and skipped:
+bareos linuxPackages-libre.zfs linuxPackages-libre.zfsUnstable linuxPackages_latest-libre.zfs linuxPackages_latest-libre.zfsUnstable
+
+6 packages failed to build:
+ceph ceph-client ceph-csi libceph qemu_full samba4Full
+
+51 packages built:
+collectd collectd-data diffoscope docker-machine-kvm docker-machine-kvm2 easysnap gnome.gnome-boxes libguestfs libguestfs-with-appliance libvirt libvirt-glib libvmi linuxPackages.zfs linuxPackages_4_14.zfs linuxPackages_4_19.zfs linuxPackages_4_4.zfs linuxPackages_4_9.zfs linuxPackages_5_12.zfs linuxPackages_5_13.zfs linuxPackages_5_4.zfs linuxPackages_hardened.zfs linuxPackages_latest_hardened.zfs linuxPackages_lqx.zfs linuxPackages_testing_bcachefs.zfs linuxPackages_xanmod.zfs linuxPackages_zen.zfs minikube minishift nixopsUnstable ocamlPackages.ocaml_libvirt partition-manager perl530Packages.SysVirt perl532Packages.SysVirt python38Packages.guestfs python38Packages.libvirt python39Packages.guestfs python39Packages.libvirt rubyPackages.ruby-libvirt rubyPackages_2_6.ruby-libvirt rubyPackages_3_0.ruby-libvirt sanoid terraform-full terraform-provider-libvirt vagrant virtmanager virtmanager-qt virt-top virtviewer virtlyst zfs zfstools
+```
