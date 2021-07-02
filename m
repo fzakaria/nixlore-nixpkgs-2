@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacman: 5.2.2 -> 6.0.0
-Date: Fri, 02 Jul 2021 16:59:55 +0000
-Message-ID: <128939.c873135379@nixpkgs.nixlore.dev>
-In-Reply-To: <128939@nixpkgs.nixlore.dev>
-References: <128939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yandex-browser: init at 21.5.3.753-1
+Date: Fri, 02 Jul 2021 16:59:56 +0000
+Message-ID: <128940.c873135383@nixpkgs.nixlore.dev>
+In-Reply-To: <128940@nixpkgs.nixlore.dev>
+References: <128940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128939#issuecomment-873135379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128940#issuecomment-873135383
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
