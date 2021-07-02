@@ -1,40 +1,27 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibc: use `--enable-static-pie` only on supported platforms
-Date: Fri, 02 Jul 2021 15:11:47 +0000
-Message-ID: <129004.patch.33f09f471349@nixpkgs.nixlore.dev>
-In-Reply-To: <129004@nixpkgs.nixlore.dev>
-References: <129004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.parsedatetime: skip impure tests
+Date: Fri, 02 Jul 2021 15:12:48 +0000
+Message-ID: <128781.rc663084362@nixpkgs.nixlore.dev>
+In-Reply-To: <128781.patch.862b82a6a696@nixpkgs.nixlore.dev>
+References: <128781@nixpkgs.nixlore.dev> <128781.patch.862b82a6a696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129004/commits/33f09f4713490d075f043dfe6eb9f66464e29555
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128781#discussion_r663084362
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glibc fails to build for armv7l without this change.
----
- pkgs/development/libraries/glibc/common.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/parsedatetime/default.nix b/pkgs/development/python-modules/parsedatetime/default.nix
+> @@ -17,13 +16,22 @@ buildPythonPackage rec {
+>      sha256 = "4cb368fbb18a0b7231f4d76119165451c8d2e35951455dfee97c62a87b04d455";
+>    };
+>  
+> -  buildInputs = [ pytest pytestrunner ];
+> +  checkInputs = [ pytestCheckHook ];
+> +  pytestFlagsArray = [ "tests/" ];
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 93f8f7a8641d..7725a3e4bf2e 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -153,10 +153,15 @@ stdenv.mkDerivation ({
-       "--enable-add-ons"
-       "--sysconfdir=/etc"
-       "--enable-stackguard-randomization"
--      "--enable-static-pie"
-       "--enable-bind-now"
-       (lib.withFeatureAs withLinuxHeaders "headers" "${linuxHeaders}/include")
-       (lib.enableFeature profilingLibraries "profile")
-+    ] ++ lib.optionals (stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isAarch64) [
-+      # This feature is currently supported on
-+      # i386, x86_64 and x32 with binutils 2.29 or later,
-+      # and on aarch64 with binutils 2.30 or later.
-+      # https://sourceware.org/glibc/wiki/PortStatus
-+      "--enable-static-pie"
-     ] ++ lib.optionals withLinuxHeaders [
-       "--enable-kernel=3.2.0" # can't get below with glibc >= 2.26
-     ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+```suggestion
+
+  pytestFlagsArray = [ "tests/Test*.py" ];
+```
