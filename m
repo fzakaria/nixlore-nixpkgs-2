@@ -1,41 +1,49 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "opencolorio: combine `dev` and `out` outputs of expat when building"
-Date: Fri, 02 Jul 2021 14:09:15 +0000
-Message-ID: <128997.patch.74af05601cdb@nixpkgs.nixlore.dev>
-In-Reply-To: <128997@nixpkgs.nixlore.dev>
-References: <128997@nixpkgs.nixlore.dev>
+Subject: gitlint: Broken Package
+Date: Fri, 02 Jul 2021 14:21:20 +0000
+Message-ID: <128998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128997/commits/74af05601cdb974899f292f07d2c2f83e25fc062
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128998
+X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 7d82e18159f0e3d3655cda8f2c162a0d33d6c0fb.
----
- pkgs/development/libraries/opencolorio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+Gitlint fails to build due to a dependency on click v7.1.2
 
-diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
-index b93e517def66..522c8cfa4a13 100644
---- a/pkgs/development/libraries/opencolorio/default.nix
-+++ b/pkgs/development/libraries/opencolorio/default.nix
-@@ -1,5 +1,5 @@
- {
--  stdenv, lib, fetchFromGitHub, symlinkJoin,
-+  stdenv, lib, fetchFromGitHub,
-   cmake, expat, libyamlcpp, ilmbase, pystring, # Base dependencies
- 
-   glew, freeglut, # Only required on Linux
-@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
-     sha256 = "194j9jp5c8ws0fryiz936wyinphnpzwpqnzvw9ryx6rbiwrba487";
-   };
- 
--  nativeBuildInputs = [ cmake (symlinkJoin { name = "expat"; paths = [ expat.out expat.dev ]; }) ];
--  buildInputs = [ expat.out libyamlcpp ilmbase pystring ]
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ expat libyamlcpp ilmbase pystring ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ glew freeglut ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ Carbon GLUT Cocoa ]
-     ++ lib.optionals pythonBindings [ python3Packages.python python3Packages.pybind11 ]
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -p gitlint`
+
+**Expected behavior**
+Successful build of gitlint
+
+**Screenshots**
+![image](https://user-images.githubusercontent.com/17628961/124287911-8f9f0f80-db1e-11eb-86b7-e145011eca58.png)
+
+**Additional context**
+Looks like click got separated into two packages, one where it updated to 8.0.1 and is present in `python3Packages` and one where it was kept back for `python2Packages`.
+
+**Notify maintainers**
+@ethancedwards8 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.16.3-microsoft-standard-WSL2, Ubuntu, 20.04.2 LTS (Focal Fossa)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
+ - channels(david): `"home-manager, nixpkgs-21.11pre299378.db6e089456c"`
+ - nixpkgs: `/home/david/.nix-defexpr/channels/nixpkgs`
+ - 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: gitlint
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128998
