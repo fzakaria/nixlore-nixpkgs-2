@@ -1,43 +1,96 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/doc: convert "Chapter 56. Troubleshooting" to CommonMark
-Date: Fri, 02 Jul 2021 02:53:32 +0000
-Message-ID: <128935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos: nixos/doc/manual/administration/maintenance-mode.xml to CommonMark
+Date: Fri, 02 Jul 2021 02:53:33 +0000
+Message-ID: <128935.patch.b5215f3f73a7@nixpkgs.nixlore.dev>
+In-Reply-To: <128935@nixpkgs.nixlore.dev>
+References: <128935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128935/commits/b5215f3f73a7b4f6780c7215dade87513322cd5a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- [Related GitHub project](https://github.com/NixOS/nixpkgs/projects/37)
-- [Related Discourse post](https://discourse.nixos.org/t/happy-docsgiving/10214/28)
-
-###### Things done
-
-Do conversion of four files from DocBook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
-
-- `nixos/doc/manual/administration/maintenance-mode.xml`
-- `nixos/doc/manual/administration/network-problems.xml`
-- `nixos/doc/manual/administration/rollback.xml`
-- `nixos/doc/manual/administration/store-corruption.xml`
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128935
-base-commit: d8079260a3028ae3221d7a5467443ee3a9edd2b8
+ .../administration/maintenance-mode.section.md   | 11 +++++++++++
+ .../manual/administration/maintenance-mode.xml   | 16 ----------------
+ .../manual/administration/troubleshooting.xml    |  2 +-
+ .../administration/maintenance-mode.section.xml  | 14 ++++++++++++++
+ 4 files changed, 26 insertions(+), 17 deletions(-)
+ create mode 100644 nixos/doc/manual/administration/maintenance-mode.section.md
+ delete mode 100644 nixos/doc/manual/administration/maintenance-mode.xml
+ create mode 100644 nixos/doc/manual/from_md/administration/maintenance-mode.section.xml
+
+diff --git a/nixos/doc/manual/administration/maintenance-mode.section.md b/nixos/doc/manual/administration/maintenance-mode.section.md
+new file mode 100644
+index 000000000000..0aec013c0a9b
+--- /dev/null
++++ b/nixos/doc/manual/administration/maintenance-mode.section.md
+@@ -0,0 +1,11 @@
++# Maintenance Mode {#sec-maintenance-mode}
++
++You can enter rescue mode by running:
++
++```ShellSession
++# systemctl rescue
++```
++
++This will eventually give you a single-user root shell. Systemd will
++stop (almost) all system services. To get out of maintenance mode, just
++exit from the rescue shell.
+diff --git a/nixos/doc/manual/administration/maintenance-mode.xml b/nixos/doc/manual/administration/maintenance-mode.xml
+deleted file mode 100644
+index 74abfdd7c663..000000000000
+--- a/nixos/doc/manual/administration/maintenance-mode.xml
++++ /dev/null
+@@ -1,16 +0,0 @@
+-<section xmlns="http://docbook.org/ns/docbook"
+-        xmlns:xlink="http://www.w3.org/1999/xlink"
+-        xmlns:xi="http://www.w3.org/2001/XInclude"
+-        version="5.0"
+-        xml:id="sec-maintenance-mode">
+- <title>Maintenance Mode</title>
+-
+- <para>
+-  You can enter rescue mode by running:
+-<screen>
+-<prompt># </prompt>systemctl rescue</screen>
+-  This will eventually give you a single-user root shell. Systemd will stop
+-  (almost) all system services. To get out of maintenance mode, just exit from
+-  the rescue shell.
+- </para>
+-</section>
+diff --git a/nixos/doc/manual/administration/troubleshooting.xml b/nixos/doc/manual/administration/troubleshooting.xml
+index b055acadacf3..a7d731922213 100644
+--- a/nixos/doc/manual/administration/troubleshooting.xml
++++ b/nixos/doc/manual/administration/troubleshooting.xml
+@@ -9,7 +9,7 @@
+   you manage your NixOS system.
+  </para>
+  <xi:include href="../from_md/administration/boot-problems.section.xml" />
+- <xi:include href="maintenance-mode.xml" />
++ <xi:include href="../from_md/administration/maintenance-mode.section.xml" />
+  <xi:include href="rollback.xml" />
+  <xi:include href="store-corruption.xml" />
+  <xi:include href="network-problems.xml" />
+diff --git a/nixos/doc/manual/from_md/administration/maintenance-mode.section.xml b/nixos/doc/manual/from_md/administration/maintenance-mode.section.xml
+new file mode 100644
+index 000000000000..c86b1911c117
+--- /dev/null
++++ b/nixos/doc/manual/from_md/administration/maintenance-mode.section.xml
+@@ -0,0 +1,14 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-maintenance-mode">
++  <title>Maintenance Mode</title>
++  <para>
++    You can enter rescue mode by running:
++  </para>
++  <programlisting>
++# systemctl rescue
++</programlisting>
++  <para>
++    This will eventually give you a single-user root shell. Systemd will
++    stop (almost) all system services. To get out of maintenance mode,
++    just exit from the rescue shell.
++  </para>
++</section>
