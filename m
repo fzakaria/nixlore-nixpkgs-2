@@ -1,34 +1,38 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beats: 1.0 -> 1.1
-Date: Fri, 02 Jul 2021 22:17:10 +0000
-Message-ID: <129043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beats: 1.0 -> 1.1
+Date: Fri, 02 Jul 2021 22:17:11 +0000
+Message-ID: <129043.patch.3a234945ff5a@nixpkgs.nixlore.dev>
+In-Reply-To: <129043@nixpkgs.nixlore.dev>
+References: <129043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129043/commits/3a234945ff5a0a30567aa7221bcab429edd742d5
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129043
-base-commit: e23072af788bc0cde5004f6232b898f12d26df95
+ pkgs/tools/misc/beats/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/beats/default.nix b/pkgs/tools/misc/beats/default.nix
+index 1e6f155f3506..3e471c76fdfe 100644
+--- a/pkgs/tools/misc/beats/default.nix
++++ b/pkgs/tools/misc/beats/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "beats";
+-  version = "1.0";
++  version = "1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "j0hax";
+     repo = "beats";
+     rev = "v${version}";
+-    sha256 = "0qs5cmbncqhs11m4whqmrh2gvv3p3b37qz57xh78x2ma8jbhskqz";
++    sha256 = "1rdvsqrjpily74y8vwch711401585xckb4p41cfwrmj6vf44jhif";
+   };
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
