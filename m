@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-ls: 0.18.1 -> 0.18.2
-Date: Fri, 02 Jul 2021 17:02:28 +0000
-Message-ID: <128951.c873136836@nixpkgs.nixlore.dev>
-In-Reply-To: <128951@nixpkgs.nixlore.dev>
-References: <128951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-gc: remove unnecessary text derivation
+Date: Fri, 02 Jul 2021 17:02:29 +0000
+Message-ID: <128950.c873136840@nixpkgs.nixlore.dev>
+In-Reply-To: <128950@nixpkgs.nixlore.dev>
+References: <128950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128951#issuecomment-873136836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128950#issuecomment-873136840
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
