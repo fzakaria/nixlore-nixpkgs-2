@@ -1,66 +1,26 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] icecat-bin: fix default.nix
-Date: Fri, 02 Jul 2021 08:14:46 +0000
-Message-ID: <128961.patch.d569ee3a08f7@nixpkgs.nixlore.dev>
-In-Reply-To: <128961@nixpkgs.nixlore.dev>
-References: <128961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencolorio: combine `dev` and `out` outputs of expat when building
+Date: Fri, 02 Jul 2021 08:19:32 +0000
+Message-ID: <128808.r697942374@nixpkgs.nixlore.dev>
+In-Reply-To: <128808@nixpkgs.nixlore.dev>
+References: <128808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128961/commits/d569ee3a08f771ba776f36ff779b3d8169685a79
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128808#pullrequestreview-697942374
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/icecat-bin/default.nix  | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/networking/browsers/icecat-bin/default.nix b/pkgs/applications/networking/browsers/icecat-bin/default.nix
-index de5a852d186e..6f5da5b92a64 100644
---- a/pkgs/applications/networking/browsers/icecat-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/icecat-bin/default.nix
-@@ -1,6 +1,6 @@
- { stdenv
- , lib
--, fetchurl
-+, fetchzip
- , autoPatchelfHook
- , wrapGAppsHook
- , gnome2
-@@ -45,18 +45,13 @@
- , at-spi2-core
- }:
- 
--let
--  mirror = "https://mirror.tochlab.net/pub/gnu/gnuzilla";
--  name = "icecat";
--in
--
- stdenv.mkDerivation rec {
-   pname = "icecat-bin";
-   version = "60.7.0";
- 
--  src = fetchurl {
--    url = "${mirror}/${version}/${name}-${version}.en-US.gnulinux-x86_64.tar.bz2";
--    sha256 = "sha256-Tw3/565dmKY71EsrDb05+T1gBWORIU6FZYkqsa3jaoU=";
-+  src = fetchzip {
-+    url = "https://mirror.tochlab.net/pub/gnu/gnuzilla/${version}/icecat-${version}.en-US.gnulinux-x86_64.tar.bz2";
-+    sha256 = "sha256-bEapbQIcZXQ0Tip/X1Q0guowpr3wNDYsFbHGmTbc5mE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -111,11 +106,11 @@ stdenv.mkDerivation rec {
- 
-   unpackPhase = ''
-     mkdir -p $TMP/ $out/{opt,bin}
--    tar -xvf $src -C $TMP/
-+    cp $src/* $TMP/ -r
-   '';
- 
-   installPhase = ''
--    cp -r $TMP/icecat/* $out/opt/
-+    cp -r $TMP/* $out/opt/
-     ln -sf $out/opt/icecat-bin $out/bin/icecat
-   '';
- 
+Expat's packaging is what's broken here, not opencolorio. Fixing this for opencolorio will only work for this package, any other package that tries to use OOTB expat via its cmake files in the future will need to find & replicate this symlinkJoin hack!
+
+Note that #127522 by itself builds fine locally & on Hydra, but broke when #124212 got introduced - which added the cmake files that opencolorio will check first:
+
+![grafik](https://user-images.githubusercontent.com/23431373/124238553-0507e180-db19-11eb-9b1c-1fecb9fed4ae.png)
+
+Eval 1681676: [expat 2.2.10](https://hydra.nixos.org/eval/1681676?filter=expat), [opencolorio 2.x builds on all platforms](https://hydra.nixos.org/eval/1681676?filter=opencolorio)
+Next eval 1681745: [expat 2.4.1](https://hydra.nixos.org/eval/1681745?filter=expat), [opencolorio 2.x fails on all platforms](https://hydra.nixos.org/eval/1681745?filter=opencolorio)
+
+I have a patch idea for expat that I'll make a PR against staging for if it ends up fixing opencolorio.
