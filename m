@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] otpclient: init at 2.4.4
-Date: Fri, 02 Jul 2021 16:59:33 +0000
-Message-ID: <128915.c873135194@nixpkgs.nixlore.dev>
-In-Reply-To: <128915@nixpkgs.nixlore.dev>
-References: <128915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix default pager environment
+Date: Fri, 02 Jul 2021 16:59:37 +0000
+Message-ID: <128916.c873135229@nixpkgs.nixlore.dev>
+In-Reply-To: <128916@nixpkgs.nixlore.dev>
+References: <128916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128915#issuecomment-873135194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128916#issuecomment-873135229
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
