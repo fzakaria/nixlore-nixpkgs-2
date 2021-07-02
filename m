@@ -1,24 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twitterapi: 2.7.3 -> 2.7.4
+Subject: [PATCH 1/1] python3Packages.django_3: 3.2.4 -> 3.2.5
 Date: Fri, 02 Jul 2021 18:28:08 +0000
-Message-ID: <128917.r698420423@nixpkgs.nixlore.dev>
-In-Reply-To: <128917@nixpkgs.nixlore.dev>
-References: <128917@nixpkgs.nixlore.dev>
+Message-ID: <129012.patch.d7e08efa95c9@nixpkgs.nixlore.dev>
+In-Reply-To: <129012@nixpkgs.nixlore.dev>
+References: <129012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128917#pullrequestreview-698420423
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129012/commits/d7e08efa95c983ac8b2ab38c7cc6b417f65088e0
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/development/python-modules/django/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-LGTM
-
-Result of nixpkgs-review pr 128917 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.twitterapi
-- python39Packages.twitterapi
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
+index ae6187e207e9..7ee41a962c73 100644
+--- a/pkgs/development/python-modules/django/3.nix
++++ b/pkgs/development/python-modules/django/3.nix
+@@ -13,13 +13,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "Django";
+-  version = "3.2.4";
++  version = "3.2.5";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "15pjwyvrx4n8gi8n51b14wp54bg4jqapr25p52597zn6ikdxijb6";
++    sha256 = "1kam3301jl53vm0mhflwwsqy5d7kb5dksmjanlaj7v7xakm5z81x";
+   };
+ 
+   patches = lib.optional withGdal
