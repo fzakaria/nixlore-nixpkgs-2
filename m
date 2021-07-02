@@ -1,36 +1,37 @@
-From: "V" <v@anomalous.eu>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] desktop-file-utils: hardcode path to update-desktop-database
-Date: Fri, 02 Jul 2021 19:09:27 +0000
-Message-ID: <129018.patch.d290b2d733e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] cairo: Apply patch to fix PDF output
+Date: Fri, 02 Jul 2021 19:09:28 +0000
+Message-ID: <129018.patch.17dd56864307@nixpkgs.nixlore.dev>
 In-Reply-To: <129018@nixpkgs.nixlore.dev>
 References: <129018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129018/commits/d290b2d733e77673331dda72330dbf91bfbdd6da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129018/commits/17dd5686430778d827f1244ad429b7733ee86c1f
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required for desktop-file-install to work correctly when used
-directly from the Nix store (i.e. when not in $PATH).
+Otherwise PDFs exported from Inkscape trip up ghostscript.
 ---
- pkgs/tools/misc/desktop-file-utils/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/cairo/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/tools/misc/desktop-file-utils/default.nix b/pkgs/tools/misc/desktop-file-utils/default.nix
-index 09c0e0d25c60..da87d048b709 100644
---- a/pkgs/tools/misc/desktop-file-utils/default.nix
-+++ b/pkgs/tools/misc/desktop-file-utils/default.nix
-@@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ glib libintl ];
- 
-+  postPatch = ''
-+    substituteInPlace src/install.c \
-+      --replace \"update-desktop-database\" \"$out/bin/update-desktop-database\"
-+  '';
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index 839b7e9f40b9..c7e5c01adb62 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -35,6 +35,13 @@ in stdenv.mkDerivation rec {
+       url    = "https://gitlab.freedesktop.org/cairo/cairo/commit/6edf572ebb27b00d3c371ba5ae267e39d27d5b6d.patch";
+       sha256 = "112hgrrsmcwxh1r52brhi5lksq4pvrz4xhkzcf2iqp55jl2pb7n1";
+     })
 +
-   setupHook = ./setup-hook.sh;
- 
-   meta = {
++    # Fix PDF output.
++    # https://gitlab.freedesktop.org/cairo/cairo/issues/342
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/cairo/cairo/commit/5e34c5a9640e49dcc29e6b954c4187cfc838dbd1.patch";
++      sha256 = "yCwsDUY7efVvOZkA6a0bPS+RrVc8Yk9bfPwWHeOjq5o=";
++    })
+   ] ++ optionals stdenv.hostPlatform.isDarwin [
+     # Workaround https://gitlab.freedesktop.org/cairo/cairo/-/issues/121
+     ./skip-configure-stderr-check.patch
