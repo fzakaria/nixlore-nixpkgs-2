@@ -1,30 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.emoji: 1.2.0 -> 1.4.0
-Date: Fri, 02 Jul 2021 21:09:09 +0000
-Message-ID: <129029.c873257495@nixpkgs.nixlore.dev>
-In-Reply-To: <129029@nixpkgs.nixlore.dev>
-References: <129029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mold: init at 0.9.2
+Date: Fri, 02 Jul 2021 21:10:00 +0000
+Message-ID: <128889.r698500732@nixpkgs.nixlore.dev>
+In-Reply-To: <128889@nixpkgs.nixlore.dev>
+References: <128889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129029#issuecomment-873257495
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#pullrequestreview-698500732
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129029` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
+Meta section usually goes to the end of the file, but otherwise it looks good to me
 
-- octoprint
-- opsdroid
-
-  7 packages built:
-
-- home-assistant
-- ntfy
-- python38Packages.emoji
-- python38Packages.locationsharinglib
-- python39Packages.emoji
-- python39Packages.locationsharinglib
-- terraform-compliance
+Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
