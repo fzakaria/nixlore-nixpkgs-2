@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/doc: convert "2.5. Additional installation notes" to CommonMark
-Date: Fri, 02 Jul 2021 15:00:33 +0000
-Message-ID: <129003.c873063346@nixpkgs.nixlore.dev>
-In-Reply-To: <129003@nixpkgs.nixlore.dev>
-References: <129003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tvnamer: move out of python3Packages and fix requests-cache dependency
+Date: Fri, 02 Jul 2021 15:03:31 +0000
+Message-ID: <128848.c873065379@nixpkgs.nixlore.dev>
+In-Reply-To: <128848@nixpkgs.nixlore.dev>
+References: <128848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129003#issuecomment-873063346
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128848#issuecomment-873065379
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/happy-docsgiving/10214/29
+Please add a line in `pkgs/top-level/python-aliases.nix` and choose a more appropriate commit message.
