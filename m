@@ -1,19 +1,36 @@
-From: "jedbrown" <jedbrown@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
-Date: Fri, 02 Jul 2021 12:13:56 +0000
-Message-ID: <128856.c872952384@nixpkgs.nixlore.dev>
-In-Reply-To: <128856@nixpkgs.nixlore.dev>
-References: <128856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyatv: 0.8.0 -> 0.8.1
+Date: Fri, 02 Jul 2021 12:18:47 +0000
+Message-ID: <128985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#issuecomment-872952384
-X-GitHub-Login: jedbrown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128985
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, `--with-mpi=1` is the default (PETSc configure looks for an MPI if not explicitly specified; nixpkgs will have it in a unique location and thus needs to specify using `--with-mpi-dir=...` or similar).
+###### Motivation for this change
+Update to latest upstream release 0.8.1
 
-Having PETSc support p4est without MPI would involve
-1. `if self.mpi.found:` before `--enable-mpi` https://gitlab.com/petsc/petsc/-/blob/main/config/BuildSystem/config/packages/p4est.py#L34
-2. Ensuring that an `MPI_Comm` is not passed to p4est from C code (compiler should tell you in an attempted build).
+Change log: https://github.com/postlund/pyatv/releases/tag/v0.8.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128985
+base-commit: 357d2c8f6087685fe35cb1889a005a4dd4cce7b8
