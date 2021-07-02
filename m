@@ -1,69 +1,321 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lighthouse-ethereum: 1.5.2 -> 2.0.0
-Date: Fri, 02 Jul 2021 12:05:37 +0000
-Message-ID: <128984.patch.aa70fb0341be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/lighthouse: initial service
+Date: Fri, 02 Jul 2021 12:05:38 +0000
+Message-ID: <128984.patch.c197791d1b72@nixpkgs.nixlore.dev>
 In-Reply-To: <128984@nixpkgs.nixlore.dev>
 References: <128984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128984/commits/aa70fb0341bec66fa74e19ab25aed36d68d4d951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128984/commits/c197791d1b72a2d010a0d705849581cd32ebcc98
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/lighthouse/default.nix            | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ nixos/modules/module-list.nix                 |   1 +
+ .../blockchain/ethereum/lighthouse.nix        | 283 ++++++++++++++++++
+ 2 files changed, 284 insertions(+)
+ create mode 100644 nixos/modules/services/blockchain/ethereum/lighthouse.nix
 
-diff --git a/pkgs/applications/blockchains/lighthouse/default.nix b/pkgs/applications/blockchains/lighthouse/default.nix
-index a79d49e66f72..3b4662d79ab0 100644
---- a/pkgs/applications/blockchains/lighthouse/default.nix
-+++ b/pkgs/applications/blockchains/lighthouse/default.nix
-@@ -3,7 +3,7 @@
- , rustPlatform
- , pkg-config, cmake, protobuf
- , zlib, bzip2, openssl, leveldb
--, nodePackages, curl, gnumake, git
-+, nodePackages, curl, git
- , libredirect
- , portable ? true
- }:
-@@ -28,20 +28,25 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "lighthouse";
--  version = "1.5.2";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigp";
-     repo = "lighthouse";
-     rev = "v${version}";
--    sha256 = "13pacp39splz6glinz0fy58fb0lsbqp54ndb2d4w9xb716yr1vnk";
-+    sha256 = "01p24xcxf8z0d3krpx6k1q1gp25yvqh2pcq9q197fd09vw4bh0pl";
-   };
- 
--  # Patch version check to not rely on git
-   postPatch = ''
-+    # Patch version check to not rely on git
-     substituteInPlace common/lighthouse_version/src/lib.rs \
-       --replace 'fallback = "unknown"' 'fallback = "Lighthouse/v${version}"' \
-       --replace 'r"^Lighthouse/v[0-9]+\.[0-9]+\.[0-9]+(-rc.[0-9])?-[[:xdigit:]]{7}\+?$"' 'r"^Lighthouse/v[0-9]+\.[0-9]+\.[0-9]+(-rc.[0-9])?$"'
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9343f2dbc847..9a2148aa2982 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -288,6 +288,7 @@
+   ./services/backup/zfs-replication.nix
+   ./services/backup/znapzend.nix
+   ./services/blockchain/ethereum/geth.nix
++  ./services/blockchain/ethereum/lighthouse.nix
+   ./services/backup/zrepl.nix
+   ./services/cluster/hadoop/default.nix
+   ./services/cluster/k3s/default.nix
+diff --git a/nixos/modules/services/blockchain/ethereum/lighthouse.nix b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
+new file mode 100644
+index 000000000000..d520e7c42f39
+--- /dev/null
++++ b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
+@@ -0,0 +1,283 @@
++{ config, lib, pkgs, ... }:
 +
-+    # web3signer_tests requires internet access to build, and fetches the latest version from github
-+    # remove it it is only used for testing
-+    substituteInPlace Cargo.toml \
-+      --replace '"testing/web3signer_tests",' '#"testing/web3signer_tests",' \
-   '';
- 
-   # LevelDB can't be unvendored and it requires cmake to be built
-@@ -64,7 +69,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoBuildFlags = [ "--features" "${lib.optionalString portable "portable,"}" ];
- 
--  cargoSha256 = "1i84gf7as3hkk6x5ir9br2sfxrh490704sdiqp44an005hlbaiav";
-+  cargoSha256 = "1ihxrjrxv8ipjis9i20hcd1xaspblxw3rh5phpfzgbgbkhpaqn35";
- 
-   checkFlags = [
-     # these want internet access, disable them
++with lib;
++
++let
++  eachLighthouse = config.services.lighthouse;
++
++  lighthouseOpts = { config, lib, name, ...}: {
++
++    options = {
++
++      beacon = mkOption {
++        description = "Beacon node";
++        type = types.submodule {
++          options = {
++            enable = lib.mkEnableOption  "Lightouse Beacon node";
++
++            address = mkOption {
++              type = types.str;
++              default = "0.0.0.0";
++              description = ''
++                Listen address of Beacon node.
++              '';
++            };
++
++            port = mkOption {
++              type = types.port;
++              default = 9000;
++              description = ''
++                Port number the Beacon node will be listening on.
++              '';
++            };
++
++            http = {
++              port = mkOption {
++                type = types.port;
++                default = 5052;
++                description = ''
++                  Port number of Beacon node RPC service.
++                '';
++              };
++
++              address = mkOption {
++                type = types.str;
++                default = "127.0.0.1";
++                description = ''
++                  Listen address of Beacon node RPC service.
++                '';
++              };
++            };
++
++            metrics = {
++              enable = lib.mkEnableOption "Beacon node prometheus metrics";
++              address = mkOption {
++                type = types.str;
++                default = "127.0.0.1";
++                description = ''
++                  Listen address of Beacon node metrics service.
++                '';
++              };
++
++              port = mkOption {
++                type = types.port;
++                default = 5054;
++                description = ''
++                  Port number of Beacon node metrics service.
++                '';
++              };
++            };
++
++            eth1Endpoints = mkOption {
++              type = types.listOf types.str;
++              default = ["http://localhost:8545"];
++              description = ''
++                List of ETH1 nodes to connect to.
++              '';
++            };
++
++            extraArgs = mkOption {
++              type = types.str;
++              description = ''
++                Additional arguments passed to the lighthouse beacon command.
++              '';
++              default = "";
++              example = "";
++            };
++          };
++        };
++      };
++
++      validator = mkOption {
++        description = "Validator node";
++        type = types.submodule {
++          options = {
++            enable = mkOption {
++              type = types.bool;
++              default = false;
++              description = "Enable Lightouse Validator node.";
++            };
++
++            beaconNodes = mkOption {
++              type = types.listOf types.str;
++              default = ["http://localhost:5052"];
++              description = ''
++                Beacon nodes to connect to.
++              '';
++            };
++
++            metrics = {
++              enable = lib.mkEnableOption "Validator node prometheus metrics";
++              address = mkOption {
++                type = types.str;
++                default = "127.0.0.1";
++                description = ''
++                  Listen address of Validator node metrics service.
++                '';
++              };
++
++              port = mkOption {
++                type = types.port;
++                default = 5056;
++                description = ''
++                  Port number of Validator node metrics service.
++                '';
++              };
++            };
++
++            extraArgs = mkOption {
++              type = types.str;
++              description = ''
++                Additional arguments passed to the lighthouse validator command.
++              '';
++              default = "";
++              example = "";
++            };
++          };
++        };
++      };
++
++      network = mkOption {
++        type = types.enum [ "prater" "pyrmont" "mainnet" ];
++        default = "mainnet";
++        description = ''
++          The network to connect to. Mainnet is the default ethereum network.
++        '';
++      };
++
++      extraArgs = mkOption {
++        type = types.str;
++        description = ''
++          Additional arguments passed to every lighthouse command.
++        '';
++        default = "";
++        example = "";
++      };
++
++      package = mkOption {
++        default = pkgs.lighthouse-ethereum;
++        type = types.package;
++        description = ''
++          Package to use as Lighthouse node.
++        '';
++      };
++    };
++  };
++
++  lighthouse-wrapper = (lighthouseName: cfg:
++    pkgs.writeScriptBin "lh-${lighthouseName}" ''
++      #! ${pkgs.runtimeShell}
++      cd ${cfg.package}
++      sudo=exec
++      if [[ "$USER" != lighthouse-${lighthouseName}-validator ]]; then
++        sudo='exec /run/wrappers/bin/sudo -u lighthouse-${lighthouseName}-validator'
++      fi
++      $sudo \
++        ${cfg.package}/bin/lighthouse --network ${cfg.network} --datadir /var/lib/lighthouse-validator/${lighthouseName}/${cfg.network} $*
++    ''
++  );
++
++
++in
++
++{
++
++  ###### interface
++
++  options = {
++    services.lighthouse = mkOption {
++      type = types.attrsOf (types.submodule lighthouseOpts);
++      default = {};
++      description = "Specification of one or more lighthouse instances.";
++    };
++  };
++
++  ###### implementation
++
++  config = mkIf (eachLighthouse != {}) {
++
++    # Create a real user for the validator so we can interact with it
++    users.users = mapAttrs' (lighthouseName: cfg: (
++      nameValuePair "lighthouse-${lighthouseName}-validator" {
++      group = "lighthouse";
++      createHome = false;
++      description = "Lighthouse Validator User (${lighthouseName})";
++      home = "/var/lib/lighthouse-validator/${lighthouseName}";
++      isSystemUser = true;
++      packages = [ cfg.package ];
++    })) eachLighthouse;
++
++    users.groups.lighthouse = {};
++
++    # Create a wrapper script for each instance that has the proper data directory set
++    environment.systemPackages = flatten (mapAttrsToList lighthouse-wrapper eachLighthouse);
++
++    systemd.tmpfiles.rules = [
++       "d '/var/lib/lighthouse-validator' 0770 root lighthouse - -"
++    ] ++ flatten (mapAttrsToList (lighthouseName: cfg: [
++       "d '/var/lib/lighthouse-validator/${lighthouseName}' 0700 lighthouse-${lighthouseName}-validator lighthouse - -"
++    ]) eachLighthouse);
++
++    systemd.services = mapAttrs' (lighthouseName: cfg: (
++      nameValuePair "lighthouse-${lighthouseName}-beacon" (mkIf cfg.beacon.enable {
++        description = "Lighthouse Beacon node (${lighthouseName})";
++        wantedBy = [ "multi-user.target" ];
++        after = [ "network.target" ];
++
++        serviceConfig = {
++          DynamicUser = true;
++          Restart = "always";
++          StateDirectory = "lighthouse-beacon/${lighthouseName}/${cfg.network}";
++
++          # Hardening measures
++          PrivateTmp = "true";
++          ProtectSystem = "full";
++          NoNewPrivileges = "true";
++          PrivateDevices = "true";
++          MemoryDenyWriteExecute = "true";
++        };
++
++        script = ''
++          ${cfg.package}/bin/lighthouse beacon \
++            --disable-upnp \
++            --http --http-address ${cfg.beacon.http.address} --http-port ${toString cfg.beacon.http.port} \
++            --network ${cfg.network} \
++            --eth1-endpoints ${lib.concatStringsSep "," cfg.beacon.eth1Endpoints} \
++            --port ${toString cfg.beacon.port} --listen-address ${cfg.beacon.address} \
++            ${optionalString cfg.beacon.metrics.enable ''--metrics --metrics-address ${cfg.beacon.metrics.address} --metrics-port ${toString cfg.beacon.metrics.port}''} \
++            ${cfg.extraArgs} ${cfg.beacon.extraArgs} \
++            --datadir /var/lib/lighthouse-beacon/${lighthouseName}/${cfg.network}
++        '';
++      }))) eachLighthouse // mapAttrs' (lighthouseName: cfg: (
++      nameValuePair "lighthouse-${lighthouseName}-validator" (mkIf cfg.validator.enable {
++        description = "Lighthouse Validator node (${lighthouseName})";
++        wantedBy = [ "multi-user.target" ];
++        after = [ "network.target" ];
++
++        serviceConfig = {
++          User = "lighthouse-${lighthouseName}-validator";
++          Group = "lighthouse";
++          Restart = "always";
++          StateDirectory = "lighthouse-validator/${lighthouseName}/${cfg.network}";
++
++          # Hardening measures
++          PrivateTmp = "true";
++          ProtectSystem = "full";
++          NoNewPrivileges = "true";
++          PrivateDevices = "true";
++          MemoryDenyWriteExecute = "true";
++        };
++
++        script = ''
++          ${cfg.package}/bin/lighthouse validator \
++            --network ${cfg.network} \
++            --beacon-nodes ${lib.concatStringsSep "," cfg.validator.beaconNodes} \
++            ${optionalString cfg.validator.metrics.enable ''--metrics --metrics-address ${cfg.validator.metrics.address} --metrics-port ${toString cfg.validator.metrics.port}''} \
++            ${cfg.extraArgs} ${cfg.validator.extraArgs} \
++            --datadir /var/lib/lighthouse-validator/${lighthouseName}/${cfg.network}
++        '';
++      }))) eachLighthouse;
++
++  };
++
++}
