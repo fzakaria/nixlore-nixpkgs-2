@@ -1,59 +1,43 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] haskellPackages: update stackage and hackage
-Date: Fri, 02 Jul 2021 16:07:36 +0000
-Message-ID: <127438.c873106011@nixpkgs.nixlore.dev>
-In-Reply-To: <127438@nixpkgs.nixlore.dev>
-References: <127438@nixpkgs.nixlore.dev>
+Subject: Re: Installing any gcc version also installs version 10 and defaults to the latter
+Date: Fri, 02 Jul 2021 19:44:13 +0000
+Message-ID: <127249.c873222535@nixpkgs.nixlore.dev>
+In-Reply-To: <127249@nixpkgs.nixlore.dev>
+References: <127249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127438#issuecomment-873106011
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127249#issuecomment-873222535
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@expipiplus1 yes, thanks! `hlint` now compiles, sadly `haskell-language-server` now stumbles upon:
-```
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-configureFlags: --verbose --prefix=/nix/store/kp3vx1q1jr7gqh4p0izrzk3l751qz85b-ghc-api-compat-8.6 --libdir=$prefix/lib/$compiler --libsubdir=$abi/$libname --with-gcc=gcc --package-db=/build/package.conf.d --ghc-o
-Using Parsec parser
-Configuring ghc-api-compat-8.6...
-Dependency ghc >=8.6: using ghc-9.0.1
-Source component graph: component lib
-Configured component graph:
-    component ghc-api-compat-8.6-KZOn2hm6zj4DG9FVVGrAMa
-        include ghc-9.0.1
+@lebel-louisjacob its actually worse than that, its happening for any gcc version. Can you amend your issue title?
 
-Error:
-    Problem with module re-exports:
-      - The module 'GHC.Hs.Types'
-        is not exported by any suitable package.
-        It occurs in neither the 'exposed-modules' of this package,
-        nor any of its 'build-depends' dependencies.
-      - The module 'GHC.Platform.ARM64'
-        is not exported by any suitable package.
-        It occurs in neither the 'exposed-modules' of this package,
-        nor any of its 'build-depends' dependencies.
-      - The module 'GHC.Rename.Binds'
-        is not exported by any suitable package.
-        It occurs in neither the 'exposed-modules' of this package,
-        nor any of its 'build-depends' dependencies.
-      - The module 'GHC.Rename.Source'
-        is not exported by any suitable package.
-        It occurs in neither the 'exposed-modules' of this package,
-        nor any of its 'build-depends' dependencies.
-      - The module 'GHC.Rename.Types'
-        is not exported by any suitable package.
-        It occurs in neither the 'exposed-modules' of this package,
-        nor any of its 'build-depends' dependencies.
-      - The module 'GHC.Iface.Utils'
-        is not exported by any suitable package.
-        It occurs in neither the 'exposed-modules' of this package,
-        nor any of its 'build-depends' dependencies.
-      - The module 'GHC.Driver.Packages'
-        is not exported by any suitable package.
-        It occurs in neither the 'exposed-modules' of this package,
-        nor any of its 'build-depends' dependencies.
-    In the stanza library
+```ShellSession
+[manny@nixc3small:~]$ for v in 48 49 6 7 8 9 10 11; do echo want gcc$v; nix-shell -p gcc$v --run "gcc -v |& grep 'gcc version'; which gcc"; done
+want gcc48
+gcc version 10.3.0 (GCC) 
+/nix/store/x0xd1vp2w7n38g0hzflzy8p6hyl0dwic-gcc-wrapper-10.3.0/bin/gcc
+want gcc49
+gcc version 10.3.0 (GCC) 
+/nix/store/x0xd1vp2w7n38g0hzflzy8p6hyl0dwic-gcc-wrapper-10.3.0/bin/gcc
+want gcc6
+gcc version 10.3.0 (GCC) 
+/nix/store/x0xd1vp2w7n38g0hzflzy8p6hyl0dwic-gcc-wrapper-10.3.0/bin/gcc
+want gcc7
+gcc version 10.3.0 (GCC) 
+/nix/store/x0xd1vp2w7n38g0hzflzy8p6hyl0dwic-gcc-wrapper-10.3.0/bin/gcc
+want gcc8
+gcc version 10.3.0 (GCC) 
+/nix/store/x0xd1vp2w7n38g0hzflzy8p6hyl0dwic-gcc-wrapper-10.3.0/bin/gcc
+want gcc9
+gcc version 10.3.0 (GCC) 
+/nix/store/x0xd1vp2w7n38g0hzflzy8p6hyl0dwic-gcc-wrapper-10.3.0/bin/gcc
+want gcc10
+gcc version 10.3.0 (GCC) 
+/nix/store/x0xd1vp2w7n38g0hzflzy8p6hyl0dwic-gcc-wrapper-10.3.0/bin/gcc
+want gcc11
+gcc version 10.3.0 (GCC) 
+/nix/store/x0xd1vp2w7n38g0hzflzy8p6hyl0dwic-gcc-wrapper-10.3.0/bin/gcc
 ```
