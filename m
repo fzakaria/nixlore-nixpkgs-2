@@ -1,48 +1,19 @@
-From: "jkozak" <jkozak@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xine-ui does not install
-Date: Fri, 02 Jul 2021 07:57:30 +0000
-Message-ID: <128958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.3.0 -> 0.4.0
+Date: Fri, 02 Jul 2021 07:58:46 +0000
+Message-ID: <128957.c872800048@nixpkgs.nixlore.dev>
+In-Reply-To: <128957@nixpkgs.nixlore.dev>
+References: <128957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128958
-X-GitHub-Login: jkozak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128957#issuecomment-872800048
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Result of `nixpkgs-review pr 128957` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-added `xine-ui` to `environment.systemPackages` and rebuilt, got:
+  1 package built:
 
-```
-Error in file "/nix/store/45583819lr39jpllbjdv832mvkilkpzs-system-path/share/applications/xine.desktop": "" is an invalid MIME type ("" does not contain a subtype)
-```
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/lp90qhw19dcp79cnlicjg09llgh7dzsz-bash-interactive-4.4-p23-dev
-copying path '/nix/store/lp90qhw19dcp79cnlicjg09llgh7dzsz-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.127, NixOS, 21.05.1252.e9148dc1c30 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(jk): `""`
- - channels(root): `"nixos-21.05.1252.e9148dc1c30"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/128958
+- boundary
