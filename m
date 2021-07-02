@@ -1,31 +1,31 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nixos/gitea: use `port` type
-Date: Fri, 02 Jul 2021 19:18:17 +0000
-Message-ID: <129020.patch.ab5d317d5156@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] nixos/octoprint: use `port` type
+Date: Fri, 02 Jul 2021 19:18:18 +0000
+Message-ID: <129020.patch.c72645568784@nixpkgs.nixlore.dev>
 In-Reply-To: <129020@nixpkgs.nixlore.dev>
 References: <129020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/ab5d317d51564057dd0c3593eaee35d25bcdc281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/c7264556878408f2359d335d2c9cc58ba4ab44a7
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/gitea.nix | 2 +-
+ nixos/modules/services/misc/octoprint.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 95369ff7ee48..b6c1ca3e61a9 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -82,7 +82,7 @@ in
-         };
+diff --git a/nixos/modules/services/misc/octoprint.nix b/nixos/modules/services/misc/octoprint.nix
+index 5a64946f9f63..c926d889b37a 100644
+--- a/nixos/modules/services/misc/octoprint.nix
++++ b/nixos/modules/services/misc/octoprint.nix
+@@ -40,7 +40,7 @@ in
+       };
  
-         port = mkOption {
--          type = types.int;
-+          type = types.port;
-           default = (if !usePostgresql then 3306 else pg.port);
-           description = "Database host port.";
-         };
+       port = mkOption {
+-        type = types.int;
++        type = types.port;
+         default = 5000;
+         description = ''
+           Port to bind OctoPrint to.
