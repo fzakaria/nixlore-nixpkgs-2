@@ -1,69 +1,61 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] httpagentparser: init at 1.9.1
-Date: Fri, 02 Jul 2021 12:24:55 +0000
-Message-ID: <128986.patch.ecfae0fb448c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] speaklater3: init at 1.4
+Date: Fri, 02 Jul 2021 12:24:56 +0000
+Message-ID: <128986.patch.47ebf4c490b1@nixpkgs.nixlore.dev>
 In-Reply-To: <128986@nixpkgs.nixlore.dev>
 References: <128986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128986/commits/ecfae0fb448c0456c1a0acebd0aa4d492ac8683c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128986/commits/47ebf4c490b1b80582e44a38463ed9d10feaf56d
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../httpagentparser/default.nix               | 30 +++++++++++++++++++
+ .../python-modules/speaklater3/default.nix    | 22 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/httpagentparser/default.nix
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/speaklater3/default.nix
 
-diff --git a/pkgs/development/python-modules/httpagentparser/default.nix b/pkgs/development/python-modules/httpagentparser/default.nix
+diff --git a/pkgs/development/python-modules/speaklater3/default.nix b/pkgs/development/python-modules/speaklater3/default.nix
 new file mode 100644
-index 000000000000..28acbd250aad
+index 000000000000..5fc9aed24ad3
 --- /dev/null
-+++ b/pkgs/development/python-modules/httpagentparser/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/speaklater3/default.nix
+@@ -0,0 +1,22 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, pythonAtLeast
-+, tox
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "httpagentparser";
-+  version = "1.9.1";
++  pname = "speaklater3";
++  version = "1.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "73Y9MZk912GCWs7myLNL4yuVzxZ10cc8PNNfnlKDGyY=";
++    sha256 = "ySYdS2taMEZyMS0esImb4Cj6yRdgGQqA/szTHTo7UEI=";
 +  };
-+
-+  checkInputs = [
-+    tox
-+  ];
-+
-+  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://pypi.org/project/httpagentparser/";
-+    description = "Extracts OS Browser etc information from http user agent string";
-+    license = licenses.mit;
-+    platforms = platforms.all;
++    description = "Implements a lazy string for python useful for use with gettext";
++    homepage = "https://github.com/mitsuhiko/speaklater";
++    license = licenses.bsd0;
 +    maintainers = with maintainers; [ mkg20001 ];
 +  };
++
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8d89024fa363..fe2bdc2ac207 100644
+index fe2bdc2ac207..e58c34ccde9d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3328,6 +3328,8 @@ in {
+@@ -8102,6 +8102,8 @@ in {
  
-   httpauth = callPackage ../development/python-modules/httpauth { };
+   speaklater = callPackage ../development/python-modules/speaklater { };
  
-+  httpagentparser = callPackage ../development/python-modules/httpagentparser { };
++  speaklater3 = callPackage ../development/python-modules/speaklater3 { };
 +
-   httpbin = callPackage ../development/python-modules/httpbin { };
+   spectral-cube = callPackage ../development/python-modules/spectral-cube { };
  
-   httpcore = callPackage ../development/python-modules/httpcore { };
+   speedtest-cli = callPackage ../development/python-modules/speedtest-cli { };
