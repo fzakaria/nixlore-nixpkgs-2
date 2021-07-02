@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypoint: 0.4.0 -> 0.4.1
-Date: Fri, 02 Jul 2021 08:04:41 +0000
-Message-ID: <128955.c872803662@nixpkgs.nixlore.dev>
-In-Reply-To: <128955@nixpkgs.nixlore.dev>
-References: <128955@nixpkgs.nixlore.dev>
+Subject: Re: neovim compiles against Lua 5.1 instead of luajit on aarch64-darwin
+Date: Fri, 02 Jul 2021 08:06:38 +0000
+Message-ID: <128959.c872804895@nixpkgs.nixlore.dev>
+In-Reply-To: <128959@nixpkgs.nixlore.dev>
+References: <128959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128955#issuecomment-872803662
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128959#issuecomment-872804895
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128955` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- waypoint
+This is alredy done in https://github.com/NixOS/nixpkgs/pull/110837
