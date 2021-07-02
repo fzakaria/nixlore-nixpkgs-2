@@ -1,28 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jedbrown" <jedbrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datadog: 0.41.0 -> 0.42.0
-Date: Fri, 02 Jul 2021 12:13:38 +0000
-Message-ID: <128974.c872952185@nixpkgs.nixlore.dev>
-In-Reply-To: <128974@nixpkgs.nixlore.dev>
-References: <128974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
+Date: Fri, 02 Jul 2021 12:13:56 +0000
+Message-ID: <128856.c872952384@nixpkgs.nixlore.dev>
+In-Reply-To: <128856@nixpkgs.nixlore.dev>
+References: <128856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128974#issuecomment-872952185
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#issuecomment-872952384
+X-GitHub-Login: jedbrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+FWIW, `--with-mpi=1` is the default (PETSc configure looks for an MPI if not explicitly specified; nixpkgs will have it in a unique location and thus needs to specify using `--with-mpi-dir=...` or similar).
 
-  2 packages failed to build:
-
-- python38Packages.gradient
-- python39Packages.gradient
-
-  5 packages built:
-
-- home-assistant
-- python38Packages.datadog
-- python38Packages.gradient_statsd
-- python39Packages.datadog
-- python39Packages.gradient_statsd
+Having PETSc support p4est without MPI would involve
+1. `if self.mpi.found:` before `--enable-mpi` https://gitlab.com/petsc/petsc/-/blob/main/config/BuildSystem/config/packages/p4est.py#L34
+2. Ensuring that an `MPI_Comm` is not passed to p4est from C code (compiler should tell you in an attempted build).
