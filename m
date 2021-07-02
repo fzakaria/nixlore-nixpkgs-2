@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pillow: 8.2.0 -> 8.3.1
-Date: Fri, 02 Jul 2021 16:59:52 +0000
-Message-ID: <128936.c873135360@nixpkgs.nixlore.dev>
-In-Reply-To: <128936@nixpkgs.nixlore.dev>
-References: <128936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/doc: convert "Chapter 55. Container Management" to CommonMark
+Date: Fri, 02 Jul 2021 16:59:53 +0000
+Message-ID: <128937.c873135365@nixpkgs.nixlore.dev>
+In-Reply-To: <128937@nixpkgs.nixlore.dev>
+References: <128937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128936#issuecomment-873135360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128937#issuecomment-873135365
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
