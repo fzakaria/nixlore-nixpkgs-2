@@ -1,59 +1,35 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: boot.loader.grub.configurationLimit doesn't work as expected
-Date: Fri, 02 Jul 2021 07:52:01 +0000
-Message-ID: <128956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boundary: 0.3.0 -> 0.4.0
+Date: Fri, 02 Jul 2021 07:56:13 +0000
+Message-ID: <128957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128956
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128957
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-I have the following configuration in my `configuration.nix`:
+Bump boundary to `0.4.0`
 
-```
-  boot.loader.grub.configurationLimit = 25;
-```
+###### Things done
 
-And with some `nixos-rebuild switch`, I have exceeded more than 30 entries currently.
-
-**To Reproduce**
-
-Steps to reproduce the behavior:
-1. Set a `boot.loader.grub.configurationLimit` to an arbitrary number. (Probably close to your current number of entries)
-2. Do some nixos-rebuild switch and your entries would be more than the limit you have specificed.
-
-**Expected behavior**
-
-It should be exactly having the n menu entries in grub where `n` is the specified value for `boot.loader.grub.configurationLimit`.
-
-**Notify maintainers**
-
-@rnhmjoj (Pretty sure I'm pinging the wrong person here)
-
-**Metadata**
-
-```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.40, NixOS, 21.05.876.60cce7e5e1f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
-
-Maintainer information:
-
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128956
+GitHub: https://github.com/NixOS/nixpkgs/pull/128957
+base-commit: 43b257365c2c73fc31421e9b28dde1166d75506a
