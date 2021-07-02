@@ -1,19 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mull" <mull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Support for Apple Silicon (aarch64-darwin)
-Date: Fri, 02 Jul 2021 12:15:32 +0000
-Message-ID: <95903.c872953332@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jul 2021 12:33:35 +0000
+Message-ID: <95903.c872963741@nixpkgs.nixlore.dev>
 In-Reply-To: <95903@nixpkgs.nixlore.dev>
 References: <95903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-872953332
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-872963741
+X-GitHub-Login: mull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Totally missed that @dbarrosop during the review.
-
-I've pushed the fix to 2.3-maintenance branch and opened https://github.com/NixOS/nix/pull/4974 for uploading the release.
-
-Will ping @edolstra to make another release :(
+I have tested python3, node, and postgres today on a Mac with the M1 chip and my system set to aarch64-darwin. Has worked great so far :-)
