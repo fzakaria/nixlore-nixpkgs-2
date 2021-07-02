@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-gitlab: 2.8.0 -> 2.9.0
+Subject: Re: [PATCH 0/1] python3Packages.datadog: 0.41.0 -> 0.42.0
 Date: Fri, 02 Jul 2021 17:02:08 +0000
-Message-ID: <128973.c873136644@nixpkgs.nixlore.dev>
-In-Reply-To: <128973@nixpkgs.nixlore.dev>
-References: <128973@nixpkgs.nixlore.dev>
+Message-ID: <128974.c873136634@nixpkgs.nixlore.dev>
+In-Reply-To: <128974@nixpkgs.nixlore.dev>
+References: <128974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128973#issuecomment-873136644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128974#issuecomment-873136634
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
