@@ -1,33 +1,41 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nodejs-16_x: 16.4.0 -> 16.4.1
-Date: Fri, 02 Jul 2021 23:47:26 +0000
-Message-ID: <129053.patch.0cde4bf18f77@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nodejs-15_x: remove expression
+Date: Fri, 02 Jul 2021 23:47:27 +0000
+Message-ID: <129053.patch.5225ed8b954e@nixpkgs.nixlore.dev>
 In-Reply-To: <129053@nixpkgs.nixlore.dev>
 References: <129053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129053/commits/0cde4bf18f77b2cc9c9fb3fdefa35492f1e905c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129053/commits/5225ed8b954e18907d5b20414ff10e1fdeee5ecd
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v16.4.1
-(cherry picked from commit 4f90b61a11496e16d2e460301b73426ddd2be0b8)
----
- pkgs/development/web/nodejs/v16.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Node.js 15 has reached EOL on June 1, 2021.
 
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index 8514baec8b16..305baadecac7 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -8,6 +8,6 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "16.4.0";
--    sha256 = "07f8g3hs0v7nsdvzlsr1p4pzgb04qn54pnhmbdsgmmb41cp227pr";
-+    version = "16.4.1";
-+    sha256 = "1a1aygksmbafxvrs8g2jv0y1jj3cwyclk0qbqxkn5qfq5r1i943n";
-   }
+(cherry picked from commit fd918d34bdbe94797afd6ca10cd4d578acce7943)
+---
+ pkgs/development/web/nodejs/v15.nix | 13 -------------
+ 1 file changed, 13 deletions(-)
+ delete mode 100644 pkgs/development/web/nodejs/v15.nix
+
+diff --git a/pkgs/development/web/nodejs/v15.nix b/pkgs/development/web/nodejs/v15.nix
+deleted file mode 100644
+index e6903098b302..000000000000
+--- a/pkgs/development/web/nodejs/v15.nix
++++ /dev/null
+@@ -1,13 +0,0 @@
+-{ callPackage, icu68, python3, enableNpm ? true }:
+-
+-let
+-  buildNodejs = callPackage ./nodejs.nix {
+-    icu = icu68;
+-    python = python3;
+-  };
+-in
+-  buildNodejs {
+-    inherit enableNpm;
+-    version = "15.14.0";
+-    sha256 = "0vm6jdazqjd1plqsgngzvjrafv2d3mdahk6il4ray02gx97dq8l1";
+-  }
