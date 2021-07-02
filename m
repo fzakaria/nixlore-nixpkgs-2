@@ -1,31 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.diff_cover: 5.2.0 -> 5.4.0
-Date: Fri, 02 Jul 2021 23:15:08 +0000
-Message-ID: <129040.c873298932@nixpkgs.nixlore.dev>
-In-Reply-To: <129040@nixpkgs.nixlore.dev>
-References: <129040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodejs: 12.22.1 -> 12.22.2, 14.17.1 -> 14.17.2, 16.4.0 -> 16.4.1
+Date: Fri, 02 Jul 2021 23:31:58 +0000
+Message-ID: <128928.merged.1625268718@nixpkgs.nixlore.dev>
+In-Reply-To: <128928@nixpkgs.nixlore.dev>
+References: <128928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129040#issuecomment-873298932
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128928
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129040` at 9a1a5e81 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- python38Packages.diff-cover
-- python39Packages.diff-cover
-- sqlfluff
-
---------
-
-Result of `nixpkgs-review pr 129040` at 9a1a5e81 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- python38Packages.diff-cover
-- python39Packages.diff-cover
-- sqlfluff
+Merged into master as c857859286a76df83ec52daf60edc41a454e3c33.
