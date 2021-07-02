@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nitsky" <nitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isomd5sum: support cross: move python to nativeBuildInputs
-Date: Fri, 02 Jul 2021 19:23:56 +0000
-Message-ID: <129013.c873213925@nixpkgs.nixlore.dev>
-In-Reply-To: <129013@nixpkgs.nixlore.dev>
-References: <129013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mold: init at 0.9.2
+Date: Fri, 02 Jul 2021 19:25:51 +0000
+Message-ID: <128889.c873214741@nixpkgs.nixlore.dev>
+In-Reply-To: <128889@nixpkgs.nixlore.dev>
+References: <128889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129013#issuecomment-873213925
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#issuecomment-873214741
+X-GitHub-Login: nitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+@legendofmiracles should I add myself to the maintainers list in this commit, or in a separate commit?
