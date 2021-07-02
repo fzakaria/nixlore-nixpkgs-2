@@ -1,31 +1,15 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] nixos/infinoted: use `port` type
-Date: Fri, 02 Jul 2021 19:18:32 +0000
-Message-ID: <129020.patch.e08f7a3bb869@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] Merge pull request #127248 from alyssais/gtkmm
+Date: Fri, 02 Jul 2021 19:18:33 +0000
+Message-ID: <129020.patch.d44040f9f6f6@nixpkgs.nixlore.dev>
 In-Reply-To: <129020@nixpkgs.nixlore.dev>
 References: <129020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/e08f7a3bb8696419798b637c53c3f0a7911b8874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/d44040f9f6f64cdb50e503903a183bc5b1fd6bbe
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/editors/infinoted.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/editors/infinoted.nix b/nixos/modules/services/editors/infinoted.nix
-index 10d868b7f161..3eb0753194dd 100644
---- a/nixos/modules/services/editors/infinoted.nix
-+++ b/nixos/modules/services/editors/infinoted.nix
-@@ -51,7 +51,7 @@ in {
-     };
- 
-     port = mkOption {
--      type = types.int;
-+      type = types.port;
-       default = 6523;
-       description = ''
-         Port to listen on
+[nixlore: commit d44040f9f6f64cdb50e503903a183bc5b1fd6bbe is a merge and has no patch of its own.]
