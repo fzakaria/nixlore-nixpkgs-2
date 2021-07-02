@@ -1,33 +1,17 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isomd5sum: support cross-compilation by moving python to nativebuildinputs
-Date: Fri, 02 Jul 2021 18:32:05 +0000
-Message-ID: <129013.patch.f5fac4dcd537@nixpkgs.nixlore.dev>
-In-Reply-To: <129013@nixpkgs.nixlore.dev>
-References: <129013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] lean: 3.30.0 -> 3.31.0
+Date: Fri, 02 Jul 2021 18:32:35 +0000
+Message-ID: <129010.r698422780@nixpkgs.nixlore.dev>
+In-Reply-To: <129010@nixpkgs.nixlore.dev>
+References: <129010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129013/commits/f5fac4dcd537b5d607299a4522febd942020afdc
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129010#pullrequestreview-698422780
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/cd-dvd/isomd5sum/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/tools/cd-dvd/isomd5sum/default.nix b/pkgs/tools/cd-dvd/isomd5sum/default.nix
-index 2ca14cc4d603..9cb033e15d13 100644
---- a/pkgs/tools/cd-dvd/isomd5sum/default.nix
-+++ b/pkgs/tools/cd-dvd/isomd5sum/default.nix
-@@ -14,7 +14,9 @@ stdenv.mkDerivation rec {
-     sha256 = "1wjnh2hlp1hjjm4a8wzdhdrm73jq41lmpmy3ls0rh715p3j7z4q9";
-   };
- 
--  buildInputs = [ python3 popt ] ;
-+  strictDeps = true;
-+  nativeBuildInputs = [ python3 ];
-+  buildInputs = [ popt ] ;
- 
-   postPatch = ''
-     substituteInPlace Makefile --replace "#/usr/" "#"
+https://github.com/leanprover-community/lean/blob/master/doc/changes.md#3310c-29-june-2021 lists backward incompatible changes like removing `lazy_list`. I'm not familiar with lean, but this looks unfit for a backport to stable.
