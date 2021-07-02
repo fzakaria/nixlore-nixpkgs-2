@@ -1,33 +1,33 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isomd5sum: support cross: move python to nativeBuildInputs
-Date: Fri, 02 Jul 2021 18:32:04 +0000
-Message-ID: <129013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isomd5sum: support cross-compilation by moving python to nativebuildinputs
+Date: Fri, 02 Jul 2021 18:32:05 +0000
+Message-ID: <129013.patch.f5fac4dcd537@nixpkgs.nixlore.dev>
+In-Reply-To: <129013@nixpkgs.nixlore.dev>
+References: <129013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129013/commits/f5fac4dcd537b5d607299a4522febd942020afdc
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation for this package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - [x] implantisomd5 (with qemu-aarch64)
-  - [x] checkisomd5 (with qemu-aarch64)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129013
-base-commit: 3605a1f3622718f67ee8649b1c7a87c58d08f34c
+ pkgs/tools/cd-dvd/isomd5sum/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/cd-dvd/isomd5sum/default.nix b/pkgs/tools/cd-dvd/isomd5sum/default.nix
+index 2ca14cc4d603..9cb033e15d13 100644
+--- a/pkgs/tools/cd-dvd/isomd5sum/default.nix
++++ b/pkgs/tools/cd-dvd/isomd5sum/default.nix
+@@ -14,7 +14,9 @@ stdenv.mkDerivation rec {
+     sha256 = "1wjnh2hlp1hjjm4a8wzdhdrm73jq41lmpmy3ls0rh715p3j7z4q9";
+   };
+ 
+-  buildInputs = [ python3 popt ] ;
++  strictDeps = true;
++  nativeBuildInputs = [ python3 ];
++  buildInputs = [ popt ] ;
+ 
+   postPatch = ''
+     substituteInPlace Makefile --replace "#/usr/" "#"
