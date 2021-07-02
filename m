@@ -1,38 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_3: 3.2.4 -> 3.2.5
-Date: Fri, 02 Jul 2021 18:28:08 +0000
-Message-ID: <129012.patch.d7e08efa95c9@nixpkgs.nixlore.dev>
-In-Reply-To: <129012@nixpkgs.nixlore.dev>
-References: <129012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isomd5sum: support cross: move python to nativeBuildInputs
+Date: Fri, 02 Jul 2021 18:32:04 +0000
+Message-ID: <129013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129012/commits/d7e08efa95c983ac8b2ab38c7cc6b417f65088e0
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129013
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index ae6187e207e9..7ee41a962c73 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "3.2.4";
-+  version = "3.2.5";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "15pjwyvrx4n8gi8n51b14wp54bg4jqapr25p52597zn6ikdxijb6";
-+    sha256 = "1kam3301jl53vm0mhflwwsqy5d7kb5dksmjanlaj7v7xakm5z81x";
-   };
- 
-   patches = lib.optional withGdal
+Support cross-compilation for this package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - [x] implantisomd5 (with qemu-aarch64)
+  - [x] checkisomd5 (with qemu-aarch64)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129013
+base-commit: 3605a1f3622718f67ee8649b1c7a87c58d08f34c
