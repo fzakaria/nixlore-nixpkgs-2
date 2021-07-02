@@ -1,38 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.discogs_client: 2.3.0 -> 2.3.12
-Date: Fri, 02 Jul 2021 20:01:05 +0000
-Message-ID: <129027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.discogs_client: 2.3.0 -> 2.3.12
+Date: Fri, 02 Jul 2021 20:01:06 +0000
+Message-ID: <129027.patch.02de971fc24a@nixpkgs.nixlore.dev>
+In-Reply-To: <129027@nixpkgs.nixlore.dev>
+References: <129027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129027/commits/02de971fc24ad37eef13a914112cb5addf63381e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.3.12
-
-Change log: https://github.com/joalla/discogs_client/releases/tag/v2.3.12
-
-Rename from `discogs_client` to `discogs-client`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129027
-base-commit: 23eedec235f9362a2e49c50bab8af924aa89370f
+ .../python-modules/discogs_client/default.nix | 37 +++++++++++++++----
+ 1 file changed, 29 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/discogs_client/default.nix b/pkgs/development/python-modules/discogs_client/default.nix
+index e522ac4b6c9d..e47922f9577a 100644
+--- a/pkgs/development/python-modules/discogs_client/default.nix
++++ b/pkgs/development/python-modules/discogs_client/default.nix
+@@ -1,19 +1,40 @@
+-{ lib, buildPythonPackage, fetchPypi, requests, oauthlib }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++, oauthlib
++, python-dateutil
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "discogs-client";
+-  version = "2.3.0";
++  version = "2.3.12";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "cc979fcbb5283f74d388c7111c8ed6bef920b01614a014d6b1c5d6fbb554bfc3";
++
++  src = fetchFromGitHub {
++    owner = "joalla";
++    repo = "discogs_client";
++    rev = "v${version}";
++    sha256 = "0y553x8rkgmqqg980n62pwdxbp75xalkhlb6k5g0cms42ggy5fsc";
+   };
+ 
+-  propagatedBuildInputs = [ requests oauthlib ];
++  propagatedBuildInputs = [
++    requests
++    oauthlib
++    python-dateutil
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "discogs_client" ];
+ 
+   meta = with lib; {
+-    description = "Official Python API client for Discogs";
++    description = "Unofficial Python API client for Discogs";
++    homepage = "https://github.com/joalla/discogs_client";
+     license = licenses.bsd2;
+-    homepage = "https://github.com/discogs/discogs_client";
++    maintainers = with maintainers; [ fab ];
+   };
+ }
