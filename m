@@ -1,91 +1,101 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] glsurf: use ocamlPackages_4_05
+Subject: [PATCH 1/1] gstreamer: support cross by disabling introspection
 Date: Fri, 02 Jul 2021 19:10:56 +0000
-Message-ID: <129018.patch.ba01fb866ab5@nixpkgs.nixlore.dev>
-In-Reply-To: <129018@nixpkgs.nixlore.dev>
-References: <129018@nixpkgs.nixlore.dev>
+Message-ID: <129019.patch.dc98b9aa7dad@nixpkgs.nixlore.dev>
+In-Reply-To: <129019@nixpkgs.nixlore.dev>
+References: <129019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129018/commits/ba01fb866ab52147f62eb68ffab89f73e32b5232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129019/commits/dc98b9aa7dad17274b7df45c1a5b705607195d07
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to somewhat newer OCaml, so we can hopefully retire older sets in
-the future.
 ---
- .../science/math/glsurf/default.nix           | 32 +++++++++++++++----
- pkgs/top-level/all-packages.nix               |  3 +-
- 2 files changed, 27 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/gstreamer/bad/default.nix         | 2 ++
+ pkgs/development/libraries/gstreamer/base/default.nix        | 2 ++
+ pkgs/development/libraries/gstreamer/core/default.nix        | 2 ++
+ pkgs/development/libraries/gstreamer/devtools/default.nix    | 2 ++
+ pkgs/development/libraries/gstreamer/ges/default.nix         | 2 ++
+ pkgs/development/libraries/gstreamer/rtsp-server/default.nix | 2 ++
+ 6 files changed, 12 insertions(+)
 
-diff --git a/pkgs/applications/science/math/glsurf/default.nix b/pkgs/applications/science/math/glsurf/default.nix
-index 208bb95f930e..58b2a617bd63 100644
---- a/pkgs/applications/science/math/glsurf/default.nix
-+++ b/pkgs/applications/science/math/glsurf/default.nix
-@@ -1,7 +1,12 @@
--{ lib, stdenv, fetchurl, ocamlPackages, libGLU, libGL, freeglut, giflib
--, libmysqlclient, mpfr, gmp, libtiff, libjpeg, libpng
-+{ lib, stdenv, fetchurl, ocamlPackages, makeWrapper
-+, libGLU, libGL, freeglut, mpfr, gmp
-+, pkgsHostTarget
- }:
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index faf38a1a05fb..5723323defd6 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -292,6 +292,8 @@ stdenv.mkDerivation rec {
+     # `applemedia/videotexturecache.h` requires `gst/gl/gl.h`,
+     # but its meson build system does not declare the dependency.
+     "-Dapplemedia=disabled"
++  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "-Dintrospection=disabled"
+   ];
  
-+let
-+  inherit (pkgsHostTarget.targetPackages.stdenv) cc;
-+in
-+
- stdenv.mkDerivation {
-   name = "glsurf-3.3.1";
+   # Argument list too long
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index 699f70a0788a..3e00050ada2f 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -105,6 +105,8 @@ stdenv.mkDerivation rec {
+     "-Dgl-graphene=disabled" # not packaged in nixpkgs as of writing
+     # See https://github.com/GStreamer/gst-plugins-base/blob/d64a4b7a69c3462851ff4dcfa97cc6f94cd64aef/meson_options.txt#L15 for a list of choices
+     "-Dgl_winsys=${lib.concatStringsSep "," (lib.optional enableX11 "x11" ++ lib.optional enableWayland "wayland" ++ lib.optional enableCocoa "cocoa")}"
++  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "-Dintrospection=disabled"
+   ]
+   ++ lib.optional (!enableX11) "-Dx11=disabled"
+   # TODO How to disable Wayland?
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index 2d43a02725f9..9cc1675de3ae 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -76,6 +76,8 @@ stdenv.mkDerivation rec {
+     "-Ddbghelp=disabled" # not needed as we already provide libunwind and libdw, and dbghelp is a fallback to those
+     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
+     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
++  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "-Dintrospection=disabled"
+   ] ++ lib.optionals stdenv.isDarwin [
+     # darwin.libunwind doesn't have pkg-config definitions so meson doesn't detect it.
+     "-Dlibunwind=disabled"
+diff --git a/pkgs/development/libraries/gstreamer/devtools/default.nix b/pkgs/development/libraries/gstreamer/devtools/default.nix
+index 517fe9b302d3..12cb6dac6f31 100644
+--- a/pkgs/development/libraries/gstreamer/devtools/default.nix
++++ b/pkgs/development/libraries/gstreamer/devtools/default.nix
+@@ -51,6 +51,8 @@ stdenv.mkDerivation rec {
  
-@@ -10,17 +15,32 @@ stdenv.mkDerivation {
-     sha256 = "0w8xxfnw2snflz8wdr2ca9f5g91w5vbyp1hwlx1v7vg83d4bwqs7";
-   };
+   mesonFlags = [
+     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
++  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "-Dintrospection=disabled"
+   ];
  
--  buildInputs = [ freeglut libGLU libGL libmysqlclient mpfr giflib gmp
--    libtiff libjpeg libpng ]
--  ++ (with ocamlPackages; [
--    ocaml findlib ocaml_mysql lablgl camlimages_4_1_2 mlgmpidl
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ] ++ (with ocamlPackages; [
-+    ocaml findlib
-+  ]);
-+
-+  buildInputs = [
-+    freeglut libGL libGLU mpfr gmp
-+  ] ++ (with ocamlPackages; [
-+    camlp4 lablgl camlimages_4_2_4
-   ]);
+   meta = with lib; {
+diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
+index 6ada053ea012..840b0f252857 100644
+--- a/pkgs/development/libraries/gstreamer/ges/default.nix
++++ b/pkgs/development/libraries/gstreamer/ges/default.nix
+@@ -59,6 +59,8 @@ stdenv.mkDerivation rec {
  
-+  postPatch = ''
-+    for f in callbacks*/Makefile src/Makefile; do
-+      substituteInPlace "$f" --replace "+camlp4" \
-+        "${ocamlPackages.camlp4}/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib/camlp4"
-+    done
-+  '';
-+
-   installPhase = ''
-     mkdir -p $out/bin $out/share/doc/glsurf
-     cp ./src/glsurf.opt $out/bin/glsurf
-     cp ./doc/doc.pdf $out/share/doc/glsurf
-     cp -r ./examples $out/share/doc/glsurf
-+
-+    wrapProgram "$out/bin/glsurf" --set CC "${cc}/bin/${cc.targetPrefix}cc"
-   '';
+   mesonFlags = [
+     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
++  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "-Dintrospection=disabled"
+   ];
  
-   meta = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3f0836216a73..37007241e7e4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15283,8 +15283,7 @@ in
-   glpk = callPackage ../development/libraries/glpk { };
+   postPatch = ''
+diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+index 56596960019b..d66376b64996 100644
+--- a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
++++ b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+@@ -54,6 +54,8 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
+     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
++  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "-Dintrospection=disabled"
+   ];
  
-   glsurf = callPackage ../applications/science/math/glsurf {
--    libpng = libpng12;
--    ocamlPackages = ocaml-ng.ocamlPackages_4_01_0;
-+    ocamlPackages = ocaml-ng.ocamlPackages_4_05;
-   };
- 
-   glui = callPackage ../development/libraries/glui {};
+   postPatch = ''
