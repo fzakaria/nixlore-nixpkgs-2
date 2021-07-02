@@ -1,56 +1,59 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jasom" <jasom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dugong: 3.7.5 -> 3.8.1
-Date: Fri, 02 Jul 2021 22:50:34 +0000
-Message-ID: <129036.c873291477@nixpkgs.nixlore.dev>
-In-Reply-To: <129036@nixpkgs.nixlore.dev>
-References: <129036@nixpkgs.nixlore.dev>
+Subject: matterhorn missing custom emojis file
+Date: Fri, 02 Jul 2021 22:54:31 +0000
+Message-ID: <129048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129036#issuecomment-873291477
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129048
+X-GitHub-Login: jasom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129036` at d125252f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+Builtin Emojis are missing; only custom emojis show up for e.g. reacting to a message or tab-completing when typing an emoji
 
-  3 packages built successfully:
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ensure that `~/.config/matterhorn/emoji.json` does not exist
+2. nix-shell -p matterhorn
+3. run matterhorn and connect to any server (e.g. https://community.mattermost.com/)
+4. type `:smile` followed by the TAB key
 
-- python38Packages.dugong
-- python39Packages.dugong
-- s3ql
+**Expected behavior**
+See a list of emoji including `:smile:` `:smiley:`
 
-  1 suggestion:
+**Observed behavior**
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+On the Mattermost community server there is a custom emoji `:test-smile:` that shows up in the list, but the builtins do not appear.
 
-Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/development/python-modules/dugong/default.nix:30:5:
+**Additional context**
+Matterhorn searches two paths:
+`~/.config/matterhorn/emoji.json` and `MHBIN/emoji/emoji.json` where MHBIN is the path containing the matterhorn binary.  The easiest way to fix this is to copy the emoji directory from the upstream source to `$out/bin`.  I'm insufficiently familiar with how the hackage packages are generated to know how to do this.
+
+**Notify maintainers**
+@Kiwi 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.108, NixOS, 21.05.804.5de44c15758 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(aidenn): `""`
+ - channels(root): `"nixos-21.05.804.5de44c15758, nixos-unstable-21.11pre291991.ea7d4aa9b82"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
-   |
-30 |     maintainers = with maintainers; [ ];
-   |     ^
-```
---------
 
-Result of `nixpkgs-review pr 129036` at d125252f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- python38Packages.dugong
-- python39Packages.dugong
-- s3ql
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/dugong/default.nix:30:5:
-```
-   |
-30 |     maintainers = with maintainers; [ ];
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129048
