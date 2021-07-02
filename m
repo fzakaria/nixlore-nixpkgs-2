@@ -1,38 +1,36 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] pango: 1.48.4 -> 1.48.5
-Date: Fri, 02 Jul 2021 19:09:36 +0000
-Message-ID: <129018.patch.a6b441793a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] glib: 2.68.2 -> 2.68.3
+Date: Fri, 02 Jul 2021 19:09:37 +0000
+Message-ID: <129018.patch.57bbd4e524ef@nixpkgs.nixlore.dev>
 In-Reply-To: <129018@nixpkgs.nixlore.dev>
 References: <129018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129018/commits/a6b441793a877e159e77dbeb0a5943abdb787a19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129018/commits/57bbd4e524ef7f3ac5e21a1d045b6556948142e0
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pango/default.nix | 4 ++--
+ pkgs/development/libraries/glib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index f4dba00d3518..98a97e65a6ff 100644
---- a/pkgs/development/libraries/pango/default.nix
-+++ b/pkgs/development/libraries/pango/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index e15f59757862..3c8fe4d569fa 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -45,11 +45,11 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "pango";
--  version = "1.48.4";
-+  version = "1.48.5";
- 
-   outputs = [ "bin" "out" "dev" "devdoc" ];
+   pname = "glib";
+-  version = "2.68.2";
++  version = "2.68.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0ym3cvajy2asapj8xbhfpy05rak79afrhi32hiss0w900vxi72a1";
-+    sha256 = "0aivpd6l5687lj5293j859zd7vq97yxpzvad0b6jvh3kc54p87jh";
+     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-7Md5ipzANOq9/X8kbm3UYc2/EXX8wumGfMfae3MJ4Ps=";
++    sha256 = "0f1iprj7v0b5wn9njj39dkl25g6filfs7i4ybk20jq821k1a7qg7";
    };
  
-   nativeBuildInputs = [
+   patches = optionals stdenv.isDarwin [
