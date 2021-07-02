@@ -1,152 +1,126 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos: nixos/doc/manual/administration/store-corruption.xml to CommonMark
-Date: Fri, 02 Jul 2021 02:53:35 +0000
-Message-ID: <128935.patch.4df0b9903d39@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos: nixos/doc/manual/administration/network-problems.xml to CommonMark
+Date: Fri, 02 Jul 2021 02:53:36 +0000
+Message-ID: <128935.patch.828474abfb4c@nixpkgs.nixlore.dev>
 In-Reply-To: <128935@nixpkgs.nixlore.dev>
 References: <128935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128935/commits/4df0b9903d391b7531e06ca859c46f261335bdc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128935/commits/828474abfb4ccd324c1fce3da5f7b0ff454bb21e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../store-corruption.section.md               | 28 +++++++++++++++
- .../administration/store-corruption.xml       | 36 -------------------
+ .../network-problems.section.md               | 21 +++++++++++++++
+ .../administration/network-problems.xml       | 27 -------------------
  .../manual/administration/troubleshooting.xml |  2 +-
- .../store-corruption.section.xml              | 34 ++++++++++++++++++
- 4 files changed, 63 insertions(+), 37 deletions(-)
- create mode 100644 nixos/doc/manual/administration/store-corruption.section.md
- delete mode 100644 nixos/doc/manual/administration/store-corruption.xml
- create mode 100644 nixos/doc/manual/from_md/administration/store-corruption.section.xml
+ .../network-problems.section.xml              | 25 +++++++++++++++++
+ 4 files changed, 47 insertions(+), 28 deletions(-)
+ create mode 100644 nixos/doc/manual/administration/network-problems.section.md
+ delete mode 100644 nixos/doc/manual/administration/network-problems.xml
+ create mode 100644 nixos/doc/manual/from_md/administration/network-problems.section.xml
 
-diff --git a/nixos/doc/manual/administration/store-corruption.section.md b/nixos/doc/manual/administration/store-corruption.section.md
+diff --git a/nixos/doc/manual/administration/network-problems.section.md b/nixos/doc/manual/administration/network-problems.section.md
 new file mode 100644
-index 000000000000..bd8a5772b37c
+index 000000000000..d360120d72d0
 --- /dev/null
-+++ b/nixos/doc/manual/administration/store-corruption.section.md
-@@ -0,0 +1,28 @@
-+# Nix Store Corruption {#sec-nix-store-corruption}
++++ b/nixos/doc/manual/administration/network-problems.section.md
+@@ -0,0 +1,21 @@
++# Network Problems {#sec-nix-network-issues}
 +
-+After a system crash, it's possible for files in the Nix store to become
-+corrupted. (For instance, the Ext4 file system has the tendency to
-+replace un-synced files with zero bytes.) NixOS tries hard to prevent
-+this from happening: it performs a `sync` before switching to a new
-+configuration, and Nix's database is fully transactional. If corruption
-+still occurs, you may be able to fix it automatically.
-+
-+If the corruption is in a path in the closure of the NixOS system
-+configuration, you can fix it by doing
-+
-+```ShellSession
-+# nixos-rebuild switch --repair
-+```
-+
-+This will cause Nix to check every path in the closure, and if its
-+cryptographic hash differs from the hash recorded in Nix's database, the
-+path is rebuilt or redownloaded.
-+
-+You can also scan the entire Nix store for corrupt paths:
++Nix uses a so-called *binary cache* to optimise building a package from
++source into downloading it as a pre-built binary. That is, whenever a
++command like `nixos-rebuild` needs a path in the Nix store, Nix will try
++to download that path from the Internet rather than build it from
++source. The default binary cache is `https://cache.nixos.org/`. If this
++cache is unreachable, Nix operations may take a long time due to HTTP
++connection timeouts. You can disable the use of the binary cache by
++adding `--option use-binary-caches false`, e.g.
 +
 +```ShellSession
-+# nix-store --verify --check-contents --repair
++# nixos-rebuild switch --option use-binary-caches false
 +```
 +
-+Any corrupt paths will be redownloaded if they're available in a binary
-+cache; otherwise, they cannot be repaired.
-diff --git a/nixos/doc/manual/administration/store-corruption.xml b/nixos/doc/manual/administration/store-corruption.xml
++If you have an alternative binary cache at your disposal, you can use it
++instead:
++
++```ShellSession
++# nixos-rebuild switch --option binary-caches http://my-cache.example.org/
++```
+diff --git a/nixos/doc/manual/administration/network-problems.xml b/nixos/doc/manual/administration/network-problems.xml
 deleted file mode 100644
-index b9d11152d5e1..000000000000
---- a/nixos/doc/manual/administration/store-corruption.xml
+index 1035e4e056a9..000000000000
+--- a/nixos/doc/manual/administration/network-problems.xml
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,27 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -        xmlns:xlink="http://www.w3.org/1999/xlink"
 -        xmlns:xi="http://www.w3.org/2001/XInclude"
 -        version="5.0"
--        xml:id="sec-nix-store-corruption">
-- <title>Nix Store Corruption</title>
+-        xml:id="sec-nix-network-issues">
+- <title>Network Problems</title>
 -
 - <para>
--  After a system crash, it’s possible for files in the Nix store to become
--  corrupted. (For instance, the Ext4 file system has the tendency to replace
--  un-synced files with zero bytes.) NixOS tries hard to prevent this from
--  happening: it performs a <command>sync</command> before switching to a new
--  configuration, and Nix’s database is fully transactional. If corruption
--  still occurs, you may be able to fix it automatically.
-- </para>
--
-- <para>
--  If the corruption is in a path in the closure of the NixOS system
--  configuration, you can fix it by doing
+-  Nix uses a so-called <emphasis>binary cache</emphasis> to optimise building a
+-  package from source into downloading it as a pre-built binary. That is,
+-  whenever a command like <command>nixos-rebuild</command> needs a path in the
+-  Nix store, Nix will try to download that path from the Internet rather than
+-  build it from source. The default binary cache is
+-  <uri>https://cache.nixos.org/</uri>. If this cache is unreachable, Nix
+-  operations may take a long time due to HTTP connection timeouts. You can
+-  disable the use of the binary cache by adding <option>--option
+-  use-binary-caches false</option>, e.g.
 -<screen>
--<prompt># </prompt>nixos-rebuild switch --repair
+-<prompt># </prompt>nixos-rebuild switch --option use-binary-caches false
 -</screen>
--  This will cause Nix to check every path in the closure, and if its
--  cryptographic hash differs from the hash recorded in Nix’s database, the
--  path is rebuilt or redownloaded.
-- </para>
--
-- <para>
--  You can also scan the entire Nix store for corrupt paths:
+-  If you have an alternative binary cache at your disposal, you can use it
+-  instead:
 -<screen>
--<prompt># </prompt>nix-store --verify --check-contents --repair
+-<prompt># </prompt>nixos-rebuild switch --option binary-caches <replaceable>http://my-cache.example.org/</replaceable>
 -</screen>
--  Any corrupt paths will be redownloaded if they’re available in a binary
--  cache; otherwise, they cannot be repaired.
 - </para>
 -</section>
 diff --git a/nixos/doc/manual/administration/troubleshooting.xml b/nixos/doc/manual/administration/troubleshooting.xml
-index 16cf4f00b26d..218324b299ac 100644
+index 218324b299ac..d447b537335b 100644
 --- a/nixos/doc/manual/administration/troubleshooting.xml
 +++ b/nixos/doc/manual/administration/troubleshooting.xml
-@@ -11,6 +11,6 @@
-  <xi:include href="../from_md/administration/boot-problems.section.xml" />
+@@ -12,5 +12,5 @@
   <xi:include href="../from_md/administration/maintenance-mode.section.xml" />
   <xi:include href="../from_md/administration/rollback.section.xml" />
-- <xi:include href="store-corruption.xml" />
-+ <xi:include href="../from_md/administration/store-corruption.section.xml" />
-  <xi:include href="network-problems.xml" />
+  <xi:include href="../from_md/administration/store-corruption.section.xml" />
+- <xi:include href="network-problems.xml" />
++ <xi:include href="../from_md/administration/network-problems.section.xml" />
  </chapter>
-diff --git a/nixos/doc/manual/from_md/administration/store-corruption.section.xml b/nixos/doc/manual/from_md/administration/store-corruption.section.xml
+diff --git a/nixos/doc/manual/from_md/administration/network-problems.section.xml b/nixos/doc/manual/from_md/administration/network-problems.section.xml
 new file mode 100644
-index 000000000000..9ed572d484dc
+index 000000000000..4c0598ca94e8
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/administration/store-corruption.section.xml
-@@ -0,0 +1,34 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-nix-store-corruption">
-+  <title>Nix Store Corruption</title>
++++ b/nixos/doc/manual/from_md/administration/network-problems.section.xml
+@@ -0,0 +1,25 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-nix-network-issues">
++  <title>Network Problems</title>
 +  <para>
-+    After a system crash, it’s possible for files in the Nix store to
-+    become corrupted. (For instance, the Ext4 file system has the
-+    tendency to replace un-synced files with zero bytes.) NixOS tries
-+    hard to prevent this from happening: it performs a
-+    <literal>sync</literal> before switching to a new configuration, and
-+    Nix’s database is fully transactional. If corruption still occurs,
-+    you may be able to fix it automatically.
-+  </para>
-+  <para>
-+    If the corruption is in a path in the closure of the NixOS system
-+    configuration, you can fix it by doing
-+  </para>
-+  <programlisting>
-+# nixos-rebuild switch --repair
-+</programlisting>
-+  <para>
-+    This will cause Nix to check every path in the closure, and if its
-+    cryptographic hash differs from the hash recorded in Nix’s database,
-+    the path is rebuilt or redownloaded.
-+  </para>
-+  <para>
-+    You can also scan the entire Nix store for corrupt paths:
++    Nix uses a so-called <emphasis>binary cache</emphasis> to optimise
++    building a package from source into downloading it as a pre-built
++    binary. That is, whenever a command like
++    <literal>nixos-rebuild</literal> needs a path in the Nix store, Nix
++    will try to download that path from the Internet rather than build
++    it from source. The default binary cache is
++    <literal>https://cache.nixos.org/</literal>. If this cache is
++    unreachable, Nix operations may take a long time due to HTTP
++    connection timeouts. You can disable the use of the binary cache by
++    adding <literal>--option use-binary-caches false</literal>, e.g.
 +  </para>
 +  <programlisting>
-+# nix-store --verify --check-contents --repair
++# nixos-rebuild switch --option use-binary-caches false
 +</programlisting>
 +  <para>
-+    Any corrupt paths will be redownloaded if they’re available in a
-+    binary cache; otherwise, they cannot be repaired.
++    If you have an alternative binary cache at your disposal, you can
++    use it instead:
 +  </para>
++  <programlisting>
++# nixos-rebuild switch --option binary-caches http://my-cache.example.org/
++</programlisting>
 +</section>
