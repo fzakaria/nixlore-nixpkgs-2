@@ -1,31 +1,37 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] startup-notification: fix cross compilation
-Date: Fri, 02 Jul 2021 19:19:23 +0000
-Message-ID: <129021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] startup-notification: fix cross compilation
+Date: Fri, 02 Jul 2021 19:19:24 +0000
+Message-ID: <129021.patch.273d8ab1b577@nixpkgs.nixlore.dev>
+In-Reply-To: <129021@nixpkgs.nixlore.dev>
+References: <129021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129021/commits/273d8ab1b57763c8d753589b9ba16a94975efbf0
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+assume that realloc implementation is always sane when cross-compiling
 
-Support cross-compilation for this common desktop dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+according to gnu standards this should be ok, so let's just hardcode
+this and hope for the best.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129021
-base-commit: fd4afd6d9b262cda87ac739beac774d79c7de122
+ pkgs/development/libraries/startup-notification/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/startup-notification/default.nix b/pkgs/development/libraries/startup-notification/default.nix
+index f334bb2f35a4..9f330f3f32f8 100644
+--- a/pkgs/development/libraries/startup-notification/default.nix
++++ b/pkgs/development/libraries/startup-notification/default.nix
+@@ -11,6 +11,10 @@ stdenv.mkDerivation {
+     sha256 = "3c391f7e930c583095045cd2d10eb73a64f085c7fde9d260f2652c7cb3cfbe4a";
+   };
+ 
++  configureFlags = lib.optionals (stdenv.buildPlatform != stdenv.targetPlatform) [
++    "lf_cv_sane_realloc=yes"
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libX11 libxcb xcbutil ];
+ 
