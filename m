@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] fn-cli: 0.6.7 -> 0.6.8
-Date: Fri, 02 Jul 2021 19:19:12 +0000
-Message-ID: <129020.patch.810d982caba6@nixpkgs.nixlore.dev>
-In-Reply-To: <129020@nixpkgs.nixlore.dev>
-References: <129020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] startup-notification: fix cross compilation
+Date: Fri, 02 Jul 2021 19:19:23 +0000
+Message-ID: <129021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/810d982caba672198326b9f60fcf533aaf413533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129021
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/fn-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/fn-cli/default.nix b/pkgs/applications/networking/cluster/fn-cli/default.nix
-index 8620c43cdbe7..95e16797cf4f 100644
---- a/pkgs/applications/networking/cluster/fn-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/fn-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "fn";
--  version = "0.6.7";
-+  version = "0.6.8";
- 
-   src = fetchFromGitHub {
-     owner = "fnproject";
-     repo = "cli";
-     rev = version;
--    sha256 = "sha256-50tPR+x3U4XJB6lthEiZjOy2pD8LprSE41ZpH2Px8JY=";
-+    sha256 = "sha256-8b1VyukVMTXLAnvYcjXgTdPtMq3YxJgTpxe25Kj+Wpw=";
-   };
- 
-   vendorSha256 = null;
+Support cross-compilation for this common desktop dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129021
+base-commit: fd4afd6d9b262cda87ac739beac774d79c7de122
