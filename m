@@ -1,40 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.deezer-python: 2.2.4 -> 2.3.0
-Date: Fri, 02 Jul 2021 19:07:31 +0000
-Message-ID: <129017.patch.74f807d9f01d@nixpkgs.nixlore.dev>
-In-Reply-To: <129017@nixpkgs.nixlore.dev>
-References: <129017@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] gstreamer; support cross-compilation
+Date: Fri, 02 Jul 2021 19:09:18 +0000
+Message-ID: <129018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129017/commits/74f807d9f01d1b6f1a2db7b7ae9783816c576c59
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129018
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/deezer-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/deezer-python/default.nix b/pkgs/development/python-modules/deezer-python/default.nix
-index cd24ae0fd3e9..926dadd031cf 100644
---- a/pkgs/development/python-modules/deezer-python/default.nix
-+++ b/pkgs/development/python-modules/deezer-python/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "deezer-python";
--  version = "2.2.4";
-+  version = "2.3.0";
-   disabled = pythonOlder "3.6";
-   format = "pyproject";
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "browniebroke";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "11gqmyf350256gbppak2qv20lg2bmszand4kmks93wphq5yp2iiy";
-+    sha256 = "sha256-pRYC0kJHJ5SKgDdGS1KkQEbv+DkF9oPw/A1GnB0AwfQ=";
-   };
- 
-   nativeBuildInputs = [
+I want to cross-compile a full DE for the pinephone, this is one of the dependencies.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129018
+base-commit: 3895ec33adaf692e50eecd2d347c55f81ab7da10
