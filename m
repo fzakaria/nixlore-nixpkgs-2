@@ -1,38 +1,62 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dugong: 3.7.5 -> 3.8.1
-Date: Fri, 02 Jul 2021 20:44:42 +0000
-Message-ID: <129036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dugong: 3.7.5 -> 3.8.1
+Date: Fri, 02 Jul 2021 20:44:43 +0000
+Message-ID: <129036.patch.a227fe027d7b@nixpkgs.nixlore.dev>
+In-Reply-To: <129036@nixpkgs.nixlore.dev>
+References: <129036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129036/commits/a227fe027d7b752b769d053a221737062d44097d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.8.1
-
-Change log: https://github.com/python-dugong/python-dugong/blob/master/Changes.rst#release-381-2021-01-10
-
-Enable tests and add meta.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129036
-base-commit: 1fc739750a8bd07594acc2c191d8096723a7d56d
+ .../python-modules/dugong/default.nix         | 32 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dugong/default.nix b/pkgs/development/python-modules/dugong/default.nix
+index 09a0f25e18fd..5130ea3b0043 100644
+--- a/pkgs/development/python-modules/dugong/default.nix
++++ b/pkgs/development/python-modules/dugong/default.nix
+@@ -1,14 +1,32 @@
+-{ buildPythonPackage, fetchPypi, pythonOlder }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "dugong";
+-  version = "3.7.5";
++  version = "3.8.1";
++  disabled = pythonOlder "3.3";
+ 
+-  disabled = pythonOlder "3.3"; # Library does not support versions older than 3.3
++  src = fetchFromGitHub {
++    owner = "python-dugong";
++    repo = "python-dugong";
++    rev = "release-${version}";
++    sha256 = "1063c1779idc5nrjzfv5w1xqvyy3crapb2a2xll9y6xphxclnkjc";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "dugong" ];
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    extension = "tar.bz2";
+-    sha256 = "10vjdp21m0gzm096lgl84z184s5l9iz69ppj6acgsc125037dl6h";
++  meta = with lib; {
++    description = "HTTP 1.1 client designed for REST-ful APIs";
++    homepage = "https://github.com/python-dugong/python-dugong/";
++    license = with licenses; [ psfl asl20 ];
++    maintainers = with maintainers; [ ];
+   };
+ }
