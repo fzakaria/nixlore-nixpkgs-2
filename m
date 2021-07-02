@@ -1,44 +1,48 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "jkozak" <jkozak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boundary: 0.3.0 -> 0.4.0
-Date: Fri, 02 Jul 2021 07:56:14 +0000
-Message-ID: <128957.patch.71b306ba1079@nixpkgs.nixlore.dev>
-In-Reply-To: <128957@nixpkgs.nixlore.dev>
-References: <128957@nixpkgs.nixlore.dev>
+Subject: xine-ui does not install
+Date: Fri, 02 Jul 2021 07:57:30 +0000
+Message-ID: <128958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128957/commits/71b306ba1079927e3f57d071bda2b8eaf5aa01a6
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128958
+X-GitHub-Login: jkozak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/boundary/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
-index ab26a39035ea..5c9abf578924 100644
---- a/pkgs/tools/networking/boundary/default.nix
-+++ b/pkgs/tools/networking/boundary/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "boundary";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src =
-     let
-@@ -14,9 +14,9 @@ stdenv.mkDerivation rec {
-         x86_64-darwin = "darwin_amd64";
-       };
-       sha256 = selectSystem {
--        x86_64-linux = "sha256-vBXNDd9p9g1joBMcwt87uI/EIAeKa+QrndCh1kTwZyM=";
--        aarch64-linux = "sha256-Xompe1Q8Q3gAqpQQT04CWDx/f0Yc8HbnkZQbN+faB0g=";
--        x86_64-darwin = "sha256-cE4YrZPNAldCR31O3gI4W/y4RgV7+64yL15obb5uRcY=";
-+        x86_64-linux = "sha256-xHvg2Kdm7hoJ7Dwh4pLXJE+EPcl9Zta/00IN3wRnOzU=";
-+        aarch64-linux = "sha256-Kbr7tZjVcYiejy1CB9r10mqG+0serRx+mjPXds2/TJQ=";
-+        x86_64-darwin = "sha256-a8e3gKTTsK5QRAYrB4/DtrFFGM2In73wKEcEMcbeUTI=";
-       };
-     in
-     fetchzip {
+added `xine-ui` to `environment.systemPackages` and rebuilt, got:
+
+```
+Error in file "/nix/store/45583819lr39jpllbjdv832mvkilkpzs-system-path/share/applications/xine.desktop": "" is an invalid MIME type ("" does not contain a subtype)
+```
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/lp90qhw19dcp79cnlicjg09llgh7dzsz-bash-interactive-4.4-p23-dev
+copying path '/nix/store/lp90qhw19dcp79cnlicjg09llgh7dzsz-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.127, NixOS, 21.05.1252.e9148dc1c30 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(jk): `""`
+ - channels(root): `"nixos-21.05.1252.e9148dc1c30"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128958
