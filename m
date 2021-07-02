@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khal: disable failing tests and cleanup test logic
-Date: Fri, 02 Jul 2021 16:59:57 +0000
-Message-ID: <128942.c873135397@nixpkgs.nixlore.dev>
-In-Reply-To: <128942@nixpkgs.nixlore.dev>
-References: <128942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-06-29 -> 2021-07-02
+Date: Fri, 02 Jul 2021 16:59:58 +0000
+Message-ID: <128944.c873135403@nixpkgs.nixlore.dev>
+In-Reply-To: <128944@nixpkgs.nixlore.dev>
+References: <128944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128942#issuecomment-873135397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128944#issuecomment-873135403
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
