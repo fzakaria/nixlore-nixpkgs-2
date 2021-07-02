@@ -1,33 +1,38 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "Maas Lalani" <maaslalani0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slides: 0.3.0 -> 0.4.0
-Date: Fri, 02 Jul 2021 01:17:55 +0000
-Message-ID: <128931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slides: 0.3.0 -> 0.4.0
+Date: Fri, 02 Jul 2021 01:17:56 +0000
+Message-ID: <128931.patch.86b1023404f5@nixpkgs.nixlore.dev>
+In-Reply-To: <128931@nixpkgs.nixlore.dev>
+References: <128931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128931/commits/86b1023404f5300e3680a30ab0918855e1a01d26
 X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128931
-base-commit: 2e672ed71afb9d0cea962b694ddb4e63a9ee00eb
+ pkgs/applications/misc/slides/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/slides/default.nix b/pkgs/applications/misc/slides/default.nix
+index 4eb0981d81f1..1d1aed3c9260 100644
+--- a/pkgs/applications/misc/slides/default.nix
++++ b/pkgs/applications/misc/slides/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "slides";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "maaslalani";
+     repo = "slides";
+     rev = "v${version}";
+-    sha256 = "00sml6b9q3df9dgl7fpsn6a3qkq6xklnbfvvblf91xdf4ssn7wrx";
++    sha256 = "15f4sn1zsqqhzxnmwb1igh8xhka6li31ygdqgbjvxzm93lkarxvs";
+   };
+ 
+   checkInputs = [
