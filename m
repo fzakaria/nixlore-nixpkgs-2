@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.asdf: 2.7.3 -> 2.8.1
-Date: Fri, 02 Jul 2021 17:03:58 +0000
-Message-ID: <128992.c873138141@nixpkgs.nixlore.dev>
-In-Reply-To: <128992@nixpkgs.nixlore.dev>
-References: <128992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] haskellPackages: update stackage and hackage
+Date: Fri, 02 Jul 2021 17:03:59 +0000
+Message-ID: <128993.c873138153@nixpkgs.nixlore.dev>
+In-Reply-To: <128993@nixpkgs.nixlore.dev>
+References: <128993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128992#issuecomment-873138141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128993#issuecomment-873138153
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
