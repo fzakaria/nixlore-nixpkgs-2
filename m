@@ -1,36 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lmnotify: 0.0.4 -> 0.0.6
-Date: Fri, 02 Jul 2021 11:50:45 +0000
-Message-ID: <128982.patch.6b26bd1959c0@nixpkgs.nixlore.dev>
-In-Reply-To: <128982@nixpkgs.nixlore.dev>
-References: <128982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mold: init at 0.9.2
+Date: Fri, 02 Jul 2021 11:52:18 +0000
+Message-ID: <128889.rc662956106@nixpkgs.nixlore.dev>
+In-Reply-To: <128889.patch.c64bc214efe7@nixpkgs.nixlore.dev>
+References: <128889@nixpkgs.nixlore.dev> <128889.patch.c64bc214efe7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128982/commits/6b26bd1959c082f50639009cde6bd5dabf35b671
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#discussion_r662956106
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lmnotify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +    owner = "rui314";
+> +    repo = "mold";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-yIkW6OCXhlHZ1jC8/yMAdJbSgY9K40POT2zWv6wYr5E=";
+> +  };
+> +  nativeBuildInputs = [ clang_12 cmake lld_12 tbb xxHash zlib openssl git ];
+> +  dontUseCmakeConfigure = true;
+> +  buildPhase = "make -j $NIX_BUILD_CORES";
 
-diff --git a/pkgs/development/python-modules/lmnotify/default.nix b/pkgs/development/python-modules/lmnotify/default.nix
-index 340e8386a0ea..4e5526a424da 100644
---- a/pkgs/development/python-modules/lmnotify/default.nix
-+++ b/pkgs/development/python-modules/lmnotify/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "lmnotify";
--  version = "0.0.4";
-+  version = "0.0.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1l0h4yab7ix8psf65iygc1wy5xwq3v2rwwjixvd8rwk46d2477dx";
-+    sha256 = "sha256-cCP7BU2f7QJe9gAI298cvkp3OGijvBv8G1RN7qfZ5PE=";
-   };
- 
-   propagatedBuildInputs = [ oauthlib requests requests_oauthlib ];
+Not sure the NIX_BUILD_CORES is useful
