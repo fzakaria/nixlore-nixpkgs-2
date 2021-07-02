@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mold: init at 0.9.2
-Date: Fri, 02 Jul 2021 20:05:14 +0000
-Message-ID: <128889.c873231491@nixpkgs.nixlore.dev>
-In-Reply-To: <128889@nixpkgs.nixlore.dev>
-References: <128889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: use `--enable-static-pie` only on supported platforms
+Date: Fri, 02 Jul 2021 20:07:07 +0000
+Message-ID: <129004.merged.1625256427@nixpkgs.nixlore.dev>
+In-Reply-To: <129004@nixpkgs.nixlore.dev>
+References: <129004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#issuecomment-873231491
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129004
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nitsky Separate commit
+Merged into staging as 6ff28fc3e6d31fe953184e58985deb5e94b9159a.
