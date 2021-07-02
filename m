@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deezer-python: 2.2.4 -> 2.3.0
-Date: Fri, 02 Jul 2021 21:13:39 +0000
-Message-ID: <129017.c873259294@nixpkgs.nixlore.dev>
-In-Reply-To: <129017@nixpkgs.nixlore.dev>
-References: <129017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiomusiccast: 0.8.0 -> 0.8.1
+Date: Fri, 02 Jul 2021 21:14:33 +0000
+Message-ID: <128996.r698502565@nixpkgs.nixlore.dev>
+In-Reply-To: <128996@nixpkgs.nixlore.dev>
+References: <128996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129017#issuecomment-873259294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128996#pullrequestreview-698502565
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129017` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Looks good to me.
 
-- python38Packages.deezer-python
-- python39Packages.deezer-python
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
