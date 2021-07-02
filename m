@@ -1,23 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
-Date: Thu, 01 Jul 2021 22:10:05 +0000
-Message-ID: <128503.rc662620328@nixpkgs.nixlore.dev>
-In-Reply-To: <128503.rc660018277@nixpkgs.nixlore.dev>
-References: <128503@nixpkgs.nixlore.dev> <128503.rc660018277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: 24.0.2 -> 24.0.3
+Date: Fri, 02 Jul 2021 04:11:28 +0000
+Message-ID: <128544.c872698478@nixpkgs.nixlore.dev>
+In-Reply-To: <128544@nixpkgs.nixlore.dev>
+References: <128544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r662620328
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128544#issuecomment-872698478
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -23,6 +23,8 @@ assertExecutable() {
->  
->  # --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
->  # --suffix
-> +# --prefix-dedup    ENV SEP VAL   : same as --prefix/--suffix, but adding the same value twice skips it
-> +# --suffix-dedup
-
-Thanks @talyz for bearing with me!
+I'm just waiting for a more recent release of nixpkgs to test this again. Last time I tested it took 24h on my system
