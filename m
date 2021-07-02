@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twitterapi: 2.7.3 -> 2.7.4
-Date: Fri, 02 Jul 2021 16:59:38 +0000
-Message-ID: <128917.c873135237@nixpkgs.nixlore.dev>
-In-Reply-To: <128917@nixpkgs.nixlore.dev>
-References: <128917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.50 -> 6.0.51
+Date: Fri, 02 Jul 2021 16:59:39 +0000
+Message-ID: <128918.c873135242@nixpkgs.nixlore.dev>
+In-Reply-To: <128918@nixpkgs.nixlore.dev>
+References: <128918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128917#issuecomment-873135237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128918#issuecomment-873135242
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
