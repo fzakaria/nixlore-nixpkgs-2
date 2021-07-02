@@ -1,27 +1,36 @@
-From: "nitsky" <nitsky@users.noreply.github.com>
+From: "mmequignon" <mmequignon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mold: init at 0.9.2
-Date: Fri, 02 Jul 2021 15:50:51 +0000
-Message-ID: <128889.rc663107497@nixpkgs.nixlore.dev>
-In-Reply-To: <128889.rc662959942@nixpkgs.nixlore.dev>
-References: <128889@nixpkgs.nixlore.dev> <128889.rc662959942@nixpkgs.nixlore.dev>
+Subject: Re: pulse/alsa: No output devices detected since last update
+Date: Fri, 02 Jul 2021 15:55:46 +0000
+Message-ID: <128925.c873098501@nixpkgs.nixlore.dev>
+In-Reply-To: <128925@nixpkgs.nixlore.dev>
+References: <128925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#discussion_r663107497
-X-GitHub-Login: nitsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128925#issuecomment-873098501
+X-GitHub-Login: mmequignon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +    sha256 = "sha256-yIkW6OCXhlHZ1jC8/yMAdJbSgY9K40POT2zWv6wYr5E=";
-> +  };
-> +  nativeBuildInputs = [ clang_12 cmake lld_12 tbb xxHash zlib openssl git ];
-> +  dontUseCmakeConfigure = true;
-> +  buildPhase = "make -j $NIX_BUILD_CORES";
-> +  installPhase = "mkdir -p $out $out/bin $out/share/man/man1 && PREFIX=$out make install";
-> +  meta = {
-> +    description = "mold is a high performance drop-in replacement for existing unix linkers.";
+> I use plain ALSA and also ran into this issue.
+> 
+> I have two sound cards, so I fixed the problem by setting the default card like this:
+> 
+> ```
+>   sound = {
+>     enable = true;
+>     extraConfig = ''
+>       pcm.!default {
+>         type hw
+>         card 1
+>       }
+>       
+>       ctl.!default {
+>         type hw           
+>         card 1
+>       }
+>     '';
+>   };
+> ```
 
-I changed it to "A high performance drop-in replacement for existing unix linkers", including the instruction at the link you sent to omit the name of the package.
+It does not work for me as I'm using pulse, and the two of my cards, but I'm sure it works otherwise, thanks! :smile:
