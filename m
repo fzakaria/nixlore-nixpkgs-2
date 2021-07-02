@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.distributed: 2021.6.1 -> 2021.6.2
-Date: Fri, 02 Jul 2021 21:41:02 +0000
-Message-ID: <129039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dask: 2021.06.1 -> 2021.06.2
+Date: Fri, 02 Jul 2021 21:41:03 +0000
+Message-ID: <129039.patch.6ae86bd0f6d0@nixpkgs.nixlore.dev>
+In-Reply-To: <129039@nixpkgs.nixlore.dev>
+References: <129039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129039/commits/6ae86bd0f6d0e44f459919ee2c7be7a0877d6b46
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2021.6.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129039
-base-commit: 8cc04d3c8634829f75f1d3fca98bfcbc44f276ce
+ pkgs/development/python-modules/dask/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index b51ac1701a2e..208856490b86 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -20,14 +20,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "dask";
+-  version = "2021.06.1";
++  version = "2021.06.2";
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "dask";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-wrUqLSmlKhd0NSjWBwbow8aX53ZBTgl2n4lEmvxC3bs=";
++    sha256 = "sha256-qvfjdijzlqaJQrDztRAVr5PudTaVd3WOTBid2ElZQgg=";
+   };
+ 
+   propagatedBuildInputs = [
