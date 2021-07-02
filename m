@@ -1,39 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.starlette: fix build
-Date: Fri, 02 Jul 2021 19:45:30 +0000
-Message-ID: <129025.patch.edabf1806ada@nixpkgs.nixlore.dev>
-In-Reply-To: <129025@nixpkgs.nixlore.dev>
-References: <129025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest: 5.12.12 -> 5.13
+Date: Fri, 02 Jul 2021 19:52:26 +0000
+Message-ID: <128785.c873226006@nixpkgs.nixlore.dev>
+In-Reply-To: <128785@nixpkgs.nixlore.dev>
+References: <128785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129025/commits/edabf1806adaf61a29e98d88d9b7ac2a0225633f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128785#issuecomment-873226006
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/starlette/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> This broke `nvidiaPackages.stable` on `latest`. It seems `nvidia 460.67` doesn't build against `linux 5.13` without [these patches](https://forums.developer.nvidia.com/t/460-67-incompatible-with-kernel-5-13-at-the-moment/177543). `nvidiaBeta` does, but is not usable for prime users at the moment because [X crashes when a second screen is attached](https://forums.developer.nvidia.com/t/470-42-01-and-earlier-geforce-940m-optimus-xorg-crash-in-nvidia-drv-so-nvidiaunlock-0x40b654-gnome-session-with-3d-fullscreen-application/181876)
 
-diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-index 694b678930b2..3079b60564f1 100644
---- a/pkgs/development/python-modules/starlette/default.nix
-+++ b/pkgs/development/python-modules/starlette/default.nix
-@@ -53,9 +53,13 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
- 
--  # fails to import graphql, but integrated graphql support is about to
--  # be removed in 0.15, see https://github.com/encode/starlette/pull/1135.
--  disabledTestPaths = [ "tests/test_graphql.py" ];
-+  disabledTestPaths = [
-+    # fails to import graphql, but integrated graphql support is about to
-+    # be removed in 0.15, see https://github.com/encode/starlette/pull/1135.
-+    "tests/test_graphql.py"
-+    # contextfunction was removed in Jinja 3.1
-+    "tests/test_templates.py"
-+  ];
- 
-   pythonImportsCheck = [ "starlette" ];
- 
+We should probably emit a warning around `_latest` stating that you will likely be broken every kernel release, dependening on module usage.
