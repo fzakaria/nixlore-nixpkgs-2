@@ -1,36 +1,15 @@
-From: "mmequignon" <mmequignon@users.noreply.github.com>
+From: "superwhiskers" <superwhiskers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pulse/alsa: No output devices detected since last update
-Date: Fri, 02 Jul 2021 15:55:46 +0000
-Message-ID: <128925.c873098501@nixpkgs.nixlore.dev>
-In-Reply-To: <128925@nixpkgs.nixlore.dev>
-References: <128925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencolorio: combine `dev` and `out` outputs of expat when building
+Date: Fri, 02 Jul 2021 16:01:32 +0000
+Message-ID: <128808.c873102052@nixpkgs.nixlore.dev>
+In-Reply-To: <128808@nixpkgs.nixlore.dev>
+References: <128808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128925#issuecomment-873098501
-X-GitHub-Login: mmequignon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128808#issuecomment-873102052
+X-GitHub-Login: superwhiskers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I use plain ALSA and also ran into this issue.
-> 
-> I have two sound cards, so I fixed the problem by setting the default card like this:
-> 
-> ```
->   sound = {
->     enable = true;
->     extraConfig = ''
->       pcm.!default {
->         type hw
->         card 1
->       }
->       
->       ctl.!default {
->         type hw           
->         card 1
->       }
->     '';
->   };
-> ```
-
-It does not work for me as I'm using pulse, and the two of my cards, but I'm sure it works otherwise, thanks! :smile:
+alright. i'll close this then
