@@ -1,34 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bleak: 0.11.0 -> 0.12.0
-Date: Fri, 02 Jul 2021 23:03:29 +0000
-Message-ID: <129052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bleak: 0.11.0 -> 0.12.0
+Date: Fri, 02 Jul 2021 23:03:30 +0000
+Message-ID: <129052.patch.4932dbdc95dd@nixpkgs.nixlore.dev>
+In-Reply-To: <129052@nixpkgs.nixlore.dev>
+References: <129052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129052/commits/4932dbdc95dd3dde3d023624b147dfb3bc499372
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.12.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129052
-base-commit: e23072af788bc0cde5004f6232b898f12d26df95
+ pkgs/development/python-modules/bleak/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
+index f229beb2b049..aecc904af503 100644
+--- a/pkgs/development/python-modules/bleak/default.nix
++++ b/pkgs/development/python-modules/bleak/default.nix
+@@ -4,13 +4,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "bleak";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1zs5lz3r17a2xn19i4na132iccyjsl9navj0d3v7gks7hlcad5kp";
++    sha256 = "sha256-pNHz24YjB6FB9ZLC3LoXS+2qzhforflNXzG6OWFqCvk=";
+   };
+ 
+   postPatch = ''
