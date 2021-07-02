@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.pkg: init at 5.3.0
-Date: Fri, 02 Jul 2021 17:02:14 +0000
-Message-ID: <128967.c873136694@nixpkgs.nixlore.dev>
-In-Reply-To: <128967@nixpkgs.nixlore.dev>
-References: <128967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydaikin: 2.4.3 -> 2.4.4
+Date: Fri, 02 Jul 2021 17:02:15 +0000
+Message-ID: <128966.c873136701@nixpkgs.nixlore.dev>
+In-Reply-To: <128966@nixpkgs.nixlore.dev>
+References: <128966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128967#issuecomment-873136694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128966#issuecomment-873136701
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
