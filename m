@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yandex-browser: init at 21.5.3.753-1
+Subject: Re: [PATCH 0/1] masterpdfeditor: mark as broken, drop myself from maintainers
 Date: Fri, 02 Jul 2021 16:59:56 +0000
-Message-ID: <128940.c873135383@nixpkgs.nixlore.dev>
-In-Reply-To: <128940@nixpkgs.nixlore.dev>
-References: <128940@nixpkgs.nixlore.dev>
+Message-ID: <128941.c873135388@nixpkgs.nixlore.dev>
+In-Reply-To: <128941@nixpkgs.nixlore.dev>
+References: <128941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128940#issuecomment-873135383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128941#issuecomment-873135388
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
