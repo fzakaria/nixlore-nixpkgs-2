@@ -1,222 +1,210 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos: nixos/doc/manual/administration/declarative-containers.xml to CommonMark
-Date: Fri, 02 Jul 2021 04:02:40 +0000
-Message-ID: <128937.patch.4f0efa8d7db2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos: nixos/doc/manual/administration/container-networking.xml to CommonMark
+Date: Fri, 02 Jul 2021 04:02:41 +0000
+Message-ID: <128937.patch.9b52df304bb8@nixpkgs.nixlore.dev>
 In-Reply-To: <128937@nixpkgs.nixlore.dev>
 References: <128937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128937/commits/4f0efa8d7db269720192f6a4e3a2ffcbe35e30b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128937/commits/9b52df304bb8e4f2ef0f00ad1cdabcc3243e7733
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
+ .../container-networking.section.md           | 44 ++++++++++++++
+ .../administration/container-networking.xml   | 59 -------------------
  .../doc/manual/administration/containers.xml  |  2 +-
- .../declarative-containers.section.md         | 48 +++++++++++++++
- .../administration/declarative-containers.xml | 60 -------------------
- .../declarative-containers.section.xml        | 60 +++++++++++++++++++
- 4 files changed, 109 insertions(+), 61 deletions(-)
- create mode 100644 nixos/doc/manual/administration/declarative-containers.section.md
- delete mode 100644 nixos/doc/manual/administration/declarative-containers.xml
- create mode 100644 nixos/doc/manual/from_md/administration/declarative-containers.section.xml
+ .../container-networking.section.xml          | 54 +++++++++++++++++
+ 4 files changed, 99 insertions(+), 60 deletions(-)
+ create mode 100644 nixos/doc/manual/administration/container-networking.section.md
+ delete mode 100644 nixos/doc/manual/administration/container-networking.xml
+ create mode 100644 nixos/doc/manual/from_md/administration/container-networking.section.xml
 
-diff --git a/nixos/doc/manual/administration/containers.xml b/nixos/doc/manual/administration/containers.xml
-index 0ea6844146e8..f149ce7bbfe6 100644
---- a/nixos/doc/manual/administration/containers.xml
-+++ b/nixos/doc/manual/administration/containers.xml
-@@ -29,6 +29,6 @@
-   independently from the host system.
-  </para>
-  <xi:include href="../from_md/administration/imperative-containers.section.xml" />
-- <xi:include href="declarative-containers.xml" />
-+ <xi:include href="../from_md/administration/declarative-containers.section.xml" />
-  <xi:include href="container-networking.xml" />
- </chapter>
-diff --git a/nixos/doc/manual/administration/declarative-containers.section.md b/nixos/doc/manual/administration/declarative-containers.section.md
+diff --git a/nixos/doc/manual/administration/container-networking.section.md b/nixos/doc/manual/administration/container-networking.section.md
 new file mode 100644
-index 000000000000..273672fc10ca
+index 000000000000..0873768376cc
 --- /dev/null
-+++ b/nixos/doc/manual/administration/declarative-containers.section.md
-@@ -0,0 +1,48 @@
-+# Declarative Container Specification {#sec-declarative-containers}
++++ b/nixos/doc/manual/administration/container-networking.section.md
+@@ -0,0 +1,44 @@
++# Container Networking {#sec-container-networking}
 +
-+You can also specify containers and their configuration in the host's
-+`configuration.nix`. For example, the following specifies that there
-+shall be a container named `database` running PostgreSQL:
++When you create a container using `nixos-container create`, it gets it
++own private IPv4 address in the range `10.233.0.0/16`. You can get the
++container's IPv4 address as follows:
 +
-+```nix
-+containers.database =
-+  { config =
-+      { config, pkgs, ... }:
-+      { services.postgresql.enable = true;
-+      services.postgresql.package = pkgs.postgresql_9_6;
-+      };
-+  };
++```ShellSession
++# nixos-container show-ip foo
++10.233.4.2
++
++$ ping -c1 10.233.4.2
++64 bytes from 10.233.4.2: icmp_seq=1 ttl=64 time=0.106 ms
 +```
 +
-+If you run `nixos-rebuild switch`, the container will be built. If the
-+container was already running, it will be updated in place, without
-+rebooting. The container can be configured to start automatically by
-+setting `containers.database.autoStart = true` in its configuration.
++Networking is implemented using a pair of virtual Ethernet devices. The
++network interface in the container is called `eth0`, while the matching
++interface in the host is called `ve-container-name` (e.g., `ve-foo`).
++The container has its own network namespace and the `CAP_NET_ADMIN`
++capability, so it can perform arbitrary network configuration such as
++setting up firewall rules, without affecting or having access to the
++host's network.
 +
-+By default, declarative containers share the network namespace of the
-+host, meaning that they can listen on (privileged) ports. However, they
-+cannot change the network configuration. You can give a container its
-+own network as follows:
++By default, containers cannot talk to the outside network. If you want
++that, you should set up Network Address Translation (NAT) rules on the
++host to rewrite container traffic to use your external IP address. This
++can be accomplished using the following configuration on the host:
 +
 +```nix
-+containers.database = {
-+  privateNetwork = true;
-+  hostAddress = "192.168.100.10";
-+  localAddress = "192.168.100.11";
-+};
++networking.nat.enable = true;
++networking.nat.internalInterfaces = ["ve-+"];
++networking.nat.externalInterface = "eth0";
 +```
 +
-+This gives the container a private virtual Ethernet interface with IP
-+address `192.168.100.11`, which is hooked up to a virtual Ethernet
-+interface on the host with IP address `192.168.100.10`. (See the next
-+section for details on container networking.)
++where `eth0` should be replaced with the desired external interface.
++Note that `ve-+` is a wildcard that matches all container interfaces.
 +
-+To disable the container, just remove it from `configuration.nix` and
-+run `nixos-rebuild
-+  switch`. Note that this will not delete the root directory of the
-+container in `/var/lib/containers`. Containers can be destroyed using
-+the imperative method: `nixos-container destroy foo`.
++If you are using Network Manager, you need to explicitly prevent it from
++managing container interfaces:
 +
-+Declarative containers can be started and stopped using the
-+corresponding systemd service, e.g.
-+`systemctl start container@database`.
-diff --git a/nixos/doc/manual/administration/declarative-containers.xml b/nixos/doc/manual/administration/declarative-containers.xml
++```nix
++networking.networkmanager.unmanaged = [ "interface-name:ve-*" ];
++```
++
++You may need to restart your system for the changes to take effect.
+diff --git a/nixos/doc/manual/administration/container-networking.xml b/nixos/doc/manual/administration/container-networking.xml
 deleted file mode 100644
-index d03dbc4d7055..000000000000
---- a/nixos/doc/manual/administration/declarative-containers.xml
+index 42486f01fe8c..000000000000
+--- a/nixos/doc/manual/administration/container-networking.xml
 +++ /dev/null
-@@ -1,60 +0,0 @@
+@@ -1,59 +0,0 @@
 -<section  xmlns="http://docbook.org/ns/docbook"
 -          xmlns:xlink="http://www.w3.org/1999/xlink"
 -          xmlns:xi="http://www.w3.org/2001/XInclude"
 -          version="5.0"
--          xml:id="sec-declarative-containers">
-- <title>Declarative Container Specification</title>
+-          xml:id="sec-container-networking">
+- <title>Container Networking</title>
 -
 - <para>
--  You can also specify containers and their configuration in the host’s
--  <filename>configuration.nix</filename>. For example, the following specifies
--  that there shall be a container named <literal>database</literal> running
--  PostgreSQL:
+-  When you create a container using <literal>nixos-container create</literal>,
+-  it gets it own private IPv4 address in the range
+-  <literal>10.233.0.0/16</literal>. You can get the container’s IPv4 address
+-  as follows:
+-<screen>
+-<prompt># </prompt>nixos-container show-ip foo
+-10.233.4.2
+-
+-<prompt>$ </prompt>ping -c1 10.233.4.2
+-64 bytes from 10.233.4.2: icmp_seq=1 ttl=64 time=0.106 ms
+-</screen>
+- </para>
+-
+- <para>
+-  Networking is implemented using a pair of virtual Ethernet devices. The
+-  network interface in the container is called <literal>eth0</literal>, while
+-  the matching interface in the host is called
+-  <literal>ve-<replaceable>container-name</replaceable></literal> (e.g.,
+-  <literal>ve-foo</literal>). The container has its own network namespace and
+-  the <literal>CAP_NET_ADMIN</literal> capability, so it can perform arbitrary
+-  network configuration such as setting up firewall rules, without affecting or
+-  having access to the host’s network.
+- </para>
+-
+- <para>
+-  By default, containers cannot talk to the outside network. If you want that,
+-  you should set up Network Address Translation (NAT) rules on the host to
+-  rewrite container traffic to use your external IP address. This can be
+-  accomplished using the following configuration on the host:
 -<programlisting>
--containers.database =
--  { config =
--      { config, pkgs, ... }:
--      { <xref linkend="opt-services.postgresql.enable"/> = true;
--      <xref linkend="opt-services.postgresql.package"/> = pkgs.postgresql_9_6;
--      };
--  };
+-<xref linkend="opt-networking.nat.enable"/> = true;
+-<xref linkend="opt-networking.nat.internalInterfaces"/> = ["ve-+"];
+-<xref linkend="opt-networking.nat.externalInterface"/> = "eth0";
 -</programlisting>
--  If you run <literal>nixos-rebuild switch</literal>, the container will be
--  built. If the container was already running, it will be updated in place,
--  without rebooting. The container can be configured to start automatically by
--  setting <literal>containers.database.autoStart = true</literal> in its
--  configuration.
+-  where <literal>eth0</literal> should be replaced with the desired external
+-  interface. Note that <literal>ve-+</literal> is a wildcard that matches all
+-  container interfaces.
 - </para>
 -
 - <para>
--  By default, declarative containers share the network namespace of the host,
--  meaning that they can listen on (privileged) ports. However, they cannot
--  change the network configuration. You can give a container its own network as
--  follows:
+-  If you are using Network Manager, you need to explicitly prevent it from
+-  managing container interfaces:
 -<programlisting>
--containers.database = {
--  <link linkend="opt-containers._name_.privateNetwork">privateNetwork</link> = true;
--  <link linkend="opt-containers._name_.hostAddress">hostAddress</link> = "192.168.100.10";
--  <link linkend="opt-containers._name_.localAddress">localAddress</link> = "192.168.100.11";
--};
+-networking.networkmanager.unmanaged = [ "interface-name:ve-*" ];
 -</programlisting>
--  This gives the container a private virtual Ethernet interface with IP address
--  <literal>192.168.100.11</literal>, which is hooked up to a virtual Ethernet
--  interface on the host with IP address <literal>192.168.100.10</literal>. (See
--  the next section for details on container networking.)
 - </para>
 -
 - <para>
--  To disable the container, just remove it from
--  <filename>configuration.nix</filename> and run <literal>nixos-rebuild
--  switch</literal>. Note that this will not delete the root directory of the
--  container in <literal>/var/lib/containers</literal>. Containers can be
--  destroyed using the imperative method: <literal>nixos-container destroy
--  foo</literal>.
-- </para>
--
-- <para>
--  Declarative containers can be started and stopped using the corresponding
--  systemd service, e.g. <literal>systemctl start container@database</literal>.
+-  You may need to restart your system for the changes to take effect.
 - </para>
 -</section>
-diff --git a/nixos/doc/manual/from_md/administration/declarative-containers.section.xml b/nixos/doc/manual/from_md/administration/declarative-containers.section.xml
+diff --git a/nixos/doc/manual/administration/containers.xml b/nixos/doc/manual/administration/containers.xml
+index f149ce7bbfe6..8e0e300f367b 100644
+--- a/nixos/doc/manual/administration/containers.xml
++++ b/nixos/doc/manual/administration/containers.xml
+@@ -30,5 +30,5 @@
+  </para>
+  <xi:include href="../from_md/administration/imperative-containers.section.xml" />
+  <xi:include href="../from_md/administration/declarative-containers.section.xml" />
+- <xi:include href="container-networking.xml" />
++ <xi:include href="../from_md/administration/container-networking.section.xml" />
+ </chapter>
+diff --git a/nixos/doc/manual/from_md/administration/container-networking.section.xml b/nixos/doc/manual/from_md/administration/container-networking.section.xml
 new file mode 100644
-index 000000000000..a918314a2723
+index 000000000000..788a2b7b0acb
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/administration/declarative-containers.section.xml
-@@ -0,0 +1,60 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-declarative-containers">
-+  <title>Declarative Container Specification</title>
++++ b/nixos/doc/manual/from_md/administration/container-networking.section.xml
+@@ -0,0 +1,54 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-container-networking">
++  <title>Container Networking</title>
 +  <para>
-+    You can also specify containers and their configuration in the
-+    host’s <literal>configuration.nix</literal>. For example, the
-+    following specifies that there shall be a container named
-+    <literal>database</literal> running PostgreSQL:
++    When you create a container using
++    <literal>nixos-container create</literal>, it gets it own private
++    IPv4 address in the range <literal>10.233.0.0/16</literal>. You can
++    get the container’s IPv4 address as follows:
 +  </para>
-+  <programlisting language="bash">
-+containers.database =
-+  { config =
-+      { config, pkgs, ... }:
-+      { services.postgresql.enable = true;
-+      services.postgresql.package = pkgs.postgresql_9_6;
-+      };
-+  };
++  <programlisting>
++# nixos-container show-ip foo
++10.233.4.2
++
++$ ping -c1 10.233.4.2
++64 bytes from 10.233.4.2: icmp_seq=1 ttl=64 time=0.106 ms
 +</programlisting>
 +  <para>
-+    If you run <literal>nixos-rebuild switch</literal>, the container
-+    will be built. If the container was already running, it will be
-+    updated in place, without rebooting. The container can be configured
-+    to start automatically by setting
-+    <literal>containers.database.autoStart = true</literal> in its
-+    configuration.
++    Networking is implemented using a pair of virtual Ethernet devices.
++    The network interface in the container is called
++    <literal>eth0</literal>, while the matching interface in the host is
++    called <literal>ve-container-name</literal> (e.g.,
++    <literal>ve-foo</literal>). The container has its own network
++    namespace and the <literal>CAP_NET_ADMIN</literal> capability, so it
++    can perform arbitrary network configuration such as setting up
++    firewall rules, without affecting or having access to the host’s
++    network.
 +  </para>
 +  <para>
-+    By default, declarative containers share the network namespace of
-+    the host, meaning that they can listen on (privileged) ports.
-+    However, they cannot change the network configuration. You can give
-+    a container its own network as follows:
++    By default, containers cannot talk to the outside network. If you
++    want that, you should set up Network Address Translation (NAT) rules
++    on the host to rewrite container traffic to use your external IP
++    address. This can be accomplished using the following configuration
++    on the host:
 +  </para>
 +  <programlisting language="bash">
-+containers.database = {
-+  privateNetwork = true;
-+  hostAddress = &quot;192.168.100.10&quot;;
-+  localAddress = &quot;192.168.100.11&quot;;
-+};
++networking.nat.enable = true;
++networking.nat.internalInterfaces = [&quot;ve-+&quot;];
++networking.nat.externalInterface = &quot;eth0&quot;;
 +</programlisting>
 +  <para>
-+    This gives the container a private virtual Ethernet interface with
-+    IP address <literal>192.168.100.11</literal>, which is hooked up to
-+    a virtual Ethernet interface on the host with IP address
-+    <literal>192.168.100.10</literal>. (See the next section for details
-+    on container networking.)
++    where <literal>eth0</literal> should be replaced with the desired
++    external interface. Note that <literal>ve-+</literal> is a wildcard
++    that matches all container interfaces.
 +  </para>
 +  <para>
-+    To disable the container, just remove it from
-+    <literal>configuration.nix</literal> and run
-+    <literal>nixos-rebuild switch</literal>. Note that this will not
-+    delete the root directory of the container in
-+    <literal>/var/lib/containers</literal>. Containers can be destroyed
-+    using the imperative method:
-+    <literal>nixos-container destroy foo</literal>.
++    If you are using Network Manager, you need to explicitly prevent it
++    from managing container interfaces:
 +  </para>
++  <programlisting language="bash">
++networking.networkmanager.unmanaged = [ &quot;interface-name:ve-*&quot; ];
++</programlisting>
 +  <para>
-+    Declarative containers can be started and stopped using the
-+    corresponding systemd service, e.g.
-+    <literal>systemctl start container@database</literal>.
++    You may need to restart your system for the changes to take effect.
 +  </para>
 +</section>
