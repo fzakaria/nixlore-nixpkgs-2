@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: add note about AE to allowDiscards
-Date: Fri, 02 Jul 2021 16:59:41 +0000
-Message-ID: <128920.c873135261@nixpkgs.nixlore.dev>
-In-Reply-To: <128920@nixpkgs.nixlore.dev>
-References: <128920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apksigcopier: init at 1.0.0
+Date: Fri, 02 Jul 2021 16:59:42 +0000
+Message-ID: <128921.c873135265@nixpkgs.nixlore.dev>
+In-Reply-To: <128921@nixpkgs.nixlore.dev>
+References: <128921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128920#issuecomment-873135261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128921#issuecomment-873135265
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
