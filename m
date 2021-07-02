@@ -1,35 +1,31 @@
-From: "Anshorei" <Anshorei@users.noreply.github.com>
+From: "Ansho Rei" <anshorei@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zeronet: fix settings option
-Date: Fri, 02 Jul 2021 10:54:35 +0000
-Message-ID: <128976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zeronet: fix settings option
+Date: Fri, 02 Jul 2021 10:54:36 +0000
+Message-ID: <128976.patch.dffd88e51600@nixpkgs.nixlore.dev>
+In-Reply-To: <128976@nixpkgs.nixlore.dev>
+References: <128976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128976/commits/dffd88e5160038a2881c656b566745c2945d518d
 X-GitHub-Login: Anshorei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The type for the `settings` option was not in line with the type of the `defaultSettings` or the given example making the option impossible to use.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128976
-base-commit: 752035e0788f0f50ae1e2ddb338bdef9b3ba92f7
+ nixos/modules/services/networking/zeronet.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/zeronet.nix b/nixos/modules/services/networking/zeronet.nix
+index f354a9d42c79..93693ae4f96b 100644
+--- a/nixos/modules/services/networking/zeronet.nix
++++ b/nixos/modules/services/networking/zeronet.nix
+@@ -20,7 +20,7 @@ in with lib; {
+     enable = mkEnableOption "zeronet";
+ 
+     settings = mkOption {
+-      type = with types; attrsOf (oneOf [ str int bool (listOf str) ]);
++      type = with types; attrsOf (attrsOf (oneOf [ str int bool (listOf str) ]));
+       default = {};
+       example = literalExample "global.tor = enable;";
+ 
