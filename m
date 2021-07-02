@@ -1,25 +1,37 @@
-From: "cburstedde" <cburstedde@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
-Date: Fri, 02 Jul 2021 12:23:59 +0000
-Message-ID: <128856.c872958327@nixpkgs.nixlore.dev>
-In-Reply-To: <128856@nixpkgs.nixlore.dev>
-References: <128856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] pgadmin4: init at 5.4
+Date: Fri, 02 Jul 2021 12:24:51 +0000
+Message-ID: <128986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#issuecomment-872958327
-X-GitHub-Login: cburstedde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128986
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW, `--with-mpi=1` is the default (PETSc configure looks for an MPI if not explicitly specified; nixpkgs will have it in a unique location and thus needs to specify using `--with-mpi-dir=...` or similar).
+###### Motivation for this change
 
-That matches with my experience.  We can leave the nix logic as is since petsc
-builds fine with and without mpi (tested without mpi and p4est both).
+An attempt to package pgadmin4
 
-> Having PETSc support p4est without MPI would involve
-> 1. `if self.mpi.found:` before `--enable-mpi` https://gitlab.com/petsc/petsc/-/blob/main/config/BuildSystem/config/packages/p4est.py#L34
-> 2. Ensuring that an `MPI_Comm` is not passed to p4est from C code (compiler should tell you in an attempted build).
+NOTE: Currently does not work, but it's pretty close
 
-I'm too constrained to look into 1. myself.  For 2., it would be ok to pass
-sc_MPI_COMM_WORLD to p4est without MPI, which gets replaced trivially.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128986
+base-commit: 357d2c8f6087685fe35cb1889a005a4dd4cce7b8
