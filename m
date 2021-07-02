@@ -1,55 +1,36 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] graphviz: 2.42.2 -> 2.47.2
-Date: Fri, 02 Jul 2021 19:10:38 +0000
-Message-ID: <129018.patch.93e119866dab@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] plantuml: use graphviz instead of graphviz_2_32
+Date: Fri, 02 Jul 2021 19:10:39 +0000
+Message-ID: <129018.patch.e785e1b24be2@nixpkgs.nixlore.dev>
 In-Reply-To: <129018@nixpkgs.nixlore.dev>
 References: <129018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129018/commits/93e119866dab76f749a6eeca31e275aea04a3fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129018/commits/e785e1b24be254cc4cd9efe7717b6d248691faed
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also cleanup some parameters
+Only versions 2.39 through 2.42 were advised against.
 ---
- pkgs/tools/graphics/graphviz/base.nix    | 4 ++--
- pkgs/tools/graphics/graphviz/default.nix | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/graphics/graphviz/base.nix b/pkgs/tools/graphics/graphviz/base.nix
-index 000e2b280891..a6472efaa52c 100644
---- a/pkgs/tools/graphics/graphviz/base.nix
-+++ b/pkgs/tools/graphics/graphviz/base.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb7290c3bec1..5a694a586d56 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7640,11 +7640,7 @@ in
  
- { lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, cairo, expat, flex
- , fontconfig, gd, gettext, gts, libdevil, libjpeg, libpng, libtool, pango
--, bison, fetchpatch, xorg ? null, ApplicationServices }:
-+, bison, fetchpatch, xorg, ApplicationServices, python3 }:
+   pk2cmd = callPackage ../tools/misc/pk2cmd { };
  
- let
-   inherit (lib) optional optionals optionalString;
-@@ -34,7 +34,7 @@ stdenv.mkDerivation {
-     inherit sha256 rev;
-   };
+-  plantuml = callPackage ../tools/misc/plantuml {
+-    # Graphviz 2.39 and 2.40 are discouraged by the PlantUML project, see
+-    # http://plantuml.com/faq (heading: "Which version of Graphviz should I use ?")
+-    graphviz = graphviz_2_32;
+-  };
++  plantuml = callPackage ../tools/misc/plantuml { };
  
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  nativeBuildInputs = [ autoreconfHook pkg-config python3 ];
+   plantuml-server = callPackage ../tools/misc/plantuml-server { };
  
-   buildInputs = [
-     libpng libjpeg expat bison libtool fontconfig gd gts libdevil flex pango
-diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index c79fe3aaf4d5..0662205d17e9 100644
---- a/pkgs/tools/graphics/graphviz/default.nix
-+++ b/pkgs/tools/graphics/graphviz/default.nix
-@@ -1,5 +1,5 @@
- import ./base.nix rec {
--  rev = "da4c2ec6f24ca1b6d1752c6b5bc4389e55682147"; # use rev as tags have disappeared before
--  version = "2.42.2";
--  sha256 = "0lacl11amyvj04j78m63qifljl4c0nkyy50z4bkg8mg9j4hjdy0x";
-+  rev = "a11eb938514725493324d18db1686f9a99c8569f"; # use rev as tags have disappeared before
-+  version = "2.47.2";
-+  sha256 = "sha256-6JFjM/2xl7KVmGhSr6RWgO23UwLDyAif3ONsBG4t/Wc=";
-  }
