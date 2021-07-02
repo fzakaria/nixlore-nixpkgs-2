@@ -1,101 +1,82 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gstreamer: support cross by disabling introspection
-Date: Fri, 02 Jul 2021 19:10:56 +0000
-Message-ID: <129019.patch.dc98b9aa7dad@nixpkgs.nixlore.dev>
-In-Reply-To: <129019@nixpkgs.nixlore.dev>
-References: <129019@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] ocamlPackages.camlimages_4_1_2: remove at 4.1.2
+Date: Fri, 02 Jul 2021 19:10:57 +0000
+Message-ID: <129018.patch.17dc76ca7c28@nixpkgs.nixlore.dev>
+In-Reply-To: <129018@nixpkgs.nixlore.dev>
+References: <129018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129019/commits/dc98b9aa7dad17274b7df45c1a5b705607195d07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129018/commits/17dc76ca7c280e6ec46e5fd27ba059ed269bc6cd
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was only used for glsurf which no longer needs it.
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix         | 2 ++
- pkgs/development/libraries/gstreamer/base/default.nix        | 2 ++
- pkgs/development/libraries/gstreamer/core/default.nix        | 2 ++
- pkgs/development/libraries/gstreamer/devtools/default.nix    | 2 ++
- pkgs/development/libraries/gstreamer/ges/default.nix         | 2 ++
- pkgs/development/libraries/gstreamer/rtsp-server/default.nix | 2 ++
- 6 files changed, 12 insertions(+)
+ .../ocaml-modules/camlimages/4.1.2.nix        | 37 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  7 ----
+ 2 files changed, 44 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/camlimages/4.1.2.nix
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index faf38a1a05fb..5723323defd6 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -292,6 +292,8 @@ stdenv.mkDerivation rec {
-     # `applemedia/videotexturecache.h` requires `gst/gl/gl.h`,
-     # but its meson build system does not declare the dependency.
-     "-Dapplemedia=disabled"
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "-Dintrospection=disabled"
-   ];
+diff --git a/pkgs/development/ocaml-modules/camlimages/4.1.2.nix b/pkgs/development/ocaml-modules/camlimages/4.1.2.nix
+deleted file mode 100644
+index dba303afdf24..000000000000
+--- a/pkgs/development/ocaml-modules/camlimages/4.1.2.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib, stdenv, fetchFromGitLab, fetchpatch, omake, ocaml, findlib
+-, graphicsmagick, ghostscript
+-, freetype, giflib, libjpeg, libpng, libtiff, libXpm
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "camlimages";
+-  version = "4.1.2";
+-
+-  src = fetchFromGitLab {
+-    owner = "camlspotter";
+-    repo = "camlimages";
+-    rev = "98661d507e12ce91a51295a50f244cb8265b4439"; # no tag
+-    sha256 = "0kpxj8wm2m17wjq217jzjpfgv1d7sp4w1yd1gi8ipn5rj4sid2j8";
+-  };
+-
+-  buildInputs = [ ocaml omake findlib graphicsmagick ghostscript ];
+-  propagatedBuildInputs = [ libtiff libjpeg libpng giflib freetype libXpm ];
+-
+-  createFindlibDestdir = true;
+-
+-  buildPhase = ''
+-    omake
+-  '';
+-
+-  installPhase = ''
+-    omake install
+-  '';
+-
+-  meta = with lib; {
+-    branch = "4.1";
+-    homepage = "https://gitlab.com/camlspotter/camlimages";
+-    description = "OCaml image processing library";
+-    license = licenses.lgpl2;
+-    maintainers = [ maintainers.vbgl ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index d30be3da6fa1..6a48ff172b79 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -118,13 +118,6 @@ let
+       then callPackage ../development/ocaml-modules/camomile { }
+       else callPackage ../development/ocaml-modules/camomile/0.8.5.nix { };
  
-   # Argument list too long
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index 699f70a0788a..3e00050ada2f 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -105,6 +105,8 @@ stdenv.mkDerivation rec {
-     "-Dgl-graphene=disabled" # not packaged in nixpkgs as of writing
-     # See https://github.com/GStreamer/gst-plugins-base/blob/d64a4b7a69c3462851ff4dcfa97cc6f94cd64aef/meson_options.txt#L15 for a list of choices
-     "-Dgl_winsys=${lib.concatStringsSep "," (lib.optional enableX11 "x11" ++ lib.optional enableWayland "wayland" ++ lib.optional enableCocoa "cocoa")}"
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "-Dintrospection=disabled"
-   ]
-   ++ lib.optional (!enableX11) "-Dx11=disabled"
-   # TODO How to disable Wayland?
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index 2d43a02725f9..9cc1675de3ae 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -76,6 +76,8 @@ stdenv.mkDerivation rec {
-     "-Ddbghelp=disabled" # not needed as we already provide libunwind and libdw, and dbghelp is a fallback to those
-     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
-     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "-Dintrospection=disabled"
-   ] ++ lib.optionals stdenv.isDarwin [
-     # darwin.libunwind doesn't have pkg-config definitions so meson doesn't detect it.
-     "-Dlibunwind=disabled"
-diff --git a/pkgs/development/libraries/gstreamer/devtools/default.nix b/pkgs/development/libraries/gstreamer/devtools/default.nix
-index 517fe9b302d3..12cb6dac6f31 100644
---- a/pkgs/development/libraries/gstreamer/devtools/default.nix
-+++ b/pkgs/development/libraries/gstreamer/devtools/default.nix
-@@ -51,6 +51,8 @@ stdenv.mkDerivation rec {
+-    camlimages_4_1_2 =
+-      if lib.versionOlder "4.02" ocaml.version
+-      then null
+-      else callPackage ../development/ocaml-modules/camlimages/4.1.2.nix {
+-      libpng = pkgs.libpng12;
+-    };
+-
+     camlimages_4_2_4 = callPackage ../development/ocaml-modules/camlimages/4.2.4.nix { };
  
-   mesonFlags = [
-     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "-Dintrospection=disabled"
-   ];
- 
-   meta = with lib; {
-diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
-index 6ada053ea012..840b0f252857 100644
---- a/pkgs/development/libraries/gstreamer/ges/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ges/default.nix
-@@ -59,6 +59,8 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "-Dintrospection=disabled"
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-index 56596960019b..d66376b64996 100644
---- a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-@@ -54,6 +54,8 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
-     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "-Dintrospection=disabled"
-   ];
- 
-   postPatch = ''
+     camlimages = callPackage ../development/ocaml-modules/camlimages { };
