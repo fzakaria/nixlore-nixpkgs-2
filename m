@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] masterpdfeditor: mark as broken, drop myself from maintainers
-Date: Fri, 02 Jul 2021 06:16:00 +0000
-Message-ID: <128941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] masterpdfeditor: mark as broken, drop myself from maintainers
+Date: Fri, 02 Jul 2021 06:16:01 +0000
+Message-ID: <128941.patch.3f60593bba2f@nixpkgs.nixlore.dev>
+In-Reply-To: <128941@nixpkgs.nixlore.dev>
+References: <128941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128941/commits/3f60593bba2fa1e846b9d5a37226738a292462f7
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +17,20 @@ fail.
 
 I haven't been using this enough frequently to call myself a maintainer,
 so I'll remove myself from that list, too.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128941
-base-commit: f4ccef09990431b2793800e2ecc09a43ba3c0997
+ pkgs/applications/misc/masterpdfeditor/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/masterpdfeditor/default.nix b/pkgs/applications/misc/masterpdfeditor/default.nix
+index 2fd217e3cd6a..72028478e6ee 100644
+--- a/pkgs/applications/misc/masterpdfeditor/default.nix
++++ b/pkgs/applications/misc/masterpdfeditor/default.nix
+@@ -41,6 +41,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://code-industry.net/free-pdf-editor/";
+     license = licenses.unfreeRedistributable;
+     platforms = with platforms; [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ cmcdragonkai flokli ];
++    broken = true;
++    maintainers = with maintainers; [ cmcdragonkai ];
+   };
+ }
