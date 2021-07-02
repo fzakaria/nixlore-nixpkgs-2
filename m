@@ -1,20 +1,36 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildLayeredImage: contents completely replaces /bin
-Date: Fri, 02 Jul 2021 22:41:37 +0000
-Message-ID: <129007.c873289114@nixpkgs.nixlore.dev>
-In-Reply-To: <129007@nixpkgs.nixlore.dev>
-References: <129007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.bytecode: 0.11.0 -> 0.12.0
+Date: Fri, 02 Jul 2021 22:41:44 +0000
+Message-ID: <129046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129007#issuecomment-873289114
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129046
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With overlays, the last layer wins. In this case, that's the "customization layer" aka `contents` layer, where `/bin` is a symlink to 
-a store path.
+###### Motivation for this change
+Update to latest upstream release 0.12.0
 
-It seems that `contents` should be a function of the base image, at least conceptually. We'll probably want to do the merging in fakeroot.
+Enable tests.
 
-`contents` should be redesigned regardless: https://github.com/NixOS/nixpkgs/issues/94636#issuecomment-755246646
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129046
+base-commit: ca8570a88d34250ea481fd9e534a2d25b7d212c4
