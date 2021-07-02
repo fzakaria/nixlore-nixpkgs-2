@@ -1,20 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lmnotify: 0.0.4 -> 0.0.6
-Date: Fri, 02 Jul 2021 21:34:38 +0000
-Message-ID: <128982.c873267811@nixpkgs.nixlore.dev>
-In-Reply-To: <128982@nixpkgs.nixlore.dev>
-References: <128982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-telegram-bot: 13.6 -> 13.7
+Date: Fri, 02 Jul 2021 21:35:11 +0000
+Message-ID: <128981.merged.1625261711@nixpkgs.nixlore.dev>
+In-Reply-To: <128981@nixpkgs.nixlore.dev>
+References: <128981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128982#issuecomment-873267811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128981
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128982` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.lmnotify
-- python39Packages.lmnotify
+Merged into master as 8cc04d3c8634829f75f1d3fca98bfcbc44f276ce.
