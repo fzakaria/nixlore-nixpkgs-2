@@ -1,17 +1,45 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] lean: 3.30.0 -> 3.31.0
-Date: Fri, 02 Jul 2021 18:32:35 +0000
-Message-ID: <129010.r698422780@nixpkgs.nixlore.dev>
-In-Reply-To: <129010@nixpkgs.nixlore.dev>
-References: <129010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pillow: 8.2.0 -> 8.3.1
+Date: Fri, 02 Jul 2021 18:35:17 +0000
+Message-ID: <128936.c873185574@nixpkgs.nixlore.dev>
+In-Reply-To: <128936@nixpkgs.nixlore.dev>
+References: <128936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129010#pullrequestreview-698422780
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128936#issuecomment-873185574
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> getxmp() was added in Pillow 8.2.0. It will now use defusedxml instead. If the dependency is not present, an empty dictionary will be returned and a warning raised. 
 
-https://github.com/leanprover-community/lean/blob/master/doc/changes.md#3310c-29-june-2021 lists backward incompatible changes like removing `lazy_list`. I'm not familiar with lean, but this looks unfit for a backport to stable.
+We should also add defusedxml in this update.
+
+```diff
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index 0f747a8d73e..c6435ef444e 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, buildPythonPackage, fetchPypi, isPyPy, isPy3k
+-, olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
++, defusedxml, olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+ , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
+ }@args:
+ 
+diff --git a/pkgs/development/python-modules/pillow/generic.nix b/pkgs/development/python-modules/pillow/generic.nix
+index 64ae9189559..3e33f1a8aa0 100644
+--- a/pkgs/development/python-modules/pillow/generic.nix
++++ b/pkgs/development/python-modules/pillow/generic.nix
+@@ -31,7 +31,8 @@ buildPythonPackage rec {
+     "test_custom_metadata"
+   ];
+ 
+-  propagatedBuildInputs = [ olefile ];
++  propagatedBuildInputs = [ olefile ]
++    ++ lib.optionals (lib.versionAtLeast version "8.2.0") [ defusedxml ];
+ 
+   checkInputs = [ pytestCheckHook pyroma numpy ];
+ 
+```
