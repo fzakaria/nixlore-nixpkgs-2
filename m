@@ -1,34 +1,76 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.micloud: init at 0.3
-Date: Fri, 02 Jul 2021 09:28:27 +0000
-Message-ID: <128971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.micloud: init at 0.3
+Date: Fri, 02 Jul 2021 09:28:28 +0000
+Message-ID: <128971.patch.4d957e861311@nixpkgs.nixlore.dev>
+In-Reply-To: <128971@nixpkgs.nixlore.dev>
+References: <128971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128971/commits/4d957e8613114d5d7f607febe88c4658e922738e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This will become a Home Assistant dependency in the next release: https://github.com/home-assistant/core/pull/47955
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128971
-base-commit: 752035e0788f0f50ae1e2ddb338bdef9b3ba92f7
+ .../python-modules/micloud/default.nix        | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/micloud/default.nix
+
+diff --git a/pkgs/development/python-modules/micloud/default.nix b/pkgs/development/python-modules/micloud/default.nix
+new file mode 100644
+index 000000000000..3b3bf4484497
+--- /dev/null
++++ b/pkgs/development/python-modules/micloud/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, click
++, requests
++, tzlocal
++}:
++
++buildPythonPackage rec {
++  pname = "micloud";
++  version = "0.3";
++
++  src = fetchFromGitHub {
++    owner = "Squachen";
++    repo = "micloud";
++    rev = "v_${version}";
++    sha256 = "0267zyr79nfb5f9rwdwq3ym258yrpxx1b71xiqmszyz5s83mcixm";
++  };
++
++  propagatedBuildInputs = [
++    click
++    requests
++    tzlocal
++  ];
++
++  # tests require credentials
++  doCheck = false;
++
++  pythonImportsCheck = [ "micloud" ];
++
++  meta = with lib; {
++    description = "Xiaomi cloud connect library";
++    homepage = "https://github.com/Squachen/micloud";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d166332109a0..74b8eea2f028 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5235,6 +5235,8 @@ in {
+ 
+   phonenumbers = callPackage ../development/python-modules/phonenumbers { };
+ 
++  micloud = callPackage ../development/python-modules/micloud { };
++
+   netmap = callPackage ../development/python-modules/netmap { };
+ 
+   openapi-core = callPackage ../development/python-modules/openapi-core { };
