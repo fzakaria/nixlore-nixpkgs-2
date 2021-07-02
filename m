@@ -1,179 +1,309 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos: nixos/doc/manual/installation/installing-pxe.xml to CommonMark
-Date: Fri, 02 Jul 2021 14:56:50 +0000
-Message-ID: <129003.patch.f6a42c131ad6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos: nixos/doc/manual/installation/installing-virtualbox-guest.xml to CommonMark
+Date: Fri, 02 Jul 2021 14:56:51 +0000
+Message-ID: <129003.patch.5a4d8ad834e9@nixpkgs.nixlore.dev>
 In-Reply-To: <129003@nixpkgs.nixlore.dev>
 References: <129003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129003/commits/f6a42c131ad6d2d0604d90deee86d371a639a43d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129003/commits/5a4d8ad834e92d99b39de7e673fe26650cf3a175
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../installation/installing-pxe.section.xml   | 42 ++++++++++++++++
- .../installation/installing-pxe.section.md    | 32 ++++++++++++
- .../manual/installation/installing-pxe.xml    | 50 -------------------
- nixos/doc/manual/installation/installing.xml  |  2 +-
- 4 files changed, 75 insertions(+), 51 deletions(-)
- create mode 100644 nixos/doc/manual/from_md/installation/installing-pxe.section.xml
- create mode 100644 nixos/doc/manual/installation/installing-pxe.section.md
- delete mode 100644 nixos/doc/manual/installation/installing-pxe.xml
+ .../installing-virtualbox-guest.section.xml   |  92 ++++++++++++++++
+ .../installing-virtualbox-guest.section.md    |  59 ++++++++++
+ .../installing-virtualbox-guest.xml           | 103 ------------------
+ nixos/doc/manual/installation/installing.xml  |   2 +-
+ 4 files changed, 152 insertions(+), 104 deletions(-)
+ create mode 100644 nixos/doc/manual/from_md/installation/installing-virtualbox-guest.section.xml
+ create mode 100644 nixos/doc/manual/installation/installing-virtualbox-guest.section.md
+ delete mode 100644 nixos/doc/manual/installation/installing-virtualbox-guest.xml
 
-diff --git a/nixos/doc/manual/from_md/installation/installing-pxe.section.xml b/nixos/doc/manual/from_md/installation/installing-pxe.section.xml
+diff --git a/nixos/doc/manual/from_md/installation/installing-virtualbox-guest.section.xml b/nixos/doc/manual/from_md/installation/installing-virtualbox-guest.section.xml
 new file mode 100644
-index 000000000000..1dd15ddacba8
+index 000000000000..c8bb286c8f33
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/installation/installing-pxe.section.xml
-@@ -0,0 +1,42 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-booting-from-pxe">
-+  <title>Booting from the <quote>netboot</quote> media (PXE)</title>
++++ b/nixos/doc/manual/from_md/installation/installing-virtualbox-guest.section.xml
+@@ -0,0 +1,92 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-instaling-virtualbox-guest">
++  <title>Installing in a VirtualBox guest</title>
 +  <para>
-+    Advanced users may wish to install NixOS using an existing PXE or
-+    iPXE setup.
++    Installing NixOS into a VirtualBox guest is convenient for users who
++    want to try NixOS without installing it on bare metal. If you want
++    to use a pre-made VirtualBox appliance, it is available at
++    <link xlink:href="https://nixos.org/nixos/download.html">the
++    downloads page</link>. If you want to set up a VirtualBox guest
++    manually, follow these instructions:
 +  </para>
++  <orderedlist numeration="arabic">
++    <listitem>
++      <para>
++        Add a New Machine in VirtualBox with OS Type &quot;Linux / Other
++        Linux&quot;
++      </para>
++    </listitem>
++    <listitem>
++      <para>
++        Base Memory Size: 768 MB or higher.
++      </para>
++    </listitem>
++    <listitem>
++      <para>
++        New Hard Disk of 8 GB or higher.
++      </para>
++    </listitem>
++    <listitem>
++      <para>
++        Mount the CD-ROM with the NixOS ISO (by clicking on CD/DVD-ROM)
++      </para>
++    </listitem>
++    <listitem>
++      <para>
++        Click on Settings / System / Processor and enable PAE/NX
++      </para>
++    </listitem>
++    <listitem>
++      <para>
++        Click on Settings / System / Acceleration and enable
++        &quot;VT-x/AMD-V&quot; acceleration
++      </para>
++    </listitem>
++    <listitem>
++      <para>
++        Click on Settings / Display / Screen and select VMSVGA as
++        Graphics Controller
++      </para>
++    </listitem>
++    <listitem>
++      <para>
++        Save the settings, start the virtual machine, and continue
++        installation like normal
++      </para>
++    </listitem>
++  </orderedlist>
 +  <para>
-+    These instructions assume that you have an existing PXE or iPXE
-+    infrastructure and simply want to add the NixOS installer as another
-+    option. To build the necessary files from a recent version of
-+    nixpkgs, you can run:
++    There are a few modifications you should make in configuration.nix.
++    Enable booting:
 +  </para>
-+  <programlisting>
-+nix-build -A netboot.x86_64-linux nixos/release.nix
++  <programlisting language="bash">
++boot.loader.grub.device = &quot;/dev/sda&quot;;
 +</programlisting>
 +  <para>
-+    This will create a <literal>result</literal> directory containing: *
-+    <literal>bzImage</literal> – the Linux kernel *
-+    <literal>initrd</literal> – the initrd file *
-+    <literal>netboot.ipxe</literal> – an example ipxe script
-+    demonstrating the appropriate kernel command line arguments for this
-+    image
++    Also remove the fsck that runs at startup. It will always fail to
++    run, stopping your boot until you press <literal>*</literal>.
 +  </para>
++  <programlisting language="bash">
++boot.initrd.checkJournalingFS = false;
++</programlisting>
 +  <para>
-+    If you’re using plain PXE, configure your boot loader to use the
-+    <literal>bzImage</literal> and <literal>initrd</literal> files and
-+    have it provide the same kernel command line arguments found in
-+    <literal>netboot.ipxe</literal>.
++    Shared folders can be given a name and a path in the host system in
++    the VirtualBox settings (Machine / Settings / Shared Folders, then
++    click on the &quot;Add&quot; icon). Add the following to the
++    <literal>/etc/nixos/configuration.nix</literal> to auto-mount them.
++    If you do not add <literal>&quot;nofail&quot;</literal>, the system
++    will not boot properly.
 +  </para>
++  <programlisting language="bash">
++{ config, pkgs, ...} :
++{
++  fileSystems.&quot;/virtualboxshare&quot; = {
++    fsType = &quot;vboxsf&quot;;
++    device = &quot;nameofthesharedfolder&quot;;
++    options = [ &quot;rw&quot; &quot;nofail&quot; ];
++  };
++}
++</programlisting>
 +  <para>
-+    If you’re using iPXE, depending on how your HTTP/FTP/etc. server is
-+    configured you may be able to use <literal>netboot.ipxe</literal>
-+    unmodified, or you may need to update the paths to the files to
-+    match your server’s directory layout.
-+  </para>
-+  <para>
-+    In the future we may begin making these files available as build
-+    products from hydra at which point we will update this documentation
-+    with instructions on how to obtain them either for placing on a
-+    dedicated TFTP server or to boot them directly over the internet.
++    The folder will be available directly under the root directory.
 +  </para>
 +</section>
-diff --git a/nixos/doc/manual/installation/installing-pxe.section.md b/nixos/doc/manual/installation/installing-pxe.section.md
+diff --git a/nixos/doc/manual/installation/installing-virtualbox-guest.section.md b/nixos/doc/manual/installation/installing-virtualbox-guest.section.md
 new file mode 100644
-index 000000000000..2016a258251f
+index 000000000000..e9c2a621c1bb
 --- /dev/null
-+++ b/nixos/doc/manual/installation/installing-pxe.section.md
-@@ -0,0 +1,32 @@
-+# Booting from the "netboot" media (PXE) {#sec-booting-from-pxe}
++++ b/nixos/doc/manual/installation/installing-virtualbox-guest.section.md
+@@ -0,0 +1,59 @@
++# Installing in a VirtualBox guest {#sec-instaling-virtualbox-guest}
 +
-+Advanced users may wish to install NixOS using an existing PXE or iPXE
-+setup.
++Installing NixOS into a VirtualBox guest is convenient for users who
++want to try NixOS without installing it on bare metal. If you want to
++use a pre-made VirtualBox appliance, it is available at [the downloads
++page](https://nixos.org/nixos/download.html). If you want to set up a
++VirtualBox guest manually, follow these instructions:
 +
-+These instructions assume that you have an existing PXE or iPXE
-+infrastructure and simply want to add the NixOS installer as another
-+option. To build the necessary files from a recent version of nixpkgs,
-+you can run:
++1.  Add a New Machine in VirtualBox with OS Type \"Linux / Other Linux\"
 +
-+```ShellSession
-+nix-build -A netboot.x86_64-linux nixos/release.nix
++1.  Base Memory Size: 768 MB or higher.
++
++1.  New Hard Disk of 8 GB or higher.
++
++1.  Mount the CD-ROM with the NixOS ISO (by clicking on CD/DVD-ROM)
++
++1.  Click on Settings / System / Processor and enable PAE/NX
++
++1.  Click on Settings / System / Acceleration and enable \"VT-x/AMD-V\"
++    acceleration
++
++1.  Click on Settings / Display / Screen and select VMSVGA as Graphics
++    Controller
++
++1.  Save the settings, start the virtual machine, and continue
++    installation like normal
++
++There are a few modifications you should make in configuration.nix.
++Enable booting:
++
++```nix
++boot.loader.grub.device = "/dev/sda";
 +```
 +
-+This will create a `result` directory containing: \* `bzImage` -- the
-+Linux kernel \* `initrd` -- the initrd file \* `netboot.ipxe` -- an
-+example ipxe script demonstrating the appropriate kernel command line
-+arguments for this image
++Also remove the fsck that runs at startup. It will always fail to run,
++stopping your boot until you press `*`.
 +
-+If you're using plain PXE, configure your boot loader to use the
-+`bzImage` and `initrd` files and have it provide the same kernel command
-+line arguments found in `netboot.ipxe`.
++```nix
++boot.initrd.checkJournalingFS = false;
++```
 +
-+If you're using iPXE, depending on how your HTTP/FTP/etc. server is
-+configured you may be able to use `netboot.ipxe` unmodified, or you may
-+need to update the paths to the files to match your server's directory
-+layout.
++Shared folders can be given a name and a path in the host system in the
++VirtualBox settings (Machine / Settings / Shared Folders, then click on
++the \"Add\" icon). Add the following to the
++`/etc/nixos/configuration.nix` to auto-mount them. If you do not add
++`"nofail"`, the system will not boot properly.
 +
-+In the future we may begin making these files available as build
-+products from hydra at which point we will update this documentation
-+with instructions on how to obtain them either for placing on a
-+dedicated TFTP server or to boot them directly over the internet.
-diff --git a/nixos/doc/manual/installation/installing-pxe.xml b/nixos/doc/manual/installation/installing-pxe.xml
++```nix
++{ config, pkgs, ...} :
++{
++  fileSystems."/virtualboxshare" = {
++    fsType = "vboxsf";
++    device = "nameofthesharedfolder";
++    options = [ "rw" "nofail" ];
++  };
++}
++```
++
++The folder will be available directly under the root directory.
+diff --git a/nixos/doc/manual/installation/installing-virtualbox-guest.xml b/nixos/doc/manual/installation/installing-virtualbox-guest.xml
 deleted file mode 100644
-index ea88fbdad7e2..000000000000
---- a/nixos/doc/manual/installation/installing-pxe.xml
+index 019e5098a8e2..000000000000
+--- a/nixos/doc/manual/installation/installing-virtualbox-guest.xml
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,103 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="sec-booting-from-pxe">
-- <title>Booting from the <quote>netboot</quote> media (PXE)</title>
+-         xml:id="sec-instaling-virtualbox-guest">
+- <title>Installing in a VirtualBox guest</title>
 -
 - <para>
--  Advanced users may wish to install NixOS using an existing PXE or iPXE setup.
+-  Installing NixOS into a VirtualBox guest is convenient for users who want to
+-  try NixOS without installing it on bare metal. If you want to use a pre-made
+-  VirtualBox appliance, it is available at
+-  <link
+-  xlink:href="https://nixos.org/nixos/download.html">the downloads
+-  page</link>. If you want to set up a VirtualBox guest manually, follow these
+-  instructions:
 - </para>
 -
+- <orderedlist>
+-  <listitem>
+-   <para>
+-    Add a New Machine in VirtualBox with OS Type "Linux / Other Linux"
+-   </para>
+-  </listitem>
+-  <listitem>
+-   <para>
+-    Base Memory Size: 768 MB or higher.
+-   </para>
+-  </listitem>
+-  <listitem>
+-   <para>
+-    New Hard Disk of 8 GB or higher.
+-   </para>
+-  </listitem>
+-  <listitem>
+-   <para>
+-    Mount the CD-ROM with the NixOS ISO (by clicking on CD/DVD-ROM)
+-   </para>
+-  </listitem>
+-  <listitem>
+-   <para>
+-    Click on Settings / System / Processor and enable PAE/NX
+-   </para>
+-  </listitem>
+-  <listitem>
+-   <para>
+-    Click on Settings / System / Acceleration and enable "VT-x/AMD-V"
+-    acceleration
+-   </para>
+-  </listitem>
+-  <listitem>
+-   <para>
+-    Click on Settings / Display / Screen and select VMSVGA as Graphics Controller
+-   </para>
+-  </listitem>
+-  <listitem>
+-   <para>
+-    Save the settings, start the virtual machine, and continue installation
+-    like normal
+-   </para>
+-  </listitem>
+- </orderedlist>
+-
 - <para>
--  These instructions assume that you have an existing PXE or iPXE
--  infrastructure and simply want to add the NixOS installer as another option.
--  To build the necessary files from a recent version of nixpkgs, you can run:
+-  There are a few modifications you should make in configuration.nix. Enable
+-  booting:
 - </para>
 -
 -<programlisting>
--nix-build -A netboot.x86_64-linux nixos/release.nix
+-<xref linkend="opt-boot.loader.grub.device"/> = "/dev/sda";
 -</programlisting>
 -
 - <para>
--  This will create a <literal>result</literal> directory containing: *
--  <literal>bzImage</literal> – the Linux kernel * <literal>initrd</literal>
--  – the initrd file * <literal>netboot.ipxe</literal> – an example ipxe
--  script demonstrating the appropriate kernel command line arguments for this
--  image
+-  Also remove the fsck that runs at startup. It will always fail to run,
+-  stopping your boot until you press <literal>*</literal>.
 - </para>
 -
-- <para>
--  If you’re using plain PXE, configure your boot loader to use the
--  <literal>bzImage</literal> and <literal>initrd</literal> files and have it
--  provide the same kernel command line arguments found in
--  <literal>netboot.ipxe</literal>.
-- </para>
+-<programlisting>
+-<xref linkend="opt-boot.initrd.checkJournalingFS"/> = false;
+-</programlisting>
 -
 - <para>
--  If you’re using iPXE, depending on how your HTTP/FTP/etc. server is
--  configured you may be able to use <literal>netboot.ipxe</literal> unmodified,
--  or you may need to update the paths to the files to match your server’s
--  directory layout
+-  Shared folders can be given a name and a path in the host system in the
+-  VirtualBox settings (Machine / Settings / Shared Folders, then click on the
+-  "Add" icon). Add the following to the
+-  <literal>/etc/nixos/configuration.nix</literal> to auto-mount them. If you do
+-  not add <literal>"nofail"</literal>, the system will not boot properly.
 - </para>
 -
+-<programlisting>
+-{ config, pkgs, ...} :
+-{
+-  fileSystems."/virtualboxshare" = {
+-    fsType = "vboxsf";
+-    device = "nameofthesharedfolder";
+-    options = [ "rw" "nofail" ];
+-  };
+-}
+-</programlisting>
+-
 - <para>
--  In the future we may begin making these files available as build products
--  from hydra at which point we will update this documentation with instructions
--  on how to obtain them either for placing on a dedicated TFTP server or to
--  boot them directly over the internet.
+-  The folder will be available directly under the root directory.
 - </para>
 -</section>
 diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index f7b527b9cf55..6bfe9ebcad67 100644
+index 6bfe9ebcad67..55375469447f 100644
 --- a/nixos/doc/manual/installation/installing.xml
 +++ b/nixos/doc/manual/installation/installing.xml
-@@ -568,7 +568,7 @@ Retype new UNIX password: ***</screen>
+@@ -570,7 +570,7 @@ Retype new UNIX password: ***</screen>
  
-   <xi:include href="../from_md/installation/installing-usb.section.xml" />
+   <xi:include href="../from_md/installation/installing-pxe.section.xml" />
  
--  <xi:include href="installing-pxe.xml" />
-+  <xi:include href="../from_md/installation/installing-pxe.section.xml" />
+-  <xi:include href="installing-virtualbox-guest.xml" />
++  <xi:include href="../from_md/installation/installing-virtualbox-guest.section.xml" />
  
-   <xi:include href="installing-virtualbox-guest.xml" />
+   <xi:include href="installing-from-other-distro.xml" />
  
