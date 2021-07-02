@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpdscheduler: init at 1.0.0, nixos/mpdscheduler: init
-Date: Mon, 28 Jun 2021 11:43:37 +0000
-Message-ID: <96838.c869614012@nixpkgs.nixlore.dev>
-In-Reply-To: <96838@nixpkgs.nixlore.dev>
-References: <96838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Data module imports
+Date: Fri, 02 Jul 2021 16:19:26 +0000
+Message-ID: <96641.c873113359@nixpkgs.nixlore.dev>
+In-Reply-To: <96641@nixpkgs.nixlore.dev>
+References: <96641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96838#issuecomment-869614012
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96641#issuecomment-873113359
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/having-a-go-at-using-toml-to-configure-nixos/13897/1
