@@ -1,34 +1,59 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "Evan Stoll" <evanjsx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pillow: 8.2.0 -> 8.3.1
-Date: Fri, 02 Jul 2021 03:39:54 +0000
-Message-ID: <128936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pillow: 8.2.0 -> 8.3.0
+Date: Fri, 02 Jul 2021 03:39:55 +0000
+Message-ID: <128936.patch.e202771a892e@nixpkgs.nixlore.dev>
+In-Reply-To: <128936@nixpkgs.nixlore.dev>
+References: <128936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128936/commits/e202771a892e8d2156bed2ec1c085dbeeda6faa1
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://pillow.readthedocs.io/en/stable/releasenotes/8.3.0.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+add support for defusedxml
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128936
-base-commit: e04f827a741424115adae7ca1e5be024318c37df
+ pkgs/development/python-modules/pillow/default.nix | 6 +++---
+ pkgs/development/python-modules/pillow/generic.nix | 3 ++-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index 0f747a8d73e0..ea568aff6a8c 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -1,17 +1,17 @@
+ { lib, stdenv, buildPythonPackage, fetchPypi, isPyPy, isPy3k
+-, olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
++, defusedxml, olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+ , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
+ }@args:
+ 
+ import ./generic.nix (rec {
+   pname = "Pillow";
+-  version = "8.2.0";
++  version = "8.3.0";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1qf3bz1sfz58ff6hclg8phgqyy210x3aqdk5yzjr8m5vsw8ap1x7";
++    sha256 = "0ikwwh8lx08rag1yjkfhf33zlk67vas7l7kblkp6dqzk0vi0cdl0";
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/python-modules/pillow/generic.nix b/pkgs/development/python-modules/pillow/generic.nix
+index 64ae91895593..3e33f1a8aa0f 100644
+--- a/pkgs/development/python-modules/pillow/generic.nix
++++ b/pkgs/development/python-modules/pillow/generic.nix
+@@ -31,7 +31,8 @@ buildPythonPackage rec {
+     "test_custom_metadata"
+   ];
+ 
+-  propagatedBuildInputs = [ olefile ];
++  propagatedBuildInputs = [ olefile ]
++    ++ lib.optionals (lib.versionAtLeast version "8.2.0") [ defusedxml ];
+ 
+   checkInputs = [ pytestCheckHook pyroma numpy ];
+ 
