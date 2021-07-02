@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdctl: 0.8.3 -> 0.9.0 -> 0.10.0
-Date: Fri, 02 Jul 2021 17:00:02 +0000
-Message-ID: <128948.c873135437@nixpkgs.nixlore.dev>
-In-Reply-To: <128948@nixpkgs.nixlore.dev>
-References: <128948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apispec: 4.6.0 -> 4.7.0
+Date: Fri, 02 Jul 2021 17:00:03 +0000
+Message-ID: <128949.c873135450@nixpkgs.nixlore.dev>
+In-Reply-To: <128949@nixpkgs.nixlore.dev>
+References: <128949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128948#issuecomment-873135437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128949#issuecomment-873135450
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
