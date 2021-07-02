@@ -1,31 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] protobuf: 3.16.0 -> 3.17.3
-Date: Fri, 02 Jul 2021 19:17:39 +0000
-Message-ID: <129020.patch.5a53419e234f@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] gsl: 2.6 -> 2.7
+Date: Fri, 02 Jul 2021 19:17:40 +0000
+Message-ID: <129020.patch.e5e91af069e8@nixpkgs.nixlore.dev>
 In-Reply-To: <129020@nixpkgs.nixlore.dev>
 References: <129020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/5a53419e234f45ef77e89dc02cf0d91e479c1409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/e5e91af069e8f0e2f9e21ab59f0c2f38c3aafe79
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/gsl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0b6fc613207a..74e774431b57 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17694,7 +17694,7 @@ in
-     python = python37;
+diff --git a/pkgs/development/libraries/gsl/default.nix b/pkgs/development/libraries/gsl/default.nix
+index 2dc47a93be3c..fc5f689e0d90 100644
+--- a/pkgs/development/libraries/gsl/default.nix
++++ b/pkgs/development/libraries/gsl/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, lib, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gsl-2.6";
++  name = "gsl-2.7";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gsl/${name}.tar.gz";
+-    sha256 = "1a460zj9xmbgvcymkdhqh313c4l29mn9cffbi5vf33x3qygk70mp";
++    sha256 = "sha256-77vzeF2g5TA4vnkHUAYotGYVLbw8FzqH3hteui4jYCs=";
    };
  
--  protobuf = protobuf3_16;
-+  protobuf = protobuf3_17;
- 
-   protobuf3_17 = callPackage ../development/libraries/protobuf/3.17.nix { };
-   protobuf3_16 = callPackage ../development/libraries/protobuf/3.16.nix { };
+   preConfigure = if (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11" && stdenv.isDarwin) then ''
