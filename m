@@ -1,71 +1,31 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] libsoup: support cross by disabling gobject-introspection and vala
-Date: Fri, 02 Jul 2021 19:17:35 +0000
-Message-ID: <129020.patch.38d700f6b893@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] postgresql: enable pie
+Date: Fri, 02 Jul 2021 19:17:36 +0000
+Message-ID: <129020.patch.78a3c6aa8a59@nixpkgs.nixlore.dev>
 In-Reply-To: <129020@nixpkgs.nixlore.dev>
 References: <129020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/38d700f6b893b29b43e22391a1f6cae6bb7229c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/78a3c6aa8a597023b78cd506579e26730b65858b
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libsoup/default.nix | 31 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ pkgs/servers/sql/postgresql/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index 960591d1a22d..0cc4c8b3453a 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -1,6 +1,24 @@
--{ stdenv, lib, fetchurl, fetchpatch, glib, libxml2, meson, ninja, pkg-config, gnome, libsysprof-capture
--, gnomeSupport ? true, sqlite, glib-networking, gobject-introspection, vala
--, libpsl, python3, brotli
-+{ stdenv
-+, lib
-+, fetchurl
-+, glib
-+, libxml2
-+, meson
-+, ninja
-+, pkg-config
-+, gnome
-+, libsysprof-capture
-+, gnomeSupport ? true
-+, sqlite
-+, glib-networking
-+, gobject-introspection
-+, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
-+, vala
-+, withVala ? stdenv.buildPlatform == stdenv.hostPlatform
-+, libpsl
-+, python3
-+, brotli
-+, fetchpatch
- }:
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 63446a684b25..b536bee8f1e8 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -33,6 +33,8 @@ let
+       inherit sha256;
+     };
  
- stdenv.mkDerivation rec {
-@@ -35,7 +53,9 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals stdenv.isLinux [
-     libsysprof-capture
-   ];
--  nativeBuildInputs = [ meson ninja pkg-config gobject-introspection vala glib ];
-+  nativeBuildInputs = [ meson ninja pkg-config glib ]
-+    ++ lib.optional withIntrospection gobject-introspection
-+    ++ lib.optional withVala vala;
-   propagatedBuildInputs = [ glib libxml2 ];
++    hardeningEnable = [ "pie" ];
++
+     outputs = [ "out" "lib" "doc" "man" ];
+     setOutputFlags = false; # $out retains configureFlags :-/
  
-   NIX_CFLAGS_COMPILE = [ "-lpthread" ];
-@@ -43,7 +63,8 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Dtls_check=false" # glib-networking is a runtime dependency, not a compile-time dependency
-     "-Dgssapi=disabled"
--    "-Dvapi=enabled"
-+    "-Dvapi=${if withVala then "enabled" else "disabled"}"
-+    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
-     "-Dgnome=${lib.boolToString gnomeSupport}"
-     "-Dntlm=disabled"
-   ] ++ lib.optionals (!stdenv.isLinux) [
