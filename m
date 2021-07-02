@@ -1,34 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.bt-proximity: 0.2.0 -> 0.2.1
-Date: Fri, 02 Jul 2021 12:38:56 +0000
-Message-ID: <128989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.bt-proximity: 0.2.0 -> 0.2.1
+Date: Fri, 02 Jul 2021 12:38:57 +0000
+Message-ID: <128989.patch.c8b7680bb605@nixpkgs.nixlore.dev>
+In-Reply-To: <128989@nixpkgs.nixlore.dev>
+References: <128989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128989/commits/c8b7680bb605d84ae3aea8de5012898ed62b6045
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.2.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/128989
-base-commit: 90ed9067973005ffda05884af4514884cc5ab691
+ .../python-modules/bt-proximity/default.nix   | 25 +++++++++++--------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bt-proximity/default.nix b/pkgs/development/python-modules/bt-proximity/default.nix
+index 584b7b126055..9de6dfbdefff 100644
+--- a/pkgs/development/python-modules/bt-proximity/default.nix
++++ b/pkgs/development/python-modules/bt-proximity/default.nix
+@@ -1,19 +1,22 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
+-, pybluez }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pybluez
++}:
+ 
+-buildPythonPackage {
++buildPythonPackage rec {
+   pname = "bt-proximity";
+-  version = "0.2";
++  version = "0.2.1";
+ 
+-  # pypi only has a pre-compiled wheel and no sources
+-  src = fetchFromGitHub {
+-    owner  = "FrederikBolding";
+-    repo   = "bluetooth-proximity";
+-    rev    = "463bade8a9080b47f09bf4a47830b31c69c5dffd";
+-    sha256 = "0anfh90cj3c2g7zqrjvq0d6dzpb4hjl6gk8zw0r349j2zw9i4h7y";
++  src = fetchPypi {
++    pname = "bt_proximity";
++    inherit version;
++    sha256 = "0xlif91vblbz065531yjf8nmlcahrl4q5pz52bc1jmzz7iv9hpgq";
+   };
+ 
+-  propagatedBuildInputs = [ pybluez ];
++  propagatedBuildInputs = [
++    pybluez
++  ];
+ 
+   # there are no tests
+   doCheck = false;
