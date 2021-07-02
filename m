@@ -1,19 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "hartwork" <hartwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-gc: remove unnecessary text derivation
-Date: Fri, 02 Jul 2021 17:02:29 +0000
-Message-ID: <128950.c873136840@nixpkgs.nixlore.dev>
-In-Reply-To: <128950@nixpkgs.nixlore.dev>
-References: <128950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] expat: Fix cmake config files
+Date: Fri, 02 Jul 2021 17:03:28 +0000
+Message-ID: <128997.c873137856@nixpkgs.nixlore.dev>
+In-Reply-To: <128997@nixpkgs.nixlore.dev>
+References: <128997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128950#issuecomment-873136840
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128997#issuecomment-873137856
+X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-
-(Sorry, ofborg's certs recently had an issue, meaning that it was unable to
-react to PRs. This has been fixed, but all PRs filed in this period will need
-ofborg to be manually kicked off.)
+@OPNA2608 thanks, I think the issue is clear now. Given the high complexity and effort for a clean fix upstream, I cannot promise a soon fix at the moment. Patching this for this in nixOS packaging is probably a good idea.
