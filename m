@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-06-29 -> 2021-07-02
-Date: Fri, 02 Jul 2021 16:59:58 +0000
-Message-ID: <128944.c873135403@nixpkgs.nixlore.dev>
-In-Reply-To: <128944@nixpkgs.nixlore.dev>
-References: <128944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: 1.11.3 -> 1.11.4 -> 1.11.5
+Date: Fri, 02 Jul 2021 16:59:59 +0000
+Message-ID: <128945.c873135409@nixpkgs.nixlore.dev>
+In-Reply-To: <128945@nixpkgs.nixlore.dev>
+References: <128945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128944#issuecomment-873135403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128945#issuecomment-873135409
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
