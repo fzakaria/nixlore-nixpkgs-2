@@ -1,35 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [21.05] nodejs: 12.22.1 -> 12.22.2, 14.17.0 -> 14.17.2, 16.2.0 -> 16.4.1
-Date: Fri, 02 Jul 2021 23:47:20 +0000
-Message-ID: <129053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nodejs-14_x: 14.17.0 -> 14.17.1
+Date: Fri, 02 Jul 2021 23:47:21 +0000
+Message-ID: <129053.patch.e12702b5991e@nixpkgs.nixlore.dev>
+In-Reply-To: <129053@nixpkgs.nixlore.dev>
+References: <129053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129053/commits/e12702b5991efab3b27f4c1850b5bb6af9363d15
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://nodejs.org/en/blog/vulnerability/july-2021-security-releases/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/nodejs/node/releases/tag/v14.17.1
+(cherry picked from commit 3a61dc3cae9ed275ab6da0c577d828734ac99295)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129053
-base-commit: 917357a28796c3bb9f2f4810a72d1d67ea6401e1
+ pkgs/development/web/nodejs/v14.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
+index 7054e4c66b87..27b2a4f33191 100644
+--- a/pkgs/development/web/nodejs/v14.nix
++++ b/pkgs/development/web/nodejs/v14.nix
+@@ -1,14 +1,13 @@
+-{ callPackage, icu68, python3, lib, stdenv, enableNpm ? true }:
++{ callPackage, python3, lib, stdenv, enableNpm ? true }:
+ 
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+-    icu = icu68;
+     python = python3;
+   };
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "14.17.0";
+-    sha256 = "1vf989canwcx0wdpngvkbz2x232yccp7fzs1vcbr60rijgzmpq2n";
++    version = "14.17.1";
++    sha256 = "0zr4b9gja8f9611rnmc9yacmh90bd76xv9ayikcyqdfzdpax5wfx";
+     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
+   }
