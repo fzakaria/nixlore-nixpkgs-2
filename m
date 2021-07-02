@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] gsl: 2.6 -> 2.7
-Date: Fri, 02 Jul 2021 19:17:40 +0000
-Message-ID: <129020.patch.e5e91af069e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] desktop-file-utils: hardcode path to update-desktop-database
+Date: Fri, 02 Jul 2021 19:17:41 +0000
+Message-ID: <129020.patch.d290b2d733e7@nixpkgs.nixlore.dev>
 In-Reply-To: <129020@nixpkgs.nixlore.dev>
 References: <129020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/e5e91af069e8f0e2f9e21ab59f0c2f38c3aafe79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/d290b2d733e77673331dda72330dbf91bfbdd6da
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is required for desktop-file-install to work correctly when used
+directly from the Nix store (i.e. when not in $PATH).
 ---
- pkgs/development/libraries/gsl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/desktop-file-utils/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/gsl/default.nix b/pkgs/development/libraries/gsl/default.nix
-index 2dc47a93be3c..fc5f689e0d90 100644
---- a/pkgs/development/libraries/gsl/default.nix
-+++ b/pkgs/development/libraries/gsl/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, lib, stdenv }:
+diff --git a/pkgs/tools/misc/desktop-file-utils/default.nix b/pkgs/tools/misc/desktop-file-utils/default.nix
+index 09c0e0d25c60..da87d048b709 100644
+--- a/pkgs/tools/misc/desktop-file-utils/default.nix
++++ b/pkgs/tools/misc/desktop-file-utils/default.nix
+@@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ glib libintl ];
  
- stdenv.mkDerivation rec {
--  name = "gsl-2.6";
-+  name = "gsl-2.7";
++  postPatch = ''
++    substituteInPlace src/install.c \
++      --replace \"update-desktop-database\" \"$out/bin/update-desktop-database\"
++  '';
++
+   setupHook = ./setup-hook.sh;
  
-   src = fetchurl {
-     url = "mirror://gnu/gsl/${name}.tar.gz";
--    sha256 = "1a460zj9xmbgvcymkdhqh313c4l29mn9cffbi5vf33x3qygk70mp";
-+    sha256 = "sha256-77vzeF2g5TA4vnkHUAYotGYVLbw8FzqH3hteui4jYCs=";
-   };
- 
-   preConfigure = if (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11" && stdenv.isDarwin) then ''
+   meta = {
