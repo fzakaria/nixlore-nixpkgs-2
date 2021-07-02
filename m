@@ -1,55 +1,48 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/lighthouse: add changelog
-Date: Fri, 02 Jul 2021 12:05:39 +0000
-Message-ID: <128984.patch.1bc520030d14@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lighthouse-ethereum: 2.0.0 -> 2.0.2 (pre release)
+Date: Fri, 02 Jul 2021 12:05:40 +0000
+Message-ID: <128984.patch.75a850f80a5d@nixpkgs.nixlore.dev>
 In-Reply-To: <128984@nixpkgs.nixlore.dev>
 References: <128984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128984/commits/1bc520030d1445702d67c06bcde2df0cbba37175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128984/commits/75a850f80a5d2bf5f9a331f81e089d0483c48daa
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/from_md/release-notes/rl-2111.section.xml | 12 ++++++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md    |  2 ++
- 2 files changed, 14 insertions(+)
+ pkgs/applications/blockchains/lighthouse/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index aabe17cb328b..1b8609a677a9 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -381,6 +381,18 @@
-           <link xlink:href="options.html#opt-services.seafile.enable">services.seafile</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://github.com/sigp/lighthouse">lighthouse</link>,
-+          a Ethereum 2.0 client. Available as
-+          <link xlink:href="options.html#opt-services.lighthouse">services.lighthouse</link>.
-+          Can be used together with the
-+          <link xlink:href="https://geth.ethereum.org/">geth</link>,
-+          available as
-+          <link xlink:href="options.html#opt-services.geth">services.geth</link>,
-+          to run a node for staking ETH2.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-incompatibilities">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index e500d77fa5da..41ecd24bb137 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -116,6 +116,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/pkgs/applications/blockchains/lighthouse/default.nix b/pkgs/applications/blockchains/lighthouse/default.nix
+index 3b4662d79ab0..8d70277c1a0e 100644
+--- a/pkgs/applications/blockchains/lighthouse/default.nix
++++ b/pkgs/applications/blockchains/lighthouse/default.nix
+@@ -28,13 +28,13 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "lighthouse";
+-  version = "2.0.0";
++  version = "2.0.2";
  
- - [seafile](https://www.seafile.com/en/home/), an open source file syncing & sharing software. Available as [services.seafile](options.html#opt-services.seafile.enable).
+   src = fetchFromGitHub {
+     owner = "sigp";
+     repo = "lighthouse";
+-    rev = "v${version}";
+-    sha256 = "01p24xcxf8z0d3krpx6k1q1gp25yvqh2pcq9q197fd09vw4bh0pl";
++    rev = "1790010260a7ce90a29af7267831d28ca3f7a576";
++    sha256 = "11k9dfinfjffwqvhz2jfpjbxhma0ac3r0w2cv5k64d1n5d1gilpk";
+   };
  
-+- [lighthouse](https://github.com/sigp/lighthouse), a Ethereum 2.0 client. Available as [services.lighthouse](options.html#opt-services.lighthouse). Can be used together with the [geth](https://geth.ethereum.org/), available as [services.geth](options.html#opt-services.geth), to run a node for staking ETH2.
-+
- ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
+   postPatch = ''
+@@ -69,7 +69,7 @@ rustPlatform.buildRustPackage rec {
  
- - The `services.wakeonlan` option was removed, and replaced with `networking.interfaces.<name>.wakeOnLan`.
+   cargoBuildFlags = [ "--features" "${lib.optionalString portable "portable,"}" ];
+ 
+-  cargoSha256 = "1ihxrjrxv8ipjis9i20hcd1xaspblxw3rh5phpfzgbgbkhpaqn35";
++  cargoSha256 = "19n12cz9cnmhlqim4f92l8nhnylz7ha7jxl4w5yh6lqqva5lg8li";
+ 
+   checkFlags = [
+     # these want internet access, disable them
