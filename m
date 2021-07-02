@@ -1,34 +1,38 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zfsUnstable: 2.1.0-rc8 -> 2.1.0
-Date: Fri, 02 Jul 2021 20:00:11 +0000
-Message-ID: <129026.patch.6f1b155d3733@nixpkgs.nixlore.dev>
-In-Reply-To: <129026@nixpkgs.nixlore.dev>
-References: <129026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.discogs_client: 2.3.0 -> 2.3.12
+Date: Fri, 02 Jul 2021 20:01:05 +0000
+Message-ID: <129027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129026/commits/6f1b155d37337dc0cf7dc075b9291f3b2dedca69
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129027
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2.3.12
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 506cc5e6a3ef..7784aa8e03fe 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -208,9 +208,9 @@ in {
-     kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.14";
- 
-     # this package should point to a version / git revision compatible with the latest kernel release
--    version = "2.1.0-rc8";
-+    version = "2.1.0";
- 
--    sha256 = "0c53ca6xd59c30h3b2hmvyy63yqyk745x1kdfypnfqj3lnsj1pac";
-+    sha256 = "sha256-YdY4SStXZGBBdAHdM3R/unco7ztxI3s0/buPSNSeh5o=";
- 
-     isUnstable = true;
-   };
+Change log: https://github.com/joalla/discogs_client/releases/tag/v2.3.12
+
+Rename from `discogs_client` to `discogs-client`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129027
+base-commit: 23eedec235f9362a2e49c50bab8af924aa89370f
