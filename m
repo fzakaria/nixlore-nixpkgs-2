@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/doc: convert "6.1. Declarative Package Management" to CommonMark
-Date: Fri, 02 Jul 2021 04:14:35 +0000
-Message-ID: <128878.c872699494@nixpkgs.nixlore.dev>
-In-Reply-To: <128878@nixpkgs.nixlore.dev>
-References: <128878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/doc: convert "Chapter 5. Configuration Syntax" to CommonMark
+Date: Fri, 02 Jul 2021 04:14:36 +0000
+Message-ID: <128885.c872699499@nixpkgs.nixlore.dev>
+In-Reply-To: <128885@nixpkgs.nixlore.dev>
+References: <128885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128878#issuecomment-872699494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128885#issuecomment-872699499
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
