@@ -1,27 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.05] linux_5_13: init at 5.13
-Date: Fri, 02 Jul 2021 20:50:11 +0000
-Message-ID: <128533.c873250008@nixpkgs.nixlore.dev>
-In-Reply-To: <128533@nixpkgs.nixlore.dev>
-References: <128533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pipewire 0.3.31
+Date: Fri, 02 Jul 2021 21:07:55 +0000
+Message-ID: <128540.c873257002@nixpkgs.nixlore.dev>
+In-Reply-To: <128540@nixpkgs.nixlore.dev>
+References: <128540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128533#issuecomment-873250008
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128540#issuecomment-873257002
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+@arcnmx no, the db is new. It's even in the highlights section of the release notes: https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/0.3.31 (Speaking of which, please add the release notes link in the "motivation for this change" section in PRs like this). The work for it was started months ago, but the merge request for adding it to master is quite recent: https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/779 .
+
+You're right that it should not block the PR if coming up with an implementation isn't a quick fix. At the very least it should not introduce any major regressions. I just figured that adding `extraDeviceQuirks` and `extraAdapterQuirks` that simply get appended to the respective lists would be a decently simple fix? Something like:
+
 ```
-https://github.com/NixOS/nixpkgs/pull/128533
-
-12 packages marked as broken and skipped:
-linuxPackages_5_13.anbox linuxPackages_5_13.ixgbevf linuxPackages_5_13.lttng-modules linuxPackages_5_13.ndiswrapper linuxPackages_5_13.phc-intel linuxPackages_5_13.r8125 linuxPackages_5_13.rtl8723bs linuxPackages_5_13.sch_cake linuxPackages_5_13.tbs linuxPackages_5_13.zfs linuxPackages_5_13.zfsStable linuxPackages_5_13.zfsUnstable
-
-13 packages failed to build:
-linuxPackages_5_13.amdgpu-pro linuxPackages_5_13.evdi linuxPackages_5_13.mxu11x0 linuxPackages_5_13.nvidia_x11 linuxPackages_5_13.nvidia_x11_beta linuxPackages_5_13.nvidia_x11_legacy340 linuxPackages_5_13.nvidia_x11_legacy390 linuxPackages_5_13.nvidia_x11_vulkan_beta linuxPackages_5_13.openafs linuxPackages_5_13.openafs_1_9 linuxPackages_5_13.perf linuxPackages_5_13.tuxedo-keyboard linuxPackages_5_13.virtualboxGuestAdditions
-
-64 packages built:
-linuxPackages_5_13.acpi_call linuxPackages_5_13.akvcam linuxPackages_5_13.asus-wmi-sensors linuxPackages_5_13.batman_adv linuxPackages_5_13.bbswitch linuxPackages_5_13.bcc linuxPackages_5_13.bpftrace linuxPackages_5_13.broadcom_sta linuxPackages_5_13.can-isotp linuxPackages_5_13.chipsec linuxPackages_5_13.cpupower linuxPackages_5_13.cryptodev linuxPackages_5_13.ddcci-driver linuxPackages_5_13.digimend linuxPackages_5_13.dpdk linuxPackages_5_13.ena linuxPackages_5_13.facetimehd linuxPackages_5_13.fwts-efi-runtime linuxPackages_5_13.gcadapter-oc-kmod linuxPackages_5_13.hid-nintendo linuxPackages_5_13.hyperv-daemons linuxPackages_5_13.intel-speed-select linuxPackages_5_13.isgx linuxPackages_5_13.it87 linuxPackages_5_13.jool linux_5_13 linuxPackages_5_13.mba6x_bl linuxPackages_5_13.mbp2018-bridge-drv linuxPackages_5_13.mwprocapture linuxPackages_5_13.netatop linuxPackages_5_13.nvidiabl linuxPackages_5_13.oci-seccomp-bpf-hook linuxPackages_5_13.odp-dpdk linuxPackages_5_13.openrazer linuxPackages_5_13.pktgen linuxPackages_5_13.ply linuxPackages_5_13.r8168 linuxPackages_5_13.rtl8192eu linuxPackages_5_13.rtl8812au linuxPackages_5_13.rtl8814au linuxPackages_5_13.rtl8821au linuxPackages_5_13.rtl8821ce linuxPackages_5_13.rtl8821cu linuxPackages_5_13.rtl88x2bu linuxPackages_5_13.rtl88xxau-aircrack linuxPackages_5_13.rtw88 linuxPackages_5_13.stdenv linuxPackages_5_13.sysdig linuxPackages_5_13.system76 linuxPackages_5_13.system76-acpi linuxPackages_5_13.system76-io linuxPackages_5_13.systemtap linuxPackages_5_13.tmon linuxPackages_5_13.tp_smapi linuxPackages_5_13.turbostat linuxPackages_5_13.usbip linuxPackages_5_13.v4l2loopback linuxPackages_5_13.v86d linuxPackages_5_13.vendor-reset linuxPackages_5_13.vhba li
+environment.etc."pipewire/media-session.d/bluez-hardware.conf" =
+  mkIf config.services.pipewire.pulse.enable {
+    source = json.generate "bluez-hardware.conf" ({
+      "bluez5.features.device" = defaults.bluez-hardware."bluez5.features.device" ++ cfg.extraDeviceQuirks;
+      "bluez5.features.adapter" = defaults.bluez-hardware."bluez5.features.adapter" ++ cfg.extraAdapterQuirks;
+      "bluez5.features.kernel" = defaults.bluez-hardware."bluez5.features.kernel";
+    });
+};
 ```
-Appears to be the same as unstable
+
+In the long run we should come up with something that does not require manual maintenance if new keys are added to the db though.
+
+Removing devices from the quirks list seems like something that is not needed often, but I can easily imagine people finding devices that are not listed in the upstream db but are in some way broken.
