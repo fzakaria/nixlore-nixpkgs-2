@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.7.11 -> 3.7.12
-Date: Fri, 02 Jul 2021 16:59:45 +0000
-Message-ID: <128924.c873135287@nixpkgs.nixlore.dev>
-In-Reply-To: <128924@nixpkgs.nixlore.dev>
-References: <128924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean: 3.30.0 -> 3.31.0
+Date: Fri, 02 Jul 2021 16:59:46 +0000
+Message-ID: <128926.c873135293@nixpkgs.nixlore.dev>
+In-Reply-To: <128926@nixpkgs.nixlore.dev>
+References: <128926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128924#issuecomment-873135287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128926#issuecomment-873135293
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
