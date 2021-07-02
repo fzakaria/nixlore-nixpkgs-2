@@ -1,48 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ibm-watson: 5.2.0 -> 5.2.1
-Date: Fri, 02 Jul 2021 12:03:53 +0000
-Message-ID: <128983.patch.1617f79af1da@nixpkgs.nixlore.dev>
-In-Reply-To: <128983@nixpkgs.nixlore.dev>
-References: <128983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/lighthouse: initial lighthouse ethereum service
+Date: Fri, 02 Jul 2021 12:05:35 +0000
+Message-ID: <128984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128983/commits/1617f79af1da89c810649b6c88290c1bcc7c4312
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128984
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ibm-watson/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/ibm-watson/default.nix b/pkgs/development/python-modules/ibm-watson/default.nix
-index 7684f1a689cb..3698d8b2e368 100644
---- a/pkgs/development/python-modules/ibm-watson/default.nix
-+++ b/pkgs/development/python-modules/ibm-watson/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "ibm-watson";
--  version = "5.2.0";
-+  version = "5.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "watson-developer-cloud";
-     repo = "python-sdk";
-     rev = "v${version}";
--    sha256 = "1abink5mv9nw506nwm9hlvnr1lq6dkxxj2j12iwphcyd7xs63n2s";
-+    sha256 = "sha256-0F4BZf0D0dqGm0OkJaSgmH5RxEA8KCzOlbnhIQVsgzQ=";
-   };
- 
-   checkInputs = [
-@@ -40,8 +40,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace websocket-client==0.48.0 websocket-client>=0.48.0 \
--      --replace ibm_cloud_sdk_core==3.3.6 ibm_cloud_sdk_core>=3.3.6
-+      --replace websocket-client==1.1.0 websocket-client>=1.1.0
-   '';
- 
-   meta = with lib; {
+Allow running a lighthouse ETH2 client.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128984
+base-commit: 7dd444121a8845d7816934ccc74b4e7dd40fb1da
