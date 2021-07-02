@@ -1,36 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] plantuml: use graphviz instead of graphviz_2_32
-Date: Fri, 02 Jul 2021 19:18:53 +0000
-Message-ID: <129020.patch.e785e1b24be2@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] Merge staging-next into staging
+Date: Fri, 02 Jul 2021 19:18:54 +0000
+Message-ID: <129020.patch.1df79d27a709@nixpkgs.nixlore.dev>
 In-Reply-To: <129020@nixpkgs.nixlore.dev>
 References: <129020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/e785e1b24be254cc4cd9efe7717b6d248691faed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/1df79d27a70967ef674214156543d79780114c4f
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only versions 2.39 through 2.42 were advised against.
----
- pkgs/top-level/all-packages.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eb7290c3bec1..5a694a586d56 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7640,11 +7640,7 @@ in
- 
-   pk2cmd = callPackage ../tools/misc/pk2cmd { };
- 
--  plantuml = callPackage ../tools/misc/plantuml {
--    # Graphviz 2.39 and 2.40 are discouraged by the PlantUML project, see
--    # http://plantuml.com/faq (heading: "Which version of Graphviz should I use ?")
--    graphviz = graphviz_2_32;
--  };
-+  plantuml = callPackage ../tools/misc/plantuml { };
- 
-   plantuml-server = callPackage ../tools/misc/plantuml-server { };
- 
+[nixlore: commit 1df79d27a70967ef674214156543d79780114c4f is a merge and has no patch of its own.]
