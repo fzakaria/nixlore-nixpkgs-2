@@ -1,36 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.drms: 0.6.0 -> 0.6.2
-Date: Fri, 02 Jul 2021 21:10:14 +0000
-Message-ID: <129037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.drms: 0.6.0 -> 0.6.2
+Date: Fri, 02 Jul 2021 21:10:15 +0000
+Message-ID: <129037.patch.545bfc24e2c5@nixpkgs.nixlore.dev>
+In-Reply-To: <129037@nixpkgs.nixlore.dev>
+References: <129037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129037/commits/545bfc24e2c5e0abcd8485305d78b0a30cd4ef56
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.6.2
-
-Change log: https://github.com/sunpy/drms/releases/tag/v0.6.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129037
-base-commit: c40d0126f85b4b38bbcee0812366de9e0948c4ec
+ pkgs/development/python-modules/drms/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/drms/default.nix b/pkgs/development/python-modules/drms/default.nix
+index 613d2444d73c..1bc5d380b08e 100644
+--- a/pkgs/development/python-modules/drms/default.nix
++++ b/pkgs/development/python-modules/drms/default.nix
+@@ -7,16 +7,18 @@
+ , astropy
+ , pytestCheckHook
+ , pytest-doctestplus
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "drms";
+-  version = "0.6.0";
++  version = "0.6.2";
+   format = "pyproject";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "74efb903f42647ea536de0c5aea4f9a81efe027c95055ec4e72ef62479a04c89";
++    sha256 = "sha256-Id8rPK8qq71gHn5DKnEi7Lp081GFbcFtGU+v89Vlt9o=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -31,10 +33,12 @@ buildPythonPackage rec {
+     pytest-doctestplus
+   ];
+ 
++  pythonImportsCheck = [ "drms" ];
++
+   meta = with lib; {
+     description = "Access HMI, AIA and MDI data with Python";
+     homepage = "https://github.com/sunpy/drms";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.costrouc ];
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
