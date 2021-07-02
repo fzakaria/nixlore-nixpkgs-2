@@ -1,15 +1,24 @@
-From: "hartwork" <hartwork@users.noreply.github.com>
+From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] expat: Fix cmake config files
-Date: Fri, 02 Jul 2021 14:26:56 +0000
-Message-ID: <128997.c873040010@nixpkgs.nixlore.dev>
-In-Reply-To: <128997@nixpkgs.nixlore.dev>
-References: <128997@nixpkgs.nixlore.dev>
+Subject: java-language-server: Package Request
+Date: Fri, 02 Jul 2021 14:32:26 +0000
+Message-ID: <128999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128997#issuecomment-873040010
-X-GitHub-Login: hartwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128999
+X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OPNA2608 the generated `expat-noconfig.cmake` file is identical with what CMake would produce. If there's a real bug here please report this upstream at https://github.com/libexpat/libexpat/issues and help me understand the issue better because I don't understand the problem, yet. Video calls in German or English are also an option. Thank you.
+**Project description**
+A Java language server based on v3.0 of the protocol and implemented using the Java compiler API.
+
+**Metadata**
+
+* homepage URL: https://github.com/georgewfraser/java-language-server
+* source URL: https://github.com/georgewfraser/java-language-server
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/128999
