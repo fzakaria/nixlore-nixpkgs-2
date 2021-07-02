@@ -1,32 +1,44 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] Update pkgs/servers/sql/postgresql/default.nix
-Date: Fri, 02 Jul 2021 19:17:37 +0000
-Message-ID: <129020.patch.f28679ed29c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] protobuf3_17: init at 3.17.3
+Date: Fri, 02 Jul 2021 19:17:38 +0000
+Message-ID: <129020.patch.c9e55f1c9037@nixpkgs.nixlore.dev>
 In-Reply-To: <129020@nixpkgs.nixlore.dev>
 References: <129020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/f28679ed29c662990d191287993541041b79dea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/c9e55f1c903798f4167aa21920daf001c00a1b52
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Mario Rodas <marsam@users.noreply.github.com>
 ---
- pkgs/servers/sql/postgresql/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/protobuf/3.17.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix              | 1 +
+ 2 files changed, 7 insertions(+)
+ create mode 100644 pkgs/development/libraries/protobuf/3.17.nix
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index b536bee8f1e8..67f9a93487ac 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -33,7 +33,7 @@ let
-       inherit sha256;
-     };
+diff --git a/pkgs/development/libraries/protobuf/3.17.nix b/pkgs/development/libraries/protobuf/3.17.nix
+new file mode 100644
+index 000000000000..d869b9ce76ef
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/3.17.nix
+@@ -0,0 +1,6 @@
++{ callPackage, ... }:
++
++callPackage ./generic-v3.nix {
++  version = "3.17.3";
++  sha256 = "08644kaxhpjs38q5q4fp01yr0wakg1ijha4g3lzp2ifg7y3c465d";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3f9300bc16e..0b6fc613207a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17696,6 +17696,7 @@ in
  
--    hardeningEnable = [ "pie" ];
-+    hardeningEnable = lib.optionals (!stdenv.isDarwin) [ "pie" ];
+   protobuf = protobuf3_16;
  
-     outputs = [ "out" "lib" "doc" "man" ];
-     setOutputFlags = false; # $out retains configureFlags :-/
++  protobuf3_17 = callPackage ../development/libraries/protobuf/3.17.nix { };
+   protobuf3_16 = callPackage ../development/libraries/protobuf/3.16.nix { };
+   protobuf3_15 = callPackage ../development/libraries/protobuf/3.15.nix { };
+   protobuf3_14 = callPackage ../development/libraries/protobuf/3.14.nix { };
