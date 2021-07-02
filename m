@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: convert "Chapter 45. Profiles" to CommonMark
+Subject: Re: [PATCH 0/3] nixos/doc: convert "6.1. Declarative Package Management" to CommonMark
 Date: Fri, 02 Jul 2021 04:14:35 +0000
-Message-ID: <128760.c872699487@nixpkgs.nixlore.dev>
-In-Reply-To: <128760@nixpkgs.nixlore.dev>
-References: <128760@nixpkgs.nixlore.dev>
+Message-ID: <128878.c872699494@nixpkgs.nixlore.dev>
+In-Reply-To: <128878@nixpkgs.nixlore.dev>
+References: <128878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128760#issuecomment-872699487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128878#issuecomment-872699494
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
