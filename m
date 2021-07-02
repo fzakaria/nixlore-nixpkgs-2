@@ -1,38 +1,59 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Marco A L Barbosa" <malbarbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] gnome.gnome-shell: 40.1 -> 40.2
-Date: Fri, 02 Jul 2021 19:18:37 +0000
-Message-ID: <129020.patch.62b494108fb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] graphite2: enable static build and check phase
+Date: Fri, 02 Jul 2021 19:18:38 +0000
+Message-ID: <129020.patch.5df7099df96b@nixpkgs.nixlore.dev>
 In-Reply-To: <129020@nixpkgs.nixlore.dev>
 References: <129020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/62b494108fb8751eeb8c0f1af5a3a59f722d53b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/5df7099df96bff4b0568a2c40137320cbade05ef
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome/core/gnome-shell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/silgraphite/graphite2.nix       | 26 +++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-index 41d2fac5e612..c1bd10ce2ea3 100644
---- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-@@ -66,13 +66,13 @@ let
- in
+diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
+index cd737a82a293..25f4b5e13177 100644
+--- a/pkgs/development/libraries/silgraphite/graphite2.nix
++++ b/pkgs/development/libraries/silgraphite/graphite2.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchurl, pkg-config, freetype, cmake }:
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, freetype
++, cmake
++, static ? stdenv.hostPlatform.isStatic
++}:
+ 
  stdenv.mkDerivation rec {
-   pname = "gnome-shell";
--  version = "40.1";
-+  version = "40.2";
+   version = "1.3.14";
+@@ -15,7 +22,22 @@ stdenv.mkDerivation rec {
  
-   outputs = [ "out" "devdoc" ];
+   patches = lib.optionals stdenv.isDarwin [ ./macosx.patch ];
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-9j4r7Zm9iVjPMT2F9EoBjVn4UqBbqfKap8t0S+xvprc=";
-+    sha256 = "sha256-Tp2CmwOfoK3TO7ZYP8e04Cjtjc/3r4pXfgnMZpiMKBw=";
-   };
+-  doCheck = false; # fails, probably missing something
++  cmakeFlags = lib.optionals static [
++    "-DBUILD_SHARED_LIBS=OFF"
++  ];
++
++  # Remove a test that fails to statically link (undefined reference to png and
++  # freetype symbols)
++  postConfigure = lib.optionals static ''
++    sed -e '/freetype freetype.c/d' -i ../tests/examples/CMakeLists.txt
++  '';
++
++  preCheck = ''
++    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}$PWD/src/
++    export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH''${DYLD_LIBRARY_PATH:+:}$PWD/src/
++  '';
++
++  doCheck = true;
  
-   patches = [
+   meta = with lib; {
+     description = "An advanced font engine";
