@@ -1,77 +1,76 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] flask-gravatar: init at 0.5.0
-Date: Fri, 02 Jul 2021 12:24:52 +0000
-Message-ID: <128986.patch.b09d6bc10981@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] flask-paranoid: init at 0.2.0
+Date: Fri, 02 Jul 2021 12:24:53 +0000
+Message-ID: <128986.patch.5065f185f0f9@nixpkgs.nixlore.dev>
 In-Reply-To: <128986@nixpkgs.nixlore.dev>
 References: <128986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128986/commits/b09d6bc10981d33e18969187f6f5f6c751fdbe23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128986/commits/5065f185f0f97275193c162a5d9cf3ff16558637
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-gravatar/default.nix | 38 +++++++++++++++++++
+ .../python-modules/flask-paranoid/default.nix | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-gravatar/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-paranoid/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-gravatar/default.nix b/pkgs/development/python-modules/flask-gravatar/default.nix
+diff --git a/pkgs/development/python-modules/flask-paranoid/default.nix b/pkgs/development/python-modules/flask-paranoid/default.nix
 new file mode 100644
-index 000000000000..8b981d8816b3
+index 000000000000..6a37ffdf571e
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-gravatar/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/flask-paranoid/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, pythonAtLeast
 +, flask
++, pytest
 +, pytest-runner
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "Flask-Gravatar";
-+  version = "0.5.0";
++  pname = "Flask-Paranoid";
++  version = "0.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "YGZfMcLGEokdto/4Aek+06CIHGyOw0arxk0qmSP1YuE=";
++    sha256 = "ou6SV2QuAlTxFXikqlShpyUWemQc+gh5Mw1HfsNwx0k=";
 +  };
-+
-+  # depends on pytest-pep8 which is abandoned, not going to bother
-+  doCheck = false;
-+
-+  preBuild = ''
-+    sed "s|tests_require=tests_require,||g" -i setup.py
-+    sed "s|extras_require=extras_require,||g" -i setup.py
-+    sed "s|setup_requires=setup_requires,||g" -i setup.py
-+  '';
 +
 +  propagatedBuildInputs = [
 +    flask
 +  ];
 +
++  checkInputs = [
++    pytest
++    pytest-runner
++  ];
++
++  doCheck = false;
++
 +  meta = with lib; {
-+    homepage = "https://github.com/zzzsochi/Flask-Gravatar";
-+    description = "Small and simple integration of gravatar into flask";
-+    license = licenses.bsd3;
++    homepage = "https://github.com/miguelgrinberg/flask-paranoid/";
++    description = "Simple user session protection";
++    license = licenses.mit;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ mkg20001 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ec1b8aaad6f7..81fd872e773b 100644
+index 81fd872e773b..8a32eb33f26a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2577,6 +2577,8 @@ in {
+@@ -2599,6 +2599,8 @@ in {
  
-   flask_elastic = callPackage ../development/python-modules/flask-elastic { };
+   flask-paginate = callPackage ../development/python-modules/flask-paginate { };
  
-+  flask-gravatar = callPackage ../development/python-modules/flask-gravatar { };
++  flask-paranoid = callPackage ../development/python-modules/flask-paranoid { };
 +
-   flask-httpauth = callPackage ../development/python-modules/flask-httpauth { };
+   flask_principal = callPackage ../development/python-modules/flask-principal { };
  
-   flask-jwt-extended = callPackage ../development/python-modules/flask-jwt-extended { };
+   flask-pymongo = callPackage ../development/python-modules/Flask-PyMongo { };
