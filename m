@@ -1,15 +1,15 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_latest: 5.12.12 -> 5.13
-Date: Fri, 02 Jul 2021 16:31:06 +0000
-Message-ID: <128785.c873119989@nixpkgs.nixlore.dev>
-In-Reply-To: <128785@nixpkgs.nixlore.dev>
-References: <128785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 8.0.3 -> 8.0.4
+Date: Fri, 02 Jul 2021 16:42:57 +0000
+Message-ID: <128899.merged.1625244177@nixpkgs.nixlore.dev>
+In-Reply-To: <128899@nixpkgs.nixlore.dev>
+References: <128899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128785#issuecomment-873119989
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128899
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `nvidiaPackages.stable` on `latest`. It seems `nvidia 460.67` doesn't build against `linux 5.13` without [these patches](https://forums.developer.nvidia.com/t/460-67-incompatible-with-kernel-5-13-at-the-moment/177543). `nvidiaBeta` does, but is not usable for prime users at the moment because [X crashes when a second screen is attached](https://forums.developer.nvidia.com/t/470-42-01-and-earlier-geforce-940m-optimus-xorg-crash-in-nvidia-drv-so-nvidiaunlock-0x40b654-gnome-session-with-3d-fullscreen-application/181876)
+Merged into master as a498577a2cce10751ee4b884edb910be97ae3ae2.
