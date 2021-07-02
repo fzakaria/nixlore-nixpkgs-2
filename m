@@ -1,36 +1,34 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Fri, 02 Jul 2021 12:44:00 +0000
-Message-ID: <128990.patch.d57e26eb95ad@nixpkgs.nixlore.dev>
-In-Reply-To: <128990@nixpkgs.nixlore.dev>
-References: <128990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiopylgtv: 0.4.0 -> 0.4.1
+Date: Fri, 02 Jul 2021 12:48:02 +0000
+Message-ID: <128991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128990/commits/d57e26eb95ad3b7c24ef98d2f5addfb9e6754b47
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128991
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jsonnet/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.4.1
 
-diff --git a/pkgs/development/compilers/jsonnet/default.nix b/pkgs/development/compilers/jsonnet/default.nix
-index d18a711e7551..e85404c58b55 100644
---- a/pkgs/development/compilers/jsonnet/default.nix
-+++ b/pkgs/development/compilers/jsonnet/default.nix
-@@ -29,12 +29,11 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/bin $out/lib $out/include
-+    mkdir -p $out/bin $out/lib $out/include $out/share/doc/jsonnet
-     cp jsonnet $out/bin/
-     cp jsonnetfmt $out/bin/
-     cp libjsonnet*.so $out/lib/
-     cp -a include/*.h $out/include/
--    mkdir -p $out/share/doc/jsonnet
-     cp -r ./html $out/share/doc/jsonnet
-   '';
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128991
+base-commit: 90ed9067973005ffda05884af4514884cc5ab691
