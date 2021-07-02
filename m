@@ -1,31 +1,40 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] gstreamer; support cross-compilation
-Date: Fri, 02 Jul 2021 19:09:18 +0000
-Message-ID: <129018@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] lapack-reference: 3.9.0 -> 3.9.1
+Date: Fri, 02 Jul 2021 19:09:19 +0000
+Message-ID: <129018.patch.9655bb9a6995@nixpkgs.nixlore.dev>
+In-Reply-To: <129018@nixpkgs.nixlore.dev>
+References: <129018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129018/commits/9655bb9a69954515bdc5e18dee4a04a713c6da86
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to cross-compile a full DE for the pinephone, this is one of the dependencies.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129018
-base-commit: 3895ec33adaf692e50eecd2d347c55f81ab7da10
+ pkgs/development/libraries/science/math/liblapack/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
+index 50563f2745ab..66f343d4912d 100644
+--- a/pkgs/development/libraries/science/math/liblapack/default.nix
++++ b/pkgs/development/libraries/science/math/liblapack/default.nix
+@@ -7,7 +7,7 @@
+ }:
+ let
+   inherit (lib) optional;
+-  version = "3.9.0";
++  version = "3.9.1";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     owner = "Reference-LAPACK";
+     repo = "lapack";
+     rev = "v${version}";
+-    sha256 = "0sxnc97z67i7phdmcnq8f8lmxgw10wdwvr8ami0w3pb179cgrbpb";
++    sha256 = "sha256-B7eRaEY9vaLvuKkJ7d2KWanGE7OXh43O0UbXFheUWK8=";
+   };
+ 
+   nativeBuildInputs = [ gfortran cmake ];
