@@ -1,41 +1,34 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nodejs-15_x: remove expression
-Date: Fri, 02 Jul 2021 23:47:27 +0000
-Message-ID: <129053.patch.5225ed8b954e@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] beam: update reference to nodejs package
+Date: Fri, 02 Jul 2021 23:47:28 +0000
+Message-ID: <129053.patch.6af75274fc95@nixpkgs.nixlore.dev>
 In-Reply-To: <129053@nixpkgs.nixlore.dev>
 References: <129053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129053/commits/5225ed8b954e18907d5b20414ff10e1fdeee5ecd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129053/commits/6af75274fc957c5b0d7af7da3e2bdd21d82236c7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Node.js 15 has reached EOL on June 1, 2021.
+nodejs-15_x has reached EOL, and removed from nixpkgs.
 
-(cherry picked from commit fd918d34bdbe94797afd6ca10cd4d578acce7943)
+(cherry picked from commit 39916f933ebef93e473115c5160e285d76d30133)
 ---
- pkgs/development/web/nodejs/v15.nix | 13 -------------
- 1 file changed, 13 deletions(-)
- delete mode 100644 pkgs/development/web/nodejs/v15.nix
+ doc/languages-frameworks/beam.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/web/nodejs/v15.nix b/pkgs/development/web/nodejs/v15.nix
-deleted file mode 100644
-index e6903098b302..000000000000
---- a/pkgs/development/web/nodejs/v15.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ callPackage, icu68, python3, enableNpm ? true }:
--
--let
--  buildNodejs = callPackage ./nodejs.nix {
--    icu = icu68;
--    python = python3;
--  };
--in
--  buildNodejs {
--    inherit enableNpm;
--    version = "15.14.0";
--    sha256 = "0vm6jdazqjd1plqsgngzvjrafv2d3mdahk6il4ray02gx97dq8l1";
--  }
+diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
+index c8dd3f9ed11a..b4cb2edbe41d 100644
+--- a/doc/languages-frameworks/beam.section.md
++++ b/doc/languages-frameworks/beam.section.md
+@@ -235,7 +235,7 @@ let
+     git
+     # replace with beam.packages.erlang.elixir_1_11 if you need
+     beam.packages.erlang.elixir
+-    nodejs-15_x
++    nodejs
+     postgresql_13
+     # only used for frontend dependencies
+     # you are free to use yarn2nix as well
