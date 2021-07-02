@@ -1,34 +1,25 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] arcan: an expression to install all the appls
-Date: Fri, 02 Jul 2021 09:22:59 +0000
-Message-ID: <128970.patch.f3b1c8cee30e@nixpkgs.nixlore.dev>
-In-Reply-To: <128970@nixpkgs.nixlore.dev>
-References: <128970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.asyncssh: 2.6.0 -> 2.7.0
+Date: Fri, 02 Jul 2021 09:26:20 +0000
+Message-ID: <128962.c872856868@nixpkgs.nixlore.dev>
+In-Reply-To: <128962@nixpkgs.nixlore.dev>
+References: <128962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128970/commits/f3b1c8cee30e275502e9569a4b88afdc987c6104
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128962#issuecomment-872856868
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/arcan/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Result of `nixpkgs-review pr 128962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/arcan/default.nix b/pkgs/desktops/arcan/default.nix
-index 0b3206b2d14f..dba284f0100d 100644
---- a/pkgs/desktops/arcan/default.nix
-+++ b/pkgs/desktops/arcan/default.nix
-@@ -32,4 +32,11 @@ rec {
-     name = "prio-wrapped";
-     appls = [ prio ];
-   };
-+
-+  # One Expression to SymlinkJoin Them All
-+
-+  everyone-wrapped = callPackage ./wrapper.nix {
-+    name = "everyone-wrapped";
-+    appls = [ durden pipeworld prio ];
-+  };
- }
+  7 packages built:
+
+- home-assistant
+- python38Packages.aioasuswrt
+- python38Packages.asyncssh
+- python38Packages.python-pkcs11
+- python39Packages.aioasuswrt
+- python39Packages.asyncssh
+- python39Packages.python-pkcs11
