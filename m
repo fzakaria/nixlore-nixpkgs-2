@@ -1,33 +1,15 @@
-From: "Anna Kudriavtsev" <anna328p@gmail.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] bundler: 2.1.4 -> 2.2.20
-Date: Fri, 02 Jul 2021 19:17:44 +0000
-Message-ID: <129020.patch.4c533ea1aa2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] Merge staging-next into staging
+Date: Fri, 02 Jul 2021 19:17:45 +0000
+Message-ID: <129020.patch.f43515f7614a@nixpkgs.nixlore.dev>
 In-Reply-To: <129020@nixpkgs.nixlore.dev>
 References: <129020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/4c533ea1aa2ac41c208d2983121c63f1d575acc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/f43515f7614a9696000b3e7680552dfa588103df
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index fc2733de3f00..912bace20201 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.1.4";
--  source.sha256 = "12glbb1357x91fvd004jgkw7ihlkpc9dwr349pd7j83isqhls0ah";
-+  version = "2.2.20";
-+  source.sha256 = "259ba486173d72a71df43fee8e3bc8dcb868c8a65e0c4020af3a6f13c3a57ff8";
-   dontPatchShebangs = true;
- 
-   postFixup = ''
+[nixlore: commit f43515f7614a9696000b3e7680552dfa588103df is a merge and has no patch of its own.]
