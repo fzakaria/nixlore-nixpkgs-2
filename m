@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.emailthreads: 0.1.0 -> 0.1.3
-Date: Fri, 02 Jul 2021 20:14:41 +0000
-Message-ID: <129031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.emailthreads: 0.1.0 -> 0.1.3
+Date: Fri, 02 Jul 2021 20:14:42 +0000
+Message-ID: <129031.patch.cd80a0e16080@nixpkgs.nixlore.dev>
+In-Reply-To: <129031@nixpkgs.nixlore.dev>
+References: <129031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129031/commits/cd80a0e160806dbe585a185209aa7b9bbee41d8b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.1.3
-
-Change log: https://github.com/emersion/python-emailthreads/releases/tag/v0.1.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129031
-base-commit: c40d0126f85b4b38bbcee0812366de9e0948c4ec
+ pkgs/development/python-modules/emailthreads/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/emailthreads/default.nix b/pkgs/development/python-modules/emailthreads/default.nix
+index 36553daff55f..c57e58368ff8 100644
+--- a/pkgs/development/python-modules/emailthreads/default.nix
++++ b/pkgs/development/python-modules/emailthreads/default.nix
+@@ -3,7 +3,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "emailthreads";
+-  version = "0.1.0";
++  version = "0.1.3";
+   disabled = !isPy3k;
+ 
+   # pypi is missing files for tests
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+     owner = "emersion";
+     repo = "python-emailthreads";
+     rev = "v${version}";
+-    sha256 = "17pfal8kbxhs025apkijqbkppw2lljca8x1cwcx49jv60h05c3cn";
++    sha256 = "sha256-7BhYS1DQCW9QpG31asPCq5qPyJy+WW2onZpvEHhwQCs=";
+   };
+ 
+   PKGVER = version;
