@@ -1,24 +1,33 @@
-From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: java-language-server: Package Request
-Date: Fri, 02 Jul 2021 14:32:26 +0000
-Message-ID: <128999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdrm: 2.4.106 -> 2.4.107
+Date: Fri, 02 Jul 2021 14:41:26 +0000
+Message-ID: <129000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128999
-X-GitHub-Login: cyntheticfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129000
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A Java language server based on v3.0 of the protocol and implemented using the Java compiler API.
+###### Motivation for this change
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://github.com/georgewfraser/java-language-server
-* source URL: https://github.com/georgewfraser/java-language-server
-* license: mit
-* platforms: unix, linux, darwin
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/128999
+GitHub: https://github.com/NixOS/nixpkgs/pull/129000
+base-commit: 60ffcf28b04a889ccadc85651e3afb7f9c8d7afb
