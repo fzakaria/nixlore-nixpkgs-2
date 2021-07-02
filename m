@@ -1,46 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ase: 3.21.1 -> 3.22.0
-Date: Fri, 02 Jul 2021 22:45:05 +0000
-Message-ID: <129047.patch.d07e70534f56@nixpkgs.nixlore.dev>
-In-Reply-To: <129047@nixpkgs.nixlore.dev>
-References: <129047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ecos: 2.0.7.post1 -> 2.0.8
+Date: Fri, 02 Jul 2021 22:48:57 +0000
+Message-ID: <129028.c873291001@nixpkgs.nixlore.dev>
+In-Reply-To: <129028@nixpkgs.nixlore.dev>
+References: <129028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129047/commits/d07e70534f565b19e488eaffc3715862117644ff
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129028#issuecomment-873291001
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ase/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 129028` at db23ef64 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ase/default.nix b/pkgs/development/python-modules/ase/default.nix
-index 868402577256..25210e4740bd 100644
---- a/pkgs/development/python-modules/ase/default.nix
-+++ b/pkgs/development/python-modules/ase/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "ase";
--  version = "3.21.1";
-+  version = "3.22.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "78b01d88529d5f604e76bc64be102d48f058ca50faad72ac740d717545711c7b";
-+    sha256 = "sha256-5gJZx7UIZ7HLgXyvk4/MHtODcCQT320uGv5+oH9lrO4=";
-   };
- 
-   propagatedBuildInputs = [ numpy scipy matplotlib flask pillow psycopg2 ];
-@@ -29,6 +29,8 @@ buildPythonPackage rec {
-   # tests just hang most likely due to something with subprocesses and cli
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "ase" ];
-+
-   meta = with lib; {
-     description = "Atomic Simulation Environment";
-     homepage = "https://wiki.fysik.dtu.dk/ase/";
+  12 packages failed to build:
+
+- python38Packages.cvxpy <https://gist.github.com/6ff9afe2e582b387fa41788f40c90447>
+- python38Packages.qiskit <https://gist.github.com/6b4a0b0c0af88028f444c0f984e54d17>
+- python38Packages.qiskit-aer <https://gist.github.com/41be92be1cc46bf21f2fbe5e33bc5556>
+- python38Packages.qiskit-aqua <https://gist.github.com/434c61216e34a3ffad01ca8062f5e7a7>
+- python38Packages.qiskit-ibmq-provider <https://gist.github.com/fde3e2ed02db43b5729554d2e2c0499b>
+- python38Packages.qiskit-ignis <https://gist.github.com/b9a4e3887f81f46b452ea362c01f0c20>
+- python39Packages.cvxpy <https://gist.github.com/7a771a1cbcdcc48412a8505eee0f14d7>
+- python39Packages.qiskit <https://gist.github.com/7691bf1c440ef9cad947476a33091f79>
+- python39Packages.qiskit-aer <https://gist.github.com/2284530088723894361820146198bceb>
+- python39Packages.qiskit-aqua <https://gist.github.com/ffe02474dc03563a0149c6c99f3dd237>
+- python39Packages.qiskit-ibmq-provider <https://gist.github.com/2a3c4a5998b50db62bd28ba17320e123>
+- python39Packages.qiskit-ignis <https://gist.github.com/2dbae126b8844c7ec4e245387bdb59c7>
+
+  2 packages built successfully:
+
+- python38Packages.ecos
+- python39Packages.ecos
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
