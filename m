@@ -1,161 +1,179 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos: nixos/doc/manual/installation/installing-usb.xml to CommonMark
-Date: Fri, 02 Jul 2021 14:56:49 +0000
-Message-ID: <129003.patch.5f0e1822e853@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos: nixos/doc/manual/installation/installing-pxe.xml to CommonMark
+Date: Fri, 02 Jul 2021 14:56:50 +0000
+Message-ID: <129003.patch.f6a42c131ad6@nixpkgs.nixlore.dev>
 In-Reply-To: <129003@nixpkgs.nixlore.dev>
 References: <129003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129003/commits/5f0e1822e8533a266ef56607d305f657b98f58cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129003/commits/f6a42c131ad6d2d0604d90deee86d371a639a43d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../installation/installing-usb.section.xml   | 35 ++++++++++++++++
- .../installation/installing-usb.section.md    | 31 ++++++++++++++
- .../manual/installation/installing-usb.xml    | 40 -------------------
+ .../installation/installing-pxe.section.xml   | 42 ++++++++++++++++
+ .../installation/installing-pxe.section.md    | 32 ++++++++++++
+ .../manual/installation/installing-pxe.xml    | 50 -------------------
  nixos/doc/manual/installation/installing.xml  |  2 +-
- 4 files changed, 67 insertions(+), 41 deletions(-)
- create mode 100644 nixos/doc/manual/from_md/installation/installing-usb.section.xml
- create mode 100644 nixos/doc/manual/installation/installing-usb.section.md
- delete mode 100644 nixos/doc/manual/installation/installing-usb.xml
+ 4 files changed, 75 insertions(+), 51 deletions(-)
+ create mode 100644 nixos/doc/manual/from_md/installation/installing-pxe.section.xml
+ create mode 100644 nixos/doc/manual/installation/installing-pxe.section.md
+ delete mode 100644 nixos/doc/manual/installation/installing-pxe.xml
 
-diff --git a/nixos/doc/manual/from_md/installation/installing-usb.section.xml b/nixos/doc/manual/from_md/installation/installing-usb.section.xml
+diff --git a/nixos/doc/manual/from_md/installation/installing-pxe.section.xml b/nixos/doc/manual/from_md/installation/installing-pxe.section.xml
 new file mode 100644
-index 000000000000..b46a1d565557
+index 000000000000..1dd15ddacba8
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/installation/installing-usb.section.xml
-@@ -0,0 +1,35 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-booting-from-usb">
-+  <title>Booting from a USB Drive</title>
++++ b/nixos/doc/manual/from_md/installation/installing-pxe.section.xml
+@@ -0,0 +1,42 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-booting-from-pxe">
++  <title>Booting from the <quote>netboot</quote> media (PXE)</title>
 +  <para>
-+    For systems without CD drive, the NixOS live CD can be booted from a
-+    USB stick. You can use the <literal>dd</literal> utility to write
-+    the image: <literal>dd if=path-to-image of=/dev/sdX</literal>. Be
-+    careful about specifying the correct drive; you can use the
-+    <literal>lsblk</literal> command to get a list of block devices.
++    Advanced users may wish to install NixOS using an existing PXE or
++    iPXE setup.
 +  </para>
-+  <note>
-+    <title>On macOS</title>
-+    <programlisting>
-+$ diskutil list
-+[..]
-+/dev/diskN (external, physical):
-+   #:                       TYPE NAME                    SIZE       IDENTIFIER
-+[..]
-+$ diskutil unmountDisk diskN
-+Unmount of all volumes on diskN was successful
-+$ sudo dd if=nix.iso of=/dev/rdiskN
-+</programlisting>
-+    <para>
-+      Using the 'raw' <literal>rdiskN</literal> device instead of
-+      <literal>diskN</literal> completes in minutes instead of hours.
-+      After <literal>dd</literal> completes, a GUI dialog &quot;The disk
-+      you inserted was not readable by this computer&quot; will pop up,
-+      which can be ignored.
-+    </para>
-+  </note>
 +  <para>
-+    The <literal>dd</literal> utility will write the image verbatim to
-+    the drive, making it the recommended option for both UEFI and
-+    non-UEFI installations.
++    These instructions assume that you have an existing PXE or iPXE
++    infrastructure and simply want to add the NixOS installer as another
++    option. To build the necessary files from a recent version of
++    nixpkgs, you can run:
++  </para>
++  <programlisting>
++nix-build -A netboot.x86_64-linux nixos/release.nix
++</programlisting>
++  <para>
++    This will create a <literal>result</literal> directory containing: *
++    <literal>bzImage</literal> – the Linux kernel *
++    <literal>initrd</literal> – the initrd file *
++    <literal>netboot.ipxe</literal> – an example ipxe script
++    demonstrating the appropriate kernel command line arguments for this
++    image
++  </para>
++  <para>
++    If you’re using plain PXE, configure your boot loader to use the
++    <literal>bzImage</literal> and <literal>initrd</literal> files and
++    have it provide the same kernel command line arguments found in
++    <literal>netboot.ipxe</literal>.
++  </para>
++  <para>
++    If you’re using iPXE, depending on how your HTTP/FTP/etc. server is
++    configured you may be able to use <literal>netboot.ipxe</literal>
++    unmodified, or you may need to update the paths to the files to
++    match your server’s directory layout.
++  </para>
++  <para>
++    In the future we may begin making these files available as build
++    products from hydra at which point we will update this documentation
++    with instructions on how to obtain them either for placing on a
++    dedicated TFTP server or to boot them directly over the internet.
 +  </para>
 +</section>
-diff --git a/nixos/doc/manual/installation/installing-usb.section.md b/nixos/doc/manual/installation/installing-usb.section.md
+diff --git a/nixos/doc/manual/installation/installing-pxe.section.md b/nixos/doc/manual/installation/installing-pxe.section.md
 new file mode 100644
-index 000000000000..ae58c08e5237
+index 000000000000..2016a258251f
 --- /dev/null
-+++ b/nixos/doc/manual/installation/installing-usb.section.md
-@@ -0,0 +1,31 @@
-+# Booting from a USB Drive {#sec-booting-from-usb}
++++ b/nixos/doc/manual/installation/installing-pxe.section.md
+@@ -0,0 +1,32 @@
++# Booting from the "netboot" media (PXE) {#sec-booting-from-pxe}
 +
-+For systems without CD drive, the NixOS live CD can be booted from a USB
-+stick. You can use the `dd` utility to write the image:
-+`dd if=path-to-image of=/dev/sdX`. Be careful about specifying the correct
-+drive; you can use the `lsblk` command to get a list of block devices.
++Advanced users may wish to install NixOS using an existing PXE or iPXE
++setup.
 +
-+::: {.note}
-+::: {.title}
-+On macOS
-+:::
++These instructions assume that you have an existing PXE or iPXE
++infrastructure and simply want to add the NixOS installer as another
++option. To build the necessary files from a recent version of nixpkgs,
++you can run:
 +
 +```ShellSession
-+$ diskutil list
-+[..]
-+/dev/diskN (external, physical):
-+   #:                       TYPE NAME                    SIZE       IDENTIFIER
-+[..]
-+$ diskutil unmountDisk diskN
-+Unmount of all volumes on diskN was successful
-+$ sudo dd if=nix.iso of=/dev/rdiskN
++nix-build -A netboot.x86_64-linux nixos/release.nix
 +```
 +
-+Using the \'raw\' `rdiskN` device instead of `diskN` completes in
-+minutes instead of hours. After `dd` completes, a GUI dialog \"The disk
-+you inserted was not readable by this computer\" will pop up, which can
-+be ignored.
-+:::
++This will create a `result` directory containing: \* `bzImage` -- the
++Linux kernel \* `initrd` -- the initrd file \* `netboot.ipxe` -- an
++example ipxe script demonstrating the appropriate kernel command line
++arguments for this image
 +
-+The `dd` utility will write the image verbatim to the drive, making it
-+the recommended option for both UEFI and non-UEFI installations.
-diff --git a/nixos/doc/manual/installation/installing-usb.xml b/nixos/doc/manual/installation/installing-usb.xml
++If you're using plain PXE, configure your boot loader to use the
++`bzImage` and `initrd` files and have it provide the same kernel command
++line arguments found in `netboot.ipxe`.
++
++If you're using iPXE, depending on how your HTTP/FTP/etc. server is
++configured you may be able to use `netboot.ipxe` unmodified, or you may
++need to update the paths to the files to match your server's directory
++layout.
++
++In the future we may begin making these files available as build
++products from hydra at which point we will update this documentation
++with instructions on how to obtain them either for placing on a
++dedicated TFTP server or to boot them directly over the internet.
+diff --git a/nixos/doc/manual/installation/installing-pxe.xml b/nixos/doc/manual/installation/installing-pxe.xml
 deleted file mode 100644
-index 83598635acca..000000000000
---- a/nixos/doc/manual/installation/installing-usb.xml
+index ea88fbdad7e2..000000000000
+--- a/nixos/doc/manual/installation/installing-pxe.xml
 +++ /dev/null
-@@ -1,40 +0,0 @@
+@@ -1,50 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="sec-booting-from-usb">
-- <title>Booting from a USB Drive</title>
+-         xml:id="sec-booting-from-pxe">
+- <title>Booting from the <quote>netboot</quote> media (PXE)</title>
 -
 - <para>
--  For systems without CD drive, the NixOS live CD can be booted from a USB
--  stick. You can use the <command>dd</command> utility to write the image:
--  <command>dd if=<replaceable>path-to-image</replaceable>
--  of=<replaceable>/dev/sdX</replaceable></command>. Be careful about specifying
--  the correct drive; you can use the <command>lsblk</command> command to get a
--  list of block devices.
--  <note>
--   <title>On macOS</title>
--   <para>
--<screen>
--<prompt>$ </prompt>diskutil list
--[..]
--/dev/diskN (external, physical):
--   #:                       TYPE NAME                    SIZE       IDENTIFIER
--[..]
--<prompt>$ </prompt>diskutil unmountDisk diskN
--Unmount of all volumes on diskN was successful
--<prompt>$ </prompt>sudo dd if=nix.iso of=/dev/rdiskN
--</screen>
--    Using the 'raw' <command>rdiskN</command> device instead of
--    <command>diskN</command> completes in minutes instead of hours. After
--    <command>dd</command> completes, a GUI dialog "The disk you inserted was
--    not readable by this computer" will pop up, which can be ignored.
--   </para>
--  </note>
+-  Advanced users may wish to install NixOS using an existing PXE or iPXE setup.
 - </para>
 -
 - <para>
--  The <command>dd</command> utility will write the image verbatim to the drive,
--  making it the recommended option for both UEFI and non-UEFI installations.
+-  These instructions assume that you have an existing PXE or iPXE
+-  infrastructure and simply want to add the NixOS installer as another option.
+-  To build the necessary files from a recent version of nixpkgs, you can run:
+- </para>
+-
+-<programlisting>
+-nix-build -A netboot.x86_64-linux nixos/release.nix
+-</programlisting>
+-
+- <para>
+-  This will create a <literal>result</literal> directory containing: *
+-  <literal>bzImage</literal> – the Linux kernel * <literal>initrd</literal>
+-  – the initrd file * <literal>netboot.ipxe</literal> – an example ipxe
+-  script demonstrating the appropriate kernel command line arguments for this
+-  image
+- </para>
+-
+- <para>
+-  If you’re using plain PXE, configure your boot loader to use the
+-  <literal>bzImage</literal> and <literal>initrd</literal> files and have it
+-  provide the same kernel command line arguments found in
+-  <literal>netboot.ipxe</literal>.
+- </para>
+-
+- <para>
+-  If you’re using iPXE, depending on how your HTTP/FTP/etc. server is
+-  configured you may be able to use <literal>netboot.ipxe</literal> unmodified,
+-  or you may need to update the paths to the files to match your server’s
+-  directory layout
+- </para>
+-
+- <para>
+-  In the future we may begin making these files available as build products
+-  from hydra at which point we will update this documentation with instructions
+-  on how to obtain them either for placing on a dedicated TFTP server or to
+-  boot them directly over the internet.
 - </para>
 -</section>
 diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index f03b9443d23b..f7b527b9cf55 100644
+index f7b527b9cf55..6bfe9ebcad67 100644
 --- a/nixos/doc/manual/installation/installing.xml
 +++ b/nixos/doc/manual/installation/installing.xml
-@@ -566,7 +566,7 @@ Retype new UNIX password: ***</screen>
-  <section xml:id="sec-installation-additional-notes">
-   <title>Additional installation notes</title>
+@@ -568,7 +568,7 @@ Retype new UNIX password: ***</screen>
  
--  <xi:include href="installing-usb.xml" />
-+  <xi:include href="../from_md/installation/installing-usb.section.xml" />
+   <xi:include href="../from_md/installation/installing-usb.section.xml" />
  
-   <xi:include href="installing-pxe.xml" />
+-  <xi:include href="installing-pxe.xml" />
++  <xi:include href="../from_md/installation/installing-pxe.section.xml" />
+ 
+   <xi:include href="installing-virtualbox-guest.xml" />
  
