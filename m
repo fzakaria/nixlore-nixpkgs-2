@@ -1,176 +1,152 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos: nixos/doc/manual/administration/rollback.xml to CommonMark
-Date: Fri, 02 Jul 2021 02:53:34 +0000
-Message-ID: <128935.patch.99493b61ea5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos: nixos/doc/manual/administration/store-corruption.xml to CommonMark
+Date: Fri, 02 Jul 2021 02:53:35 +0000
+Message-ID: <128935.patch.4df0b9903d39@nixpkgs.nixlore.dev>
 In-Reply-To: <128935@nixpkgs.nixlore.dev>
 References: <128935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128935/commits/99493b61ea5dc657a3febc6291bc83802005ad89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128935/commits/4df0b9903d391b7531e06ca859c46f261335bdc1
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/administration/rollback.section.md | 38 +++++++++++++++++
- nixos/doc/manual/administration/rollback.xml  | 41 ------------------
+ .../store-corruption.section.md               | 28 +++++++++++++++
+ .../administration/store-corruption.xml       | 36 -------------------
  .../manual/administration/troubleshooting.xml |  2 +-
- .../administration/rollback.section.xml       | 42 +++++++++++++++++++
- 4 files changed, 81 insertions(+), 42 deletions(-)
- create mode 100644 nixos/doc/manual/administration/rollback.section.md
- delete mode 100644 nixos/doc/manual/administration/rollback.xml
- create mode 100644 nixos/doc/manual/from_md/administration/rollback.section.xml
+ .../store-corruption.section.xml              | 34 ++++++++++++++++++
+ 4 files changed, 63 insertions(+), 37 deletions(-)
+ create mode 100644 nixos/doc/manual/administration/store-corruption.section.md
+ delete mode 100644 nixos/doc/manual/administration/store-corruption.xml
+ create mode 100644 nixos/doc/manual/from_md/administration/store-corruption.section.xml
 
-diff --git a/nixos/doc/manual/administration/rollback.section.md b/nixos/doc/manual/administration/rollback.section.md
+diff --git a/nixos/doc/manual/administration/store-corruption.section.md b/nixos/doc/manual/administration/store-corruption.section.md
 new file mode 100644
-index 000000000000..290d685a2a18
+index 000000000000..bd8a5772b37c
 --- /dev/null
-+++ b/nixos/doc/manual/administration/rollback.section.md
-@@ -0,0 +1,38 @@
-+# Rolling Back Configuration Changes {#sec-rollback}
++++ b/nixos/doc/manual/administration/store-corruption.section.md
+@@ -0,0 +1,28 @@
++# Nix Store Corruption {#sec-nix-store-corruption}
 +
-+After running `nixos-rebuild` to switch to a new configuration, you may
-+find that the new configuration doesn't work very well. In that case,
-+there are several ways to return to a previous configuration.
++After a system crash, it's possible for files in the Nix store to become
++corrupted. (For instance, the Ext4 file system has the tendency to
++replace un-synced files with zero bytes.) NixOS tries hard to prevent
++this from happening: it performs a `sync` before switching to a new
++configuration, and Nix's database is fully transactional. If corruption
++still occurs, you may be able to fix it automatically.
 +
-+First, the GRUB boot manager allows you to boot into any previous
-+configuration that hasn't been garbage-collected. These configurations
-+can be found under the GRUB submenu "NixOS - All configurations". This
-+is especially useful if the new configuration fails to boot. After the
-+system has booted, you can make the selected configuration the default
-+for subsequent boots:
-+
-+```ShellSession
-+# /run/current-system/bin/switch-to-configuration boot
-+```
-+
-+Second, you can switch to the previous configuration in a running
-+system:
++If the corruption is in a path in the closure of the NixOS system
++configuration, you can fix it by doing
 +
 +```ShellSession
-+# nixos-rebuild switch --rollback
++# nixos-rebuild switch --repair
 +```
 +
-+This is equivalent to running:
++This will cause Nix to check every path in the closure, and if its
++cryptographic hash differs from the hash recorded in Nix's database, the
++path is rebuilt or redownloaded.
++
++You can also scan the entire Nix store for corrupt paths:
 +
 +```ShellSession
-+# /nix/var/nix/profiles/system-N-link/bin/switch-to-configuration switch
++# nix-store --verify --check-contents --repair
 +```
 +
-+where `N` is the number of the NixOS system configuration. To get a
-+list of the available configurations, do:
-+
-+```ShellSession
-+$ ls -l /nix/var/nix/profiles/system-*-link
-+...
-+lrwxrwxrwx 1 root root 78 Aug 12 13:54 /nix/var/nix/profiles/system-268-link -> /nix/store/202b...-nixos-13.07pre4932_5a676e4-4be1055
-+```
-diff --git a/nixos/doc/manual/administration/rollback.xml b/nixos/doc/manual/administration/rollback.xml
++Any corrupt paths will be redownloaded if they're available in a binary
++cache; otherwise, they cannot be repaired.
+diff --git a/nixos/doc/manual/administration/store-corruption.xml b/nixos/doc/manual/administration/store-corruption.xml
 deleted file mode 100644
-index 80d79e1a53f1..000000000000
---- a/nixos/doc/manual/administration/rollback.xml
+index b9d11152d5e1..000000000000
+--- a/nixos/doc/manual/administration/store-corruption.xml
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,36 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -        xmlns:xlink="http://www.w3.org/1999/xlink"
 -        xmlns:xi="http://www.w3.org/2001/XInclude"
 -        version="5.0"
--        xml:id="sec-rollback">
-- <title>Rolling Back Configuration Changes</title>
+-        xml:id="sec-nix-store-corruption">
+- <title>Nix Store Corruption</title>
 -
 - <para>
--  After running <command>nixos-rebuild</command> to switch to a new
--  configuration, you may find that the new configuration doesn’t work very
--  well. In that case, there are several ways to return to a previous
--  configuration.
+-  After a system crash, it’s possible for files in the Nix store to become
+-  corrupted. (For instance, the Ext4 file system has the tendency to replace
+-  un-synced files with zero bytes.) NixOS tries hard to prevent this from
+-  happening: it performs a <command>sync</command> before switching to a new
+-  configuration, and Nix’s database is fully transactional. If corruption
+-  still occurs, you may be able to fix it automatically.
 - </para>
 -
 - <para>
--  First, the GRUB boot manager allows you to boot into any previous
--  configuration that hasn’t been garbage-collected. These configurations can
--  be found under the GRUB submenu “NixOS - All configurations”. This is
--  especially useful if the new configuration fails to boot. After the system
--  has booted, you can make the selected configuration the default for
--  subsequent boots:
+-  If the corruption is in a path in the closure of the NixOS system
+-  configuration, you can fix it by doing
 -<screen>
--<prompt># </prompt>/run/current-system/bin/switch-to-configuration boot</screen>
-- </para>
--
-- <para>
--  Second, you can switch to the previous configuration in a running system:
--<screen>
--<prompt># </prompt>nixos-rebuild switch --rollback</screen>
--  This is equivalent to running:
--<screen>
--<prompt># </prompt>/nix/var/nix/profiles/system-<replaceable>N</replaceable>-link/bin/switch-to-configuration switch</screen>
--  where <replaceable>N</replaceable> is the number of the NixOS system
--  configuration. To get a list of the available configurations, do:
--<screen>
--<prompt>$ </prompt>ls -l /nix/var/nix/profiles/system-*-link
--<replaceable>...</replaceable>
--lrwxrwxrwx 1 root root 78 Aug 12 13:54 /nix/var/nix/profiles/system-268-link -> /nix/store/202b...-nixos-13.07pre4932_5a676e4-4be1055
+-<prompt># </prompt>nixos-rebuild switch --repair
 -</screen>
+-  This will cause Nix to check every path in the closure, and if its
+-  cryptographic hash differs from the hash recorded in Nix’s database, the
+-  path is rebuilt or redownloaded.
+- </para>
+-
+- <para>
+-  You can also scan the entire Nix store for corrupt paths:
+-<screen>
+-<prompt># </prompt>nix-store --verify --check-contents --repair
+-</screen>
+-  Any corrupt paths will be redownloaded if they’re available in a binary
+-  cache; otherwise, they cannot be repaired.
 - </para>
 -</section>
 diff --git a/nixos/doc/manual/administration/troubleshooting.xml b/nixos/doc/manual/administration/troubleshooting.xml
-index a7d731922213..16cf4f00b26d 100644
+index 16cf4f00b26d..218324b299ac 100644
 --- a/nixos/doc/manual/administration/troubleshooting.xml
 +++ b/nixos/doc/manual/administration/troubleshooting.xml
-@@ -10,7 +10,7 @@
-  </para>
+@@ -11,6 +11,6 @@
   <xi:include href="../from_md/administration/boot-problems.section.xml" />
   <xi:include href="../from_md/administration/maintenance-mode.section.xml" />
-- <xi:include href="rollback.xml" />
-+ <xi:include href="../from_md/administration/rollback.section.xml" />
-  <xi:include href="store-corruption.xml" />
+  <xi:include href="../from_md/administration/rollback.section.xml" />
+- <xi:include href="store-corruption.xml" />
++ <xi:include href="../from_md/administration/store-corruption.section.xml" />
   <xi:include href="network-problems.xml" />
  </chapter>
-diff --git a/nixos/doc/manual/from_md/administration/rollback.section.xml b/nixos/doc/manual/from_md/administration/rollback.section.xml
+diff --git a/nixos/doc/manual/from_md/administration/store-corruption.section.xml b/nixos/doc/manual/from_md/administration/store-corruption.section.xml
 new file mode 100644
-index 000000000000..a8df053011c5
+index 000000000000..9ed572d484dc
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/administration/rollback.section.xml
-@@ -0,0 +1,42 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-rollback">
-+  <title>Rolling Back Configuration Changes</title>
++++ b/nixos/doc/manual/from_md/administration/store-corruption.section.xml
+@@ -0,0 +1,34 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-nix-store-corruption">
++  <title>Nix Store Corruption</title>
 +  <para>
-+    After running <literal>nixos-rebuild</literal> to switch to a new
-+    configuration, you may find that the new configuration doesn’t work
-+    very well. In that case, there are several ways to return to a
-+    previous configuration.
++    After a system crash, it’s possible for files in the Nix store to
++    become corrupted. (For instance, the Ext4 file system has the
++    tendency to replace un-synced files with zero bytes.) NixOS tries
++    hard to prevent this from happening: it performs a
++    <literal>sync</literal> before switching to a new configuration, and
++    Nix’s database is fully transactional. If corruption still occurs,
++    you may be able to fix it automatically.
 +  </para>
 +  <para>
-+    First, the GRUB boot manager allows you to boot into any previous
-+    configuration that hasn’t been garbage-collected. These
-+    configurations can be found under the GRUB submenu <quote>NixOS -
-+    All configurations</quote>. This is especially useful if the new
-+    configuration fails to boot. After the system has booted, you can
-+    make the selected configuration the default for subsequent boots:
-+  </para>
-+  <programlisting>
-+# /run/current-system/bin/switch-to-configuration boot
-+</programlisting>
-+  <para>
-+    Second, you can switch to the previous configuration in a running
-+    system:
++    If the corruption is in a path in the closure of the NixOS system
++    configuration, you can fix it by doing
 +  </para>
 +  <programlisting>
-+# nixos-rebuild switch --rollback
++# nixos-rebuild switch --repair
 +</programlisting>
 +  <para>
-+    This is equivalent to running:
++    This will cause Nix to check every path in the closure, and if its
++    cryptographic hash differs from the hash recorded in Nix’s database,
++    the path is rebuilt or redownloaded.
++  </para>
++  <para>
++    You can also scan the entire Nix store for corrupt paths:
 +  </para>
 +  <programlisting>
-+# /nix/var/nix/profiles/system-N-link/bin/switch-to-configuration switch
++# nix-store --verify --check-contents --repair
 +</programlisting>
 +  <para>
-+    where <literal>N</literal> is the number of the NixOS system
-+    configuration. To get a list of the available configurations, do:
++    Any corrupt paths will be redownloaded if they’re available in a
++    binary cache; otherwise, they cannot be repaired.
 +  </para>
-+  <programlisting>
-+$ ls -l /nix/var/nix/profiles/system-*-link
-+...
-+lrwxrwxrwx 1 root root 78 Aug 12 13:54 /nix/var/nix/profiles/system-268-link -&gt; /nix/store/202b...-nixos-13.07pre4932_5a676e4-4be1055
-+</programlisting>
 +</section>
