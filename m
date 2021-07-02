@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: convert "8.1. LUKS-Encrypted File Systems" to CommonMark
-Date: Fri, 02 Jul 2021 04:14:38 +0000
-Message-ID: <128933.c872699510@nixpkgs.nixlore.dev>
-In-Reply-To: <128933@nixpkgs.nixlore.dev>
-References: <128933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: convert "6.2. Ad-Hoc Package Management" to CommonMark
+Date: Fri, 02 Jul 2021 04:14:39 +0000
+Message-ID: <128934.c872699514@nixpkgs.nixlore.dev>
+In-Reply-To: <128934@nixpkgs.nixlore.dev>
+References: <128934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128933#issuecomment-872699510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128934#issuecomment-872699514
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
