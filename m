@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] ipfs: Add 0.9.0 in addition
-Date: Fri, 02 Jul 2021 17:04:05 +0000
-Message-ID: <129001.c873138215@nixpkgs.nixlore.dev>
-In-Reply-To: <129001@nixpkgs.nixlore.dev>
-References: <129001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/doc: convert "2.5. Additional installation notes" to CommonMark
+Date: Fri, 02 Jul 2021 17:04:06 +0000
+Message-ID: <129003.c873138230@nixpkgs.nixlore.dev>
+In-Reply-To: <129003@nixpkgs.nixlore.dev>
+References: <129003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129001#issuecomment-873138215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129003#issuecomment-873138230
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
