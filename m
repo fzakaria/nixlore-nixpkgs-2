@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] vala_0_50: 0.50.4 -> 0.50.9
-Date: Fri, 02 Jul 2021 19:18:02 +0000
-Message-ID: <129020.patch.a9ad29cb0bef@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] vala: 0.52.2 -> 0.52.4
+Date: Fri, 02 Jul 2021 19:18:03 +0000
+Message-ID: <129020.patch.a1e7ad079fba@nixpkgs.nixlore.dev>
 In-Reply-To: <129020@nixpkgs.nixlore.dev>
 References: <129020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/a9ad29cb0bef66b15b0500c386f278c4222948b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129020/commits/a1e7ad079fbaaf542612e1b311829d4676846405
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index ef31c0bcd934..29961f25edbb 100644
+index 29961f25edbb..ea46316eea21 100644
 --- a/pkgs/development/compilers/vala/default.nix
 +++ b/pkgs/development/compilers/vala/default.nix
-@@ -132,8 +132,8 @@ in rec {
-   };
- 
-   vala_0_50 = generic {
--    version = "0.50.4";
--    sha256 = "1353j852h04d1x6b4n6lbg3ay40ph0adb9yi25dh74pligx33z2q";
-+    version = "0.50.9";
-+    sha256 = "0w5ngs90rq7vy21nqfq8drqyb33kxm17j161qvakwpsbjsidv1mn";
+@@ -137,8 +137,8 @@ in rec {
    };
  
    vala_0_52 = generic {
+-    version = "0.52.2";
+-    sha256 = "sha256-OjxGCAO6Zh5RO+PQmEtYPgVHP2AsdfqY6RdVUDcUqXs=";
++    version = "0.52.4";
++    sha256 = "0cfz3xshc9azxx4fn25x9gadnph6jvf1r2wzd7p5krk0a4755ppc";
+   };
+ 
+   vala = vala_0_52;
