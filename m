@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 24.0.2 -> 24.0.3
-Date: Fri, 02 Jul 2021 04:11:28 +0000
-Message-ID: <128544.c872698478@nixpkgs.nixlore.dev>
-In-Reply-To: <128544@nixpkgs.nixlore.dev>
-References: <128544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Kernels 2021-06-28
+Date: Fri, 02 Jul 2021 09:01:50 +0000
+Message-ID: <128538.c872840257@nixpkgs.nixlore.dev>
+In-Reply-To: <128538@nixpkgs.nixlore.dev>
+References: <128538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128544#issuecomment-872698478
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128538#issuecomment-872840257
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm just waiting for a more recent release of nixpkgs to test this again. Last time I tested it took 24h on my system
+Only commits updating to the latest version should be included. For example, `5.12.12 -> 5.12.14` not `5.12.12 -> 5.12.13` then `5.12.13 -> 5.12.14`.
