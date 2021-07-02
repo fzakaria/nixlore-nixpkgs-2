@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/doc: convert "Chapter 55. Container Management" to CommonMark
-Date: Fri, 02 Jul 2021 04:14:40 +0000
-Message-ID: <128937.c872699521@nixpkgs.nixlore.dev>
-In-Reply-To: <128937@nixpkgs.nixlore.dev>
-References: <128937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.itauto: init at 8.13+no
+Date: Fri, 02 Jul 2021 04:25:54 +0000
+Message-ID: <128869.c872703222@nixpkgs.nixlore.dev>
+In-Reply-To: <128869@nixpkgs.nixlore.dev>
+References: <128869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128937#issuecomment-872699521
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128869#issuecomment-872703222
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/happy-docsgiving/10214/29
+@vbgl seems to be good now
