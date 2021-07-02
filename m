@@ -1,61 +1,114 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] speaklater3: init at 1.4
-Date: Fri, 02 Jul 2021 12:24:56 +0000
-Message-ID: <128986.patch.47ebf4c490b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pgadmin4: init at 5.4
+Date: Fri, 02 Jul 2021 12:24:57 +0000
+Message-ID: <128986.patch.1ead8774f925@nixpkgs.nixlore.dev>
 In-Reply-To: <128986@nixpkgs.nixlore.dev>
 References: <128986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128986/commits/47ebf4c490b1b80582e44a38463ed9d10feaf56d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128986/commits/1ead8774f92585b8f442442b09d300e9dd52d199
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/speaklater3/default.nix    | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/speaklater3/default.nix
+ pkgs/tools/admin/pgadmin/default.nix | 73 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  4 +-
+ 2 files changed, 76 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/admin/pgadmin/default.nix
 
-diff --git a/pkgs/development/python-modules/speaklater3/default.nix b/pkgs/development/python-modules/speaklater3/default.nix
+diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
 new file mode 100644
-index 000000000000..5fc9aed24ad3
+index 000000000000..97678b64a2b3
 --- /dev/null
-+++ b/pkgs/development/python-modules/speaklater3/default.nix
-@@ -0,0 +1,22 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
++++ b/pkgs/tools/admin/pgadmin/default.nix
+@@ -0,0 +1,73 @@
++{ stdenv
++, lib
++, python3
++, fetchurl
++, zlib
++, python3Packages
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "speaklater3";
-+  version = "1.4";
++python3Packages.buildPythonApplication rec {
++  pname = "pgadmin";
++  version = "5.4";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "ySYdS2taMEZyMS0esImb4Cj6yRdgGQqA/szTHTo7UEI=";
++  src = fetchurl {
++    url = "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v${version}/source/pgadmin4-${version}.tar.gz";
++    sha256 = "N0+fnS0ndH/bqwVMra6kSvKoxRCGPCvLs8aZ0PvWv0o=";
 +  };
++
++  # from Dockerfile
++  CPPFLAGS="-DPNG_ARM_NEON_OPT=0";
++
++  format = "other";
++
++  postPatch = ''
++    # sed -r 's|LC_ALL=en_US.UTF-8.* Makefile.sphinx .*$|true|g' -i Makefile
++    patchShebangs .
++  '';
++
++  buildInputs = [
++    zlib
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    flask
++    flask-gravatar
++    flask_login
++    flask_mail
++    flask_migrate
++    flask_sqlalchemy
++    flask_wtf
++    flask-compress
++    passlib
++    pytz
++    simplejson
++    six
++    (lib.hiPrio speaklater3)
++    sqlparse
++    wtforms
++    flask-paranoid
++    psutil
++    psycopg2
++    python-dateutil
++    sqlalchemy
++    itsdangerous
++    flask-security-too
++    bcrypt
++    cryptography
++    sshtunnel
++    ldap3
++    flask-babelex
++    gssapi
++    flask-socketio
++    eventlet
++    httpagentparser
++    user-agents
++  ];
 +
 +  meta = with lib; {
-+    description = "Implements a lazy string for python useful for use with gettext";
-+    homepage = "https://github.com/mitsuhiko/speaklater";
-+    license = licenses.bsd0;
++    description = "Administration and development platform for PostgreSQL";
++    homepage = "https://www.pgadmin.org/";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ mkg20001 ];
 +  };
-+
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe2bdc2ac207..e58c34ccde9d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8102,6 +8102,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e3d3178ea0b..b35493b4d1a5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31183,7 +31183,9 @@ in
  
-   speaklater = callPackage ../development/python-modules/speaklater { };
+   pgmanage = callPackage ../applications/misc/pgmanage { };
  
-+  speaklater3 = callPackage ../development/python-modules/speaklater3 { };
+-  pgadmin = callPackage ../applications/misc/pgadmin {
++  pgadmin4 = callPackage ../tools/admin/pgadmin { };
 +
-   spectral-cube = callPackage ../development/python-modules/spectral-cube { };
++  pgadmin3 = callPackage ../applications/misc/pgadmin {
+     openssl = openssl_1_0_2;
+   };
  
-   speedtest-cli = callPackage ../development/python-modules/speedtest-cli { };
