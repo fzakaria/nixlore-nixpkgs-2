@@ -1,25 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p4est, p4est-sc: mpi/pthread additions
-Date: Fri, 02 Jul 2021 09:26:44 +0000
-Message-ID: <128863.c872857105@nixpkgs.nixlore.dev>
-In-Reply-To: <128863@nixpkgs.nixlore.dev>
-References: <128863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.micloud: init at 0.3
+Date: Fri, 02 Jul 2021 09:28:27 +0000
+Message-ID: <128971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128863#issuecomment-872857105
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128971
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128863` at 566964a2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+This will become a Home Assistant dependency in the next release: https://github.com/home-assistant/core/pull/47955
 
-  4 packages failed to build:
+###### Things done
 
-- p4est <https://gist.github.com/a0186c3fb4211b77958e544f474621a4>
-- p4est-dbg <https://gist.github.com/215a5a042e45e456bcd810a78437e63d>
-- p4est-sc <https://gist.github.com/e35f7a6894e11225bb02008c17173f7d>
-- p4est-sc-dbg <https://gist.github.com/a4208be2313f70460a10d2cc2d2589ec>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128971
+base-commit: 752035e0788f0f50ae1e2ddb338bdef9b3ba92f7
