@@ -1,19 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apispec: 4.6.0 -> 4.7.0
-Date: Fri, 02 Jul 2021 17:00:03 +0000
-Message-ID: <128949.c873135450@nixpkgs.nixlore.dev>
-In-Reply-To: <128949@nixpkgs.nixlore.dev>
-References: <128949@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gopass:_1.12.6_=E2=86=92_1.12.7?=
+Date: Fri, 02 Jul 2021 17:00:37 +0000
+Message-ID: <128978.merged.1625245237@nixpkgs.nixlore.dev>
+In-Reply-To: <128978@nixpkgs.nixlore.dev>
+References: <128978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128949#issuecomment-873135450
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128978
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-
-(Sorry, ofborg's certs recently had an issue, meaning that it was unable to
-react to PRs. This has been fixed, but all PRs filed in this period will need
-ofborg to be manually kicked off.)
+Merged into master as 10860c925635c25747ab90509175c83b332fe709.
