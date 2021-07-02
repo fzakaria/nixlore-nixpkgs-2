@@ -1,37 +1,35 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "Julius de Bruijn" <julius+github@nauk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pscale: Init at 0.51.0
-Date: Fri, 02 Jul 2021 15:46:16 +0000
-Message-ID: <129005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pimeys
+Date: Fri, 02 Jul 2021 15:46:17 +0000
+Message-ID: <129005.patch.2a989bfbcebb@nixpkgs.nixlore.dev>
+In-Reply-To: <129005@nixpkgs.nixlore.dev>
+References: <129005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129005/commits/2a989bfbcebbd7184bd92bccc5a8eeec415dde91
 X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introducing the PlanetScale CLI, a tool to manage PlanetScale databases.
-
-###### Motivation for this change
-
-To be able to manage PlanetScale databases conveniently from NixOS.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129005
-base-commit: c5cb576222c2ce3b363c6477e591f8d2a2d6db54
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5cff742efe9d..6a706c9af410 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8192,6 +8192,12 @@
+     githubId = 1179566;
+     name = "Nicolas B. Pierron";
+   };
++  pimeys = {
++    email = "julius@nauk.io";
++    github = "pimeys";
++    githubId = 34967;
++    name = "Julius de Bruijn";
++  };
+   pingiun = {
+     email = "nixos@pingiun.com";
+     github = "pingiun";
