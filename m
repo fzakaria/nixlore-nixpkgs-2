@@ -1,24 +1,36 @@
-From: "cburstedde" <cburstedde@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
-Date: Fri, 02 Jul 2021 09:51:59 +0000
-Message-ID: <128856.c872872244@nixpkgs.nixlore.dev>
-In-Reply-To: <128856@nixpkgs.nixlore.dev>
-References: <128856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-gitlab: 2.8.0 -> 2.9.0
+Date: Fri, 02 Jul 2021 09:52:28 +0000
+Message-ID: <128973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#issuecomment-872872244
-X-GitHub-Login: cburstedde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128973
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for commenting and approving all.
+###### Motivation for this change
+Update to latest upstream release2.9.0
 
-> Should there be a non-Fortran build? (I don't know nixpkgs priorities; many users don't need Fortran.)
+Change log: https://github.com/python-gitlab/python-gitlab/releases/tag/v2.9.0
 
-I wouldn't know; it may get a bit too combinatoric doing that eventually.
+###### Things done
 
-One question I have: When petsc configures with p4est, it assumes an mpi build.
-This breaks when both petsc and p4est are intended to be built without mpi.  We
-should at this point have a namespace-clean MPI replacement in p4est, which
-might make this possible without too much to change in petsc.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/128973
+base-commit: 752035e0788f0f50ae1e2ddb338bdef9b3ba92f7
