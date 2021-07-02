@@ -1,12 +1,12 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos: nixos/doc/manual/development/running-nixos-tests.xml to CommonMark
-Date: Fri, 02 Jul 2021 12:27:44 +0000
-Message-ID: <128987.patch.8fafcfa3ea87@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos: nixos/doc/manual/development/running-nixos-tests-interactively.xml to CommonMark
+Date: Fri, 02 Jul 2021 12:27:45 +0000
+Message-ID: <128987.patch.47fe2c7e935b@nixpkgs.nixlore.dev>
 In-Reply-To: <128987@nixpkgs.nixlore.dev>
 References: <128987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128987/commits/8fafcfa3ea8730b9e265fd0d4f605fd86897b116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128987/commits/47fe2c7e935b03e7788f4db1935b0527af370a09
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,142 +14,183 @@ Content-Transfer-Encoding: 8bit
 
 ---
  nixos/doc/manual/development/nixos-tests.xml  |  2 +-
- .../running-nixos-tests.section.md            | 31 ++++++++++++++++
- .../development/running-nixos-tests.xml       | 36 -------------------
- .../running-nixos-tests.section.xml           | 34 ++++++++++++++++++
- 4 files changed, 66 insertions(+), 37 deletions(-)
- create mode 100644 nixos/doc/manual/development/running-nixos-tests.section.md
- delete mode 100644 nixos/doc/manual/development/running-nixos-tests.xml
- create mode 100644 nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
+ ...nning-nixos-tests-interactively.section.md | 44 ++++++++++++++++
+ .../running-nixos-tests-interactively.xml     | 49 ------------------
+ ...ning-nixos-tests-interactively.section.xml | 50 +++++++++++++++++++
+ 4 files changed, 95 insertions(+), 50 deletions(-)
+ create mode 100644 nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+ delete mode 100644 nixos/doc/manual/development/running-nixos-tests-interactively.xml
+ create mode 100644 nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
 
 diff --git a/nixos/doc/manual/development/nixos-tests.xml b/nixos/doc/manual/development/nixos-tests.xml
-index 77b7595431ea..834a321ec4c6 100644
+index 834a321ec4c6..702fc03f6686 100644
 --- a/nixos/doc/manual/development/nixos-tests.xml
 +++ b/nixos/doc/manual/development/nixos-tests.xml
-@@ -14,6 +14,6 @@ xlink:href="https://github.com/NixOS/nixpkgs/tree/master/nixos/tests">nixos/test
-   test.
+@@ -15,5 +15,5 @@ xlink:href="https://github.com/NixOS/nixpkgs/tree/master/nixos/tests">nixos/test
   </para>
   <xi:include href="../from_md/development/writing-nixos-tests.section.xml" />
-- <xi:include href="running-nixos-tests.xml" />
-+ <xi:include href="../from_md/development/running-nixos-tests.section.xml" />
-  <xi:include href="running-nixos-tests-interactively.xml" />
+  <xi:include href="../from_md/development/running-nixos-tests.section.xml" />
+- <xi:include href="running-nixos-tests-interactively.xml" />
++ <xi:include href="../from_md/development/running-nixos-tests-interactively.section.xml" />
  </chapter>
-diff --git a/nixos/doc/manual/development/running-nixos-tests.section.md b/nixos/doc/manual/development/running-nixos-tests.section.md
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
 new file mode 100644
-index 000000000000..d6a456f01883
+index 000000000000..3ba4e16e77f4
 --- /dev/null
-+++ b/nixos/doc/manual/development/running-nixos-tests.section.md
-@@ -0,0 +1,31 @@
-+# Running Tests {#sec-running-nixos-tests}
++++ b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+@@ -0,0 +1,44 @@
++# Running Tests interactively {#sec-running-nixos-tests-interactively}
 +
-+You can run tests using `nix-build`. For example, to run the test
-+[`login.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/login.nix),
-+you just do:
-+
-+```ShellSession
-+$ nix-build '<nixpkgs/nixos/tests/login.nix>'
-+```
-+
-+or, if you don't want to rely on `NIX_PATH`:
++The test itself can be run interactively. This is particularly useful
++when developing or debugging a test:
 +
 +```ShellSession
-+$ cd /my/nixpkgs/nixos/tests
-+$ nix-build login.nix
-+…
-+running the VM test script
-+machine: QEMU running (pid 8841)
-+…
-+6 out of 6 tests succeeded
++$ nix-build nixos/tests/login.nix -A driverInteractive
++$ ./result/bin/nixos-test-driver
++starting VDE switch for network 1
++>
 +```
 +
-+After building/downloading all required dependencies, this will perform
-+a build that starts a QEMU/KVM virtual machine containing a NixOS
-+system. The virtual machine mounts the Nix store of the host; this makes
-+VM creation very fast, as no disk image needs to be created. Afterwards,
-+you can view a pretty-printed log of the test:
++You can then take any Python statement, e.g.
++
++```py
++> start_all()
++> test_script()
++> machine.succeed("touch /tmp/foo")
++> print(machine.succeed("pwd")) # Show stdout of command
++```
++
++The function `test_script` executes the entire test script and drops you
++back into the test driver command line upon its completion. This allows
++you to inspect the state of the VMs after the test (e.g. to debug the
++test script).
++
++To just start and experiment with the VMs, run:
 +
 +```ShellSession
-+$ firefox result/log.html
++$ nix-build nixos/tests/login.nix -A driverInteractive
++$ ./result/bin/nixos-run-vms
 +```
-diff --git a/nixos/doc/manual/development/running-nixos-tests.xml b/nixos/doc/manual/development/running-nixos-tests.xml
++
++The script `nixos-run-vms` starts the virtual machines defined by test.
++
++You can re-use the VM states coming from a previous run by setting the
++`--keep-vm-state` flag.
++
++```ShellSession
++$ ./result/bin/nixos-run-vms --keep-vm-state
++```
++
++The machine state is stored in the `$TMPDIR/vm-state-machinename`
++directory.
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.xml b/nixos/doc/manual/development/running-nixos-tests-interactively.xml
 deleted file mode 100644
-index e9257c907daf..000000000000
---- a/nixos/doc/manual/development/running-nixos-tests.xml
+index a6044d5f89e8..000000000000
+--- a/nixos/doc/manual/development/running-nixos-tests-interactively.xml
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,49 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -        xmlns:xlink="http://www.w3.org/1999/xlink"
 -        xmlns:xi="http://www.w3.org/2001/XInclude"
 -        version="5.0"
--        xml:id="sec-running-nixos-tests">
-- <title>Running Tests</title>
+-        xml:id="sec-running-nixos-tests-interactively">
+- <title>Running Tests interactively</title>
 -
 - <para>
--  You can run tests using <command>nix-build</command>. For example, to run the
--  test
--  <filename
--xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/login.nix">login.nix</filename>,
--  you just do:
+-  The test itself can be run interactively. This is particularly useful when
+-  developing or debugging a test:
 -<screen>
--<prompt>$ </prompt>nix-build '&lt;nixpkgs/nixos/tests/login.nix>'
+-<prompt>$ </prompt>nix-build nixos/tests/login.nix -A driverInteractive
+-<prompt>$ </prompt>./result/bin/nixos-test-driver
+-starting VDE switch for network 1
+-<prompt>&gt;</prompt>
 -</screen>
--  or, if you don’t want to rely on <envar>NIX_PATH</envar>:
+-  You can then take any Python statement, e.g.
 -<screen>
--<prompt>$ </prompt>cd /my/nixpkgs/nixos/tests
--<prompt>$ </prompt>nix-build login.nix
--…
--running the VM test script
--machine: QEMU running (pid 8841)
--…
--6 out of 6 tests succeeded
+-<prompt>&gt;</prompt> start_all()
+-<prompt>&gt;</prompt> test_script()
+-<prompt>&gt;</prompt> machine.succeed("touch /tmp/foo")
+-<prompt>&gt;</prompt> print(machine.succeed("pwd")) # Show stdout of command
 -</screen>
--  After building/downloading all required dependencies, this will perform a
--  build that starts a QEMU/KVM virtual machine containing a NixOS system. The
--  virtual machine mounts the Nix store of the host; this makes VM creation very
--  fast, as no disk image needs to be created. Afterwards, you can view a
--  pretty-printed log of the test:
+-  The function <command>test_script</command> executes the entire test script
+-  and drops you back into the test driver command line upon its completion.
+-  This allows you to inspect the state of the VMs after the test (e.g. to debug
+-  the test script).
+- </para>
+-
+- <para>
+-  To just start and experiment with the VMs, run:
 -<screen>
--<prompt>$ </prompt>firefox result/log.html
+-<prompt>$ </prompt>nix-build nixos/tests/login.nix -A driverInteractive
+-<prompt>$ </prompt>./result/bin/nixos-run-vms
 -</screen>
+-  The script <command>nixos-run-vms</command> starts the virtual machines
+-  defined by test.
+- </para>
+-
+- <para>
+-   You can re-use the VM states coming from a previous run
+-   by setting the <command>--keep-vm-state</command> flag.
+-<screen>
+-<prompt>$ </prompt>./result/bin/nixos-run-vms --keep-vm-state
+-</screen>
+-  The machine state is stored in the
+-  <filename>$TMPDIR/vm-state-</filename><varname>machinename</varname> directory.
 - </para>
 -</section>
-diff --git a/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
+diff --git a/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml b/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
 new file mode 100644
-index 000000000000..7159b95b22b0
+index 000000000000..a2030e9c0739
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
-@@ -0,0 +1,34 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-running-nixos-tests">
-+  <title>Running Tests</title>
++++ b/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
+@@ -0,0 +1,50 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-running-nixos-tests-interactively">
++  <title>Running Tests interactively</title>
 +  <para>
-+    You can run tests using <literal>nix-build</literal>. For example,
-+    to run the test
-+    <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/login.nix"><literal>login.nix</literal></link>,
-+    you just do:
++    The test itself can be run interactively. This is particularly
++    useful when developing or debugging a test:
 +  </para>
 +  <programlisting>
-+$ nix-build '&lt;nixpkgs/nixos/tests/login.nix&gt;'
++$ nix-build nixos/tests/login.nix -A driverInteractive
++$ ./result/bin/nixos-test-driver
++starting VDE switch for network 1
++&gt;
 +</programlisting>
 +  <para>
-+    or, if you don’t want to rely on <literal>NIX_PATH</literal>:
++    You can then take any Python statement, e.g.
 +  </para>
-+  <programlisting>
-+$ cd /my/nixpkgs/nixos/tests
-+$ nix-build login.nix
-+…
-+running the VM test script
-+machine: QEMU running (pid 8841)
-+…
-+6 out of 6 tests succeeded
++  <programlisting language="python">
++&gt; start_all()
++&gt; test_script()
++&gt; machine.succeed(&quot;touch /tmp/foo&quot;)
++&gt; print(machine.succeed(&quot;pwd&quot;)) # Show stdout of command
 +</programlisting>
 +  <para>
-+    After building/downloading all required dependencies, this will
-+    perform a build that starts a QEMU/KVM virtual machine containing a
-+    NixOS system. The virtual machine mounts the Nix store of the host;
-+    this makes VM creation very fast, as no disk image needs to be
-+    created. Afterwards, you can view a pretty-printed log of the test:
++    The function <literal>test_script</literal> executes the entire test
++    script and drops you back into the test driver command line upon its
++    completion. This allows you to inspect the state of the VMs after
++    the test (e.g. to debug the test script).
++  </para>
++  <para>
++    To just start and experiment with the VMs, run:
 +  </para>
 +  <programlisting>
-+$ firefox result/log.html
++$ nix-build nixos/tests/login.nix -A driverInteractive
++$ ./result/bin/nixos-run-vms
 +</programlisting>
++  <para>
++    The script <literal>nixos-run-vms</literal> starts the virtual
++    machines defined by test.
++  </para>
++  <para>
++    You can re-use the VM states coming from a previous run by setting
++    the <literal>--keep-vm-state</literal> flag.
++  </para>
++  <programlisting>
++$ ./result/bin/nixos-run-vms --keep-vm-state
++</programlisting>
++  <para>
++    The machine state is stored in the
++    <literal>$TMPDIR/vm-state-machinename</literal> directory.
++  </para>
 +</section>
