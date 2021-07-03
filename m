@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlint: Broken Package
-Date: Sat, 03 Jul 2021 19:25:32 +0000
-Message-ID: <128998.c873458490@nixpkgs.nixlore.dev>
-In-Reply-To: <128998@nixpkgs.nixlore.dev>
-References: <128998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zsh: fix nixUnstable completions
+Date: Sat, 03 Jul 2021 19:31:57 +0000
+Message-ID: <128649.c873459206@nixpkgs.nixlore.dev>
+In-Reply-To: <128649@nixpkgs.nixlore.dev>
+References: <128649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128998#issuecomment-873458490
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128649#issuecomment-873459206
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@houstdav000, could you please give #129169 a try?
+@ma27 is there a simple filter function for derivations, or would I need to do a simple `mkDerivation`?
+
+#### update
+nvm, I'll just overrideAttrs and add a postInstall phase to remove it
