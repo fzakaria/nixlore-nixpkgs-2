@@ -1,30 +1,21 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
-Date: Sat, 03 Jul 2021 09:10:06 +0000
-Message-ID: <128503.rc663340987@nixpkgs.nixlore.dev>
-In-Reply-To: <128503.patch.c67f885fe4cf@nixpkgs.nixlore.dev>
-References: <128503@nixpkgs.nixlore.dev> <128503.patch.c67f885fe4cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] languagetool: 5.3 -> 5.4
+Date: Sat, 03 Jul 2021 09:41:08 +0000
+Message-ID: <128283.c873378658@nixpkgs.nixlore.dev>
+In-Reply-To: <128283@nixpkgs.nixlore.dev>
+References: <128283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r663340987
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128283#issuecomment-873378658
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -35,6 +36,61 @@ makeWrapper() {
-> [...]
-> +    # Write wrapper code which adds `value` to the beginning or end of
-> +    # the list variable named by `varName`, depending on the `mode`
-> +    # specified.
-> +    #
-> +    # A value which is already part of the list will not be added
-> +    # again. If this is the case and the `suffix` mode is used, the
-> +    # list won't be touched at all. The `prefix` mode will however
-> +    # move the first matching instance of the value to the beginning
+Result of `nixpkgs-review pr 128283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    # move one matching instance of the value to the beginning
-```
-(Extreme pedantry: the regex does not always pick the first value. I don't claim to know why.)
+  3 packages built:
+
+- languagetool
+- vimPlugins.lens-vim
+- vimPlugins.vim-grammarous
