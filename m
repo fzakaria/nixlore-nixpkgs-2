@@ -1,15 +1,15 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cataclysm-dda: 0.E-3 -> 0.F, cataclysm-dda-git: 2020-12-09 -> 2021-07-03
-Date: Sat, 03 Jul 2021 18:15:28 +0000
-Message-ID: <129150.c873448249@nixpkgs.nixlore.dev>
-In-Reply-To: <129150@nixpkgs.nixlore.dev>
-References: <129150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 9.1 -> 9.2
+Date: Sat, 03 Jul 2021 18:19:00 +0000
+Message-ID: <129141.merged.1625336340@nixpkgs.nixlore.dev>
+In-Reply-To: <129141@nixpkgs.nixlore.dev>
+References: <129141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129150#issuecomment-873448249
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129141
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like x86_64-darwin is failing because it can't figure out `OSX_MIN`, but I'm not quite sure what that would that should be set to, or how else to fix it.
+Merged into master as 2d053d8b591aa168f99a3aa05f045f6d1a258266.
