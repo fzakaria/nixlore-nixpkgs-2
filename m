@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlint: Broken Package
-Date: Sat, 03 Jul 2021 18:52:53 +0000
-Message-ID: <128998.c873453795@nixpkgs.nixlore.dev>
-In-Reply-To: <128998@nixpkgs.nixlore.dev>
-References: <128998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mold: init at 0.9.2
+Date: Sat, 03 Jul 2021 19:12:05 +0000
+Message-ID: <128889.r698613685@nixpkgs.nixlore.dev>
+In-Reply-To: <128889@nixpkgs.nixlore.dev>
+References: <128889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128998#issuecomment-873453795
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#pullrequestreview-698613685
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gitlint` doesn't work with later `click` releases. We have 8.0.1 and `gitlint` is pinning all releases (affects also `arrow`, I guess). It would requires that `gitlint` is overriding the releases.
+Approved.
+
+Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
