@@ -1,39 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.clvm: 0.9.6 -> 0.9.7
-Date: Sat, 03 Jul 2021 18:14:55 +0000
-Message-ID: <129165.patch.6867d67192a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.clvm-rs: 0.1.7 -> 0.1.8
+Date: Sat, 03 Jul 2021 18:14:56 +0000
+Message-ID: <129165.patch.54737fcb43ac@nixpkgs.nixlore.dev>
 In-Reply-To: <129165@nixpkgs.nixlore.dev>
 References: <129165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129165/commits/6867d67192a0e0cc5b5716a86a675bd914701a1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129165/commits/54737fcb43ac150ab303e77a095a4b530ff41277
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/clvm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/clvm-rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/clvm/default.nix b/pkgs/development/python-modules/clvm/default.nix
-index 00bc14e280f4..2853bfe53182 100644
---- a/pkgs/development/python-modules/clvm/default.nix
-+++ b/pkgs/development/python-modules/clvm/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/clvm-rs/default.nix b/pkgs/development/python-modules/clvm-rs/default.nix
+index 4e5f69f8cd50..c18aab859fff 100644
+--- a/pkgs/development/python-modules/clvm-rs/default.nix
++++ b/pkgs/development/python-modules/clvm-rs/default.nix
+@@ -9,20 +9,20 @@
  
  buildPythonPackage rec {
-   pname = "clvm";
--  version = "0.9.6";
-+  version = "0.9.7";
+   pname = "clvm_rs";
+-  version = "0.1.7";
++  version = "0.1.8";
    disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
      owner = "Chia-Network";
-     repo = "clvm";
+     repo = "clvm_rs";
      rev = version;
--    sha256 = "sha256-XBQEilDFhx0kT9bEMD4jX+SDk3cAC1BUCWhbtpgrLcA=";
-+    sha256 = "sha256-kTmuiy0IbTGjDokZjxp3p8lr/0uVxG/0pRN2hETLBtA=";
+-    sha256 = "sha256-ves23q1uQ3lexwK9l1xGRss05jYObJDi/aY9Yvp4aPU=";
++    sha256 = "sha256-YQfcVF+/eEgSLhq0EIFjMlVUT/4w2S5C1/rbkNpKszo=";
    };
  
-   nativeBuildInputs = [
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-3kPzM2EX61ZvU6VKXY1OG/ic+9FU3Et4RuKp+3QYzSo=";
++    sha256 = "000vkyqlbq35fg6k4c05qh52iw8m4xbzyh94y038zr9p0yjlr019";
+   };
+ 
+   format = "pyproject";
