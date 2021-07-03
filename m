@@ -1,15 +1,21 @@
 From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 16:23:58 +0000
-Message-ID: <129081.c873432767@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jul 2021 16:24:46 +0000
+Message-ID: <129081.c873432884@nixpkgs.nixlore.dev>
 In-Reply-To: <129081@nixpkgs.nixlore.dev>
 References: <129081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873432767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873432884
 X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh what have I done. accidentally pushed in the wrong place. sorry
+> Also where did you see that librefox requires glibc 2.33?
+> 
+> > see https://gitlab.com/librewolf-community/browser/arch/-/blob/master/PKGBUILD, I am against merging this. I think we should build it ourselves. It does not seem very hard.
+> 
+> The same should also be done for GNU Icecat which i saw that @dan4ik605743 has also made a PR for.
+
+The binary demanded it
