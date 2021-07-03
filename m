@@ -1,15 +1,17 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 16:01:28 +0000
-Message-ID: <129081.c873429180@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jul 2021 16:03:47 +0000
+Message-ID: <129081.c873429537@nixpkgs.nixlore.dev>
 In-Reply-To: <129081@nixpkgs.nixlore.dev>
 References: <129081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873429180
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873429537
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it should not be very hard.
+> Yes, it should not be very hard.
+
+Okay. I just thought, let's say I write a build. Here's how to test it .. I have an i3-5005U. And the browser will collect from the resources.
