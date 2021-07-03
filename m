@@ -1,21 +1,40 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] texlive.combine: improve creation of language files
-Date: Sat, 03 Jul 2021 08:34:13 +0000
-Message-ID: <127489.rc663337493@nixpkgs.nixlore.dev>
-In-Reply-To: <127489.rc663332781@nixpkgs.nixlore.dev>
-References: <127489@nixpkgs.nixlore.dev> <127489.rc663332781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blender: Switch to OpenColorIO 2.x
+Date: Sat, 03 Jul 2021 08:46:20 +0000
+Message-ID: <127522.c873371530@nixpkgs.nixlore.dev>
+In-Reply-To: <127522@nixpkgs.nixlore.dev>
+References: <127522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127489#discussion_r663337493
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522#issuecomment-873371530
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -111,6 +111,7 @@ let
->          [( if (attrs.hasRunfiles or false) then mkPkgV "run"
->              # the fake derivations are used for filtering of hyphenation patterns
->            else { inherit pname version; tlType = "run"; }
+Same for me, blender is broken now as I reported here https://github.com/NixOS/nixpkgs/issues/129092. The error I get while compiling opencolorio-2.0.1 is :
+```
+-- Setting SOVERSION to '2.0' as none was specified.
+CMake Error at /nix/store/hmnywaai8pbahlxriayriwfdviv8nzg4-expat-2.4.1-dev/lib/cmake/expat-2.4.1/expat.cmake:74 (message):
+  The imported target "expat::expat" references the file
 
-Good catch, this is a bug (even before the PR). The hyphenation patterns are in `tlType == "run"` only. I suggest we test for `tlType == "run"` in `combine.nix` (less performant maybe, but more robust).
+     "/nix/store/hmnywaai8pbahlxriayriwfdviv8nzg4-expat-2.4.1-dev/lib/libexpat.so.1.8.1"
+
+  but this file does not exist.  Possible reasons include:
+
+  * The file was deleted, renamed, or moved to another location.
+
+  * An install or uninstall procedure did not complete successfully.
+
+  * The installation package was faulty and contained
+
+     "/nix/store/hmnywaai8pbahlxriayriwfdviv8nzg4-expat-2.4.1-dev/lib/cmake/expat-2.4.1/expat.cmake"
+
+  but not all the files it references.
+
+Call Stack (most recent call first):
+  /nix/store/hmnywaai8pbahlxriayriwfdviv8nzg4-expat-2.4.1-dev/lib/cmake/expat-2.4.1/expat-config.cmake:35 (include)
+  share/cmake/modules/Findexpat.cmake:33 (find_package)
+  share/cmake/modules/FindExtPackages.cmake:29 (find_package)
+  CMakeLists.txt:239 (include)
+```
