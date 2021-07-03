@@ -1,33 +1,29 @@
-From: "Harrison Houghton" <hora.rhino@gmail.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bpftools: fix
-Date: Sat, 03 Jul 2021 00:22:30 +0000
-Message-ID: <129054.patch.8997f8cc709f@nixpkgs.nixlore.dev>
-In-Reply-To: <129054@nixpkgs.nixlore.dev>
-References: <129054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add nitsky
+Date: Sat, 03 Jul 2021 00:23:20 +0000
+Message-ID: <129030.rc663291591@nixpkgs.nixlore.dev>
+In-Reply-To: <129030.patch.7f06c37f79e3@nixpkgs.nixlore.dev>
+References: <129030@nixpkgs.nixlore.dev> <129030.patch.7f06c37f79e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129054/commits/8997f8cc709f6d1801a23de80a7954e48116d1b2
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129030#discussion_r663291591
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At some point the name of the doc-tool script changed and we stopped
-patching up the shabang line. The new one is just scripts/bpf_doc.py.
----
- pkgs/os-specific/linux/bpftools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11980,4 +11980,10 @@
+> [...]
+>      githubId = 311580;
+>    };
+> +  nitsky = {
+> +    name = "nitsky";
+> +    email = "492793+nitsky@users.noreply.github.com";
+> +    github = "nitsky";
+> +    githubId = 492793;
+> +  };
 
-diff --git a/pkgs/os-specific/linux/bpftools/default.nix b/pkgs/os-specific/linux/bpftools/default.nix
-index 3e20efa9f012..f2ca8d874714 100644
---- a/pkgs/os-specific/linux/bpftools/default.nix
-+++ b/pkgs/os-specific/linux/bpftools/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-   buildInputs = [ libopcodes libbfd libelf zlib readline ];
- 
-   preConfigure = ''
--    patchShebangs scripts/bpf_helpers_doc.py
-+    patchShebangs scripts/bpf_doc.py
- 
-     cd tools/bpf
-     substituteInPlace ./bpftool/Makefile \
+We try to keep this file alphabetically sorted - mind putting this in the middle?
+
+Also, traditionally this would just go in a separate commit in the same PR where you added the package (i.e. as the first commit in PR #128889) rather than as a separate PR. But since this PR is here, it's probably fine.
