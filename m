@@ -1,19 +1,66 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: 91.0.4472.101 -> 92.0.4515.43 and aarch64-darwin support
-Date: Sat, 03 Jul 2021 07:07:30 +0000
-Message-ID: <128979.r698572834@nixpkgs.nixlore.dev>
-In-Reply-To: <128979@nixpkgs.nixlore.dev>
-References: <128979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diofant: 0.10.0 -> 0.12.0
+Date: Sat, 03 Jul 2021 07:17:46 +0000
+Message-ID: <129041.c873361168@nixpkgs.nixlore.dev>
+In-Reply-To: <129041@nixpkgs.nixlore.dev>
+References: <129041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128979#pullrequestreview-698572834
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129041#issuecomment-873361168
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 129041` at 6a6601f5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-aarch64-darwin support sounds good to me but there are two additional requirements here:
-1) The `chromedriver` version must be compatible with the stable Chrom{e,ium} release: https://chromedriver.chromium.org/downloads/version-selection (I guess we could consider extending the Nix expressions to support the beta channel as well if required).
-2) `upstream-info.json` must be generated automatically via `pkgs/applications/networking/browsers/chromium/update.py`
+  5 packages built successfully:
+
+- python38Packages.datrie
+- python38Packages.diofant
+- python39Packages.datrie
+- python39Packages.diofant
+- snakemake
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/datrie/default.nix:4:3:
+```
+  |
+4 | , fetchpatch
+  |   ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/diofant/default.nix:39:0:
+```
+   |
+39 |     description = "A Python CAS library";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 129041` at e6676e19 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.diofant
+- python39Packages.diofant
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/diofant/default.nix:39:0:
+```
+   |
+39 |     description = "A Python CAS library";
+   | ^
+```
