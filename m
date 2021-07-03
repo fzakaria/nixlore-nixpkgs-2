@@ -1,32 +1,29 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: Disable libvpx support when cross-compiling
-Date: Sat, 03 Jul 2021 09:51:35 +0000
-Message-ID: <129105.patch.f14c9b910b2b@nixpkgs.nixlore.dev>
-In-Reply-To: <129105@nixpkgs.nixlore.dev>
-References: <129105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.datasette-template-sql: init at 1.0.2
+Date: Sat, 03 Jul 2021 09:54:30 +0000
+Message-ID: <129072.rc663345177@nixpkgs.nixlore.dev>
+In-Reply-To: <129072.patch.bf0aecc0b578@nixpkgs.nixlore.dev>
+References: <129072@nixpkgs.nixlore.dev> <129072.patch.bf0aecc0b578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129105/commits/f14c9b910b2bb87bb258590678f2eb22086f641b
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129072#discussion_r663345177
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because libvpx fails to cross-compile.
----
- pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/datasette/template-sql.nix b/pkgs/development/python-modules/datasette/template-sql.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1ag5f62y445jscxnklcfd84pjinkknmrpk1kmm2j121p7484hrsn";
+> +  };
+> +
+> +  propagatedBuildInputs = [ datasette ];
+> +
+> +  checkInputs = [ pytest pytest-asyncio sqlite-utils ];
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index d52abd4ab09f..47e31ecede9f 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -60,7 +60,7 @@ let
- 
-   vaapiSupport = reqMin "0.6" && ((isLinux || isFreeBSD) && !isAarch32);
- 
--  vpxSupport = reqMin "0.6" && !isAarch32;
-+  vpxSupport = reqMin "0.6" && !isAarch32 && (stdenv.hostPlatform == stdenv.buildPlatform);
- in
- 
- assert openglSupport -> libGL != null && libGLU != null;
+Looks like that we could use `pytestCheckHook`.
+
+Please add `pythonImportsCheck` as a additional safe-guard.
