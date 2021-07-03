@@ -1,17 +1,16 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 16:03:47 +0000
-Message-ID: <129081.c873429537@nixpkgs.nixlore.dev>
-In-Reply-To: <129081@nixpkgs.nixlore.dev>
-References: <129081@nixpkgs.nixlore.dev>
+Subject: gpgme needs a new maintainer
+Date: Sat, 03 Jul 2021 16:04:04 +0000
+Message-ID: <129152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873429537
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129152
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, it should not be very hard.
+I removed myself as maintainer in #128098. Would anyone be interested to maintain it?
 
-Okay. I just thought, let's say I write a build. Here's how to test it .. I have an i3-5005U. And the browser will collect from the resources.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129152
