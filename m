@@ -1,17 +1,21 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] mjolnir: init at 1.1.20, nixos/mjolnir: init, nixos/pantalaimon: init
-Date: Fri, 02 Jul 2021 07:40:49 +0000
-Message-ID: <123896.c872790218@nixpkgs.nixlore.dev>
-In-Reply-To: <123896@nixpkgs.nixlore.dev>
-References: <123896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclib: 20190909 -> 20210625, import sage update patch
+Date: Sat, 03 Jul 2021 17:14:19 +0000
+Message-ID: <123692.c873439414@nixpkgs.nixlore.dev>
+In-Reply-To: <123692@nixpkgs.nixlore.dev>
+References: <123692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896#issuecomment-872790218
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123692#issuecomment-873439414
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's a new release of mjolnir: https://github.com/matrix-org/mjolnir/releases/tag/v0.1.18
+Result of `nixpkgs-review pr 123692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I've updated locally and am currently working on a little documentation on how to setup everything. Will push that update today.
+  3 packages built:
+
+- eclib
+- sage (sagemath)
+- sageWithDoc
