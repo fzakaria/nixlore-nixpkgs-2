@@ -1,183 +1,368 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos: nixos/doc/manual/installation/obtaining.xml to CommonMark
-Date: Sat, 03 Jul 2021 16:13:02 +0000
-Message-ID: <129154.patch.e7c482f78974@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos: nixos/doc/manual/installation/changing-config.xml to CommonMark
+Date: Sat, 03 Jul 2021 16:13:03 +0000
+Message-ID: <129154.patch.b85403368f4a@nixpkgs.nixlore.dev>
 In-Reply-To: <129154@nixpkgs.nixlore.dev>
 References: <129154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129154/commits/e7c482f78974407d0a110959ef4bc89a4bcc2e50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129154/commits/b85403368f4a27416961a443bf39fd41871c55c9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../installation/obtaining.chapter.xml        | 48 +++++++++++++++++
- .../doc/manual/installation/installation.xml  |  2 +-
- .../manual/installation/obtaining.chapter.md  | 26 +++++++++
- nixos/doc/manual/installation/obtaining.xml   | 54 -------------------
- 4 files changed, 75 insertions(+), 55 deletions(-)
- create mode 100644 nixos/doc/manual/from_md/installation/obtaining.chapter.xml
- create mode 100644 nixos/doc/manual/installation/obtaining.chapter.md
- delete mode 100644 nixos/doc/manual/installation/obtaining.xml
+ .../installation/changing-config.chapter.xml  | 117 ++++++++++++++++++
+ .../installation/changing-config.chapter.md   | 100 +++++++++++++++
+ .../manual/installation/changing-config.xml   |  97 ---------------
+ .../doc/manual/installation/installation.xml  |   2 +-
+ 4 files changed, 218 insertions(+), 98 deletions(-)
+ create mode 100644 nixos/doc/manual/from_md/installation/changing-config.chapter.xml
+ create mode 100644 nixos/doc/manual/installation/changing-config.chapter.md
+ delete mode 100644 nixos/doc/manual/installation/changing-config.xml
 
-diff --git a/nixos/doc/manual/from_md/installation/obtaining.chapter.xml b/nixos/doc/manual/from_md/installation/obtaining.chapter.xml
+diff --git a/nixos/doc/manual/from_md/installation/changing-config.chapter.xml b/nixos/doc/manual/from_md/installation/changing-config.chapter.xml
 new file mode 100644
-index 000000000000..a922feda2536
+index 000000000000..c88fc6bbdafb
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/installation/obtaining.chapter.xml
-@@ -0,0 +1,48 @@
-+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-obtaining">
-+  <title>Obtaining NixOS</title>
++++ b/nixos/doc/manual/from_md/installation/changing-config.chapter.xml
+@@ -0,0 +1,117 @@
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-changing-config">
++  <title>Changing the Configuration</title>
 +  <para>
-+    NixOS ISO images can be downloaded from the
-+    <link xlink:href="https://nixos.org/nixos/download.html">NixOS
-+    download page</link>. There are a number of installation options. If
-+    you happen to have an optical drive and a spare CD, burning the
-+    image to CD and booting from that is probably the easiest option.
-+    Most people will need to prepare a USB stick to boot from.
-+    <xref linkend="sec-booting-from-usb" /> describes the preferred
-+    method to prepare a USB stick. A number of alternative methods are
-+    presented in the
-+    <link xlink:href="https://nixos.wiki/wiki/NixOS_Installation_Guide#Making_the_installation_media">NixOS
-+    Wiki</link>.
++    The file <literal>/etc/nixos/configuration.nix</literal> contains
++    the current configuration of your machine. Whenever you’ve
++    <link linkend="ch-configuration">changed something</link> in that
++    file, you should do
++  </para>
++  <programlisting>
++# nixos-rebuild switch
++</programlisting>
++  <para>
++    to build the new configuration, make it the default configuration
++    for booting, and try to realise the configuration in the running
++    system (e.g., by restarting system services).
++  </para>
++  <warning>
++    <para>
++      This command doesn't start/stop
++      <link xlink:href="options.html#opt-systemd.user.services">user
++      services</link> automatically. <literal>nixos-rebuild</literal>
++      only runs a <literal>daemon-reload</literal> for each user with
++      running user services.
++    </para>
++  </warning>
++  <warning>
++    <para>
++      These commands must be executed as root, so you should either run
++      them from a root shell or by prefixing them with
++      <literal>sudo -i</literal>.
++    </para>
++  </warning>
++  <para>
++    You can also do
++  </para>
++  <programlisting>
++# nixos-rebuild test
++</programlisting>
++  <para>
++    to build the configuration and switch the running system to it, but
++    without making it the boot default. So if (say) the configuration
++    locks up your machine, you can just reboot to get back to a working
++    configuration.
 +  </para>
 +  <para>
-+    As an alternative to installing NixOS yourself, you can get a
-+    running NixOS system through several other means:
++    There is also
 +  </para>
-+  <itemizedlist>
-+    <listitem>
-+      <para>
-+        Using virtual appliances in Open Virtualization Format (OVF)
-+        that can be imported into VirtualBox. These are available from
-+        the
-+        <link xlink:href="https://nixos.org/nixos/download.html">NixOS
-+        download page</link>.
-+      </para>
-+    </listitem>
-+    <listitem>
-+      <para>
-+        Using AMIs for Amazon’s EC2. To find one for your region and
-+        instance type, please refer to the
-+        <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/ec2-amis.nix">list
-+        of most recent AMIs</link>.
-+      </para>
-+    </listitem>
-+    <listitem>
-+      <para>
-+        Using NixOps, the NixOS-based cloud deployment tool, which
-+        allows you to provision VirtualBox and EC2 NixOS instances from
-+        declarative specifications. Check out the
-+        <link xlink:href="https://nixos.org/nixops">NixOps
-+        homepage</link> for details.
-+      </para>
-+    </listitem>
-+  </itemizedlist>
++  <programlisting>
++# nixos-rebuild boot
++</programlisting>
++  <para>
++    to build the configuration and make it the boot default, but not
++    switch to it now (so it will only take effect after the next
++    reboot).
++  </para>
++  <para>
++    You can make your configuration show up in a different submenu of
++    the GRUB 2 boot screen by giving it a different <emphasis>profile
++    name</emphasis>, e.g.
++  </para>
++  <programlisting>
++# nixos-rebuild switch -p test
++</programlisting>
++  <para>
++    which causes the new configuration (and previous ones created using
++    <literal>-p test</literal>) to show up in the GRUB submenu
++    <quote>NixOS - Profile 'test'</quote>. This can be useful to
++    separate test configurations from <quote>stable</quote>
++    configurations.
++  </para>
++  <para>
++    Finally, you can do
++  </para>
++  <programlisting>
++$ nixos-rebuild build
++</programlisting>
++  <para>
++    to build the configuration but nothing more. This is useful to see
++    whether everything compiles cleanly.
++  </para>
++  <para>
++    If you have a machine that supports hardware virtualisation, you can
++    also test the new configuration in a sandbox by building and running
++    a QEMU <emphasis>virtual machine</emphasis> that contains the
++    desired configuration. Just do
++  </para>
++  <programlisting>
++$ nixos-rebuild build-vm
++$ ./result/bin/run-*-vm
++</programlisting>
++  <para>
++    The VM does not have any data from your host system, so your
++    existing user accounts and home directories will not be available
++    unless you have set <literal>mutableUsers = false</literal>. Another
++    way is to temporarily add the following to your configuration:
++  </para>
++  <programlisting language="bash">
++users.users.your-user.initialHashedPassword = &quot;test&quot;;
++</programlisting>
++  <para>
++    <emphasis>Important:</emphasis> delete the $hostname.qcow2 file if
++    you have started the virtual machine at least once without the right
++    users, otherwise the changes will not get picked up. You can forward
++    ports on the host to the guest. For instance, the following will
++    forward host port 2222 to guest port 22 (SSH):
++  </para>
++  <programlisting>
++$ QEMU_NET_OPTS=&quot;hostfwd=tcp::2222-:22&quot; ./result/bin/run-*-vm
++</programlisting>
++  <para>
++    allowing you to log in via SSH (assuming you have set the
++    appropriate passwords or SSH authorized keys):
++  </para>
++  <programlisting>
++$ ssh -p 2222 localhost
++</programlisting>
 +</chapter>
-diff --git a/nixos/doc/manual/installation/installation.xml b/nixos/doc/manual/installation/installation.xml
-index 2901f462dee0..98dbc6d74fdc 100644
---- a/nixos/doc/manual/installation/installation.xml
-+++ b/nixos/doc/manual/installation/installation.xml
-@@ -10,7 +10,7 @@
-    first-time use.
-   </para>
-  </partintro>
-- <xi:include href="obtaining.xml" />
-+ <xi:include href="../from_md/installation/obtaining.chapter.xml" />
-  <xi:include href="installing.xml" />
-  <xi:include href="changing-config.xml" />
-  <xi:include href="upgrading.xml" />
-diff --git a/nixos/doc/manual/installation/obtaining.chapter.md b/nixos/doc/manual/installation/obtaining.chapter.md
+diff --git a/nixos/doc/manual/installation/changing-config.chapter.md b/nixos/doc/manual/installation/changing-config.chapter.md
 new file mode 100644
-index 000000000000..832ec6146a9d
+index 000000000000..4ed6859ce246
 --- /dev/null
-+++ b/nixos/doc/manual/installation/obtaining.chapter.md
-@@ -0,0 +1,26 @@
-+# Obtaining NixOS {#sec-obtaining}
++++ b/nixos/doc/manual/installation/changing-config.chapter.md
+@@ -0,0 +1,100 @@
++# Changing the Configuration {#sec-changing-config}
 +
-+NixOS ISO images can be downloaded from the [NixOS download
-+page](https://nixos.org/nixos/download.html). There are a number of
-+installation options. If you happen to have an optical drive and a spare
-+CD, burning the image to CD and booting from that is probably the
-+easiest option. Most people will need to prepare a USB stick to boot
-+from. [](#sec-booting-from-usb) describes the preferred method to
-+prepare a USB stick. A number of alternative methods are presented in
-+the [NixOS Wiki](https://nixos.wiki/wiki/NixOS_Installation_Guide#Making_the_installation_media).
++The file `/etc/nixos/configuration.nix` contains the current
++configuration of your machine. Whenever you've [changed
++something](#ch-configuration) in that file, you should do
 +
-+As an alternative to installing NixOS yourself, you can get a running
-+NixOS system through several other means:
++```ShellSession
++# nixos-rebuild switch
++```
 +
-+-   Using virtual appliances in Open Virtualization Format (OVF) that
-+    can be imported into VirtualBox. These are available from the [NixOS
-+    download page](https://nixos.org/nixos/download.html).
++to build the new configuration, make it the default configuration for
++booting, and try to realise the configuration in the running system
++(e.g., by restarting system services).
 +
-+-   Using AMIs for Amazon's EC2. To find one for your region and
-+    instance type, please refer to the [list of most recent
-+    AMIs](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/ec2-amis.nix).
++::: {.warning}
++This command doesn\'t start/stop [user services](options.html#opt-systemd.user.services)
++automatically. `nixos-rebuild` only runs a `daemon-reload` for each user with running
++user services.
++:::
 +
-+-   Using NixOps, the NixOS-based cloud deployment tool, which allows
-+    you to provision VirtualBox and EC2 NixOS instances from declarative
-+    specifications. Check out the [NixOps
-+    homepage](https://nixos.org/nixops) for details.
-diff --git a/nixos/doc/manual/installation/obtaining.xml b/nixos/doc/manual/installation/obtaining.xml
++::: {.warning}
++These commands must be executed as root, so you should either run them
++from a root shell or by prefixing them with `sudo -i`.
++:::
++
++You can also do
++
++```ShellSession
++# nixos-rebuild test
++```
++
++to build the configuration and switch the running system to it, but
++without making it the boot default. So if (say) the configuration locks
++up your machine, you can just reboot to get back to a working
++configuration.
++
++There is also
++
++```ShellSession
++# nixos-rebuild boot
++```
++
++to build the configuration and make it the boot default, but not switch
++to it now (so it will only take effect after the next reboot).
++
++You can make your configuration show up in a different submenu of the
++GRUB 2 boot screen by giving it a different *profile name*, e.g.
++
++```ShellSession
++# nixos-rebuild switch -p test
++```
++
++which causes the new configuration (and previous ones created using
++`-p test`) to show up in the GRUB submenu "NixOS - Profile \'test\'".
++This can be useful to separate test configurations from "stable"
++configurations.
++
++Finally, you can do
++
++```ShellSession
++$ nixos-rebuild build
++```
++
++to build the configuration but nothing more. This is useful to see
++whether everything compiles cleanly.
++
++If you have a machine that supports hardware virtualisation, you can
++also test the new configuration in a sandbox by building and running a
++QEMU *virtual machine* that contains the desired configuration. Just do
++
++```ShellSession
++$ nixos-rebuild build-vm
++$ ./result/bin/run-*-vm
++```
++
++The VM does not have any data from your host system, so your existing
++user accounts and home directories will not be available unless you have
++set `mutableUsers = false`. Another way is to temporarily add the
++following to your configuration:
++
++```nix
++users.users.your-user.initialHashedPassword = "test";
++```
++
++*Important:* delete the \$hostname.qcow2 file if you have started the
++virtual machine at least once without the right users, otherwise the
++changes will not get picked up. You can forward ports on the host to the
++guest. For instance, the following will forward host port 2222 to guest
++port 22 (SSH):
++
++```ShellSession
++$ QEMU_NET_OPTS="hostfwd=tcp::2222-:22" ./result/bin/run-*-vm
++```
++
++allowing you to log in via SSH (assuming you have set the appropriate
++passwords or SSH authorized keys):
++
++```ShellSession
++$ ssh -p 2222 localhost
++```
+diff --git a/nixos/doc/manual/installation/changing-config.xml b/nixos/doc/manual/installation/changing-config.xml
 deleted file mode 100644
-index 3b8671782ded..000000000000
---- a/nixos/doc/manual/installation/obtaining.xml
+index 4288806d5eb2..000000000000
+--- a/nixos/doc/manual/installation/changing-config.xml
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,97 +0,0 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="sec-obtaining">
-- <title>Obtaining NixOS</title>
+-         xml:id="sec-changing-config">
+- <title>Changing the Configuration</title>
 - <para>
--  NixOS ISO images can be downloaded from the
--  <link
--xlink:href="https://nixos.org/nixos/download.html">NixOS download
--  page</link>. There are a number of installation options. If you happen to
--  have an optical drive and a spare CD, burning the image to CD and booting
--  from that is probably the easiest option. Most people will need to prepare a
--  USB stick to boot from. <xref linkend="sec-booting-from-usb"/> describes the
--  preferred method to prepare a USB stick. A number of alternative methods are
--  presented in the
--  <link
--xlink:href="https://nixos.wiki/wiki/NixOS_Installation_Guide#Making_the_installation_media">NixOS
--  Wiki</link>.
+-  The file <filename>/etc/nixos/configuration.nix</filename> contains the
+-  current configuration of your machine. Whenever you’ve
+-  <link linkend="ch-configuration">changed something</link> in that file, you
+-  should do
+-<screen>
+-<prompt># </prompt>nixos-rebuild switch
+-</screen>
+-  to build the new configuration, make it the default configuration for
+-  booting, and try to realise the configuration in the running system (e.g., by
+-  restarting system services).
+-  <warning>
+-   <para>
+-    This command doesn't start/stop <link linkend="opt-systemd.user.services">user
+-    services</link> automatically. <command>nixos-rebuild</command> only runs a
+-    <literal>daemon-reload</literal> for each user with running user services.
+-   </para>
+-  </warning>
+- </para>
+- <warning>
+-  <para>
+-   These commands must be executed as root, so you should either run them from
+-   a root shell or by prefixing them with <literal>sudo -i</literal>.
+-  </para>
+- </warning>
+- <para>
+-  You can also do
+-<screen>
+-<prompt># </prompt>nixos-rebuild test
+-</screen>
+-  to build the configuration and switch the running system to it, but without
+-  making it the boot default. So if (say) the configuration locks up your
+-  machine, you can just reboot to get back to a working configuration.
 - </para>
 - <para>
--  As an alternative to installing NixOS yourself, you can get a running NixOS
--  system through several other means:
--  <itemizedlist>
--   <listitem>
--    <para>
--     Using virtual appliances in Open Virtualization Format (OVF) that can be
--     imported into VirtualBox. These are available from the
--     <link xlink:href="https://nixos.org/nixos/download.html">NixOS download
--     page</link>.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Using AMIs for Amazon’s EC2. To find one for your region and instance
--     type, please refer to the
--     <link
--    xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/ec2-amis.nix">list
--     of most recent AMIs</link>.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Using NixOps, the NixOS-based cloud deployment tool, which allows you to
--     provision VirtualBox and EC2 NixOS instances from declarative
--     specifications. Check out the
--     <link
--    xlink:href="https://nixos.org/nixops">NixOps homepage</link> for
--     details.
--    </para>
--   </listitem>
--  </itemizedlist>
+-  There is also
+-<screen>
+-<prompt># </prompt>nixos-rebuild boot
+-</screen>
+-  to build the configuration and make it the boot default, but not switch to it
+-  now (so it will only take effect after the next reboot).
+- </para>
+- <para>
+-  You can make your configuration show up in a different submenu of the GRUB 2
+-  boot screen by giving it a different <emphasis>profile name</emphasis>, e.g.
+-<screen>
+-<prompt># </prompt>nixos-rebuild switch -p test
+-</screen>
+-  which causes the new configuration (and previous ones created using
+-  <literal>-p test</literal>) to show up in the GRUB submenu “NixOS - Profile
+-  'test'”. This can be useful to separate test configurations from
+-  “stable” configurations.
+- </para>
+- <para>
+-  Finally, you can do
+-<screen>
+-<prompt>$ </prompt>nixos-rebuild build
+-</screen>
+-  to build the configuration but nothing more. This is useful to see whether
+-  everything compiles cleanly.
+- </para>
+- <para>
+-  If you have a machine that supports hardware virtualisation, you can also
+-  test the new configuration in a sandbox by building and running a QEMU
+-  <emphasis>virtual machine</emphasis> that contains the desired configuration.
+-  Just do
+-<screen>
+-<prompt>$ </prompt>nixos-rebuild build-vm
+-<prompt>$ </prompt>./result/bin/run-*-vm
+-</screen>
+-  The VM does not have any data from your host system, so your existing user
+-  accounts and home directories will not be available unless you have set
+-  <literal>mutableUsers = false</literal>. Another way is to temporarily add
+-  the following to your configuration:
+-<screen>
+-<link linkend="opt-users.users._name_.initialHashedPassword">users.users.your-user.initialHashedPassword</link> = "test";
+-</screen>
+-  <emphasis>Important:</emphasis> delete the $hostname.qcow2 file if you have
+-  started the virtual machine at least once without the right users, otherwise
+-  the changes will not get picked up. You can forward ports on the host to the
+-  guest. For instance, the following will forward host port 2222 to guest port
+-  22 (SSH):
+-<screen>
+-<prompt>$ </prompt>QEMU_NET_OPTS="hostfwd=tcp::2222-:22" ./result/bin/run-*-vm
+-</screen>
+-  allowing you to log in via SSH (assuming you have set the appropriate
+-  passwords or SSH authorized keys):
+-<screen>
+-<prompt>$ </prompt>ssh -p 2222 localhost
+-</screen>
 - </para>
 -</chapter>
+diff --git a/nixos/doc/manual/installation/installation.xml b/nixos/doc/manual/installation/installation.xml
+index 98dbc6d74fdc..65564e8b1e30 100644
+--- a/nixos/doc/manual/installation/installation.xml
++++ b/nixos/doc/manual/installation/installation.xml
+@@ -12,6 +12,6 @@
+  </partintro>
+  <xi:include href="../from_md/installation/obtaining.chapter.xml" />
+  <xi:include href="installing.xml" />
+- <xi:include href="changing-config.xml" />
++ <xi:include href="../from_md/installation/changing-config.chapter.xml" />
+  <xi:include href="upgrading.xml" />
+ </part>
