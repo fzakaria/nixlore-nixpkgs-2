@@ -1,15 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.{textfsm,hijri-converrter,token-bucket}: update
-Date: Sat, 03 Jul 2021 23:19:00 +0000
-Message-ID: <128904.merged.1625354340@nixpkgs.nixlore.dev>
-In-Reply-To: <128904@nixpkgs.nixlore.dev>
-References: <128904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] [staging] python3: 3.8 -> 3.9
+Date: Sat, 03 Jul 2021 23:28:25 +0000
+Message-ID: <128634.rc663421297@nixpkgs.nixlore.dev>
+In-Reply-To: <128634.rc663420273@nixpkgs.nixlore.dev>
+References: <128634@nixpkgs.nixlore.dev> <128634.rc663420273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128634#discussion_r663421297
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06607de5331dbe957cd626b8912f4d7ecef04fa8.
+> diff --git a/pkgs/development/python-modules/btrees/default.nix b/pkgs/development/python-modules/btrees/default.nix
+> @@ -5,27 +5,44 @@
+> [...]
+> -  '';
+> -
+>    src = fetchPypi {
+>      inherit pname version;
+>      sha256 = "d33323655924192c4ac998d9ee3002e787915d19c1e17a6baf47c9a63d9556e3";
+>    };
+>  
+> +  buildInputs = [
+
+It's actually a test dependency.
