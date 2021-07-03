@@ -1,53 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdesktop: Drop the enchant2 and dee dependencies
-Date: Sat, 03 Jul 2021 15:11:34 +0000
-Message-ID: <129142.patch.733756ccfc2e@nixpkgs.nixlore.dev>
-In-Reply-To: <129142@nixpkgs.nixlore.dev>
-References: <129142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] warzone2100: better fix for absolute bindir
+Date: Sat, 03 Jul 2021 15:17:47 +0000
+Message-ID: <129143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129142/commits/733756ccfc2e333658f77c657a3cd1c64d2ff1eb
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129143
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ilya Fedin informed me that they aren't required anymore. Thanks :)
----
- .../instant-messengers/telegram/tdesktop/default.nix   | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index 189f7a4cabe7..47aa7c7330f2 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -1,7 +1,7 @@
- { mkDerivation, lib, fetchFromGitHub, callPackage
- , pkg-config, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook, removeReferencesTo
--, qtbase, qtimageformats, gtk3, libsForQt5, enchant2, lz4, xxHash
--, dee, ffmpeg, openalSoft, minizip, libopus, alsa-lib, libpulseaudio, range-v3
-+, qtbase, qtimageformats, gtk3, libsForQt5, lz4, xxHash
-+, ffmpeg, openalSoft, minizip, libopus, alsa-lib, libpulseaudio, range-v3
- , tl-expected, hunspell, glibmm, webkitgtk
- , libtgvoip, rnnoise, abseil-cpp, extra-cmake-modules
- # Transitive dependencies:
-@@ -36,8 +36,6 @@ in mkDerivation rec {
-   };
- 
-   postPatch = ''
--    substituteInPlace Telegram/lib_spellcheck/spellcheck/platform/linux/linux_enchant.cpp \
--      --replace '"libenchant-2.so.2"' '"${enchant2}/lib/libenchant-2.so.2"'
-     substituteInPlace Telegram/CMakeLists.txt \
-       --replace '"''${TDESKTOP_LAUNCHER_BASENAME}.appdata.xml"' '"''${TDESKTOP_LAUNCHER_BASENAME}.metainfo.xml"'
-   '';
-@@ -49,8 +47,8 @@ in mkDerivation rec {
-   nativeBuildInputs = [ pkg-config cmake ninja python3 wrapGAppsHook wrapQtAppsHook removeReferencesTo ];
- 
-   buildInputs = [
--    qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu enchant2 lz4 xxHash
--    dee ffmpeg openalSoft minizip libopus alsa-lib libpulseaudio range-v3
-+    qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu lz4 xxHash
-+    ffmpeg openalSoft minizip libopus alsa-lib libpulseaudio range-v3
-     tl-expected hunspell glibmm webkitgtk
-     libtgvoip rnnoise abseil-cpp extra-cmake-modules
-     tg_owt
+Just improving a fix now that I actually know what's going on
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129143
+base-commit: 0530d9b53ccaa571b6676884a0df138008554479
