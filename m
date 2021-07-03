@@ -1,37 +1,34 @@
-From: "David" <dlesl@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rebar3-nix: 0.1.0 -> 0.1.1
-Date: Sat, 03 Jul 2021 13:43:51 +0000
-Message-ID: <129133.patch.9a6c9aa37dd3@nixpkgs.nixlore.dev>
-In-Reply-To: <129133@nixpkgs.nixlore.dev>
-References: <129133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tdesktop: 2.8.3 -> 2.8.4
+Date: Sat, 03 Jul 2021 13:51:00 +0000
+Message-ID: <129134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129133/commits/9a6c9aa37dd3dcbef182cb6ef8d4bac72e72dafa
-X-GitHub-Login: dlesl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129134
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/rebar3-nix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to the latest version at the time of making this PR.
 
-diff --git a/pkgs/development/beam-modules/rebar3-nix/default.nix b/pkgs/development/beam-modules/rebar3-nix/default.nix
-index ff248700d783..50bd29658354 100644
---- a/pkgs/development/beam-modules/rebar3-nix/default.nix
-+++ b/pkgs/development/beam-modules/rebar3-nix/default.nix
-@@ -1,12 +1,12 @@
- { lib, buildRebar3, fetchFromGitHub }:
- buildRebar3 rec {
-   name = "rebar3_nix";
--  version = "0.1.0";
-+  version = "0.1.1";
-   src = fetchFromGitHub {
-     owner = "erlang-nix";
-     repo = name;
-     rev = "v${version}";
--    sha256 = "17w8m4aqqgvhpx3xyc7x2qzsrd3ybzc83ay50zs1gyd1b8csh2wf";
-+    sha256 = "10ijc06qvv5hqv0qy3w7mbv9pshdb8bvy0f3phr1vd5hksbk731y";
-   };
- 
-   meta = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129134
+base-commit: bbd248417ddba6d85c0dd83f3fab97120a2bffc1
