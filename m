@@ -1,31 +1,23 @@
 From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox-unwrapped times out on Hydra for aarch64-linux
-Date: Sat, 03 Jul 2021 11:04:23 +0000
-Message-ID: <129115@nixpkgs.nixlore.dev>
+Subject: Re: firefox-unwrapped times out on Hydra for aarch64-linux
+Date: Sat, 03 Jul 2021 11:05:40 +0000
+Message-ID: <129115.c873390598@nixpkgs.nixlore.dev>
+In-Reply-To: <129115@nixpkgs.nixlore.dev>
+References: <129115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129115#issuecomment-873390598
 X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-See https://hydra.nixos.org/job/nixpkgs/trunk/firefox-unwrapped.aarch64-linux and https://hydra.nixos.org/build/146893853
-
-**Expected behavior**
-Optimally it would be built by Hydra since it would take ages for most aarch64-linux users to build.
-
-**Notify maintainers**
-@edolstra @lovesegfault @mweinelt 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+The last couple of lines in the log:
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/129115
+make[3]: Leaving directory '/build/firefox-89.0.2/obj-aarch64-unknown-linux-gnu/toolkit/library/rust'
+make[3]: Entering directory '/build/firefox-89.0.2/obj-aarch64-unknown-linux-gnu/toolkit/library/build'
+toolkit/library/build/libxul.so
+rm -f libxul.so
+/nix/store/5mfljyiljaas35yxip5v408hd3lgldj5-clang-wrapper-11.1.0/bin/clang++ -std=gnu++17 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -Qunused-arguments -Qunused-arguments -Wall -Wbitfield-enum-conversion -Wempty-body -Wignored-qualifiers -Woverloaded-virtual -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtype-limits -Wunreachable-code -Wunreachable-code-return -Wwrite-strings -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wc++2a-compat -Wcomma -Wimplicit-fallthrough -Wunused-function -Wunused-variable -Wstring-conversion -Wtautological-overlap-compare -Wtautological-unsigned-enum-zero-compare -Wtautological-unsigned-zero-compare -Wno-error=tautological-type-limit-compare -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=backend-plugin -Wno-error=return-std-move -Wno-error=atomic-alignment -Wno-error=deprecated-copy -Wformat -Wformat-security -Wno-gnu-zero-variadic-macro-arguments -Wno-psabi -Wno-unknown-warning-option -fno-sized-deallocation -fno-aligned-new -fno-exceptions -fno-strict-aliasing -fPIC -fno-rtti -ffunction-sections -fdata-sections -fno-exceptions -fno-math-errno -pthread -pipe -g -O2 -fomit-frame-pointer -funwind-tables  -shared -Wl,-z,defs -Wl,--gc-sections -Wl,-h,libxul.so -o libxul.so /build/firefox-89.0.2/obj-aarch64-unknown-linux-gnu/toolkit/library/build/libxul_so.list  -flto=thin -Wl,-plugin-opt=-import-instr-limit=10 -Wl,-plugin-opt=new-pass-manager -Wl,-plugin-opt=-import-hot-multiplier=30 -lpthread -fuse-ld=lld -Wl,-z,noexecstack -Wl,-z,text -Wl,-z,relro -Wl,-z,nocopyreloc -Wl,-Bsymbolic-functions -Wl,--build-id=sha1 -Wl,--icf=safe -fstack-protector-strong -Wl,-rpath-link,/build/firefox-89.0.2/obj-aarch64-unknown-linux-gnu/dist/bin -Wl,-rpath-link,/nix/store/g39mgzsqrq0r31hncyn7fpsvpywk8sz5-firefox-unwrapped-89.0.2/lib  ../../../js/src/build/libjs_static.a /build/firefox-89.0.2/obj-aarch64-unknown-linux-gnu/aarch64-unknown-linux-gnu/release/libgkrust.a ../../../security/sandbox/linux/libmozsandbox.so ../../../config/external/lgpllibs/liblgpllibs.so ../../../config/external/sqlite/libmozsqlite3.so ../../../widget/gtk/mozgtk/stub/libmozgtk_stub.so ../../../widget/gtk/mozwayland/libmozwayland.so -Wl,--version-script,symverscript  -ldl  -L/nix/store/9iyf1m9f980gldar8vk6m0y5bzq2r3kb-icu4c-67.1/lib -licui18n -licuuc -licudata -lrt -lm -lX11 -lX11-xcb -lxcb -lXcomposite -lXcursor -lXdamage -lXext -lXfixes -lXi -lXrender -lpthread -ldl -lc -L/nix/store/5nfzqvmi06kwrlv96cgzw1hpchb732pb-libffi-3.3/lib/../lib64 -lffi -L/nix/store/rq762h7yyaqzarfxpw0g33msdxrjgxl4-nspr-4.31/lib -lplds4 -lplc4 -lnspr4 -L/nix/store/6aikjnz74yskp00vmcqx2yz2cc34b4id-zlib-1.2.11/lib -lz -L/nix/store/zgv60sir3qvqwnlj51irv7d0zd8qwymg-nss-3.67/lib64 -lssl3 -lsmime3 -lnss3 -lnssutil3 -L/nix/store/5bwvfry67l59vs1x0nwn3pllsi2a6cxw-freetype-2.10.4/lib -lfreetype -L/nix/store/pwyn5nx2lwbxxflg698fs3q683fgn6ch-fontconfig-2.13.92-lib/lib -lfontconfig -lpng -L/nix/store/kc6cyajfak2vcw69yfx6wjni6qi9f61k-libevent-2.1.12/lib -levent -L/nix/store/ssdrcmkg1va8qrvrdfxyhmcmbiakqbgn-libvpx-1.8.2/lib -lvpx -L/nix/store/8smx45rafiphms89zk3jsnxnblqn1vgq-pixman-0.38.4/lib -lpixman-1 -L/nix/store/incylrdd8y581cs9qjpg36974kh6hjs3-glib-2.68.2/lib -L/nix/store/50xigr66phy5shqy9igggw8a1l1103bg-dbus-1.12.20-lib/lib -L/nix/store/47jisjp0iq4f6nnl42p9cnnlz5ckcakh-dbus-glib-0.112/lib -ldbus-glib-1 -ldbus-1 -lgobject-2.0 -lglib-2.0 -L/nix/store/7hnii1drs05wapqfrxxxy5pwz95v010s-cairo-1.16.0/lib -L/nix/store/gi32nalkqj6bygzajipk3ai069vfdlxg-pango-1.48.4/lib -L/nix/store/ifbzwbp2f64rad5byk88rx54vi4sb6ag-harfbuzz-2.8.1/lib -L/nix/store/11jcpm4z95d2m5w3xbqb9z7l0xsq6wyp-gdk-pixbuf-2.42.6/lib -L/nix/store/ygiwkfkyn90l8jnwn69lb5yf91fqfaiy-atk-2.36.0/lib -L/nix/store/6x7jvh22h8iaa2kpmrshh1y03nb6q43l-gtk+3-3.24.27/lib -lpangocairo-1.0 -lpango-1.0 -lharfbuzz -latk-1.0 -lcairo-gobject -lcairo -lgdk_pixbuf-2.0 -lgio-2.0 -lxcb-shm -lpangoft2-1.0 -lXt -lgthread-2.0
+building of '/nix/store/g39mgzsqrq0r31hncyn7fpsvpywk8sz5-firefox-unwrapped-89.0.2' timed out after 7200 seconds of silence
+```
