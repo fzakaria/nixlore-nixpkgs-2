@@ -1,63 +1,20 @@
-From: "Sarunas Valaskevicius" <rakatan@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlaToolbox: fix crash on file open dialog
-Date: Sat, 03 Jul 2021 05:50:52 +0000
-Message-ID: <129077.patch.15e437c635c3@nixpkgs.nixlore.dev>
-In-Reply-To: <129077@nixpkgs.nixlore.dev>
-References: <129077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] python3Packages.django_3: 3.2.4 -> 3.2.5
+Date: Sat, 03 Jul 2021 05:51:25 +0000
+Message-ID: <129078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129077/commits/15e437c635c350fb6d32530a28929421df64a932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129078
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b69b1f3fe471c2336aa37a7d14ec389ba3f135d)
----
- .../applications/science/logic/tlaplus/toolbox.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.05`, triggered by a label in #129012.
 
-diff --git a/pkgs/applications/science/logic/tlaplus/toolbox.nix b/pkgs/applications/science/logic/tlaplus/toolbox.nix
-index defe218b119e..ef2d97ef6bfc 100644
---- a/pkgs/applications/science/logic/tlaplus/toolbox.nix
-+++ b/pkgs/applications/science/logic/tlaplus/toolbox.nix
-@@ -1,5 +1,5 @@
- { lib, fetchzip, makeWrapper, makeDesktopItem, stdenv
--, gtk3, libXtst, glib, zlib
-+, gtk3, libXtst, glib, zlib, wrapGAppsHook
- }:
- 
- let
-@@ -25,7 +25,11 @@ in stdenv.mkDerivation rec {
-     sha256 = "02a2y2mkfab5cczw8g604m61h4xr0apir49zbd1aq6mmgcgngw80";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ gtk3 ];
-+
-+  nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
-+
-+  dontWrapGApps = true;
- 
-   phases = [ "installPhase" ];
- 
-@@ -36,6 +40,9 @@ in stdenv.mkDerivation rec {
-     cp -r "$src" "$out/toolbox"
-     chmod -R +w "$out/toolbox"
- 
-+    fixupPhase
-+    gappsWrapperArgsHook
-+
-     patchelf \
-       --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-       "$out/toolbox/toolbox"
-@@ -52,7 +59,8 @@ in stdenv.mkDerivation rec {
-     makeWrapper $out/toolbox/toolbox $out/bin/tla-toolbox \
-       --run "set -x; cd $out/toolbox" \
-       --add-flags "-data ~/.tla-toolbox" \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3 libXtst glib zlib ]}"
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3 libXtst glib zlib ]}"  \
-+      "''${gappsWrapperArgs[@]}"
- 
-     echo -e "\nCreating TLA Toolbox icons..."
-     pushd "$src"
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129078
+base-commit: fe80e34fef49b2f9dcfd40d39dcf10292d1ab387
