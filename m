@@ -1,15 +1,17 @@
-From: "deifactor" <deifactor@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TLP defaults to `powersave` scheduler, which results in terrible performance on recent kernels
-Date: Sat, 03 Jul 2021 08:02:41 +0000
-Message-ID: <119746.c873366244@nixpkgs.nixlore.dev>
-In-Reply-To: <119746@nixpkgs.nixlore.dev>
-References: <119746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-proxy-virtwl: init at unstable-2021-04-15
+Date: Sat, 03 Jul 2021 09:24:34 +0000
+Message-ID: <119563.r698580568@nixpkgs.nixlore.dev>
+In-Reply-To: <119563@nixpkgs.nixlore.dev>
+References: <119563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119746#issuecomment-873366244
-X-GitHub-Login: deifactor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119563#pullrequestreview-698580568
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw this got added to 21.05, but that's already out. Any update on this?
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
