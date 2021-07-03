@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.diofant: 0.10.0 -> 0.12.0
-Date: Sat, 03 Jul 2021 07:36:40 +0000
-Message-ID: <129041.c873363267@nixpkgs.nixlore.dev>
-In-Reply-To: <129041@nixpkgs.nixlore.dev>
-References: <129041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] otpclient: init at 2.4.4
+Date: Sat, 03 Jul 2021 07:37:58 +0000
+Message-ID: <128915.c873363406@nixpkgs.nixlore.dev>
+In-Reply-To: <128915@nixpkgs.nixlore.dev>
+References: <128915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129041#issuecomment-873363267
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128915#issuecomment-873363406
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are two changes that seems to be unrelated. Is it a mistake?
-
-Yes, the `datrie` update is misplaced.
+Fixed. Thanks for taking a look!
