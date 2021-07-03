@@ -1,17 +1,21 @@
-From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlint: Broken Package
-Date: Sat, 03 Jul 2021 20:19:49 +0000
-Message-ID: <128998.c873464700@nixpkgs.nixlore.dev>
-In-Reply-To: <128998@nixpkgs.nixlore.dev>
-References: <128998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bleak: 0.11.0 -> 0.12.0
+Date: Sat, 03 Jul 2021 20:25:38 +0000
+Message-ID: <129052.r698617144@nixpkgs.nixlore.dev>
+In-Reply-To: <129052@nixpkgs.nixlore.dev>
+References: <129052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128998#issuecomment-873464700
-X-GitHub-Login: cyntheticfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129052#pullrequestreview-698617144
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @houstdav000, could you please give #129169 a try?
+Approved.
 
-Looks to be good on my system. Runs as intended with #129169
+Thanks for your PR!
+
+I have successfully tested the demonstration snippet from the project's README.
+
+Reviewed-by: oxzi <oxzi@users.noreply.github.com>
