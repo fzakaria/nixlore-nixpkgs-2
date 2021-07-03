@@ -1,17 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mold: init at 0.9.2
-Date: Sat, 03 Jul 2021 19:12:05 +0000
-Message-ID: <128889.r698613685@nixpkgs.nixlore.dev>
-In-Reply-To: <128889@nixpkgs.nixlore.dev>
-References: <128889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] zabbixAgent: add bash to $PATH
+Date: Sat, 03 Jul 2021 19:12:06 +0000
+Message-ID: <128840.merged.1625339526@nixpkgs.nixlore.dev>
+In-Reply-To: <128840@nixpkgs.nixlore.dev>
+References: <128840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#pullrequestreview-698613685
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128840
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
+Merged into release-21.05 as 806c01c9f9945dcd63f6daea8f12a787fbb54dd2.
