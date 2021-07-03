@@ -1,17 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 16:37:50 +0000
-Message-ID: <129081.c873434580@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jul 2021 16:44:51 +0000
+Message-ID: <129081.c873435455@nixpkgs.nixlore.dev>
 In-Reply-To: <129081@nixpkgs.nixlore.dev>
 References: <129081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873434580
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873435455
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What we want is `librewolf` which is built from source with nix and `librewolf-bin` which is the packaged prebuilt librewolf binary.
-
-I understand. I then make 2 commits from the resources. And immediately 2 packages will get right?
+You can add/update multiple packages to nixpkgs in a single PR, if that is what you are asking.
