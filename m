@@ -1,17 +1,27 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 14:25:27 +0000
-Message-ID: <129081.c873415130@nixpkgs.nixlore.dev>
-In-Reply-To: <129081@nixpkgs.nixlore.dev>
-References: <129081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.datasette-template-sql: init at 1.0.2
+Date: Sat, 03 Jul 2021 14:26:38 +0000
+Message-ID: <129072.rc663371025@nixpkgs.nixlore.dev>
+In-Reply-To: <129072.rc663345177@nixpkgs.nixlore.dev>
+References: <129072@nixpkgs.nixlore.dev> <129072.rc663345177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873415130
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129072#discussion_r663371025
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I actually am not sure, I think we should get more people to discuss whether it is valid or not.
+> diff --git a/pkgs/development/python-modules/datasette/template-sql.nix b/pkgs/development/python-modules/datasette/template-sql.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1ag5f62y445jscxnklcfd84pjinkknmrpk1kmm2j121p7484hrsn";
+> +  };
+> +
+> +  propagatedBuildInputs = [ datasette ];
+> +
+> +  checkInputs = [ pytest pytest-asyncio sqlite-utils ];
 
-Well, it's up to you. My job is to propose. I tested the package, everything works fine. This will make it easier to update it. I just need to correct the platforms and remove the unused-argument. And the build is ready
+Done, thanks.
