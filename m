@@ -1,36 +1,51 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: fix link to kodi-19.0 announcement
-Date: Sat, 03 Jul 2021 16:11:43 +0000
-Message-ID: <129153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: fix link to kodi-19.0 announcement
+Date: Sat, 03 Jul 2021 16:11:44 +0000
+Message-ID: <129153.patch.c2a3ff28be97@nixpkgs.nixlore.dev>
+In-Reply-To: <129153@nixpkgs.nixlore.dev>
+References: <129153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129153/commits/c2a3ff28be9712b598d84cdc94a7894ca59c772c
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Logically re-apply 7afaacf9a8 ("doc: fix link to kodi-19.0 announcement"),
 because it was lost in the conversion from docbook to markdown, in commit
 32c2dd304d ("docs: nixos release notes to CommonMark (2105)").
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(Hm, apparently we have *both* docbook and markdown? CI failed before I
+updated the .xml file.)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129153
-base-commit: 9598d61c1f085955625d33c5ffa092c3645257a3
+ nixos/doc/manual/from_md/release-notes/rl-2105.section.xml | 2 +-
+ nixos/doc/manual/release-notes/rl-2105.section.md          | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2105.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2105.section.xml
+index e043bee7761d..db17b4530ab8 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2105.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2105.section.xml
+@@ -1026,7 +1026,7 @@ self: super:
+         <para>
+           <link xlink:href="https://kodi.tv/">Kodi</link> has been
+           updated to version 19.1 &quot;Matrix&quot;. See the
+-          <link xlink:href="https://kodi.tv/article/kodi-190-matrix-release">announcement</link>
++          <link xlink:href="https://kodi.tv/article/kodi-19-0-matrix-release">announcement</link>
+           for further details.
+         </para>
+       </listitem>
+diff --git a/nixos/doc/manual/release-notes/rl-2105.section.md b/nixos/doc/manual/release-notes/rl-2105.section.md
+index e4565b8ca605..3fe792b2143c 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.section.md
++++ b/nixos/doc/manual/release-notes/rl-2105.section.md
+@@ -300,7 +300,7 @@ When upgrading from a previous release, please be aware of the following incompa
+ 
+   Regarding the NixOS module, new options for HTTPS inspection have been added and `services.privoxy.extraConfig` has been replaced by the new [services.privoxy.settings](options.html#opt-services.privoxy.settings) (See [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) for the motivation).
+ 
+-- [Kodi](https://kodi.tv/) has been updated to version 19.1 \"Matrix\". See the [announcement](https://kodi.tv/article/kodi-190-matrix-release) for further details.
++- [Kodi](https://kodi.tv/) has been updated to version 19.1 \"Matrix\". See the [announcement](https://kodi.tv/article/kodi-19-0-matrix-release) for further details.
+ 
+ - The `services.packagekit.backend` option has been removed as it only supported a single setting which would always be the default. Instead new [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) compliant [services.packagekit.settings](options.html#opt-services.packagekit.settings) and [services.packagekit.vendorSettings](options.html#opt-services.packagekit.vendorSettings) options have been introduced.
+ 
