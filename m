@@ -1,34 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stunnel: 5.58 -> 5.59
-Date: Sat, 03 Jul 2021 22:32:49 +0000
-Message-ID: <129190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stunnel: 5.58 -> 5.59
+Date: Sat, 03 Jul 2021 22:32:50 +0000
+Message-ID: <129190.patch.74199e111e53@nixpkgs.nixlore.dev>
+In-Reply-To: <129190@nixpkgs.nixlore.dev>
+References: <129190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129190/commits/74199e111e53c7b5705df277516951103b65724c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 5.59
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129190
-base-commit: f2e915c66111dc7a99f831a6b8d6473feef16f70
+ pkgs/tools/networking/stunnel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/stunnel/default.nix b/pkgs/tools/networking/stunnel/default.nix
+index f8b6c845a52e..befc1c3c3eef 100644
+--- a/pkgs/tools/networking/stunnel/default.nix
++++ b/pkgs/tools/networking/stunnel/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "stunnel";
+-  version = "5.58";
++  version = "5.59";
+ 
+   src = fetchurl {
+     url    = "https://www.stunnel.org/downloads/${pname}-${version}.tar.gz";
+-    sha256 = "d4c14cc096577edca3f6a2a59c2f51869e35350b3988018ddf808c88e5973b79";
++    sha256 = "sha256-E3d232vo8XAfHNWQt3eZMuEjR5+5HlGSFxwWeYgVzp8=";
+     # please use the contents of "https://www.stunnel.org/downloads/${name}.tar.gz.sha256",
+     # not the output of `nix-prefetch-url`
+   };
