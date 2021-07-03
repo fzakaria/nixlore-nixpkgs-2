@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-restx: 0.3.0 -> 0.4.0
-Date: Sat, 03 Jul 2021 12:38:01 +0000
-Message-ID: <128980.merged.1625315881@nixpkgs.nixlore.dev>
-In-Reply-To: <128980@nixpkgs.nixlore.dev>
-References: <128980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.emailthreads: 0.1.0 -> 0.1.3
+Date: Sat, 03 Jul 2021 12:40:46 +0000
+Message-ID: <129031.merged.1625316046@nixpkgs.nixlore.dev>
+In-Reply-To: <129031@nixpkgs.nixlore.dev>
+References: <129031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128980
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129031
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 401578ed7e4d577c9717ce2c342d9bdab42208ec.
+Merged into master as 29bb92fa741497e7530c22ab6c46d6bf32c7ad79.
