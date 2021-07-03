@@ -1,101 +1,90 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixos: nixos/doc/manual/administration typo fix
-Date: Sat, 03 Jul 2021 06:39:19 +0000
-Message-ID: <129083.patch.9f7f6d225672@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos: use only URI fragment in manual options links
+Date: Sat, 03 Jul 2021 06:39:20 +0000
+Message-ID: <129083.patch.b69b26c1a11e@nixpkgs.nixlore.dev>
 In-Reply-To: <129083@nixpkgs.nixlore.dev>
 References: <129083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129083/commits/9f7f6d225672bf05e714498dc6eaa68bd0800b69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129083/commits/b69b26c1a11ec79c2a5b5c6a189f54deda5f4673
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
 ---
- .../manual/administration/rebooting.chapter.md    |  5 ++---
- .../manual/administration/service-mgmt.chapter.md | 11 ++++++-----
- .../administration/service-mgmt.chapter.xml       | 15 ++++++++-------
- 3 files changed, 16 insertions(+), 15 deletions(-)
+ .../manual/administration/boot-problems.section.md   |  2 +-
+ .../manual/administration/service-mgmt.chapter.md    |  6 ++----
+ .../from_md/administration/boot-problems.section.xml |  2 +-
+ .../from_md/administration/service-mgmt.chapter.xml  | 12 +++++-------
+ 4 files changed, 9 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/doc/manual/administration/rebooting.chapter.md b/nixos/doc/manual/administration/rebooting.chapter.md
-index 7a16a3a4ce5c..ec4b889b1648 100644
---- a/nixos/doc/manual/administration/rebooting.chapter.md
-+++ b/nixos/doc/manual/administration/rebooting.chapter.md
-@@ -22,9 +22,8 @@ directly loading the new kernel into memory:
- # systemctl kexec
- ```
+diff --git a/nixos/doc/manual/administration/boot-problems.section.md b/nixos/doc/manual/administration/boot-problems.section.md
+index eb9209602a32..d7843327c19e 100644
+--- a/nixos/doc/manual/administration/boot-problems.section.md
++++ b/nixos/doc/manual/administration/boot-problems.section.md
+@@ -16,7 +16,7 @@ If NixOS fails to boot, there are a number of kernel command line parameters tha
  
--The machine can be suspended to RAM (if supported) using `systemctl
--  suspend`, and suspended to disk using `systemctl
--  hibernate`.
-+The machine can be suspended to RAM (if supported) using `systemctl suspend`,
-+and suspended to disk using `systemctl hibernate`.
+ `boot.debug1mounts`
  
- These commands can be run by any user who is logged in locally, i.e. on
- a virtual console or in X11; otherwise, the user is asked for
+-: Like `boot.debug1` or `boot.debug1devices`, but runs stage1 until all filesystems that are mounted during initrd are mounted (see [neededForBoot](#opt-fileSystems._name_.neededForBoot)). As a motivating example, this could be useful if you've forgotten to set [neededForBoot](options.html#opt-fileSystems._name_.neededForBoot) on a file system.
++: Like `boot.debug1` or `boot.debug1devices`, but runs stage1 until all filesystems that are mounted during initrd are mounted (see [neededForBoot](#opt-fileSystems._name_.neededForBoot)). As a motivating example, this could be useful if you've forgotten to set [neededForBoot](#opt-fileSystems._name_.neededForBoot) on a file system.
+ 
+ `boot.trace`
+ 
 diff --git a/nixos/doc/manual/administration/service-mgmt.chapter.md b/nixos/doc/manual/administration/service-mgmt.chapter.md
-index ba5c4cf15d54..ccf61c929ed1 100644
+index ccf61c929ed1..bb0f9b62e913 100644
 --- a/nixos/doc/manual/administration/service-mgmt.chapter.md
 +++ b/nixos/doc/manual/administration/service-mgmt.chapter.md
-@@ -20,7 +20,7 @@ systemd as init system. NixOS is of no exception. The [next section
- ](#sect-nixos-systemd-nixos) explains NixOS specific things worth
- knowing.
- 
--Without any arguments, `systmctl` the status of active units:
-+Without any arguments, `systemctl` the status of active units:
- 
- ```ShellSession
- $ systemctl
-@@ -96,12 +96,13 @@ the service on boot.
+@@ -96,13 +96,11 @@ the service on boot.
  
  *User* systemd services on the other hand, should be treated
  differently. Given a package that has a systemd unit file at
--`#pkg-out#/lib/systemd/user/`, using [](#opt-systemd.packages) will
-+`#pkg-out#/lib/systemd/user/`, using
-+[`systemd.packages`](options.html#opt-systemd.packages) will
+-`#pkg-out#/lib/systemd/user/`, using
+-[`systemd.packages`](options.html#opt-systemd.packages) will
++`#pkg-out#/lib/systemd/user/`, using [](#opt-systemd.packages) will
  make you able to start the service via `systemctl --user start`, but it
  won\'t start automatically on login. However, You can imperatively
--enable it by adding the package\'s attribute to [
--`systemd.packages`](#opt-environment.systemPackages) and then do this
--(e.g):
-+enable it by adding the package\'s attribute to
-+[`systemd.packages`](options.html#opt-systemd.packages)
-+and then do this (e.g):
+ enable it by adding the package\'s attribute to
+-[`systemd.packages`](options.html#opt-systemd.packages)
+-and then do this (e.g):
++[](#opt-systemd.packages) and then do this (e.g):
  
  ```ShellSession
  $ mkdir -p ~/.config/systemd/user/default.target.wants
+diff --git a/nixos/doc/manual/from_md/administration/boot-problems.section.xml b/nixos/doc/manual/from_md/administration/boot-problems.section.xml
+index b484d075818a..d169baad7474 100644
+--- a/nixos/doc/manual/from_md/administration/boot-problems.section.xml
++++ b/nixos/doc/manual/from_md/administration/boot-problems.section.xml
+@@ -61,7 +61,7 @@
+           <link linkend="opt-fileSystems._name_.neededForBoot">neededForBoot</link>).
+           As a motivating example, this could be useful if you’ve
+           forgotten to set
+-          <link xlink:href="options.html#opt-fileSystems._name_.neededForBoot">neededForBoot</link>
++          <link linkend="opt-fileSystems._name_.neededForBoot">neededForBoot</link>
+           on a file system.
+         </para>
+       </listitem>
 diff --git a/nixos/doc/manual/from_md/administration/service-mgmt.chapter.xml b/nixos/doc/manual/from_md/administration/service-mgmt.chapter.xml
-index 0e1fceb50d07..68dc45f3f88a 100644
+index 68dc45f3f88a..8b01b8f896a4 100644
 --- a/nixos/doc/manual/from_md/administration/service-mgmt.chapter.xml
 +++ b/nixos/doc/manual/from_md/administration/service-mgmt.chapter.xml
-@@ -25,7 +25,7 @@
-       explains NixOS specific things worth knowing.
-     </para>
-     <para>
--      Without any arguments, <literal>systmctl</literal> the status of
-+      Without any arguments, <literal>systemctl</literal> the status of
-       active units:
-     </para>
-     <programlisting>
-@@ -109,12 +109,13 @@ systemd.packages = [ pkgs.packagekit ];
+@@ -109,13 +109,11 @@ systemd.packages = [ pkgs.packagekit ];
        <emphasis>User</emphasis> systemd services on the other hand,
        should be treated differently. Given a package that has a systemd
        unit file at <literal>#pkg-out#/lib/systemd/user/</literal>, using
--      <xref linkend="opt-systemd.packages" /> will make you able to
--      start the service via <literal>systemctl --user start</literal>,
--      but it won't start automatically on login. However, You can
--      imperatively enable it by adding the package's attribute to
--      <link linkend="opt-environment.systemPackages">
--      <literal>systemd.packages</literal></link> and then do this (e.g):
-+      <link xlink:href="options.html#opt-systemd.packages"><literal>systemd.packages</literal></link>
-+      will make you able to start the service via
-+      <literal>systemctl --user start</literal>, but it won't start
-+      automatically on login. However, You can imperatively enable it by
-+      adding the package's attribute to
-+      <link xlink:href="options.html#opt-systemd.packages"><literal>systemd.packages</literal></link>
-+      and then do this (e.g):
+-      <link xlink:href="options.html#opt-systemd.packages"><literal>systemd.packages</literal></link>
+-      will make you able to start the service via
+-      <literal>systemctl --user start</literal>, but it won't start
+-      automatically on login. However, You can imperatively enable it by
+-      adding the package's attribute to
+-      <link xlink:href="options.html#opt-systemd.packages"><literal>systemd.packages</literal></link>
+-      and then do this (e.g):
++      <xref linkend="opt-systemd.packages" /> will make you able to
++      start the service via <literal>systemctl --user start</literal>,
++      but it won't start automatically on login. However, You can
++      imperatively enable it by adding the package's attribute to
++      <xref linkend="opt-systemd.packages" /> and then do this (e.g):
      </para>
      <programlisting>
  $ mkdir -p ~/.config/systemd/user/default.target.wants
