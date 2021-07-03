@@ -1,49 +1,352 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayland-scanner: use for nativeBuildInputs
-Date: Sat, 03 Jul 2021 16:00:16 +0000
-Message-ID: <129151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayland-scanner: use for nativeBuildInputs
+Date: Sat, 03 Jul 2021 16:00:17 +0000
+Message-ID: <129151.patch.f7997354b7ad@nixpkgs.nixlore.dev>
+In-Reply-To: <129151@nixpkgs.nixlore.dev>
+References: <129151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129151/commits/f7997354b7ad18f68a80e2bb9b670f71d0667dbf
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-```console
-$ nix-build -A wayvnc -A wf-recorder -A cage -A sway -A tinywl -A weston -A libva -A libxkbcommon -A mesa -A wayland-utils -A wev -A wlsunset -A wob -A wshowkeys
-/nix/store/5q7zmgxcwizl69qwgcv5ncrniv1i3ncb-wayvnc-0.4.0
-/nix/store/km93hm94zmsmrd10qi2jcn4wkq05zxk7-wf-recorder-0.2.1
-/nix/store/g1mcvi0v0k545x0hxcg0br7b12cxm32a-cage-0.1.4
-/nix/store/0q7n7caxp1jjzrr0phdnq3l3sya95bpi-sway-1.6.1
-/nix/store/zp3hyb50plxrjsslsvwg84p9dzv413za-tinywl-0.14.0
-/nix/store/qfvbc88yhdvclbhvk64zfn3h9npsbaiy-weston-9.0.0
-/nix/store/yq20s5wx89g1bzdlq2w8ihd687fj4l30-libva-2.12.0-dev
-/nix/store/g8y2qfg3b5w60kddvy5s0knxdg63pln2-libxkbcommon-1.3.0
-/nix/store/b9cpils284zs6svqmk1xxlfx5c9sbw8q-mesa-21.1.3
-/nix/store/2d0vvzkarisfy5p9y9818sy7v32q8v6g-wayland-utils-1.0.0
-/nix/store/lqd3i1k5n72jrm4fara6lyfd232dy66g-wev-1.0.0
-/nix/store/swy1nmnyccjwlb0zzhj1fvns59f5a57b-wlsunset-0.2.0
-/nix/store/ficj19v3wvyrg2q2fxfk4wwmrv16mp0s-wob-0.11
-/nix/store/v6sbfkbf746crd20hagmpd3hs8cq05b9-wshowkeys-unstable-2020-03-29
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This makes things more explicit (and less confusing) but only touches
+the packages that I maintain.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129151
-base-commit: c5a4c4c68bf41465bfc784334fe31b7152ac1dbb
+ pkgs/applications/networking/remote/wayvnc/default.nix | 4 ++--
+ pkgs/applications/video/wf-recorder/default.nix        | 9 +++++----
+ pkgs/applications/window-managers/cage/default.nix     | 6 +++---
+ pkgs/applications/window-managers/sway/default.nix     | 6 +++---
+ pkgs/applications/window-managers/tinywl/default.nix   | 6 +++---
+ pkgs/applications/window-managers/weston/default.nix   | 6 +++---
+ pkgs/development/libraries/libva/default.nix           | 6 +++---
+ pkgs/development/libraries/libxkbcommon/default.nix    | 3 ++-
+ pkgs/development/libraries/mesa/default.nix            | 4 ++--
+ pkgs/tools/wayland/wayland-utils/default.nix           | 4 ++--
+ pkgs/tools/wayland/wev/default.nix                     | 5 +++--
+ pkgs/tools/wayland/wlsunset/default.nix                | 7 ++++---
+ pkgs/tools/wayland/wob/default.nix                     | 9 +++++----
+ pkgs/tools/wayland/wshowkeys/default.nix               | 8 ++++----
+ 14 files changed, 44 insertions(+), 39 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/wayvnc/default.nix b/pkgs/applications/networking/remote/wayvnc/default.nix
+index 3e2231c10e82..f5641c762ecb 100644
+--- a/pkgs/applications/networking/remote/wayvnc/default.nix
++++ b/pkgs/applications/networking/remote/wayvnc/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, meson, pkg-config, ninja, scdoc
++{ lib, stdenv, fetchFromGitHub, meson, pkg-config, ninja, scdoc, wayland-scanner
+ , pixman, libxkbcommon, wayland, neatvnc, libdrm, libX11, aml, pam
+ }:
+ 
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0q48fgh6gf3jicy4bk3kq18h9lhqfq9qz32ri6j9ffvbb8mcw64s";
+   };
+ 
+-  nativeBuildInputs = [ meson pkg-config ninja scdoc wayland ];
++  nativeBuildInputs = [ meson pkg-config ninja scdoc wayland-scanner ];
+   buildInputs = [ pixman libxkbcommon wayland neatvnc libdrm libX11 aml pam ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/video/wf-recorder/default.nix b/pkgs/applications/video/wf-recorder/default.nix
+index 0b8d1ad22b9f..18b35c0d398b 100644
+--- a/pkgs/applications/video/wf-recorder/default.nix
++++ b/pkgs/applications/video/wf-recorder/default.nix
+@@ -1,5 +1,6 @@
+-{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, wayland, scdoc
+-, wayland-protocols, ffmpeg, x264, libpulseaudio, ocl-icd, opencl-headers
++{ lib, stdenv, fetchFromGitHub
++, meson, ninja, pkg-config, scdoc, wayland-scanner
++, wayland, wayland-protocols, ffmpeg, x264, libpulseaudio, ocl-icd, opencl-headers
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -13,9 +14,9 @@ stdenv.mkDerivation rec {
+     sha256 = "1cw6kpcbl33wh95pvy32xrsrm6kkk1awccr3phyh885xjs3b3iim";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config wayland scdoc ];
++  nativeBuildInputs = [ meson ninja pkg-config wayland-scanner scdoc ];
+   buildInputs = [
+-    wayland-protocols ffmpeg x264 libpulseaudio ocl-icd opencl-headers
++    wayland wayland-protocols ffmpeg x264 libpulseaudio ocl-icd opencl-headers
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/window-managers/cage/default.nix b/pkgs/applications/window-managers/cage/default.nix
+index 7aabdf271970..963f86768832 100644
+--- a/pkgs/applications/window-managers/cage/default.nix
++++ b/pkgs/applications/window-managers/cage/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub
+-, meson, ninja, pkg-config, wayland, scdoc, makeWrapper
+-, wlroots, wayland-protocols, pixman, libxkbcommon
++, meson, ninja, pkg-config, wayland-scanner, scdoc, makeWrapper
++, wlroots, wayland, wayland-protocols, pixman, libxkbcommon
+ , systemd, libGL, libX11, mesa
+ , xwayland ? null
+ , nixosTests
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0vm96gxinhy48m3x9p1sfldyd03w3gk6iflb7n9kn06j1vqyswr6";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config wayland scdoc makeWrapper ];
++  nativeBuildInputs = [ meson ninja pkg-config wayland-scanner scdoc makeWrapper ];
+ 
+   buildInputs = [
+     wlroots wayland wayland-protocols pixman libxkbcommon
+diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+index 4e91c35146f0..92de633f0fa8 100644
+--- a/pkgs/applications/window-managers/sway/default.nix
++++ b/pkgs/applications/window-managers/sway/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, substituteAll, swaybg
+-, meson, ninja, pkg-config, wayland, scdoc
+-, libxkbcommon, pcre, json_c, dbus, libevdev
++, meson, ninja, pkg-config, wayland-scanner, scdoc
++, wayland, libxkbcommon, pcre, json_c, dbus, libevdev
+ , pango, cairo, libinput, libcap, pam, gdk-pixbuf, librsvg
+ , wlroots, wayland-protocols, libdrm
+ , nixosTests
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [
+-    meson ninja pkg-config wayland scdoc
++    meson ninja pkg-config wayland-scanner scdoc
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/applications/window-managers/tinywl/default.nix b/pkgs/applications/window-managers/tinywl/default.nix
+index ea8a92615a46..965ec67b6e94 100644
+--- a/pkgs/applications/window-managers/tinywl/default.nix
++++ b/pkgs/applications/window-managers/tinywl/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, wlroots, pkg-config
++{ lib, stdenv, wlroots, pkg-config, wayland-scanner
+ , libxkbcommon, pixman, udev, wayland, wayland-protocols
+ }:
+ 
+@@ -8,7 +8,7 @@ stdenv.mkDerivation {
+ 
+   sourceRoot = "source/tinywl";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ pkg-config wayland-scanner ];
+   buildInputs = [ libxkbcommon pixman udev wayland wayland-protocols wlroots ];
+ 
+   installPhase = ''
+@@ -20,7 +20,7 @@ stdenv.mkDerivation {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/swaywm/wlroots/tree/master/tinywl";
+-    description = ''"minimum viable product" Wayland compositor based on wlroots.'';
++    description = ''A "minimum viable product" Wayland compositor based on wlroots'';
+     maintainers = with maintainers; [ qyliss ];
+     license = licenses.cc0;
+     inherit (wlroots.meta) platforms;
+diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+index 3a11444bcf44..598e78be2643 100644
+--- a/pkgs/applications/window-managers/weston/default.nix
++++ b/pkgs/applications/window-managers/weston/default.nix
+@@ -1,5 +1,5 @@
+-{ lib, stdenv, fetchurl, meson, ninja, pkg-config, wayland
+-, libGL, mesa, libxkbcommon, cairo, libxcb
++{ lib, stdenv, fetchurl, meson, ninja, pkg-config, wayland-scanner
++, wayland, libGL, mesa, libxkbcommon, cairo, libxcb
+ , libXcursor, xlibsWrapper, udev, libdrm, mtdev, libjpeg, pam, dbus, libinput, libevdev
+ , colord, lcms2, pipewire ? null
+ , pango ? null, libunwind ? null, freerdp ? null, vaapi ? null, libva ? null
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1zlql0xgiqc3pvgbpnnvj4xvpd91pwva8qf83xfb23if377ddxaw";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config wayland ];
++  nativeBuildInputs = [ meson ninja pkg-config wayland-scanner ];
+   buildInputs = [
+     wayland libGL mesa libxkbcommon cairo libxcb libXcursor xlibsWrapper udev libdrm
+     mtdev libjpeg pam dbus libinput libevdev pango libunwind freerdp vaapi libva
+diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
+index 32ecc34a2874..1eee4b3870bc 100644
+--- a/pkgs/development/libraries/libva/default.nix
++++ b/pkgs/development/libraries/libva/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, meson, pkg-config, ninja, wayland
++{ stdenv, lib, fetchFromGitHub, meson, pkg-config, ninja, wayland-scanner
+ , libdrm
+ , minimal ? false, libva-minimal
+-, libX11, libXext, libXfixes, libffi, libGL
++, libX11, libXext, libXfixes, wayland, libffi, libGL
+ , mesa
+ }:
+ 
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "dev" "out" ];
+ 
+-  nativeBuildInputs = [ meson pkg-config ninja wayland ];
++  nativeBuildInputs = [ meson pkg-config ninja wayland-scanner ];
+ 
+   buildInputs = [ libdrm ]
+     ++ lib.optionals (!minimal) [ libva-minimal libX11 libXext libXfixes wayland libffi libGL ];
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+index b738089c853f..8bec962c0aea 100644
+--- a/pkgs/development/libraries/libxkbcommon/default.nix
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -16,6 +16,7 @@
+ , withWaylandTools ? stdenv.isLinux
+ , wayland
+ , wayland-protocols
++, wayland-scanner
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
+ 
+   depsBuildBuild = [ pkg-config ];
+   nativeBuildInputs = [ meson ninja pkg-config bison doxygen ]
+-    ++ lib.optional withWaylandTools wayland;
++    ++ lib.optional withWaylandTools wayland-scanner;
+   buildInputs = [ xkeyboard_config libxcb libxml2 ]
+     ++ lib.optionals withWaylandTools [ wayland wayland-protocols ];
+   checkInputs = [ python3 ];
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index aaa78de47f75..c24444ee6aab 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchurl, fetchpatch, buildPackages
+ , meson, pkg-config, ninja
+-, intltool, bison, flex, file, python3Packages
++, intltool, bison, flex, file, python3Packages, wayland-scanner
+ , expat, libdrm, xorg, wayland, wayland-protocols, openssl
+ , llvmPackages, libffi, libomxil-bellagio, libva-minimal
+ , libelf, libvdpau
+@@ -143,7 +143,7 @@ self = stdenv.mkDerivation {
+     intltool bison flex file
+     python3Packages.python python3Packages.Mako
+   ] ++ lib.optionals (elem "wayland" eglPlatforms) [
+-    wayland # For wayland-scanner during the build
++    wayland-scanner
+   ];
+ 
+   propagatedBuildInputs = with xorg; [
+diff --git a/pkgs/tools/wayland/wayland-utils/default.nix b/pkgs/tools/wayland/wayland-utils/default.nix
+index 5c07081099c6..16bce1723aa6 100644
+--- a/pkgs/tools/wayland/wayland-utils/default.nix
++++ b/pkgs/tools/wayland/wayland-utils/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl
+-, meson, pkg-config, ninja
++, meson, pkg-config, ninja, wayland-scanner
+ , wayland, wayland-protocols
+ }:
+ 
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1h38l850ww6hxjb1l8iwa33nkbz8q88bw6lh0aryjyp8b16crzk4";
+   };
+ 
+-  nativeBuildInputs = [ meson pkg-config ninja wayland ];
++  nativeBuildInputs = [ meson pkg-config ninja wayland-scanner ];
+   buildInputs = [ wayland wayland-protocols ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/tools/wayland/wev/default.nix b/pkgs/tools/wayland/wev/default.nix
+index 69288a1bc8ce..d04cee342b7e 100644
+--- a/pkgs/tools/wayland/wev/default.nix
++++ b/pkgs/tools/wayland/wev/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromSourcehut
+ , pkg-config
+ , scdoc
++, wayland-scanner
+ , wayland
+ , wayland-protocols
+ , libxkbcommon
+@@ -19,8 +20,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0l71v3fzgiiv6xkk365q1l08qvaymxd4kpaya6r2g8yzkr7i2hms";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config scdoc wayland ];
+-  buildInputs = [ wayland-protocols libxkbcommon ];
++  nativeBuildInputs = [ pkg-config scdoc wayland-scanner ];
++  buildInputs = [ wayland wayland-protocols libxkbcommon ];
+ 
+   installFlags = [ "PREFIX=$(out)" ];
+ 
+diff --git a/pkgs/tools/wayland/wlsunset/default.nix b/pkgs/tools/wayland/wlsunset/default.nix
+index 3572f63f57e5..7ced81616f63 100644
+--- a/pkgs/tools/wayland/wlsunset/default.nix
++++ b/pkgs/tools/wayland/wlsunset/default.nix
+@@ -1,5 +1,6 @@
+-{ lib, stdenv, fetchFromSourcehut, meson, pkg-config, ninja, wayland, scdoc
+-, wayland-protocols
++{ lib, stdenv, fetchFromSourcehut
++, meson, pkg-config, ninja, wayland-scanner, scdoc
++, wayland, wayland-protocols
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -13,7 +14,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0hhsddh3rs066rbsjksr8kcwg8lvglbvs67dq0r5wx5c1xcwb51w";
+   };
+ 
+-  nativeBuildInputs = [ meson pkg-config ninja wayland scdoc ];
++  nativeBuildInputs = [ meson pkg-config ninja wayland-scanner scdoc ];
+   buildInputs = [ wayland wayland-protocols ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/tools/wayland/wob/default.nix b/pkgs/tools/wayland/wob/default.nix
+index 3567ed6eea41..07fd6f433d73 100644
+--- a/pkgs/tools/wayland/wob/default.nix
++++ b/pkgs/tools/wayland/wob/default.nix
+@@ -5,9 +5,10 @@
+ , ninja
+ , pkg-config
+ , scdoc
+-, libseccomp
+-, wayland # wayland-scanner
++, wayland-scanner
++, wayland
+ , wayland-protocols
++, libseccomp
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -21,8 +22,8 @@ stdenv.mkDerivation rec {
+     sha256 = "13mx6nzab6msp57s9mv9ambz53a4zkafms9v97xv5zvd6xarnrya";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config scdoc wayland ];
+-  buildInputs = [ wayland-protocols ]
++  nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-scanner ];
++  buildInputs = [ wayland wayland-protocols ]
+     ++ lib.optional stdenv.isLinux libseccomp;
+ 
+   mesonFlags = lib.optional stdenv.isLinux "-Dseccomp=enabled";
+diff --git a/pkgs/tools/wayland/wshowkeys/default.nix b/pkgs/tools/wayland/wshowkeys/default.nix
+index 5f0025d6072b..3a0d00b8197b 100644
+--- a/pkgs/tools/wayland/wshowkeys/default.nix
++++ b/pkgs/tools/wayland/wshowkeys/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromSourcehut
+-, meson, pkg-config, wayland, ninja
+-, cairo, libinput, pango, wayland-protocols, libxkbcommon
++, meson, pkg-config, wayland-scanner, ninja
++, cairo, libinput, pango, wayland, wayland-protocols, libxkbcommon
+ }:
+ 
+ let
+@@ -17,8 +17,8 @@ in stdenv.mkDerivation rec {
+     sha256 = "10kafdja5cwbypspwhvaxjz3hvf51vqjzbgdasl977193cvxgmbs";
+   };
+ 
+-  nativeBuildInputs = [ meson pkg-config wayland ninja ];
+-  buildInputs = [ cairo libinput pango wayland-protocols libxkbcommon ];
++  nativeBuildInputs = [ meson pkg-config wayland-scanner ninja ];
++  buildInputs = [ cairo libinput pango wayland wayland-protocols libxkbcommon ];
+ 
+   meta = with lib; {
+     description = "Displays keys being pressed on a Wayland session";
