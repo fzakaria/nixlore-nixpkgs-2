@@ -1,8 +1,8 @@
 From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 16:23:18 +0000
-Message-ID: <129081.closed.1625329398@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jul 2021 16:23:25 +0000
+Message-ID: <129081.reopened.1625329405@nixpkgs.nixlore.dev>
 In-Reply-To: <129081@nixpkgs.nixlore.dev>
 References: <129081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
