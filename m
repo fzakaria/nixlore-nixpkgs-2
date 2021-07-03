@@ -1,25 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.asdf: 2.7.3 -> 2.8.1
-Date: Sat, 03 Jul 2021 12:59:45 +0000
-Message-ID: <128992.c873404617@nixpkgs.nixlore.dev>
-In-Reply-To: <128992@nixpkgs.nixlore.dev>
-References: <128992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dicom2nifti: 2.2.12 -> 2.3.0
+Date: Sat, 03 Jul 2021 12:59:56 +0000
+Message-ID: <129024.merged.1625317196@nixpkgs.nixlore.dev>
+In-Reply-To: <129024@nixpkgs.nixlore.dev>
+References: <129024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128992#issuecomment-873404617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129024
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128992` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python38Packages.sunpy
-- python39Packages.sunpy
-
-  2 packages built:
-
-- python38Packages.asdf
-- python39Packages.asdf
+Merged into master as 5ed598bd73c0eefa10301782fff8014fc8212da7.
