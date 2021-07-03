@@ -1,12 +1,12 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] nixos: nixos/doc/manual/configuration/subversion.xml to CommonMark
-Date: Sat, 03 Jul 2021 11:46:00 +0000
-Message-ID: <129121.patch.ee807a30cf09@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] nixos: nixos/doc/manual/configuration/kubernetes.xml to CommonMark
+Date: Sat, 03 Jul 2021 11:46:01 +0000
+Message-ID: <129121.patch.f8bdee005466@nixpkgs.nixlore.dev>
 In-Reply-To: <129121@nixpkgs.nixlore.dev>
 References: <129121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129121/commits/ee807a30cf093a0d16944350122cf5223c56629f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129121/commits/f8bdee0054668f1ac7b30679e5ce6f5b95f160ee
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,406 +14,387 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../manual/configuration/configuration.xml    |   2 +-
- .../configuration/subversion.chapter.md       | 102 +++++++++++++
- nixos/doc/manual/configuration/subversion.xml | 140 ------------------
- .../configuration/subversion.chapter.xml      | 122 +++++++++++++++
- 4 files changed, 225 insertions(+), 141 deletions(-)
- create mode 100644 nixos/doc/manual/configuration/subversion.chapter.md
- delete mode 100644 nixos/doc/manual/configuration/subversion.xml
- create mode 100644 nixos/doc/manual/from_md/configuration/subversion.chapter.xml
+ .../configuration/kubernetes.chapter.md       | 104 ++++++++++++++
+ nixos/doc/manual/configuration/kubernetes.xml | 112 ---------------
+ .../configuration/kubernetes.chapter.xml      | 130 ++++++++++++++++++
+ 4 files changed, 235 insertions(+), 113 deletions(-)
+ create mode 100644 nixos/doc/manual/configuration/kubernetes.chapter.md
+ delete mode 100644 nixos/doc/manual/configuration/kubernetes.xml
+ create mode 100644 nixos/doc/manual/from_md/configuration/kubernetes.chapter.xml
 
 diff --git a/nixos/doc/manual/configuration/configuration.xml b/nixos/doc/manual/configuration/configuration.xml
-index 56574680f9c3..a1d0d139aa5f 100644
+index a1d0d139aa5f..2461a5de73ad 100644
 --- a/nixos/doc/manual/configuration/configuration.xml
 +++ b/nixos/doc/manual/configuration/configuration.xml
-@@ -23,7 +23,7 @@
-  <xi:include href="../from_md/configuration/xfce.chapter.xml" />
-  <xi:include href="networking.xml" />
-  <xi:include href="../from_md/configuration/linux-kernel.chapter.xml" />
-- <xi:include href="subversion.xml" />
-+ <xi:include href="../from_md/configuration/subversion.chapter.xml" />
+@@ -26,6 +26,6 @@
+  <xi:include href="../from_md/configuration/subversion.chapter.xml" />
   <xi:include href="../generated/modules.xml" xpointer="xpointer(//section[@id='modules']/*)" />
   <xi:include href="profiles.xml" />
-  <xi:include href="kubernetes.xml" />
-diff --git a/nixos/doc/manual/configuration/subversion.chapter.md b/nixos/doc/manual/configuration/subversion.chapter.md
+- <xi:include href="kubernetes.xml" />
++ <xi:include href="../from_md/configuration/kubernetes.chapter.xml" />
+ <!-- Apache; libvirtd virtualisation -->
+ </part>
+diff --git a/nixos/doc/manual/configuration/kubernetes.chapter.md b/nixos/doc/manual/configuration/kubernetes.chapter.md
 new file mode 100644
-index 000000000000..72efdb09acbb
+index 000000000000..09a076a610b1
 --- /dev/null
-+++ b/nixos/doc/manual/configuration/subversion.chapter.md
-@@ -0,0 +1,102 @@
-+# Subversion {#module-services-subversion}
++++ b/nixos/doc/manual/configuration/kubernetes.chapter.md
+@@ -0,0 +1,104 @@
++# Kubernetes {#sec-kubernetes}
 +
-+[Subversion](https://subversion.apache.org/) is a centralized
-+version-control system. It can use a [variety of
-+protocols](http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.choosing)
-+for communication between client and server.
++The NixOS Kubernetes module is a collective term for a handful of
++individual submodules implementing the Kubernetes cluster components.
 +
-+## Subversion inside Apache HTTP {#module-services-subversion-apache-httpd}
-+
-+This section focuses on configuring a web-based server on top of the
-+Apache HTTP server, which uses
-+[WebDAV](http://www.webdav.org/)/[DeltaV](http://www.webdav.org/deltav/WWW10/deltav-intro.htm)
-+for communication.
-+
-+For more information on the general setup, please refer to the [the
-+appropriate section of the Subversion
-+book](http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.httpd).
-+
-+To configure, include in `/etc/nixos/configuration.nix` code to activate
-+Apache HTTP, setting [`services.httpd.adminAddr`](options.html#opt-services.httpd.adminAddr)
-+appropriately:
++There are generally two ways of enabling Kubernetes on NixOS. One way is
++to enable and configure cluster components appropriately by hand:
 +
 +```nix
-+services.httpd.enable = true;
-+services.httpd.adminAddr = ...;
-+networking.firewall.allowedTCPPorts = [ 80 443 ];
++services.kubernetes = {
++  apiserver.enable = true;
++  controllerManager.enable = true;
++  scheduler.enable = true;
++  addonManager.enable = true;
++  proxy.enable = true;
++  flannel.enable = true;
++};
 +```
 +
-+For a simple Subversion server with basic authentication, configure the
-+Subversion module for Apache as follows, setting `hostName` and
-+`documentRoot` appropriately, and `SVNParentPath` to the parent
-+directory of the repositories, `AuthzSVNAccessFile` to the location of
-+the `.authz` file describing access permission, and `AuthUserFile` to
-+the password file.
++Another way is to assign cluster roles (\"master\" and/or \"node\") to
++the host. This enables apiserver, controllerManager, scheduler,
++addonManager, kube-proxy and etcd:
 +
 +```nix
-+services.httpd.extraModules = [
-+    # note that order is *super* important here
-+    { name = "dav_svn"; path = "${pkgs.apacheHttpdPackages.subversion}/modules/mod_dav_svn.so"; }
-+    { name = "authz_svn"; path = "${pkgs.apacheHttpdPackages.subversion}/modules/mod_authz_svn.so"; }
-+  ];
-+  services.httpd.virtualHosts = {
-+    "svn" = {
-+       hostName = HOSTNAME;
-+       documentRoot = DOCUMENTROOT;
-+       locations."/svn".extraConfig = ''
-+           DAV svn
-+           SVNParentPath REPO_PARENT
-+           AuthzSVNAccessFile ACCESS_FILE
-+           AuthName "SVN Repositories"
-+           AuthType Basic
-+           AuthUserFile PASSWORD_FILE
-+           Require valid-user
-+      '';
-+    }
++services.kubernetes.roles = [ "master" ];
 +```
 +
-+The key `"svn"` is just a symbolic name identifying the virtual host.
-+The `"/svn"` in `locations."/svn".extraConfig` is the path underneath
-+which the repositories will be served.
-+
-+[This page](https://wiki.archlinux.org/index.php/Subversion) explains
-+how to set up the Subversion configuration itself. This boils down to
-+the following:
-+
-+Underneath `REPO_PARENT` repositories can be set up as follows:
-+
-+```ShellSession
-+$ svn create REPO_NAME
-+```
-+
-+Repository files need to be accessible by `wwwrun`:
-+
-+```ShellSession
-+$ chown -R wwwrun:wwwrun REPO_PARENT
-+```
-+
-+The password file `PASSWORD_FILE` can be created as follows:
-+
-+```ShellSession
-+$ htpasswd -cs PASSWORD_FILE USER_NAME
-+```
-+
-+Additional users can be set up similarly, omitting the `c` flag:
-+
-+```ShellSession
-+$ htpasswd -s PASSWORD_FILE USER_NAME
-+```
-+
-+The file describing access permissions `ACCESS_FILE` will look something
-+like the following:
++While this will enable the kubelet and kube-proxy only:
 +
 +```nix
-+[/]
-+* = r
-+
-+[REPO_NAME:/]
-+USER_NAME = rw
++services.kubernetes.roles = [ "node" ];
 +```
 +
-+The Subversion repositories will be accessible as
-+`http://HOSTNAME/svn/REPO_NAME`.
-diff --git a/nixos/doc/manual/configuration/subversion.xml b/nixos/doc/manual/configuration/subversion.xml
++Assigning both the master and node roles is usable if you want a single
++node Kubernetes cluster for dev or testing purposes:
++
++```nix
++services.kubernetes.roles = [ "master" "node" ];
++```
++
++Note: Assigning either role will also default both
++[`services.kubernetes.flannel.enable`](options.html#opt-services.kubernetes.flannel.enable)
++and [`services.kubernetes.easyCerts`](options.html#opt-services.kubernetes.easyCerts)
++to true. This sets up flannel as CNI and activates automatic PKI bootstrapping.
++
++As of kubernetes 1.10.X it has been deprecated to open non-tls-enabled
++ports on kubernetes components. Thus, from NixOS 19.03 all plain HTTP
++ports have been disabled by default. While opening insecure ports is
++still possible, it is recommended not to bind these to other interfaces
++than loopback. To re-enable the insecure port on the apiserver, see options:
++[`services.kubernetes.apiserver.insecurePort`](options.html#opt-services.kubernetes.apiserver.insecurePort) and
++[`services.kubernetes.apiserver.insecureBindAddress`](options.html#opt-services.kubernetes.apiserver.insecureBindAddress)
++
++::: {.note}
++As of NixOS 19.03, it is mandatory to configure:
++[`services.kubernetes.masterAddress`](options.html#opt-services.kubernetes.masterAddress).
++The masterAddress must be resolveable and routeable by all cluster nodes.
++In single node clusters, this can be set to `localhost`.
++:::
++
++Role-based access control (RBAC) authorization mode is enabled by
++default. This means that anonymous requests to the apiserver secure port
++will expectedly cause a permission denied error. All cluster components
++must therefore be configured with x509 certificates for two-way tls
++communication. The x509 certificate subject section determines the roles
++and permissions granted by the apiserver to perform clusterwide or
++namespaced operations. See also: [ Using RBAC
++Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/).
++
++The NixOS kubernetes module provides an option for automatic certificate
++bootstrapping and configuration,
++[`services.kubernetes.easyCerts`](options.html#opt-services.kubernetes.easyCerts).
++The PKI bootstrapping process involves setting up a certificate authority (CA)
++daemon (cfssl) on the kubernetes master node. cfssl generates a CA-cert
++for the cluster, and uses the CA-cert for signing subordinate certs issued
++to each of the cluster components. Subsequently, the certmgr daemon monitors
++active certificates and renews them when needed. For single node Kubernetes
++clusters, setting [`services.kubernetes.easyCerts`](options.html#opt-services.kubernetes.easyCerts)
++= true is sufficient and no further action is required. For joining extra node
++machines to an existing cluster on the other hand, establishing initial
++trust is mandatory.
++
++To add new nodes to the cluster: On any (non-master) cluster node where
++[`services.kubernetes.easyCerts`](options.html#opt-services.kubernetes.easyCerts)
++is enabled, the helper script `nixos-kubernetes-node-join` is available on PATH.
++Given a token on stdin, it will copy the token to the kubernetes secrets directory
++and restart the certmgr service. As requested certificates are issued, the
++script will restart kubernetes cluster components as needed for them to
++pick up new keypairs.
++
++::: {.note}
++Multi-master (HA) clusters are not supported by the easyCerts module.
++:::
++
++In order to interact with an RBAC-enabled cluster as an administrator,
++one needs to have cluster-admin privileges. By default, when easyCerts
++is enabled, a cluster-admin kubeconfig file is generated and linked into
++`/etc/kubernetes/cluster-admin.kubeconfig` as determined by
++[`services.kubernetes.pki.etcClusterAdminKubeconfig`](options.html#opt-services.kubernetes.pki.etcClusterAdminKubeconfig).
++`export KUBECONFIG=/etc/kubernetes/cluster-admin.kubeconfig` will make
++kubectl use this kubeconfig to access and authenticate the cluster. The
++cluster-admin kubeconfig references an auto-generated keypair owned by
++root. Thus, only root on the kubernetes master may obtain cluster-admin
++rights by means of this file.
+diff --git a/nixos/doc/manual/configuration/kubernetes.xml b/nixos/doc/manual/configuration/kubernetes.xml
 deleted file mode 100644
-index 940d63cc4e6d..000000000000
---- a/nixos/doc/manual/configuration/subversion.xml
+index 54a100e44795..000000000000
+--- a/nixos/doc/manual/configuration/kubernetes.xml
 +++ /dev/null
-@@ -1,140 +0,0 @@
+@@ -1,112 +0,0 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="module-services-subversion">
--  <title>Subversion</title>
--
+-         xml:id="sec-kubernetes">
+- <title>Kubernetes</title>
 - <para>
--  <link xlink:href="https://subversion.apache.org/">Subversion</link>
--  is a centralized version-control system.  It can use a <link
--  xlink:href="http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.choosing">variety
--  of protocols</link> for communication between client and server.
+-  The NixOS Kubernetes module is a collective term for a handful of individual
+-  submodules implementing the Kubernetes cluster components.
 - </para>
-- <section xml:id="module-services-subversion-apache-httpd">
--  <title>Subversion inside Apache HTTP</title>
--
--   <para>
--   This section focuses on configuring a web-based server on top of
--   the Apache HTTP server, which uses
--   <link xlink:href="http://www.webdav.org/">WebDAV</link>/<link
--   xlink:href="http://www.webdav.org/deltav/WWW10/deltav-intro.htm">DeltaV</link>
--   for communication.
--   </para>
--
--   <para>For more information on the general setup, please refer to
--   the <link
--   xlink:href="http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.httpd">the
--   appropriate section of the Subversion book</link>.
--   </para>
--
--   <para>To configure, include in
--   <literal>/etc/nixos/configuration.nix</literal> code to activate
--   Apache HTTP, setting <xref linkend="opt-services.httpd.adminAddr" />
--   appropriately:
--   </para>
--
--    <para>
+- <para>
+-  There are generally two ways of enabling Kubernetes on NixOS. One way is to
+-  enable and configure cluster components appropriately by hand:
 -<programlisting>
--  services.httpd.enable = true;
--  services.httpd.adminAddr = ...;
--  networking.firewall.allowedTCPPorts = [ 80 443 ];
+-services.kubernetes = {
+-  apiserver.enable = true;
+-  controllerManager.enable = true;
+-  scheduler.enable = true;
+-  addonManager.enable = true;
+-  proxy.enable = true;
+-  flannel.enable = true;
+-};
 -</programlisting>
--    </para>
--
--    <para>For a simple Subversion server with basic authentication,
--    configure the Subversion module for Apache as follows, setting
--    <literal>hostName</literal> and <literal>documentRoot</literal>
--    appropriately, and <literal>SVNParentPath</literal> to the parent
--    directory of the repositories,
--    <literal>AuthzSVNAccessFile</literal> to the location of the
--    <code>.authz</code> file describing access permission, and
--    <literal>AuthUserFile</literal> to the password file.
--    </para>
--    <para>
+-  Another way is to assign cluster roles ("master" and/or "node") to the host.
+-  This enables apiserver, controllerManager, scheduler, addonManager,
+-  kube-proxy and etcd:
 -<programlisting>
--services.httpd.extraModules = [
--    # note that order is *super* important here
--    { name = "dav_svn"; path = "${pkgs.apacheHttpdPackages.subversion}/modules/mod_dav_svn.so"; }
--    { name = "authz_svn"; path = "${pkgs.apacheHttpdPackages.subversion}/modules/mod_authz_svn.so"; }
--  ];
--  services.httpd.virtualHosts = {
--    "svn" = {
--       hostName = HOSTNAME;
--       documentRoot = DOCUMENTROOT;
--       locations."/svn".extraConfig = ''
--           DAV svn
--           SVNParentPath REPO_PARENT
--           AuthzSVNAccessFile ACCESS_FILE
--           AuthName "SVN Repositories"
--           AuthType Basic
--           AuthUserFile PASSWORD_FILE
--           Require valid-user
--      '';
--    }
+-<xref linkend="opt-services.kubernetes.roles"/> = [ "master" ];
 -</programlisting>
--    </para>
--
--    <para>
--    The key <code>"svn"</code> is just a symbolic name identifying the
--    virtual host.  The <code>"/svn"</code> in
--    <code>locations."/svn".extraConfig</code> is the path underneath
--    which the repositories will be served.
--    </para>
--
--    <para><link
--              xlink:href="https://wiki.archlinux.org/index.php/Subversion">This
--    page</link> explains how to set up the Subversion configuration
--    itself.  This boils down to the following:
--    </para>
--    <para>
--      Underneath <literal>REPO_PARENT</literal> repositories can be set up
--      as follows:
--    </para>
--    <para>
--<screen>
--<prompt>$ </prompt> svn create REPO_NAME
--</screen>
--    </para>
--    <para>Repository files need to be accessible by
--    <literal>wwwrun</literal>:
--    </para>
--    <para>
--<screen>
--<prompt>$ </prompt> chown -R wwwrun:wwwrun REPO_PARENT
--</screen>
--    </para>
--    <para>
--      The password file <literal>PASSWORD_FILE</literal> can be created as follows:
--    </para>
--    <para>
--<screen>
--<prompt>$ </prompt> htpasswd -cs PASSWORD_FILE USER_NAME
--</screen>
--    </para>
--    <para>
--    Additional users can be set up similarly, omitting the
--    <code>c</code> flag:
--    </para>
--    <para>
--<screen>
--<prompt>$ </prompt> htpasswd -s PASSWORD_FILE USER_NAME
--</screen>
--    </para>
--    <para>
--      The file describing access permissions
--      <literal>ACCESS_FILE</literal> will look something like
--      the following:
--    </para>
--    <para>
+-  While this will enable the kubelet and kube-proxy only:
 -<programlisting>
--[/]
--* = r
--
--[REPO_NAME:/]
--USER_NAME = rw
+-<xref linkend="opt-services.kubernetes.roles"/> = [ "node" ];
 -</programlisting>
--    </para>
--    <para>The Subversion repositories will be accessible as <code>http://HOSTNAME/svn/REPO_NAME</code>.</para>
-- </section>
+-  Assigning both the master and node roles is usable if you want a single node
+-  Kubernetes cluster for dev or testing purposes:
+-<programlisting>
+-<xref linkend="opt-services.kubernetes.roles"/> = [ "master" "node" ];
+-</programlisting>
+-  Note: Assigning either role will also default both
+-  <xref linkend="opt-services.kubernetes.flannel.enable"/> and
+-  <xref linkend="opt-services.kubernetes.easyCerts"/> to true. This sets up
+-  flannel as CNI and activates automatic PKI bootstrapping.
+- </para>
+- <para>
+-  As of kubernetes 1.10.X it has been deprecated to open non-tls-enabled ports
+-  on kubernetes components. Thus, from NixOS 19.03 all plain HTTP ports have
+-  been disabled by default. While opening insecure ports is still possible, it
+-  is recommended not to bind these to other interfaces than loopback. To
+-  re-enable the insecure port on the apiserver, see options:
+-  <xref linkend="opt-services.kubernetes.apiserver.insecurePort"/> and
+-  <xref linkend="opt-services.kubernetes.apiserver.insecureBindAddress"/>
+- </para>
+- <note>
+-  <para>
+-   As of NixOS 19.03, it is mandatory to configure:
+-   <xref linkend="opt-services.kubernetes.masterAddress"/>. The masterAddress
+-   must be resolveable and routeable by all cluster nodes. In single node
+-   clusters, this can be set to <literal>localhost</literal>.
+-  </para>
+- </note>
+- <para>
+-  Role-based access control (RBAC) authorization mode is enabled by default.
+-  This means that anonymous requests to the apiserver secure port will
+-  expectedly cause a permission denied error. All cluster components must
+-  therefore be configured with x509 certificates for two-way tls communication.
+-  The x509 certificate subject section determines the roles and permissions
+-  granted by the apiserver to perform clusterwide or namespaced operations. See
+-  also:
+-  <link
+-     xlink:href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/">
+-  Using RBAC Authorization</link>.
+- </para>
+- <para>
+-  The NixOS kubernetes module provides an option for automatic certificate
+-  bootstrapping and configuration,
+-  <xref linkend="opt-services.kubernetes.easyCerts"/>. The PKI bootstrapping
+-  process involves setting up a certificate authority (CA) daemon (cfssl) on
+-  the kubernetes master node. cfssl generates a CA-cert for the cluster, and
+-  uses the CA-cert for signing subordinate certs issued to each of the cluster
+-  components. Subsequently, the certmgr daemon monitors active certificates and
+-  renews them when needed. For single node Kubernetes clusters, setting
+-  <xref linkend="opt-services.kubernetes.easyCerts"/> = true is sufficient and
+-  no further action is required. For joining extra node machines to an existing
+-  cluster on the other hand, establishing initial trust is mandatory.
+- </para>
+- <para>
+-  To add new nodes to the cluster: On any (non-master) cluster node where
+-  <xref linkend="opt-services.kubernetes.easyCerts"/> is enabled, the helper
+-  script <literal>nixos-kubernetes-node-join</literal> is available on PATH.
+-  Given a token on stdin, it will copy the token to the kubernetes secrets
+-  directory and restart the certmgr service. As requested certificates are
+-  issued, the script will restart kubernetes cluster components as needed for
+-  them to pick up new keypairs.
+- </para>
+- <note>
+-  <para>
+-   Multi-master (HA) clusters are not supported by the easyCerts module.
+-  </para>
+- </note>
+- <para>
+-  In order to interact with an RBAC-enabled cluster as an administrator, one
+-  needs to have cluster-admin privileges. By default, when easyCerts is
+-  enabled, a cluster-admin kubeconfig file is generated and linked into
+-  <literal>/etc/kubernetes/cluster-admin.kubeconfig</literal> as determined by
+-  <xref linkend="opt-services.kubernetes.pki.etcClusterAdminKubeconfig"/>.
+-  <literal>export KUBECONFIG=/etc/kubernetes/cluster-admin.kubeconfig</literal>
+-  will make kubectl use this kubeconfig to access and authenticate the cluster.
+-  The cluster-admin kubeconfig references an auto-generated keypair owned by
+-  root. Thus, only root on the kubernetes master may obtain cluster-admin
+-  rights by means of this file.
+- </para>
 -</chapter>
-diff --git a/nixos/doc/manual/from_md/configuration/subversion.chapter.xml b/nixos/doc/manual/from_md/configuration/subversion.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/kubernetes.chapter.xml b/nixos/doc/manual/from_md/configuration/kubernetes.chapter.xml
 new file mode 100644
-index 000000000000..3bea116d498c
+index 000000000000..2707101ccf8c
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/configuration/subversion.chapter.xml
-@@ -0,0 +1,122 @@
-+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-subversion">
-+  <title>Subversion</title>
++++ b/nixos/doc/manual/from_md/configuration/kubernetes.chapter.xml
+@@ -0,0 +1,130 @@
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-kubernetes">
++  <title>Kubernetes</title>
 +  <para>
-+    <link xlink:href="https://subversion.apache.org/">Subversion</link>
-+    is a centralized version-control system. It can use a
-+    <link xlink:href="http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.choosing">variety
-+    of protocols</link> for communication between client and server.
++    The NixOS Kubernetes module is a collective term for a handful of
++    individual submodules implementing the Kubernetes cluster
++    components.
 +  </para>
-+  <section xml:id="module-services-subversion-apache-httpd">
-+    <title>Subversion inside Apache HTTP</title>
-+    <para>
-+      This section focuses on configuring a web-based server on top of
-+      the Apache HTTP server, which uses
-+      <link xlink:href="http://www.webdav.org/">WebDAV</link>/<link xlink:href="http://www.webdav.org/deltav/WWW10/deltav-intro.htm">DeltaV</link>
-+      for communication.
-+    </para>
-+    <para>
-+      For more information on the general setup, please refer to the
-+      <link xlink:href="http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.httpd">the
-+      appropriate section of the Subversion book</link>.
-+    </para>
-+    <para>
-+      To configure, include in
-+      <literal>/etc/nixos/configuration.nix</literal> code to activate
-+      Apache HTTP, setting
-+      <link xlink:href="options.html#opt-services.httpd.adminAddr"><literal>services.httpd.adminAddr</literal></link>
-+      appropriately:
-+    </para>
-+    <programlisting language="bash">
-+services.httpd.enable = true;
-+services.httpd.adminAddr = ...;
-+networking.firewall.allowedTCPPorts = [ 80 443 ];
++  <para>
++    There are generally two ways of enabling Kubernetes on NixOS. One
++    way is to enable and configure cluster components appropriately by
++    hand:
++  </para>
++  <programlisting language="bash">
++services.kubernetes = {
++  apiserver.enable = true;
++  controllerManager.enable = true;
++  scheduler.enable = true;
++  addonManager.enable = true;
++  proxy.enable = true;
++  flannel.enable = true;
++};
 +</programlisting>
-+    <para>
-+      For a simple Subversion server with basic authentication,
-+      configure the Subversion module for Apache as follows, setting
-+      <literal>hostName</literal> and <literal>documentRoot</literal>
-+      appropriately, and <literal>SVNParentPath</literal> to the parent
-+      directory of the repositories,
-+      <literal>AuthzSVNAccessFile</literal> to the location of the
-+      <literal>.authz</literal> file describing access permission, and
-+      <literal>AuthUserFile</literal> to the password file.
-+    </para>
-+    <programlisting language="bash">
-+services.httpd.extraModules = [
-+    # note that order is *super* important here
-+    { name = &quot;dav_svn&quot;; path = &quot;${pkgs.apacheHttpdPackages.subversion}/modules/mod_dav_svn.so&quot;; }
-+    { name = &quot;authz_svn&quot;; path = &quot;${pkgs.apacheHttpdPackages.subversion}/modules/mod_authz_svn.so&quot;; }
-+  ];
-+  services.httpd.virtualHosts = {
-+    &quot;svn&quot; = {
-+       hostName = HOSTNAME;
-+       documentRoot = DOCUMENTROOT;
-+       locations.&quot;/svn&quot;.extraConfig = ''
-+           DAV svn
-+           SVNParentPath REPO_PARENT
-+           AuthzSVNAccessFile ACCESS_FILE
-+           AuthName &quot;SVN Repositories&quot;
-+           AuthType Basic
-+           AuthUserFile PASSWORD_FILE
-+           Require valid-user
-+      '';
-+    }
++  <para>
++    Another way is to assign cluster roles (&quot;master&quot; and/or
++    &quot;node&quot;) to the host. This enables apiserver,
++    controllerManager, scheduler, addonManager, kube-proxy and etcd:
++  </para>
++  <programlisting language="bash">
++services.kubernetes.roles = [ &quot;master&quot; ];
 +</programlisting>
-+    <para>
-+      The key <literal>&quot;svn&quot;</literal> is just a symbolic name
-+      identifying the virtual host. The
-+      <literal>&quot;/svn&quot;</literal> in
-+      <literal>locations.&quot;/svn&quot;.extraConfig</literal> is the
-+      path underneath which the repositories will be served.
-+    </para>
-+    <para>
-+      <link xlink:href="https://wiki.archlinux.org/index.php/Subversion">This
-+      page</link> explains how to set up the Subversion configuration
-+      itself. This boils down to the following:
-+    </para>
-+    <para>
-+      Underneath <literal>REPO_PARENT</literal> repositories can be set
-+      up as follows:
-+    </para>
-+    <programlisting>
-+$ svn create REPO_NAME
++  <para>
++    While this will enable the kubelet and kube-proxy only:
++  </para>
++  <programlisting language="bash">
++services.kubernetes.roles = [ &quot;node&quot; ];
 +</programlisting>
-+    <para>
-+      Repository files need to be accessible by
-+      <literal>wwwrun</literal>:
-+    </para>
-+    <programlisting>
-+$ chown -R wwwrun:wwwrun REPO_PARENT
++  <para>
++    Assigning both the master and node roles is usable if you want a
++    single node Kubernetes cluster for dev or testing purposes:
++  </para>
++  <programlisting language="bash">
++services.kubernetes.roles = [ &quot;master&quot; &quot;node&quot; ];
 +</programlisting>
++  <para>
++    Note: Assigning either role will also default both
++    <link xlink:href="options.html#opt-services.kubernetes.flannel.enable"><literal>services.kubernetes.flannel.enable</literal></link>
++    and
++    <link xlink:href="options.html#opt-services.kubernetes.easyCerts"><literal>services.kubernetes.easyCerts</literal></link>
++    to true. This sets up flannel as CNI and activates automatic PKI
++    bootstrapping.
++  </para>
++  <para>
++    As of kubernetes 1.10.X it has been deprecated to open
++    non-tls-enabled ports on kubernetes components. Thus, from NixOS
++    19.03 all plain HTTP ports have been disabled by default. While
++    opening insecure ports is still possible, it is recommended not to
++    bind these to other interfaces than loopback. To re-enable the
++    insecure port on the apiserver, see options:
++    <link xlink:href="options.html#opt-services.kubernetes.apiserver.insecurePort"><literal>services.kubernetes.apiserver.insecurePort</literal></link>
++    and
++    <link xlink:href="options.html#opt-services.kubernetes.apiserver.insecureBindAddress"><literal>services.kubernetes.apiserver.insecureBindAddress</literal></link>
++  </para>
++  <note>
 +    <para>
-+      The password file <literal>PASSWORD_FILE</literal> can be created
-+      as follows:
++      As of NixOS 19.03, it is mandatory to configure:
++      <link xlink:href="options.html#opt-services.kubernetes.masterAddress"><literal>services.kubernetes.masterAddress</literal></link>.
++      The masterAddress must be resolveable and routeable by all cluster
++      nodes. In single node clusters, this can be set to
++      <literal>localhost</literal>.
 +    </para>
-+    <programlisting>
-+$ htpasswd -cs PASSWORD_FILE USER_NAME
-+</programlisting>
++  </note>
++  <para>
++    Role-based access control (RBAC) authorization mode is enabled by
++    default. This means that anonymous requests to the apiserver secure
++    port will expectedly cause a permission denied error. All cluster
++    components must therefore be configured with x509 certificates for
++    two-way tls communication. The x509 certificate subject section
++    determines the roles and permissions granted by the apiserver to
++    perform clusterwide or namespaced operations. See also:
++    <link xlink:href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/">
++    Using RBAC Authorization</link>.
++  </para>
++  <para>
++    The NixOS kubernetes module provides an option for automatic
++    certificate bootstrapping and configuration,
++    <link xlink:href="options.html#opt-services.kubernetes.easyCerts"><literal>services.kubernetes.easyCerts</literal></link>.
++    The PKI bootstrapping process involves setting up a certificate
++    authority (CA) daemon (cfssl) on the kubernetes master node. cfssl
++    generates a CA-cert for the cluster, and uses the CA-cert for
++    signing subordinate certs issued to each of the cluster components.
++    Subsequently, the certmgr daemon monitors active certificates and
++    renews them when needed. For single node Kubernetes clusters,
++    setting
++    <link xlink:href="options.html#opt-services.kubernetes.easyCerts"><literal>services.kubernetes.easyCerts</literal></link>
++    = true is sufficient and no further action is required. For joining
++    extra node machines to an existing cluster on the other hand,
++    establishing initial trust is mandatory.
++  </para>
++  <para>
++    To add new nodes to the cluster: On any (non-master) cluster node
++    where
++    <link xlink:href="options.html#opt-services.kubernetes.easyCerts"><literal>services.kubernetes.easyCerts</literal></link>
++    is enabled, the helper script
++    <literal>nixos-kubernetes-node-join</literal> is available on PATH.
++    Given a token on stdin, it will copy the token to the kubernetes
++    secrets directory and restart the certmgr service. As requested
++    certificates are issued, the script will restart kubernetes cluster
++    components as needed for them to pick up new keypairs.
++  </para>
++  <note>
 +    <para>
-+      Additional users can be set up similarly, omitting the
-+      <literal>c</literal> flag:
++      Multi-master (HA) clusters are not supported by the easyCerts
++      module.
 +    </para>
-+    <programlisting>
-+$ htpasswd -s PASSWORD_FILE USER_NAME
-+</programlisting>
-+    <para>
-+      The file describing access permissions
-+      <literal>ACCESS_FILE</literal> will look something like the
-+      following:
-+    </para>
-+    <programlisting language="bash">
-+[/]
-+* = r
-+
-+[REPO_NAME:/]
-+USER_NAME = rw
-+</programlisting>
-+    <para>
-+      The Subversion repositories will be accessible as
-+      <literal>http://HOSTNAME/svn/REPO_NAME</literal>.
-+    </para>
-+  </section>
++  </note>
++  <para>
++    In order to interact with an RBAC-enabled cluster as an
++    administrator, one needs to have cluster-admin privileges. By
++    default, when easyCerts is enabled, a cluster-admin kubeconfig file
++    is generated and linked into
++    <literal>/etc/kubernetes/cluster-admin.kubeconfig</literal> as
++    determined by
++    <link xlink:href="options.html#opt-services.kubernetes.pki.etcClusterAdminKubeconfig"><literal>services.kubernetes.pki.etcClusterAdminKubeconfig</literal></link>.
++    <literal>export KUBECONFIG=/etc/kubernetes/cluster-admin.kubeconfig</literal>
++    will make kubectl use this kubeconfig to access and authenticate the
++    cluster. The cluster-admin kubeconfig references an auto-generated
++    keypair owned by root. Thus, only root on the kubernetes master may
++    obtain cluster-admin rights by means of this file.
++  </para>
 +</chapter>
