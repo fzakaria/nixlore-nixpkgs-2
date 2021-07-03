@@ -1,24 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fastparquet: 0.5.0 -> 0.6.3
-Date: Sat, 03 Jul 2021 20:55:14 +0000
-Message-ID: <129140.c873468938@nixpkgs.nixlore.dev>
-In-Reply-To: <129140@nixpkgs.nixlore.dev>
-References: <129140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beam-book: init at 0.0.14.fix
+Date: Sat, 03 Jul 2021 21:06:07 +0000
+Message-ID: <129176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129140#issuecomment-873468938
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129176
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cramjam` on macos 10.15 fails with:
+###### Motivation for this change
+Being able to build other language's documentation declaratively/functionally, like Nix's, might be nice.
 
-```
- = note: ld: library not found for -liconv
-          clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-```
+###### Things done
 
-Providing it with `libiconv` in the `buildInputs` solves it.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-(`fastparquet` itself though can't be tested because of broken `smbprotocol`)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129176
+base-commit: 8df07404e3936c369dae424cc01e97779e3899d0
