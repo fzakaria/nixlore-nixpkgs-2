@@ -1,62 +1,36 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "brechtcs" <brechtcs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: rename extensionUuid to uuid
-Date: Sat, 03 Jul 2021 20:10:11 +0000
-Message-ID: <129173.patch.b47bfefb2123@nixpkgs.nixlore.dev>
-In-Reply-To: <129173@nixpkgs.nixlore.dev>
-References: <129173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] twurl: init at 0.9.6
+Date: Sat, 03 Jul 2021 20:28:18 +0000
+Message-ID: <129174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129173/commits/b47bfefb2123fd5f32fb945b1fcf225f6a2baa09
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129174
+X-GitHub-Login: brechtcs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/buildGnomeExtension.nix | 2 +-
- pkgs/desktops/gnome/extensions/default.nix             | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-index 3be7f5c8789a..79c7a1c15604 100644
---- a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-+++ b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-@@ -50,7 +50,7 @@ let
-     passthru = {
-       extensionPortalSlug = pname;
-       # Store the extension's UUID, because we might need it at some places
--      extensionUuid = uuid;
-+      inherit uuid;
-     };
-   };
- in
-diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-index 0e1167561ebe..fa294580e98c 100644
---- a/pkgs/desktops/gnome/extensions/default.nix
-+++ b/pkgs/desktops/gnome/extensions/default.nix
-@@ -32,7 +32,7 @@ let
-   # Map the list of extensions to an attrset based on the UUID as key
-   mapUuidNames = extensions:
-     lib.trivial.pipe extensions [
--      (map (extension: lib.nameValuePair extension.extensionUuid extension))
-+      (map (extension: lib.nameValuePair extension.uuid extension))
-       builtins.listToAttrs
-     ];
- 
-@@ -42,13 +42,13 @@ let
-     # Filter out all extensions that map to null
-     (lib.filter (extension:
-       !(
--        (builtins.hasAttr extension.extensionUuid extensionRenames)
--        && ((builtins.getAttr extension.extensionUuid extensionRenames) == null)
-+        (builtins.hasAttr extension.uuid extensionRenames)
-+        && ((builtins.getAttr extension.uuid extensionRenames) == null)
-       )
-     ))
-     # Map all extensions to their pname, with potential overwrites
-     (map (extension:
--      lib.nameValuePair (extensionRenames.${extension.extensionUuid} or extension.extensionPortalSlug) extension
-+      lib.nameValuePair (extensionRenames.${extension.uuid} or extension.extensionPortalSlug) extension
-     ))
-     builtins.listToAttrs
-   ];
+Twurl gives more low-level access to the Twitter API (and is more up-to-date with the latest features) than the `t` tool that's already available in nixpkgs right now.
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions: Ubuntu on WSL
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129174
+base-commit: 00c86ad14639887ec495b92ada9cd93a75317686
