@@ -1,36 +1,92 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lammps-cython: remove
-Date: Sat, 03 Jul 2021 06:46:07 +0000
-Message-ID: <129085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.lammps-cython: remove
+Date: Sat, 03 Jul 2021 06:46:08 +0000
+Message-ID: <129085.patch.887d449c2d50@nixpkgs.nixlore.dev>
+In-Reply-To: <129085@nixpkgs.nixlore.dev>
+References: <129085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129085/commits/887d449c2d502ad2216030fe961556239372bf9f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Project has not been touched in the last two years and is broken.
-The bindings are now incompatible with the library it wraps.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129085
-base-commit: fa1d0259f47732c45438893d46c70964b592572e
+ .../python-modules/lammps-cython/default.nix  | 53 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 2 files changed, 55 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/lammps-cython/default.nix
+
+diff --git a/pkgs/development/python-modules/lammps-cython/default.nix b/pkgs/development/python-modules/lammps-cython/default.nix
+deleted file mode 100644
+index cf6bdc38ffaa..000000000000
+--- a/pkgs/development/python-modules/lammps-cython/default.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{ lib
+-, fetchurl
+-, buildPythonPackage
+-, lammps-mpi
+-, mpi
+-, mpi4py
+-, numpy
+-, cython
+-, pymatgen
+-, ase
+-, pytestrunner
+-, isPy3k
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "lammps-cython";
+-  version = "0.5.7";
+-  disabled = (!isPy3k);
+-
+-  src = fetchurl {
+-     url = "https://gitlab.com/costrouc/${pname}/-/archive/v${version}/${pname}-v${version}.tar.gz";
+-     sha256 = "1wj9scmjdl00af13b5ihfccrjpikrdgkzd88ialam1nkxvxi42bl";
+-  };
+-
+-  buildInputs = [ cython pytestrunner ];
+-  propagatedBuildInputs = [ mpi4py pymatgen ase numpy ];
+-
+-  preBuild = ''
+-    echo "Creating lammps.cfg file..."
+-    cat << EOF > lammps.cfg
+-    [lammps]
+-    lammps_include_dir = ${lammps-mpi}/include
+-    lammps_library_dir = ${lammps-mpi}/lib
+-    lammps_library = lammps_mpi
+-
+-    [mpi]
+-    mpi_include_dir = ${mpi}/include
+-    mpi_library_dir = ${mpi}/lib
+-    mpi_library     = mpi
+-    EOF
+-  '';
+-
+-  pythonImportsCheck = [ "lammps" ];
+-
+-  meta = {
+-    description = "Pythonic Wrapper to LAMMPS using cython";
+-    homepage = "https://gitlab.com/costrouc/lammps-cython";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ costrouc ];
+-    # fails import check
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5eac97ab1891..1e9c08bbfad6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3914,8 +3914,6 @@ in {
+ 
+   labmath = callPackage ../development/python-modules/labmath { };
+ 
+-  lammps-cython = callPackage ../development/python-modules/lammps-cython { };
+-
+   langcodes = callPackage ../development/python-modules/langcodes { };
+ 
+   langdetect = callPackage ../development/python-modules/langdetect { };
