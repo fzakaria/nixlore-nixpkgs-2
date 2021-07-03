@@ -1,16 +1,16 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerTools.pullImage: force disable skopeo's progress bar
-Date: Sat, 03 Jul 2021 01:41:55 +0000
-Message-ID: <129058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerTools.pullImage: force disable skopeo's progress bar
+Date: Sat, 03 Jul 2021 01:41:56 +0000
+Message-ID: <129058.patch.48c23a086b0e@nixpkgs.nixlore.dev>
+In-Reply-To: <129058@nixpkgs.nixlore.dev>
+References: <129058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129058/commits/48c23a086b0effcfc3d38bed65fd8e1bd076a5a3
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 skopeo will disable the progress bar if it detects that stdout isn't a
 TTY - in order to make it think that stdout _isn't_ a TTY and therefore
@@ -35,23 +35,21 @@ Copying blob sha256:[snip]
 Copying config sha256:[snip]
 Writing manifest to image destination
 Storing signatures
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129058
-base-commit: 5a4b7d989f0d53d9cd9df094ba5980b35338f28c
+ pkgs/build-support/docker/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 9369e7d3158f..ffe5d69ec90d 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -117,7 +117,8 @@ rec {
+         --tmpdir=$TMPDIR \
+         --override-os ${os} \
+         --override-arch ${arch} \
+-        copy "$sourceURL" "docker-archive://$out:$destNameTag"
++        copy "$sourceURL" "docker-archive://$out:$destNameTag" \
++        | cat  # pipe through cat to force-disable progress bar
+     '';
+ 
+   # We need to sum layer.tar, not a directory, hence tarsum instead of nix-hash.
