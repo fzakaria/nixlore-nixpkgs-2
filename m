@@ -1,15 +1,16 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.enaml: 0.11.2 -> 0.13.0
-Date: Sat, 03 Jul 2021 09:22:55 +0000
-Message-ID: <129032.merged.1625304175@nixpkgs.nixlore.dev>
-In-Reply-To: <129032@nixpkgs.nixlore.dev>
-References: <129032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] [staging] python3: 3.8 -> 3.9
+Date: Sat, 03 Jul 2021 09:35:15 +0000
+Message-ID: <128634.c873377717@nixpkgs.nixlore.dev>
+In-Reply-To: <128634@nixpkgs.nixlore.dev>
+References: <128634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129032
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128634#issuecomment-873377717
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 290640cf835552fb35d2e8f785a5e9f57e3ad5ba.
+@zimbatm It looks like `google-compute-engine` doesn't require `boto` (which doesn't support Python 3.9) in newer versions: https://github.com/GoogleCloudPlatform/compute-image-packages/blob/506b9a0dbffec5620887660cd42c57b3cbbadba6/packages/python-google-compute-engine/setup.py#L23-L26
+Could you look into updating it?
