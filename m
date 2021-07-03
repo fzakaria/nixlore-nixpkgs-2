@@ -1,19 +1,22 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 16:20:59 +0000
-Message-ID: <129081.c873432320@nixpkgs.nixlore.dev>
-In-Reply-To: <129081@nixpkgs.nixlore.dev>
-References: <129081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastparquet: 0.5.0 -> 0.6.3
+Date: Sat, 03 Jul 2021 16:22:24 +0000
+Message-ID: <129140.c873432531@nixpkgs.nixlore.dev>
+In-Reply-To: <129140@nixpkgs.nixlore.dev>
+References: <129140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873432320
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129140#issuecomment-873432531
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also where did you see that librefox requires glibc 2.33? 
+Result of `nixpkgs-review pr 129140` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> see https://gitlab.com/librewolf-community/browser/arch/-/blob/master/PKGBUILD, I am against merging this. I think we should build it ourselves. It does not seem very hard.
+  4 packages built:
 
-The same should also be done for GNU Icecat which i saw that @dan4ik605743 has also made a PR for.
+- python38Packages.cramjam
+- python38Packages.datashader
+- python38Packages.fastparquet
+- python39Packages.cramjam
