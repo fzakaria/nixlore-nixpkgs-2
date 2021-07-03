@@ -1,61 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "khrj" <khrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.editorconfig: 0.12.2 -> 0.12.3
-Date: Sat, 03 Jul 2021 04:57:45 +0000
-Message-ID: <129050.c873346142@nixpkgs.nixlore.dev>
-In-Reply-To: <129050@nixpkgs.nixlore.dev>
-References: <129050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dprint: init at 0.15.0
+Date: Sat, 03 Jul 2021 04:59:14 +0000
+Message-ID: <128784.rc663317910@nixpkgs.nixlore.dev>
+In-Reply-To: <128784.rc661880486@nixpkgs.nixlore.dev>
+References: <128784@nixpkgs.nixlore.dev> <128784.rc661880486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129050#issuecomment-873346142
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128784#discussion_r663317910
+X-GitHub-Login: khrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129050` at 88f21d57 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/dprint/default.nix b/pkgs/development/tools/dprint/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "sha256-1DUGp+HiiY03fyZ+b8hNUBIfuQV5Z/gEcOxc/vG3YiA=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-twFXA8A+vP1n6IFJO78fKNs+FC2ui46rj1JmJ/eq3wc=";
+> +
+> +  # Tests fail because they expect a test WASM plugin. Tests already run for
+> +  # every commit upstream on GitHub Actions
 
-  5 packages built successfully:
-
-- diffoscopeMinimal
-- python38Packages.editorconfig
-- python38Packages.jsbeautifier
-- python39Packages.editorconfig
-- python39Packages.jsbeautifier
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/editorconfig/default.nix:36:5:
-```
-   |
-36 |     maintainers = with maintainers; [ ];
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 129050` at 88f21d57 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- diffoscope
-- diffoscopeMinimal
-- python38Packages.editorconfig
-- python38Packages.jsbeautifier
-- python39Packages.editorconfig
-- python39Packages.jsbeautifier
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/editorconfig/default.nix:36:5:
-```
-   |
-36 |     maintainers = with maintainers; [ ];
-   |     ^
-```
+Hi, I've tried fixing this, but the tests [depend on the structure of the target directory too ](https://github.com/dprint/dprint/blob/d19785a19737058659f794bbcdbe4771d8dfdabf/crates/dprint/src/cli/run_cli.rs#L2436)
