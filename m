@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: combine `dev` and `out` outputs of expat when building
-Date: Sat, 03 Jul 2021 19:39:59 +0000
-Message-ID: <128808.c873460142@nixpkgs.nixlore.dev>
-In-Reply-To: <128808@nixpkgs.nixlore.dev>
-References: <128808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.{textfsm,hijri-converrter,token-bucket}: update
+Date: Sat, 03 Jul 2021 19:42:16 +0000
+Message-ID: <128904.r698615103@nixpkgs.nixlore.dev>
+In-Reply-To: <128904@nixpkgs.nixlore.dev>
+References: <128904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128808#issuecomment-873460142
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128904#pullrequestreview-698615103
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can merge this for now and revert on staging later. @superwhiskers would you mind resubmitting?
+Approved.
+
+Otherwise, no new test failures, macos 10.15, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
