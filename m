@@ -1,35 +1,46 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] egl-wayland,xwayland,wlroots: support cross-compilation
-Date: Sat, 03 Jul 2021 13:51:29 +0000
-Message-ID: <129135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] egl-wayland: support cross-compilation
+Date: Sat, 03 Jul 2021 13:51:30 +0000
+Message-ID: <129135.patch.b333bf83d34b@nixpkgs.nixlore.dev>
+In-Reply-To: <129135@nixpkgs.nixlore.dev>
+References: <129135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129135/commits/b333bf83d34ba67fb3bb178c73a2967ebba4bc08
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I can successfully cross-compile all three packages now but this requires additional changes from other PRs to test.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129135
-base-commit: bbd248417ddba6d85c0dd83f3fab97120a2bffc1
+ pkgs/development/libraries/egl-wayland/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/egl-wayland/default.nix b/pkgs/development/libraries/egl-wayland/default.nix
+index b3654087ffd0..9e7beb0a4f86 100644
+--- a/pkgs/development/libraries/egl-wayland/default.nix
++++ b/pkgs/development/libraries/egl-wayland/default.nix
+@@ -4,6 +4,7 @@
+ , pkg-config
+ , meson
+ , ninja
++, wayland-scanner
+ , libX11
+ , mesa
+ , libGL
+@@ -51,10 +52,15 @@ in stdenv.mkDerivation rec {
+     sha256 = "1n9lg8hpjgxlf7dpddkjhbslsfd0symla2wk6jjmnl9n9jv2gmzk";
+   };
+ 
++  depsBuildBuild = [
++    pkg-config
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
++    wayland-scanner
+   ];
+ 
+   buildInputs = [
