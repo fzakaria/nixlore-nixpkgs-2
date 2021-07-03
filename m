@@ -1,27 +1,58 @@
-From: "khrj" <khrj@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dprint: init at 0.15.0
-Date: Sat, 03 Jul 2021 04:59:14 +0000
-Message-ID: <128784.rc663317910@nixpkgs.nixlore.dev>
-In-Reply-To: <128784.rc661880486@nixpkgs.nixlore.dev>
-References: <128784@nixpkgs.nixlore.dev> <128784.rc661880486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fabulous: 0.3.0 -> 0.4.0
+Date: Sat, 03 Jul 2021 05:04:34 +0000
+Message-ID: <129033.c873346908@nixpkgs.nixlore.dev>
+In-Reply-To: <129033@nixpkgs.nixlore.dev>
+References: <129033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128784#discussion_r663317910
-X-GitHub-Login: khrj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129033#issuecomment-873346908
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/dprint/default.nix b/pkgs/development/tools/dprint/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "sha256-1DUGp+HiiY03fyZ+b8hNUBIfuQV5Z/gEcOxc/vG3YiA=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-twFXA8A+vP1n6IFJO78fKNs+FC2ui46rj1JmJ/eq3wc=";
-> +
-> +  # Tests fail because they expect a test WASM plugin. Tests already run for
-> +  # every commit upstream on GitHub Actions
+Result of `nixpkgs-review pr 129033` at 73e9987d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hi, I've tried fixing this, but the tests [depend on the structure of the target directory too ](https://github.com/dprint/dprint/blob/d19785a19737058659f794bbcdbe4771d8dfdabf/crates/dprint/src/cli/run_cli.rs#L2436)
+  5 packages built successfully:
+
+- paperwork
+- python38Packages.fabulous
+- python38Packages.paperwork-shell
+- python39Packages.fabulous
+- python39Packages.paperwork-shell
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/fabulous/default.nix:20:5:
+```
+   |
+20 |     ./relative_import.patch
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 129033` at 73e9987d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- paperwork
+- python38Packages.fabulous
+- python38Packages.paperwork-shell
+- python39Packages.fabulous
+- python39Packages.paperwork-shell
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/fabulous/default.nix:20:5:
+```
+   |
+20 |     ./relative_import.patch
+   |     ^
+```
