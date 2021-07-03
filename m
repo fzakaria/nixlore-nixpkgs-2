@@ -1,213 +1,204 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nixos: nixos/doc/manual/development/meta-attributes.xml to CommonMark
-Date: Sat, 03 Jul 2021 14:37:14 +0000
-Message-ID: <129136.patch.c08531018331@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nixos: nixos/doc/manual/development/importing-modules.xml to CommonMark
+Date: Sat, 03 Jul 2021 14:37:15 +0000
+Message-ID: <129136.patch.9afb04f765bb@nixpkgs.nixlore.dev>
 In-Reply-To: <129136@nixpkgs.nixlore.dev>
 References: <129136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129136/commits/c0853101833136590811a8c3cf30a989dd40a586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129136/commits/9afb04f765bba1015314efb723a58ed68c393021
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/meta-attributes.section.md    | 40 ++++++++++++
- .../manual/development/meta-attributes.xml    | 63 -------------------
+ .../development/importing-modules.section.md  | 46 +++++++++++++++
+ .../manual/development/importing-modules.xml  | 56 -------------------
  .../manual/development/writing-modules.xml    |  2 +-
- .../development/meta-attributes.section.xml   | 55 ++++++++++++++++
- 4 files changed, 96 insertions(+), 64 deletions(-)
- create mode 100644 nixos/doc/manual/development/meta-attributes.section.md
- delete mode 100644 nixos/doc/manual/development/meta-attributes.xml
- create mode 100644 nixos/doc/manual/from_md/development/meta-attributes.section.xml
+ .../development/importing-modules.section.xml | 47 ++++++++++++++++
+ 4 files changed, 94 insertions(+), 57 deletions(-)
+ create mode 100644 nixos/doc/manual/development/importing-modules.section.md
+ delete mode 100644 nixos/doc/manual/development/importing-modules.xml
+ create mode 100644 nixos/doc/manual/from_md/development/importing-modules.section.xml
 
-diff --git a/nixos/doc/manual/development/meta-attributes.section.md b/nixos/doc/manual/development/meta-attributes.section.md
+diff --git a/nixos/doc/manual/development/importing-modules.section.md b/nixos/doc/manual/development/importing-modules.section.md
 new file mode 100644
-index 000000000000..ca4ba007f7dc
+index 000000000000..65d78959b8e0
 --- /dev/null
-+++ b/nixos/doc/manual/development/meta-attributes.section.md
-@@ -0,0 +1,40 @@
-+# Meta Attributes {#sec-meta-attributes}
++++ b/nixos/doc/manual/development/importing-modules.section.md
+@@ -0,0 +1,46 @@
++# Importing Modules {#sec-importing-modules}
 +
-+Like Nix packages, NixOS modules can declare meta-attributes to provide
-+extra information. Module meta attributes are defined in the `meta.nix`
-+special module.
-+
-+`meta` is a top level attribute like `options` and `config`. Available
-+meta-attributes are `maintainers` and `doc`.
-+
-+Each of the meta-attributes must be defined at most once per module
-+file.
++Sometimes NixOS modules need to be used in configuration but exist
++outside of Nixpkgs. These modules can be imported:
 +
 +```nix
 +{ config, lib, pkgs, ... }:
++
 +{
-+  options = {
-+    ...
-+  };
++  imports =
++    [ # Use a locally-available module definition in
++      # ./example-module/default.nix
++        ./example-module
++    ];
 +
-+  config = {
-+    ...
-+  };
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ ericsagnes ];
-+    doc = ./default.xml;
-+  };
++  services.exampleModule.enable = true;
 +}
 +```
 +
-+-   `maintainers` contains a list of the module maintainers.
++The environment variable `NIXOS_EXTRA_MODULE_PATH` is an absolute path
++to a NixOS module that is included alongside the Nixpkgs NixOS modules.
++Like any NixOS module, this module can import additional modules:
 +
-+-   `doc` points to a valid DocBook file containing the module
-+    documentation. Its contents is automatically added to
-+    [](#ch-configuration). Changes to a module documentation have to
-+    be checked to not break building the NixOS manual:
++```nix
++# ./module-list/default.nix
++[
++  ./example-module1
++  ./example-module2
++]
++```
 +
-+    ```ShellSession
-+    $ nix-build nixos/release.nix -A manual.x86_64-linux
-+    ```
-diff --git a/nixos/doc/manual/development/meta-attributes.xml b/nixos/doc/manual/development/meta-attributes.xml
++```nix
++# ./extra-module/default.nix
++{ imports = import ./module-list.nix; }
++```
++
++```nix
++# NIXOS_EXTRA_MODULE_PATH=/absolute/path/to/extra-module
++{ config, lib, pkgs, ... }:
++
++{
++  # No `imports` needed
++
++  services.exampleModule1.enable = true;
++}
++```
+diff --git a/nixos/doc/manual/development/importing-modules.xml b/nixos/doc/manual/development/importing-modules.xml
 deleted file mode 100644
-index c40be0a50c36..000000000000
---- a/nixos/doc/manual/development/meta-attributes.xml
+index 1c6a5671eda8..000000000000
+--- a/nixos/doc/manual/development/importing-modules.xml
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,56 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
--        xmlns:xlink="http://www.w3.org/1999/xlink"
--        xmlns:xi="http://www.w3.org/2001/XInclude"
--        version="5.0"
--        xml:id="sec-meta-attributes">
-- <title>Meta Attributes</title>
+-         xmlns:xlink="http://www.w3.org/1999/xlink"
+-         xmlns:xi="http://www.w3.org/2001/XInclude"
+-         version="5.0"
+-         xml:id="sec-importing-modules">
+- <title>Importing Modules</title>
 -
 - <para>
--  Like Nix packages, NixOS modules can declare meta-attributes to provide extra
--  information. Module meta attributes are defined in the
--  <filename
--    xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/misc/meta.nix">meta.nix</filename>
--  special module.
-- </para>
--
-- <para>
--  <literal>meta</literal> is a top level attribute like
--  <literal>options</literal> and <literal>config</literal>. Available
--  meta-attributes are <literal>maintainers</literal> and
--  <literal>doc</literal>.
-- </para>
--
-- <para>
--  Each of the meta-attributes must be defined at most once per module file.
+-  Sometimes NixOS modules need to be used in configuration but exist outside of
+-  Nixpkgs. These modules can be imported:
 - </para>
 -
 -<programlisting>
 -{ config, lib, pkgs, ... }:
+-
 -{
--  options = {
--    ...
--  };
+-  imports =
+-    [ # Use a locally-available module definition in
+-      # ./example-module/default.nix
+-        ./example-module
+-    ];
 -
--  config = {
--    ...
--  };
--
--  meta = {
--    maintainers = with lib.maintainers; [ ericsagnes ]; <co
--      xml:id='modules-meta-1' />
--    doc = ./default.xml; <co xml:id='modules-meta-2' />
--  };
+-  services.exampleModule.enable = true;
 -}
 -</programlisting>
 -
-- <calloutlist>
--  <callout arearefs='modules-meta-1'>
--   <para>
--    <varname>maintainers</varname> contains a list of the module maintainers.
--   </para>
--  </callout>
--  <callout arearefs='modules-meta-2'>
--   <para>
--    <varname>doc</varname> points to a valid DocBook file containing the module
--    documentation. Its contents is automatically added to
--    <xref
--      linkend="ch-configuration"/>. Changes to a module documentation
--    have to be checked to not break building the NixOS manual:
--   </para>
--<screen><prompt>$ </prompt>nix-build nixos/release.nix -A manual.x86_64-linux</screen>
--  </callout>
-- </calloutlist>
+- <para>
+-  The environment variable <literal>NIXOS_EXTRA_MODULE_PATH</literal> is an
+-  absolute path to a NixOS module that is included alongside the Nixpkgs NixOS
+-  modules. Like any NixOS module, this module can import additional modules:
+- </para>
+-
+-<programlisting>
+-# ./module-list/default.nix
+-[
+-  ./example-module1
+-  ./example-module2
+-]
+-</programlisting>
+-
+-<programlisting>
+-# ./extra-module/default.nix
+-{ imports = import ./module-list.nix; }
+-</programlisting>
+-
+-<programlisting>
+-# NIXOS_EXTRA_MODULE_PATH=/absolute/path/to/extra-module
+-{ config, lib, pkgs, ... }:
+-
+-{
+-  # No `imports` needed
+-
+-  services.exampleModule1.enable = true;
+-}
+-</programlisting>
 -</section>
 diff --git a/nixos/doc/manual/development/writing-modules.xml b/nixos/doc/manual/development/writing-modules.xml
-index ac9617f4ea04..ff59dd074db7 100644
+index ff59dd074db7..bb108d183750 100644
 --- a/nixos/doc/manual/development/writing-modules.xml
 +++ b/nixos/doc/manual/development/writing-modules.xml
-@@ -183,7 +183,7 @@ in {
-  <xi:include href="../from_md/development/option-types.section.xml" />
+@@ -184,7 +184,7 @@ in {
   <xi:include href="../from_md/development/option-def.section.xml" />
   <xi:include href="../from_md/development/assertions.section.xml" />
-- <xi:include href="meta-attributes.xml" />
-+ <xi:include href="../from_md/development/meta-attributes.section.xml" />
-  <xi:include href="importing-modules.xml" />
+  <xi:include href="../from_md/development/meta-attributes.section.xml" />
+- <xi:include href="importing-modules.xml" />
++ <xi:include href="../from_md/development/importing-modules.section.xml" />
   <xi:include href="replace-modules.xml" />
   <xi:include href="freeform-modules.xml" />
-diff --git a/nixos/doc/manual/from_md/development/meta-attributes.section.xml b/nixos/doc/manual/from_md/development/meta-attributes.section.xml
+  <xi:include href="settings-options.xml" />
+diff --git a/nixos/doc/manual/from_md/development/importing-modules.section.xml b/nixos/doc/manual/from_md/development/importing-modules.section.xml
 new file mode 100644
-index 000000000000..f535d94602bd
+index 000000000000..cb04dde67c83
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/development/meta-attributes.section.xml
-@@ -0,0 +1,55 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-meta-attributes">
-+  <title>Meta Attributes</title>
++++ b/nixos/doc/manual/from_md/development/importing-modules.section.xml
+@@ -0,0 +1,47 @@
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-importing-modules">
++  <title>Importing Modules</title>
 +  <para>
-+    Like Nix packages, NixOS modules can declare meta-attributes to
-+    provide extra information. Module meta attributes are defined in the
-+    <literal>meta.nix</literal> special module.
-+  </para>
-+  <para>
-+    <literal>meta</literal> is a top level attribute like
-+    <literal>options</literal> and <literal>config</literal>. Available
-+    meta-attributes are <literal>maintainers</literal> and
-+    <literal>doc</literal>.
-+  </para>
-+  <para>
-+    Each of the meta-attributes must be defined at most once per module
-+    file.
++    Sometimes NixOS modules need to be used in configuration but exist
++    outside of Nixpkgs. These modules can be imported:
 +  </para>
 +  <programlisting language="bash">
 +{ config, lib, pkgs, ... }:
++
 +{
-+  options = {
-+    ...
-+  };
++  imports =
++    [ # Use a locally-available module definition in
++      # ./example-module/default.nix
++        ./example-module
++    ];
 +
-+  config = {
-+    ...
-+  };
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ ericsagnes ];
-+    doc = ./default.xml;
-+  };
++  services.exampleModule.enable = true;
 +}
 +</programlisting>
-+  <itemizedlist>
-+    <listitem>
-+      <para>
-+        <literal>maintainers</literal> contains a list of the module
-+        maintainers.
-+      </para>
-+    </listitem>
-+    <listitem>
-+      <para>
-+        <literal>doc</literal> points to a valid DocBook file containing
-+        the module documentation. Its contents is automatically added to
-+        <xref linkend="ch-configuration" />. Changes to a module
-+        documentation have to be checked to not break building the NixOS
-+        manual:
-+      </para>
-+      <programlisting>
-+$ nix-build nixos/release.nix -A manual.x86_64-linux
++  <para>
++    The environment variable <literal>NIXOS_EXTRA_MODULE_PATH</literal>
++    is an absolute path to a NixOS module that is included alongside the
++    Nixpkgs NixOS modules. Like any NixOS module, this module can import
++    additional modules:
++  </para>
++  <programlisting language="bash">
++# ./module-list/default.nix
++[
++  ./example-module1
++  ./example-module2
++]
 +</programlisting>
-+    </listitem>
-+  </itemizedlist>
++  <programlisting language="bash">
++# ./extra-module/default.nix
++{ imports = import ./module-list.nix; }
++</programlisting>
++  <programlisting language="bash">
++# NIXOS_EXTRA_MODULE_PATH=/absolute/path/to/extra-module
++{ config, lib, pkgs, ... }:
++
++{
++  # No `imports` needed
++
++  services.exampleModule1.enable = true;
++}
++</programlisting>
 +</section>
