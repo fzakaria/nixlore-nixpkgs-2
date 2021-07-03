@@ -1,38 +1,45 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.84.3 -> 0.84.4
-Date: Sat, 03 Jul 2021 15:00:17 +0000
-Message-ID: <129138.patch.93a665e66d37@nixpkgs.nixlore.dev>
-In-Reply-To: <129138@nixpkgs.nixlore.dev>
-References: <129138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fastimport: requires Python >= 3.5
+Date: Sat, 03 Jul 2021 15:04:37 +0000
+Message-ID: <129131.c873420534@nixpkgs.nixlore.dev>
+In-Reply-To: <129131@nixpkgs.nixlore.dev>
+References: <129131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129138/commits/93a665e66d37d324bd2c761c96a977ea2d1410b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129131#issuecomment-873420534
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 129131` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index c2e55be11349..42683318840f 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.84.3";
-+  version = "0.84.4";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3SbF4JsanNup0JmtEoZlyu3SvMn01r+nhnPgIi/W8pA=";
-+    sha256 = "sha256-nD2UBDSDG6OFfUvDBXCfhOCiJyFMP2pDXSlIESaEfqE=";
-   };
- 
-   vendorSha256 = "sha256-ImXTOtN6kQL7Q8IBlmK7+i47cWtyZT0xcnQdCw3NvWM=";
+  1 package failed to build:
+
+- devpi-client
+
+  23 packages built:
+
+- breezy (python38Packages.breezy)
+- cabal2nix
+- dep2nix
+- errbot
+- flatpak-builder
+- haskellPackages.cabal2nix-unstable
+- hydra-unstable
+- klaus (python38Packages.klaus)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- python38Packages.check-manifest
+- python38Packages.dulwich
+- python38Packages.fastimport
+- python39Packages.breezy
+- python39Packages.check-manifest
+- python39Packages.dulwich
+- python39Packages.fastimport
+- python39Packages.klaus
+- rabbitvcs
+- reno
+- vcstool
+- xandikos
