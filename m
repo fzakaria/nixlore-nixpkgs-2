@@ -1,30 +1,36 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: rely on upstream for default governor
-Date: Sat, 03 Jul 2021 06:40:21 +0000
-Message-ID: <129084.patch.65500ce9e932@nixpkgs.nixlore.dev>
-In-Reply-To: <129084@nixpkgs.nixlore.dev>
-References: <129084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lammps-cython: remove
+Date: Sat, 03 Jul 2021 06:46:07 +0000
+Message-ID: <129085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129084/commits/65500ce9e932a4717a1616ed832a908203bf0d9e
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129085
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 26bb9f82063b..fc451985e1ce 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -58,7 +58,6 @@ let
-       X86_INTEL_LPSS                   = yes;
-       X86_INTEL_PSTATE                 = yes;
-       INTEL_IDLE                       = yes;
--      CPU_FREQ_DEFAULT_GOV_PERFORMANCE = yes;
-       CPU_FREQ_GOV_SCHEDUTIL           = whenAtLeast "4.9" yes;
-       PM_WAKELOCKS                     = yes;
-       # Power-capping framework and support for INTEL RAPL
+Project has not been touched in the last two years and is broken.
+The bindings are now incompatible with the library it wraps.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129085
+base-commit: fa1d0259f47732c45438893d46c70964b592572e
