@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] [staging] python3: 3.8 -> 3.9
-Date: Sat, 03 Jul 2021 23:28:25 +0000
-Message-ID: <128634.rc663421297@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jul 2021 23:29:15 +0000
+Message-ID: <128634.rc663421378@nixpkgs.nixlore.dev>
 In-Reply-To: <128634.rc663420273@nixpkgs.nixlore.dev>
 References: <128634@nixpkgs.nixlore.dev> <128634.rc663420273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128634#discussion_r663421297
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128634#discussion_r663421378
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  buildInputs = [
 
-It's actually a test dependency.
+I think there is `checkInputs`?
