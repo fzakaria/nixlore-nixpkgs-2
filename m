@@ -1,17 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datasets: 1.4.1 -> 1.8.0
-Date: Sat, 03 Jul 2021 15:26:02 +0000
-Message-ID: <129091.c873423799@nixpkgs.nixlore.dev>
-In-Reply-To: <129091@nixpkgs.nixlore.dev>
-References: <129091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/doc: convert Chapter 49, 50, 51, 52, 53, 54 to CommonMark
+Date: Sat, 03 Jul 2021 15:28:46 +0000
+Message-ID: <129083.c873424195@nixpkgs.nixlore.dev>
+In-Reply-To: <129083@nixpkgs.nixlore.dev>
+References: <129083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129091#issuecomment-873423799
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129083#issuecomment-873424195
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`smbprotocol` breakage prevents testing on macos.
+https://nixos.org/manual/nixos/unstable/#sect-nixos-systemd-nixos
 
-`nixpkgs-review` reveals no new failures on nixos x86_64.
+https://github.com/NixOS/nixpkgs/blob/0530d9b53ccaa571b6676884a0df138008554479/nixos/doc/manual/administration/service-mgmt.xml#L117-L119
+
+Accidently found this, which one is correct?
+
+- ... by adding the package's attribute to `systemd.packages` and then do this ...
+- ... by adding the package's attribute to `environment.systemPackages` and then do this ...
