@@ -1,12 +1,12 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] nixos: nixos/doc/manual/configuration/linux-kernel.xml to CommonMark
-Date: Sat, 03 Jul 2021 11:45:59 +0000
-Message-ID: <129121.patch.747c61066c5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] nixos: nixos/doc/manual/configuration/subversion.xml to CommonMark
+Date: Sat, 03 Jul 2021 11:46:00 +0000
+Message-ID: <129121.patch.ee807a30cf09@nixpkgs.nixlore.dev>
 In-Reply-To: <129121@nixpkgs.nixlore.dev>
 References: <129121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129121/commits/747c61066c5e204d4523177e7b49d143dfd4ed52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129121/commits/ee807a30cf093a0d16944350122cf5223c56629f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,468 +14,406 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../manual/configuration/configuration.xml    |   2 +-
- .../configuration/linux-kernel.chapter.md     | 135 ++++++++++++++++
- .../doc/manual/configuration/linux-kernel.xml | 138 ----------------
- .../configuration/linux-kernel.chapter.xml    | 153 ++++++++++++++++++
- 4 files changed, 289 insertions(+), 139 deletions(-)
- create mode 100644 nixos/doc/manual/configuration/linux-kernel.chapter.md
- delete mode 100644 nixos/doc/manual/configuration/linux-kernel.xml
- create mode 100644 nixos/doc/manual/from_md/configuration/linux-kernel.chapter.xml
+ .../configuration/subversion.chapter.md       | 102 +++++++++++++
+ nixos/doc/manual/configuration/subversion.xml | 140 ------------------
+ .../configuration/subversion.chapter.xml      | 122 +++++++++++++++
+ 4 files changed, 225 insertions(+), 141 deletions(-)
+ create mode 100644 nixos/doc/manual/configuration/subversion.chapter.md
+ delete mode 100644 nixos/doc/manual/configuration/subversion.xml
+ create mode 100644 nixos/doc/manual/from_md/configuration/subversion.chapter.xml
 
 diff --git a/nixos/doc/manual/configuration/configuration.xml b/nixos/doc/manual/configuration/configuration.xml
-index cd56ac774d09..56574680f9c3 100644
+index 56574680f9c3..a1d0d139aa5f 100644
 --- a/nixos/doc/manual/configuration/configuration.xml
 +++ b/nixos/doc/manual/configuration/configuration.xml
-@@ -22,7 +22,7 @@
-  <xi:include href="../from_md/configuration/gpu-accel.chapter.xml" />
+@@ -23,7 +23,7 @@
   <xi:include href="../from_md/configuration/xfce.chapter.xml" />
   <xi:include href="networking.xml" />
-- <xi:include href="linux-kernel.xml" />
-+ <xi:include href="../from_md/configuration/linux-kernel.chapter.xml" />
-  <xi:include href="subversion.xml" />
+  <xi:include href="../from_md/configuration/linux-kernel.chapter.xml" />
+- <xi:include href="subversion.xml" />
++ <xi:include href="../from_md/configuration/subversion.chapter.xml" />
   <xi:include href="../generated/modules.xml" xpointer="xpointer(//section[@id='modules']/*)" />
   <xi:include href="profiles.xml" />
-diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+  <xi:include href="kubernetes.xml" />
+diff --git a/nixos/doc/manual/configuration/subversion.chapter.md b/nixos/doc/manual/configuration/subversion.chapter.md
 new file mode 100644
-index 000000000000..95af16663891
+index 000000000000..72efdb09acbb
 --- /dev/null
-+++ b/nixos/doc/manual/configuration/linux-kernel.chapter.md
-@@ -0,0 +1,135 @@
-+# Linux Kernel {#sec-kernel-config}
++++ b/nixos/doc/manual/configuration/subversion.chapter.md
+@@ -0,0 +1,102 @@
++# Subversion {#module-services-subversion}
 +
-+You can override the Linux kernel and associated packages using the
-+option `boot.kernelPackages`. For instance, this selects the Linux 3.10
-+kernel:
++[Subversion](https://subversion.apache.org/) is a centralized
++version-control system. It can use a [variety of
++protocols](http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.choosing)
++for communication between client and server.
++
++## Subversion inside Apache HTTP {#module-services-subversion-apache-httpd}
++
++This section focuses on configuring a web-based server on top of the
++Apache HTTP server, which uses
++[WebDAV](http://www.webdav.org/)/[DeltaV](http://www.webdav.org/deltav/WWW10/deltav-intro.htm)
++for communication.
++
++For more information on the general setup, please refer to the [the
++appropriate section of the Subversion
++book](http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.httpd).
++
++To configure, include in `/etc/nixos/configuration.nix` code to activate
++Apache HTTP, setting [`services.httpd.adminAddr`](options.html#opt-services.httpd.adminAddr)
++appropriately:
 +
 +```nix
-+boot.kernelPackages = pkgs.linuxPackages_3_10;
++services.httpd.enable = true;
++services.httpd.adminAddr = ...;
++networking.firewall.allowedTCPPorts = [ 80 443 ];
 +```
 +
-+Note that this not only replaces the kernel, but also packages that are
-+specific to the kernel version, such as the NVIDIA video drivers. This
-+ensures that driver packages are consistent with the kernel.
++For a simple Subversion server with basic authentication, configure the
++Subversion module for Apache as follows, setting `hostName` and
++`documentRoot` appropriately, and `SVNParentPath` to the parent
++directory of the repositories, `AuthzSVNAccessFile` to the location of
++the `.authz` file describing access permission, and `AuthUserFile` to
++the password file.
 +
-+The default Linux kernel configuration should be fine for most users.
-+You can see the configuration of your current kernel with the following
-+command:
++```nix
++services.httpd.extraModules = [
++    # note that order is *super* important here
++    { name = "dav_svn"; path = "${pkgs.apacheHttpdPackages.subversion}/modules/mod_dav_svn.so"; }
++    { name = "authz_svn"; path = "${pkgs.apacheHttpdPackages.subversion}/modules/mod_authz_svn.so"; }
++  ];
++  services.httpd.virtualHosts = {
++    "svn" = {
++       hostName = HOSTNAME;
++       documentRoot = DOCUMENTROOT;
++       locations."/svn".extraConfig = ''
++           DAV svn
++           SVNParentPath REPO_PARENT
++           AuthzSVNAccessFile ACCESS_FILE
++           AuthName "SVN Repositories"
++           AuthType Basic
++           AuthUserFile PASSWORD_FILE
++           Require valid-user
++      '';
++    }
++```
++
++The key `"svn"` is just a symbolic name identifying the virtual host.
++The `"/svn"` in `locations."/svn".extraConfig` is the path underneath
++which the repositories will be served.
++
++[This page](https://wiki.archlinux.org/index.php/Subversion) explains
++how to set up the Subversion configuration itself. This boils down to
++the following:
++
++Underneath `REPO_PARENT` repositories can be set up as follows:
 +
 +```ShellSession
-+zcat /proc/config.gz
++$ svn create REPO_NAME
 +```
 +
-+If you want to change the kernel configuration, you can use the
-+`packageOverrides` feature (see [](#sec-customising-packages)). For
-+instance, to enable support for the kernel debugger KGDB:
-+
-+```nix
-+nixpkgs.config.packageOverrides = pkgs:
-+  { linux_3_4 = pkgs.linux_3_4.override {
-+      extraConfig =
-+        ''
-+          KGDB y
-+        '';
-+    };
-+  };
-+```
-+
-+`extraConfig` takes a list of Linux kernel configuration options, one
-+per line. The name of the option should not include the prefix
-+`CONFIG_`. The option value is typically `y`, `n` or `m` (to build
-+something as a kernel module).
-+
-+Kernel modules for hardware devices are generally loaded automatically
-+by `udev`. You can force a module to be loaded via
-+[`boot.kernelModules`](options.html#opt-boot.kernelModules), e.g.
-+
-+```nix
-+boot.kernelModules = [ "fuse" "kvm-intel" "coretemp" ];
-+```
-+
-+If the module is required early during the boot (e.g. to mount the root
-+file system), you can use [`boot.initrd.kernelModules`](options.html#opt-boot.initrd.kernelModules):
-+
-+```nix
-+boot.initrd.kernelModules = [ "cifs" ];
-+```
-+
-+This causes the specified modules and their dependencies to be added to
-+the initial ramdisk.
-+
-+Kernel runtime parameters can be set through
-+[`boot.kernel.sysctl`](options.html#opt-boot.kernel.sysctl), e.g.
-+
-+```nix
-+boot.kernel.sysctl."net.ipv4.tcp_keepalive_time" = 120;
-+```
-+
-+sets the kernel's TCP keepalive time to 120 seconds. To see the
-+available parameters, run `sysctl -a`.
-+
-+## Customize your kernel {#sec-linux-config-customizing}
-+
-+The first step before compiling the kernel is to generate an appropriate
-+`.config` configuration. Either you pass your own config via the
-+`configfile` setting of `linuxManualConfig`:
-+
-+```nix
-+custom-kernel = super.linuxManualConfig {
-+  inherit (super) stdenv hostPlatform;
-+  inherit (linux_4_9) src;
-+  version = "${linux_4_9.version}-custom";
-+
-+  configfile = /home/me/my_kernel_config;
-+  allowImportFromDerivation = true;
-+};
-+```
-+
-+You can edit the config with this snippet (by default `make
-+   menuconfig` won\'t work out of the box on nixos):
++Repository files need to be accessible by `wwwrun`:
 +
 +```ShellSession
-+nix-shell -E 'with import <nixpkgs> {}; kernelToOverride.overrideAttrs (o: {nativeBuildInputs=o.nativeBuildInputs ++ [ pkg-config ncurses ];})'
++$ chown -R wwwrun:wwwrun REPO_PARENT
 +```
 +
-+or you can let nixpkgs generate the configuration. Nixpkgs generates it
-+via answering the interactive kernel utility `make config`. The answers
-+depend on parameters passed to
-+`pkgs/os-specific/linux/kernel/generic.nix` (which you can influence by
-+overriding `extraConfig, autoModules,
-+   modDirVersion, preferBuiltin, extraConfig`).
-+
-+```nix
-+mptcp93.override ({
-+  name="mptcp-local";
-+
-+  ignoreConfigErrors = true;
-+  autoModules = false;
-+  kernelPreferBuiltin = true;
-+
-+  enableParallelBuilding = true;
-+
-+  extraConfig = ''
-+    DEBUG_KERNEL y
-+    FRAME_POINTER y
-+    KGDB y
-+    KGDB_SERIAL_CONSOLE y
-+    DEBUG_INFO y
-+  '';
-+});
-+```
-+
-+## Developing kernel modules {#sec-linux-config-developing-modules}
-+
-+When developing kernel modules it\'s often convenient to run
-+edit-compile-run loop as quickly as possible. See below snippet as an
-+example of developing `mellanox` drivers.
++The password file `PASSWORD_FILE` can be created as follows:
 +
 +```ShellSession
-+$ nix-build '<nixpkgs>' -A linuxPackages.kernel.dev
-+$ nix-shell '<nixpkgs>' -A linuxPackages.kernel
-+$ unpackPhase
-+$ cd linux-*
-+$ make -C $dev/lib/modules/*/build M=$(pwd)/drivers/net/ethernet/mellanox modules
-+# insmod ./drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.ko
++$ htpasswd -cs PASSWORD_FILE USER_NAME
 +```
-diff --git a/nixos/doc/manual/configuration/linux-kernel.xml b/nixos/doc/manual/configuration/linux-kernel.xml
++
++Additional users can be set up similarly, omitting the `c` flag:
++
++```ShellSession
++$ htpasswd -s PASSWORD_FILE USER_NAME
++```
++
++The file describing access permissions `ACCESS_FILE` will look something
++like the following:
++
++```nix
++[/]
++* = r
++
++[REPO_NAME:/]
++USER_NAME = rw
++```
++
++The Subversion repositories will be accessible as
++`http://HOSTNAME/svn/REPO_NAME`.
+diff --git a/nixos/doc/manual/configuration/subversion.xml b/nixos/doc/manual/configuration/subversion.xml
 deleted file mode 100644
-index 529ac1b1cd46..000000000000
---- a/nixos/doc/manual/configuration/linux-kernel.xml
+index 940d63cc4e6d..000000000000
+--- a/nixos/doc/manual/configuration/subversion.xml
 +++ /dev/null
-@@ -1,138 +0,0 @@
+@@ -1,140 +0,0 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="sec-kernel-config">
-- <title>Linux Kernel</title>
+-         xml:id="module-services-subversion">
+-  <title>Subversion</title>
+-
 - <para>
--  You can override the Linux kernel and associated packages using the option
--  <option>boot.kernelPackages</option>. For instance, this selects the Linux
--  3.10 kernel:
--<programlisting>
--<xref linkend="opt-boot.kernelPackages"/> = pkgs.linuxPackages_3_10;
--</programlisting>
--  Note that this not only replaces the kernel, but also packages that are
--  specific to the kernel version, such as the NVIDIA video drivers. This
--  ensures that driver packages are consistent with the kernel.
+-  <link xlink:href="https://subversion.apache.org/">Subversion</link>
+-  is a centralized version-control system.  It can use a <link
+-  xlink:href="http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.choosing">variety
+-  of protocols</link> for communication between client and server.
 - </para>
-- <para>
--  The default Linux kernel configuration should be fine for most users. You can
--  see the configuration of your current kernel with the following command:
+- <section xml:id="module-services-subversion-apache-httpd">
+-  <title>Subversion inside Apache HTTP</title>
+-
+-   <para>
+-   This section focuses on configuring a web-based server on top of
+-   the Apache HTTP server, which uses
+-   <link xlink:href="http://www.webdav.org/">WebDAV</link>/<link
+-   xlink:href="http://www.webdav.org/deltav/WWW10/deltav-intro.htm">DeltaV</link>
+-   for communication.
+-   </para>
+-
+-   <para>For more information on the general setup, please refer to
+-   the <link
+-   xlink:href="http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.httpd">the
+-   appropriate section of the Subversion book</link>.
+-   </para>
+-
+-   <para>To configure, include in
+-   <literal>/etc/nixos/configuration.nix</literal> code to activate
+-   Apache HTTP, setting <xref linkend="opt-services.httpd.adminAddr" />
+-   appropriately:
+-   </para>
+-
+-    <para>
 -<programlisting>
--zcat /proc/config.gz
+-  services.httpd.enable = true;
+-  services.httpd.adminAddr = ...;
+-  networking.firewall.allowedTCPPorts = [ 80 443 ];
 -</programlisting>
--  If you want to change the kernel configuration, you can use the
--  <option>packageOverrides</option> feature (see
--  <xref
--linkend="sec-customising-packages" />). For instance, to enable support
--  for the kernel debugger KGDB:
+-    </para>
+-
+-    <para>For a simple Subversion server with basic authentication,
+-    configure the Subversion module for Apache as follows, setting
+-    <literal>hostName</literal> and <literal>documentRoot</literal>
+-    appropriately, and <literal>SVNParentPath</literal> to the parent
+-    directory of the repositories,
+-    <literal>AuthzSVNAccessFile</literal> to the location of the
+-    <code>.authz</code> file describing access permission, and
+-    <literal>AuthUserFile</literal> to the password file.
+-    </para>
+-    <para>
 -<programlisting>
--nixpkgs.config.packageOverrides = pkgs:
--  { linux_3_4 = pkgs.linux_3_4.override {
--      extraConfig =
--        ''
--          KGDB y
--        '';
--    };
--  };
--</programlisting>
--  <varname>extraConfig</varname> takes a list of Linux kernel configuration
--  options, one per line. The name of the option should not include the prefix
--  <literal>CONFIG_</literal>. The option value is typically
--  <literal>y</literal>, <literal>n</literal> or <literal>m</literal> (to build
--  something as a kernel module).
-- </para>
-- <para>
--  Kernel modules for hardware devices are generally loaded automatically by
--  <command>udev</command>. You can force a module to be loaded via
--  <xref linkend="opt-boot.kernelModules"/>, e.g.
--<programlisting>
--<xref linkend="opt-boot.kernelModules"/> = [ "fuse" "kvm-intel" "coretemp" ];
--</programlisting>
--  If the module is required early during the boot (e.g. to mount the root file
--  system), you can use <xref linkend="opt-boot.initrd.kernelModules"/>:
--<programlisting>
--<xref linkend="opt-boot.initrd.kernelModules"/> = [ "cifs" ];
--</programlisting>
--  This causes the specified modules and their dependencies to be added to the
--  initial ramdisk.
-- </para>
-- <para>
--  Kernel runtime parameters can be set through
--  <xref linkend="opt-boot.kernel.sysctl"/>, e.g.
--<programlisting>
--<xref linkend="opt-boot.kernel.sysctl"/>."net.ipv4.tcp_keepalive_time" = 120;
--</programlisting>
--  sets the kernel’s TCP keepalive time to 120 seconds. To see the available
--  parameters, run <command>sysctl -a</command>.
-- </para>
-- <section xml:id="sec-linux-config-customizing">
--  <title>Customize your kernel</title>
--
--  <para>
--   The first step before compiling the kernel is to generate an appropriate
--   <literal>.config</literal> configuration. Either you pass your own config
--   via the <literal>configfile</literal> setting of
--   <literal>linuxManualConfig</literal>:
--<screen><![CDATA[
--  custom-kernel = super.linuxManualConfig {
--    inherit (super) stdenv hostPlatform;
--    inherit (linux_4_9) src;
--    version = "${linux_4_9.version}-custom";
--
--    configfile = /home/me/my_kernel_config;
--    allowImportFromDerivation = true;
--  };
--  ]]></screen>
--   You can edit the config with this snippet (by default <command>make
--   menuconfig</command> won't work out of the box on nixos):
--<screen><![CDATA[
--      nix-shell -E 'with import <nixpkgs> {}; kernelToOverride.overrideAttrs (o: {nativeBuildInputs=o.nativeBuildInputs ++ [ pkg-config ncurses ];})'
--  ]]></screen>
--   or you can let nixpkgs generate the configuration. Nixpkgs generates it via
--   answering the interactive kernel utility <command>make config</command>. The
--   answers depend on parameters passed to
--   <filename>pkgs/os-specific/linux/kernel/generic.nix</filename> (which you
--   can influence by overriding <literal>extraConfig, autoModules,
--   modDirVersion, preferBuiltin, extraConfig</literal>).
--<screen><![CDATA[
--
--  mptcp93.override ({
--      name="mptcp-local";
--
--      ignoreConfigErrors = true;
--      autoModules = false;
--      kernelPreferBuiltin = true;
--
--      enableParallelBuilding = true;
--
--      extraConfig = ''
--        DEBUG_KERNEL y
--        FRAME_POINTER y
--        KGDB y
--        KGDB_SERIAL_CONSOLE y
--        DEBUG_INFO y
+-services.httpd.extraModules = [
+-    # note that order is *super* important here
+-    { name = "dav_svn"; path = "${pkgs.apacheHttpdPackages.subversion}/modules/mod_dav_svn.so"; }
+-    { name = "authz_svn"; path = "${pkgs.apacheHttpdPackages.subversion}/modules/mod_authz_svn.so"; }
+-  ];
+-  services.httpd.virtualHosts = {
+-    "svn" = {
+-       hostName = HOSTNAME;
+-       documentRoot = DOCUMENTROOT;
+-       locations."/svn".extraConfig = ''
+-           DAV svn
+-           SVNParentPath REPO_PARENT
+-           AuthzSVNAccessFile ACCESS_FILE
+-           AuthName "SVN Repositories"
+-           AuthType Basic
+-           AuthUserFile PASSWORD_FILE
+-           Require valid-user
 -      '';
--    });
--  ]]></screen>
--  </para>
-- </section>
-- <section xml:id="sec-linux-config-developing-modules">
--  <title>Developing kernel modules</title>
+-    }
+-</programlisting>
+-    </para>
 -
--  <para>
--   When developing kernel modules it's often convenient to run edit-compile-run
--   loop as quickly as possible. See below snippet as an example of developing
--   <literal>mellanox</literal> drivers.
--  </para>
+-    <para>
+-    The key <code>"svn"</code> is just a symbolic name identifying the
+-    virtual host.  The <code>"/svn"</code> in
+-    <code>locations."/svn".extraConfig</code> is the path underneath
+-    which the repositories will be served.
+-    </para>
 -
+-    <para><link
+-              xlink:href="https://wiki.archlinux.org/index.php/Subversion">This
+-    page</link> explains how to set up the Subversion configuration
+-    itself.  This boils down to the following:
+-    </para>
+-    <para>
+-      Underneath <literal>REPO_PARENT</literal> repositories can be set up
+-      as follows:
+-    </para>
+-    <para>
 -<screen>
--<prompt>$ </prompt>nix-build '&lt;nixpkgs>' -A linuxPackages.kernel.dev
--<prompt>$ </prompt>nix-shell '&lt;nixpkgs>' -A linuxPackages.kernel
--<prompt>$ </prompt>unpackPhase
--<prompt>$ </prompt>cd linux-*
--<prompt>$ </prompt>make -C $dev/lib/modules/*/build M=$(pwd)/drivers/net/ethernet/mellanox modules
--<prompt># </prompt>insmod ./drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.ko
+-<prompt>$ </prompt> svn create REPO_NAME
 -</screen>
+-    </para>
+-    <para>Repository files need to be accessible by
+-    <literal>wwwrun</literal>:
+-    </para>
+-    <para>
+-<screen>
+-<prompt>$ </prompt> chown -R wwwrun:wwwrun REPO_PARENT
+-</screen>
+-    </para>
+-    <para>
+-      The password file <literal>PASSWORD_FILE</literal> can be created as follows:
+-    </para>
+-    <para>
+-<screen>
+-<prompt>$ </prompt> htpasswd -cs PASSWORD_FILE USER_NAME
+-</screen>
+-    </para>
+-    <para>
+-    Additional users can be set up similarly, omitting the
+-    <code>c</code> flag:
+-    </para>
+-    <para>
+-<screen>
+-<prompt>$ </prompt> htpasswd -s PASSWORD_FILE USER_NAME
+-</screen>
+-    </para>
+-    <para>
+-      The file describing access permissions
+-      <literal>ACCESS_FILE</literal> will look something like
+-      the following:
+-    </para>
+-    <para>
+-<programlisting>
+-[/]
+-* = r
+-
+-[REPO_NAME:/]
+-USER_NAME = rw
+-</programlisting>
+-    </para>
+-    <para>The Subversion repositories will be accessible as <code>http://HOSTNAME/svn/REPO_NAME</code>.</para>
 - </section>
 -</chapter>
-diff --git a/nixos/doc/manual/from_md/configuration/linux-kernel.chapter.xml b/nixos/doc/manual/from_md/configuration/linux-kernel.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/subversion.chapter.xml b/nixos/doc/manual/from_md/configuration/subversion.chapter.xml
 new file mode 100644
-index 000000000000..b9be041e59b0
+index 000000000000..3bea116d498c
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/configuration/linux-kernel.chapter.xml
-@@ -0,0 +1,153 @@
-+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-kernel-config">
-+  <title>Linux Kernel</title>
++++ b/nixos/doc/manual/from_md/configuration/subversion.chapter.xml
+@@ -0,0 +1,122 @@
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-subversion">
++  <title>Subversion</title>
 +  <para>
-+    You can override the Linux kernel and associated packages using the
-+    option <literal>boot.kernelPackages</literal>. For instance, this
-+    selects the Linux 3.10 kernel:
++    <link xlink:href="https://subversion.apache.org/">Subversion</link>
++    is a centralized version-control system. It can use a
++    <link xlink:href="http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.choosing">variety
++    of protocols</link> for communication between client and server.
 +  </para>
-+  <programlisting language="bash">
-+boot.kernelPackages = pkgs.linuxPackages_3_10;
-+</programlisting>
-+  <para>
-+    Note that this not only replaces the kernel, but also packages that
-+    are specific to the kernel version, such as the NVIDIA video
-+    drivers. This ensures that driver packages are consistent with the
-+    kernel.
-+  </para>
-+  <para>
-+    The default Linux kernel configuration should be fine for most
-+    users. You can see the configuration of your current kernel with the
-+    following command:
-+  </para>
-+  <programlisting>
-+zcat /proc/config.gz
-+</programlisting>
-+  <para>
-+    If you want to change the kernel configuration, you can use the
-+    <literal>packageOverrides</literal> feature (see
-+    <xref linkend="sec-customising-packages" />). For instance, to
-+    enable support for the kernel debugger KGDB:
-+  </para>
-+  <programlisting language="bash">
-+nixpkgs.config.packageOverrides = pkgs:
-+  { linux_3_4 = pkgs.linux_3_4.override {
-+      extraConfig =
-+        ''
-+          KGDB y
-+        '';
-+    };
-+  };
-+</programlisting>
-+  <para>
-+    <literal>extraConfig</literal> takes a list of Linux kernel
-+    configuration options, one per line. The name of the option should
-+    not include the prefix <literal>CONFIG_</literal>. The option value
-+    is typically <literal>y</literal>, <literal>n</literal> or
-+    <literal>m</literal> (to build something as a kernel module).
-+  </para>
-+  <para>
-+    Kernel modules for hardware devices are generally loaded
-+    automatically by <literal>udev</literal>. You can force a module to
-+    be loaded via
-+    <link xlink:href="options.html#opt-boot.kernelModules"><literal>boot.kernelModules</literal></link>,
-+    e.g.
-+  </para>
-+  <programlisting language="bash">
-+boot.kernelModules = [ &quot;fuse&quot; &quot;kvm-intel&quot; &quot;coretemp&quot; ];
-+</programlisting>
-+  <para>
-+    If the module is required early during the boot (e.g. to mount the
-+    root file system), you can use
-+    <link xlink:href="options.html#opt-boot.initrd.kernelModules"><literal>boot.initrd.kernelModules</literal></link>:
-+  </para>
-+  <programlisting language="bash">
-+boot.initrd.kernelModules = [ &quot;cifs&quot; ];
-+</programlisting>
-+  <para>
-+    This causes the specified modules and their dependencies to be added
-+    to the initial ramdisk.
-+  </para>
-+  <para>
-+    Kernel runtime parameters can be set through
-+    <link xlink:href="options.html#opt-boot.kernel.sysctl"><literal>boot.kernel.sysctl</literal></link>,
-+    e.g.
-+  </para>
-+  <programlisting language="bash">
-+boot.kernel.sysctl.&quot;net.ipv4.tcp_keepalive_time&quot; = 120;
-+</programlisting>
-+  <para>
-+    sets the kernel’s TCP keepalive time to 120 seconds. To see the
-+    available parameters, run <literal>sysctl -a</literal>.
-+  </para>
-+  <section xml:id="sec-linux-config-customizing">
-+    <title>Customize your kernel</title>
++  <section xml:id="module-services-subversion-apache-httpd">
++    <title>Subversion inside Apache HTTP</title>
 +    <para>
-+      The first step before compiling the kernel is to generate an
-+      appropriate <literal>.config</literal> configuration. Either you
-+      pass your own config via the <literal>configfile</literal> setting
-+      of <literal>linuxManualConfig</literal>:
++      This section focuses on configuring a web-based server on top of
++      the Apache HTTP server, which uses
++      <link xlink:href="http://www.webdav.org/">WebDAV</link>/<link xlink:href="http://www.webdav.org/deltav/WWW10/deltav-intro.htm">DeltaV</link>
++      for communication.
++    </para>
++    <para>
++      For more information on the general setup, please refer to the
++      <link xlink:href="http://svnbook.red-bean.com/en/1.7/svn-book.html#svn.serverconfig.httpd">the
++      appropriate section of the Subversion book</link>.
++    </para>
++    <para>
++      To configure, include in
++      <literal>/etc/nixos/configuration.nix</literal> code to activate
++      Apache HTTP, setting
++      <link xlink:href="options.html#opt-services.httpd.adminAddr"><literal>services.httpd.adminAddr</literal></link>
++      appropriately:
 +    </para>
 +    <programlisting language="bash">
-+custom-kernel = super.linuxManualConfig {
-+  inherit (super) stdenv hostPlatform;
-+  inherit (linux_4_9) src;
-+  version = &quot;${linux_4_9.version}-custom&quot;;
-+
-+  configfile = /home/me/my_kernel_config;
-+  allowImportFromDerivation = true;
-+};
++services.httpd.enable = true;
++services.httpd.adminAddr = ...;
++networking.firewall.allowedTCPPorts = [ 80 443 ];
 +</programlisting>
 +    <para>
-+      You can edit the config with this snippet (by default
-+      <literal>make menuconfig</literal> won't work out of the box on
-+      nixos):
-+    </para>
-+    <programlisting>
-+nix-shell -E 'with import &lt;nixpkgs&gt; {}; kernelToOverride.overrideAttrs (o: {nativeBuildInputs=o.nativeBuildInputs ++ [ pkg-config ncurses ];})'
-+</programlisting>
-+    <para>
-+      or you can let nixpkgs generate the configuration. Nixpkgs
-+      generates it via answering the interactive kernel utility
-+      <literal>make config</literal>. The answers depend on parameters
-+      passed to
-+      <literal>pkgs/os-specific/linux/kernel/generic.nix</literal>
-+      (which you can influence by overriding
-+      <literal>extraConfig, autoModules, modDirVersion, preferBuiltin, extraConfig</literal>).
++      For a simple Subversion server with basic authentication,
++      configure the Subversion module for Apache as follows, setting
++      <literal>hostName</literal> and <literal>documentRoot</literal>
++      appropriately, and <literal>SVNParentPath</literal> to the parent
++      directory of the repositories,
++      <literal>AuthzSVNAccessFile</literal> to the location of the
++      <literal>.authz</literal> file describing access permission, and
++      <literal>AuthUserFile</literal> to the password file.
 +    </para>
 +    <programlisting language="bash">
-+mptcp93.override ({
-+  name=&quot;mptcp-local&quot;;
-+
-+  ignoreConfigErrors = true;
-+  autoModules = false;
-+  kernelPreferBuiltin = true;
-+
-+  enableParallelBuilding = true;
-+
-+  extraConfig = ''
-+    DEBUG_KERNEL y
-+    FRAME_POINTER y
-+    KGDB y
-+    KGDB_SERIAL_CONSOLE y
-+    DEBUG_INFO y
-+  '';
-+});
++services.httpd.extraModules = [
++    # note that order is *super* important here
++    { name = &quot;dav_svn&quot;; path = &quot;${pkgs.apacheHttpdPackages.subversion}/modules/mod_dav_svn.so&quot;; }
++    { name = &quot;authz_svn&quot;; path = &quot;${pkgs.apacheHttpdPackages.subversion}/modules/mod_authz_svn.so&quot;; }
++  ];
++  services.httpd.virtualHosts = {
++    &quot;svn&quot; = {
++       hostName = HOSTNAME;
++       documentRoot = DOCUMENTROOT;
++       locations.&quot;/svn&quot;.extraConfig = ''
++           DAV svn
++           SVNParentPath REPO_PARENT
++           AuthzSVNAccessFile ACCESS_FILE
++           AuthName &quot;SVN Repositories&quot;
++           AuthType Basic
++           AuthUserFile PASSWORD_FILE
++           Require valid-user
++      '';
++    }
 +</programlisting>
-+  </section>
-+  <section xml:id="sec-linux-config-developing-modules">
-+    <title>Developing kernel modules</title>
 +    <para>
-+      When developing kernel modules it's often convenient to run
-+      edit-compile-run loop as quickly as possible. See below snippet as
-+      an example of developing <literal>mellanox</literal> drivers.
++      The key <literal>&quot;svn&quot;</literal> is just a symbolic name
++      identifying the virtual host. The
++      <literal>&quot;/svn&quot;</literal> in
++      <literal>locations.&quot;/svn&quot;.extraConfig</literal> is the
++      path underneath which the repositories will be served.
++    </para>
++    <para>
++      <link xlink:href="https://wiki.archlinux.org/index.php/Subversion">This
++      page</link> explains how to set up the Subversion configuration
++      itself. This boils down to the following:
++    </para>
++    <para>
++      Underneath <literal>REPO_PARENT</literal> repositories can be set
++      up as follows:
 +    </para>
 +    <programlisting>
-+$ nix-build '&lt;nixpkgs&gt;' -A linuxPackages.kernel.dev
-+$ nix-shell '&lt;nixpkgs&gt;' -A linuxPackages.kernel
-+$ unpackPhase
-+$ cd linux-*
-+$ make -C $dev/lib/modules/*/build M=$(pwd)/drivers/net/ethernet/mellanox modules
-+# insmod ./drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.ko
++$ svn create REPO_NAME
 +</programlisting>
++    <para>
++      Repository files need to be accessible by
++      <literal>wwwrun</literal>:
++    </para>
++    <programlisting>
++$ chown -R wwwrun:wwwrun REPO_PARENT
++</programlisting>
++    <para>
++      The password file <literal>PASSWORD_FILE</literal> can be created
++      as follows:
++    </para>
++    <programlisting>
++$ htpasswd -cs PASSWORD_FILE USER_NAME
++</programlisting>
++    <para>
++      Additional users can be set up similarly, omitting the
++      <literal>c</literal> flag:
++    </para>
++    <programlisting>
++$ htpasswd -s PASSWORD_FILE USER_NAME
++</programlisting>
++    <para>
++      The file describing access permissions
++      <literal>ACCESS_FILE</literal> will look something like the
++      following:
++    </para>
++    <programlisting language="bash">
++[/]
++* = r
++
++[REPO_NAME:/]
++USER_NAME = rw
++</programlisting>
++    <para>
++      The Subversion repositories will be accessible as
++      <literal>http://HOSTNAME/svn/REPO_NAME</literal>.
++    </para>
 +  </section>
 +</chapter>
