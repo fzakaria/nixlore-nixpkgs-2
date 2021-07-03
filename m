@@ -1,33 +1,68 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] staticjinja: 2.1.0 -> 3.0.1
-Date: Sat, 03 Jul 2021 16:25:31 +0000
-Message-ID: <129156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] staticjinja: 2.1.0 -> 3.0.1
+Date: Sat, 03 Jul 2021 16:25:32 +0000
+Message-ID: <129156.patch.f93e9e98e947@nixpkgs.nixlore.dev>
+In-Reply-To: <129156@nixpkgs.nixlore.dev>
+References: <129156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129156/commits/f93e9e98e947630b24362220b1112101a65a2b63
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129156
-base-commit: 9598d61c1f085955625d33c5ffa092c3645257a3
+ nixos/doc/manual/from_md/release-notes/rl-2111.section.xml | 2 +-
+ nixos/doc/manual/release-notes/rl-2111.section.md          | 2 +-
+ pkgs/development/python-modules/staticjinja/default.nix    | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 6f4079ea9bbd..f3c4d1466852 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -64,7 +64,7 @@
+       <listitem>
+         <para>
+           The <literal>staticjinja</literal> package has been upgraded
+-          from 1.0.4 to 2.0.0
++          from 1.0.4 to 3.0.1
+         </para>
+       </listitem>
+       <listitem>
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 1f532a296ea0..536c77fb7886 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -20,7 +20,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
+ 
+-- The `staticjinja` package has been upgraded from 1.0.4 to 2.0.0
++- The `staticjinja` package has been upgraded from 1.0.4 to 3.0.1
+ 
+ - `services.geoip-updater` was broken and has been replaced by [services.geoipupdate](options.html#opt-services.geoipupdate.enable).
+ 
+diff --git a/pkgs/development/python-modules/staticjinja/default.nix b/pkgs/development/python-modules/staticjinja/default.nix
+index 0681218cd0a5..dc36066ec304 100644
+--- a/pkgs/development/python-modules/staticjinja/default.nix
++++ b/pkgs/development/python-modules/staticjinja/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "staticjinja";
+-  version = "2.1.0";
++  version = "3.0.1";
+   format = "pyproject";
+ 
+   # No tests in pypi
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "staticjinja";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-VKsDvWEurBdckWbPG5hQLK3dzdM7XVbrp23fR5wp1xk=";
++    sha256 = "sha256-W4q0vG8Kl2gCmA8UnUbdiGRtghhdnWxIJXFIIa6BogA=";
+   };
+ 
+   nativeBuildInputs = [
