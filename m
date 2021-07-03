@@ -1,27 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tts: 0.0.15.1 -> 0.1.2
-Date: Sat, 03 Jul 2021 19:57:26 +0000
-Message-ID: <129170.rc663402762@nixpkgs.nixlore.dev>
-In-Reply-To: <129170.rc663400969@nixpkgs.nixlore.dev>
-References: <129170@nixpkgs.nixlore.dev> <129170.rc663400969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linkerd_edge: 21.6.3 -> 21.7.1
+Date: Sat, 03 Jul 2021 20:06:11 +0000
+Message-ID: <129172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129170#discussion_r663402762
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129172
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gruut-ipa/default.nix b/pkgs/development/python-modules/gruut-ipa/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  pname = "gruut-ipa";
-> +  version = "0.9.2";
-> +  format = "setuptools";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "rhasspy";
-> +    repo = pname;
-> +    rev = "df74f7dff562d868ad8088b7251f9e7206271d37";
+linkerd_edge: 21.6.3 -> 21.7.1
 
-As soon as I get `python-crfsuite` running. If I don't then :man_shrugging:.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129172
+base-commit: 5bcb49475fe467c3987cd4bfc7667d4fc781239a
