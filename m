@@ -1,19 +1,27 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "petrosagg" <petrosagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacevim: 1.6.0 -> 1.7.0
-Date: Sat, 03 Jul 2021 10:27:58 +0000
-Message-ID: <128907.c873384065@nixpkgs.nixlore.dev>
-In-Reply-To: <128907@nixpkgs.nixlore.dev>
-References: <128907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materialize: 0.8.0 -> 0.8.1
+Date: Sat, 03 Jul 2021 10:31:42 +0000
+Message-ID: <128638.rc663348704@nixpkgs.nixlore.dev>
+In-Reply-To: <128638.rc660989290@nixpkgs.nixlore.dev>
+References: <128638@nixpkgs.nixlore.dev> <128638.rc660989290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128907#issuecomment-873384065
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128638#discussion_r663348704
+X-GitHub-Login: petrosagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128907` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
+> @@ -40,17 +40,17 @@ let
+> [...]
+> -  rev = "b2fe225f1afcfec4912976bdaa4a44caf3ca0842";
+> +  version = "0.8.1";
+> +  rev = "ef996c54db7c9504690b9f230a4a676ae1fb617f";
+>  
+>    src = fetchFromGitHub {
+>      owner = "MaterializeInc";
+>      repo = pname;
+>      inherit rev;
 
-  1 package built:
-
-- spacevim
+That makes sense, fixed
