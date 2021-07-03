@@ -1,40 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charis-sil: 5.000 -> 6.000
-Date: Sat, 03 Jul 2021 09:49:45 +0000
-Message-ID: <129104.patch.a2f0475b3ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <129104@nixpkgs.nixlore.dev>
-References: <129104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: Disable libvpx support when cross-compiling
+Date: Sat, 03 Jul 2021 09:51:34 +0000
+Message-ID: <129105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129104/commits/a2f0475b3ff95854948ad0e93d72caf282947bcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129105
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/charis-sil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Because libvpx fails to cross-compile.
 
-diff --git a/pkgs/data/fonts/charis-sil/default.nix b/pkgs/data/fonts/charis-sil/default.nix
-index 44b40c72b58f..6639cb57d8ba 100644
---- a/pkgs/data/fonts/charis-sil/default.nix
-+++ b/pkgs/data/fonts/charis-sil/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- 
- let
--  version = "5.000";
-+  version = "6.000";
- in
-   fetchzip rec {
-     name = "charis-sil-${version}";
-@@ -14,7 +14,7 @@ in
-       unzip -j $downloadedFile \*OFL.txt \*OFL-FAQ.txt \*README.txt \*FONTLOG.txt -d "$out/share/doc/${name}"
-     '';
- 
--    sha256 = "1a220s8n0flvcdkazqf5g10v6r55s2an308slvvarynpj6l7x27n";
-+    sha256 = "sha256-eMmC893rI42qzZVCI17i9XSAbQzXCK2fHVe5Pf1/VnM=";
- 
-     meta = with lib; {
-       homepage = "https://software.sil.org/charis";
+###### Motivation for this change
+
+Not ideal but still better than broken cross-compilation :)
+I wasn't able to fix cross-compilation for `libvpx` (multiple issues, I only got past the `aarch64-unknown-linux-gnu-gcc: error: unrecognized command line option` errors before I gave up) but feel free to give it a go if you want.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129105
+base-commit: ed45204084663a12b468453cd83abaaec0076a47
