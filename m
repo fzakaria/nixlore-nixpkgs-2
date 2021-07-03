@@ -1,17 +1,59 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: fix build after python3Packages updates
-Date: Sat, 03 Jul 2021 18:48:06 +0000
-Message-ID: <129137.c873453103@nixpkgs.nixlore.dev>
-In-Reply-To: <129137@nixpkgs.nixlore.dev>
-References: <129137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastparquet: 0.5.0 -> 0.6.3
+Date: Sat, 03 Jul 2021 18:51:36 +0000
+Message-ID: <129140.c873453602@nixpkgs.nixlore.dev>
+In-Reply-To: <129140@nixpkgs.nixlore.dev>
+References: <129140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129137#issuecomment-873453103
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129140#issuecomment-873453602
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM generally, but I think there is a way to fix collisions. Will check.
+Result of `nixpkgs-review pr 129140` at 147ea738 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'd be very happy have a fix for the collisions! (I implemented the workaround with using six-1.16.0 as I didn't see your message before after I made the change.)
+  4 packages built successfully:
+
+- python38Packages.cramjam
+- python38Packages.datashader
+- python38Packages.fastparquet
+- python39Packages.cramjam
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/cramjam/default.nix:37:15:
+```
+   |
+37 |   patches = [ ./Cargo.lock.patch ];
+   |               ^
+```
+--------
+
+Result of `nixpkgs-review pr 129140` at 147ea738 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- python38Packages.datashader
+
+  3 packages built successfully:
+
+- python38Packages.cramjam
+- python38Packages.fastparquet
+- python39Packages.cramjam
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/cramjam/default.nix:37:15:
+```
+   |
+37 |   patches = [ ./Cargo.lock.patch ];
+   |               ^
+```
