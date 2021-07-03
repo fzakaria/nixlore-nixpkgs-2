@@ -1,17 +1,16 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alda: 1.4.4 -> 1.5.0
-Date: Sat, 03 Jul 2021 00:36:47 +0000
-Message-ID: <129055.r698549653@nixpkgs.nixlore.dev>
-In-Reply-To: <129055@nixpkgs.nixlore.dev>
-References: <129055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] praat: 6.0.43 -> 6.1.50
+Date: Sat, 03 Jul 2021 00:37:09 +0000
+Message-ID: <128774.c873315962@nixpkgs.nixlore.dev>
+In-Reply-To: <128774@nixpkgs.nixlore.dev>
+References: <128774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129055#pullrequestreview-698549653
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128774#issuecomment-873315962
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+@ofborg eval
+@ofborg build praat
