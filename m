@@ -1,15 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 14:22:22 +0000
-Message-ID: <129081.c873414790@nixpkgs.nixlore.dev>
-In-Reply-To: <129081@nixpkgs.nixlore.dev>
-References: <129081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 2.8.3 -> 2.8.4
+Date: Sat, 03 Jul 2021 14:23:02 +0000
+Message-ID: <129134.c873414856@nixpkgs.nixlore.dev>
+In-Reply-To: <129134@nixpkgs.nixlore.dev>
+References: <129134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873414790
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129134#issuecomment-873414856
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this package is still valid?
+Ok, thanks for the quick reply and this PR :) In that case it's probably best to wait for another maintainer as this package can sometimes be tricky to maintain.
