@@ -1,27 +1,16 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 16:28:33 +0000
-Message-ID: <129081.rc663383349@nixpkgs.nixlore.dev>
-In-Reply-To: <129081.rc663356396@nixpkgs.nixlore.dev>
-References: <129081@nixpkgs.nixlore.dev> <129081.rc663356396@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jul 2021 16:29:05 +0000
+Message-ID: <129081.c873433514@nixpkgs.nixlore.dev>
+In-Reply-To: <129081@nixpkgs.nixlore.dev>
+References: <129081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#discussion_r663383349
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873433514
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/librewolf-bin/default.nix b/pkgs/applications/networking/browsers/librewolf-bin/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    '';
-> +
-> +  meta = with lib; {
-> +    description = "A fork of Firefox, focused on privacy, security and freedom.";
-> +    homepage = "https://librewolf-community.gitlab.io/";
-> +    license = licenses.mpl20;
-> +    maintainers = with maintainers; [ dan4ik605743 ];
-> +    platforms = platforms.linux;
-
-Thank you. I'll try!
+In nixpkgs it is preferable to build the package from source, rather than using the prebuilt-binary that it also ships with.
+Nix/NixOS is a source based package manager/distribution (just like gentoo), that just happens to have a binary cache that caches the results of the binaries that Hydra compiled from source.
