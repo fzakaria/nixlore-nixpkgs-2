@@ -1,38 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] duckdb: 0.2.2 -> 0.2.7
-Date: Sat, 03 Jul 2021 12:40:13 +0000
-Message-ID: <129127.patch.698a49a14cdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.duckdb: minor updates
+Date: Sat, 03 Jul 2021 12:40:14 +0000
+Message-ID: <129127.patch.e197447e564a@nixpkgs.nixlore.dev>
 In-Reply-To: <129127@nixpkgs.nixlore.dev>
 References: <129127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129127/commits/698a49a14cdccbae29f7e3b190ec09eb488279a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129127/commits/e197447e564aef3dc5650c5a18b3f883c4d10f49
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/duckdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/duckdb/default.nix         | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
-index 60ccf5aeeb23..e63f2c3cfd68 100644
---- a/pkgs/development/libraries/duckdb/default.nix
-+++ b/pkgs/development/libraries/duckdb/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
+index 4a4dd279a52e..fd360bfbd120 100644
+--- a/pkgs/development/python-modules/duckdb/default.nix
++++ b/pkgs/development/python-modules/duckdb/default.nix
+@@ -5,7 +5,7 @@
+ , pandas
+ , pybind11
+ , setuptools-scm
+-, pytestrunner
++, pytest-runner
+ , pytestCheckHook
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "duckdb";
--  version = "0.2.2";
-+  version = "0.2.7";
+@@ -28,18 +28,24 @@ buildPythonPackage rec {
+   nativeBuildInputs = [
+     pybind11
+     setuptools-scm
+-    pytestrunner
++    pytest-runner
+   ];
  
-   src = fetchFromGitHub {
-     owner = "cwida";
-     repo = "duckdb";
-     rev = "v${version}";
--    sha256 = "1pzz2zjzpvji5am21vd9kjxj0pnxsjmrsfqrym9h2rk2mi7p2cx8";
-+    sha256 = "0cnqq2n1424fqg7gfyvrwkk6nvjal2fm5n08xc8q28ynyhq4sfmj";
+-  propagatedBuildInputs = [ numpy pandas ];
++  propagatedBuildInputs = [
++    numpy
++    pandas
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  checkInputs = [ pytestCheckHook ];
+   pythonImportsCheck = [ "duckdb" ];
+ 
+   meta = with lib; {
+-    description = "DuckDB is an embeddable SQL OLAP Database Management System";
+-    homepage = "https://pypi.python.org/pypi/duckdb";
++    description = "Python binding for DuckDB";
++    homepage = "https://duckdb.org/";
+     license = licenses.mit;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc ];
    };
- 
-   nativeBuildInputs = [ cmake ];
+ }
