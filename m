@@ -1,27 +1,39 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coturn: Support secrets file for configuring the static-auth-secret
-Date: Sat, 03 Jul 2021 07:11:33 +0000
-Message-ID: <129059.rc663329620@nixpkgs.nixlore.dev>
-In-Reply-To: <129059.rc663329214@nixpkgs.nixlore.dev>
-References: <129059@nixpkgs.nixlore.dev> <129059.rc663329214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains: update script improvements
+Date: Sat, 03 Jul 2021 07:23:13 +0000
+Message-ID: <129087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129059#discussion_r663329620
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129087
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/coturn.nix b/nixos/modules/services/networking/coturn.nix
-> @@ -293,42 +301,65 @@ in {
-> [...]
-> +        };
-> +      };
-> +    systemd.tmpfiles.rules = [
-> +      "d  /run/coturn 0700 turnserver turnserver - -"
-> +    ];
-> +  }]));
-> +
-> +  passthru.tests.coturn = nixosTests.coturn;
+Fix some warnings and allow updating only the free modules.
 
-I see. Thank you.
+###### Motivation for this change
+
+Remove warnings, avoid putting time into unfree stuff
+
+###### Things done
+
+Tested IntelliJ IDEA CE
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129087
+base-commit: 93c9e5854d87b8e7eeafda2ead4b375d75500c80
