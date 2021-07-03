@@ -1,31 +1,39 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blas-reference: 3.8.0 -> 3.10.0
+Subject: [PATCH 1/1] katago: 1.9.0 -> 1.9.1
 Date: Sat, 03 Jul 2021 18:11:20 +0000
-Message-ID: <129060.c873447692@nixpkgs.nixlore.dev>
-In-Reply-To: <129060@nixpkgs.nixlore.dev>
-References: <129060@nixpkgs.nixlore.dev>
+Message-ID: <129164.patch.c22c07f53024@nixpkgs.nixlore.dev>
+In-Reply-To: <129164@nixpkgs.nixlore.dev>
+References: <129164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129060#issuecomment-873447692
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129164/commits/c22c07f53024457764d70dc83edb1b0ab5a758c0
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On macos 10.15:
-> 
-> ```
-> builder for '/nix/store/n81ykbrsbzg9z3gqqri82ydaa2zh8dn0-blas-3.10.0.drv' failed with exit code 1; last 10 log lines:
->   a - zhemm.o
->   a - zherk.o
->   a - zher2k.o
->   a - lsame.o
->   a - xerbla.o
->   a - xerbla_array.o
->   ranlib libblas.a
->   installing
->   post-installation fixup
->   error: install_name_tool: input file: /nix/store/j45979wqj7fngbxm2l692sqlh86r5x4q-blas-3.10.0/lib/libblas.so.3.10.0 is not a Mach-O file
-> ```
+---
+ pkgs/games/katago/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Can you check what this file actually is? Tipp with `nix-build --keep-failed`
+diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
+index 1dffd3864de7..2457cd1cf961 100644
+--- a/pkgs/games/katago/default.nix
++++ b/pkgs/games/katago/default.nix
+@@ -33,14 +33,14 @@ let
+ 
+ in env.mkDerivation rec {
+   pname = "katago";
+-  version = "1.9.0";
++  version = "1.9.1";
+   githash = "b846bddd88fbc5353e4a93fa514f6cbf45358362";
+ 
+   src = fetchFromGitHub {
+     owner = "lightvector";
+     repo = "katago";
+     rev = "v${version}";
+-    sha256 = "sha256-6J1UY05NweXLw8D4kOXG3KkCxJRsrQ9NBYWu2Xzu9JI=";
++    sha256 = "sha256-sAtPOqGe6fZ9mAtLdp80fTALXVkP9WdWQU2iTFGXe24=";
+   };
+ 
+   fakegit = writeShellScriptBin "git" "echo ${githash}";
