@@ -1,16 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] [staging] python3: 3.8 -> 3.9
-Date: Sat, 03 Jul 2021 09:35:15 +0000
-Message-ID: <128634.c873377717@nixpkgs.nixlore.dev>
-In-Reply-To: <128634@nixpkgs.nixlore.dev>
-References: <128634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bleak: 0.11.0 -> 0.12.0
+Date: Sat, 03 Jul 2021 09:48:42 +0000
+Message-ID: <129052.c873379549@nixpkgs.nixlore.dev>
+In-Reply-To: <129052@nixpkgs.nixlore.dev>
+References: <129052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128634#issuecomment-873377717
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129052#issuecomment-873379549
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm It looks like `google-compute-engine` doesn't require `boto` (which doesn't support Python 3.9) in newer versions: https://github.com/GoogleCloudPlatform/compute-image-packages/blob/506b9a0dbffec5620887660cd42c57b3cbbadba6/packages/python-google-compute-engine/setup.py#L23-L26
-Could you look into updating it?
+Result of `nixpkgs-review pr 129052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages built:
+
+- home-assistant
+- idasen (python38Packages.idasen)
+- python38Packages.bleak
+- python38Packages.pykulersky
+- python38Packages.pyzerproc
+- python39Packages.bleak
+- python39Packages.idasen
+- python39Packages.pykulersky
+- python39Packages.pyzerproc
