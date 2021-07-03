@@ -1,17 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 14:12:35 +0000
-Message-ID: <129081.c873413683@nixpkgs.nixlore.dev>
-In-Reply-To: <129081@nixpkgs.nixlore.dev>
-References: <129081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 2.8.3 -> 2.8.4
+Date: Sat, 03 Jul 2021 14:13:38 +0000
+Message-ID: <129134.c873413797@nixpkgs.nixlore.dev>
+In-Reply-To: <129134@nixpkgs.nixlore.dev>
+References: <129134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873413683
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129134#issuecomment-873413797
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you saying that in order to build it from source we need Glibc 2.33? Why wont we start by updating Glibc then?
-
-Not even for source. And just for the binary. Yes, you need glibc-2.33
+@Kranzes would you also be interested to become a maintainer for `tdestkop` (i.e. regularly performing updates and respoinding to issues/PRs)?
