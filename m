@@ -1,34 +1,27 @@
-From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] seafile-client: update source hash
-Date: Sat, 03 Jul 2021 19:51:28 +0000
-Message-ID: <129171.patch.4e3128d349b1@nixpkgs.nixlore.dev>
-In-Reply-To: <129171@nixpkgs.nixlore.dev>
-References: <129171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastparquet: 0.5.0 -> 0.6.3
+Date: Sat, 03 Jul 2021 19:56:42 +0000
+Message-ID: <129140.rc663402713@nixpkgs.nixlore.dev>
+In-Reply-To: <129140.patch.147ea7381f18@nixpkgs.nixlore.dev>
+References: <129140@nixpkgs.nixlore.dev> <129140.patch.147ea7381f18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129171/commits/4e3128d349b141267895ba2345f69f5312791913
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129140#discussion_r663402713
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the tag has been modified
+> diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
+> @@ -1,27 +1,59 @@
+> [...]
+> +    lz4
+> +    numba
+> +    numpy
+> +    pandas
+> +    python-snappy
+> +    thrift
+> +    zstandard
+> +    zstd
 
-(cherry picked from commit 1a4c9851c2b79c4d181d9c306476714ce6a217c9)
----
- pkgs/applications/networking/seafile-client/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-index f17d1fa3ae7e..446da4cdea32 100644
---- a/pkgs/applications/networking/seafile-client/default.nix
-+++ b/pkgs/applications/networking/seafile-client/default.nix
-@@ -10,7 +10,7 @@ mkDerivation rec {
-     owner = "haiwen";
-     repo = "seafile-client";
-     rev = "v${version}";
--    sha256 = "lhdKbR19ScNeezICf7vwZaeJikPjwbqrz42bo4lhxJs=";
-+    sha256 = "cG3OSqRhYnxlzfauQia6pM/1gu+iE5mtHTGk3kGMFH0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config cmake ];
+This is a lot of packages to propagate now. Upstream only lists five in its `requirements.txt`. Am I missing something?
