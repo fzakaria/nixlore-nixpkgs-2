@@ -1,30 +1,29 @@
-From: "photonsphere-org" <photonsphere-org@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: anbox local-/bin/sh: git: not found
-Date: Sat, 03 Jul 2021 11:22:57 +0000
-Message-ID: <129118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxlsxwriter: 1.0.6 -> 1.0.8
+Date: Sat, 03 Jul 2021 11:23:54 +0000
+Message-ID: <129112.c873392658@nixpkgs.nixlore.dev>
+In-Reply-To: <129112@nixpkgs.nixlore.dev>
+References: <129112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129118
-X-GitHub-Login: photonsphere-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129112#issuecomment-873392658
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempting to print anbox version results in git not found message (but git is installed, as indicated by the which command):
+Result of `nixpkgs-review pr 129112` at b4c419a4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```sh
-$ anbox version
-anbox local-/bin/sh: git: not found
+  2 packages built successfully:
 
-$ which git
-/run/current-system/sw/bin/git
-```
+- libxlsxwriter
+- sc-im
 
-Anbox is installed via `virtualisation.anbox.enable = true;` in `configuration.nix` and works fine.
+--------
 
-# a list of nixos modules affected by the problem
-module:
-```
+Result of `nixpkgs-review pr 129112` at b4c419a4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/129118
+  2 packages built successfully:
+
+- libxlsxwriter
+- sc-im
