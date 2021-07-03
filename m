@@ -1,17 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 16:48:39 +0000
-Message-ID: <129081.c873435929@nixpkgs.nixlore.dev>
-In-Reply-To: <129081@nixpkgs.nixlore.dev>
-References: <129081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: fix link to kodi-19.0 announcement
+Date: Sat, 03 Jul 2021 16:49:42 +0000
+Message-ID: <129153.c873436089@nixpkgs.nixlore.dev>
+In-Reply-To: <129153@nixpkgs.nixlore.dev>
+References: <129153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873435929
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129153#issuecomment-873436089
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, I didnt understand what you were trying to say.
-
-My build with appimage will end up in nixpkgs as librewolf-bin. Right?
+CI failed because... apparently we're maintaining the release notes both in markdown *and* docbook, and if the two formats have different content the build fails? (/me confused.)
