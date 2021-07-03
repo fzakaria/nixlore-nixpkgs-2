@@ -1,43 +1,43 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tflint: 0.29.1 -> 0.30.0
-Date: Sat, 03 Jul 2021 18:02:24 +0000
-Message-ID: <129162.patch.c77d628cc590@nixpkgs.nixlore.dev>
-In-Reply-To: <129162@nixpkgs.nixlore.dev>
-References: <129162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiohomekit: 0.3.0 -> 0.4.1
+Date: Sat, 03 Jul 2021 18:02:33 +0000
+Message-ID: <129163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129162/commits/c77d628cc590880897a3e38f5f8565bba07f2901
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129163
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/terraform-linters/tflint/releases/tag/v0.30.0
----
- pkgs/development/tools/analysis/tflint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.4.1
 
-diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
-index 9666bf006d72..a5798c6ad560 100644
---- a/pkgs/development/tools/analysis/tflint/default.nix
-+++ b/pkgs/development/tools/analysis/tflint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "tflint";
--  version = "0.29.1";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "terraform-linters";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1pkz8y3da7i4a3nm79a0640xjj4wfkx3dz6614c4hynqn5svji82";
-+    sha256 = "0xdn8xakywms8gcacmjvx0ivv37i3vj1d41c8sjlnf1s13q3zv7k";
-   };
- 
--  vendorSha256 = "0k8v49sr0jmljfl4fa5pnvzd5k3pg865h201114l6cs257sdkczk";
-+  vendorSha256 = "18w0wz3raysba99cxcc8pk4md9j438g4y2d2v2pk2l6qri9apscw";
- 
-   doCheck = false;
- 
+Change log:
+- https://github.com/Jc2k/aiohomekit/releases/tag/0.4.1
+- https://github.com/Jc2k/aiohomekit/releases/tag/0.4.0
+
+Depends on #128901
+
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/52472
+- Target Home Assistant release: 2021.7.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129163
+base-commit: f3fc8b9fa888afe3fa9d80ffb4ecab7d96fbeb04
