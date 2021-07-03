@@ -1,27 +1,17 @@
-From: "petrosagg" <petrosagg@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materialize: 0.8.0 -> 0.8.1
-Date: Sat, 03 Jul 2021 10:31:51 +0000
-Message-ID: <128638.rc663348720@nixpkgs.nixlore.dev>
-In-Reply-To: <128638.rc660989030@nixpkgs.nixlore.dev>
-References: <128638@nixpkgs.nixlore.dev> <128638.rc660989030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ecos: 2.0.7.post1 -> 2.0.8
+Date: Sat, 03 Jul 2021 11:28:46 +0000
+Message-ID: <129028.c873393264@nixpkgs.nixlore.dev>
+In-Reply-To: <129028@nixpkgs.nixlore.dev>
+References: <129028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128638#discussion_r663348720
-X-GitHub-Login: petrosagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129028#issuecomment-873393264
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
-> @@ -40,17 +40,17 @@ let
-> [...]
->      repo = pname;
->      inherit rev;
-> -    hash = "sha256:09q1bfgsp6j8l8wv2abgibndwfkg2w3nm4dif4qgdkd52fdg0kc5";
-> +    hash = "sha256:1lrv0q191rhdqk316557qk2a6b00vrf07j1g63ri6mp8ad1g8gk3";
->    };
->  
-> -  cargoSha256 = "sha256:0y2r4980dyajf2ql9vb2jxcsn0a2q0gd3f8v932fgjqw13ysmi0s";
-> +  cargoSha256 = "sha256:0fx7m1ci4zak7sm71kdiaj2l29rlqax15hd424i9yn4aj1bd358b";
+@drewrisinger _is_ `cvxpy` broken on master? Hydra seems happy with it and it builds (on master) locally for me.
 
-fixed
+Same failure with this PR though.
