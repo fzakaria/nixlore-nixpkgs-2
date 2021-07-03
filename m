@@ -1,36 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.markupsafe: update pname
-Date: Sat, 03 Jul 2021 12:48:17 +0000
-Message-ID: <129128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.markupsafe: update pname
+Date: Sat, 03 Jul 2021 12:48:18 +0000
+Message-ID: <129128.patch.c5a562e8bd87@nixpkgs.nixlore.dev>
+In-Reply-To: <129128@nixpkgs.nixlore.dev>
+References: <129128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129128/commits/c5a562e8bd8743b08cedadd92cf95ab6c31a85c1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Update pname
-- Update homepage
-- Add `pythonImportsCheck`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129128
-base-commit: 4dfa39c6250219f394d5469aac2ca9d5c7ccf96f
+ pkgs/development/python-modules/markupsafe/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/markupsafe/default.nix b/pkgs/development/python-modules/markupsafe/default.nix
+index d48359af0fc3..12845da7e37a 100644
+--- a/pkgs/development/python-modules/markupsafe/default.nix
++++ b/pkgs/development/python-modules/markupsafe/default.nix
+@@ -6,12 +6,13 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "MarkupSafe";
++  pname = "markupsafe";
+   version = "2.0.1";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "MarkupSafe";
++    inherit version;
+     sha256 = "02k2ynmqvvd0z0gakkf8s4idyb606r7zgga41jrkhqmigy06fk2r";
+   };
+ 
+@@ -19,11 +20,12 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [ "markupsafe" ];
++
+   meta = with lib; {
+     description = "Implements a XML/HTML/XHTML Markup safe string";
+-    homepage = "http://dev.pocoo.org";
++    homepage = "https://palletsprojects.com/p/markupsafe/";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ domenkozar ];
+   };
+-
+ }
