@@ -1,17 +1,31 @@
-From: "InternetUnexplorer" <InternetUnexplorer@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blender 2.93: broken compilation
-Date: Sat, 03 Jul 2021 08:57:06 +0000
-Message-ID: <129092.c873372897@nixpkgs.nixlore.dev>
-In-Reply-To: <129092@nixpkgs.nixlore.dev>
-References: <129092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swayidle, swaylock: support cross-compilation
+Date: Sat, 03 Jul 2021 09:00:33 +0000
+Message-ID: <129096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129092#issuecomment-873372897
-X-GitHub-Login: InternetUnexplorer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129096
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this will be fixed in #128997. Unfortunately, it targets staging and so it might take a while to reach the unstable channel.
+###### Motivation for this change
 
-In the meantime, Blender builds fine at commit https://github.com/NixOS/nixpkgs/commit/9959bb87e828206c365d87fee72ff740a4a89dcc :)
+Support cross-compilation for sway packages (sway-idle and sway-lock).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129096
+base-commit: 290640cf835552fb35d2e8f785a5e9f57e3ad5ba
