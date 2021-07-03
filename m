@@ -1,120 +1,59 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.python-lsp-server: init at 1.1.0
-Date: Sat, 03 Jul 2021 11:41:23 +0000
-Message-ID: <129120.patch.bebb18083ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pyls-spyder: fix build
+Date: Sat, 03 Jul 2021 11:41:24 +0000
+Message-ID: <129120.patch.98dbeb6b790d@nixpkgs.nixlore.dev>
 In-Reply-To: <129120@nixpkgs.nixlore.dev>
 References: <129120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129120/commits/bebb18083ffa6b89946b76ebe3cb07fa929487c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129120/commits/98dbeb6b790de67b9d8f39968e09836304516fb9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-lsp-server/default.nix             | 81 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-lsp-server/default.nix
+ .../python-modules/pyls-spyder/default.nix    | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
-new file mode 100644
-index 000000000000..6a2c396ecf89
---- /dev/null
-+++ b/pkgs/development/python-modules/python-lsp-server/default.nix
-@@ -0,0 +1,81 @@
+diff --git a/pkgs/development/python-modules/pyls-spyder/default.nix b/pkgs/development/python-modules/pyls-spyder/default.nix
+index 4e0029783eb6..61b0fa7449bc 100644
+--- a/pkgs/development/python-modules/pyls-spyder/default.nix
++++ b/pkgs/development/python-modules/pyls-spyder/default.nix
+@@ -1,18 +1,29 @@
+-{ lib, buildPythonPackage, fetchPypi, python-language-server }:
 +{ lib
-+, autopep8
 +, buildPythonPackage
 +, fetchFromGitHub
-+, flake8
-+, flaky
-+, jedi
-+, matplotlib
-+, mccabe
-+, numpy
-+, pandas
-+, pluggy
-+, pycodestyle
-+, pydocstyle
-+, pyflakes
-+, pylint
-+, pyqt5
++, python-lsp-server
 +, pytestCheckHook
-+, python-lsp-jsonrpc
-+, pythonOlder
-+, rope
-+, ujson
-+, yapf
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "python-lsp-server";
-+  version = "1.1.0";
-+  disabled = pythonOlder "3.6";
-+
+ 
+ buildPythonPackage rec {
+   pname = "pyls-spyder";
+   version = "0.4.0";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "45a321c83f64267d82907492c55199fccabda45bc872dd23bf1efd08edac1b0b";
 +  src = fetchFromGitHub {
-+    owner = "python-lsp";
++    owner = "spyder-ide";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "1akdpfnylqg2mcwpkqmdwcg6j6hab23slp5rfjfidhphig2f2yjv";
-+  };
-+
++    sha256 = "11ajbsia60d4c9s6m6rbvaqp1d69fcdbq6a98lkzkkzv2b9pdhkk";
+   };
+ 
+-  propagatedBuildInputs = [ python-language-server ];
 +  propagatedBuildInputs = [
-+    autopep8
-+    flake8
-+    jedi
-+    mccabe
-+    pluggy
-+    pycodestyle
-+    pydocstyle
-+    pyflakes
-+    pylint
-+    python-lsp-jsonrpc
-+    rope
-+    ujson
-+    yapf
++    python-lsp-server
 +  ];
 +
 +  checkInputs = [
-+    flaky
-+    matplotlib
-+    numpy
-+    pandas
-+    pyqt5
 +    pytestCheckHook
 +  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--cov-report html --cov-report term --junitxml=pytest.xml" "" \
-+      --replace "--cov pylsp --cov test" ""
-+  '';
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d);
-+  '';
-+
-+  pythonImportsCheck = [ "pylsp" ];
-+
-+  meta = with lib; {
-+    description = "Python implementation of the Language Server Protocol";
-+    homepage = "https://github.com/python-lsp/python-lsp-server";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index abef85b75748..2569a12249d3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7000,6 +7000,8 @@ in {
  
-   python-lsp-jsonrpc = callPackage ../development/python-modules/python-lsp-jsonrpc { };
+-  # no tests
+-  doCheck = false;
+   pythonImportsCheck = [ "pyls_spyder" ];
  
-+  python-lsp-server = callPackage ../development/python-modules/python-lsp-server { };
-+
-   python-ly = callPackage ../development/python-modules/python-ly { };
- 
-   python-lz4 = callPackage ../development/python-modules/python-lz4 { };
+   meta = with lib; {
