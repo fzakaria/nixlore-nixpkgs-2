@@ -1,15 +1,36 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: issues with neovim 0.5.0 on an M1 macbook
-Date: Sat, 03 Jul 2021 10:30:26 +0000
-Message-ID: <129099.c873384376@nixpkgs.nixlore.dev>
-In-Reply-To: <129099@nixpkgs.nixlore.dev>
-References: <129099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.curio: 1.4 -> 1.5
+Date: Sat, 03 Jul 2021 10:34:05 +0000
+Message-ID: <129109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129099#issuecomment-873384376
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129109
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible for you to check if reverting https://github.com/NixOS/nixpkgs/commit/68a780e669e8dcc3abf7d2b9f0b1e3bf7cf2e76b fixes the issue?
+###### Motivation for this change
+Update to latest upstream release 1.5
+
+Change log: https://github.com/dabeaz/curio/blob/master/CHANGES
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129109
+base-commit: f78a648abc241a4b233b67d880914eed7680f517
