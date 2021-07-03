@@ -1,17 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 14:15:43 +0000
-Message-ID: <129081.c873414029@nixpkgs.nixlore.dev>
-In-Reply-To: <129081@nixpkgs.nixlore.dev>
-References: <129081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 2.8.3 -> 2.8.4
+Date: Sat, 03 Jul 2021 14:15:59 +0000
+Message-ID: <129134.c873414066@nixpkgs.nixlore.dev>
+In-Reply-To: <129134@nixpkgs.nixlore.dev>
+References: <129134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873414029
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129134#issuecomment-873414066
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Then i think we should focus on getting glibc 2.33 up and running instead of cluttering nixpkgs with more appimages.
-
-Oh well. There is another detail. A couple of versions below the new glibc is not needed. You can push it to nixpkgs for now. How do you like the idea?
+I have got the time to update tdesktop, but i dont have the knowledge to tinker with it and fix bugs of tdesktop in nixpkgs.
