@@ -1,42 +1,183 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/doc: convert Chapter 1, 3, 4 to CommonMark
-Date: Sat, 03 Jul 2021 16:13:01 +0000
-Message-ID: <129154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos: nixos/doc/manual/installation/obtaining.xml to CommonMark
+Date: Sat, 03 Jul 2021 16:13:02 +0000
+Message-ID: <129154.patch.e7c482f78974@nixpkgs.nixlore.dev>
+In-Reply-To: <129154@nixpkgs.nixlore.dev>
+References: <129154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129154/commits/e7c482f78974407d0a110959ef4bc89a4bcc2e50
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- [Related GitHub project](https://github.com/NixOS/nixpkgs/projects/37)
-- [Related Discourse post](https://discourse.nixos.org/t/happy-docsgiving/10214/28)
-
-###### Things done
-
-Do conversion of three files from DocBook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
-
-- `nixos/doc/manual/installation/obtaining.xml`
-- `nixos/doc/manual/installation/changing-config.xml`
-- `nixos/doc/manual/installation/upgrading.xml`
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129154
-base-commit: 9598d61c1f085955625d33c5ffa092c3645257a3
+ .../installation/obtaining.chapter.xml        | 48 +++++++++++++++++
+ .../doc/manual/installation/installation.xml  |  2 +-
+ .../manual/installation/obtaining.chapter.md  | 26 +++++++++
+ nixos/doc/manual/installation/obtaining.xml   | 54 -------------------
+ 4 files changed, 75 insertions(+), 55 deletions(-)
+ create mode 100644 nixos/doc/manual/from_md/installation/obtaining.chapter.xml
+ create mode 100644 nixos/doc/manual/installation/obtaining.chapter.md
+ delete mode 100644 nixos/doc/manual/installation/obtaining.xml
+
+diff --git a/nixos/doc/manual/from_md/installation/obtaining.chapter.xml b/nixos/doc/manual/from_md/installation/obtaining.chapter.xml
+new file mode 100644
+index 000000000000..a922feda2536
+--- /dev/null
++++ b/nixos/doc/manual/from_md/installation/obtaining.chapter.xml
+@@ -0,0 +1,48 @@
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-obtaining">
++  <title>Obtaining NixOS</title>
++  <para>
++    NixOS ISO images can be downloaded from the
++    <link xlink:href="https://nixos.org/nixos/download.html">NixOS
++    download page</link>. There are a number of installation options. If
++    you happen to have an optical drive and a spare CD, burning the
++    image to CD and booting from that is probably the easiest option.
++    Most people will need to prepare a USB stick to boot from.
++    <xref linkend="sec-booting-from-usb" /> describes the preferred
++    method to prepare a USB stick. A number of alternative methods are
++    presented in the
++    <link xlink:href="https://nixos.wiki/wiki/NixOS_Installation_Guide#Making_the_installation_media">NixOS
++    Wiki</link>.
++  </para>
++  <para>
++    As an alternative to installing NixOS yourself, you can get a
++    running NixOS system through several other means:
++  </para>
++  <itemizedlist>
++    <listitem>
++      <para>
++        Using virtual appliances in Open Virtualization Format (OVF)
++        that can be imported into VirtualBox. These are available from
++        the
++        <link xlink:href="https://nixos.org/nixos/download.html">NixOS
++        download page</link>.
++      </para>
++    </listitem>
++    <listitem>
++      <para>
++        Using AMIs for Amazon’s EC2. To find one for your region and
++        instance type, please refer to the
++        <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/ec2-amis.nix">list
++        of most recent AMIs</link>.
++      </para>
++    </listitem>
++    <listitem>
++      <para>
++        Using NixOps, the NixOS-based cloud deployment tool, which
++        allows you to provision VirtualBox and EC2 NixOS instances from
++        declarative specifications. Check out the
++        <link xlink:href="https://nixos.org/nixops">NixOps
++        homepage</link> for details.
++      </para>
++    </listitem>
++  </itemizedlist>
++</chapter>
+diff --git a/nixos/doc/manual/installation/installation.xml b/nixos/doc/manual/installation/installation.xml
+index 2901f462dee0..98dbc6d74fdc 100644
+--- a/nixos/doc/manual/installation/installation.xml
++++ b/nixos/doc/manual/installation/installation.xml
+@@ -10,7 +10,7 @@
+    first-time use.
+   </para>
+  </partintro>
+- <xi:include href="obtaining.xml" />
++ <xi:include href="../from_md/installation/obtaining.chapter.xml" />
+  <xi:include href="installing.xml" />
+  <xi:include href="changing-config.xml" />
+  <xi:include href="upgrading.xml" />
+diff --git a/nixos/doc/manual/installation/obtaining.chapter.md b/nixos/doc/manual/installation/obtaining.chapter.md
+new file mode 100644
+index 000000000000..832ec6146a9d
+--- /dev/null
++++ b/nixos/doc/manual/installation/obtaining.chapter.md
+@@ -0,0 +1,26 @@
++# Obtaining NixOS {#sec-obtaining}
++
++NixOS ISO images can be downloaded from the [NixOS download
++page](https://nixos.org/nixos/download.html). There are a number of
++installation options. If you happen to have an optical drive and a spare
++CD, burning the image to CD and booting from that is probably the
++easiest option. Most people will need to prepare a USB stick to boot
++from. [](#sec-booting-from-usb) describes the preferred method to
++prepare a USB stick. A number of alternative methods are presented in
++the [NixOS Wiki](https://nixos.wiki/wiki/NixOS_Installation_Guide#Making_the_installation_media).
++
++As an alternative to installing NixOS yourself, you can get a running
++NixOS system through several other means:
++
++-   Using virtual appliances in Open Virtualization Format (OVF) that
++    can be imported into VirtualBox. These are available from the [NixOS
++    download page](https://nixos.org/nixos/download.html).
++
++-   Using AMIs for Amazon's EC2. To find one for your region and
++    instance type, please refer to the [list of most recent
++    AMIs](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/ec2-amis.nix).
++
++-   Using NixOps, the NixOS-based cloud deployment tool, which allows
++    you to provision VirtualBox and EC2 NixOS instances from declarative
++    specifications. Check out the [NixOps
++    homepage](https://nixos.org/nixops) for details.
+diff --git a/nixos/doc/manual/installation/obtaining.xml b/nixos/doc/manual/installation/obtaining.xml
+deleted file mode 100644
+index 3b8671782ded..000000000000
+--- a/nixos/doc/manual/installation/obtaining.xml
++++ /dev/null
+@@ -1,54 +0,0 @@
+-<chapter xmlns="http://docbook.org/ns/docbook"
+-         xmlns:xlink="http://www.w3.org/1999/xlink"
+-         xmlns:xi="http://www.w3.org/2001/XInclude"
+-         version="5.0"
+-         xml:id="sec-obtaining">
+- <title>Obtaining NixOS</title>
+- <para>
+-  NixOS ISO images can be downloaded from the
+-  <link
+-xlink:href="https://nixos.org/nixos/download.html">NixOS download
+-  page</link>. There are a number of installation options. If you happen to
+-  have an optical drive and a spare CD, burning the image to CD and booting
+-  from that is probably the easiest option. Most people will need to prepare a
+-  USB stick to boot from. <xref linkend="sec-booting-from-usb"/> describes the
+-  preferred method to prepare a USB stick. A number of alternative methods are
+-  presented in the
+-  <link
+-xlink:href="https://nixos.wiki/wiki/NixOS_Installation_Guide#Making_the_installation_media">NixOS
+-  Wiki</link>.
+- </para>
+- <para>
+-  As an alternative to installing NixOS yourself, you can get a running NixOS
+-  system through several other means:
+-  <itemizedlist>
+-   <listitem>
+-    <para>
+-     Using virtual appliances in Open Virtualization Format (OVF) that can be
+-     imported into VirtualBox. These are available from the
+-     <link xlink:href="https://nixos.org/nixos/download.html">NixOS download
+-     page</link>.
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     Using AMIs for Amazon’s EC2. To find one for your region and instance
+-     type, please refer to the
+-     <link
+-    xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/ec2-amis.nix">list
+-     of most recent AMIs</link>.
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     Using NixOps, the NixOS-based cloud deployment tool, which allows you to
+-     provision VirtualBox and EC2 NixOS instances from declarative
+-     specifications. Check out the
+-     <link
+-    xlink:href="https://nixos.org/nixops">NixOps homepage</link> for
+-     details.
+-    </para>
+-   </listitem>
+-  </itemizedlist>
+- </para>
+-</chapter>
