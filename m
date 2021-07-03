@@ -1,15 +1,15 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome-flashback: backport gnome-flashback and panel fixes
-Date: Sat, 03 Jul 2021 18:27:11 +0000
-Message-ID: <128635.c873449976@nixpkgs.nixlore.dev>
-In-Reply-To: <128635@nixpkgs.nixlore.dev>
-References: <128635@nixpkgs.nixlore.dev>
+Subject: Re: gitlint: Broken Package
+Date: Sat, 03 Jul 2021 18:52:53 +0000
+Message-ID: <128998.c873453795@nixpkgs.nixlore.dev>
+In-Reply-To: <128998@nixpkgs.nixlore.dev>
+References: <128998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128635#issuecomment-873449976
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128998#issuecomment-873453795
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tyrion do you have your wm set up to report itself to dbus?
+`gitlint` doesn't work with later `click` releases. We have 8.0.1 and `gitlint` is pinning all releases (affects also `arrow`, I guess). It would requires that `gitlint` is overriding the releases.
