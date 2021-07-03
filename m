@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ase: 3.21.1 -> 3.22.0
-Date: Sat, 03 Jul 2021 07:55:47 +0000
-Message-ID: <129047.c873365450@nixpkgs.nixlore.dev>
-In-Reply-To: <129047@nixpkgs.nixlore.dev>
-References: <129047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mold: init at 0.9.2
+Date: Sat, 03 Jul 2021 08:08:38 +0000
+Message-ID: <128889.rc663334920@nixpkgs.nixlore.dev>
+In-Reply-To: <128889.patch.c64bc214efe7@nixpkgs.nixlore.dev>
+References: <128889@nixpkgs.nixlore.dev> <128889.patch.c64bc214efe7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129047#issuecomment-873365450
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#discussion_r663334920
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`lammps-cython` will be removed in #129085.
+> diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, fetchFromGitHub, lib, autoPatchelfHook, clang_12, cmake, lld_12, tbb, xxHash, zlib, openssl, git }:
+> +stdenv.mkDerivation rec {
+> +  pname = "mold";
+> +  version = "0.9.1";
+> +  meta = {
+
+Could you move meta section to end of expression? This will increase readability.
