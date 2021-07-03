@@ -1,15 +1,36 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
-Date: Sat, 03 Jul 2021 16:17:38 +0000
-Message-ID: <129081.c873431790@nixpkgs.nixlore.dev>
-In-Reply-To: <129081@nixpkgs.nixlore.dev>
-References: <129081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: point out that nixos-21.05 has gnuradio 3.9
+Date: Sat, 03 Jul 2021 16:20:07 +0000
+Message-ID: <129155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-873431790
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129155
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also where did you see that librefox requires glibc 2.33? wouldnt that mean firefox also needs it?
+###### Motivation for this change
+Logically re-apply 64c70a8c4c ("doc: point out that nixos-21.05 has gnuradio
+3.9"), because it was lost in the conversion from docbook to markdown, in
+commit 32c2dd304d ("docs: nixos release notes to CommonMark (2105)").
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129155
+base-commit: 9598d61c1f085955625d33c5ffa092c3645257a3
