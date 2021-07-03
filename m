@@ -1,42 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-outdated: 0.9.15 -> 0.9.17
-Date: Sat, 03 Jul 2021 03:57:21 +0000
-Message-ID: <129070.patch.e0c0477c1eb6@nixpkgs.nixlore.dev>
-In-Reply-To: <129070@nixpkgs.nixlore.dev>
-References: <129070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.dpdk: remove alias
+Date: Sat, 03 Jul 2021 04:09:20 +0000
+Message-ID: <129071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129070/commits/e0c0477c1eb62610be2a461d9cac37fbdc74a5f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129071
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/cargo-outdated/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This was causing evaluation errors in some instances.
 
-diff --git a/pkgs/tools/package-management/cargo-outdated/default.nix b/pkgs/tools/package-management/cargo-outdated/default.nix
-index fe8f743c71cc..beb04041861e 100644
---- a/pkgs/tools/package-management/cargo-outdated/default.nix
-+++ b/pkgs/tools/package-management/cargo-outdated/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-outdated";
--  version = "0.9.15";
-+  version = "0.9.17";
- 
-   src = fetchFromGitHub {
-     owner = "kbknapp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Cd0QWFeAAHSkeCVQvb+Fsg5nBoutV1k1kQpMkWpci2E=";
-+    sha256 = "sha256-Ian/vXGoPHecguQUp2IUgdLW6Ll8OdCA2W0WmoYPDrI=";
-   };
- 
--  cargoSha256 = "sha256-VngJMDVKIV8+ODHia2U2gKKPKskyKiuKhSnO6NJsJHI=";
-+  cargoSha256 = "sha256-eDu1dAs543AryUEsCY9COHrvuamQocCk0nBXDIdFmYs=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ]
+Fixes https://github.com/NixOS/nixpkgs/issues/127275
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129071
+base-commit: 69063eaf6253160ea6e0d8142147b358c6e28ea2
