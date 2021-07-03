@@ -1,35 +1,32 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] seafile-shared: update source hash, seafile-client: update source hash
-Date: Sat, 03 Jul 2021 10:46:53 +0000
-Message-ID: <129111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] seafile-shared: update source hash
+Date: Sat, 03 Jul 2021 10:46:54 +0000
+Message-ID: <129111.patch.8f901848bf50@nixpkgs.nixlore.dev>
+In-Reply-To: <129111@nixpkgs.nixlore.dev>
+References: <129111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129111/commits/8f901848bf509d3719c1805350194e301523b027
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It looks like the tags have been modified
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It looks like the tag has been modified
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129111
-base-commit: f78a648abc241a4b233b67d880914eed7680f517
+ pkgs/misc/seafile-shared/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
+index a94964d888d5..cc6d0ced6d1b 100644
+--- a/pkgs/misc/seafile-shared/default.nix
++++ b/pkgs/misc/seafile-shared/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     owner = "haiwen";
+     repo = "seafile";
+     rev = "v${version}";
+-    sha256 = "F6kLPWZb7FttyAP7pNEn+aRcAjvZlMNXrmuHMYa0Xig=";
++    sha256 = "QflLh3fj+jOq/8etr9aG8LGrvtIlB/htVkWbdO+GIbM=";
+   };
+ 
+   nativeBuildInputs = [
