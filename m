@@ -1,307 +1,374 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos: nixos/doc/manual/development/sources.xml to CommonMark
-Date: Sat, 03 Jul 2021 04:20:01 +0000
-Message-ID: <129074.patch.409934a6e5f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos: nixos/doc/manual/development/building-parts.xml to CommonMark
+Date: Sat, 03 Jul 2021 04:20:02 +0000
+Message-ID: <129074.patch.51bf2e175ea8@nixpkgs.nixlore.dev>
 In-Reply-To: <129074@nixpkgs.nixlore.dev>
 References: <129074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129074/commits/409934a6e5f29ea9b9ac0ffc186b9a4772c4145a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129074/commits/51bf2e175ea8f511f6ed94ecb6c7cca3a873ccd7
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/development/development.xml  |  2 +-
- .../doc/manual/development/sources.chapter.md | 77 ++++++++++++++++
- nixos/doc/manual/development/sources.xml      | 85 ------------------
- .../from_md/development/sources.chapter.xml   | 90 +++++++++++++++++++
- 4 files changed, 168 insertions(+), 86 deletions(-)
- create mode 100644 nixos/doc/manual/development/sources.chapter.md
- delete mode 100644 nixos/doc/manual/development/sources.xml
- create mode 100644 nixos/doc/manual/from_md/development/sources.chapter.xml
+ .../development/building-parts.chapter.md     |  74 +++++++++++
+ .../doc/manual/development/building-parts.xml | 121 -----------------
+ nixos/doc/manual/development/development.xml  |   2 +-
+ .../development/building-parts.chapter.xml    | 124 ++++++++++++++++++
+ 4 files changed, 199 insertions(+), 122 deletions(-)
+ create mode 100644 nixos/doc/manual/development/building-parts.chapter.md
+ delete mode 100644 nixos/doc/manual/development/building-parts.xml
+ create mode 100644 nixos/doc/manual/from_md/development/building-parts.chapter.xml
 
-diff --git a/nixos/doc/manual/development/development.xml b/nixos/doc/manual/development/development.xml
-index eb505567962c..d536d877add7 100644
---- a/nixos/doc/manual/development/development.xml
-+++ b/nixos/doc/manual/development/development.xml
-@@ -9,7 +9,7 @@
-    This chapter describes how you can modify and extend NixOS.
-   </para>
-  </partintro>
-- <xi:include href="sources.xml" />
-+ <xi:include href="../from_md/development/sources.chapter.xml" />
-  <xi:include href="writing-modules.xml" />
-  <xi:include href="building-parts.xml" />
-  <xi:include href="writing-documentation.xml" />
-diff --git a/nixos/doc/manual/development/sources.chapter.md b/nixos/doc/manual/development/sources.chapter.md
+diff --git a/nixos/doc/manual/development/building-parts.chapter.md b/nixos/doc/manual/development/building-parts.chapter.md
 new file mode 100644
-index 000000000000..88173f7135bd
+index 000000000000..79ddaa37140b
 --- /dev/null
-+++ b/nixos/doc/manual/development/sources.chapter.md
-@@ -0,0 +1,77 @@
-+# Getting the Sources {#sec-getting-sources}
++++ b/nixos/doc/manual/development/building-parts.chapter.md
+@@ -0,0 +1,74 @@
++# Building Specific Parts of NixOS {#sec-building-parts}
 +
-+By default, NixOS's `nixos-rebuild` command uses the NixOS and Nixpkgs
-+sources provided by the `nixos` channel (kept in
-+`/nix/var/nix/profiles/per-user/root/channels/nixos`). To modify NixOS,
-+however, you should check out the latest sources from Git. This is as
-+follows:
++With the command `nix-build`, you can build specific parts of your NixOS
++configuration. This is done as follows:
 +
 +```ShellSession
-+$ git clone https://github.com/NixOS/nixpkgs
-+$ cd nixpkgs
-+$ git remote update origin
++$ cd /path/to/nixpkgs/nixos
++$ nix-build -A config.option
 +```
 +
-+This will check out the latest Nixpkgs sources to `./nixpkgs` the NixOS
-+sources to `./nixpkgs/nixos`. (The NixOS source tree lives in a
-+subdirectory of the Nixpkgs repository.) The `nixpkgs` repository has
-+branches that correspond to each Nixpkgs/NixOS channel (see
-+[](#sec-upgrading) for more information about channels). Thus, the
-+Git branch `origin/nixos-17.03` will contain the latest built and tested
-+version available in the `nixos-17.03` channel.
++where `option` is a NixOS option with type "derivation" (i.e. something
++that can be built). Attributes of interest include:
 +
-+It's often inconvenient to develop directly on the master branch, since
-+if somebody has just committed (say) a change to GCC, then the binary
-+cache may not have caught up yet and you'll have to rebuild everything
-+from source. So you may want to create a local branch based on your
-+current NixOS version:
++`system.build.toplevel`
 +
-+```ShellSession
-+$ nixos-version
-+17.09pre104379.6e0b727 (Hummingbird)
++:   The top-level option that builds the entire NixOS system. Everything
++    else in your configuration is indirectly pulled in by this option.
++    This is what `nixos-rebuild` builds and what `/run/current-system`
++    points to afterwards.
 +
-+$ git checkout -b local 6e0b727
-+```
++    A shortcut to build this is:
 +
-+Or, to base your local branch on the latest version available in a NixOS
-+channel:
++    ```ShellSession
++    $ nix-build -A system
++    ```
 +
-+```ShellSession
-+$ git remote update origin
-+$ git checkout -b local origin/nixos-17.03
-+```
++`system.build.manual.manualHTML`
 +
-+(Replace `nixos-17.03` with the name of the channel you want to use.)
-+You can use `git merge` or `git
-+  rebase` to keep your local branch in sync with the channel, e.g.
++:   The NixOS manual.
 +
-+```ShellSession
-+$ git remote update origin
-+$ git merge origin/nixos-17.03
-+```
++`system.build.etc`
 +
-+You can use `git cherry-pick` to copy commits from your local branch to
-+the upstream branch.
++:   A tree of symlinks that form the static parts of `/etc`.
 +
-+If you want to rebuild your system using your (modified) sources, you
-+need to tell `nixos-rebuild` about them using the `-I` flag:
++`system.build.initialRamdisk` , `system.build.kernel`
 +
-+```ShellSession
-+# nixos-rebuild switch -I nixpkgs=/my/sources/nixpkgs
-+```
++:   The initial ramdisk and kernel of the system. This allows a quick
++    way to test whether the kernel and the initial ramdisk boot
++    correctly, by using QEMU's `-kernel` and `-initrd` options:
 +
-+If you want `nix-env` to use the expressions in `/my/sources`, use
-+`nix-env -f
-+  /my/sources/nixpkgs`, or change the default by adding a symlink in
-+`~/.nix-defexpr`:
++    ```ShellSession
++    $ nix-build -A config.system.build.initialRamdisk -o initrd
++    $ nix-build -A config.system.build.kernel -o kernel
++    $ qemu-system-x86_64 -kernel ./kernel/bzImage -initrd ./initrd/initrd -hda /dev/null
++    ```
 +
-+```ShellSession
-+$ ln -s /my/sources/nixpkgs ~/.nix-defexpr/nixpkgs
-+```
++`system.build.nixos-rebuild` , `system.build.nixos-install` , `system.build.nixos-generate-config`
 +
-+You may want to delete the symlink `~/.nix-defexpr/channels_root` to
-+prevent root's NixOS channel from clashing with your own tree (this may
-+break the command-not-found utility though). If you want to go back to
-+the default state, you may just remove the `~/.nix-defexpr` directory
-+completely, log out and log in again and it should have been recreated
-+with a link to the root channels.
-diff --git a/nixos/doc/manual/development/sources.xml b/nixos/doc/manual/development/sources.xml
++:   These build the corresponding NixOS commands.
++
++`systemd.units.unit-name.unit`
++
++:   This builds the unit with the specified name. Note that since unit
++    names contain dots (e.g. `httpd.service`), you need to put them
++    between quotes, like this:
++
++    ```ShellSession
++    $ nix-build -A 'config.systemd.units."httpd.service".unit'
++    ```
++
++    You can also test individual units, without rebuilding the whole
++    system, by putting them in `/run/systemd/system`:
++
++    ```ShellSession
++    $ cp $(nix-build -A 'config.systemd.units."httpd.service".unit')/httpd.service \
++        /run/systemd/system/tmp-httpd.service
++    # systemctl daemon-reload
++    # systemctl start tmp-httpd.service
++    ```
++
++    Note that the unit must not have the same name as any unit in
++    `/etc/systemd/system` since those take precedence over
++    `/run/systemd/system`. That's why the unit is installed as
++    `tmp-httpd.service` here.
+diff --git a/nixos/doc/manual/development/building-parts.xml b/nixos/doc/manual/development/building-parts.xml
 deleted file mode 100644
-index b333ccabb420..000000000000
---- a/nixos/doc/manual/development/sources.xml
+index 88369fb891b3..000000000000
+--- a/nixos/doc/manual/development/building-parts.xml
 +++ /dev/null
-@@ -1,85 +0,0 @@
+@@ -1,121 +0,0 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -        xmlns:xlink="http://www.w3.org/1999/xlink"
 -        xmlns:xi="http://www.w3.org/2001/XInclude"
 -        version="5.0"
--        xml:id="sec-getting-sources">
-- <title>Getting the Sources</title>
+-        xml:id="sec-building-parts">
+- <title>Building Specific Parts of NixOS</title>
 - <para>
--  By default, NixOS’s <command>nixos-rebuild</command> command uses the NixOS
--  and Nixpkgs sources provided by the <literal>nixos</literal> channel (kept in
--  <filename>/nix/var/nix/profiles/per-user/root/channels/nixos</filename>). To
--  modify NixOS, however, you should check out the latest sources from Git. This
--  is as follows:
+-  With the command <command>nix-build</command>, you can build specific parts
+-  of your NixOS configuration. This is done as follows:
 -<screen>
--<prompt>$ </prompt>git clone https://github.com/NixOS/nixpkgs
--<prompt>$ </prompt>cd nixpkgs
--<prompt>$ </prompt>git remote update origin
+-<prompt>$ </prompt>cd <replaceable>/path/to/nixpkgs/nixos</replaceable>
+-<prompt>$ </prompt>nix-build -A config.<replaceable>option</replaceable></screen>
+-  where <replaceable>option</replaceable> is a NixOS option with type
+-  “derivation” (i.e. something that can be built). Attributes of interest
+-  include:
+-  <variablelist>
+-   <varlistentry>
+-    <term>
+-     <varname>system.build.toplevel</varname>
+-    </term>
+-    <listitem>
+-     <para>
+-      The top-level option that builds the entire NixOS system. Everything else
+-      in your configuration is indirectly pulled in by this option. This is
+-      what <command>nixos-rebuild</command> builds and what
+-      <filename>/run/current-system</filename> points to afterwards.
+-     </para>
+-     <para>
+-      A shortcut to build this is:
+-<screen>
+-<prompt>$ </prompt>nix-build -A system</screen>
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-   <varlistentry>
+-    <term>
+-     <varname>system.build.manual.manualHTML</varname>
+-    </term>
+-    <listitem>
+-     <para>
+-      The NixOS manual.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-   <varlistentry>
+-    <term>
+-     <varname>system.build.etc</varname>
+-    </term>
+-    <listitem>
+-     <para>
+-      A tree of symlinks that form the static parts of
+-      <filename>/etc</filename>.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-   <varlistentry>
+-    <term>
+-     <varname>system.build.initialRamdisk</varname>
+-    </term>
+-    <term>
+-     <varname>system.build.kernel</varname>
+-    </term>
+-    <listitem>
+-     <para>
+-      The initial ramdisk and kernel of the system. This allows a quick way to
+-      test whether the kernel and the initial ramdisk boot correctly, by using
+-      QEMU’s <option>-kernel</option> and <option>-initrd</option> options:
+-<screen>
+-<prompt>$ </prompt>nix-build -A config.system.build.initialRamdisk -o initrd
+-<prompt>$ </prompt>nix-build -A config.system.build.kernel -o kernel
+-<prompt>$ </prompt>qemu-system-x86_64 -kernel ./kernel/bzImage -initrd ./initrd/initrd -hda /dev/null
 -</screen>
--  This will check out the latest Nixpkgs sources to
--  <filename>./nixpkgs</filename> the NixOS sources to
--  <filename>./nixpkgs/nixos</filename>. (The NixOS source tree lives in a
--  subdirectory of the Nixpkgs repository.) The
--  <literal>nixpkgs</literal> repository has branches that correspond
--  to each Nixpkgs/NixOS channel (see <xref linkend="sec-upgrading"/> for more
--  information about channels). Thus, the Git branch
--  <literal>origin/nixos-17.03</literal> will contain the latest built and
--  tested version available in the <literal>nixos-17.03</literal> channel.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-   <varlistentry>
+-    <term>
+-     <varname>system.build.nixos-rebuild</varname>
+-    </term>
+-    <term>
+-     <varname>system.build.nixos-install</varname>
+-    </term>
+-    <term>
+-     <varname>system.build.nixos-generate-config</varname>
+-    </term>
+-    <listitem>
+-     <para>
+-      These build the corresponding NixOS commands.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-   <varlistentry>
+-    <term>
+-     <varname>systemd.units.<replaceable>unit-name</replaceable>.unit</varname>
+-    </term>
+-    <listitem>
+-     <para>
+-      This builds the unit with the specified name. Note that since unit names
+-      contain dots (e.g. <literal>httpd.service</literal>), you need to put
+-      them between quotes, like this:
+-<screen>
+-<prompt>$ </prompt>nix-build -A 'config.systemd.units."httpd.service".unit'
+-</screen>
+-      You can also test individual units, without rebuilding the whole system,
+-      by putting them in <filename>/run/systemd/system</filename>:
+-<screen>
+-<prompt>$ </prompt>cp $(nix-build -A 'config.systemd.units."httpd.service".unit')/httpd.service \
+-    /run/systemd/system/tmp-httpd.service
+-<prompt># </prompt>systemctl daemon-reload
+-<prompt># </prompt>systemctl start tmp-httpd.service
+-</screen>
+-      Note that the unit must not have the same name as any unit in
+-      <filename>/etc/systemd/system</filename> since those take precedence over
+-      <filename>/run/systemd/system</filename>. That’s why the unit is
+-      installed as <filename>tmp-httpd.service</filename> here.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-  </variablelist>
 - </para>
-- <para>
--  It’s often inconvenient to develop directly on the master branch, since if
--  somebody has just committed (say) a change to GCC, then the binary cache may
--  not have caught up yet and you’ll have to rebuild everything from source.
--  So you may want to create a local branch based on your current NixOS version:
--<screen>
--<prompt>$ </prompt>nixos-version
--17.09pre104379.6e0b727 (Hummingbird)
--
--<prompt>$ </prompt>git checkout -b local 6e0b727
--</screen>
--  Or, to base your local branch on the latest version available in a NixOS
--  channel:
--<screen>
--<prompt>$ </prompt>git remote update origin
--<prompt>$ </prompt>git checkout -b local origin/nixos-17.03
--</screen>
--  (Replace <literal>nixos-17.03</literal> with the name of the channel you want
--  to use.) You can use <command>git merge</command> or <command>git
--  rebase</command> to keep your local branch in sync with the channel, e.g.
--<screen>
--<prompt>$ </prompt>git remote update origin
--<prompt>$ </prompt>git merge origin/nixos-17.03
--</screen>
--  You can use <command>git cherry-pick</command> to copy commits from your
--  local branch to the upstream branch.
-- </para>
-- <para>
--  If you want to rebuild your system using your (modified) sources, you need to
--  tell <command>nixos-rebuild</command> about them using the
--  <option>-I</option> flag:
--<screen>
--<prompt># </prompt>nixos-rebuild switch -I nixpkgs=<replaceable>/my/sources</replaceable>/nixpkgs
--</screen>
-- </para>
-- <para>
--  If you want <command>nix-env</command> to use the expressions in
--  <replaceable>/my/sources</replaceable>, use <command>nix-env -f
--  <replaceable>/my/sources</replaceable>/nixpkgs</command>, or change the
--  default by adding a symlink in <filename>~/.nix-defexpr</filename>:
--<screen>
--<prompt>$ </prompt>ln -s <replaceable>/my/sources</replaceable>/nixpkgs ~/.nix-defexpr/nixpkgs
--</screen>
--  You may want to delete the symlink
--  <filename>~/.nix-defexpr/channels_root</filename> to prevent root’s NixOS
--  channel from clashing with your own tree (this may break the
--  command-not-found utility though). If you want to go back to the default
--  state, you may just remove the <filename>~/.nix-defexpr</filename> directory
--  completely, log out and log in again and it should have been recreated with a
--  link to the root channels.
-- </para>
--<!-- FIXME: not sure what this means.
--<para>You should not pass the base directory
--<filename><replaceable>/my/sources</replaceable></filename>
--to <command>nix-env</command>, as it will break after interpreting expressions
--in <filename>nixos/</filename> as packages.</para>
---->
 -</chapter>
-diff --git a/nixos/doc/manual/from_md/development/sources.chapter.xml b/nixos/doc/manual/from_md/development/sources.chapter.xml
+diff --git a/nixos/doc/manual/development/development.xml b/nixos/doc/manual/development/development.xml
+index d536d877add7..5b2fedf16066 100644
+--- a/nixos/doc/manual/development/development.xml
++++ b/nixos/doc/manual/development/development.xml
+@@ -11,7 +11,7 @@
+  </partintro>
+  <xi:include href="../from_md/development/sources.chapter.xml" />
+  <xi:include href="writing-modules.xml" />
+- <xi:include href="building-parts.xml" />
++ <xi:include href="../from_md/development/building-parts.chapter.xml" />
+  <xi:include href="writing-documentation.xml" />
+  <xi:include href="../from_md/development/building-nixos.chapter.xml" />
+  <xi:include href="nixos-tests.xml" />
+diff --git a/nixos/doc/manual/from_md/development/building-parts.chapter.xml b/nixos/doc/manual/from_md/development/building-parts.chapter.xml
 new file mode 100644
-index 000000000000..aac18c9d06c8
+index 000000000000..4df24cc95652
 --- /dev/null
-+++ b/nixos/doc/manual/from_md/development/sources.chapter.xml
-@@ -0,0 +1,90 @@
-+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-getting-sources">
-+  <title>Getting the Sources</title>
++++ b/nixos/doc/manual/from_md/development/building-parts.chapter.xml
+@@ -0,0 +1,124 @@
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-building-parts">
++  <title>Building Specific Parts of NixOS</title>
 +  <para>
-+    By default, NixOS’s <literal>nixos-rebuild</literal> command uses
-+    the NixOS and Nixpkgs sources provided by the
-+    <literal>nixos</literal> channel (kept in
-+    <literal>/nix/var/nix/profiles/per-user/root/channels/nixos</literal>).
-+    To modify NixOS, however, you should check out the latest sources
-+    from Git. This is as follows:
++    With the command <literal>nix-build</literal>, you can build
++    specific parts of your NixOS configuration. This is done as follows:
 +  </para>
 +  <programlisting>
-+$ git clone https://github.com/NixOS/nixpkgs
-+$ cd nixpkgs
-+$ git remote update origin
++$ cd /path/to/nixpkgs/nixos
++$ nix-build -A config.option
 +</programlisting>
 +  <para>
-+    This will check out the latest Nixpkgs sources to
-+    <literal>./nixpkgs</literal> the NixOS sources to
-+    <literal>./nixpkgs/nixos</literal>. (The NixOS source tree lives in
-+    a subdirectory of the Nixpkgs repository.) The
-+    <literal>nixpkgs</literal> repository has branches that correspond
-+    to each Nixpkgs/NixOS channel (see <xref linkend="sec-upgrading" />
-+    for more information about channels). Thus, the Git branch
-+    <literal>origin/nixos-17.03</literal> will contain the latest built
-+    and tested version available in the <literal>nixos-17.03</literal>
-+    channel.
++    where <literal>option</literal> is a NixOS option with type
++    <quote>derivation</quote> (i.e. something that can be built).
++    Attributes of interest include:
 +  </para>
-+  <para>
-+    It’s often inconvenient to develop directly on the master branch,
-+    since if somebody has just committed (say) a change to GCC, then the
-+    binary cache may not have caught up yet and you’ll have to rebuild
-+    everything from source. So you may want to create a local branch
-+    based on your current NixOS version:
-+  </para>
-+  <programlisting>
-+$ nixos-version
-+17.09pre104379.6e0b727 (Hummingbird)
-+
-+$ git checkout -b local 6e0b727
++  <variablelist>
++    <varlistentry>
++      <term>
++        <literal>system.build.toplevel</literal>
++      </term>
++      <listitem>
++        <para>
++          The top-level option that builds the entire NixOS system.
++          Everything else in your configuration is indirectly pulled in
++          by this option. This is what <literal>nixos-rebuild</literal>
++          builds and what <literal>/run/current-system</literal> points
++          to afterwards.
++        </para>
++        <para>
++          A shortcut to build this is:
++        </para>
++        <programlisting>
++$ nix-build -A system
 +</programlisting>
-+  <para>
-+    Or, to base your local branch on the latest version available in a
-+    NixOS channel:
-+  </para>
-+  <programlisting>
-+$ git remote update origin
-+$ git checkout -b local origin/nixos-17.03
++      </listitem>
++    </varlistentry>
++    <varlistentry>
++      <term>
++        <literal>system.build.manual.manualHTML</literal>
++      </term>
++      <listitem>
++        <para>
++          The NixOS manual.
++        </para>
++      </listitem>
++    </varlistentry>
++    <varlistentry>
++      <term>
++        <literal>system.build.etc</literal>
++      </term>
++      <listitem>
++        <para>
++          A tree of symlinks that form the static parts of
++          <literal>/etc</literal>.
++        </para>
++      </listitem>
++    </varlistentry>
++    <varlistentry>
++      <term>
++        <literal>system.build.initialRamdisk</literal> ,
++        <literal>system.build.kernel</literal>
++      </term>
++      <listitem>
++        <para>
++          The initial ramdisk and kernel of the system. This allows a
++          quick way to test whether the kernel and the initial ramdisk
++          boot correctly, by using QEMU’s <literal>-kernel</literal> and
++          <literal>-initrd</literal> options:
++        </para>
++        <programlisting>
++$ nix-build -A config.system.build.initialRamdisk -o initrd
++$ nix-build -A config.system.build.kernel -o kernel
++$ qemu-system-x86_64 -kernel ./kernel/bzImage -initrd ./initrd/initrd -hda /dev/null
 +</programlisting>
-+  <para>
-+    (Replace <literal>nixos-17.03</literal> with the name of the channel
-+    you want to use.) You can use <literal>git merge</literal> or
-+    <literal>git rebase</literal> to keep your local branch in sync with
-+    the channel, e.g.
-+  </para>
-+  <programlisting>
-+$ git remote update origin
-+$ git merge origin/nixos-17.03
++      </listitem>
++    </varlistentry>
++    <varlistentry>
++      <term>
++        <literal>system.build.nixos-rebuild</literal> ,
++        <literal>system.build.nixos-install</literal> ,
++        <literal>system.build.nixos-generate-config</literal>
++      </term>
++      <listitem>
++        <para>
++          These build the corresponding NixOS commands.
++        </para>
++      </listitem>
++    </varlistentry>
++    <varlistentry>
++      <term>
++        <literal>systemd.units.unit-name.unit</literal>
++      </term>
++      <listitem>
++        <para>
++          This builds the unit with the specified name. Note that since
++          unit names contain dots (e.g.
++          <literal>httpd.service</literal>), you need to put them
++          between quotes, like this:
++        </para>
++        <programlisting>
++$ nix-build -A 'config.systemd.units.&quot;httpd.service&quot;.unit'
 +</programlisting>
-+  <para>
-+    You can use <literal>git cherry-pick</literal> to copy commits from
-+    your local branch to the upstream branch.
-+  </para>
-+  <para>
-+    If you want to rebuild your system using your (modified) sources,
-+    you need to tell <literal>nixos-rebuild</literal> about them using
-+    the <literal>-I</literal> flag:
-+  </para>
-+  <programlisting>
-+# nixos-rebuild switch -I nixpkgs=/my/sources/nixpkgs
++        <para>
++          You can also test individual units, without rebuilding the
++          whole system, by putting them in
++          <literal>/run/systemd/system</literal>:
++        </para>
++        <programlisting>
++$ cp $(nix-build -A 'config.systemd.units.&quot;httpd.service&quot;.unit')/httpd.service \
++    /run/systemd/system/tmp-httpd.service
++# systemctl daemon-reload
++# systemctl start tmp-httpd.service
 +</programlisting>
-+  <para>
-+    If you want <literal>nix-env</literal> to use the expressions in
-+    <literal>/my/sources</literal>, use
-+    <literal>nix-env -f /my/sources/nixpkgs</literal>, or change the
-+    default by adding a symlink in <literal>~/.nix-defexpr</literal>:
-+  </para>
-+  <programlisting>
-+$ ln -s /my/sources/nixpkgs ~/.nix-defexpr/nixpkgs
-+</programlisting>
-+  <para>
-+    You may want to delete the symlink
-+    <literal>~/.nix-defexpr/channels_root</literal> to prevent root’s
-+    NixOS channel from clashing with your own tree (this may break the
-+    command-not-found utility though). If you want to go back to the
-+    default state, you may just remove the
-+    <literal>~/.nix-defexpr</literal> directory completely, log out and
-+    log in again and it should have been recreated with a link to the
-+    root channels.
-+  </para>
++        <para>
++          Note that the unit must not have the same name as any unit in
++          <literal>/etc/systemd/system</literal> since those take
++          precedence over <literal>/run/systemd/system</literal>. That’s
++          why the unit is installed as
++          <literal>tmp-httpd.service</literal> here.
++        </para>
++      </listitem>
++    </varlistentry>
++  </variablelist>
 +</chapter>
