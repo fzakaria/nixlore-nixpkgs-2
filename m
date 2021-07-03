@@ -1,29 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curaengine: 4.9.1 -> 4.10.0
-Date: Sat, 03 Jul 2021 11:50:12 +0000
-Message-ID: <129068.c873395618@nixpkgs.nixlore.dev>
-In-Reply-To: <129068@nixpkgs.nixlore.dev>
-References: <129068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
+Date: Sat, 03 Jul 2021 11:50:19 +0000
+Message-ID: <129081.rc663356396@nixpkgs.nixlore.dev>
+In-Reply-To: <129081.patch.08ca5f9832ac@nixpkgs.nixlore.dev>
+References: <129081@nixpkgs.nixlore.dev> <129081.patch.08ca5f9832ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129068#issuecomment-873395618
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#discussion_r663356396
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129068` at b784b8bd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/browsers/librewolf-bin/default.nix b/pkgs/applications/networking/browsers/librewolf-bin/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    '';
+> +
+> +  meta = with lib; {
+> +    description = "A fork of Firefox, focused on privacy, security and freedom.";
+> +    homepage = "https://librewolf-community.gitlab.io/";
+> +    license = licenses.mpl20;
+> +    maintainers = with maintainers; [ dan4ik605743 ];
+> +    platforms = platforms.linux;
 
-  2 packages built successfully:
-
-- cura
-- curaengine
-
---------
-
-Result of `nixpkgs-review pr 129068` at b784b8bd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- cura
-- curaengine
+This is incorrect. The binary build only supports x86_64-linux.
