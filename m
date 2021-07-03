@@ -1,36 +1,45 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.dpdk: remove alias
-Date: Sat, 03 Jul 2021 04:16:29 +0000
-Message-ID: <129073.patch.035c6b0ee9a0@nixpkgs.nixlore.dev>
-In-Reply-To: <129073@nixpkgs.nixlore.dev>
-References: <129073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/doc: convert Chapter 57, 59, 60, 63 to CommonMark
+Date: Sat, 03 Jul 2021 04:20:00 +0000
+Message-ID: <129074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129073/commits/035c6b0ee9a0ff5f8bec4227b82fc0fec972b744
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129074
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was causing evaluation errors in some instances.
+**off-topic**: I guess Chapter 60 "Writing NixOS Documentation" needs update after the conversion is done?
 
-Fixes https://github.com/NixOS/nixpkgs/issues/127275
+###### Motivation for this change
 
-(cherry picked from commit 0e82a3269727fb4c8e3d0b71a7048b465b3be8e4)
+- [Related GitHub project](https://github.com/NixOS/nixpkgs/projects/37)
+- [Related Discourse post](https://discourse.nixos.org/t/happy-docsgiving/10214/28)
+
+###### Things done
+
+Do conversion of four files from DocBook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
+
+- `nixos/doc/manual/development/building-parts.xml`
+- `nixos/doc/manual/development/sources.xml`
+- `nixos/doc/manual/development/testing-installer.xml`
+- `nixos/doc/manual/development/writing-documentation.xml`
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1c88304589aa..9343baee0933 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20535,8 +20535,6 @@ in
- 
-     dpdk-kmods = callPackage ../os-specific/linux/dpdk-kmods { };
- 
--    dpdk = throw "The dpdk driver has been renamed to dpdk-mods.";
--
-     exfat-nofuse = callPackage ../os-specific/linux/exfat { };
- 
-     evdi = callPackage ../os-specific/linux/evdi { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/129074
+base-commit: c3508906a5d8ae5b5c71b594097d2a59a670040c
