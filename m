@@ -1,19 +1,20 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] libaom: 3.15.2 -> 3.15.3
-Date: Sun, 13 Dec 2026 20:05:00 +0000
-Message-ID: <600135.r6321914898@nixpkgs.nixlore.dev>
-In-Reply-To: <600135@nixpkgs.nixlore.dev>
-References: <600135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] ceph: Enable cephfs-shell and use system liburing
+Date: Sat, 03 Jul 2021 00:38:10 +0000
+Message-ID: <129056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600135#pullrequestreview-6321914898
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129056
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.05`, triggered by a label in #128794.
 
-on relevant merge base, `libaom` builds on all three major platforms and `libaom.tests` looks fine on x86_64-linux. as in original pr, diff is tiny, this should be Fine™.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129056
+base-commit: 917357a28796c3bb9f2f4810a72d1d67ea6401e1
