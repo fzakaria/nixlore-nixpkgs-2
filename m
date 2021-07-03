@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] backport: php74: 7.4.20 -> 7.4.21
-Date: Sat, 03 Jul 2021 14:47:30 +0000
-Message-ID: <129009.c873418072@nixpkgs.nixlore.dev>
-In-Reply-To: <129009@nixpkgs.nixlore.dev>
-References: <129009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fabulous: 0.3.0 -> 0.4.0
+Date: Sat, 03 Jul 2021 14:51:28 +0000
+Message-ID: <129033.merged.1625323888@nixpkgs.nixlore.dev>
+In-Reply-To: <129033@nixpkgs.nixlore.dev>
+References: <129033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129009#issuecomment-873418072
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129033
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I backported this as part of #128913?
+Merged into master as 6ad9193ea2cd18743d5ba5ad7c147cc0d48f1a05.
