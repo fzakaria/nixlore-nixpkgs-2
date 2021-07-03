@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] development: /s/name/pname&version/
-Date: Fri, 02 Jul 2021 01:29:36 +0000
-Message-ID: <127003.merged.1625189376@nixpkgs.nixlore.dev>
-In-Reply-To: <127003@nixpkgs.nixlore.dev>
-References: <127003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] dpdk-kmods: init at 2021-04-21
+Date: Sat, 03 Jul 2021 04:06:22 +0000
+Message-ID: <126738.c873340935@nixpkgs.nixlore.dev>
+In-Reply-To: <126738@nixpkgs.nixlore.dev>
+References: <126738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127003
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126738#issuecomment-873340935
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5977d7f5c4da6af7edf050129c5d5a9d58773df2.
+> Will this backport fix #127275 ?
+
+Not at all dpdk is a userspace networking framework and not a GPU driver.
