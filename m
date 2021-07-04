@@ -1,35 +1,39 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cura: 4.9.0 -> 4.10.0
-Date: Sun, 04 Jul 2021 08:10:16 +0000
-Message-ID: <129222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.libarcus: 4.9.0 -> 4.10.0
+Date: Sun, 04 Jul 2021 08:10:17 +0000
+Message-ID: <129222.patch.d9eabcd4d937@nixpkgs.nixlore.dev>
+In-Reply-To: <129222@nixpkgs.nixlore.dev>
+References: <129222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129222/commits/d9eabcd4d9379143e7bd74362724ccffcfbf16f3
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129222
-base-commit: 4971b73084a6d7bebc97b2397c1c6dc840899f41
+ pkgs/development/python-modules/libarcus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/libarcus/default.nix b/pkgs/development/python-modules/libarcus/default.nix
+index a48d70c544c3..7b0b09dcb14c 100644
+--- a/pkgs/development/python-modules/libarcus/default.nix
++++ b/pkgs/development/python-modules/libarcus/default.nix
+@@ -3,14 +3,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "libarcus";
+-  version = "4.9.0";
++  version = "4.10.0";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "Ultimaker";
+     repo = "libArcus";
+     rev = version;
+-    sha256 = "0wq72nf680bwxijjajb4piw563rnvflshmw96kqln4lsny7ydjj2";
++    sha256 = "1ahka8s8fjwymyr7pca7i7h51ikfr35zy4nkzfcjn946x7p0dprf";
+   };
+ 
+   disabled = pythonOlder "3.4.0";
