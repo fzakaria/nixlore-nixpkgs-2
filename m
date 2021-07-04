@@ -1,17 +1,19 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cataclysm-dda: 0.E-3 -> 0.F, cataclysm-dda-git: 2020-12-09 -> 2021-07-03
-Date: Sun, 04 Jul 2021 21:39:16 +0000
-Message-ID: <129150.r698710202@nixpkgs.nixlore.dev>
-In-Reply-To: <129150@nixpkgs.nixlore.dev>
-References: <129150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: 1.15.1 -> 1.16
+Date: Sun, 04 Jul 2021 21:39:43 +0000
+Message-ID: <129255.c873667442@nixpkgs.nixlore.dev>
+In-Reply-To: <129255@nixpkgs.nixlore.dev>
+References: <129255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129150#pullrequestreview-698710202
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129255#issuecomment-873667442
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 129255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: mnacamura <mnacamura@users.noreply.github.com>
+  1 package built:
+
+- ncdu
