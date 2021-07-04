@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider building GHC with Haskell libraries linked in statically
-Date: Sun, 04 Jul 2021 15:04:16 +0000
-Message-ID: <129245.c873607977@nixpkgs.nixlore.dev>
-In-Reply-To: <129245@nixpkgs.nixlore.dev>
-References: <129245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.11.2 -> 3.13.2
+Date: Sun, 04 Jul 2021 15:05:13 +0000
+Message-ID: <129180.merged.1625411113@nixpkgs.nixlore.dev>
+In-Reply-To: <129180@nixpkgs.nixlore.dev>
+References: <129180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129245#issuecomment-873607977
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129180
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good to me, thank you for figuring this out!
+Merged into master as 1b387b60b5ab287afbb02a16a6ceadbdcd27bed5.
