@@ -1,40 +1,52 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mariadb: libsodium is required to build mroonga storage
-Date: Sun, 04 Jul 2021 19:57:25 +0000
-Message-ID: <129269.patch.f85b19387dbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/mariadb: add check Mroonga storage
+Date: Sun, 04 Jul 2021 19:57:26 +0000
+Message-ID: <129269.patch.a87a078dbc03@nixpkgs.nixlore.dev>
 In-Reply-To: <129269@nixpkgs.nixlore.dev>
 References: <129269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129269/commits/f85b19387dbf58ca54cb93dd070b7d069c12408b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129269/commits/a87a078dbc036694cfa81e68a7451b4f9ea933a0
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mariadb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/mysql/mysql.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index db588b3abe01..64f603a4f071 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -4,7 +4,7 @@
- , bzip2, lz4, lzo, snappy, xz, zlib, zstd
- , fixDarwinDylibNames, cctools, CoreServices, less
- , numactl # NUMA Support
--, withStorageMroonga ? true, kytea, msgpack, zeromq
-+, withStorageMroonga ? true, kytea, libsodium, msgpack, zeromq
- , withStorageRocks ? true
- }:
+diff --git a/nixos/tests/mysql/mysql.nix b/nixos/tests/mysql/mysql.nix
+index c21136416d47..2ec9c3d50a3c 100644
+--- a/nixos/tests/mysql/mysql.nix
++++ b/nixos/tests/mysql/mysql.nix
+@@ -98,7 +98,7 @@ import ./../make-test-python.nix ({ pkgs, ...} : {
+         }];
+         services.mysql.settings = {
+           mysqld = {
+-            plugin-load-add = [ "ha_rocksdb.so" ];
++            plugin-load-add = [ "ha_mroonga.so" "ha_rocksdb.so" ];
+           };
+         };
+         services.mysql.package = pkgs.mariadb;
+@@ -172,6 +172,20 @@ import ./../make-test-python.nix ({ pkgs, ...} : {
+         "echo 'use testdb; select test_id from tests;' | sudo -u testuser mysql -u testuser -N | grep 42"
+     )
  
-@@ -155,7 +155,7 @@ server = stdenv.mkDerivation (common // {
-     bzip2 lz4 lzo snappy xz zstd
-     libxml2 judy libevent cracklib
-   ] ++ optional (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAarch32) numactl
--    ++ optionals withStorageMroonga [ kytea msgpack zeromq ]
-+    ++ optionals withStorageMroonga [ kytea libsodium msgpack zeromq ]
-     ++ optional stdenv.hostPlatform.isLinux linux-pam
-     ++ optional (!stdenv.hostPlatform.isDarwin) mytopEnv;
- 
++    # Check if Mroonga plugin works
++    mariadb.succeed(
++        "echo 'use testdb; create table mroongadb (test_id INT, PRIMARY KEY (test_id)) ENGINE = Mroonga;' | sudo -u testuser mysql -u testuser"
++    )
++    mariadb.succeed(
++        "echo 'use testdb; insert into mroongadb values (25);' | sudo -u testuser mysql -u testuser"
++    )
++    mariadb.succeed(
++        "echo 'use testdb; select test_id from mroongadb;' | sudo -u testuser mysql -u testuser -N | grep 25"
++    )
++    mariadb.succeed(
++        "echo 'use testdb; drop table mroongadb;' | sudo -u testuser mysql -u testuser"
++    )
++
+     # Check if RocksDB plugin works
+     mariadb.succeed(
+         "echo 'use testdb; create table rocksdb (test_id INT, PRIMARY KEY (test_id)) ENGINE = RocksDB;' | sudo -u testuser mysql -u testuser"
