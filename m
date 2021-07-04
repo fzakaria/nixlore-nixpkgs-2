@@ -1,37 +1,118 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koka: 2.1.4 -> 2.1.9
-Date: Sun, 04 Jul 2021 14:20:49 +0000
-Message-ID: <129244.patch.a23bef51c0fb@nixpkgs.nixlore.dev>
-In-Reply-To: <129244@nixpkgs.nixlore.dev>
-References: <129244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: fix missing extra tools
+Date: Sun, 04 Jul 2021 14:31:19 +0000
+Message-ID: <129231.c873602619@nixpkgs.nixlore.dev>
+In-Reply-To: <129231@nixpkgs.nixlore.dev>
+References: <129231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129244/commits/a23bef51c0fb8fc6be99831f483556cbe7a29c47
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129231#issuecomment-873602619
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/koka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 129231` at f69522b2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/koka/default.nix b/pkgs/development/compilers/koka/default.nix
-index 30e273271ae3..0b88bc1ab1c9 100644
---- a/pkgs/development/compilers/koka/default.nix
-+++ b/pkgs/development/compilers/koka/default.nix
-@@ -4,12 +4,12 @@
- , parsec, process, regex-compat, text, time }:
- 
- let
--  version = "2.1.4";
-+  version = "2.1.9";
-   src = fetchFromGitHub {
-     owner = "koka-lang";
-     repo = "koka";
-     rev = "v${version}";
--    sha256 = "sha256-MPMA8ZErEKv1SrkliLsy35k88GrdsPqIK6yokQreIjE=";
-+    sha256 = "0xny4x1a2lzwgmng60bni7rxfjx5ns70qbfp703qwms54clvj5wy";
-     fetchSubmodules = true;
-   };
-   kklib = stdenv.mkDerivation {
+  28 packages skipped due to time constraints:
+
+- bat-extras.prettybat
+- ccls
+- chromium
+- clang-analyzer
+- clang-tools
+- clang_12 (llvmPackages_12.clang ,llvmPackages_12.libstdcxxClang ,llvmPackages_latest.clang ,llvmPackages_latest.libstdcxxClang)
+- cloudcompare
+- include-what-you-use
+- lldb (lldb_12 ,llvmPackages_12.lldb ,llvmPackages_latest.lldb)
+- llvmPackages_12.clang-manpages (llvmPackages_latest.clang-manpages)
+- ...
+
+  1 package built successfully:
+
+- llvmPackages_12.libclang (llvmPackages_12.clang-unwrapped ,llvmPackages_latest.clang-unwrapped ,llvmPackages_latest.libclang)
+
+  3 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/compilers/llvm/12/clang/default.nix:47:7:
+```
+   |
+47 |       ./purity.patch
+   |       ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '${_IMPORT_PREFIX}/lib/libclang.' doesn't match anything in file '/nix/store/y3zgrcm308i851an6adrxjjplrvl72dk-clang-12.0.0/lib/cmake/clang/ClangTargets-release.cmake'
+Near pkgs/development/compilers/llvm/12/clang/default.nix:98:0:
+```
+   |
+98 |       description = "A C language family frontend for LLVM";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '${_IMPORT_PREFIX}/lib/libclang-cpp.' doesn't match anything in file '/nix/store/y3zgrcm308i851an6adrxjjplrvl72dk-clang-12.0.0/lib/cmake/clang/ClangTargets-release.cmake'
+Near pkgs/development/compilers/llvm/12/clang/default.nix:98:0:
+```
+   |
+98 |       description = "A C language family frontend for LLVM";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 129231` at f69522b2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  32 packages skipped due to time constraints:
+
+- bat-extras.prettybat
+- ccls
+- chromium
+- clang-analyzer
+- clang-tools
+- clang_12 (llvmPackages_12.clang ,llvmPackages_12.libstdcxxClang ,llvmPackages_latest.clang ,llvmPackages_latest.libstdcxxClang)
+- clipbuzz
+- cloudcompare
+- google-cloud-cpp
+- include-what-you-use
+- ...
+
+  1 package built successfully:
+
+- llvmPackages_12.libclang (llvmPackages_12.clang-unwrapped ,llvmPackages_latest.clang-unwrapped ,llvmPackages_latest.libclang)
+
+  3 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/compilers/llvm/12/clang/default.nix:47:7:
+```
+   |
+47 |       ./purity.patch
+   |       ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '${_IMPORT_PREFIX}/lib/libclang-cpp.' doesn't match anything in file '/nix/store/w8lcay10gwfdjnq601j3jbhifhrdy23k-clang-12.0.0/lib/cmake/clang/ClangTargets-release.cmake'
+Near pkgs/development/compilers/llvm/12/clang/default.nix:98:0:
+```
+   |
+98 |       description = "A C language family frontend for LLVM";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '${_IMPORT_PREFIX}/lib/libclang.' doesn't match anything in file '/nix/store/w8lcay10gwfdjnq601j3jbhifhrdy23k-clang-12.0.0/lib/cmake/clang/ClangTargets-release.cmake'
+Near pkgs/development/compilers/llvm/12/clang/default.nix:98:0:
+```
+   |
+98 |       description = "A C language family frontend for LLVM";
+   | ^
+```
