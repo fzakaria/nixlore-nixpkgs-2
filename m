@@ -1,27 +1,42 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin-plugins/purple-mm-sms: init at 0.1.7
-Date: Sun, 04 Jul 2021 14:37:59 +0000
-Message-ID: <129230.rc663513468@nixpkgs.nixlore.dev>
-In-Reply-To: <129230.rc663500824@nixpkgs.nixlore.dev>
-References: <129230@nixpkgs.nixlore.dev> <129230.rc663500824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qjournalctl: init at 0.6.3
+Date: Sun, 04 Jul 2021 14:55:07 +0000
+Message-ID: <129246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129230#discussion_r663513468
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129246
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-mm-sms/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-mm-sms/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  buildInputs = [ glibmm pidgin modemmanager ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://source.puri.sm/Librem5/purple-mm-sms";
-> +    description = "A libpurple plugin for sending and receiving SMS via Modemmanager";
-> +    license = licenses.gpl3Plus;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ ];
+###### Motivation for this change
 
-Done.
+Continuation of https://github.com/NixOS/nixpkgs/pull/78815 (submitted by @SRGOM) and https://github.com/NixOS/nixpkgs/pull/55762 (submitted by @dtzWill)
+
+- version bump
+- quoted URL
+- moved `wrapQtAppsHook` to `nativeBuildInputs`
+- `pkg-config` is used instead of `pkgconfig`
+- moved `libssh` to `buildInputs`
+- format with `nixpkgs-fmt`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129246
+base-commit: f930ea227cecaed1f1bdb047fef54fe4f0721c8c
