@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-pidfile: init at 3.0.0
-Date: Sun, 04 Jul 2021 22:13:36 +0000
-Message-ID: <129272.rc663563199@nixpkgs.nixlore.dev>
-In-Reply-To: <129272.patch.b424bbec4117@nixpkgs.nixlore.dev>
-References: <129272@nixpkgs.nixlore.dev> <129272.patch.b424bbec4117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kea: 1.9.8 -> 1.9.9
+Date: Sun, 04 Jul 2021 22:18:37 +0000
+Message-ID: <129278.c873673257@nixpkgs.nixlore.dev>
+In-Reply-To: <129278@nixpkgs.nixlore.dev>
+References: <129278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129272#discussion_r663563199
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129278#issuecomment-873673257
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-pidfile/default.nix b/pkgs/development/python-modules/python-pidfile/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "sha256-HhCX30G8dfV0WZ/++J6LIO/xvfyRkdPtJkzC2ulUKdA=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    psutil
-> +  ];
-> +
+The 1.9.0 series is not a stable release series and should not have been picked up. But we are long past that point, so I guess we'll normalize when 1.10 released. I'll also take maintainership in a bit.
 
-If there are no test then `doCheck = false;` should be added. 
-
-Let's see...https://github.com/mosquito/python-pidfile/issues/7
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release-notes/release-notes-1.9.9
