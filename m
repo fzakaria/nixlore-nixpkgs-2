@@ -1,33 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdeltachat: unstable-2021-06-14 -> unstable-2021-06-27
-Date: Sun, 04 Jul 2021 11:08:10 +0000
-Message-ID: <129235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdeltachat: unstable-2021-06-14 -> unstable-2021-06-27
+Date: Sun, 04 Jul 2021 11:08:11 +0000
+Message-ID: <129235.patch.11d93cb0250f@nixpkgs.nixlore.dev>
+In-Reply-To: <129235@nixpkgs.nixlore.dev>
+References: <129235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129235/commits/11d93cb0250f6f7d76f89d303a3c92ac0b3f6233
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129235
-base-commit: d6d304cd1246e2a1a302490cc0399ce3efc1681a
+ .../networking/instant-messengers/kdeltachat/default.nix    | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
+index 89154ad939ea..f2a26eb7340b 100644
+--- a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
+@@ -13,13 +13,13 @@
+ 
+ mkDerivation rec {
+   pname = "kdeltachat";
+-  version = "unstable-2021-06-14";
++  version = "unstable-2021-06-27";
+ 
+   src = fetchFromSourcehut {
+     owner = "~link2xt";
+     repo = "kdeltachat";
+-    rev = "25da4228768e260ea9f67d5aa10558e7cf9cf7ee";
+-    sha256 = "17igh34cbd0w5mzra4k779nxc5s8hk6sj25h308w079y0b21lf7w";
++    rev = "76b844bd6461d90f91a42fc02002accb694ec56d";
++    sha256 = "0kjpmh1zxfi3rglkd5sla49p6yd3kaljnmmg7j9alh3854yc5k1n";
+   };
+ 
+   nativeBuildInputs = [
