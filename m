@@ -1,27 +1,15 @@
-From: "obfusk" <obfusk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanjidraw: init at 0.2.3
-Date: Sun, 04 Jul 2021 16:49:31 +0000
-Message-ID: <128922.rc663529777@nixpkgs.nixlore.dev>
-In-Reply-To: <128922.rc663429739@nixpkgs.nixlore.dev>
-References: <128922@nixpkgs.nixlore.dev> <128922.rc663429739@nixpkgs.nixlore.dev>
+Subject: Re: clangd: binary not present
+Date: Sun, 04 Jul 2021 17:31:32 +0000
+Message-ID: <128909.closed.1625419892@nixpkgs.nixlore.dev>
+In-Reply-To: <128909@nixpkgs.nixlore.dev>
+References: <128909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128922#discussion_r663529777
-X-GitHub-Login: obfusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128909
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kanjidraw/default.nix b/pkgs/applications/misc/kanjidraw/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    '';
-> +    homepage = "https://github.com/obfusk/kanjidraw";
-> +    license = with licenses; [
-> +      agpl3Plus     # code
-> +      cc-by-sa-30   # data.json
-> +    ];
-> +    maintainers = [ maintainers.obfusk ];
-> +    platforms = platforms.unix;
-
-thx. could you point me to some more detail on that?
+Closed.
