@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-gitlab: 2.8.0 -> 2.9.0
-Date: Sun, 04 Jul 2021 22:08:28 +0000
-Message-ID: <128973.merged.1625436508@nixpkgs.nixlore.dev>
-In-Reply-To: <128973@nixpkgs.nixlore.dev>
-References: <128973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phosh: 0.11.0 -> 0.12.0, phoc: 0.7.0 -> 0.7.1
+Date: Sun, 04 Jul 2021 23:30:40 +0000
+Message-ID: <128852.c873684543@nixpkgs.nixlore.dev>
+In-Reply-To: <128852@nixpkgs.nixlore.dev>
+References: <128852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128973
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128852#issuecomment-873684543
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5decfd25d1337888df78ed27c51b2b1b4563d8d.
+For the second one, we already use a patched version of wlroots 0.12.0. Not sure about the first one, but it might be an issue if people are already using the Calls app.
