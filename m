@@ -1,33 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-aliases: dtfit, lammps-cython for removal
-Date: Sun, 04 Jul 2021 17:36:20 +0000
-Message-ID: <129262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-aliases: dtfit, lammps-cython
+Date: Sun, 04 Jul 2021 17:36:21 +0000
+Message-ID: <129262.patch.b95cd0fcd869@nixpkgs.nixlore.dev>
+In-Reply-To: <129262@nixpkgs.nixlore.dev>
+References: <129262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129262/commits/b95cd0fcd86924ccc0715196ff4bcd44fabb78bf
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129262
-base-commit: 0a17f3b530f90f2f6d40a38f14d72549ddf0f873
+ pkgs/top-level/python-aliases.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 124a9533dccd..887ae8a149a2 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -38,6 +38,7 @@ mapAliases ({
+   dateutil = python-dateutil; # added 2021-07-03
+   detox = throw "detox is no longer maintained, and was broken since may 2019"; # added 2020-07-04
+   diff_cover = diff-cover; # added 2021-07-02
++  dftfit = throw "it's dependency lammps-cython no longer builds";
+   dns = dnspython; # Alias for compatibility, 2017-12-10
+   faulthandler = throw "faulthandler is built into ${python.executable}";
+   gitdb2 = throw "gitdb2 has been deprecated, use gitdb instead."; # added 2020-03-14
+@@ -45,6 +46,7 @@ mapAliases ({
+   google_api_python_client = google-api-python-client; # added 2021-03-19
+   googleapis_common_protos = googleapis-common-protos; # added 2021-03-19
+   HAP-python = hap-python; # added 2021-06-01
++  lammps-cython = throw "no longer builds and is unmaintained";
+   MechanicalSoup = mechanicalsoup; # added 2021-06-01
+   privacyidea = throw "renamed to pkgs.privacyidea"; # added 2021-06-20
+   pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
