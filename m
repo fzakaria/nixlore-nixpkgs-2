@@ -1,30 +1,36 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kjv: 2018-12-25 -> 2021-03-11
-Date: Sun, 04 Jul 2021 11:27:46 +0000
-Message-ID: <129227.rc663489377@nixpkgs.nixlore.dev>
-In-Reply-To: <129227.rc663482776@nixpkgs.nixlore.dev>
-References: <129227@nixpkgs.nixlore.dev> <129227.rc663482776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] grafanaPlugins: update
+Date: Sun, 04 Jul 2021 11:34:54 +0000
+Message-ID: <129237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129227#discussion_r663489377
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129237
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kjv/default.nix b/pkgs/applications/misc/kjv/default.nix
-> @@ -1,43 +1,41 @@
-> [...]
-> +  makeFlags = [ "PREFIX=$(out)" ];
->  
->    meta = with lib; {
->      description = "The Bible, King James Version";
->      homepage = "https://github.com/bontibon/kjv";
-> -    license = licenses.publicDomain;
-> -    maintainers = [ maintainers.jtobin ];
-> +    license = licenses.unlicense;
+###### Motivation for this change
 
-AFAIK the difference is that the Unlicense specifies limitations on liability and warranty.
-I made this change because the [LICENSE file in kjv's repo](https://github.com/bontibon/kjv/blob/108595dcbb9bb12d40e0309f029b6fb3ccd81309/LICENSE) contains the Unlicense.
+* Update `doitintl-bigquery-datasource`
+* Update `polystat-panel`
 
-I am not a lawyer and this is not legal advice.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129237
+base-commit: 0168c6ff9f6f4a67261bdf7ba5aea48ec8e4389a
