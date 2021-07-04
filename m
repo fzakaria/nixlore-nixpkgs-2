@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeconform: 0.4.7 -> 0.4.8
-Date: Sun, 04 Jul 2021 11:18:05 +0000
-Message-ID: <129220.merged.1625397485@nixpkgs.nixlore.dev>
-In-Reply-To: <129220@nixpkgs.nixlore.dev>
-References: <129220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age: 1.0.0-rc.1 -> 1.0.0-rc.3
+Date: Sun, 04 Jul 2021 11:19:33 +0000
+Message-ID: <129217.c873569030@nixpkgs.nixlore.dev>
+In-Reply-To: <129217@nixpkgs.nixlore.dev>
+References: <129217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129220
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129217#issuecomment-873569030
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0168c6ff9f6f4a67261bdf7ba5aea48ec8e4389a.
+Result of `nixpkgs-review pr 129217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- age
