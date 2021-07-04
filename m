@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jellyfin: fix hardware acceleration
-Date: Sun, 04 Jul 2021 03:53:38 +0000
-Message-ID: <108224.c873516160@nixpkgs.nixlore.dev>
-In-Reply-To: <108224@nixpkgs.nixlore.dev>
-References: <108224@nixpkgs.nixlore.dev>
+Subject: Re: installing dwarf-fortress-full fails with the error: `Too many levels of symbolic links`
+Date: Sun, 04 Jul 2021 03:53:50 +0000
+Message-ID: <108324.c873516177@nixpkgs.nixlore.dev>
+In-Reply-To: <108324@nixpkgs.nixlore.dev>
+References: <108324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108224#issuecomment-873516160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108324#issuecomment-873516177
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
