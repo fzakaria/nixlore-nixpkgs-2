@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tapview: init at 1.1
-Date: Sat, 03 Jul 2021 09:10:20 +0000
-Message-ID: <122136.merged.1625303420@nixpkgs.nixlore.dev>
-In-Reply-To: <122136@nixpkgs.nixlore.dev>
-References: <122136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chatty: init at 0.3.2
+Date: Sun, 04 Jul 2021 12:38:45 +0000
+Message-ID: <122373.c873581673@nixpkgs.nixlore.dev>
+In-Reply-To: <122373@nixpkgs.nixlore.dev>
+References: <122373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122136
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122373#issuecomment-873581673
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 198ece40570034ecec90b52817c35dfe5bf30a88.
+FYI, https://github.com/NixOS/nixpkgs/pull/129230 is introducing `purple-mm-sms`.
