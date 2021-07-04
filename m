@@ -1,42 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-nuke: 0.2.0 -> 0.3.0
-Date: Sun, 04 Jul 2021 02:46:42 +0000
-Message-ID: <129200.patch.d9a91ae52a48@nixpkgs.nixlore.dev>
-In-Reply-To: <129200@nixpkgs.nixlore.dev>
-References: <129200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-doc: 0.3.3 -> 0.5.0
+Date: Sun, 04 Jul 2021 02:50:29 +0000
+Message-ID: <129201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129200/commits/d9a91ae52a4862fdf242a5e058c9311c4089127c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129201
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cloud-nuke/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I've tested:
+* [x] the new tags feature works
+* [x] the Nix plugin works
+* [x] the CLI based search works
 
-diff --git a/pkgs/development/tools/cloud-nuke/default.nix b/pkgs/development/tools/cloud-nuke/default.nix
-index ecb6991d3d90..75fb29db8827 100644
---- a/pkgs/development/tools/cloud-nuke/default.nix
-+++ b/pkgs/development/tools/cloud-nuke/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "cloud-nuke";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-FQx5k6HuOf3gKa71LteNGhH2KILUQ+aeKmtQXRwTNYI=";
-+    sha256 = "sha256-rxWTh+iltD1kcntlu9sovwG/mQPmukYbw8V2FAFi1KE=";
-   };
- 
--  vendorSha256 = "sha256-VsP1YWvszux7qiRVLRF40NX3qoNOa9yrfRhQAaw7aKI=";
-+  vendorSha256 = "sha256-mfNbcnJ62v6tdEhOtA0P9lDoD5HmLBAtNcrv1H3/mSE=";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.VERSION=${version}" ];
- 
+###### Motivation for this change
+This release adds a ctags implementation to generate tags for Nix
+script! 🎉
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129201
+base-commit: 20887e4bbfdae3aed6bfa1f53ddf138ee325515e
