@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs tree-sitter packages don't work
-Date: Sun, 04 Jul 2021 03:54:02 +0000
-Message-ID: <108089.c873516205@nixpkgs.nixlore.dev>
-In-Reply-To: <108089@nixpkgs.nixlore.dev>
-References: <108089@nixpkgs.nixlore.dev>
+Subject: Re: Hyperion packaging request
+Date: Sun, 04 Jul 2021 03:54:08 +0000
+Message-ID: <108333.c873516219@nixpkgs.nixlore.dev>
+In-Reply-To: <108333@nixpkgs.nixlore.dev>
+References: <108333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108089#issuecomment-873516205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108333#issuecomment-873516219
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
