@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqalculate: 3.18.0 -> 3.19.0
-Date: Sun, 04 Jul 2021 09:19:48 +0000
-Message-ID: <124442.closed.1625390388@nixpkgs.nixlore.dev>
-In-Reply-To: <124442@nixpkgs.nixlore.dev>
-References: <124442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] gnomeExtensions: Some more cleanup
+Date: Sun, 04 Jul 2021 10:07:12 +0000
+Message-ID: <124315.c873558769@nixpkgs.nixlore.dev>
+In-Reply-To: <124315@nixpkgs.nixlore.dev>
+References: <124315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124442
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#issuecomment-873558769
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Will this be backported to 21.05? Currently we ship gnome4 and many many extensions are not compatible, rendering them essentially useless.
