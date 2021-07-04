@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age: 1.0.0-rc.1 -> 1.0.0-rc.3
-Date: Sun, 04 Jul 2021 12:01:14 +0000
-Message-ID: <129217.merged.1625400074@nixpkgs.nixlore.dev>
-In-Reply-To: <129217@nixpkgs.nixlore.dev>
-References: <129217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: 2.3.5 -> 2.3.6
+Date: Sun, 04 Jul 2021 12:04:08 +0000
+Message-ID: <129238.c873575809@nixpkgs.nixlore.dev>
+In-Reply-To: <129238@nixpkgs.nixlore.dev>
+References: <129238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129217
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129238#issuecomment-873575809
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad5d6a1552e8d8b0ffac1dfcccc851bc250bb845.
+Duplicate of #124867
