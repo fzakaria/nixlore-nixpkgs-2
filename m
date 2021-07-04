@@ -1,13 +1,13 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
-Date: Sun, 04 Jul 2021 11:30:53 +0000
-Message-ID: <128503.rc663489767@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jul 2021 11:56:46 +0000
+Message-ID: <128503.rc663493031@nixpkgs.nixlore.dev>
 In-Reply-To: <128503.rc663340987@nixpkgs.nixlore.dev>
 References: <128503@nixpkgs.nixlore.dev> <128503.rc663340987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r663489767
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r663493031
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    # list won't be touched at all. The `prefix` mode will however
 > +    # move the first matching instance of the value to the beginning
 
-That's strange. It shouldn't and doesn't do that in my tests. Do you have an example?
+```bash
+$ [[ "a:b:b:c:b:d:f" =~ ^((.*):)?"b"(:(.*))?$ ]] && echo "${BASH_REMATCH[2]:+:${BASH_REMATCH[2]}}${BASH_REMATCH[4]:+:${BASH_REMATCH[4]}}"
+:a:b:b:c:d:f
+```
+For whatever reason, this removes the third `b`.
