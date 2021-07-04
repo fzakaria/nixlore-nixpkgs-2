@@ -1,28 +1,35 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "devins2518" <devins2518@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] redo: Set CFLAGS only if not defined
-Date: Sun, 04 Jul 2021 17:40:46 +0000
-Message-ID: <129263.patch.b07b9e81bcf6@nixpkgs.nixlore.dev>
-In-Reply-To: <129263@nixpkgs.nixlore.dev>
-References: <129263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPackages.FixCursorHold: init at 2021-04-16
+Date: Sun, 04 Jul 2021 17:42:37 +0000
+Message-ID: <129264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129263/commits/b07b9e81bcf668176662766de1c19170f57bd69f
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129264
+X-GitHub-Login: devins2518
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/redo-c/Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Add the fixcursorhold plugin for nvim.
 
-diff --git a/pkgs/development/tools/build-managers/redo-c/Makefile b/pkgs/development/tools/build-managers/redo-c/Makefile
-index f2c43cc5003c..5a1dd74c5b84 100644
---- a/pkgs/development/tools/build-managers/redo-c/Makefile
-+++ b/pkgs/development/tools/build-managers/redo-c/Makefile
-@@ -1,4 +1,4 @@
--CFLAGS=-Os
-+CFLAGS ?= -Os
- 
- all: redo links
- 
+###### Things done
+Updated vim plugins, added fixcursorhold
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129264
+base-commit: 0a17f3b530f90f2f6d40a38f14d72549ddf0f873
