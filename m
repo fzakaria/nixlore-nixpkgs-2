@@ -1,15 +1,15 @@
-From: "breuerfelix" <breuerfelix@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hyperion packaging request
-Date: Sun, 04 Jul 2021 12:21:10 +0000
-Message-ID: <108333.c873578791@nixpkgs.nixlore.dev>
-In-Reply-To: <108333@nixpkgs.nixlore.dev>
-References: <108333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyfin: fix hardware acceleration
+Date: Sun, 04 Jul 2021 12:45:29 +0000
+Message-ID: <108224.c873582685@nixpkgs.nixlore.dev>
+In-Reply-To: <108224@nixpkgs.nixlore.dev>
+References: <108224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108333#issuecomment-873578791
-X-GitHub-Login: breuerfelix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108224#issuecomment-873582685
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump, maybe i will work on this one time since i am using it myself
+@minijackson is this still an issue?
