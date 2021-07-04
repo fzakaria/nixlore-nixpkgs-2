@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: rkvm: Virtual KVM switch for Linux machines
-Date: Fri, 02 Jul 2021 12:15:44 +0000
-Message-ID: <108276.c872953439@nixpkgs.nixlore.dev>
-In-Reply-To: <108276@nixpkgs.nixlore.dev>
-References: <108276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix dwarf-therapist build on OS X
+Date: Sun, 04 Jul 2021 03:53:36 +0000
+Message-ID: <108371.c873516153@nixpkgs.nixlore.dev>
+In-Reply-To: <108371@nixpkgs.nixlore.dev>
+References: <108371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108276#issuecomment-872953439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108371#issuecomment-873516153
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
