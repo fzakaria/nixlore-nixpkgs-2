@@ -1,65 +1,54 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: fix enableParallelBuilding
-Date: Sun, 04 Jul 2021 05:37:11 +0000
-Message-ID: <129205.c873525848@nixpkgs.nixlore.dev>
-In-Reply-To: <129205@nixpkgs.nixlore.dev>
-References: <129205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stockfish: 13 -> 14
+Date: Sun, 04 Jul 2021 05:38:29 +0000
+Message-ID: <129207.c873525982@nixpkgs.nixlore.dev>
+In-Reply-To: <129207@nixpkgs.nixlore.dev>
+References: <129207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129205#issuecomment-873525848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129207#issuecomment-873525982
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129205` at 214ee12c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  810 packages skipped due to time constraints:
-
-- _3mux
-- act
-- aerc
-- age
-- agebox
-- air
-- alertmanager-bot
-- alertmanager-irc-relay
-- amass
-- amfora
-- ...
+Result of `nixpkgs-review pr 129207` at 8a275690 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built successfully:
 
-- boringssl
-- nginxQuic
+- stockfish
+- uchess
 
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/games/stockfish/default.nix:59:5:
+```
+   |
+59 |     license = licenses.gpl2;
+   |     ^
+```
 --------
 
-Result of `nixpkgs-review pr 129205` at 214ee12c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages marked as broken and skipped:
-
-- gb-backup
-- linuxPackages_testing_bcachefs.oci-seccomp-bpf-hook
-- python38Packages.tensorflowWithCuda
-- python39Packages.tensorflowWithCuda
-- secretscanner
-
-  778 packages skipped due to time constraints:
-
-- _3mux
-- act
-- aerc
-- age
-- agebox
-- air
-- alertmanager-bot
-- alertmanager-irc-relay
-- amass
-- amfora
-- ...
+Result of `nixpkgs-review pr 129207` at 8a275690 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built successfully:
 
-- boringssl
-- nginxQuic
+- stockfish
+- uchess
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/games/stockfish/default.nix:59:5:
+```
+   |
+59 |     license = licenses.gpl2;
+   |     ^
+```
