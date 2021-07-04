@@ -1,19 +1,35 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blas-reference: 3.8.0 -> 3.10.0
-Date: Sun, 04 Jul 2021 04:39:10 +0000
-Message-ID: <129060.c873520423@nixpkgs.nixlore.dev>
-In-Reply-To: <129060@nixpkgs.nixlore.dev>
-References: <129060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kepubify: 3.1.6 -> 4.0.0
+Date: Sun, 04 Jul 2021 04:40:23 +0000
+Message-ID: <129206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129060#issuecomment-873520423
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129206
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129060` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/pgaskin/kepubify/releases/tag/v4.0.0
 
-  1 package built:
+###### Motivation for this change
 
-- blas-reference
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129206
+base-commit: 22043960a569bdf40f9cc8a14647cf9ec0523ee0
