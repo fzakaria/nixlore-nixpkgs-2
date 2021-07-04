@@ -1,69 +1,35 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pidgin-plugins/purple-mm-sms: init at 0.1.7
-Date: Sun, 04 Jul 2021 10:08:31 +0000
-Message-ID: <129230.patch.6e314a9473e8@nixpkgs.nixlore.dev>
-In-Reply-To: <129230@nixpkgs.nixlore.dev>
-References: <129230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clang-tools: fix missing extra tools
+Date: Sun, 04 Jul 2021 10:08:49 +0000
+Message-ID: <129231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129230/commits/6e314a9473e884844da42231d08fe388d3788c42
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129231
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pidgin-plugins/purple-mm-sms/default.nix  | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-mm-sms/default.nix
+fixes https://github.com/NixOS/nixpkgs/issues/128909
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-mm-sms/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-mm-sms/default.nix
-new file mode 100644
-index 000000000000..3bdecf504ceb
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-mm-sms/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, stdenv, glibmm, pidgin, pkg-config, modemmanager, fetchFromGitLab } :
-+
-+stdenv.mkDerivation rec {
-+  pname = "purple-mm-sms";
-+  version = "0.1.7";
-+
-+  src = fetchFromGitLab {
-+    domain = "source.puri.sm";
-+    owner = "Librem5";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0917gjig35hmi6isqb62vhxd3lkc2nwdn13ym2gvzgcjfgjzjajr";
-+  };
-+
-+  makeFlags = [
-+    "DATA_ROOT_DIR_PURPLE=$(out)/share"
-+    "PLUGIN_DIR_PURPLE=$(out)/lib/purple-2"
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ glibmm pidgin modemmanager ];
-+
-+  meta = with lib; {
-+    homepage = "https://source.puri.sm/Librem5/purple-mm-sms";
-+    description = "A libpurple plugin for sending and receiving SMS via Modemmanager";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ tomfitzhenry ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 38969dc50f71..85a6e1584707 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26264,6 +26264,8 @@ in
- 
-   purple-matrix = callPackage ../applications/networking/instant-messengers/pidgin-plugins/purple-matrix { };
- 
-+  purple-mm-sms = callPackage ../applications/networking/instant-messengers/pidgin-plugins/purple-mm-sms { };
-+
-   purple-plugin-pack = callPackage ../applications/networking/instant-messengers/pidgin-plugins/purple-plugin-pack { };
- 
-   purple-slack = callPackage ../applications/networking/instant-messengers/pidgin-plugins/purple-slack { };
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129231
+base-commit: ee9047870dd7be3cb8160c46bbf27e12eabc27c3
