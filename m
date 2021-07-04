@@ -1,27 +1,27 @@
 From: "obfusk" <obfusk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apksigcopier: init at 1.0.0
-Date: Sun, 04 Jul 2021 16:26:38 +0000
-Message-ID: <128921.rc663527006@nixpkgs.nixlore.dev>
-In-Reply-To: <128921.rc663429873@nixpkgs.nixlore.dev>
-References: <128921@nixpkgs.nixlore.dev> <128921.rc663429873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanjidraw: init at 0.2.3
+Date: Sun, 04 Jul 2021 16:49:31 +0000
+Message-ID: <128922.rc663529777@nixpkgs.nixlore.dev>
+In-Reply-To: <128922.rc663429739@nixpkgs.nixlore.dev>
+References: <128922@nixpkgs.nixlore.dev> <128922.rc663429739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128921#discussion_r663527006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128922#discussion_r663529777
 X-GitHub-Login: obfusk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/apksigcopier/default.nix b/pkgs/development/tools/apksigcopier/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/applications/misc/kanjidraw/default.nix b/pkgs/applications/misc/kanjidraw/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +, python3Packages
-> +, installShellFiles
-> +, bash
-> +, pandoc
-> +}:
-> +
-> +# FIXME: how to "recommend" apksigner like the Debian package?
-> +
+> +    '';
+> +    homepage = "https://github.com/obfusk/kanjidraw";
+> +    license = with licenses; [
+> +      agpl3Plus     # code
+> +      cc-by-sa-30   # data.json
+> +    ];
+> +    maintainers = [ maintainers.obfusk ];
+> +    platforms = platforms.unix;
 
-I know. Which I why I'm not sure what the best alternative is. If there was a separate `apksigner` package, I'd depend on that. But since there isn't, I certainly don't want to depend on an entire Android SDK package.
+thx. could you point me to some more detail on that?
