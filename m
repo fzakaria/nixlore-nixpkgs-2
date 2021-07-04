@@ -1,37 +1,37 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] osl: 1.10.9 -> 1.11.14.2
-Date: Sun, 04 Jul 2021 15:37:24 +0000
-Message-ID: <129248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] openimageio2: fix installed cmake files
+Date: Sun, 04 Jul 2021 15:37:25 +0000
+Message-ID: <129248.patch.b0974f50b792@nixpkgs.nixlore.dev>
+In-Reply-To: <129248@nixpkgs.nixlore.dev>
+References: <129248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129248/commits/b0974f50b7926a005a39ad6a331eab78ab9e0c22
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream version.
-
-I've also fixed the seexpr and appleseed packages (they were broken before and depend on osl).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129248
-base-commit: 8001cd5ac0bf13765a9b05e094d64d307ea53b5c
+ pkgs/applications/graphics/openimageio/2.x.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/graphics/openimageio/2.x.nix b/pkgs/applications/graphics/openimageio/2.x.nix
+index 8c9639e3fd52..f853363ef64a 100644
+--- a/pkgs/applications/graphics/openimageio/2.x.nix
++++ b/pkgs/applications/graphics/openimageio/2.x.nix
+@@ -50,8 +50,14 @@ stdenv.mkDerivation rec {
+     "-DUSE_QT=OFF"
+     # GNUInstallDirs
+     "-DCMAKE_INSTALL_LIBDIR=lib" # needs relative path for pkg-config
++    "-DOIIO_BUILD_TESTS=OFF"
+   ];
+ 
++  postFixup = ''
++    substituteInPlace $dev/lib/cmake/OpenImageIO/OpenImageIOTargets-*.cmake \
++      --replace "\''${_IMPORT_PREFIX}/lib/lib" "$out/lib/lib"
++  '';
++
+   meta = with lib; {
+     homepage = "http://www.openimageio.org";
+     description = "A library and tools for reading and writing images";
