@@ -1,33 +1,65 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zen-kernels: 5.12.9 -> 5.12.14
-Date: Sun, 04 Jul 2021 16:43:57 +0000
-Message-ID: <129258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zen-kernels: 5.12.9 -> 5.12.14
+Date: Sun, 04 Jul 2021 16:43:58 +0000
+Message-ID: <129258.patch.6733b6fb0569@nixpkgs.nixlore.dev>
+In-Reply-To: <129258@nixpkgs.nixlore.dev>
+References: <129258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129258/commits/6733b6fb0569762d4fe7204613224545d54a55c8
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129258
-base-commit: d618e6a675bd9fd83db814c77f216bdf311f301c
+ pkgs/os-specific/linux/kernel/linux-lqx.nix | 6 +++---
+ pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-lqx.nix b/pkgs/os-specific/linux/kernel/linux-lqx.nix
+index 609dc494c69d..eacb906f2e54 100644
+--- a/pkgs/os-specific/linux/kernel/linux-lqx.nix
++++ b/pkgs/os-specific/linux/kernel/linux-lqx.nix
+@@ -1,8 +1,8 @@
+ { lib, fetchFromGitHub, buildLinux, linux_zen, ... } @ args:
+ 
+ let
+-  version = "5.12.9";
+-  suffix = "lqx1";
++  version = "5.12.14";
++  suffix = "lqx2";
+ in
+ 
+ buildLinux (args // {
+@@ -14,7 +14,7 @@ buildLinux (args // {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+     rev = "v${version}-${suffix}";
+-    sha256 = "sha256-qmX66nz+gVOt1RGsUT9fA3wPUT7I9Z4jhxpybP0I8Cw=";
++    sha256 = "sha256-pj5sSW4ggZEx2n7bVU2sfK3JOXG5n4Rsp3S66/+/wVU=";
+   };
+ 
+   extraMeta = {
+diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+index 47e72a61c182..f646e380ac3e 100644
+--- a/pkgs/os-specific/linux/kernel/linux-zen.nix
++++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchFromGitHub, buildLinux, ... } @ args:
+ 
+ let
+-  version = "5.12.9";
++  version = "5.12.14";
+   suffix = "zen1";
+ in
+ 
+@@ -14,7 +14,7 @@ buildLinux (args // {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+     rev = "v${version}-${suffix}";
+-    sha256 = "sha256-Sbe7pY/htLRRx5Qs78BpEzNCSIEsnZMj1+bkAftZdbQ=";
++    sha256 = "sha256-xmU2HNigSMb+xGkQ9XShBKfRxVHPHsz88JoTI2KsShQ=";
+   };
+ 
+   extraMeta = {
