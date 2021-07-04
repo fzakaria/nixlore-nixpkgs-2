@@ -1,40 +1,40 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.pynest2d: 4.8.0 -> 4.10.0
-Date: Sun, 04 Jul 2021 08:10:19 +0000
-Message-ID: <129222.patch.55bfa33044c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.uranium: 4.9.0 -> 4.10.0
+Date: Sun, 04 Jul 2021 08:10:20 +0000
+Message-ID: <129222.patch.5facfea9ff6c@nixpkgs.nixlore.dev>
 In-Reply-To: <129222@nixpkgs.nixlore.dev>
 References: <129222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129222/commits/55bfa33044c6dbe411ee67d1a1c1aea99078bf7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129222/commits/5facfea9ff6cc788ae0ea8ac38f64e21e493df17
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pynest2d/default.nix | 4 ++--
+ pkgs/development/python-modules/uranium/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynest2d/default.nix b/pkgs/development/python-modules/pynest2d/default.nix
-index f3b5b9ba6854..5d6a006634e2 100644
---- a/pkgs/development/python-modules/pynest2d/default.nix
-+++ b/pkgs/development/python-modules/pynest2d/default.nix
+diff --git a/pkgs/development/python-modules/uranium/default.nix b/pkgs/development/python-modules/uranium/default.nix
+index db8c8c8bd23b..a8ce6713f2c0 100644
+--- a/pkgs/development/python-modules/uranium/default.nix
++++ b/pkgs/development/python-modules/uranium/default.nix
 @@ -2,7 +2,7 @@
- , pythonOlder, libnest2d, sip_4, clipper }:
+ , pyqt5, numpy, scipy, shapely, libarcus, cryptography, doxygen, gettext, pythonOlder }:
  
  buildPythonPackage rec {
--  version = "4.8.0";
+-  version = "4.9.0";
 +  version = "4.10.0";
-   pname = "pynest2d";
+   pname = "uranium";
    format = "other";
  
 @@ -10,7 +10,7 @@ buildPythonPackage rec {
      owner = "Ultimaker";
-     repo = "pynest2d";
+     repo = "Uranium";
      rev = version;
--    sha256 = "18dn92vgr4gvf9scfh93yg9bwrhdjvq62di08rpi7pqjrrvq2nvp";
-+    sha256 = "03aj0whxj9rs9nz3idld7w4vpmnr6vr40vpwmzcf5w2pi2n4z4lk";
+-    sha256 = "0bqrc4g4pd7b209swlv06bm5sx7df96h9kjpqpra4mfz469km4nn";
++    sha256 = "0bxbkqc4ajs52vmalmhvvqvl1aw2ss6yf7nclwx8nc2g5vchd4ng";
    };
  
-   propagatedBuildInputs = [ libnest2d sip_4 clipper ];
+   disabled = pythonOlder "3.5.0";
