@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape/textext: init at 1.8.1
-Date: Sat, 03 Jul 2021 09:14:50 +0000
-Message-ID: <121711.c873375162@nixpkgs.nixlore.dev>
-In-Reply-To: <121711@nixpkgs.nixlore.dev>
-References: <121711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 0.3.1 -> 0.4.0
+Date: Sun, 04 Jul 2021 19:04:15 +0000
+Message-ID: <121773.c873642981@nixpkgs.nixlore.dev>
+In-Reply-To: <121773@nixpkgs.nixlore.dev>
+References: <121773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121711#issuecomment-873375162
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121773#issuecomment-873642981
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase
+superseed by #125622
