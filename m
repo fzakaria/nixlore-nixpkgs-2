@@ -1,45 +1,132 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fishy" <fishy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] osl: 1.10.9 -> 1.11.14.2
-Date: Sun, 04 Jul 2021 17:14:23 +0000
-Message-ID: <129248.c873627984@nixpkgs.nixlore.dev>
-In-Reply-To: <129248@nixpkgs.nixlore.dev>
-References: <129248@nixpkgs.nixlore.dev>
+Subject: neovim-0.5.0 installation failed caused by assertion failure
+Date: Sun, 04 Jul 2021 17:20:23 +0000
+Message-ID: <129261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129248#issuecomment-873627984
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129261
+X-GitHub-Login: fishy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129248` at 35dc0faa run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
 
-  1 package skipped due to time constraints:
+This happens on all my amd64 Debian systems (via [`nix-setup-systemd`](https://packages.debian.org/sid/nix-setup-systemd))
+```
+$ nix-env -i neovim
+installing 'neovim-0.5.0'
+these derivations will be built:
+  /nix/store/71v5bm8xxaizmr6va1sfzza34i0y4yxz-builder.pl.drv
+  /nix/store/hgm4vfqicn1g6f9sc36zhslmw057ips7-neovim-ruby-env.drv
+  /nix/store/lf0j6nkdcl4qplxlwz2z0sh0cc2snrj2-manifest.vim.drv
+  /nix/store/n8zr7g8pmda7c3sa8p74flb6xxssrpba-python3-3.8.9-env.drv
+  /nix/store/2cg177ba9w1wi4bh1430gplx95bk8642-neovim-0.5.0.drv
+these paths will be fetched (24.00 MiB download, 121.14 MiB unpacked):
+  /nix/store/11w4s83zp52fnrh132d9wklv16knd3r3-xsel-unstable-2020-05-27
+  /nix/store/1b1sfplp6vvh9zrasymzzzx10a92i2v2-ruby-2.7.3
+  /nix/store/1rz07gzbf4p2l1v0r6idag6gfncgblmy-diffutils-3.7
+  /nix/store/1ypkiiyrhhb0kl1ikf3ycq2s5bqklnhg-ruby2.7.3-multi_json-1.13.1
+  /nix/store/2nhfiak8a30vw67mxksc2kdb69np2jcw-python3-3.8.9
+  /nix/store/43bbi89m0g4w41wn8v77jik392s348zi-libyaml-0.2.5
+  /nix/store/67b8037c3b7z3d95q5f0968l65zd6kv8-libuv-1.41.0
+  /nix/store/6jryghl25d4928p08nbkjw9hpnbbrmgk-msgpack-3.2.0
+  /nix/store/6y9w5jkcf5lb4d3ggwljl5s16nw1xq5l-luajit-2.1.0-2021-05-29
+  /nix/store/7rdfv12hmagz4gg7dkbs5djl7zqc71a1-python3.8-pynvim-0.4.3
+  /nix/store/7x7ra5bf1s8xzy6vhczpg6aaqspv4jbd-ruby2.7.3-neovim-0.8.0
+  /nix/store/841p8k91jr6ynyymjq71m8n0dfjwx25i-hook
+  /nix/store/a5674hbnbva520rm369cj7z9xv7c6f2d-libtermkey-0.22
+  /nix/store/al1x84ykihyf0yd6f1hh6llrlj7as23s-findutils-4.7.0
+  /nix/store/b92bv871ikpy48w6fw01lz0x91hd2m2h-patchelf-0.12
+  /nix/store/ba9vnjihlsqibrirx0jh10pjv1k6y2rn-patch-2.7.6
+  /nix/store/drbssj04lbhnhbcy91vdms357vk4p69z-bundler-2.1.4
+  /nix/store/f22f54rk9ncdyaq83bcanf1w9x02nn7y-ed-1.17
+  /nix/store/gwnqw5d8lhcx4h0n3mw9mjbs5dks55qq-tree-sitter-0.20.0
+  /nix/store/jb9svj6srawdbkmqpc252ly5l4594ziy-lndir-1.0.3
+  /nix/store/krahyx7zpnh03rj242dmkyfp0p910x53-python3.8-msgpack-1.0.2
+  /nix/store/nw9a3z2gwk4gf8khyv941nzp2wnal4d3-hook
+  /nix/store/p38dw7kqmw36yznr9280s3ynbz1b4x1c-python3.8-greenlet-1.1.0
+  /nix/store/pmm0am4fdxy58fxxqd2w015qaqri093l-gemfile-and-lockfile
+  /nix/store/qwxz3m0xpqk9sjdgcpzjwbnzi911q5jp-gnumake-4.3
+  /nix/store/r2bid99q1v8xd3c3vfb59jyzwim5qkg7-unibilium-unstable-20190811
+  /nix/store/s12q4ffav8j9v1wcbrklvgh4m97z0h92-luajit-2.1.0-2021-05-29-luv-1.30.0-0
+  /nix/store/s53m0i1kmnwhz543g44128cizqhna2zb-ruby2.7.3-msgpack-1.2.6
+  /nix/store/sb3x5bzqmvmhysngkr1r11h2xx7gapcp-gdbm-1.19
+  /nix/store/szx7hzq7859h026qcixgmmiqahy252ml-stdenv-linux
+  /nix/store/vwv63fgq1100viwyqg50qaxc8i8cqrvr-neovim-unwrapped-0.5.0
+  /nix/store/y633v3sw26981vshfgccr765gz08nzzy-libvterm-neovim-0.1.3
+  /nix/store/zn4haxpv5j9ilccvw7vxxwbfb84vhl5i-python3.8-six-1.16.0
+copying path '/nix/store/pmm0am4fdxy58fxxqd2w015qaqri093l-gemfile-and-lockfile' from 'https://cache.nixos.org'...
+copying path '/nix/store/1rz07gzbf4p2l1v0r6idag6gfncgblmy-diffutils-3.7' from 'https://cache.nixos.org'...
+copying path '/nix/store/f22f54rk9ncdyaq83bcanf1w9x02nn7y-ed-1.17' from 'https://cache.nixos.org'...
+copying path '/nix/store/al1x84ykihyf0yd6f1hh6llrlj7as23s-findutils-4.7.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/sb3x5bzqmvmhysngkr1r11h2xx7gapcp-gdbm-1.19' from 'https://cache.nixos.org'...
+copying path '/nix/store/qwxz3m0xpqk9sjdgcpzjwbnzi911q5jp-gnumake-4.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/841p8k91jr6ynyymjq71m8n0dfjwx25i-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/67b8037c3b7z3d95q5f0968l65zd6kv8-libuv-1.41.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/nw9a3z2gwk4gf8khyv941nzp2wnal4d3-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/y633v3sw26981vshfgccr765gz08nzzy-libvterm-neovim-0.1.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/43bbi89m0g4w41wn8v77jik392s348zi-libyaml-0.2.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/jb9svj6srawdbkmqpc252ly5l4594ziy-lndir-1.0.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/6y9w5jkcf5lb4d3ggwljl5s16nw1xq5l-luajit-2.1.0-2021-05-29' from 'https://cache.nixos.org'...
+copying path '/nix/store/6jryghl25d4928p08nbkjw9hpnbbrmgk-msgpack-3.2.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/s12q4ffav8j9v1wcbrklvgh4m97z0h92-luajit-2.1.0-2021-05-29-luv-1.30.0-0' from 'https://cache.nixos.org'...
+copying path '/nix/store/ba9vnjihlsqibrirx0jh10pjv1k6y2rn-patch-2.7.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/b92bv871ikpy48w6fw01lz0x91hd2m2h-patchelf-0.12' from 'https://cache.nixos.org'...
+copying path '/nix/store/2nhfiak8a30vw67mxksc2kdb69np2jcw-python3-3.8.9' from 'https://cache.nixos.org'...
+copying path '/nix/store/1b1sfplp6vvh9zrasymzzzx10a92i2v2-ruby-2.7.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/krahyx7zpnh03rj242dmkyfp0p910x53-python3.8-msgpack-1.0.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/drbssj04lbhnhbcy91vdms357vk4p69z-bundler-2.1.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/zn4haxpv5j9ilccvw7vxxwbfb84vhl5i-python3.8-six-1.16.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/s53m0i1kmnwhz543g44128cizqhna2zb-ruby2.7.3-msgpack-1.2.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/p38dw7kqmw36yznr9280s3ynbz1b4x1c-python3.8-greenlet-1.1.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/1ypkiiyrhhb0kl1ikf3ycq2s5bqklnhg-ruby2.7.3-multi_json-1.13.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/7rdfv12hmagz4gg7dkbs5djl7zqc71a1-python3.8-pynvim-0.4.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/7x7ra5bf1s8xzy6vhczpg6aaqspv4jbd-ruby2.7.3-neovim-0.8.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/szx7hzq7859h026qcixgmmiqahy252ml-stdenv-linux' from 'https://cache.nixos.org'...
+copying path '/nix/store/gwnqw5d8lhcx4h0n3mw9mjbs5dks55qq-tree-sitter-0.20.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/r2bid99q1v8xd3c3vfb59jyzwim5qkg7-unibilium-unstable-20190811' from 'https://cache.nixos.org'...
+copying path '/nix/store/11w4s83zp52fnrh132d9wklv16knd3r3-xsel-unstable-2020-05-27' from 'https://cache.nixos.org'...
+copying path '/nix/store/a5674hbnbva520rm369cj7z9xv7c6f2d-libtermkey-0.22' from 'https://cache.nixos.org'...
+building '/nix/store/71v5bm8xxaizmr6va1sfzza34i0y4yxz-builder.pl.drv'...
+copying path '/nix/store/vwv63fgq1100viwyqg50qaxc8i8cqrvr-neovim-unwrapped-0.5.0' from 'https://cache.nixos.org'...
+building '/nix/store/lf0j6nkdcl4qplxlwz2z0sh0cc2snrj2-manifest.vim.drv'...
+building '/nix/store/hgm4vfqicn1g6f9sc36zhslmw057ips7-neovim-ruby-env.drv'...
+created 12 symlinks in user environment
+building '/nix/store/n8zr7g8pmda7c3sa8p74flb6xxssrpba-python3-3.8.9-env.drv'...
+created 330 symlinks in user environment
+building '/nix/store/2cg177ba9w1wi4bh1430gplx95bk8642-neovim-0.5.0.drv'...
+Generating remote plugin manifest
+nix-env: src/libexpr/attr-set.hh:54: void nix::Bindings::push_back(const nix::Attr&): Assertion `size_ < capacity_' failed.
+Aborted
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
 
-- blender
+**Expected behavior**
+A clear and concise description of what you expected to happen.
 
-  5 packages built successfully:
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
 
-- appleseed
-- opencolorio
-- openimageio2
-- osl
-- seexpr
+**Additional context**
+Add any other context about the problem here.
 
---------
+**Notify maintainers**
 
-Result of `nixpkgs-review pr 129248` at a2c2da2f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
-  2 packages failed to build:
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
 
-- appleseed <https://gist.github.com/a0e0003c093c4785275691cdc89aa07c>
-- seexpr <https://gist.github.com/2b44c4d8f10b2a60d036b65a17717223>
-
-  3 packages built successfully:
-
-- opencolorio
-- openimageio2
-- osl
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129261
