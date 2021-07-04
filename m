@@ -1,27 +1,15 @@
 From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] gnomeExtensions: Some more cleanup
-Date: Sun, 04 Jul 2021 23:34:40 +0000
-Message-ID: <124315.rc663571396@nixpkgs.nixlore.dev>
-In-Reply-To: <124315.rc663507984@nixpkgs.nixlore.dev>
-References: <124315@nixpkgs.nixlore.dev> <124315.rc663507984@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jul 2021 23:38:35 +0000
+Message-ID: <124315.c873686114@nixpkgs.nixlore.dev>
+In-Reply-To: <124315@nixpkgs.nixlore.dev>
+References: <124315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r663571396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#issuecomment-873686114
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
-> @@ -26,4 +26,42 @@
-> [...]
-> +  "clock-override@gnomeshell.kryogenix.org" = "clock-override";
-> +  "dash-to-dock@micxgx.gmail.com" = "dash-to-dock";
-> +  "dash-to-panel@jderose9.github.com" = "dash-to-panel";
-> +  "unredirect@vaina.lt" = "disable-unredirect";
-> +  "drawOnYourScreen@abakkk.framagit.org" = "draw-on-your-screen";
-> +  "drop-down-terminal@gs-extensions.zzrough.org" = "drop-down-terminal";
-> +  "dynamic-panel-transparency@rockon999.github.io" = "dynamic-panel-transparency";
-> +  "EasyScreenCast@iacopodeenosee.gmail.com" = "EasyScreenCast";
-
-Fixed in latest commit.
+@wucke13 This PR does not do any actual updates, see #126412 for the actual updates. As it only does refactoring, I'm kind of reluctant to backport it in the fear of breaking things (already happened not long ago). But on the other side it will probably be required or otherwise all extension updates on stable will have to be done manually & separately from unstable.
