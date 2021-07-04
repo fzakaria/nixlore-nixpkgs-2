@@ -1,17 +1,15 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pscale: Init at 0.51.0
-Date: Sun, 04 Jul 2021 21:34:42 +0000
-Message-ID: <129005.r698709923@nixpkgs.nixlore.dev>
-In-Reply-To: <129005@nixpkgs.nixlore.dev>
-References: <129005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyatv: 0.8.0 -> 0.8.1
+Date: Sun, 04 Jul 2021 21:41:53 +0000
+Message-ID: <128985.merged.1625434913@nixpkgs.nixlore.dev>
+In-Reply-To: <128985@nixpkgs.nixlore.dev>
+References: <128985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129005#pullrequestreview-698709923
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128985
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hrhino <hrhino@users.noreply.github.com>
+Merged into master as 922952c1297e655392ec074b49d6a0c18a9c86e8.
