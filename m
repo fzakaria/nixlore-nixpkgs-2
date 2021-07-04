@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apksigcopier: init at 1.0.0
-Date: Sun, 04 Jul 2021 01:19:12 +0000
-Message-ID: <128921.rc663429891@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jul 2021 01:19:26 +0000
+Message-ID: <128921.rc663429894@nixpkgs.nixlore.dev>
 In-Reply-To: <128921.patch.1188245f1001@nixpkgs.nixlore.dev>
 References: <128921@nixpkgs.nixlore.dev> <128921.patch.1188245f1001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128921#discussion_r663429891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128921#discussion_r663429894
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/apksigcopier/default.nix b/pkgs/development/tools/apksigcopier/default.nix
 > @@ -0,0 +1,53 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, python3Packages
+> [...]
+> +, installShellFiles
+> +, bash
+> +, pandoc
+> +}:
+> +
+> +# FIXME: how to "recommend" apksigner like the Debian package?
+> +
+> +python3Packages.buildPythonApplication rec {
 
 ```suggestion
-, python3
+python3.pkgs.buildPythonApplication rec {
 ```
