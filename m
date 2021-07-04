@@ -1,38 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeconform: 0.4.7 -> 0.4.8
-Date: Sun, 04 Jul 2021 07:56:07 +0000
-Message-ID: <129220.patch.988daa56af64@nixpkgs.nixlore.dev>
-In-Reply-To: <129220@nixpkgs.nixlore.dev>
-References: <129220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conan: fix build after python3Packages updates
+Date: Sun, 04 Jul 2021 07:58:36 +0000
+Message-ID: <129137.c873541706@nixpkgs.nixlore.dev>
+In-Reply-To: <129137@nixpkgs.nixlore.dev>
+References: <129137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129220/commits/988daa56af643540cc178b5e1f2afbaa1b931482
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129137#issuecomment-873541706
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubeconform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > I'd be very happy have a fix for the collisions!
+> 
+> The fix is not to use `inherit pytestCheckHook` in `python-packages.nix`. But that's kinda annoying tbh.
 
-diff --git a/pkgs/applications/networking/cluster/kubeconform/default.nix b/pkgs/applications/networking/cluster/kubeconform/default.nix
-index c62cbb2a67a7..cc0f1e0bf64c 100644
---- a/pkgs/applications/networking/cluster/kubeconform/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeconform/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kubeconform";
--  version = "0.4.7";
-+  version = "0.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "yannh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ahVdKMx3u2KnJ30wi9rV8JCVg9wPmbgdrtG8IpWWlCs=";
-+    sha256 = "sha256-XD8xGqtE7eaBxPL4Z0Kw4BEqM2fdgww7wl8wJ1U3u0U=";
-   };
- 
-   vendorSha256 = null;
+That seems like a really big change. Yep, not doing that.
+
+I'd like to merge as is, we can always improve later. (And I didn't completely unlock six, I just bumped it to the version that I have manually checked, so we'd get notified on the next bump.)
