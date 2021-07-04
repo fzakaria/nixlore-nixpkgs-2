@@ -1,29 +1,15 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "breuerfelix" <breuerfelix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs tree-sitter packages don't work
-Date: Sun, 04 Jul 2021 04:13:10 +0000
-Message-ID: <108089.c873518093@nixpkgs.nixlore.dev>
-In-Reply-To: <108089@nixpkgs.nixlore.dev>
-References: <108089@nixpkgs.nixlore.dev>
+Subject: Re: Hyperion packaging request
+Date: Sun, 04 Jul 2021 12:21:10 +0000
+Message-ID: <108333.c873578791@nixpkgs.nixlore.dev>
+In-Reply-To: <108333@nixpkgs.nixlore.dev>
+References: <108333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108089#issuecomment-873518093
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108333#issuecomment-873578791
+X-GitHub-Login: breuerfelix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unstale
-
-On Sat, Jul 3, 2021 at 8:54 PM stale[bot] ***@***.***> wrote:
-
-> I marked this as stale due to inactivity. → More info
-> <https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md>
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/108089#issuecomment-873516205>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AG65GOUYT2B43JVDITATMKDTV7LOLANCNFSM4VP33M2A>
-> .
->
+bump, maybe i will work on this one time since i am using it myself
