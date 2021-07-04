@@ -1,40 +1,54 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-doc: 0.3.3 -> 0.5.0
-Date: Sun, 04 Jul 2021 02:50:29 +0000
-Message-ID: <129201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-doc: 0.3.3 -> 0.5.0
+Date: Sun, 04 Jul 2021 02:50:30 +0000
+Message-ID: <129201.patch.5573210d8792@nixpkgs.nixlore.dev>
+In-Reply-To: <129201@nixpkgs.nixlore.dev>
+References: <129201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129201/commits/5573210d8792c0779b2013873335a144bd98b7ee
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested:
-* [x] the new tags feature works
-* [x] the Nix plugin works
-* [x] the CLI based search works
-
-###### Motivation for this change
 This release adds a ctags implementation to generate tags for Nix
 script! 🎉
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129201
-base-commit: 20887e4bbfdae3aed6bfa1f53ddf138ee325515e
+ pkgs/tools/package-management/nix-doc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix-doc/default.nix b/pkgs/tools/package-management/nix-doc/default.nix
+index ae01601dde4f..af83d04e8110 100644
+--- a/pkgs/tools/package-management/nix-doc/default.nix
++++ b/pkgs/tools/package-management/nix-doc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-doc";
+-  version = "0.3.3";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "lf-";
+     repo = "nix-doc";
+-    sha256 = "0vd7159y5w8jjgaw51kfr3z3r50299gvw7vjchpqx3nwmdink8bh";
++    sha256 = "1s0nlbn5fcgqfns8gpx3i87k5qivd8ar59rklvd7fbn6ckrmzi6m";
+   };
+ 
+   doCheck = true;
+@@ -16,11 +16,11 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  cargoSha256 = "0xsy13yxm8vblab73gynb781ya168w66c32i1lyv0ns1lnz61dmh";
++  cargoSha256 = "0xmw3fyic0fcg7a6z8dr3lv367bxqdhdrlrl2hhlz59xg5kq8b3f";
+ 
+   meta = with lib; {
+     description = "An interactive Nix documentation tool";
+-    longDescription = "An interactive Nix documentation tool providing a CLI for function search and a Nix plugin for docs in the REPL";
++    longDescription = "An interactive Nix documentation tool providing a CLI for function search, a Nix plugin for docs in the REPL, and a ctags implementation for Nix script";
+     homepage = "https://github.com/lf-/nix-doc";
+     license = licenses.lgpl3;
+     maintainers = [ maintainers.lf- ];
