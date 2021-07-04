@@ -1,36 +1,49 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: 2.40.1 -> 2.40.2
-Date: Sun, 04 Jul 2021 09:20:45 +0000
-Message-ID: <129225.patch.4fedf3f8bf6b@nixpkgs.nixlore.dev>
-In-Reply-To: <129225@nixpkgs.nixlore.dev>
-References: <129225@nixpkgs.nixlore.dev>
+Subject: SDL2 headers are filled with null bytes since d072761
+Date: Sun, 04 Jul 2021 09:26:03 +0000
+Message-ID: <129226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129225/commits/4fedf3f8bf6b9fa4b923e39c95e44533c1c46a6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129226
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Commit https://github.com/NixOS/nixpkgs/commit/d07276113a2a98680777d456dcdc9b24305bb6cf makes some headers in `${pkgs.SDL2.dev}/include/SDL2/` be filled with null bytes and therefore unusable for development.
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 4e85c7a92a64..515c60c985a7 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.40.1";
-+  version = "2.40.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0miqn8531czy9ffpxnsxsnk12w3d6sqjda3qyix8kns2xsjf6rlz";
-+    sha256 = "RNwXr5Q7D9GWxhweA7bBZpYDhcrpbMtelb3v/7aEn5g=";
-   };
- 
-   outputs = [ "out" "dev" ];
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix repl`
+2. `:l https://github.com/nixos/nixpkgs/archive/d07276113a2a98680777d456dcdc9b24305bb6cf.tar.gz`
+3. `:b SDL2`
+4. `cat /nix/store/7b02xlaj5wfd2msmlaz6ykgvmlp24cfg-SDL2-2.0.14-dev/include/SDL2/SDL.h`
+
+**Expected behavior**
+Every header contains the C code of the SDL API.
+
+**Notify maintainers**
+
+@cpages
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.45, NixOS, 21.05.1268.21b696caf39 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(kpg): `""`
+ - channels(root): `"nixos-21.05.1268.21b696caf39"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: SDL2
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129226
