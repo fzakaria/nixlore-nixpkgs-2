@@ -1,36 +1,33 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] grafanaPlugins: update
-Date: Sun, 04 Jul 2021 11:34:54 +0000
-Message-ID: <129237@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_grafanaPlugins.grafana-polystat-panel:_1.2.3_?= =?utf-8?q?=E2=86=92_1.2.4?=
+Date: Sun, 04 Jul 2021 11:34:55 +0000
+Message-ID: <129237.patch.874dc9e411cb@nixpkgs.nixlore.dev>
+In-Reply-To: <129237@nixpkgs.nixlore.dev>
+References: <129237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129237/commits/874dc9e411cb05874533e3190d8ab4d14bd9f0da
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Update `doitintl-bigquery-datasource`
-* Update `polystat-panel`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129237
-base-commit: 0168c6ff9f6f4a67261bdf7ba5aea48ec8e4389a
+ .../grafana/plugins/grafana-polystat-panel/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-polystat-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-polystat-panel/default.nix
+index 07694688c4a8..254442b43d62 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-polystat-panel/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-polystat-panel/default.nix
+@@ -2,8 +2,8 @@
+ 
+ grafanaPlugin rec {
+   pname = "grafana-polystat-panel";
+-  version = "1.2.3";
+-  zipHash = "sha256-Eu3dTPfJxAWwqqGT6l4El4MqviBbzERarU30OXU+eEM=";
++  version = "1.2.4";
++  zipHash = "sha256-gXPnblLrhxUTAqVFOnzaMXyOAnUBbONTqWJXozbnD0M=";
+   meta = with lib; {
+     description = "Hexagonal multi-stat panel for Grafana";
+     license = licenses.asl20;
