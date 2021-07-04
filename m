@@ -1,13 +1,13 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Sun, 04 Jul 2021 22:35:45 +0000
-Message-ID: <119719.rc663565351@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jul 2021 23:37:48 +0000
+Message-ID: <119719.rc663571786@nixpkgs.nixlore.dev>
 In-Reply-To: <119719.rc619719617@nixpkgs.nixlore.dev>
 References: <119719@nixpkgs.nixlore.dev> <119719.rc619719617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r663565351
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r663571786
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    environment.etc."seafile/ccnet.conf".source = ccnetConf;
 
-Another option is to store the config files in `/var/lib/seafile` so that secrets can be substituted into them with `envsubst`.
-I think using etc is good here though, there a reason the `environment.etc` option exists. And multiple seafile components require access to ccnet config and seafile config, so its easier to point them to `/etc/seafile` when setting them up in the future.
+I'd like to hear the opinion of more experienced maintainers as @aanderse @SuperSandro2000 @FRidh because to me this still feels so unusual after a quick grep through other modules. Almost no other services does that if it's not necessary.
