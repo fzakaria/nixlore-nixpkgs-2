@@ -1,33 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pillow-simd: revert update to 8.1.2
-Date: Sun, 04 Jul 2021 00:51:03 +0000
-Message-ID: <129194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pillow-simd: revert update to 8.1.2
+Date: Sun, 04 Jul 2021 00:51:04 +0000
+Message-ID: <129194.patch.d4cd4061d460@nixpkgs.nixlore.dev>
+In-Reply-To: <129194@nixpkgs.nixlore.dev>
+References: <129194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129194/commits/d4cd4061d4600d36e5b9c1727c5ba860018420c1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129194
-base-commit: 1e85ff0c6f2dee406988006e3c85544e9093c2e5
+ pkgs/development/python-modules/pillow-simd/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pillow-simd/default.nix b/pkgs/development/python-modules/pillow-simd/default.nix
+index d7b2ff8d6b36..e2ea4c713888 100644
+--- a/pkgs/development/python-modules/pillow-simd/default.nix
++++ b/pkgs/development/python-modules/pillow-simd/default.nix
+@@ -6,15 +6,16 @@
+ 
+ import ../pillow/generic.nix (rec {
+   pname = "Pillow-SIMD";
+-  version = "8.1.2";
+-
++  # check for release version on https://pypi.org/project/Pillow-SIMD/#history
++  # does not match the latest pillow release version!
++  version = "7.0.0.post3";
+   disabled = !isPy3k;
+ 
+   src = fetchFromGitHub {
+     owner = "uploadcare";
+     repo = "pillow-simd";
+-    rev = version;
+-    sha256 = "1z0c1qpx7l1bhj71ww7za7kl29j5wdraqr2pdhv4dp1q74kgrr0m";
++    rev = "v${version}";
++    sha256 = "1h832xp1bzf951hr4dmjmxqfsv28sx9lr2cq96qdz1c72k40zj1h";
+   };
+ 
+   meta = with lib; {
