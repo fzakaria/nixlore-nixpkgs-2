@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age: 1.0.0-rc.1 -> 1.0.0-rc.3
-Date: Sun, 04 Jul 2021 11:19:33 +0000
-Message-ID: <129217.c873569030@nixpkgs.nixlore.dev>
-In-Reply-To: <129217@nixpkgs.nixlore.dev>
-References: <129217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: increase timeout to 86400s (24h)
+Date: Sun, 04 Jul 2021 11:20:00 +0000
+Message-ID: <129212.c873569113@nixpkgs.nixlore.dev>
+In-Reply-To: <129212@nixpkgs.nixlore.dev>
+References: <129212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129217#issuecomment-873569030
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129212#issuecomment-873569113
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm not convinced this will help: we're hitting the nix `max-silent-time` timeout, not the overall build timeout - so we should be setting meta.maxSilent, not meta.timeout:
 
-  1 package built:
-
-- age
+https://sourcegraph.com/github.com/NixOS/hydra@b6921c20068b41aa083af7da3da584289a665311/-/blob/src/hydra-eval-jobs/hydra-eval-jobs.cc?L172:22
