@@ -1,33 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] koka: 2.1.4 -> 2.1.9
-Date: Sun, 04 Jul 2021 14:20:48 +0000
-Message-ID: <129244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] koka: 2.1.4 -> 2.1.9
+Date: Sun, 04 Jul 2021 14:20:49 +0000
+Message-ID: <129244.patch.a23bef51c0fb@nixpkgs.nixlore.dev>
+In-Reply-To: <129244@nixpkgs.nixlore.dev>
+References: <129244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129244/commits/a23bef51c0fb8fc6be99831f483556cbe7a29c47
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129244
-base-commit: f930ea227cecaed1f1bdb047fef54fe4f0721c8c
+ pkgs/development/compilers/koka/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/koka/default.nix b/pkgs/development/compilers/koka/default.nix
+index 30e273271ae3..0b88bc1ab1c9 100644
+--- a/pkgs/development/compilers/koka/default.nix
++++ b/pkgs/development/compilers/koka/default.nix
+@@ -4,12 +4,12 @@
+ , parsec, process, regex-compat, text, time }:
+ 
+ let
+-  version = "2.1.4";
++  version = "2.1.9";
+   src = fetchFromGitHub {
+     owner = "koka-lang";
+     repo = "koka";
+     rev = "v${version}";
+-    sha256 = "sha256-MPMA8ZErEKv1SrkliLsy35k88GrdsPqIK6yokQreIjE=";
++    sha256 = "0xny4x1a2lzwgmng60bni7rxfjx5ns70qbfp703qwms54clvj5wy";
+     fetchSubmodules = true;
+   };
+   kklib = stdenv.mkDerivation {
