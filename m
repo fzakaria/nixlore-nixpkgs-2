@@ -1,33 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoModule: fix enableParallelBuilding
-Date: Sun, 04 Jul 2021 04:37:25 +0000
-Message-ID: <129205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoModule: fix enableParallelBuilding
+Date: Sun, 04 Jul 2021 04:37:26 +0000
+Message-ID: <129205.patch.214ee12cef41@nixpkgs.nixlore.dev>
+In-Reply-To: <129205@nixpkgs.nixlore.dev>
+References: <129205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129205/commits/214ee12cef41cacef724082ba360144ee916abc2
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+enableParallelBuilding is unset so NIX_BUILD_CORES is always 1.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This copies how enableParallelBuilding is set in buildGoPackage.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129205
-base-commit: b2ff30891cf1c3f18cf0113b0e027488913d9685
+ pkgs/development/go-modules/generic/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 10beb80f2e6a..d8737215b489 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -236,6 +236,8 @@ let
+ 
+     passthru = passthru // { inherit go go-modules vendorSha256 ; };
+ 
++    enableParallelBuilding = enableParallelBuilding;
++
+     meta = {
+       # Add default meta information
+       platforms = go.meta.platforms or lib.platforms.all;
