@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] janet: the nix sandbox doesn't have /usr/bin/env
-Date: Mon, 05 Jul 2021 10:30:55 +0000
-Message-ID: <129311.c874003232@nixpkgs.nixlore.dev>
-In-Reply-To: <129311@nixpkgs.nixlore.dev>
-References: <129311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hamster: fix programs.hamster.enable text
+Date: Mon, 05 Jul 2021 10:53:21 +0000
+Message-ID: <129274.merged.1625482401@nixpkgs.nixlore.dev>
+In-Reply-To: <129274@nixpkgs.nixlore.dev>
+References: <129274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129311#issuecomment-874003232
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129274
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc: @andrewchambers
+Merged into master as 8565e5bf0752c763bed925485d40aaaa1274e4f1.
