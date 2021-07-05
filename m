@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.apple_sdk.frameworks.CoreSymbolication: expose under SDK 11.0
-Date: Mon, 05 Jul 2021 11:59:32 +0000
-Message-ID: <129292.merged.1625486372@nixpkgs.nixlore.dev>
-In-Reply-To: <129292@nixpkgs.nixlore.dev>
-References: <129292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: 1.12.1 -> 1.12.2
+Date: Mon, 05 Jul 2021 12:03:46 +0000
+Message-ID: <129094.c874058901@nixpkgs.nixlore.dev>
+In-Reply-To: <129094@nixpkgs.nixlore.dev>
+References: <129094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129292
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129094#issuecomment-874058901
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as f468ad49293afd8052e80aae5268520a5d62c401.
+I don't think you have the right link (the link shows elixir 1.12 build logs, unless I'm wrong)
+What would you prefer to do? Probably switching to elixir 1.11 for pleroma should work. It might be just a matter of them making another release.
