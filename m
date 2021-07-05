@@ -1,27 +1,24 @@
-From: "babbaj" <babbaj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/looking-glass: init module
-Date: Mon, 05 Jul 2021 21:42:50 +0000
-Message-ID: <129282.rc664134807@nixpkgs.nixlore.dev>
-In-Reply-To: <129282.rc664112034@nixpkgs.nixlore.dev>
-References: <129282@nixpkgs.nixlore.dev> <129282.rc664112034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlfmt: init at 1.0.0
+Date: Mon, 05 Jul 2021 21:43:01 +0000
+Message-ID: <129250.rc664134850@nixpkgs.nixlore.dev>
+In-Reply-To: <129250.patch.ed8502370fc2@nixpkgs.nixlore.dev>
+References: <129250@nixpkgs.nixlore.dev> <129250.patch.ed8502370fc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129282#discussion_r664134807
-X-GitHub-Login: babbaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129250#discussion_r664134850
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/looking-glass.nix b/nixos/modules/programs/looking-glass.nix
-> @@ -0,0 +1,401 @@
-> [...]
-> +          description = "Enable cursor warping";
-> +          default = null;
-> +        };
-> +      };
-> +    };
+> diff --git a/pkgs/development/beam-modules/erlfmt/default.nix b/pkgs/development/beam-modules/erlfmt/default.nix
+> @@ -0,0 +1,20 @@
+> +{ fetchFromGitHub, rebar3Relx, lib }:
 > +
-> +    extraConfig = mkOption {
-> +      type = types.str;
+> +rebar3Relx rec {
+> +  name = "erlfmt";
 
-Decided to just remove `extraConfig` because it doesn't look like it's ever done in this kind of situation.
+```suggestion
+  pname = "erlfmt";
+```
