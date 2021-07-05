@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightspark: 0.8.4.1 -> 0.8.5
-Date: Mon, 05 Jul 2021 04:26:28 +0000
-Message-ID: <129297.patch.5aa8a0d437fd@nixpkgs.nixlore.dev>
-In-Reply-To: <129297@nixpkgs.nixlore.dev>
-References: <129297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 21.1.1 -> 21.1.2
+Date: Mon, 05 Jul 2021 06:34:36 +0000
+Message-ID: <129298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129297/commits/5aa8a0d437fdf25428b810f0df93d32f3ccfcccd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129298
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/lightspark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest release https://github.com/dbeaver/dbeaver/releases/tag/21.1.2
 
-diff --git a/pkgs/misc/lightspark/default.nix b/pkgs/misc/lightspark/default.nix
-index 0e99767a2cb6..a00e784df09e 100644
---- a/pkgs/misc/lightspark/default.nix
-+++ b/pkgs/misc/lightspark/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lightspark";
--  version = "0.8.4.1";
-+  version = "0.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "lightspark";
-     repo = "lightspark";
-     rev = version;
--    sha256 = "sha256-pIiv5wEDLvTHjlYSicXUTTI6pVAsO6FC39Gie9Z/hZ4=";
-+    sha256 = "sha256-F+zCwKTPWkp+VWYvYN5+VbBJeQAwspKy7+Uv+ZstowA=";
-   };
- 
-   postPatch = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129298
+base-commit: 860f9f218b1cbdd719225441cd368027a3c340d6
