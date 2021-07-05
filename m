@@ -1,351 +1,202 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] pkgsMusl.haskell.compiler.ghc{8104,884,901,HEAD}: Disable sphinx for musl
-Date: Mon, 05 Jul 2021 01:35:13 +0000
-Message-ID: <129289.patch.f4e62a996f82@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] haskell.compiler.ghc8102Binary: Split `ghcBinDists` set into default and musl.
+Date: Mon, 05 Jul 2021 01:35:14 +0000
+Message-ID: <129289.patch.c6a77590e30f@nixpkgs.nixlore.dev>
 In-Reply-To: <129289@nixpkgs.nixlore.dev>
 References: <129289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289/commits/f4e62a996f82f2e52c988097c828ff227d93f1be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289/commits/c6a77590e30fb16450ed666b39cd1b8daf8ca2ae
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds new package options:
+This allows to implement the "HACK" mentioned in the commit to
+build `pkgsMusl` GHCs on Hydra without failing evaluation on Darwin.
 
-* enableDocs
-* enableHaddockProgram
+Reference of the discussion:
+https://github.com/NixOS/nixpkgs/pull/129289#discussion_r663956747
 
-to control whether to build Sphinx docs, and GHC haddocks and the
-haddock program.
-
-Unfortunately currently the building of the `haddock `program
-and generating GHC docs are mixed into one option, see:
-https://gitlab.haskell.org/ghc/ghc/-/issues/20077
-
-Making Sphinx docs disableable, and disabling them by default
-for Musl and cross builds, makes it much easier to provide these
-builds without having to support Sphinx's enormous dependency
-tree for those ways of building.
+Patch contributed by @sterni.
 ---
- pkgs/development/compilers/ghc/8.10.4.nix | 40 ++++++++++++++++++++---
- pkgs/development/compilers/ghc/8.8.4.nix  | 40 ++++++++++++++++++++---
- pkgs/development/compilers/ghc/9.0.1.nix  | 40 ++++++++++++++++++++---
- pkgs/development/compilers/ghc/head.nix   | 40 ++++++++++++++++++++---
- 4 files changed, 144 insertions(+), 16 deletions(-)
+ .../compilers/ghc/8.10.2-binary.nix           | 151 ++++++++++--------
+ 1 file changed, 82 insertions(+), 69 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
-index 8062062f42b4..10ca2f6662c2 100644
---- a/pkgs/development/compilers/ghc/8.10.4.nix
-+++ b/pkgs/development/compilers/ghc/8.10.4.nix
-@@ -38,6 +38,20 @@
-   ghcFlavour ? lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
-     (if useLLVM then "perf-cross" else "perf-cross-ncg")
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+index d77a9601deed..616b2894bb3b 100644
+--- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+@@ -36,82 +36,86 @@ let
+   # * To skip file checking for a specific arch specfic library,
+   #   set `fileToCheckFor = null`.
+   ghcBinDists = {
+-    i686-linux = {
+-      src = {
+-        url = "${downloadsUrl}/${version}/ghc-${version}-i386-deb9-linux.tar.xz";
+-        sha256 = "0bvwisl4w0z5z8z0da10m9sv0mhm9na2qm43qxr8zl23mn32mblx";
++    # Binary distributions for the default libc (e.g. glibc, or libSystem on Darwin)
++    # nixpkgs uses for the respective system.
++    defaultLibc = {
++      i686-linux = {
++        src = {
++          url = "${downloadsUrl}/${version}/ghc-${version}-i386-deb9-linux.tar.xz";
++          sha256 = "0bvwisl4w0z5z8z0da10m9sv0mhm9na2qm43qxr8zl23mn32mblx";
++        };
++        exePathForLibraryCheck = "ghc/stage2/build/tmp/ghc-stage2";
++        archSpecificLibraries = [
++          # The i686-linux bindist provided by GHC HQ is currently built on Debian 9,
++          # which link it against `libtinfo.so.5` (ncurses 5).
++          # Other bindists are linked `libtinfo.so.6` (ncurses 6).
++          { nixPackage = ncurses5; fileToCheckFor = "libtinfo.so.5"; }
++        ];
+       };
+-      exePathForLibraryCheck = "ghc/stage2/build/tmp/ghc-stage2";
+-      archSpecificLibraries = [
+-        # The i686-linux bindist provided by GHC HQ is currently built on Debian 9,
+-        # which link it against `libtinfo.so.5` (ncurses 5).
+-        # Other bindists are linked `libtinfo.so.6` (ncurses 6).
+-        { nixPackage = ncurses5; fileToCheckFor = "libtinfo.so.5"; }
+-      ];
+-    };
+-    x86_64-linux =
+-      if stdenv.hostPlatform.isMusl
+-        then
+-          { # musl-bindist (referred to below)
+-            src = {
+-              url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-alpine3.10-linux-integer-simple.tar.xz";
+-              sha256 = "0xpcbyaxqyhbl6f0i3s4rp2jm67nqpkfh2qlbj3i2fiaix89ml0l";
+-            };
+-            exePathForLibraryCheck = "bin/ghc";
+-            archSpecificLibraries = [
+-              # In contrast to glibc builds, the musl-bindist uses `libncursesw.so.*`
+-              # instead of `libtinfo.so.*.`
+-              { nixPackage = ncurses6; fileToCheckFor = "libncursesw.so.6"; }
+-            ];
+-          }
+-        else
+-          { # normal glibc based bindist
+-            src = {
+-              url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-deb10-linux.tar.xz";
+-              sha256 = "0chnzy9j23b2wa8clx5arwz8wnjfxyjmz9qkj548z14cqf13slcl";
+-            };
+-            exePathForLibraryCheck = "ghc/stage2/build/tmp/ghc-stage2";
+-            archSpecificLibraries = [
+-              { nixPackage = ncurses6; fileToCheckFor = "libtinfo.so.6"; }
+-            ];
+-          }
+-        ;
+-    armv7l-linux = {
+-      src = {
+-        url = "${downloadsUrl}/${version}/ghc-${version}-armv7-deb10-linux.tar.xz";
+-        sha256 = "1j41cq5d3rmlgz7hzw8f908fs79gc5mn3q5wz277lk8zdf19g75v";
++      x86_64-linux = {
++        src = {
++          url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-deb10-linux.tar.xz";
++          sha256 = "0chnzy9j23b2wa8clx5arwz8wnjfxyjmz9qkj548z14cqf13slcl";
++        };
++        exePathForLibraryCheck = "ghc/stage2/build/tmp/ghc-stage2";
++        archSpecificLibraries = [
++          { nixPackage = ncurses6; fileToCheckFor = "libtinfo.so.6"; }
++        ];
+       };
+-      exePathForLibraryCheck = "ghc/stage2/build/tmp/ghc-stage2";
+-      archSpecificLibraries = [
+-        { nixPackage = ncurses6; fileToCheckFor = "libtinfo.so.6"; }
+-      ];
+-    };
+-    aarch64-linux = {
+-      src = {
+-        url = "${downloadsUrl}/${version}/ghc-${version}-aarch64-deb10-linux.tar.xz";
+-        sha256 = "14smwl3741ixnbgi0l51a7kh7xjkiannfqx15b72svky0y4l3wjw";
++      armv7l-linux = {
++        src = {
++          url = "${downloadsUrl}/${version}/ghc-${version}-armv7-deb10-linux.tar.xz";
++          sha256 = "1j41cq5d3rmlgz7hzw8f908fs79gc5mn3q5wz277lk8zdf19g75v";
++        };
++        exePathForLibraryCheck = "ghc/stage2/build/tmp/ghc-stage2";
++        archSpecificLibraries = [
++          { nixPackage = ncurses6; fileToCheckFor = "libtinfo.so.6"; }
++        ];
++      };
++      aarch64-linux = {
++        src = {
++          url = "${downloadsUrl}/${version}/ghc-${version}-aarch64-deb10-linux.tar.xz";
++          sha256 = "14smwl3741ixnbgi0l51a7kh7xjkiannfqx15b72svky0y4l3wjw";
++        };
++        exePathForLibraryCheck = "ghc/stage2/build/tmp/ghc-stage2";
++        archSpecificLibraries = [
++          { nixPackage = ncurses6; fileToCheckFor = "libtinfo.so.6"; }
++          { nixPackage = numactl; fileToCheckFor = null; }
++        ];
++      };
++      x86_64-darwin = {
++        src = {
++          url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-apple-darwin.tar.xz";
++          sha256 = "1hngyq14l4f950hzhh2d204ca2gfc98pc9xdasxihzqd1jq75dzd";
++        };
++        exePathForLibraryCheck = null; # we don't have a library check for darwin yet
++        archSpecificLibraries = [
++          { nixPackage = ncurses6; fileToCheckFor = null; }
++          { nixPackage = libiconv; fileToCheckFor = null; }
++        ];
+       };
+-      exePathForLibraryCheck = "ghc/stage2/build/tmp/ghc-stage2";
+-      archSpecificLibraries = [
+-        { nixPackage = ncurses6; fileToCheckFor = "libtinfo.so.6"; }
+-        { nixPackage = numactl; fileToCheckFor = null; }
+-      ];
+     };
+-    x86_64-darwin = {
+-      src = {
+-        url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-apple-darwin.tar.xz";
+-        sha256 = "1hngyq14l4f950hzhh2d204ca2gfc98pc9xdasxihzqd1jq75dzd";
++    # Binary distributions for the musl libc for the respective system.
++    musl = {
++      x86_64-linux = {
++        src = {
++          url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-alpine3.10-linux-integer-simple.tar.xz";
++          sha256 = "0xpcbyaxqyhbl6f0i3s4rp2jm67nqpkfh2qlbj3i2fiaix89ml0l";
++        };
++        exePathForLibraryCheck = "bin/ghc";
++        archSpecificLibraries = [
++          # In contrast to glibc builds, the musl-bindist uses `libncursesw.so.*`
++          # instead of `libtinfo.so.*.`
++          { nixPackage = ncurses6; fileToCheckFor = "libncursesw.so.6"; }
++        ];
+       };
+-      exePathForLibraryCheck = null; # we don't have a library check for darwin yet
+-      archSpecificLibraries = [
+-        { nixPackage = ncurses6; fileToCheckFor = null; }
+-        { nixPackage = libiconv; fileToCheckFor = null; }
+-      ];
+     };
+   };
  
-+, #  Whether to build sphinx documentation.
-+  enableDocs ? (
-+    # Docs disabled for musl and cross because it's a large task to keep
-+    # all `sphinx` dependencies building in those environments.
-+    # `sphinx` pulls in among others:
-+    # Ruby, Python, Perl, Rust, OpenGL, Xorg, gtk, LLVM.
-+    (stdenv.targetPlatform == stdenv.hostPlatform)
-+    && !stdenv.hostPlatform.isMusl
-+  )
+-  binDistUsed = ghcBinDists.${stdenv.hostPlatform.system}
+-    or (throw "cannot bootstrap GHC on this platform");
++  distSetName = if stdenv.hostPlatform.isMusl then "musl" else "defaultLibc";
 +
-+, enableHaddockProgram ?
-+    # Disabled for cross; see note [HADDOCK_DOCS].
-+    (stdenv.targetPlatform == stdenv.hostPlatform)
-+
- , # Whether to disable the large address space allocator
-   # necessary fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
-   disableLargeAddressSpace ? stdenv.targetPlatform.isDarwin && stdenv.targetPlatform.isAarch64
-@@ -45,6 +59,10 @@
++  binDistUsed = ghcBinDists.${distSetName}.${stdenv.hostPlatform.system}
++    or (throw "cannot bootstrap GHC on this platform ('${stdenv.hostPlatform.system}' with libc '${distSetName}')");
  
- assert !enableIntegerSimple -> gmp != null;
+   useLLVM = !stdenv.targetPlatform.isx86;
  
-+# Cross cannot currently build the `haddock` program for silly reasons,
-+# see note [HADDOCK_DOCS].
-+assert (stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
-@@ -60,14 +78,26 @@ let
-     ifneq \"\$(BuildFlavour)\" \"\"
-     include mk/flavours/\$(BuildFlavour).mk
-     endif
-+    BUILD_SPHINX_HTML = ${if enableDocs then "YES" else "NO"}
-+    BUILD_SPHINX_PDF = NO
-+  '' +
-+  # Note [HADDOCK_DOCS]:
-+  # Unfortunately currently `HADDOCK_DOCS` controls both whether the `haddock`
-+  # program is built (which we generally always want to have a complete GHC install)
-+  # and whether it is run on the GHC sources to generate hyperlinked source code
-+  # (which is impossible for cross-compilation); see:
-+  # https://gitlab.haskell.org/ghc/ghc/-/issues/20077
-+  # This implies that currently a cross-compiled GHC will never have a `haddock`
-+  # program, so it can never generate haddocks for any packages.
-+  # If this is solved in the future, we'd like to unconditionally
-+  # build the haddock program (removing the `enableHaddockProgram` option).
-+  ''
-+    HADDOCK_DOCS = ${if enableHaddockProgram then "YES" else "NO"}
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
-   '' + lib.optionalString (targetPlatform != hostPlatform) ''
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
--    HADDOCK_DOCS = NO
--    BUILD_SPHINX_HTML = NO
--    BUILD_SPHINX_PDF = NO
-   '' + lib.optionalString (!enableProfiledLibs) ''
-     GhcLibWays = "v dyn"
-   '' + lib.optionalString enableRelocatedStaticLibs ''
-@@ -217,8 +247,10 @@ stdenv.mkDerivation (rec {
-   dontAddExtraLibs = true;
- 
-   nativeBuildInputs = [
--    perl autoconf automake m4 python3 sphinx
-+    perl autoconf automake m4 python3
-     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
-+  ] ++ lib.optionals enableDocs [
-+    sphinx
-   ];
- 
-   # For building runtime libs
-diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
-index 1f643d53be4f..238266147167 100644
---- a/pkgs/development/compilers/ghc/8.8.4.nix
-+++ b/pkgs/development/compilers/ghc/8.8.4.nix
-@@ -38,6 +38,20 @@
-   ghcFlavour ? lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
-     (if useLLVM then "perf-cross" else "perf-cross-ncg")
- 
-+, #  Whether to build sphinx documentation.
-+  enableDocs ? (
-+    # Docs disabled for musl and cross because it's a large task to keep
-+    # all `sphinx` dependencies building in those environments.
-+    # `sphinx` pullls in among others:
-+    # Ruby, Python, Perl, Rust, OpenGL, Xorg, gtk, LLVM.
-+    (stdenv.targetPlatform == stdenv.hostPlatform)
-+    && !stdenv.hostPlatform.isMusl
-+  )
-+
-+, enableHaddockProgram ?
-+    # Disabled for cross; see note [HADDOCK_DOCS].
-+    (stdenv.targetPlatform == stdenv.hostPlatform)
-+
- , # Whether to disable the large address space allocator
-   # necessary fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
-   disableLargeAddressSpace ? stdenv.targetPlatform.isDarwin && stdenv.targetPlatform.isAarch64
-@@ -45,6 +59,10 @@
- 
- assert !enableIntegerSimple -> gmp != null;
- 
-+# Cross cannot currently build the `haddock` program for silly reasons,
-+# see note [HADDOCK_DOCS].
-+assert (stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
-@@ -60,6 +78,21 @@ let
-     ifneq \"\$(BuildFlavour)\" \"\"
-     include mk/flavours/\$(BuildFlavour).mk
-     endif
-+    BUILD_SPHINX_HTML = ${if enableDocs then "YES" else "NO"}
-+    BUILD_SPHINX_PDF = NO
-+  '' +
-+  # Note [HADDOCK_DOCS]:
-+  # Unfortunately currently `HADDOCK_DOCS` controls both whether the `haddock`
-+  # program is built (which we generally always want to have a complete GHC install)
-+  # and whether it is run on the GHC sources to generate hyperlinked source code
-+  # (which is impossible for cross-compilation); see:
-+  # https://gitlab.haskell.org/ghc/ghc/-/issues/20077
-+  # This implies that currently a cross-compiled GHC will never have a `haddock`
-+  # program, so it can never generate haddocks for any packages.
-+  # If this is solved in the future, we'd like to unconditionally
-+  # build the haddock program (removing the `enableHaddockProgram` option).
-+  ''
-+    HADDOCK_DOCS = ${if enableHaddockProgram then "YES" else "NO"}
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
-   ''
-@@ -72,9 +105,6 @@ let
-   + lib.optionalString (targetPlatform != hostPlatform) ''
-     Stage1Only = ${if (targetPlatform.system == hostPlatform.system && !targetPlatform.isiOS) then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
--    HADDOCK_DOCS = NO
--    BUILD_SPHINX_HTML = NO
--    BUILD_SPHINX_PDF = NO
-   '' + lib.optionalString dontStrip ''
-     STRIP_CMD = :
-   '' + lib.optionalString (!enableProfiledLibs) ''
-@@ -227,8 +257,10 @@ stdenv.mkDerivation (rec {
-   dontAddExtraLibs = true;
- 
-   nativeBuildInputs = [
--    perl autoconf automake m4 python3 sphinx
-+    perl autoconf automake m4 python3
-     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
-+  ] ++ lib.optionals enableDocs [
-+    sphinx
-   ];
- 
-   # For building runtime libs
-diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
-index f461fa6d4403..d2ae51c66dee 100644
---- a/pkgs/development/compilers/ghc/9.0.1.nix
-+++ b/pkgs/development/compilers/ghc/9.0.1.nix
-@@ -39,6 +39,20 @@
-   ghcFlavour ? lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
-     (if useLLVM then "perf-cross" else "perf-cross-ncg")
- 
-+, #  Whether to build sphinx documentation.
-+  enableDocs ? (
-+    # Docs disabled for musl and cross because it's a large task to keep
-+    # all `sphinx` dependencies building in those environments.
-+    # `sphinx` pullls in among others:
-+    # Ruby, Python, Perl, Rust, OpenGL, Xorg, gtk, LLVM.
-+    (stdenv.targetPlatform == stdenv.hostPlatform)
-+    && !stdenv.hostPlatform.isMusl
-+  )
-+
-+, enableHaddockProgram ?
-+    # Disabled for cross; see note [HADDOCK_DOCS].
-+    (stdenv.targetPlatform == stdenv.hostPlatform)
-+
- , # Whether to disable the large address space allocator
-   # necessary fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
-   disableLargeAddressSpace ? stdenv.targetPlatform.isDarwin && stdenv.targetPlatform.isAarch64
-@@ -46,6 +60,10 @@
- 
- assert !enableIntegerSimple -> gmp != null;
- 
-+# Cross cannot currently build the `haddock` program for silly reasons,
-+# see note [HADDOCK_DOCS].
-+assert (stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
-@@ -61,14 +79,26 @@ let
-     ifneq \"\$(BuildFlavour)\" \"\"
-     include mk/flavours/\$(BuildFlavour).mk
-     endif
-+    BUILD_SPHINX_HTML = ${if enableDocs then "YES" else "NO"}
-+    BUILD_SPHINX_PDF = NO
-+  '' +
-+  # Note [HADDOCK_DOCS]:
-+  # Unfortunately currently `HADDOCK_DOCS` controls both whether the `haddock`
-+  # program is built (which we generally always want to have a complete GHC install)
-+  # and whether it is run on the GHC sources to generate hyperlinked source code
-+  # (which is impossible for cross-compilation); see:
-+  # https://gitlab.haskell.org/ghc/ghc/-/issues/20077
-+  # This implies that currently a cross-compiled GHC will never have a `haddock`
-+  # program, so it can never generate haddocks for any packages.
-+  # If this is solved in the future, we'd like to unconditionally
-+  # build the haddock program (removing the `enableHaddockProgram` option).
-+  ''
-+    HADDOCK_DOCS = ${if enableHaddockProgram then "YES" else "NO"}
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
-   '' + lib.optionalString (targetPlatform != hostPlatform) ''
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
--    HADDOCK_DOCS = NO
--    BUILD_SPHINX_HTML = NO
--    BUILD_SPHINX_PDF = NO
-   '' + lib.optionalString (!enableProfiledLibs) ''
-     GhcLibWays = "v dyn"
-   '' + lib.optionalString enableRelocatedStaticLibs ''
-@@ -204,8 +234,10 @@ stdenv.mkDerivation (rec {
-   dontAddExtraLibs = true;
- 
-   nativeBuildInputs = [
--    perl autoconf automake m4 python3 sphinx
-+    perl autoconf automake m4 python3
-     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
-+  ] ++ lib.optionals enableDocs [
-+    sphinx
-   ];
- 
-   # For building runtime libs
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 18df8c538d73..2ea14b78cc4a 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -46,6 +46,20 @@
-   ghcFlavour ? lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
-     (if useLLVM then "perf-cross" else "perf-cross-ncg")
- 
-+, #  Whether to build sphinx documentation.
-+  enableDocs ? (
-+    # Docs disabled for musl and cross because it's a large task to keep
-+    # all `sphinx` dependencies building in those environments.
-+    # `sphinx` pullls in among others:
-+    # Ruby, Python, Perl, Rust, OpenGL, Xorg, gtk, LLVM.
-+    (stdenv.targetPlatform == stdenv.hostPlatform)
-+    && !stdenv.hostPlatform.isMusl
-+  )
-+
-+, enableHaddockProgram ?
-+    # Disabled for cross; see note [HADDOCK_DOCS].
-+    (stdenv.targetPlatform == stdenv.hostPlatform)
-+
- , # Whether to disable the large address space allocator
-   # necessary fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
-   disableLargeAddressSpace ? stdenv.targetPlatform.isDarwin && stdenv.targetPlatform.isAarch64
-@@ -53,6 +67,10 @@
- 
- assert !enableNativeBignum -> gmp != null;
- 
-+# Cross cannot currently build the `haddock` program for silly reasons,
-+# see note [HADDOCK_DOCS].
-+assert (stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
-@@ -68,14 +86,26 @@ let
-     ifneq \"\$(BuildFlavour)\" \"\"
-     include mk/flavours/\$(BuildFlavour).mk
-     endif
-+    BUILD_SPHINX_HTML = ${if enableDocs then "YES" else "NO"}
-+    BUILD_SPHINX_PDF = NO
-+  '' +
-+  # Note [HADDOCK_DOCS]:
-+  # Unfortunately currently `HADDOCK_DOCS` controls both whether the `haddock`
-+  # program is built (which we generally always want to have a complete GHC install)
-+  # and whether it is run on the GHC sources to generate hyperlinked source code
-+  # (which is impossible for cross-compilation); see:
-+  # https://gitlab.haskell.org/ghc/ghc/-/issues/20077
-+  # This implies that currently a cross-compiled GHC will never have a `haddock`
-+  # program, so it can never generate haddocks for any packages.
-+  # If this is solved in the future, we'd like to unconditionally
-+  # build the haddock program (removing the `enableHaddockProgram` option).
-+  ''
-+    HADDOCK_DOCS = ${if enableHaddockProgram then "YES" else "NO"}
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     BIGNUM_BACKEND = ${if enableNativeBignum then "native" else "gmp"}
-   '' + lib.optionalString (targetPlatform != hostPlatform) ''
-     Stage1Only = ${if (targetPlatform.system == hostPlatform.system && !targetPlatform.isiOS) then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
--    HADDOCK_DOCS = NO
--    BUILD_SPHINX_HTML = NO
--    BUILD_SPHINX_PDF = NO
-   '' + lib.optionalString dontStrip ''
-     STRIP_CMD = :
-   '' + lib.optionalString (!enableProfiledLibs) ''
-@@ -221,8 +251,10 @@ stdenv.mkDerivation (rec {
-   dontAddExtraLibs = true;
- 
-   nativeBuildInputs = [
--    perl autoconf autoreconfHook automake m4 python3 sphinx
-+    perl autoconf autoreconfHook automake m4 python3
-     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
-+  ] ++ lib.optionals enableDocs [
-+    sphinx
-   ];
- 
-   # For building runtime libs
+@@ -361,7 +365,16 @@ stdenv.mkDerivation rec {
+     homepage = "http://haskell.org/ghc";
+     description = "The Glasgow Haskell Compiler";
+     license = lib.licenses.bsd3;
+-    platforms = ["x86_64-linux" "armv7l-linux" "aarch64-linux" "i686-linux" "x86_64-darwin"];
++    # HACK: since we can't encode the libc / abi in platforms, we need
++    # to make the platform list dependent on the evaluation platform
++    # in order to avoid eval errors with musl which supports less
++    # platforms than the default libcs (i. e. glibc / libSystem).
++    # This is done for the benefit of Hydra, so `packagePlatforms`
++    # won't return any platforms that would cause an evaluation
++    # failure for `pkgsMusl.haskell.compiler.ghc8102Binary`, as
++    # long as the evaluator runs on a platform that supports
++    # `pkgsMusl`.
++    platforms = builtins.attrNames ghcBinDists.${distSetName};
+     hydraPlatforms = builtins.filter (p: minimal || p != "aarch64-linux") platforms;
+     maintainers = with lib.maintainers; [ lostnet ];
+   };
