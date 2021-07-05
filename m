@@ -1,49 +1,37 @@
-From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <kpg@posteo.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb: replace galera_new_cluster in postPatch instead of postInstall
-Date: Mon, 05 Jul 2021 22:46:10 +0000
-Message-ID: <129383.patch.cd7ca4552ac6@nixpkgs.nixlore.dev>
-In-Reply-To: <129383@nixpkgs.nixlore.dev>
-References: <129383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update irc reference in manual to libera.chat
+Date: Mon, 05 Jul 2021 22:47:04 +0000
+Message-ID: <129384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129383/commits/cd7ca4552ac6f98abf1f3662560149154d9a8b29
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129384
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This prevents build errors when building mariadb with systemd removed
-from buildInputs, in which case the galera_new_cluster file isn't
-copied to $out/bin.
+###### Motivation for this change
 
-Also fixes a small bug where the URL in the script became invalid
-after replacing - now it correctly points to an article on the MariaDB
-website.
+Just updating references to the IRC channel to reflect the change to libera.chat (see: https://nixos.wiki/wiki/Get_In_Touch). Also opened https://github.com/NixOS/nixos-artwork/pull/67 and https://github.com/NixOS/nixops-hetzner/pull/46 and https://github.com/NixOS/nixops-aws/pull/136.
+
+###### Things done
+
+Only a documentation change, so the below does not apply.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/sql/mariadb/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 64f603a4f071..b7205f93026d 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -161,6 +161,11 @@ server = stdenv.mkDerivation (common // {
- 
-   patches = common.patches;
- 
-+  postPatch = ''
-+    substituteInPlace scripts/galera_new_cluster.sh \
-+      --replace ":-mariadb" ":-mysql"
-+  '';
-+
-   cmakeFlags = common.cmakeFlags ++ [
-     "-DMYSQL_DATADIR=/var/lib/mysql"
-     "-DENABLED_LOCAL_INFILE=OFF"
-@@ -202,7 +207,6 @@ server = stdenv.mkDerivation (common // {
-     mv "$out"/OFF/suite/plugins/pam/pam_mariadb_mtr.so "$out"/share/pam/lib/security
-     mv "$out"/OFF/suite/plugins/pam/mariadb_mtr "$out"/share/pam/etc/security
-     rm -r "$out"/OFF
--    sed -i 's/-mariadb/-mysql/' "$out"/bin/galera_new_cluster
-   '';
- 
-   # perlPackages.DBDmysql is broken on darwin
+GitHub: https://github.com/NixOS/nixpkgs/pull/129384
+base-commit: 539fae1fc17bc0297d35314296eed4b42f9966f1
