@@ -1,37 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python3Packages.azure-mgmt-cosmosdb: 6.3.0 -> 6.4.0
-Date: Mon, 05 Jul 2021 22:39:55 +0000
-Message-ID: <129382.patch.b47111056923@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python3Packages.azure-mgmt-netapp: 3.0.0 -> 4.0.0
+Date: Mon, 05 Jul 2021 22:39:56 +0000
+Message-ID: <129382.patch.41237a8c7fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <129382@nixpkgs.nixlore.dev>
 References: <129382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129382/commits/b47111056923b171fb1fa7c25a01a5312688e1cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129382/commits/41237a8c7fc01d121d42486452bd1385d6cdfdcd
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-cosmosdb/default.nix            | 4 ++--
+ pkgs/development/python-modules/azure-mgmt-netapp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix b/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
-index 1531a4e0758f..f546f2e23e0d 100644
---- a/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
+index ccb7c5592478..06f0ae30aff6 100644
+--- a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
+@@ -6,13 +6,13 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-cosmosdb";
--  version = "6.3.0";
-+  version = "6.4.0";
+-  version = "3.0.0";
++  version = "4.0.0";
+   pname = "azure-mgmt-netapp";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
+-    sha256 = "5a293118c5089c4ec81f676b76aa95c60408a3443a46131d22978ffb81fe4605";
++    sha256 = "7195e413a0764684cd42bec9e429c13c290db9ab5c465dbed586a6f6d0ec8a42";
      extension = "zip";
--    sha256 = "4135104da5b0f3f0a7249abcd8da55936603e50aaaf2868e5f739a717cf20b3d";
-+    sha256 = "fb6b8ab80ab97214b94ae9e462ba1c459b68a3af296ffc26317ebd3ff500e00b";
    };
  
-   propagatedBuildInputs = [
