@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cburstedde" <cburstedde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ROOT doesn't compile on Big Sur but the binary cache works
-Date: Mon, 05 Jul 2021 18:50:24 +0000
-Message-ID: <128576.closed.1625511024@nixpkgs.nixlore.dev>
-In-Reply-To: <128576@nixpkgs.nixlore.dev>
-References: <128576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
+Date: Mon, 05 Jul 2021 18:51:27 +0000
+Message-ID: <128856.rc664089739@nixpkgs.nixlore.dev>
+In-Reply-To: <128856.rc664057128@nixpkgs.nixlore.dev>
+References: <128856@nixpkgs.nixlore.dev> <128856.rc664057128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128576
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#discussion_r664089739
+X-GitHub-Login: cburstedde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
+> @@ -30,23 +54,31 @@ stdenv.mkDerivation rec {
+>      patchShebangs .
+
+Which is for --host and which for --build I wouldn't want to guess, so maybe just using the paths is ok.
