@@ -1,12 +1,12 @@
 From: "Ilan Joselevich" <56614642+Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] Update pkgs/top-level/python-packages.nix
-Date: Mon, 05 Jul 2021 17:06:23 +0000
-Message-ID: <129344.patch.9358a3f060f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] Apply suggestions from code review
+Date: Mon, 05 Jul 2021 17:06:24 +0000
+Message-ID: <129344.patch.1bf1f42044c0@nixpkgs.nixlore.dev>
 In-Reply-To: <129344@nixpkgs.nixlore.dev>
 References: <129344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129344/commits/9358a3f060f39090dba088e4061817a929aac682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129344/commits/1bf1f42044c01ed6a20a72d582211de94d48880e
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/top-level/python-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/keyboard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a1da6b2b3c75..21749bfbed08 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3856,7 +3856,6 @@ in {
-   keras-preprocessing = callPackage ../development/python-modules/keras-preprocessing { };
+diff --git a/pkgs/development/python-modules/keyboard/default.nix b/pkgs/development/python-modules/keyboard/default.nix
+index 7f1e38464b5d..73016dd3ab2f 100644
+--- a/pkgs/development/python-modules/keyboard/default.nix
++++ b/pkgs/development/python-modules/keyboard/default.nix
+@@ -5,8 +5,8 @@ python3Packages.buildPythonPackage rec {
+   version = "0.13.5";
  
-   kerberos = callPackage ../development/python-modules/kerberos { };
--  
-   keyboard = callPackage ../development/python-modules/keyboard { };
- 
-   keyring = callPackage ../development/python-modules/keyring { };
+   src = fetchFromGitHub {
+-    owner = "boppreh"; 
+-    repo = "${pname}";
++    owner = "boppreh";
++    repo = pname;
+     rev = "v${version}";
+     sha256 = "sha256-U4GWhPp28azBE3Jn9xpLxudOKx0PjnYO77EM2HsJ9lM=";
+   };
