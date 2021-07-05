@@ -1,16 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usb-reset: init at 0.3
-Date: Mon, 05 Jul 2021 07:38:05 +0000
-Message-ID: <129296.c873879598@nixpkgs.nixlore.dev>
-In-Reply-To: <129296@nixpkgs.nixlore.dev>
-References: <129296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdeltachat: unstable-2021-06-14 -> unstable-2021-06-27
+Date: Mon, 05 Jul 2021 07:44:40 +0000
+Message-ID: <129235.merged.1625471080@nixpkgs.nixlore.dev>
+In-Reply-To: <129235@nixpkgs.nixlore.dev>
+References: <129235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129296#issuecomment-873879598
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129235
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. I am almost sure you can get the same functionally of this program without it.
-2. If you just wanted to try this utility, can't you just use it first on your local system and build it with nix-build?
+Merged into master as 93c9e5854d87b8e7eeafda2ead4b375d75500c80.
