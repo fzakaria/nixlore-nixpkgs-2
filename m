@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ytmdl: init at 2021.05.26
-Date: Mon, 05 Jul 2021 11:12:27 +0000
-Message-ID: <127000.rc663848066@nixpkgs.nixlore.dev>
-In-Reply-To: <127000.patch.a1e75a9ab494@nixpkgs.nixlore.dev>
-References: <127000@nixpkgs.nixlore.dev> <127000.patch.a1e75a9ab494@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jul 2021 11:13:11 +0000
+Message-ID: <127000.rc663848417@nixpkgs.nixlore.dev>
+In-Reply-To: <127000.patch.3e2dedb80525@nixpkgs.nixlore.dev>
+References: <127000@nixpkgs.nixlore.dev> <127000.patch.3e2dedb80525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127000#discussion_r663848066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127000#discussion_r663848417
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydes/default.nix b/pkgs/development/python-modules/pydes/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/tools/misc/ytmdl/default.nix b/pkgs/tools/misc/ytmdl/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "twhiteman";
-> +    repo = "pyDes";
-> +    rev = "e988a5ffc9abb8010fc75dba54904d1c5dbe83db";
-> +    sha256 = "0sic8wbyk5azb4d4m6zbc96lfqcw8s2pzcv9nric5yqc751613ww";
-> +  };
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace "bs4" "beautifulsoup4"
+> +  '';
 > +
-> +  checkPhase = "python test_pydes.py";
+> +
+> +  propagatedBuildInputs = [
+> +    ffmpeg
 
-You should use `${python.interpreter}`.
+I doubt this belongs in `propagatedBuildInputs`. Maybe you can use `makeWrapperArgs` to add it to `$PATH`?
