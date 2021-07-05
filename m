@@ -1,46 +1,44 @@
-From: "ajs124" <git@ajs124.de>
+From: "David Arnold" <dgx.arnold@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] dovecout: fix systemd unit dir
-Date: Mon, 05 Jul 2021 18:31:08 +0000
-Message-ID: <129356.patch.c466620ad2c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] nixosTest: Force system.nixos.revision constant
+Date: Mon, 05 Jul 2021 18:31:09 +0000
+Message-ID: <129356.patch.1fd5950faab4@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/c466620ad2c70caedd2bb12a56546ff05bf2f63c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/1fd5950faab464c99b5cd498a98492621f914a5f
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the configure flag we were using was dropped in
-https://github.com/dovecot/core/commit/a42bb363b4ab475ced72fada57cc3e1de8b05bca
+nixos tests are blended with other system configurations, hence
+their settings must be either enforced or defaulted.
 
-(cherry picked from commit 5fa6e9c403940c7c641356daf9c7ac05e464f58f)
+This particular setting is set via lib.nixosSystem as
+`system.nixos.revision = final.mkIf (self ? rev) self.rev;` which would
+mean that without this change no flake generated nixos could be blended
+with nixos testing.
+
+This setting was made previously constant in
+169c6b4b1478a3a0c823c99ea39d4082f76a2708 in order to avoid pointless
+rebuilds of the testing VMs, but was set without enforcing it.
+
+(cherry picked from commit 8bbdff45816c657f679cd77c0a0dbca534a85bf3)
 ---
- pkgs/servers/mail/dovecot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/lib/build-vms.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index f58d65d9f16e..d5fb9e7ed6ee 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = ''
-     patchShebangs src/config/settings-get.pl
--  '';
-+  '' + lib.optionalString (stdenv.isLinux) "export systemdsystemunitdir=$out/etc/systemd/system";
- 
-   # We need this for sysconfdir, see remark below.
-   installFlags = [ "DESTDIR=$(out)" ];
-@@ -75,8 +75,8 @@ stdenv.mkDerivation rec {
-     "lib_cv_va_copy=yes"
-     "lib_cv___va_copy=yes"
-     "lib_cv_va_val_copy=yes"
--  ] ++ lib.optional (stdenv.isLinux) "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
--    ++ lib.optional (stdenv.isDarwin) "--enable-static"
-+  ] ++ lib.optional stdenv.isLinux "--with-systemd"
-+    ++ lib.optional stdenv.isDarwin "--enable-static"
-     ++ lib.optional withMySQL "--with-mysql"
-     ++ lib.optional withPgSQL "--with-pgsql"
-     ++ lib.optional withSQLite "--with-sqlite";
+diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
+index 064e44f643b2..f0a58628c68a 100644
+--- a/nixos/lib/build-vms.nix
++++ b/nixos/lib/build-vms.nix
+@@ -41,7 +41,7 @@ rec {
+             # The human version (e.g. 21.05-pre) is left as is, because it is useful
+             # for external modules that test with e.g. nixosTest and rely on that
+             # version number.
+-            config.system.nixos.revision = "constant-nixos-revision";
++            config.system.nixos.revision = mkForce "constant-nixos-revision";
+           }
+           { key = "nodes"; _module.args.nodes = nodes; }
+         ] ++ optional minimal ../modules/testing/minimal-kernel.nix;
