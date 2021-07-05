@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
-Date: Mon, 05 Jul 2021 02:28:52 +0000
-Message-ID: <121518.c873737253@nixpkgs.nixlore.dev>
-In-Reply-To: <121518@nixpkgs.nixlore.dev>
-References: <121518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] why3: 1.3.3 -> 1.4.0
+Date: Mon, 05 Jul 2021 06:38:14 +0000
+Message-ID: <121231.c873845378@nixpkgs.nixlore.dev>
+In-Reply-To: <121231@nixpkgs.nixlore.dev>
+References: <121231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-873737253
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121231#issuecomment-873845378
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Subsumed by #128073
