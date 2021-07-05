@@ -1,27 +1,21 @@
-From: "obfusk" <obfusk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanjidraw: init at 0.2.3
-Date: Mon, 05 Jul 2021 18:38:44 +0000
-Message-ID: <128922.rc664085893@nixpkgs.nixlore.dev>
-In-Reply-To: <128922.rc663429739@nixpkgs.nixlore.dev>
-References: <128922@nixpkgs.nixlore.dev> <128922.rc663429739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
+Date: Mon, 05 Jul 2021 18:39:12 +0000
+Message-ID: <128856.rc664086015@nixpkgs.nixlore.dev>
+In-Reply-To: <128856.rc664057128@nixpkgs.nixlore.dev>
+References: <128856@nixpkgs.nixlore.dev> <128856.rc664057128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128922#discussion_r664085893
-X-GitHub-Login: obfusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#discussion_r664086015
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kanjidraw/default.nix b/pkgs/applications/misc/kanjidraw/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    '';
-> +    homepage = "https://github.com/obfusk/kanjidraw";
-> +    license = with licenses; [
-> +      agpl3Plus     # code
-> +      cc-by-sa-30   # data.json
-> +    ];
-> +    maintainers = [ maintainers.obfusk ];
-> +    platforms = platforms.unix;
+> diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
+> @@ -30,23 +54,31 @@ stdenv.mkDerivation rec {
+>      patchShebangs .
 
-I used this b/c for `jiten` someone suggested changing `.linux` to `.unix`. I'll fix that when I update `jiten`.
+> Can you help me out please -- what do you mean?
+
+Instead of trying to patch every file it would be better to only specify the file or directory that really needs patching. This would be a lot faster.
