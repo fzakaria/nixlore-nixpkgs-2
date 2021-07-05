@@ -1,34 +1,51 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ytmdl: improve expressions
-Date: Mon, 05 Jul 2021 22:37:06 +0000
-Message-ID: <129381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.youtube-search: use fetchPypi
+Date: Mon, 05 Jul 2021 22:37:07 +0000
+Message-ID: <129381.patch.625cf1eef4b8@nixpkgs.nixlore.dev>
+In-Reply-To: <129381@nixpkgs.nixlore.dev>
+References: <129381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129381/commits/625cf1eef4b875072c9f82b727ed0da2955b442c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/127000#pullrequestreview-699068576
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+There are no tags on GitHub.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129381
-base-commit: 539fae1fc17bc0297d35314296eed4b42f9966f1
+ .../python-modules/youtube-search/default.nix     | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/youtube-search/default.nix b/pkgs/development/python-modules/youtube-search/default.nix
+index 41424aa56d2e..439cc31c8c99 100644
+--- a/pkgs/development/python-modules/youtube-search/default.nix
++++ b/pkgs/development/python-modules/youtube-search/default.nix
+@@ -1,20 +1,19 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, requests }:
++{ lib, buildPythonPackage, fetchPypi, requests }:
+ 
+ buildPythonPackage rec {
+   pname = "youtube-search";
+-  version = "unstable-2021-02-27";
++  version = "2.1.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "joetats";
+-    repo = "youtube_search";
+-    rev = "886fe1b16c829215ee0984b6859f874b4a30d875";
+-    sha256 = "sha256-3ECJ6iHNzx5PLgpTFraFzAYbKnyMYRf/iJ0zajU+hlo=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1541120273996fa433698b2e57b73296dfb8e90536211f29ea997dcf161b66fe";
+   };
+ 
+   propagatedBuildInputs = [ requests ];
+ 
+-  # Check disabled due to relative import with no known parent package
++  # tests require network connection
+   doCheck = false;
++
+   pythonImportsCheck = [ "youtube_search" ];
+ 
+   meta = with lib; {
