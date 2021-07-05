@@ -1,18 +1,19 @@
-From: "mmequignon" <mmequignon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pulse/alsa: No output devices detected since last update
-Date: Mon, 05 Jul 2021 17:07:38 +0000
-Message-ID: <128925.c874242201@nixpkgs.nixlore.dev>
-In-Reply-To: <128925@nixpkgs.nixlore.dev>
-References: <128925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
+Date: Mon, 05 Jul 2021 17:09:14 +0000
+Message-ID: <128856.rc664057128@nixpkgs.nixlore.dev>
+In-Reply-To: <128856.patch.cf4b4bdbeafd@nixpkgs.nixlore.dev>
+References: <128856@nixpkgs.nixlore.dev> <128856.patch.cf4b4bdbeafd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128925#issuecomment-874242201
-X-GitHub-Login: mmequignon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#discussion_r664057128
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream issue: [alsa-project/alsa-lib#143](https://github.com/alsa-project/alsa-lib/issues/143)
-> So this should be fixed by #128746
+> diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
+> @@ -30,23 +54,31 @@ stdenv.mkDerivation rec {
+>      patchShebangs .
 
-I just upgraded and it's still the same here
+Can we make this more precise?
