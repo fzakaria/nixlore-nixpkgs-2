@@ -1,21 +1,15 @@
-From: "cburstedde" <cburstedde@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
-Date: Mon, 05 Jul 2021 17:20:03 +0000
-Message-ID: <128856.rc664060989@nixpkgs.nixlore.dev>
-In-Reply-To: <128856.rc664057128@nixpkgs.nixlore.dev>
-References: <128856@nixpkgs.nixlore.dev> <128856.rc664057128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kile-wl: 2021-06-01 -> 2021-06-24
+Date: Mon, 05 Jul 2021 17:34:22 +0000
+Message-ID: <128857.merged.1625506462@nixpkgs.nixlore.dev>
+In-Reply-To: <128857@nixpkgs.nixlore.dev>
+References: <128857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#discussion_r664060989
-X-GitHub-Login: cburstedde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128857
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
-> @@ -30,23 +54,31 @@ stdenv.mkDerivation rec {
->      patchShebangs .
-
-Can you help me out please -- what do you mean?
-
-The blurb on the `hot shebang stuff` predates my involvement, and I don't know the petsc build system.
+Merged into master as da98267652c87edba91f753e472478ab0c1a37aa.
