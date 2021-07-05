@@ -1,15 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Aarch64 bootstrap tools segfault on AWS machine
-Date: Sun, 04 Jul 2021 03:53:52 +0000
-Message-ID: <104718.c873516184@nixpkgs.nixlore.dev>
-In-Reply-To: <104718@nixpkgs.nixlore.dev>
-References: <104718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nullmailer: add missing directory /var/spool/nullmailer/failed
+Date: Mon, 05 Jul 2021 20:12:08 +0000
+Message-ID: <104800.c874310259@nixpkgs.nixlore.dev>
+In-Reply-To: <104800@nixpkgs.nixlore.dev>
+References: <104800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104718#issuecomment-873516184
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104800#issuecomment-874310259
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Unfortunately NixOS 20.09 has reached its end-of-life status on 2021-07-01, one
+month after the release of NixOS 21.05.
+
+Since we do not accept any changes to its branches anymore, I'm closing this pull
+request.
