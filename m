@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Fix GHC not building with musl
-Date: Mon, 05 Jul 2021 14:24:39 +0000
-Message-ID: <129289.rc663970655@nixpkgs.nixlore.dev>
-In-Reply-To: <129289.patch.8b15fccf8ae1@nixpkgs.nixlore.dev>
-References: <129289@nixpkgs.nixlore.dev> <129289.patch.8b15fccf8ae1@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jul 2021 14:32:02 +0000
+Message-ID: <129289.rc663975535@nixpkgs.nixlore.dev>
+In-Reply-To: <129289.rc663970655@nixpkgs.nixlore.dev>
+References: <129289@nixpkgs.nixlore.dev> <129289.rc663970655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r663970655
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r663975535
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          else
 >            packages.ghc865Binary;
 
-I added the conditional for AArch64 to limit rebuilds at the time. Perhaps we could bootstrap everything with 8.10 in or after this PR.
+Sounds good to me, if we don't use GH 8.6.5 we probably should drop it as well since it would be quite behind 8.10.2 in terms of quality after this PR.
