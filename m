@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "obfusk" <obfusk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apksigcopier: init at 1.0.0
-Date: Mon, 05 Jul 2021 17:46:06 +0000
-Message-ID: <128921.rc664069909@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jul 2021 17:49:38 +0000
+Message-ID: <128921.rc664071136@nixpkgs.nixlore.dev>
 In-Reply-To: <128921.rc663429873@nixpkgs.nixlore.dev>
 References: <128921@nixpkgs.nixlore.dev> <128921.rc663429873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128921#discussion_r664069909
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128921#discussion_r664071136
+X-GitHub-Login: obfusk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# FIXME: how to "recommend" apksigner like the Debian package?
 > +
 
-Can we use apktool?
+apktool doesn't support verifying signatures.
