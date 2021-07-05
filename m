@@ -1,118 +1,156 @@
 From: =?utf-8?q?Niels_Kristian_Lysh=C3=B8j_Jensen?= <n@nk.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] proton-client: init at 0.5.1
-Date: Mon, 05 Jul 2021 15:45:14 +0000
-Message-ID: <129333.patch.222cf14d9c3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] protonvpn-nm-lib: init at 3.3.2
+Date: Mon, 05 Jul 2021 15:45:15 +0000
+Message-ID: <129333.patch.7a55069def00@nixpkgs.nixlore.dev>
 In-Reply-To: <129333@nixpkgs.nixlore.dev>
 References: <129333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129333/commits/222cf14d9c3c4f10d191abefea7663f766c7ba33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129333/commits/7a55069def00350c8654665ece3271e9a722da12
 X-GitHub-Login: NKJe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/proton-client/default.nix  | 45 +++++++++++++++++++
- .../proton-client/openssl-path.patch          | 27 +++++++++++
+ .../protonvpn-nm-lib/binary-paths.patch       | 25 +++++++
+ .../protonvpn-nm-lib/default.nix              | 69 +++++++++++++++++++
+ .../protonvpn-nm-lib/gi-path-patch.patch      |  8 +++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/proton-client/default.nix
- create mode 100644 pkgs/development/python-modules/proton-client/openssl-path.patch
+ 4 files changed, 104 insertions(+)
+ create mode 100644 pkgs/development/python-modules/protonvpn-nm-lib/binary-paths.patch
+ create mode 100644 pkgs/development/python-modules/protonvpn-nm-lib/default.nix
+ create mode 100644 pkgs/development/python-modules/protonvpn-nm-lib/gi-path-patch.patch
 
-diff --git a/pkgs/development/python-modules/proton-client/default.nix b/pkgs/development/python-modules/proton-client/default.nix
+diff --git a/pkgs/development/python-modules/protonvpn-nm-lib/binary-paths.patch b/pkgs/development/python-modules/protonvpn-nm-lib/binary-paths.patch
 new file mode 100644
-index 000000000000..73284411fadd
+index 000000000000..89dc1f3d0a0d
 --- /dev/null
-+++ b/pkgs/development/python-modules/proton-client/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/protonvpn-nm-lib/binary-paths.patch
+@@ -0,0 +1,25 @@
++--- a/protonvpn_nm_lib/core/subprocess_wrapper.py
+++++ b/protonvpn_nm_lib/core/subprocess_wrapper.py
++@@ -44,11 +44,9 @@
++         binary_short_name => full secure path.
++         """
++         # Look for root-owned directories in the system path in order
++-        for path in os.environ.get('PATH', '').split(os.path.pathsep):
+++        for path in "@path@".split(os.path.pathsep):
++             if not os.path.isdir(path):
++                 continue
++-            if not self.is_root_owned(path):
++-                continue
++ 
++             # Check for all the binaries that we haven't matched yet
++             for binary in self._acceptable_binaries.difference(
++@@ -58,9 +56,6 @@
++                 if not os.path.isfile(binary_path_candidate):
++                     continue
++ 
++-                if not self.is_root_owned(binary_path_candidate):
++-                    continue
++-
++                 # We're happy with that one, store it
++                 self._path_to_binaries[binary] = binary_path_candidate
++ 
+diff --git a/pkgs/development/python-modules/protonvpn-nm-lib/default.nix b/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
+new file mode 100644
+index 000000000000..18997bc6ca82
+--- /dev/null
++++ b/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
+@@ -0,0 +1,69 @@
 +{ lib
 +, buildPythonPackage
 +, isPy27
 +, fetchFromGitHub
 +, substituteAll
-+, openssl
-+, stdenv
-+, requests
-+, bcrypt
-+, python-gnupg
-+, pyopenssl
++, networkmanager
++, pkgs
++, ncurses
++, xdg-utils
++, proton-client
++, pyxdg
++, keyring
++, pygobject3
++, jinja2
++, distro
++, systemd
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "proton-client";
-+  version = "0.5.1";
++  pname = "protonvpn-nm-lib";
++  version = "3.3.2";
 +  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
-+    owner = "ProtonMail";
-+    repo = "proton-python-client";
++    owner = "ProtonVPN";
++    repo = "protonvpn-nm-lib";
 +    rev = version;
-+    sha256 = "1wm73c9dr5cmw7gm8w36byvaqvhzb6ybvb4g4kx9j1l39h28zdpz";
++    sha256 = "1izb9bnvdw36iwmg7mlm7706pk8jg74qh9mcjwvl7vsfvn92jc4j";
 +  };
 +
 +  patches = [
-+    # Patches the openssl library path where openssl is loaded
++    # Patches binary paths, also removes two if conditions
++    # that check if the binaries are owned by root
 +    (substituteAll {
-+      src = ./openssl-path.patch;
-+      openssl = openssl.out;
-+      ext = stdenv.hostPlatform.extensions.sharedLibrary;
++      src = ./binary-paths.patch;
++      path = lib.makeBinPath [ networkmanager pkgs.systemd ncurses xdg-utils ];
++    })
++    # Patches the gi repository path of networkmanager
++    # into the search path used in the library
++    (substituteAll {
++      src = ./gi-path-patch.patch;
++      networkmanager_path = "${networkmanager}/lib/girepository-1.0";
 +    })
 +  ];
 +
-+  propagatedBuildInputs = [ requests bcrypt python-gnupg pyopenssl ];
++  # Fails because it attempts to connect to DBUS
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "proton.api" ];
++  # Disabled because importing creates a log folder
++  # pythonImportsCheck = [ "protonvpn_nm_lib.api" ];
++
++  propagatedBuildInputs = [
++    proton-client
++    pyxdg
++    keyring
++    pygobject3
++    jinja2
++    distro
++    systemd
++  ];
 +
 +  meta = with lib; {
-+    description = "Proton API Python Client";
-+    homepage = "https://github.com/ProtonMail/proton-python-client";
++    description = "ProtonVPN NM Library";
++    homepage = "https://github.com/ProtonVPN/protonvpn-nm-lib";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ nkje ];
++    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/proton-client/openssl-path.patch b/pkgs/development/python-modules/proton-client/openssl-path.patch
+diff --git a/pkgs/development/python-modules/protonvpn-nm-lib/gi-path-patch.patch b/pkgs/development/python-modules/protonvpn-nm-lib/gi-path-patch.patch
 new file mode 100644
-index 000000000000..9e6593ee3fb4
+index 000000000000..386fec09c021
 --- /dev/null
-+++ b/pkgs/development/python-modules/proton-client/openssl-path.patch
-@@ -0,0 +1,27 @@
-+--- a/proton/srp/_ctsrp.py
-++++ b/proton/srp/_ctsrp.py
-+@@ -24,22 +24,14 @@
-+ dlls = list()
-+ 
-+ platform = sys.platform
-+-if platform == 'darwin':
-+-    dlls.append(ctypes.cdll.LoadLibrary('libssl.dylib'))
-+-elif 'win' in platform:
-++if 'win' in platform:
-+     for d in ('libeay32.dll', 'libssl32.dll', 'ssleay32.dll'):
-+         try:
-+             dlls.append(ctypes.cdll.LoadLibrary(d))
-+         except Exception:
-+             pass
-+ else:
-+-    try:
-+-        dlls.append(ctypes.cdll.LoadLibrary('libssl.so.10'))
-+-    except OSError:
-+-        try:
-+-            dlls.append(ctypes.cdll.LoadLibrary('libssl.so.1.0.0'))
-+-        except OSError:
-+-            dlls.append(ctypes.cdll.LoadLibrary('libssl.so'))
-++    dlls.append(ctypes.cdll.LoadLibrary('@openssl@/lib/libssl@ext@'))
-+ 
-+ 
-+ class BIGNUM_Struct(ctypes.Structure):
++++ b/pkgs/development/python-modules/protonvpn-nm-lib/gi-path-patch.patch
+@@ -0,0 +1,8 @@
++--- a/protonvpn_nm_lib/__init__.py
+++++ b/protonvpn_nm_lib/__init__.py
++@@ -0,0 +1,5 @@
+++import gi
+++gi.require_version('GIRepository', '2.0')
+++from gi.repository import GIRepository
+++repo = GIRepository.Repository.get_default()
+++repo.prepend_search_path('@networkmanager_path@')
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78db6b3db5c9..13d7435c6d35 100644
+index 13d7435c6d35..48a2f1889d2f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5589,6 +5589,8 @@ in {
+@@ -5591,6 +5591,8 @@ in {
  
-   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
+   proton-client = callPackage ../development/python-modules/proton-client { };
  
-+  proton-client = callPackage ../development/python-modules/proton-client { };
++  protonvpn-nm-lib = callPackage ../development/python-modules/protonvpn-nm-lib { };
 +
    prov = callPackage ../development/python-modules/prov { };
  
