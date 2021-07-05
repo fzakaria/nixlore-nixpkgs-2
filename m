@@ -1,27 +1,29 @@
-From: "obfusk" <obfusk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apksigcopier: init at 1.0.0
-Date: Mon, 05 Jul 2021 17:50:15 +0000
-Message-ID: <128921.rc664071325@nixpkgs.nixlore.dev>
-In-Reply-To: <128921.rc663429873@nixpkgs.nixlore.dev>
-References: <128921@nixpkgs.nixlore.dev> <128921.rc663429873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Arcan environment
+Date: Mon, 05 Jul 2021 17:50:17 +0000
+Message-ID: <128970.rc664071332@nixpkgs.nixlore.dev>
+In-Reply-To: <128970.patch.09eacdb0dfb4@nixpkgs.nixlore.dev>
+References: <128970@nixpkgs.nixlore.dev> <128970.patch.09eacdb0dfb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128921#discussion_r664071325
-X-GitHub-Login: obfusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128970#discussion_r664071332
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/apksigcopier/default.nix b/pkgs/development/tools/apksigcopier/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/desktops/arcan/arcan.nix b/pkgs/desktops/arcan/arcan.nix
+> @@ -0,0 +1,156 @@
 > [...]
-> +, python3Packages
-> +, installShellFiles
-> +, bash
-> +, pandoc
-> +}:
-> +
-> +# FIXME: how to "recommend" apksigner like the Debian package?
-> +
+> +, tesseract
+> +, valgrind
+> +, wayland
+> +, wayland-protocols
+> +, xcbutil
+> +, xcbutilwm
+> +, xz
+> +, enableManpages ? true, ruby
 
-and even if it did, it would be best to use `apksigner`, since that's the official tool.
+```suggestion
+, buildManPages ? true, ruby
+```
