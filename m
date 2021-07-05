@@ -1,40 +1,47 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] doc: point out that nixos-21.05 has gnuradio 3.9
-Date: Mon, 05 Jul 2021 18:30:54 +0000
-Message-ID: <129356.patch.d99688bba409@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] ungoogled-chromium: 91.0.4472.101 -> 91.0.4472.114
+Date: Mon, 05 Jul 2021 18:30:55 +0000
+Message-ID: <129356.patch.e8d68469fc10@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/d99688bba409979e7e0563783a5ef53fbcb92031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/e8d68469fc10e3e0439bbf34d7d508a1dbf3fd1a
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reading the release notes I got the impression that the latest (and
-default) was GR3.8, but it is in fact 3.9. Make that more obvioius.
-
-(cherry picked from commit c789c53ce55d26d4963b48cb109fd3f02838fa11)
+(cherry picked from commit 4e201c1c3ca99e9067e64802a877eda1e17e8f58)
 ---
- nixos/doc/manual/release-notes/rl-2105.xml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index 4cbc1fe36be3..8246f9821905 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -113,11 +113,11 @@
-   <itemizedlist>
-    <listitem>
-     <para>
--     <link xlink:href="https://www.gnuradio.org/">GNURadio</link> 3.8 was
-+     <link xlink:href="https://www.gnuradio.org/">GNURadio</link> 3.8 and 3.9 were
-      <link xlink:href="https://github.com/NixOS/nixpkgs/issues/82263">finally</link>
-      packaged, along with a rewrite to the Nix expressions, allowing users to
-      override the features upstream supports selecting to compile or not to.
--     Additionally, the attribute <code>gnuradio</code> and <code>gnuradio3_7</code>
-+     Additionally, the attribute <code>gnuradio</code> (3.9), <code>gnuradio3_8</code> and <code>gnuradio3_7</code>
-      now point to an externally wrapped by default derivations, that allow you to
-      also add `extraPythonPackages` to the Python interpreter used by GNURadio.
-      Missing environmental variables needed for operational GUI were also added
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 7c3abf1e009e..baee58dfad2c 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -44,9 +44,9 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "91.0.4472.101",
+-    "sha256": "1d3y621iclkq6nvxrapk5aihv50x13hjha0c2gcp2xxfma96253q",
+-    "sha256bin64": "12j5q5b9v0jpiznjnh89831w8lv399vd1z4ljhbsnsidbsygrbr1",
++    "version": "91.0.4472.114",
++    "sha256": "0wbyiwbdazgjjgj9vs56x26q3g9r80a57gfl0f2rfl1j7xwgxiy1",
++    "sha256bin64": "00ac1dyqxpxy1j11jvc5j35bgc629n2f2pll3912gzih4ir0vrys",
+     "deps": {
+       "gn": {
+         "version": "2021-04-06",
+@@ -55,8 +55,8 @@
+         "sha256": "199xkks67qrn0xa5fhp24waq2vk8qb78a96cb3kdd8v1hgacgb8x"
+       },
+       "ungoogled-patches": {
+-        "rev": "91.0.4472.101-1",
+-        "sha256": "1ca8gjxz3w730446qns253ibs9lx22iysxq5sphb3pw2w0069q8r"
++        "rev": "91.0.4472.114-1",
++        "sha256": "1xb5g3hybaiwn3y1zw1fxd3g0zwmvplrs06sdqnxzsr1qm8b874h"
+       }
+     }
+   }
