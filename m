@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.pvr-iptvsimple: 7.6.5 -> 7.6.6
-Date: Mon, 05 Jul 2021 01:24:50 +0000
-Message-ID: <129288.patch.95dd29ea3381@nixpkgs.nixlore.dev>
-In-Reply-To: <129288@nixpkgs.nixlore.dev>
-References: <129288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecpdap: 0.1.6 -> 0.1.7
+Date: Mon, 05 Jul 2021 01:33:09 +0000
+Message-ID: <129203.r698737575@nixpkgs.nixlore.dev>
+In-Reply-To: <129203@nixpkgs.nixlore.dev>
+References: <129203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129288/commits/95dd29ea3381ac33a62ca1b02eacba4ea0f5c0cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129203#pullrequestreview-698737575
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/kodi-packages/pvr-iptvsimple/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix b/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix
-index b6feec8ab039..29dad25f4af1 100644
---- a/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix
-+++ b/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix
-@@ -6,13 +6,13 @@
- buildKodiBinaryAddon rec {
-   pname = "pvr-iptvsimple";
-   namespace = "pvr.iptvsimple";
--  version = "7.6.5";
-+  version = "7.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "kodi-pvr";
-     repo = "pvr.iptvsimple";
-     rev = "${version}-${rel}";
--    sha256 = "sha256-Z4H+5dUYJ3vAgodPxWmttVhPVdPVYTJbmYxo1lzLHNA=";
-+    sha256 = "sha256-VIMBW9Hn8sSRAJsRBu7va5oeafhGPkZIdSKsEvP2snU=";
-   };
- 
-   extraBuildInputs = [
+Reviewed-by: expipiplus1 <expipiplus1@users.noreply.github.com>
