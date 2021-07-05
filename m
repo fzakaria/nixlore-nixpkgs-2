@@ -1,15 +1,41 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] Merge pull request #127464 from Ma27/backport-diff-so-fancy
-Date: Mon, 05 Jul 2021 18:30:41 +0000
-Message-ID: <129356.patch.e3c88e2a946e@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] nixos-rebuild: fix --use-remote-sudo
+Date: Mon, 05 Jul 2021 18:30:42 +0000
+Message-ID: <129356.patch.d81e14f4918a@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/e3c88e2a946e1807da6be9086ab2b23bf79ddc74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/d81e14f4918a19316eb5574ca0ecaf8bb8aba376
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e3c88e2a946e1807da6be9086ab2b23bf79ddc74 is a merge and has no patch of its own.]
+Currently fails with:
+
+  $ nixos-rebuild test --target-host myhost --use-remote-sudo
+  building Nix...
+  sudo: /run/current-system/sw/bin/sudo must be owned by uid 0 and have the setuid bit set
+
+It seems setting an explicit PATH in the ssh command overrides the
+remote setuid wrappers.
+
+(cherry picked from commit 35a8d78e44d566d6d2ddba42ae5137f7a511a090)
+---
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 2b94f18f5386..62828de2676b 100644
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -145,7 +145,7 @@ buildHostCmd() {
+     if [ -z "$buildHost" ]; then
+         "$@"
+     elif [ -n "$remoteNix" ]; then
+-        ssh $SSHOPTS "$buildHost" env PATH="$remoteNix":'$PATH' "${maybeSudo[@]}" "$@"
++        ssh $SSHOPTS "$buildHost" "${maybeSudo[@]}" env PATH="$remoteNix":'$PATH' "$@"
+     else
+         ssh $SSHOPTS "$buildHost" "${maybeSudo[@]}" "$@"
+     fi
