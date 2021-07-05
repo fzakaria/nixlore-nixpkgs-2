@@ -1,61 +1,39 @@
-From: "Carsten Burstedde" <burstedde@ins.uni-bonn.de>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p4est, p4est-sc: fix checks with OpenMPI
-Date: Mon, 05 Jul 2021 18:13:19 +0000
-Message-ID: <129350.patch.65e659f0f4a3@nixpkgs.nixlore.dev>
-In-Reply-To: <129350@nixpkgs.nixlore.dev>
-References: <129350@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] linux: 4.9.273 -> 4.9.274
+Date: Mon, 05 Jul 2021 18:13:20 +0000
+Message-ID: <129349.patch.dc34cf70c859@nixpkgs.nixlore.dev>
+In-Reply-To: <129349@nixpkgs.nixlore.dev>
+References: <129349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129350/commits/65e659f0f4a30530acd96e69c287204fcf08d9a9
-X-GitHub-Login: cburstedde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129349/commits/dc34cf70c859d7829977e2ba68a18d14a86f8d77
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting environment variables in preCheck to make MPI tests run.
-This is one commit for two packages in order not to break the dependency.
+(cherry picked from commit 24a5777be9e967bef974fb769b386665b671a6af)
 ---
- .../libraries/science/math/p4est-sc/default.nix    | 14 ++++++++++----
- .../libraries/science/math/p4est/default.nix       |  2 +-
- 2 files changed, 11 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/p4est-sc/default.nix b/pkgs/development/libraries/science/math/p4est-sc/default.nix
-index 00ce1e3b17cd..338101b80b56 100644
---- a/pkgs/development/libraries/science/math/p4est-sc/default.nix
-+++ b/pkgs/development/libraries/science/math/p4est-sc/default.nix
-@@ -42,12 +42,18 @@ stdenv.mkDerivation {
-     ++ lib.optional mpiSupport "--enable-mpi"
-   ;
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index d614464bf2ae..a4d57135e4af 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+@@ -1,13 +1,13 @@
+ { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
  
--  makeFlags = [ "V=0" ];
--  checkFlags = lib.optional isOpenmpi "-j1";
--
-   dontDisableStatic = true;
-   enableParallelBuilding = true;
--  doCheck = !stdenv.isAarch64 && stdenv.hostPlatform == stdenv.buildPlatform;
-+  makeFlags = [ "V=0" ];
-+
-+  preCheck = ''
-+    export OMPI_MCA_rmaps_base_oversubscribe=1
-+    export HYDRA_IFACE=lo
-+  '';
-+
-+  # disallow Darwin checks due to prototype incompatibility of qsort_r
-+  # to be fixed in a future version of the source code
-+  doCheck = !stdenv.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform;
+ buildLinux (args // rec {
+-  version = "4.9.273";
++  version = "4.9.274";
+   extraMeta.branch = "4.9";
+   extraMeta.broken = stdenv.isAarch64;
  
-   meta = {
-     branch = "prev3-develop";
-diff --git a/pkgs/development/libraries/science/math/p4est/default.nix b/pkgs/development/libraries/science/math/p4est/default.nix
-index b0bb543c760b..68c71ab59be1 100644
---- a/pkgs/development/libraries/science/math/p4est/default.nix
-+++ b/pkgs/development/libraries/science/math/p4est/default.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation {
-     ++ lib.optional withMetis "--with-metis"
-   ;
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0jjarv3xfkc21j1xhgch53w8wm6rq3xw1i03rjw9fv5i9k4x6qsw";
++    sha256 = "0xdi33f25lbpplx36cz7chdsn7a6xdjvwxgvnmvrw7b2y0g45m95";
+   };
  
--  inherit (p4est-sc) makeFlags checkFlags dontDisableStatic enableParallelBuilding doCheck;
-+  inherit (p4est-sc) makeFlags dontDisableStatic enableParallelBuilding preCheck doCheck;
- 
-   meta = {
-     branch = "prev3-develop";
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_9 ];
