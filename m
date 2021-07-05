@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.tabnine-vim: init at 2021-01-14
-Date: Mon, 05 Jul 2021 21:55:44 +0000
-Message-ID: <128968.c874344271@nixpkgs.nixlore.dev>
-In-Reply-To: <128968@nixpkgs.nixlore.dev>
-References: <128968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vk-cli: init at 0.7.6
+Date: Mon, 05 Jul 2021 22:01:56 +0000
+Message-ID: <128906.rc664139047@nixpkgs.nixlore.dev>
+In-Reply-To: <128906.patch.8d20c4874909@nixpkgs.nixlore.dev>
+References: <128906@nixpkgs.nixlore.dev> <128906.patch.8d20c4874909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128968#issuecomment-874344271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128906#discussion_r664139047
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@VergeDX please rebase
+> diff --git a/pkgs/applications/networking/instant-messengers/vk-cli/default.nix b/pkgs/applications/networking/instant-messengers/vk-cli/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    p7zip
+> +  ];
+> +
+> +  buildInputs = [
+> +    curlFull
+
+Why not just curl?
