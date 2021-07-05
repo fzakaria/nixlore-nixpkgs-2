@@ -1,39 +1,30 @@
-From: "ajs124" <git@ajs124.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] dovecot: add licenses
-Date: Mon, 05 Jul 2021 18:31:05 +0000
-Message-ID: <129356.patch.0761599dd178@nixpkgs.nixlore.dev>
-In-Reply-To: <129356@nixpkgs.nixlore.dev>
-References: <129356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] osl: 1.10.9 -> 1.11.14.2
+Date: Mon, 05 Jul 2021 18:31:06 +0000
+Message-ID: <129248.rc664083670@nixpkgs.nixlore.dev>
+In-Reply-To: <129248.patch.71d8de809316@nixpkgs.nixlore.dev>
+References: <129248@nixpkgs.nixlore.dev> <129248.patch.71d8de809316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/0761599dd1781990e4920c4092612d89b3cd781f
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129248#discussion_r664083670
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0fb5b6c648e14b61c3304266561c366f869af836)
----
- pkgs/servers/mail/dovecot/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/osl/default.nix b/pkgs/development/compilers/osl/default.nix
+> @@ -1,34 +1,44 @@
+> [...]
+> +    python3.pkgs.pybind11
+> +  ];
+>    buildInputs = [
+> -     zlib openexr openimageio llvm
+> +    zlib openexr openimageio2
+> +    llvmPackages.llvm llvmPackages.clang-unwrapped
+>       partio pugixml
+>       util-linux # needed just for hexdump
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index 26290368e15e..f58d65d9f16e 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -81,11 +81,12 @@ stdenv.mkDerivation rec {
-     ++ lib.optional withPgSQL "--with-pgsql"
-     ++ lib.optional withSQLite "--with-sqlite";
- 
--  meta = {
-+  meta = with lib; {
-     homepage = "https://dovecot.org/";
-     description = "Open source IMAP and POP3 email server written with security primarily in mind";
--    maintainers = with lib.maintainers; [ peti fpletz globin ajs124 ];
--    platforms = lib.platforms.unix;
-+    license = with licenses; [ mit publicDomain lgpl21Only bsd3 bsdOriginal ];
-+    maintainers = with maintainers; [ peti fpletz globin ajs124 ];
-+    platforms = platforms.unix;
-   };
-   passthru.tests = {
-     opensmtpd-interaction = nixosTests.opensmtpd;
+```suggestion
+    partio pugixml
+    util-linux # needed just for hexdump
+```
