@@ -1,35 +1,17 @@
-From: "Alex Wied" <centromere@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: Add centromere
-Date: Mon, 05 Jul 2021 15:45:51 +0000
-Message-ID: <129334.patch.9dea0ae987e0@nixpkgs.nixlore.dev>
-In-Reply-To: <129334@nixpkgs.nixlore.dev>
-References: <129334@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pijul:_1.0.0-alpha.48_=E2=86=92_1.0.0-alpha.50?=
+Date: Mon, 05 Jul 2021 15:52:14 +0000
+Message-ID: <129332.c874206962@nixpkgs.nixlore.dev>
+In-Reply-To: <129332@nixpkgs.nixlore.dev>
+References: <129332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129334/commits/9dea0ae987e00436f241dbcf887a1bfa4df6c8ea
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129332#issuecomment-874206962
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+NOTE: https://pijul.org/posts/2021-06-28-two-changes/
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0526fa162202..624318ae4d46 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1731,6 +1731,12 @@
-     githubId = 977929;
-     name = "Cody Allen";
-   };
-+  centromere = {
-+    email = "nix@centromere.net";
-+    github = "centromere";
-+    githubId = 543423;
-+    name = "Alex Wied";
-+  };
-   cfouche = {
-     email = "chaddai.fouche@gmail.com";
-     github = "Chaddai";
+There is a forwards-incompatible change (so pre-`alpha.49` versions cannot interact with current nest nor post-`alpha.48` versions) however it is claimed that `alpha.49/.50` are backwards compatible.
