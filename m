@@ -1,15 +1,35 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "Anduh" <Anduh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw: support wayland
-Date: Mon, 05 Jul 2021 20:45:40 +0000
-Message-ID: <129367.c874321518@nixpkgs.nixlore.dev>
-In-Reply-To: <129367@nixpkgs.nixlore.dev>
-References: <129367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boot: update homepage link
+Date: Mon, 05 Jul 2021 20:46:03 +0000
+Message-ID: <129370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129367#issuecomment-874321518
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129370
+X-GitHub-Login: Anduh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`waylandSupport` isn't `true` by default, because it disables xorg support
+###### Motivation for this change
+* Old homepage link(https://boot-clj.com/) went to shoe commercials.
+* The updated link(https://boot-clj.github.io/) goes to the projects github.io-page.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129370
+base-commit: 736b4edf537e2f03bf8e8c7bb5f6d7d395d648ae
