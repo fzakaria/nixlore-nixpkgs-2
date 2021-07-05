@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] protonvpn-gui, protonvpn-cli: init at 1.0.1, 3.7.2
-Date: Mon, 05 Jul 2021 17:05:07 +0000
-Message-ID: <129333.rc664055737@nixpkgs.nixlore.dev>
-In-Reply-To: <129333.patch.ce1fba349ac0@nixpkgs.nixlore.dev>
-References: <129333@nixpkgs.nixlore.dev> <129333.patch.ce1fba349ac0@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jul 2021 17:05:18 +0000
+Message-ID: <129333.rc664055790@nixpkgs.nixlore.dev>
+In-Reply-To: <129333.patch.7a55069def00@nixpkgs.nixlore.dev>
+References: <129333@nixpkgs.nixlore.dev> <129333.patch.7a55069def00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129333#discussion_r664055737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129333#discussion_r664055790
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26357,10 +26357,14 @@ in
->  
->    protonmail-bridge = callPackage ../applications/networking/protonmail-bridge { };
->  
-> -  protonvpn-cli = callPackage ../applications/networking/protonvpn-cli { };
-> +  protonvpn-community-cli = callPackage ../applications/networking/protonvpn-community-cli { };
+> diff --git a/pkgs/development/python-modules/protonvpn-nm-lib/default.nix b/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    systemd
+> +  ];
 > +
-> +  protonvpn-legacy-gui = callPackage ../applications/networking/protonvpn-legacy-gui { };
+> +  meta = with lib; {
+> +    description = "ProtonVPN NM Library";
+> +    homepage = "https://github.com/ProtonVPN/protonvpn-nm-lib";
+> +    license = licenses.gpl3;
+> +    maintainers = [ ];
 
-I think we can safely drop this.
+This must be set.
