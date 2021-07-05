@@ -1,31 +1,28 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] python3Packages.keyboard: Specified why checks are disabled
-Date: Mon, 05 Jul 2021 17:06:28 +0000
-Message-ID: <129344.patch.8472f9be9207@nixpkgs.nixlore.dev>
-In-Reply-To: <129344@nixpkgs.nixlore.dev>
-References: <129344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] protonvpn-gui, protonvpn-cli: init at 1.0.1, 3.7.2
+Date: Mon, 05 Jul 2021 17:06:35 +0000
+Message-ID: <129333.rc664056169@nixpkgs.nixlore.dev>
+In-Reply-To: <129333.patch.222cf14d9c3c@nixpkgs.nixlore.dev>
+References: <129333@nixpkgs.nixlore.dev> <129333.patch.222cf14d9c3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129344/commits/8472f9be920732975b13e262aecb9bf998938812
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129333#discussion_r664056169
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/keyboard/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/proton-client/default.nix b/pkgs/development/python-modules/proton-client/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "proton.api" ];
+> +
+> +  meta = with lib; {
+> +    description = "Proton API Python Client";
+> +    homepage = "https://github.com/ProtonMail/proton-python-client";
+> +    license = licenses.gpl3;
+> +    maintainers = [ ];
 
-diff --git a/pkgs/development/python-modules/keyboard/default.nix b/pkgs/development/python-modules/keyboard/default.nix
-index 73016dd3ab2f..5e2cd9152321 100644
---- a/pkgs/development/python-modules/keyboard/default.nix
-+++ b/pkgs/development/python-modules/keyboard/default.nix
-@@ -11,7 +11,7 @@ python3Packages.buildPythonPackage rec {
-     sha256 = "sha256-U4GWhPp28azBE3Jn9xpLxudOKx0PjnYO77EM2HsJ9lM=";
-   };
- 
--  doCheck = false;
-+  doCheck = false; # Source does not include any tests.
- 
-   meta = with lib; {
-     description = "Hook and simulate keyboard events";
+Do you know if the license is gpl3Only or gpl3Plus?
+and maintainer needs to be set.
