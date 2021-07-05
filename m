@@ -1,43 +1,17 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: move ed and makeWrapper into nativeBuildInputs
-Date: Mon, 05 Jul 2021 13:02:04 +0000
-Message-ID: <129324.patch.524aa1c87c4c@nixpkgs.nixlore.dev>
-In-Reply-To: <129324@nixpkgs.nixlore.dev>
-References: <129324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: test athUserRegulatoryDomain builds with default kernel
+Date: Mon, 05 Jul 2021 13:02:11 +0000
+Message-ID: <129321.c874095058@nixpkgs.nixlore.dev>
+In-Reply-To: <129321@nixpkgs.nixlore.dev>
+References: <129321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129324/commits/524aa1c87c4cb024747930cda3a3e68c68dc362c
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129321#issuecomment-874095058
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This most notably fixes cross _evaluation_ of chromium which previously
-would fail because makeWrapper relies on runtimeShell which is not
-available in the HostTarget package set.
+> You missed the name attribute :)
 
-I tested that the native chromium build still works, but haven't tried
-cross compiling it yet. There very well may be additional errors, but at
-least they will be build errors, not hard to understand evaluation
-errors.
----
- pkgs/applications/networking/browsers/chromium/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 14ee3290c71c..535b87a87fd0 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -149,9 +149,11 @@ in stdenv.mkDerivation {
-     + "chromium${suffix}-${version}";
-   inherit version;
- 
--  buildInputs = [
-+  nativeBuildInputs = [
-     makeWrapper ed
-+  ];
- 
-+  buildInputs = [
-     # needed for GSETTINGS_SCHEMAS_PATH
-     gsettings-desktop-schemas glib gtk3
- 
+Fixed.
