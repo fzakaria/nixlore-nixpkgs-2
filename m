@@ -1,31 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.identify: 1.6.1 -> 2.2.10
-Date: Mon, 05 Jul 2021 23:56:37 +0000
-Message-ID: <128938.rc664159488@nixpkgs.nixlore.dev>
-In-Reply-To: <128938.patch.270c54df09e7@nixpkgs.nixlore.dev>
-References: <128938@nixpkgs.nixlore.dev> <128938.patch.270c54df09e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mold: init at 0.9.2
+Date: Mon, 05 Jul 2021 23:57:48 +0000
+Message-ID: <128889.rc664159695@nixpkgs.nixlore.dev>
+In-Reply-To: <128889.patch.c64bc214efe7@nixpkgs.nixlore.dev>
+References: <128889@nixpkgs.nixlore.dev> <128889.patch.c64bc214efe7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128938#discussion_r664159488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#discussion_r664159695
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/editdistance-s/default.nix b/pkgs/development/python-modules/editdistance-s/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +}:
+> +  makeFlags = [ "PREFIX=${placeholder "out"}" ];
 > +
-> +buildPythonPackage rec {
-> +  pname = "editdistance-s";
-> +  version = "1.0.0";
+> +  preInstall = ''
+> +    mkdir -p $out $out/bin $out/share/man/man1
+> +  '';
 > +
-> +
-> +  src = fetchFromGitHub {
+> +  postInstall = ''
+> +    ln -s "$out/lib/mold/mold-wrapper.so" "$out/bin/mold-wrapper.so";
 
-```suggestion
-  version = "1.0.0";
-
-  src = fetchFromGitHub {
-```
+Why do we want a link to bin? It is a shared object, not a binary, right?
