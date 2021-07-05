@@ -1,29 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_4: fix incorrect segment length in hls
-Date: Mon, 05 Jul 2021 16:13:17 +0000
-Message-ID: <129317.rc664034451@nixpkgs.nixlore.dev>
-In-Reply-To: <129317.patch.ae8dd3c149b4@nixpkgs.nixlore.dev>
-References: <129317@nixpkgs.nixlore.dev> <129317.patch.ae8dd3c149b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbredir: 0.9.0 -> 0.10.0
+Date: Mon, 05 Jul 2021 16:15:11 +0000
+Message-ID: <129318.rc664035350@nixpkgs.nixlore.dev>
+In-Reply-To: <129318.patch.ab94e3d20018@nixpkgs.nixlore.dev>
+References: <129318@nixpkgs.nixlore.dev> <129318.patch.ab94e3d20018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129317#discussion_r664034451
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129318#discussion_r664035350
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
-> @@ -11,7 +12,18 @@ callPackage ./generic.nix (rec {
+> diff --git a/pkgs/development/libraries/usbredir/default.nix b/pkgs/development/libraries/usbredir/default.nix
+> @@ -1,26 +1,52 @@
 > [...]
->    darwinFrameworks = [ Cocoa CoreMedia VideoToolbox ];
 >  
-> -  /* Work around https://trac.ffmpeg.org/ticket/9242 */
-> -  patches = lib.optional stdenv.isDarwin
-> -    ./v2-0001-avcodec-videotoolboxenc-define-TARGET_CPU_ARM64-t.patch;
-> +  patches = [
-> +    # Fix incorrect segment length in HLS child playlist with fmp4 segment format
-> +    # This patch included to next version
+> -  NIX_CFLAGS_COMPILE = "-Wno-error";
+> +  nativeBuildInputs = [
+> +    cmake
+> +    glib
+> +    meson
+> +    ninja
+> +    pkg-config
 
-```suggestion
-    # FIXME remove in version 4.5
-```
+You are sure we need cmake, meson, ninja and pkg-config?
