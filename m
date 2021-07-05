@@ -1,39 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] ansible_2_9: 2.9.22 -> 2.9.23
+Subject: [PATCH 0/7] [21.05] jitsi-meet: stable/jitsi-meet_5390 -> stable/jitsi-meet_5963
 Date: Mon, 05 Jul 2021 18:31:33 +0000
-Message-ID: <129356.patch.eab26236af13@nixpkgs.nixlore.dev>
-In-Reply-To: <129356@nixpkgs.nixlore.dev>
-References: <129356@nixpkgs.nixlore.dev>
+Message-ID: <129357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/eab26236af131edad382624bb037b977f9297fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129357
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e578f0f7d06ef94030d45298296d6b8b2a61b97d)
----
- pkgs/development/python-modules/ansible/legacy.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/ansible/legacy.nix b/pkgs/development/python-modules/ansible/legacy.nix
-index 174ab6dc6c46..12eed6bdb29e 100644
---- a/pkgs/development/python-modules/ansible/legacy.nix
-+++ b/pkgs/development/python-modules/ansible/legacy.nix
-@@ -18,13 +18,13 @@
- 
- buildPythonPackage rec {
-   pname = "ansible";
--  version = "2.9.22";
-+  version = "2.9.23";
- 
-   src = fetchFromGitHub {
-     owner = "ansible";
-     repo = "ansible";
-     rev = "v${version}";
--    sha256 = "0gkv59cfxzs0ahgkxmmx9sqnfb2xqr10q4yh2662nbzajmvqmfgm";
-+    sha256 = "0mikykpzyqpmaiczz53f71mcyc4qvahi9ckn7wgfx7sw7s2z3skk";
-   };
- 
-   prePatch = ''
+Backport of https://github.com/NixOS/nixpkgs/pull/127236
+
+Fixes [CVE-2021-33506](https://cve.circl.lu/cve/CVE-2021-33506)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129357
+base-commit: 7ebf2d4f9b2b44df29b7b94391cd8ed0b81a24ff
