@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tonelib-jam: init at 4.6.6 and tonelib-zoom: init at 4.3.1
-Date: Mon, 05 Jul 2021 18:19:19 +0000
-Message-ID: <128861.merged.1625509159@nixpkgs.nixlore.dev>
-In-Reply-To: <128861@nixpkgs.nixlore.dev>
-References: <128861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diofant: 0.10.0 -> 0.12.0
+Date: Mon, 05 Jul 2021 18:20:23 +0000
+Message-ID: <129041.rc664080489@nixpkgs.nixlore.dev>
+In-Reply-To: <129041.patch.06047727b05d@nixpkgs.nixlore.dev>
+References: <129041@nixpkgs.nixlore.dev> <129041.patch.06047727b05d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129041#discussion_r664080489
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ba9e1b0bb98e92351358cab8095a24efcd91103.
+> diff --git a/pkgs/development/python-modules/diofant/default.nix b/pkgs/development/python-modules/diofant/default.nix
+> @@ -1,39 +1,46 @@
+> [...]
+> -    sha256 = "0qjg0mmz2cqxryr610mppx3virf1gslzrsk24304502588z53v8w";
+> +    sha256 = "sha256-G0CTSoDSduiWxlrk5XjnX5ldNZ9f7yxaJeUPO3ezJgo=";
+>    };
+>  
+>    nativeBuildInputs = [
+>      isort
+> -    pytestrunner
+> +    pytest-runner
+
+Can we patch this out?
