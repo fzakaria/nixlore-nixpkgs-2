@@ -1,27 +1,21 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.pkgs.citus: init at 10.0.3
-Date: Mon, 05 Jul 2021 22:24:39 +0000
-Message-ID: <129284.rc664143397@nixpkgs.nixlore.dev>
-In-Reply-To: <129284.rc664057827@nixpkgs.nixlore.dev>
-References: <129284@nixpkgs.nixlore.dev> <129284.rc664057827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlint: override requirements
+Date: Mon, 05 Jul 2021 22:28:02 +0000
+Message-ID: <129169.c874353516@nixpkgs.nixlore.dev>
+In-Reply-To: <129169@nixpkgs.nixlore.dev>
+References: <129169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129284#discussion_r664143397
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129169#issuecomment-874353516
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    zstd.dev
-> +  ];
-> +
-> +  # dirty hack to give us a clean install tree
-> +  installPhase = ''
-> +    make install DESTDIR=/tmp/citus
-> +    mkdir -p $out
-> +    mv /tmp/citus/nix/store/*/* $out
+Since there is a derivation for Click 7.1.2, would it make sense to use this one? I've managed to do that by changing all-packages.nix like so:
 
-The problem is that it's referencing some makefile from postgresql itself (think basically like building a kernel module).
+```
+gitlint = python3Packages.callPackage ../tools/misc/gitlint {
+  click = python3Packages.callPackage ../development/python-modules/click/7.nix { };
+};
+```
