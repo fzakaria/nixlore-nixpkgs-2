@@ -1,31 +1,40 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_pijul:_1.0.0-alpha.48_=E2=86=92_1.0.0-alpha.50?=
-Date: Mon, 05 Jul 2021 15:42:19 +0000
-Message-ID: <129332@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_pijul:_1.0.0-alpha.48_=E2=86=92_1.0.0-alpha.50?=
+Date: Mon, 05 Jul 2021 15:42:20 +0000
+Message-ID: <129332.patch.bb6bdc62ecf3@nixpkgs.nixlore.dev>
+In-Reply-To: <129332@nixpkgs.nixlore.dev>
+References: <129332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129332/commits/bb6bdc62ecf396387e8b2ddd9fe89c66667e8ef1
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129332
-base-commit: bf498746d3e378248cb25cb2610432e24daa06ce
+ pkgs/applications/version-management/pijul/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+index a51e8c199bcd..d7aa8c8f0682 100644
+--- a/pkgs/applications/version-management/pijul/default.nix
++++ b/pkgs/applications/version-management/pijul/default.nix
+@@ -13,14 +13,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pijul";
+-  version = "1.0.0-alpha.48";
++  version = "1.0.0-alpha.50";
+ 
+   src = fetchCrate {
+     inherit version pname;
+-    sha256 = "09sz5665nwj2jppx2695hbwdqr3ws6z6rg7mmc4ldb7hkp4yilig";
++    sha256 = "1hinnpbk83470sdif11v1wy1269jm7cpl0ycj2m89cxwk5g54cxg";
+   };
+ 
+-  cargoSha256 = "1v5w5za7l3hy9anz136x0vgdmgg090f5sawzgrg5ylgxy2l9s2gn";
++  cargoSha256 = "0bc116nyykq8ddy7lnhxibx6hphn344d0fs7fbl2paax9ahbh2g0";
+ 
+   cargoBuildFlags = lib.optional gitImportSupport "--features=git";
+ 
