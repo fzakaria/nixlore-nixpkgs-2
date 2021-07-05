@@ -1,37 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo-font: 0.55.1 -> 0.55.2
-Date: Mon, 05 Jul 2021 00:20:15 +0000
-Message-ID: <129283.patch.c911e74e66b0@nixpkgs.nixlore.dev>
-In-Reply-To: <129283@nixpkgs.nixlore.dev>
-References: <129283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql.pkgs.citus: init at 10.0.3
+Date: Mon, 05 Jul 2021 00:23:34 +0000
+Message-ID: <129284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129283/commits/c911e74e66b0bbeb0a67de04a5fb285e4dc075d1
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129284
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jenskutilek/sudo-font/releases/tag/v0.55.2
----
- pkgs/data/fonts/sudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/sudo/default.nix b/pkgs/data/fonts/sudo/default.nix
-index 322dcfd68c95..bc8396a7a214 100644
---- a/pkgs/data/fonts/sudo/default.nix
-+++ b/pkgs/data/fonts/sudo/default.nix
-@@ -1,11 +1,11 @@
- { lib, fetchzip }:
- 
- let
--  version = "0.55.1";
-+  version = "0.55.2";
- in fetchzip {
-   name = "sudo-font-${version}";
-   url = "https://github.com/jenskutilek/sudo-font/releases/download/v${version}/sudo.zip";
--  sha256 = "17vmcdz73mvy5m5zblgm2fi98v520hsl4lglww8gkhzl5zc6wb9y";
-+  sha256 = "0r7w58r80yblyzlh6qb57pmafxb3frg1iny644bfr3p64j4cbzzb";
- 
-   postFetch = ''
-     mkdir -p $out/share/fonts/
+Add citus db
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129284
+base-commit: 7229e6d646c90d2097099a825371601f1e8ad381
