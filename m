@@ -1,31 +1,15 @@
-From: "Clemens Fruhwirth" <clemens@endorphin.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cupsd: Allow major upgrades of gutenprint with cups-genppdupdate.
-Date: Mon, 05 Jul 2021 16:11:39 +0000
-Message-ID: <129337.patch.66a4cdc74217@nixpkgs.nixlore.dev>
-In-Reply-To: <129337@nixpkgs.nixlore.dev>
-References: <129337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnijfilter_4_00: fix broken build
+Date: Mon, 05 Jul 2021 16:12:09 +0000
+Message-ID: <129310.merged.1625501529@nixpkgs.nixlore.dev>
+In-Reply-To: <129310@nixpkgs.nixlore.dev>
+References: <129310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129337/commits/66a4cdc74217b10188cbee4ff472e59290a7ce25
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129310
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/printing/cupsd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index d2b36d9e7541..5d6d2b899760 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -380,7 +380,7 @@ in
- 
-             ${optionalString (containsGutenprint cfg.drivers) ''
-               if [ -d /var/lib/cups/ppd ]; then
--                ${getGutenprint cfg.drivers}/bin/cups-genppdupdate -p /var/lib/cups/ppd
-+                ${getGutenprint cfg.drivers}/bin/cups-genppdupdate -x -p /var/lib/cups/ppd
-               fi
-             ''}
-           '';
+Merged into master as cba0fdc2921c030cc76ba13a207923c813062347.
