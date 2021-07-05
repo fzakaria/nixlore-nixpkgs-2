@@ -1,15 +1,55 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] Merge pull request #127483 from NixOS/backport-127478-to-release-21.05
-Date: Mon, 05 Jul 2021 18:30:35 +0000
-Message-ID: <129356.patch.f0393ff216c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] pythonPackages.impacket: 0.9.22 -> 0.9.23
+Date: Mon, 05 Jul 2021 18:30:36 +0000
+Message-ID: <129356.patch.59979f874603@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/f0393ff216c6c4ae675eb6f0a8f88ae2e3acaccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/59979f87460379fb2156e462a941b97ddf62ee3a
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f0393ff216c6c4ae675eb6f0a8f88ae2e3acaccb is a merge and has no patch of its own.]
+Fixes CVE-2021-31800.
+https://github.com/SecureAuthCorp/impacket/releases/tag/impacket_0_9_23
+
+(cherry picked from commit 31c39c11ca197f2e64ca90dcb329ff052d9bde68)
+---
+ pkgs/development/python-modules/impacket/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/impacket/default.nix b/pkgs/development/python-modules/impacket/default.nix
+index 15d148f168f1..43fdfb6a9cee 100644
+--- a/pkgs/development/python-modules/impacket/default.nix
++++ b/pkgs/development/python-modules/impacket/default.nix
+@@ -1,15 +1,15 @@
+-{ lib, buildPythonPackage, fetchPypi, flask, ldapdomaindump, pycryptodomex, pyasn1, pyopenssl }:
++{ lib, buildPythonPackage, fetchPypi, flask, ldapdomaindump, pycryptodomex, pyasn1, pyopenssl, chardet }:
+ 
+ buildPythonPackage rec {
+   pname = "impacket";
+-  version = "0.9.22";
++  version = "0.9.23";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "4bf7e7b595356585599b4b2773b8a463d7b9765c97012dcd5a44eb6d547f6a1d";
++    sha256 = "113isxb9rd2n761nnh3skg3vqa0v5dalz9kbavyczqyv1jjyh6qw";
+   };
+ 
+-  propagatedBuildInputs = [ flask ldapdomaindump pycryptodomex pyasn1 pyopenssl ];
++  propagatedBuildInputs = [ flask ldapdomaindump pycryptodomex pyasn1 pyopenssl chardet ];
+ 
+   # fail with:
+   # RecursionError: maximum recursion depth exceeded
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Network protocols Constructors and Dissectors";
+-    homepage = "https://github.com/CoreSecurity/impacket";
++    homepage = "https://github.com/SecureAuthCorp/impacket";
+     # Modified Apache Software License, Version 1.1
+     license = licenses.free;
+     maintainers = with maintainers; [ SuperSandro2000 ];
