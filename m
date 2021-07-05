@@ -1,17 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.{altgraph,pyinstaller-hooks-contrib,macholib,PyInstaller,keyboard}: init at {0.17,2021.2,1.14,4.3,0.13.5}
-Date: Mon, 05 Jul 2021 17:47:37 +0000
-Message-ID: <129344.c874257626@nixpkgs.nixlore.dev>
-In-Reply-To: <129344@nixpkgs.nixlore.dev>
-References: <129344@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with tarball channel
+Date: Mon, 05 Jul 2021 17:53:03 +0000
+Message-ID: <129331.c874259453@nixpkgs.nixlore.dev>
+In-Reply-To: <129331@nixpkgs.nixlore.dev>
+References: <129331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129344#issuecomment-874257626
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129331#issuecomment-874259453
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks fine apart from the formatting checks.
+I must add that I'm trying to repro this on a fresh VM and it's working fine... so weird.
 
-Will push formatting fixes in a bit.
+Any ideas what could be going on? How could nix-build not download the nixexprs because they are in /mnt/nix/store but then fail because it's not in /nix/store?
