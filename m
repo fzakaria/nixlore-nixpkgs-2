@@ -1,41 +1,40 @@
-From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] gnomeExtensions.dash-to-panel: 40 -> 43
-Date: Mon, 05 Jul 2021 18:30:53 +0000
-Message-ID: <129356.patch.e9194c796f03@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] doc: point out that nixos-21.05 has gnuradio 3.9
+Date: Mon, 05 Jul 2021 18:30:54 +0000
+Message-ID: <129356.patch.d99688bba409@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/e9194c796f033626fa9ae43c2d2d66768f20186b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/d99688bba409979e7e0563783a5ef53fbcb92031
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supports GNOME 40
+Reading the release notes I got the impression that the latest (and
+default) was GR3.8, but it is in fact 3.9. Make that more obvioius.
 
-(cherry picked from commit 49ad3f7a530cdc30c16cd85e02874c00a0876fe5)
+(cherry picked from commit c789c53ce55d26d4963b48cb109fd3f02838fa11)
 ---
- pkgs/desktops/gnome/extensions/dash-to-panel/default.nix | 4 ++--
+ nixos/doc/manual/release-notes/rl-2105.xml | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/extensions/dash-to-panel/default.nix b/pkgs/desktops/gnome/extensions/dash-to-panel/default.nix
-index 440b8d76b171..728f341589d8 100644
---- a/pkgs/desktops/gnome/extensions/dash-to-panel/default.nix
-+++ b/pkgs/desktops/gnome/extensions/dash-to-panel/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-dash-to-panel";
--  version = "40";
-+  version = "43";
- 
-   src = fetchFromGitHub {
-     owner = "home-sweet-gnome";
-     repo = "dash-to-panel";
-     rev = "v${version}";
--    sha256 = "07jq8d16nn62ikis896nyfn3q02f5srj754fmiblhz472q4ljc3p";
-+    sha256 = "08n6lwcj943p0vzi2vif7j3nza6xg5z1yka68vwc34ia9ys352m7";
-   };
- 
-   buildInputs = [
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 4cbc1fe36be3..8246f9821905 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -113,11 +113,11 @@
+   <itemizedlist>
+    <listitem>
+     <para>
+-     <link xlink:href="https://www.gnuradio.org/">GNURadio</link> 3.8 was
++     <link xlink:href="https://www.gnuradio.org/">GNURadio</link> 3.8 and 3.9 were
+      <link xlink:href="https://github.com/NixOS/nixpkgs/issues/82263">finally</link>
+      packaged, along with a rewrite to the Nix expressions, allowing users to
+      override the features upstream supports selecting to compile or not to.
+-     Additionally, the attribute <code>gnuradio</code> and <code>gnuradio3_7</code>
++     Additionally, the attribute <code>gnuradio</code> (3.9), <code>gnuradio3_8</code> and <code>gnuradio3_7</code>
+      now point to an externally wrapped by default derivations, that allow you to
+      also add `extraPythonPackages` to the Python interpreter used by GNURadio.
+      Missing environmental variables needed for operational GUI were also added
