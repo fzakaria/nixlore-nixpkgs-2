@@ -1,18 +1,24 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-gc: remove unnecessary text derivation
-Date: Mon, 05 Jul 2021 14:50:39 +0000
-Message-ID: <128950.c874169746@nixpkgs.nixlore.dev>
-In-Reply-To: <128950@nixpkgs.nixlore.dev>
-References: <128950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix default pager environment
+Date: Mon, 05 Jul 2021 14:53:04 +0000
+Message-ID: <128916.rc663989291@nixpkgs.nixlore.dev>
+In-Reply-To: <128916.patch.0e7b4e60a846@nixpkgs.nixlore.dev>
+References: <128916@nixpkgs.nixlore.dev> <128916.patch.0e7b4e60a846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128950#issuecomment-874169746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128916#discussion_r663989291
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes the ability to script the amount collected, which is used in the hercules-ci-agent flake `*-profile` modules and also independently used across at least two organizations that I know of.
-One derivation less would be nice, but I it's not worth the breakage and loss of functionality.
+> diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+> @@ -18,7 +18,8 @@ in
+>  
+>      environment.variables =
+>        { NIXPKGS_CONFIG = "/etc/nix/nixpkgs-config.nix";
+> -        PAGER = mkDefault "less -R";
+> +        PAGER = mkDefault "less";
+> +        LESS = mkDefault "-R";
 
-The root of the problem is that nix gc options aren't flexible enough. If we had an option to specify the amount of _free space_ to _ensure_, that would make this PR possible without breaking all those configurations.
+What is the effect of the new `LESS` environment variable on configurations that override `PAGER` to `less` with no options or other options?
