@@ -1,26 +1,29 @@
-From: "RealityAnomaly" <RealityAnomaly@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] juju: init at 2.8.7
-Date: Mon, 05 Jul 2021 17:01:52 +0000
-Message-ID: <129279.rc664054510@nixpkgs.nixlore.dev>
-In-Reply-To: <129279.rc664046627@nixpkgs.nixlore.dev>
-References: <129279@nixpkgs.nixlore.dev> <129279.rc664046627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bore: init at 0.3.3
+Date: Mon, 05 Jul 2021 17:03:46 +0000
+Message-ID: <129295.rc664055272@nixpkgs.nixlore.dev>
+In-Reply-To: <129295.patch.6b3be7f593d9@nixpkgs.nixlore.dev>
+References: <129295@nixpkgs.nixlore.dev> <129295.patch.6b3be7f593d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129279#discussion_r664054510
-X-GitHub-Login: RealityAnomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129295#discussion_r664055272
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/juju/default.nix b/pkgs/applications/networking/juju/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, pkgs }:
+> diff --git a/pkgs/tools/networking/bore/default.nix b/pkgs/tools/networking/bore/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  '';
 > +
-> +pkgs.buildGoModule rec {
-> +  pname = "juju";
-> +  version = "2.8.7";
-> +
-> +  # Disable tests because it attempts to use a mongodb instance
-> +  doCheck = false;
+> +  meta = with lib; {
+> +    description = "DNS query tool";
+> +    homepage = "https://crates.io/crates/bore";
+> +    license = licenses.isc;
+> +    maintainers = [ maintainers.delan ];
+> +    mainProgram = "bore";
 
-Moved this.
+```suggestion
+```
+that is the default.
