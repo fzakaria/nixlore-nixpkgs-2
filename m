@@ -1,31 +1,28 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Fix GHC not building with musl
-Date: Mon, 05 Jul 2021 14:19:39 +0000
-Message-ID: <129289.rc663967264@nixpkgs.nixlore.dev>
-In-Reply-To: <129289.patch.f4e62a996f82@nixpkgs.nixlore.dev>
-References: <129289@nixpkgs.nixlore.dev> <129289.patch.f4e62a996f82@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jul 2021 14:20:04 +0000
+Message-ID: <129289.rc663967576@nixpkgs.nixlore.dev>
+In-Reply-To: <129289.patch.a666b155725d@nixpkgs.nixlore.dev>
+References: <129289@nixpkgs.nixlore.dev> <129289.patch.a666b155725d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r663967264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r663967576
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
-> @@ -38,13 +38,31 @@
-> [...]
->      (if useLLVM then "perf-cross" else "perf-cross-ncg")
+> diff --git a/pkgs/development/libraries/argp-standalone/default.nix b/pkgs/development/libraries/argp-standalone/default.nix
+> @@ -33,7 +33,11 @@ stdenv.mkDerivation {
 >  
-> +, #  Whether to build sphinx documentation.
-> +  enableDocs ? (
-> +    # Docs disabled for musl and cross because it's a large task to keep
-> +    # all `sphinx` dependencies building in those environments.
-> +    # `sphinx` pullls in among others:
-> +    # Ruby, Python, Perl, Rust, OpenGL, Xorg, gtk, LLVM.
+>    patchFlags = lib.optional stdenv.hostPlatform.isDarwin "-p0";
+>  
+> -  preConfigure = lib.optionalString stdenv.hostPlatform.isLinux "export CFLAGS='-fgnu89-inline'";
+> +  # For currently unknown reason, `-fPIC` has to be passed explicitly, otherwise
+> +  # downstream software like `elfutils` will get `recompile errors like:
+> +  #     libargp.a(argp-help.o): relocation R_X86_64_PC32 against symbol `program_invocation_short_name' can not be used when making a shared object; recompile with -fPIC
+> +  # It seems that nixpkgs's on-by-default `-fFPIC` is not in effect here.
 
-> OpenGL, Xorg, gtk, LLVM
-
-(FYI) This seems to be mostly because of `librsvg`. Issue https://github.com/NixOS/nixpkgs/issues/126611
-
-Regardless, I don't think we want the other dependencies for cross, so +1
+```suggestion
+  # It seems that nixpkgs's on-by-default `-fPIC` is not in effect here.
+```
