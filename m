@@ -1,31 +1,36 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buildGoPackage: add support for checkFlags
-Date: Mon, 05 Jul 2021 00:51:02 +0000
-Message-ID: <129286.patch.3f29b579b036@nixpkgs.nixlore.dev>
-In-Reply-To: <129286@nixpkgs.nixlore.dev>
-References: <129286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-mysqld-exporter: 0.12.1 -> 0.13.0
+Date: Mon, 05 Jul 2021 00:51:04 +0000
+Message-ID: <129287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129286/commits/3f29b579b0364eb201d058b76c6174c5a2c24a64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129287
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/go-packages/generic/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+https://github.com/prometheus/mysqld_exporter/blob/master/CHANGELOG.md#0130--2021-05-18
 
-diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
-index 88d7acb42fc9..0fb51b68eca6 100644
---- a/pkgs/development/go-packages/generic/default.nix
-+++ b/pkgs/development/go-packages/generic/default.nix
-@@ -210,7 +210,7 @@ let
-       runHook preCheck
- 
-       for pkg in $(getGoDirs test); do
--        buildGoDir test "$pkg"
-+        buildGoDir test $checkFlags "$pkg"
-       done
- 
-       runHook postCheck
+Depends on #129286
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129287
+base-commit: 7229e6d646c90d2097099a825371601f1e8ad381
