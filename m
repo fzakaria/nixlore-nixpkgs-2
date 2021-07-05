@@ -1,27 +1,29 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw: support wayland
-Date: Mon, 05 Jul 2021 21:17:18 +0000
-Message-ID: <129367.rc664129116@nixpkgs.nixlore.dev>
-In-Reply-To: <129367.rc664124120@nixpkgs.nixlore.dev>
-References: <129367@nixpkgs.nixlore.dev> <129367.rc664124120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] applications/networking: /s/name/pname&version/
+Date: Mon, 05 Jul 2021 21:17:36 +0000
+Message-ID: <129359.rc664129190@nixpkgs.nixlore.dev>
+In-Reply-To: <129359.patch.e4e631ebb81d@nixpkgs.nixlore.dev>
+References: <129359@nixpkgs.nixlore.dev> <129359.patch.e4e631ebb81d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129367#discussion_r664129116
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129359#discussion_r664129190
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
-> @@ -17,17 +19,29 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/otr/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/otr/default.nix
+> @@ -1,9 +1,10 @@
 > [...]
-> +    "-DCMAKE_C_FLAGS=-D_GLFW_EGL_LIBRARY='\"${lib.getLib libGL}/lib/libEGL.so.1\"'"
->    ];
 >  
-> +  postPatch = ''
-> +    substituteInPlace src/wl_init.c \
-> +        --replace "libxkbcommon.so.0" "${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0"
-> +  '';
-> +
+>  stdenv.mkDerivation rec {
+> -  name = "pidgin-otr-4.0.2";
+> +  pname = "pidgin-otr";
+> +  version = "4.0.2";
+>    src = fetchurl {
+> -    url = "http://www.cypherpunks.ca/otr/${name}.tar.gz";
+> +    url = "http://www.cypherpunks.ca/otr/pidgin-otr-${version}.tar.gz";
 
-No, `wl_init.c` is only built for wayland support
+```suggestion
+    url = "https://otr.cypherpunks.ca/pidgin-otr-${version}.tar.gz";
+```
