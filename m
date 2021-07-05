@@ -1,48 +1,27 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-install fails with tarball channel
-Date: Mon, 05 Jul 2021 15:19:52 +0000
-Message-ID: <129331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: fix incorrect segment length in hls
+Date: Mon, 05 Jul 2021 15:20:20 +0000
+Message-ID: <129317.rc664005812@nixpkgs.nixlore.dev>
+In-Reply-To: <129317.patch.ae8dd3c149b4@nixpkgs.nixlore.dev>
+References: <129317@nixpkgs.nixlore.dev> <129317.patch.ae8dd3c149b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129331
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129317#discussion_r664005812
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the minimal iso (custom build with ssh enabled and ssh keys), the install build fails because it's looking in the wrong nix store:
-```
-[root@stratokit-nixos-iso:~]# nixos-install --root /mnt --channel nixpkgs=https://releases.nixos.org/nixos/21.05/nixos-21.05.1240.71326cd12dd/nixexprs.tar.xz --no-channel-copy --show-trace
-building the configuration in /mnt/etc/nixos/configuration.nix...
-error: opening file '/nix/store/gfzhl0r80gnii61fhxqy7vfwzhrymx5g-nixexprs.tar.xz': No such file or directory
-```
-**Additional context**
+> diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
+> @@ -11,7 +12,17 @@ callPackage ./generic.nix (rec {
+> [...]
+>  
+> -  /* Work around https://trac.ffmpeg.org/ticket/9242 */
+> -  patches = lib.optional stdenv.isDarwin
+> -    ./v2-0001-avcodec-videotoolboxenc-define-TARGET_CPU_ARM64-t.patch;
+> +  patches = [
+> +    # Fix incorrect segment length in HLS child playlist with fmp4 segment format
+> +    # https://trac.ffmpeg.org/ticket/9193
+> +    # https://trac.ffmpeg.org/ticket/9205
 
-This same command used to work just fine in 20.05 with a 20.05 iso and url. Something seems to have changed with how nix-build finds the store to use?
-
-The file that it wants is in `/mnt/nix/store`. Perhaps the channel downloader listens to `--store` but the channel expander doesn't?
-
-**Notify maintainers**
-
-@Mic92 @edolstra
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.45, NixOS, 21.05.1240.71326cd12dd (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.05.1240.71326cd12dd"`
- - nixpkgs: `/nix/store/4izm1bncfm4ya84cvv6mwzkahxsjpvig-nixexprs.tar.xz`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: config.system.build.isoImage
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/129331
+Please add a not to remove this patch with the next release
