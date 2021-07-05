@@ -1,17 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.diofant: 0.10.0 -> 0.12.0
-Date: Mon, 05 Jul 2021 16:52:22 +0000
-Message-ID: <129041.c874235550@nixpkgs.nixlore.dev>
-In-Reply-To: <129041@nixpkgs.nixlore.dev>
-References: <129041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix default pager environment
+Date: Mon, 05 Jul 2021 16:53:49 +0000
+Message-ID: <128916.rc664051440@nixpkgs.nixlore.dev>
+In-Reply-To: <128916.rc663989291@nixpkgs.nixlore.dev>
+References: <128916@nixpkgs.nixlore.dev> <128916.rc663989291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129041#issuecomment-874235550
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128916#discussion_r664051440
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be nice to have at least a pythonImportsCheck for this.
+> diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+> @@ -18,7 +18,8 @@ in
+>  
+>      environment.variables =
+>        { NIXPKGS_CONFIG = "/etc/nix/nixpkgs-config.nix";
+> -        PAGER = mkDefault "less -R";
+> +        PAGER = mkDefault "less";
+> +        LESS = mkDefault "-R";
 
-Indeed, added.
+That's technically a breaking change then, although unlikely.
