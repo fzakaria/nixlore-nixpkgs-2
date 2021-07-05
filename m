@@ -1,21 +1,28 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kinect-audio-setup: init at 0.5
-Date: Mon, 05 Jul 2021 02:28:51 +0000
-Message-ID: <121881.c873737244@nixpkgs.nixlore.dev>
-In-Reply-To: <121881@nixpkgs.nixlore.dev>
-References: <121881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape/textext: init at 1.8.1
+Date: Mon, 05 Jul 2021 13:58:24 +0000
+Message-ID: <121711.rc663952845@nixpkgs.nixlore.dev>
+In-Reply-To: <121711.r699207893@nixpkgs.nixlore.dev>
+References: <121711@nixpkgs.nixlore.dev> <121711.r699207893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121881#issuecomment-873737244
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121711#discussion_r663952845
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/applications/graphics/inkscape/extensions/textext.nix b/pkgs/applications/graphics/inkscape/extensions/textext.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/share/inkscape/extensions
+> +    cp -r dist/textext $out/share/inkscape/extensions
+> +
+> +    substituteInPlace $out/share/inkscape/extensions/textext/base.py \
+> +      --replace PDFLATEX_PLACEHOLDER ${texlive-combined}/bin/pdflatex \
+> +      --replace LUALATEX_PLACEHOLDER ${texlive-combined}/bin/lualatex
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Is it possible to do perform this replacement on the source in `postPatch` instead?
+That would seem more robust, in case `pyc` files are produced, now or in a possible future.
