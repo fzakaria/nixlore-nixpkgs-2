@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cloud-init broken on unstable
-Date: Mon, 05 Jul 2021 16:38:40 +0000
-Message-ID: <128783.c874230345@nixpkgs.nixlore.dev>
-In-Reply-To: <128783@nixpkgs.nixlore.dev>
-References: <128783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] checkra1n: init at 0.12.4
+Date: Mon, 05 Jul 2021 16:39:59 +0000
+Message-ID: <128798.merged.1625503199@nixpkgs.nixlore.dev>
+In-Reply-To: <128798@nixpkgs.nixlore.dev>
+References: <128798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128783#issuecomment-874230345
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128798
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Xe, could you please give #129340 a try? Thanks
+Merged into master as 6a53ffac3ec7b95cf7083aa728b800e0419d1666.
