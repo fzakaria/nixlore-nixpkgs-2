@@ -1,39 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] bosh-cli: 6.4.3 -> 6.4.4
-Date: Mon, 05 Jul 2021 18:30:24 +0000
-Message-ID: <129356.patch.798a2dfaa7c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] gitea: 1.14.2 -> 1.14.3
+Date: Mon, 05 Jul 2021 18:30:25 +0000
+Message-ID: <129356.patch.15d6e418149d@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/798a2dfaa7c13ae782e84eddfdc12218f7daf7d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/15d6e418149d2a8adc6874e73bcd3573756885ec
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd1b9306467d6ad3cfaabfb0d8d5a79c8c76404b)
+ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.14.3
+(cherry picked from commit d5edee8113b7b0567492568e1c0552b4c7d22771)
 ---
- pkgs/applications/networking/cluster/bosh-cli/default.nix | 4 ++--
+ pkgs/applications/version-management/gitea/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/bosh-cli/default.nix b/pkgs/applications/networking/cluster/bosh-cli/default.nix
-index 070af87f9c4b..2354a41a6a66 100644
---- a/pkgs/applications/networking/cluster/bosh-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/bosh-cli/default.nix
-@@ -8,13 +8,13 @@
- buildGoModule rec {
-   pname = "bosh-cli";
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index e92a5a38a280..96f3af51620b 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -16,12 +16,12 @@ with lib;
  
--  version = "6.4.3";
-+  version = "6.4.4";
+ buildGoPackage rec {
+   pname = "gitea";
+-  version = "1.14.2";
++  version = "1.14.3";
  
-   src = fetchFromGitHub {
-     owner = "cloudfoundry";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1glxwk0fv52rjim7ihcxkjx19fsn9k7gzg9zmwxgx8wpsjrdcq3f";
-+    sha256 = "sha256-N7GrxePNewxhHnkQP/XBdUIEL5FsFD4avouZaIO+BKc=";
+   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
+   src = fetchurl {
+     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
+-    sha256 = "sha256-0EvKk0/ro1YAqvc5yCt8vn2LkRoIbXrFTwcQtomoWsM=";
++    sha256 = "sha256-ieQxqZO84sYBcCzWYn40tRGLgSs2PpLlcNkI4vFq+wE=";
    };
-   vendorSha256 = null;
  
+   unpackPhase = ''
