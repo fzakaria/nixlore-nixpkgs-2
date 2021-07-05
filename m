@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiln: init at 0.2.1
-Date: Mon, 05 Jul 2021 18:48:41 +0000
-Message-ID: <125268.merged.1625510921@nixpkgs.nixlore.dev>
-In-Reply-To: <125268@nixpkgs.nixlore.dev>
-References: <125268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] libgweather: 3.36.1 -> 3.36.2
+Date: Mon, 05 Jul 2021 20:09:43 +0000
+Message-ID: <125398.c874309230@nixpkgs.nixlore.dev>
+In-Reply-To: <125398@nixpkgs.nixlore.dev>
+References: <125398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125268
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125398#issuecomment-874309230
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5182298f818f5d43a94a28f057bcc0de25866bd0.
+Unfortunately NixOS 20.09 has reached its end-of-life status on 2021-07-01, one
+month after the release of NixOS 21.05.
+
+Since we do not accept any changes to its branches anymore, I'm closing this pull
+request.
