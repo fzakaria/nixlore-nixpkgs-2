@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix default pager environment
-Date: Mon, 05 Jul 2021 16:46:02 +0000
-Message-ID: <128916.rc664048369@nixpkgs.nixlore.dev>
-In-Reply-To: <128916.rc663989291@nixpkgs.nixlore.dev>
-References: <128916@nixpkgs.nixlore.dev> <128916.rc663989291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] privoxy: 3.0.28 -> 3.0.32
+Date: Mon, 05 Jul 2021 16:48:42 +0000
+Message-ID: <128919.merged.1625503722@nixpkgs.nixlore.dev>
+In-Reply-To: <128919@nixpkgs.nixlore.dev>
+References: <128919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128916#discussion_r664048369
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128919
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
-> @@ -18,7 +18,8 @@ in
->  
->      environment.variables =
->        { NIXPKGS_CONFIG = "/etc/nix/nixpkgs-config.nix";
-> -        PAGER = mkDefault "less -R";
-> +        PAGER = mkDefault "less";
-> +        LESS = mkDefault "-R";
-
-They get -R added aka ``--RAW-CONTROL-CHARS``.
+Merged into release-20.09 as 359e6542e1d41eb18df55c82bdb08bf738fae2cf.
