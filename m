@@ -1,15 +1,41 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] Merge pull request #127679 from NixOS/revert-125407-patch-2
-Date: Mon, 05 Jul 2021 18:31:03 +0000
-Message-ID: <129356.patch.3c6f3f84af60@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] dovecot: 2.3.14 -> 2.3.15
+Date: Mon, 05 Jul 2021 18:31:04 +0000
+Message-ID: <129356.patch.588eb83ca751@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/3c6f3f84af60a8ed5b8a79cf3026b7630fcdefb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/588eb83ca7516e209567a3ad432690b35c76e861
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3c6f3f84af60a8ed5b8a79cf3026b7630fcdefb8 is a merge and has no patch of its own.]
+(cherry picked from commit 075fb19d81f4da81943f4127eba632b46368022f)
+---
+ pkgs/servers/mail/dovecot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index 337405ff6729..26290368e15e 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -10,7 +10,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dovecot";
+-  version = "2.3.14";
++  version = "2.3.15";
+ 
+   nativeBuildInputs = [ perl pkg-config ];
+   buildInputs =
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://dovecot.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.gz";
+-    sha256 = "0jm3p52z619v7ajh533g2g7d790k82fk0w7ry0zqlm8ymzrxgcy8";
++    sha256 = "141manrh54cy8xizr7f8fsa3vdzc2ccfgdz87l9rjylm8mfxvfr1";
+   };
+ 
+   enableParallelBuilding = true;
