@@ -1,37 +1,58 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] appgate-sdp: 5.4.0 -> 5.4.2
-Date: Mon, 05 Jul 2021 18:30:14 +0000
-Message-ID: <129356.patch.450eab40ac9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] firefox: use SHA512SUM in update.nix
+Date: Mon, 05 Jul 2021 18:30:15 +0000
+Message-ID: <129356.patch.3987314ebaba@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/450eab40ac9f5154221f14f43c09d2b90e5f0d88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/3987314ebaba48e5be13bc722a80cabccb22b867
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8c6c14f7a6fd81f1c6b66514aca8718ede68ee1a)
+(cherry picked from commit 8432387de20d211dee2be068955ba23f7920aa58)
 ---
- pkgs/applications/networking/appgate-sdp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/firefox/update.nix       | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/appgate-sdp/default.nix b/pkgs/applications/networking/appgate-sdp/default.nix
-index e9e22741c412..29b51fa7f82d 100644
---- a/pkgs/applications/networking/appgate-sdp/default.nix
-+++ b/pkgs/applications/networking/appgate-sdp/default.nix
-@@ -99,11 +99,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "appgate-sdp";
--  version = "5.4.0";
-+  version = "5.4.2";
+diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
+index e12b552535d2..b297e9727b0d 100644
+--- a/pkgs/applications/networking/browsers/firefox/update.nix
++++ b/pkgs/applications/networking/browsers/firefox/update.nix
+@@ -6,6 +6,7 @@
+ , gnused
+ , gnugrep
+ , curl
++, gnupg
+ , attrPath
+ , runtimeShell
+ , baseUrl ? "http://archive.mozilla.org/pub/firefox/releases/"
+@@ -15,7 +16,12 @@
  
-   src = fetchurl {
-     url = "https://bin.appgate-sdp.com/${lib.versions.majorMinor version}/client/appgate-sdp_${version}_amd64.deb";
--    sha256 = "sha256-2DzZ5JnFGBeaHtDf7CAXb/qv6kVI+sYMW5Nc25E3eNA=";
-+    sha256 = "sha256-wAhcTRO/Cd4MG1lfPNDq92yGcu3NOfymucddy92VaXo=";
-   };
+ writeScript "update-${attrPath}" ''
+   #!${runtimeShell}
+-  PATH=${lib.makeBinPath [ common-updater-scripts coreutils curl gnugrep gnused xidel ]}
++  PATH=${lib.makeBinPath [ common-updater-scripts coreutils curl gnugrep gnupg gnused xidel ]}
++
++  set -eux
++  HOME=`mktemp -d`
++  export GNUPGHOME=`mktemp -d`
++  gpg --import ${../firefox-bin/mozilla.asc}
  
-   dontConfigure = true;
+   url=${baseUrl}
+ 
+@@ -31,5 +37,11 @@ writeScript "update-${attrPath}" ''
+            sort --version-sort | \
+            tail -n 1`
+ 
+-  update-source-version ${attrPath} "$version" "" "" --version-key=${versionKey}
++  curl --silent --show-error -o "$HOME"/shasums "$url$version/SHA512SUMS"
++  curl --silent --show-error -o "$HOME"/shasums.asc "$url$version/SHA512SUMS.asc"
++  gpgv --keyring="$GNUPGHOME"/pubring.kbx "$HOME"/shasums.asc "$HOME"/shasums
++
++  hash=$(grep '\.source\.tar\.xz$' "$HOME"/shasums | grep '^[^ ]*' -o)
++
++  update-source-version ${attrPath} "$version" "$hash" "" --version-key=${versionKey}
+ ''
