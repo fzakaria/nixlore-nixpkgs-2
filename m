@@ -1,15 +1,29 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.13.4 -> 0.14.0
-Date: Sun, 04 Jul 2021 20:19:07 +0000
-Message-ID: <124726.closed.1625429947@nixpkgs.nixlore.dev>
-In-Reply-To: <124726@nixpkgs.nixlore.dev>
-References: <124726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] getdns, stubby: update 1.6.0 -> 1.7.0, 0.3.0 -> 0.4.0
+Date: Mon, 05 Jul 2021 16:20:04 +0000
+Message-ID: <124783.rc664037522@nixpkgs.nixlore.dev>
+In-Reply-To: <124783.patch.8c40cf8e3de8@nixpkgs.nixlore.dev>
+References: <124783@nixpkgs.nixlore.dev> <124783.patch.8c40cf8e3de8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124726
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124783#discussion_r664037522
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/getdns/default.nix b/pkgs/development/libraries/getdns/default.nix
+> @@ -1,37 +1,83 @@
+> [...]
+> +
+> +    inherit (getdns) src;
+> +    sourceRoot = "${getdns.name}/stubby";
+> +
+> +    nativeBuildInputs = [ cmake libyaml yq ];
+> +
+> +    buildInputs = [ doxygen getdns openssl systemd ]
+> +      ++ lib.optionals stdenv.isDarwin [ darwin.Security ];
+
+```suggestion
+      ++ lib.optionals stdenv.isDarwin [ Security ];
+```
