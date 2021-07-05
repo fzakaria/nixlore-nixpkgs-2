@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/filesystems: mount-pstore.service improvements
-Date: Mon, 05 Jul 2021 15:07:38 +0000
-Message-ID: <124431.c874181210@nixpkgs.nixlore.dev>
-In-Reply-To: <124431@nixpkgs.nixlore.dev>
-References: <124431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] nixos/video: remove obsolete ati modules
+Date: Mon, 05 Jul 2021 20:09:52 +0000
+Message-ID: <124432.c874309291@nixpkgs.nixlore.dev>
+In-Reply-To: <124432@nixpkgs.nixlore.dev>
+References: <124432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124431#issuecomment-874181210
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124432#issuecomment-874309291
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Unfortunately NixOS 20.09 has reached its end-of-life status on 2021-07-01, one
+month after the release of NixOS 21.05.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/387
+Since we do not accept any changes to its branches anymore, I'm closing this pull
+request.
