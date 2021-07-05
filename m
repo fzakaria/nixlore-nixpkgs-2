@@ -1,13 +1,13 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
-Date: Mon, 05 Jul 2021 07:12:03 +0000
-Message-ID: <128503.rc663690072@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jul 2021 08:41:29 +0000
+Message-ID: <128503.rc663747763@nixpkgs.nixlore.dev>
 In-Reply-To: <128503.rc663340987@nixpkgs.nixlore.dev>
 References: <128503@nixpkgs.nixlore.dev> <128503.rc663340987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r663690072
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#discussion_r663747763
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # list won't be touched at all. The `prefix` mode will however
 > +    # move the first matching instance of the value to the beginning
 
-Yeah, the third `b` is the last instance, so that's correct.
+Silly me, you were asking for an example about the first entry. Indeed, I can't reproduce it. I was probably playing with slightly different REs when I saw the different behaviour. You can mark as resolved.
