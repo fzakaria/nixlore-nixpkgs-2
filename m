@@ -1,21 +1,31 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlint: override requirements
-Date: Mon, 05 Jul 2021 22:28:02 +0000
-Message-ID: <129169.c874353516@nixpkgs.nixlore.dev>
-In-Reply-To: <129169@nixpkgs.nixlore.dev>
-References: <129169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: 2021-06-28 -> 2021-07-05
+Date: Mon, 05 Jul 2021 22:30:51 +0000
+Message-ID: <129369.c874354060@nixpkgs.nixlore.dev>
+In-Reply-To: <129369@nixpkgs.nixlore.dev>
+References: <129369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129169#issuecomment-874353516
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129369#issuecomment-874354060
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since there is a derivation for Click 7.1.2, would it make sense to use this one? I've managed to do that by changing all-packages.nix like so:
+Result of `nixpkgs-review pr 129369` at 5ea62895 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-gitlint = python3Packages.callPackage ../tools/misc/gitlint {
-  click = python3Packages.callPackage ../development/python-modules/click/7.nix { };
-};
-```
+  3 packages built successfully:
+
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.matklad.rust-analyzer
+
+--------
+
+Result of `nixpkgs-review pr 129369` at 5ea62895 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.matklad.rust-analyzer
