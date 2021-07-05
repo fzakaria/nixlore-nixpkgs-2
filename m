@@ -1,39 +1,37 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fancy-motd: unstable-2021-06-27 -> unstable-2021-07-04
-Date: Mon, 05 Jul 2021 18:29:14 +0000
-Message-ID: <129355.patch.c3b979543b2b@nixpkgs.nixlore.dev>
-In-Reply-To: <129355@nixpkgs.nixlore.dev>
-References: <129355@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] [21.05] jitsi-meet: stable/jitsi-meet_5390 -> stable/jitsi-meet_5963
+Date: Mon, 05 Jul 2021 18:29:57 +0000
+Message-ID: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129355/commits/c3b979543b2b17994975ec8af926b2c37b447896
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/fancy-motd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/fancy-motd/default.nix b/pkgs/tools/system/fancy-motd/default.nix
-index a009fe1423bf..2c30e7e93485 100644
---- a/pkgs/tools/system/fancy-motd/default.nix
-+++ b/pkgs/tools/system/fancy-motd/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fancy-motd";
--  version = "unstable-2021-06-27";
-+  version = "unstable-2021-07-04";
- 
-   src = fetchFromGitHub {
-     owner = "bcyran";
-     repo = pname;
--    rev = "839320ab261612c9ba5b13fc8d1445d094ea0ab3";
--    sha256 = "00wv7nk2f3q186z2qfks5salf97s04vk7ilk8jnbimxg4fl7hcda";
-+    rev = "2cc3c3c164ef695c9dd465beca61716a364db32c";
-+    sha256 = "003p5rsyl216xwldrk8slpnzw6wdrcm8hpfdgy9a0mja5g1xdqzr";
-   };
- 
-   buildInputs = [ bc curl figlet fortune gawk iproute2 ];
+Backport of https://github.com/NixOS/nixpkgs/pull/127236
+
+Fixes [CVE-2021-33506](https://cve.circl.lu/cve/CVE-2021-33506)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129356
+base-commit: 2903a2639fbd49f4bc8795427e35d18f68b2d88b
