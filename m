@@ -1,15 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-audit: 0.14.1 -> 0.15.0
-Date: Mon, 05 Jul 2021 14:23:51 +0000
-Message-ID: <129191.c874153440@nixpkgs.nixlore.dev>
-In-Reply-To: <129191@nixpkgs.nixlore.dev>
-References: <129191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Fix GHC not building with musl
+Date: Mon, 05 Jul 2021 14:24:39 +0000
+Message-ID: <129289.rc663970655@nixpkgs.nixlore.dev>
+In-Reply-To: <129289.patch.8b15fccf8ae1@nixpkgs.nixlore.dev>
+References: <129289@nixpkgs.nixlore.dev> <129289.patch.8b15fccf8ae1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129191#issuecomment-874153440
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r663970655
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please keep this in mind for the future.
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -57,7 +57,8 @@ in {
+> [...]
+>      ghc884 = callPackage ../development/compilers/ghc/8.8.4.nix {
+>        # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
+> -      bootPkgs = if stdenv.isAarch64 then
+> +      # Musl bindists do not exist for ghc 8.6.5, so we use 8.10.* for them
+> +      bootPkgs = if stdenv.isAarch64 || stdenv.targetPlatform.isMusl then
+>            packages.ghc8102BinaryMinimal
+>          else
+>            packages.ghc865Binary;
+
+I added the conditional for AArch64 to limit rebuilds at the time. Perhaps we could bootstrap everything with 8.10 in or after this PR.
