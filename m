@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux_xanmod: 5.12.13 -> 5.13.0
-Date: Mon, 05 Jul 2021 10:09:16 +0000
-Message-ID: <128842.c873987753@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jul 2021 11:18:47 +0000
+Message-ID: <128842.c874033138@nixpkgs.nixlore.dev>
 In-Reply-To: <128842@nixpkgs.nixlore.dev>
 References: <128842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128842#issuecomment-873987753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128842#issuecomment-874033138
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
