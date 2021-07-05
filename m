@@ -1,17 +1,35 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 0.9.4 -> 0.9.5
-Date: Mon, 05 Jul 2021 16:07:43 +0000
-Message-ID: <129302.r699308851@nixpkgs.nixlore.dev>
-In-Reply-To: <129302@nixpkgs.nixlore.dev>
-References: <129302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usb-reset: init at 0.3
+Date: Mon, 05 Jul 2021 16:07:56 +0000
+Message-ID: <129296.rc664031950@nixpkgs.nixlore.dev>
+In-Reply-To: <129296.patch.1fb24406d7bb@nixpkgs.nixlore.dev>
+References: <129296@nixpkgs.nixlore.dev> <129296.patch.1fb24406d7bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129302#pullrequestreview-699308851
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129296#discussion_r664031950
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/usb-reset/default.nix b/pkgs/applications/misc/usb-reset/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace Makefile \
+> +      --replace /usr/include/libusb-1.0 \
+> +        ${libusb1.dev}/include/libusb-1.0
+> +  '';
+> +
+> +  makeFlags = [ "DESTDIR=${placeholder "out"}" "prefix=" ];
 
-Reviewed-by: karolchmist <karolchmist@users.noreply.github.com>
+```suggestion
+      --replace /usr/include/libusb-1.0 ${libusb1.dev}/include/libusb-1.0
+  '';
+
+  makeFlags = [
+    "DESTDIR=${placeholder "out"}"
+    "prefix="
+  ];
+```
