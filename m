@@ -1,12 +1,12 @@
 From: "obfusk" <obfusk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kanjidraw: init at 0.2.3
-Date: Mon, 05 Jul 2021 18:37:29 +0000
-Message-ID: <128922.rc664085594@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jul 2021 18:38:44 +0000
+Message-ID: <128922.rc664085893@nixpkgs.nixlore.dev>
 In-Reply-To: <128922.rc663429739@nixpkgs.nixlore.dev>
 References: <128922@nixpkgs.nixlore.dev> <128922.rc663429739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128922#discussion_r664085594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128922#discussion_r664085893
 X-GitHub-Login: obfusk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = [ maintainers.obfusk ];
 > +    platforms = platforms.unix;
 
-thx
+I used this b/c for `jiten` someone suggested changing `.linux` to `.unix`. I'll fix that when I update `jiten`.
