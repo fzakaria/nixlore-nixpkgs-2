@@ -1,19 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] applications/networking: /s/name/pname&version/
-Date: Mon, 05 Jul 2021 20:28:41 +0000
-Message-ID: <129359.rc664116870@nixpkgs.nixlore.dev>
-In-Reply-To: <129359.patch.ac79f89b704d@nixpkgs.nixlore.dev>
-References: <129359@nixpkgs.nixlore.dev> <129359.patch.ac79f89b704d@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jul 2021 20:28:55 +0000
+Message-ID: <129359.rc664116952@nixpkgs.nixlore.dev>
+In-Reply-To: <129359.patch.62c3e45f3056@nixpkgs.nixlore.dev>
+References: <129359@nixpkgs.nixlore.dev> <129359.patch.62c3e45f3056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129359#discussion_r664116870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129359#discussion_r664116952
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/skype4pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/skype4pidgin/default.nix
-> @@ -1,41 +0,0 @@
-> -{ lib, stdenv, fetchurl, pkg-config, pidgin, libnotify, gdk-pixbuf, glib, dbus
+> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-xmpp-http-upload/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-xmpp-http-upload/default.nix
+> @@ -1,7 +1,8 @@
+>  { lib, stdenv, fetchgit, pidgin, glib, libxml2 }:
+>  
+>  stdenv.mkDerivation {
+> -  name = "purple-xmpp-upload-2017-12-31";
+> +  pname = "purple-xmpp-upload";
+> +  version = "2017-12-31";
+>  
+>    src = fetchgit {
 
-We need to remove the call for it and also add an alias incase anyone still has it laying around.
+Unrelated: could be fetchFromGitHub.
