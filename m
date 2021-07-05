@@ -1,55 +1,47 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] pythonPackages.impacket: 0.9.22 -> 0.9.23
-Date: Mon, 05 Jul 2021 18:30:36 +0000
-Message-ID: <129356.patch.59979f874603@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] searx: patch to fix a crash
+Date: Mon, 05 Jul 2021 18:30:37 +0000
+Message-ID: <129356.patch.459ad479686a@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/59979f87460379fb2156e462a941b97ddf62ee3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/459ad479686afba9449033c05f8164ffe0d382f8
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-31800.
-https://github.com/SecureAuthCorp/impacket/releases/tag/impacket_0_9_23
+If the `default_doi_resolver` and `use_default_settings` are used
+together searx crashes.
 
-(cherry picked from commit 31c39c11ca197f2e64ca90dcb329ff052d9bde68)
+(cherry picked from commit 2a90b3329b18fadf35bf79966cd2330d83547b7e)
 ---
- pkgs/development/python-modules/impacket/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/web-apps/searx/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/impacket/default.nix b/pkgs/development/python-modules/impacket/default.nix
-index 15d148f168f1..43fdfb6a9cee 100644
---- a/pkgs/development/python-modules/impacket/default.nix
-+++ b/pkgs/development/python-modules/impacket/default.nix
-@@ -1,15 +1,15 @@
--{ lib, buildPythonPackage, fetchPypi, flask, ldapdomaindump, pycryptodomex, pyasn1, pyopenssl }:
-+{ lib, buildPythonPackage, fetchPypi, flask, ldapdomaindump, pycryptodomex, pyasn1, pyopenssl, chardet }:
+diff --git a/pkgs/servers/web-apps/searx/default.nix b/pkgs/servers/web-apps/searx/default.nix
+index 43fb374fe117..3ba6f3270425 100644
+--- a/pkgs/servers/web-apps/searx/default.nix
++++ b/pkgs/servers/web-apps/searx/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, nixosTests, python3, python3Packages, fetchFromGitHub }:
++{ lib, nixosTests, python3, python3Packages, fetchFromGitHub, fetchpatch }:
  
- buildPythonPackage rec {
-   pname = "impacket";
--  version = "0.9.22";
-+  version = "0.9.23";
+ with python3Packages;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4bf7e7b595356585599b4b2773b8a463d7b9765c97012dcd5a44eb6d547f6a1d";
-+    sha256 = "113isxb9rd2n761nnh3skg3vqa0v5dalz9kbavyczqyv1jjyh6qw";
+@@ -14,6 +14,14 @@ toPythonModule (buildPythonApplication rec {
+     sha256 = "0ghkx8g8jnh8yd46p4mlbjn2zm12nx27v7qflr4c8xhlgi0px0mh";
    };
  
--  propagatedBuildInputs = [ flask ldapdomaindump pycryptodomex pyasn1 pyopenssl ];
-+  propagatedBuildInputs = [ flask ldapdomaindump pycryptodomex pyasn1 pyopenssl chardet ];
- 
-   # fail with:
-   # RecursionError: maximum recursion depth exceeded
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Network protocols Constructors and Dissectors";
--    homepage = "https://github.com/CoreSecurity/impacket";
-+    homepage = "https://github.com/SecureAuthCorp/impacket";
-     # Modified Apache Software License, Version 1.1
-     license = licenses.free;
-     maintainers = with maintainers; [ SuperSandro2000 ];
++  patches = [
++    # Fix a crash, remove with the next update
++    (fetchpatch {
++      url = "https://github.com/searx/searx/commit/9c10b150963babb7f0b52081693a42b2e61eede9.patch";
++      sha256 = "0svp8799628wja2hq59da6rxqi99am8p6hb8y27ciwzsjz0wwba7";
++    })
++  ];
++
+   postPatch = ''
+     sed -i 's/==.*$//' requirements.txt
+   '';
