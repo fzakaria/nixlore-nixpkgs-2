@@ -1,57 +1,57 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] python3Packages.altgraph: init at 0.17
-Date: Mon, 05 Jul 2021 17:06:17 +0000
-Message-ID: <129344.patch.8df0bd7fd23e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] python3Packages.pyinstaller-hooks-contrib: init at 2021.2
+Date: Mon, 05 Jul 2021 17:06:18 +0000
+Message-ID: <129344.patch.55e9455e167a@nixpkgs.nixlore.dev>
 In-Reply-To: <129344@nixpkgs.nixlore.dev>
 References: <129344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129344/commits/8df0bd7fd23eecad74daeea02eeed3477e8806e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129344/commits/55e9455e167a3be8e905de12e136de47164ef5f3
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/altgraph/default.nix        | 18 ++++++++++++++++++
+ .../pyinstaller-hooks-contrib/default.nix      | 18 ++++++++++++++++++
  pkgs/top-level/python-packages.nix             |  2 ++
  2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/altgraph/default.nix
+ create mode 100644 pkgs/development/python-modules/pyinstaller-hooks-contrib/default.nix
 
-diff --git a/pkgs/development/python-modules/altgraph/default.nix b/pkgs/development/python-modules/altgraph/default.nix
+diff --git a/pkgs/development/python-modules/pyinstaller-hooks-contrib/default.nix b/pkgs/development/python-modules/pyinstaller-hooks-contrib/default.nix
 new file mode 100644
-index 000000000000..eb290a1ff445
+index 000000000000..8bdd2fb80cea
 --- /dev/null
-+++ b/pkgs/development/python-modules/altgraph/default.nix
++++ b/pkgs/development/python-modules/pyinstaller-hooks-contrib/default.nix
 @@ -0,0 +1,18 @@
 +{ lib, fetchPypi, python3Packages }:
 +
 +python3Packages.buildPythonPackage rec {
-+  pname = "altgraph";
-+  version = "0.17";
++  pname = "pyinstaller-hooks-contrib";
++  version = "2021.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-HwWkcSJUL5cCjK94d1oJX75qJpm1CJ3oR361gxZ9aao=";
++    sha256 = "sha256-f10GibMNowkhSfxTaoNalARayMnw5t+yOsFxiQ9eqPI=";
 +  };
 +
 +  meta = with lib; {
-+    description = "Python graph (network) package";
-+    homepage = "https://altgraph.readthedocs.io";
-+    license = licenses.mit;
++    description = "Community maintained hooks for PyInstaller";
++    homepage = "https://github.com/pyinstaller/pyinstaller-hooks-contrib";
++    license = with licenses; [ asl20 gpl2Plus ];
 +    maintainers = with maintainers; [ kranzes ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96f5f65a93da..96d7dd28e8e5 100644
+index 96d7dd28e8e5..f4b50c1b4d51 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -403,6 +403,8 @@ in {
+@@ -5335,6 +5335,8 @@ in {
  
-   altair = callPackage ../development/python-modules/altair { };
+   pyisy = callPackage ../development/python-modules/pyisy { };
  
-+  altgraph = callPackage ../development/python-modules/altgraph { };
++  pyinstaller-hooks-contrib = callPackage ../development/python-modules/pyinstaller-hooks-contrib { };
 +
-   amazon_kclpy = callPackage ../development/python-modules/amazon_kclpy { };
+   pykrakenapi = callPackage ../development/python-modules/pykrakenapi { };
  
-   ambee = callPackage ../development/python-modules/ambee { };
+   pynndescent = callPackage ../development/python-modules/pynndescent { };
