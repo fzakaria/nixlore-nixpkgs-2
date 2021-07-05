@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sacn: 1.6.4 -> 1.7.0
-Date: Mon, 05 Jul 2021 18:53:21 +0000
-Message-ID: <129354.merged.1625511201@nixpkgs.nixlore.dev>
-In-Reply-To: <129354@nixpkgs.nixlore.dev>
-References: <129354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.md-toc: 7.2.0 -> 8.0.0
+Date: Mon, 05 Jul 2021 18:53:35 +0000
+Message-ID: <129348.c874281177@nixpkgs.nixlore.dev>
+In-Reply-To: <129348@nixpkgs.nixlore.dev>
+References: <129348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129348#issuecomment-874281177
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fc0327557ab44996e85620d3d00b3f487c174cc.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 129348` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- python38Packages.md-toc
+- python38Packages.mypy-boto3-builder
+- python39Packages.md-toc
+- python39Packages.mypy-boto3-builder
