@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlfmt: init at 1.0.0
-Date: Mon, 05 Jul 2021 21:43:01 +0000
-Message-ID: <129250.rc664134850@nixpkgs.nixlore.dev>
-In-Reply-To: <129250.patch.ed8502370fc2@nixpkgs.nixlore.dev>
-References: <129250@nixpkgs.nixlore.dev> <129250.patch.ed8502370fc2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmt_8: init at 8.0.1
+Date: Mon, 05 Jul 2021 21:43:34 +0000
+Message-ID: <129378.c874341591@nixpkgs.nixlore.dev>
+In-Reply-To: <129378@nixpkgs.nixlore.dev>
+References: <129378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129250#discussion_r664134850
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129378#issuecomment-874341591
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/erlfmt/default.nix b/pkgs/development/beam-modules/erlfmt/default.nix
-> @@ -0,0 +1,20 @@
-> +{ fetchFromGitHub, rebar3Relx, lib }:
-> +
-> +rebar3Relx rec {
-> +  name = "erlfmt";
+Result of `nixpkgs-review pr 129378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  pname = "erlfmt";
-```
+  1 package built:
+
+- fmt8
