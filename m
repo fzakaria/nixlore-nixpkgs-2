@@ -1,17 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pipewire 0.3.31
-Date: Mon, 05 Jul 2021 02:18:40 +0000
-Message-ID: <128540.r698749224@nixpkgs.nixlore.dev>
-In-Reply-To: <128540@nixpkgs.nixlore.dev>
-References: <128540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport: Bump GolLand and Datagrip
+Date: Mon, 05 Jul 2021 04:48:23 +0000
+Message-ID: <128191.c873782383@nixpkgs.nixlore.dev>
+In-Reply-To: <128191@nixpkgs.nixlore.dev>
+References: <128191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128540#pullrequestreview-698749224
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128191#issuecomment-873782383
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+@jonringer all good now?
