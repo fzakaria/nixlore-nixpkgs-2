@@ -1,17 +1,16 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shortwave: 1.1.1 -> 2.0.1
-Date: Sun, 04 Jul 2021 14:24:14 +0000
-Message-ID: <127792.r698680348@nixpkgs.nixlore.dev>
-In-Reply-To: <127792@nixpkgs.nixlore.dev>
-References: <127792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
+Date: Mon, 05 Jul 2021 01:11:53 +0000
+Message-ID: <127736.c873711252@nixpkgs.nixlore.dev>
+In-Reply-To: <127736@nixpkgs.nixlore.dev>
+References: <127736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127792#pullrequestreview-698680348
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#issuecomment-873711252
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lasandell <lasandell@users.noreply.github.com>
+It seems the eval has not started yet. I'm going to change the branch to master to see if this will trigger a faster eval.
+I don't intend to merge on master, I will just change it back once the eval is done.
