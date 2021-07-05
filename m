@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python3Packages.azure-mgmt-appconfiguration: 1.0.1 -> 2.0.0
-Date: Mon, 05 Jul 2021 22:39:52 +0000
-Message-ID: <129382.patch.1fa9b53797f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python3Packages.azure-mgmt-containerservice: 15.1.0 -> 16.0.0
+Date: Mon, 05 Jul 2021 22:39:53 +0000
+Message-ID: <129382.patch.57a258834424@nixpkgs.nixlore.dev>
 In-Reply-To: <129382@nixpkgs.nixlore.dev>
 References: <129382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129382/commits/1fa9b53797f476720ad7d2b966fb19dfc41f316e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129382/commits/57a258834424cbab0f7d3ebdc017c426dda1a275
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-appconfiguration/default.nix    | 4 ++--
+ .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix b/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
-index 9fea2cf87d06..45147a94b2ab 100644
---- a/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
-@@ -6,13 +6,13 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
+index 76d5c11cb6fd..e903e553b44a 100644
+--- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
--  version = "1.0.1";
-+  version = "2.0.0";
-   pname = "azure-mgmt-appconfiguration";
-   disabled = isPy27;
+   pname = "azure-mgmt-containerservice";
+-  version = "15.1.0";
++  version = "16.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b58bbe82a7429ba589292024896b58d96fe9fa732c578569cac349928dc2ca5f";
-+    sha256 = "97e990ec6a5a3acafc7fc1add8ff1a160ebb2052792931352fd7cf1d90f1f956";
      extension = "zip";
+-    sha256 = "51c64e01e614c9b88723b86b36b48f8417171610a098bf4690e39e71cefc32d9";
++    sha256 = "d6aa95951d32fe2cb390b3d8ae4f6459746de51bbaad94b5d1842dd35c4d0c11";
    };
  
+   propagatedBuildInputs = [
