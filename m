@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 20.11.7.1 -> 20.11.8.1
-Date: Mon, 05 Jul 2021 10:59:05 +0000
-Message-ID: <129307.c874019232@nixpkgs.nixlore.dev>
-In-Reply-To: <129307@nixpkgs.nixlore.dev>
-References: <129307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/looking-glass: init module
+Date: Mon, 05 Jul 2021 10:59:37 +0000
+Message-ID: <129282.c874019477@nixpkgs.nixlore.dev>
+In-Reply-To: <129282@nixpkgs.nixlore.dev>
+References: <129282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129307#issuecomment-874019232
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129282#issuecomment-874019477
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pyslurm` has been broken for a while now (already in nixos-20.09).
+This is a module for a regular desktop user, not a system user, so maybe this module belongs in `home-manager` instead... 🤔
