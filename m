@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 20.11.7.1 -> 20.11.8.1
-Date: Mon, 05 Jul 2021 11:00:02 +0000
-Message-ID: <129307.merged.1625482802@nixpkgs.nixlore.dev>
-In-Reply-To: <129307@nixpkgs.nixlore.dev>
-References: <129307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: add upgradeFrom option to upgrade from an old postgresql version
+Date: Mon, 05 Jul 2021 11:01:27 +0000
+Message-ID: <129285.c874020509@nixpkgs.nixlore.dev>
+In-Reply-To: <129285@nixpkgs.nixlore.dev>
+References: <129285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129307
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129285#issuecomment-874020509
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7f6d6d3441742e699f52ca61a15d1d92de8128a.
+This might make upgrading a bit too easy... You should never upgrade without taking backups and there is no mention of backups here.
