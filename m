@@ -1,17 +1,29 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [Backport release-21.05] Kernels 2021-06-28
-Date: Mon, 05 Jul 2021 19:48:53 +0000
-Message-ID: <129349.c874301181@nixpkgs.nixlore.dev>
-In-Reply-To: <129349@nixpkgs.nixlore.dev>
-References: <129349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/looking-glass: init module
+Date: Mon, 05 Jul 2021 20:08:19 +0000
+Message-ID: <129282.rc664111758@nixpkgs.nixlore.dev>
+In-Reply-To: <129282@nixpkgs.nixlore.dev>
+References: <129282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129349#issuecomment-874301181
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129282#discussion_r664111758
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested 5.10.47-hardened1 in two x86_64 vmware guests and it seemed to work fine.
+> diff --git a/nixos/modules/programs/looking-glass.nix b/nixos/modules/programs/looking-glass.nix
+> @@ -0,0 +1,401 @@
+> [...]
+> +      permissions = mkOption {
+> +        type = types.str;
+> +        description = "Permission bits for shared memory file";
+> +        default = "0660";
+> +      };
+> +    };
+> +
+> +    config = {
 
-I was motivated to test this because 5.10.45 seemed to be _not_ fine (something caused the CPU to halt within a day).
+This should be using a freeform module with `pkgs.formats.ini`.
+
+See <https://nixos.org/manual/nixos/stable/index.html#sec-freeform-modules>, <https://nixos.org/manual/nixos/stable/index.html#sec-settings-nix-representable>
