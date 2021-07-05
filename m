@@ -1,36 +1,38 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] pkgsMusl.haskell.compiler.ghc901: Fix evaluation with musl
-Date: Mon, 05 Jul 2021 01:35:01 +0000
-Message-ID: <129289.patch.8d11c1380a8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] argp-standalone: Add `-fPIC`.
+Date: Mon, 05 Jul 2021 01:35:02 +0000
+Message-ID: <129289.patch.a666b155725d@nixpkgs.nixlore.dev>
 In-Reply-To: <129289@nixpkgs.nixlore.dev>
 References: <129289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289/commits/8d11c1380a8b750bc15641f61590ebc313d754df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289/commits/a666b155725da3033fbfae99834bec0b6752911c
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`glibcLocales` only exists when glibc is used.
+Fixes `pkgsMusl.elfutils` failing with `recompile with -fPIC`.
 
-Similar to commit:
-
-    8727284a - haskell: only use glibcLocales when using glibc
+This was discovered trying to build `pkgsMusl.haskell.compiler.ghcHEAD`.
 ---
- pkgs/development/compilers/ghc/9.0.1.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/argp-standalone/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
-index f5a6b5f32fa8..d7db4d66f745 100644
---- a/pkgs/development/compilers/ghc/9.0.1.nix
-+++ b/pkgs/development/compilers/ghc/9.0.1.nix
-@@ -143,7 +143,7 @@ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/libraries/argp-standalone/default.nix b/pkgs/development/libraries/argp-standalone/default.nix
+index 33b253718a7f..bb987d069a77 100644
+--- a/pkgs/development/libraries/argp-standalone/default.nix
++++ b/pkgs/development/libraries/argp-standalone/default.nix
+@@ -33,7 +33,11 @@ stdenv.mkDerivation {
  
-     echo -n "${buildMK}" > mk/build.mk
-     sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
--  '' + lib.optionalString (stdenv.isLinux) ''
-+  '' + lib.optionalString (stdenv.isLinux && hostPlatform.libc == "glibc") ''
-     export LOCALE_ARCHIVE="${glibcLocales}/lib/locale/locale-archive"
-   '' + lib.optionalString (!stdenv.isDarwin) ''
-     export NIX_LDFLAGS+=" -rpath $out/lib/ghc-${version}"
+   patchFlags = lib.optional stdenv.hostPlatform.isDarwin "-p0";
+ 
+-  preConfigure = lib.optionalString stdenv.hostPlatform.isLinux "export CFLAGS='-fgnu89-inline'";
++  # For currently unknown reason, `-fPIC` has to be passed explicitly, otherwise
++  # downstream software like `elfutils` will get `recompile errors like:
++  #     libargp.a(argp-help.o): relocation R_X86_64_PC32 against symbol `program_invocation_short_name' can not be used when making a shared object; recompile with -fPIC
++  # It seems that nixpkgs's on-by-default `-fPIC` is not in effect here.
++  preConfigure = lib.optionalString stdenv.hostPlatform.isLinux "export CFLAGS='-fgnu89-inline -fPIC'";
+ 
+   postInstall = ''
+     mkdir -p $out/lib $out/include
