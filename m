@@ -1,30 +1,62 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] osl: 1.10.9 -> 1.11.14.2
-Date: Mon, 05 Jul 2021 18:31:54 +0000
-Message-ID: <129248.rc664083944@nixpkgs.nixlore.dev>
-In-Reply-To: <129248.patch.a2c2da2ff00d@nixpkgs.nixlore.dev>
-References: <129248@nixpkgs.nixlore.dev> <129248.patch.a2c2da2ff00d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeself: try to finally solve issues with tests
+Date: Mon, 05 Jul 2021 18:32:28 +0000
+Message-ID: <129338.c874274781@nixpkgs.nixlore.dev>
+In-Reply-To: <129338@nixpkgs.nixlore.dev>
+References: <129338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129248#discussion_r664083944
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129338#issuecomment-874274781
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/appleseed/default.nix b/pkgs/tools/graphics/appleseed/default.nix
-> @@ -1,52 +1,47 @@
-> [...]
-> -      "-DUSE_SSE=ON"
-> -      "-DUSE_SSE42=ON"
-> -  ];
-> +    "-DINSTALL_TESTS=OFF"
-> +    "-DWITH_BENCH=OFF" # installation fails
-> +    "-DUSE_STATIC_BOOST=OFF"
-> +  ] ++ lib.optionals stdenv.hostPlatform.isx86_64 ([ "-DUSE_SSE=ON" ] ++
-> +      lib.optional stdenv.hostPlatform.sse4_2Support "-DUSE_SSE42=ON");
+Result of `nixpkgs-review pr 129338` at faaa3bc1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  ] ++ lib.optionals stdenv.hostPlatform.isx86_64 [ "-DUSE_SSE=ON" ]
-  ++ lib.optional stdenv.hostPlatform.sse4_2Support "-DUSE_SSE42=ON";
+  2 packages built successfully:
+
+- makeself
+- veracrypt
+
+  4 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/misc/makeself/default.nix:37:5:
+```
+   |
+37 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/makeself/default.nix:22:3:
+```
+   |
+22 |   installPhase = ''
+   |   ^
+```
+- warning: fixup-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/fixup-phase.md>
+
+`fixupPhase` should not be overridden, use `postFixup` instead.
+
+Near pkgs/applications/misc/makeself/default.nix:30:3:
+```
+   |
+30 |   fixupPhase = ''
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/misc/makeself/default.nix:15:15:
+```
+   |
+15 |   patches = [ ./tests-use-better-shell.patch ];
+   |               ^
 ```
