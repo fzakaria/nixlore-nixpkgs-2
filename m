@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gallery-dl: 1.18.0 -> 1.18.1
-Date: Mon, 05 Jul 2021 18:28:24 +0000
-Message-ID: <129353.patch.fd5e08411389@nixpkgs.nixlore.dev>
-In-Reply-To: <129353@nixpkgs.nixlore.dev>
-References: <129353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sacn: 1.6.4 -> 1.7.0
+Date: Mon, 05 Jul 2021 18:28:42 +0000
+Message-ID: <129354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129353/commits/fd5e084113897f56a6d8c7d3988ce832040d754a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129354
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index 5cfca0b4a2bb..b617e7b2ea19 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonApplication rec {
-   pname = "gallery_dl";
--  version = "1.18.0";
-+  version = "1.18.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a0658cd2b629ec5b24b9a893056ce7224088ee5eb760f30642131a8df0279131";
-+    sha256 = "1e231ed7122a753430d92f8c6240a99defa2b307d57f1a4cc3e48910269331a9";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+###### Motivation for this change
+
+https://github.com/Hundemeier/sacn/releases/tag/v1.7.0
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129354
+base-commit: 2903a2639fbd49f4bc8795427e35d18f68b2d88b
