@@ -1,52 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libuv: add patch for CVE-2021-22918
-Date: Mon, 05 Jul 2021 19:18:45 +0000
-Message-ID: <129360.patch.742b8f71f7e1@nixpkgs.nixlore.dev>
-In-Reply-To: <129360@nixpkgs.nixlore.dev>
-References: <129360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Fix GHC not building with musl
+Date: Mon, 05 Jul 2021 19:22:57 +0000
+Message-ID: <129289.rc664099268@nixpkgs.nixlore.dev>
+In-Reply-To: <129289.rc663956747@nixpkgs.nixlore.dev>
+References: <129289@nixpkgs.nixlore.dev> <129289.rc663956747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129360/commits/742b8f71f7e101bf3ecd48f28af9eda67591339e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r664099268
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> libuv was vulnerable to out-of-bounds reads in the uv__idna_toascii()
-> function which is used to convert strings to ASCII. This is called by
-> the DNS resolution function and can lead to information disclosures or
-> crashes.
+> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+> @@ -96,6 +96,16 @@ let
+>          writers = testPlatforms.writers;
+>        };
+>  
+> +      # TODO: Currently gets me
 
-https://github.com/libuv/libuv/commit/b7466e31e4bee160d82a68fca11b1f61d46debae
+> @sternenseemann Is the `or false` necessary? Isn't `isMusl` an always-present bool?
 
-Fixes: CVE-2021-22918
----
- pkgs/development/libraries/libuv/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 6b1a0120e49e..b630fca16701 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices }:
-+{ stdenv, lib, fetchFromGitHub, fetchpatch, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices }:
- 
- stdenv.mkDerivation rec {
-   version = "1.41.0";
-@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-i6AYD1Ony0L2+3yWK6bxOfwoZEvd9qCg33QSqA7bRXI=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # Fixes out-of-bounds read in uv__idna_toascii() function
-+      name = "CVE-2021-22918.patch";
-+      url = "https://github.com/libuv/libuv/commit/b7466e31e4bee160d82a68fca11b1f61d46debae.patch";
-+      sha256 = "0fbjy0jh7r9nrd27ag1k6am6d8p5ih7p0ywvjn53nq4cyqdqxhi7";
-+    })
-+  ];
-+
-   postPatch = let
-     toDisable = [
-       "getnameinfo_basic" "udp_send_hang_loop" # probably network-dependent
+I'm not sure, if it is according to your testing, it is probably always present :)
