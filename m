@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: 2.50.5 -> 2.50.6
-Date: Sat, 03 Jul 2021 13:30:11 +0000
-Message-ID: <125149.closed.1625319011@nixpkgs.nixlore.dev>
-In-Reply-To: <125149@nixpkgs.nixlore.dev>
-References: <125149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s: token file
+Date: Mon, 05 Jul 2021 15:54:18 +0000
+Message-ID: <125205.r699300516@nixpkgs.nixlore.dev>
+In-Reply-To: <125205@nixpkgs.nixlore.dev>
+References: <125205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125149
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125205#pullrequestreview-699300516
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM!
+
+Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
