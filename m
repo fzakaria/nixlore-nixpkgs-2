@@ -1,34 +1,47 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbeaver: 21.1.1 -> 21.1.2
-Date: Mon, 05 Jul 2021 06:34:36 +0000
-Message-ID: <129298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbeaver: 21.1.1 -> 21.1.2
+Date: Mon, 05 Jul 2021 06:34:37 +0000
+Message-ID: <129298.patch.e9fde618a53e@nixpkgs.nixlore.dev>
+In-Reply-To: <129298@nixpkgs.nixlore.dev>
+References: <129298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129298/commits/e9fde618a53e84068ca8c10cf1430ae9b55d01f9
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest release https://github.com/dbeaver/dbeaver/releases/tag/21.1.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129298
-base-commit: 860f9f218b1cbdd719225441cd368027a3c340d6
+ pkgs/applications/misc/dbeaver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index b48640c1d2ae..a15157a9370b 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dbeaver";
+-  version = "21.1.1"; # When updating also update fetchedMavenDeps.sha256
++  version = "21.1.2"; # When updating also update fetchedMavenDeps.sha256
+ 
+   src = fetchFromGitHub {
+     owner = "dbeaver";
+     repo = "dbeaver";
+     rev = version;
+-    sha256 = "sha256-enUwX+BxgPy4c1Vwo1+vN3lFYz4LgofgKvZOYuz/050=";
++    sha256 = "sha256-3q5LTllyqw7s8unJHTuasBCM4iaJ9lLpwgbXwBGUtIw=";
+   };
+ 
+   fetchedMavenDeps = stdenv.mkDerivation {
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+     dontFixup = true;
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "sha256-vNC+LmGEepZCepPodY3c783moReppqNw32d7AUuvBZc=";
++    outputHash = "sha256-QPDnIXP3yB1Dn0LBbBBLvRDbCyguWvG9Zzb1Vjh72UA=";
+   };
+ 
+   nativeBuildInputs = [
