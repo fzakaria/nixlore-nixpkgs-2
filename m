@@ -1,35 +1,57 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] python3Packages.{altgraph,pyinstaller-hooks-contrib,macholib,PyInstaller,keyboard}: init at {0.17,2021.2,1.14,4.3,0.13.5}
-Date: Mon, 05 Jul 2021 17:06:16 +0000
-Message-ID: <129344@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] python3Packages.altgraph: init at 0.17
+Date: Mon, 05 Jul 2021 17:06:17 +0000
+Message-ID: <129344.patch.8df0bd7fd23e@nixpkgs.nixlore.dev>
+In-Reply-To: <129344@nixpkgs.nixlore.dev>
+References: <129344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129344/commits/8df0bd7fd23eecad74daeea02eeed3477e8806e3
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Packaged new Python packages which i will need in order to package a certain program that i plan on packaging.
-Also added myself as a maintainer since its needed in order to add packages to nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129344
-base-commit: 2f62c2f53dffdd46fd3469473d95a21aa27c5b70
+ .../python-modules/altgraph/default.nix        | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/altgraph/default.nix
+
+diff --git a/pkgs/development/python-modules/altgraph/default.nix b/pkgs/development/python-modules/altgraph/default.nix
+new file mode 100644
+index 000000000000..eb290a1ff445
+--- /dev/null
++++ b/pkgs/development/python-modules/altgraph/default.nix
+@@ -0,0 +1,18 @@
++{ lib, fetchPypi, python3Packages }:
++
++python3Packages.buildPythonPackage rec {
++  pname = "altgraph";
++  version = "0.17";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-HwWkcSJUL5cCjK94d1oJX75qJpm1CJ3oR361gxZ9aao=";
++  };
++
++  meta = with lib; {
++    description = "Python graph (network) package";
++    homepage = "https://altgraph.readthedocs.io";
++    license = licenses.mit;
++    maintainers = with maintainers; [ kranzes ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 96f5f65a93da..96d7dd28e8e5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -403,6 +403,8 @@ in {
+ 
+   altair = callPackage ../development/python-modules/altair { };
+ 
++  altgraph = callPackage ../development/python-modules/altgraph { };
++
+   amazon_kclpy = callPackage ../development/python-modules/amazon_kclpy { };
+ 
+   ambee = callPackage ../development/python-modules/ambee { };
