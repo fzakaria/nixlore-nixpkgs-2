@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.pkgs.citus: init at 10.0.3
-Date: Mon, 05 Jul 2021 17:11:19 +0000
-Message-ID: <129284.rc664057827@nixpkgs.nixlore.dev>
-In-Reply-To: <129284.patch.54886e121a01@nixpkgs.nixlore.dev>
-References: <129284@nixpkgs.nixlore.dev> <129284.patch.54886e121a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo-generate: 0.5.3 -> 0.11.0
+Date: Mon, 05 Jul 2021 17:11:52 +0000
+Message-ID: <129345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129284#discussion_r664057827
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129345
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    zstd.dev
-> +  ];
-> +
-> +  # dirty hack to give us a clean install tree
-> +  installPhase = ''
-> +    make install DESTDIR=/tmp/citus
-> +    mkdir -p $out
-> +    mv /tmp/citus/nix/store/*/* $out
+###### Things done
 
-This looks really hacky. Also this probably breaks when building two times the package in parallel. It must at least use $TMP or mktemp -d.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129345
+base-commit: 6dc2edb831d1abd552cf6407509aae71bb060626
