@@ -1,26 +1,34 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Fix GHC not building with musl
-Date: Mon, 05 Jul 2021 14:42:36 +0000
-Message-ID: <129289.rc663982407@nixpkgs.nixlore.dev>
-In-Reply-To: <129289.rc663956747@nixpkgs.nixlore.dev>
-References: <129289@nixpkgs.nixlore.dev> <129289.rc663956747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zcash: 4.4.0 -> 4.4.1
+Date: Mon, 05 Jul 2021 14:55:21 +0000
+Message-ID: <129329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r663982407
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129329
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-> @@ -96,6 +96,16 @@ let
->          writers = testPlatforms.writers;
->        };
->  
-> +      # TODO: Currently gets me
+###### Motivation for this change
+Upgrade zcash to 4.4.1.
 
-> ```diff
-> stdenv.hostPlatform.isMusl or false
-> ```
+###### Things done
 
-@sternenseemann Is the `or false` necessary? Isn't `isMusl` an always-present bool?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129329
+base-commit: bf498746d3e378248cb25cb2610432e24daa06ce
