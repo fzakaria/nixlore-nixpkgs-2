@@ -1,39 +1,39 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] imagemagick: 7.1.0-0 -> 7.1.0-1
-Date: Mon, 05 Jul 2021 18:31:21 +0000
-Message-ID: <129356.patch.b867767ba1a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] imagemagick6: 6.9.12-15 -> 6.9.12-16
+Date: Mon, 05 Jul 2021 18:31:22 +0000
+Message-ID: <129356.patch.d62fcd1c2022@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/b867767ba1a80ad79b0210d269b46dbd1a17677b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/d62fcd1c2022a7c1121cd3209e5ad2b38dbf4c31
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1688ff519bb0cca4b63fa9da7fd173a945ffb918)
+(cherry picked from commit 4b1e53a46dd1315aee3639cad59c6fc66ea2597b)
 ---
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
+ pkgs/applications/graphics/ImageMagick/6.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index e36d38192b26..53e8db4e0e0e 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
+index e89aded1ce4c..3b16cb4291e7 100644
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
++++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
+@@ -16,13 +16,13 @@ in
  
  stdenv.mkDerivation rec {
    pname = "imagemagick";
--  version = "7.1.0-0";
-+  version = "7.1.0-1";
+-  version = "6.9.12-15";
++  version = "6.9.12-16";
  
    src = fetchFromGitHub {
      owner = "ImageMagick";
-     repo = "ImageMagick";
+     repo = "ImageMagick6";
      rev = version;
--    sha256 = "sha256-TmyJMzj5tHMrVm6xRguZmXIg7c6mHmqusMMdJAHNqNg=";
-+    sha256 = "sha256-hDysFOkq+UKP0wYcYfUCq/oIscwK5s7qIT4vtiPM1PE=";
+-    sha256 = "sha256-bel4p45eQfQPIp5/sawhTYTfyuYRQ5nFuGh4qqt1zDs=";
++    sha256 = "sha256-kg8vt88G6huRbJlVYztKxHiFPhGz/QHuNKtbhmai790=";
    };
  
    outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
