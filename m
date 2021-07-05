@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dprint: init at 0.15.0
-Date: Mon, 05 Jul 2021 22:32:35 +0000
-Message-ID: <128784.merged.1625524355@nixpkgs.nixlore.dev>
-In-Reply-To: <128784@nixpkgs.nixlore.dev>
-References: <128784@nixpkgs.nixlore.dev>
+Subject: Re: All audio output devices gone after recent update
+Date: Mon, 05 Jul 2021 23:35:40 +0000
+Message-ID: <128893.c874369108@nixpkgs.nixlore.dev>
+In-Reply-To: <128893@nixpkgs.nixlore.dev>
+References: <128893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128784
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128893#issuecomment-874369108
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 539fae1fc17bc0297d35314296eed4b42f9966f1.
+I'm also encountering this issue when bumping to latest master (unstable)... Just gave @aszlig's snippet a try and I can confirm it does the trick for me!  Thanks this'll get things by until staging is merged, appreciate it!
