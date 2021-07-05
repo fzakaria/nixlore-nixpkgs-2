@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] icecat-bin: init at 60.7.0
-Date: Mon, 05 Jul 2021 22:24:51 +0000
-Message-ID: <128961.rc664143426@nixpkgs.nixlore.dev>
-In-Reply-To: <128961.patch.d569ee3a08f7@nixpkgs.nixlore.dev>
-References: <128961@nixpkgs.nixlore.dev> <128961.patch.d569ee3a08f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dprint: init at 0.15.0
+Date: Mon, 05 Jul 2021 22:32:35 +0000
+Message-ID: <128784.merged.1625524355@nixpkgs.nixlore.dev>
+In-Reply-To: <128784@nixpkgs.nixlore.dev>
+References: <128784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128961#discussion_r664143426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128784
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/icecat-bin/default.nix b/pkgs/applications/networking/browsers/icecat-bin/default.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +    xorg.libXt
-> +    stdenv.cc.cc.lib
-> +  ];
-> +
-> +  unpackPhase = ''
-> +    mkdir -p $TMP/ $out/{opt,bin}
-> +    tar -xvf $src -C $TMP/
-> +  '';
-
-How about we use fetchzip?
+Merged into master as 539fae1fc17bc0297d35314296eed4b42f9966f1.
