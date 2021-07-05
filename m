@@ -1,15 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_ck: init at 5.12.0
-Date: Mon, 05 Jul 2021 23:52:38 +0000
-Message-ID: <128897.c874372161@nixpkgs.nixlore.dev>
-In-Reply-To: <128897@nixpkgs.nixlore.dev>
-References: <128897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.identify: 1.6.1 -> 2.2.10
+Date: Mon, 05 Jul 2021 23:56:37 +0000
+Message-ID: <128938.rc664159488@nixpkgs.nixlore.dev>
+In-Reply-To: <128938.patch.270c54df09e7@nixpkgs.nixlore.dev>
+References: <128938@nixpkgs.nixlore.dev> <128938.patch.270c54df09e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128897#issuecomment-874372161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128938#discussion_r664159488
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is not great that so much fails to build with it.
+> diff --git a/pkgs/development/python-modules/editdistance-s/default.nix b/pkgs/development/python-modules/editdistance-s/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "editdistance-s";
+> +  version = "1.0.0";
+> +
+> +
+> +  src = fetchFromGitHub {
+
+```suggestion
+  version = "1.0.0";
+
+  src = fetchFromGitHub {
+```
