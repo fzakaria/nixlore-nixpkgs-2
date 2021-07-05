@@ -1,44 +1,76 @@
 From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/jitsi-meet: Update jitsi prosody configs
-Date: Mon, 05 Jul 2021 18:31:37 +0000
-Message-ID: <129357.patch.5e99277b1fd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] jitsi-meet-prosody: init at 1.0.5056
+Date: Mon, 05 Jul 2021 18:31:38 +0000
+Message-ID: <129357.patch.0bfa4b0b9b47@nixpkgs.nixlore.dev>
 In-Reply-To: <129357@nixpkgs.nixlore.dev>
 References: <129357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129357/commits/5e99277b1fd626a2d9b96d4aea8683a0852dfd82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129357/commits/0bfa4b0b9b47381556a4188092b8f7dd877e9837
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes made as per https://github.com/jitsi/jitsi-meet/commit/b6f7f8fba7ba81c5a0ab5477a1d103b7279bf38f
-
-(cherry picked from commit 34b9ba2e6161e68febe4312c96c089d707472d5e)
+(cherry picked from commit 5e49c97d29455e39ba820228dc7ff7b034ecc6fb)
 ---
- nixos/modules/services/web-apps/jitsi-meet.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/misc/jitsi-meet-prosody/default.nix | 36 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/misc/jitsi-meet-prosody/default.nix
 
-diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
-index 2df762882fae..a98dd1f91c6c 100644
---- a/nixos/modules/services/web-apps/jitsi-meet.nix
-+++ b/nixos/modules/services/web-apps/jitsi-meet.nix
-@@ -187,8 +187,8 @@ in
-       ];
-       extraModules = [ "pubsub" ];
-       extraConfig = mkAfter ''
--        Component "focus.${cfg.hostName}"
--          component_secret = os.getenv("JICOFO_COMPONENT_SECRET")
-+        Component "focus.${cfg.hostName}" "client_proxy"
-+          target_address = "focus@auth.${cfg.hostName}"
-       '';
-       virtualHosts.${cfg.hostName} = {
-         enabled = true;
-@@ -254,6 +254,7 @@ in
-       + optionalString cfg.prosody.enable ''
-         ${config.services.prosody.package}/bin/prosodyctl register focus auth.${cfg.hostName} "$(cat /var/lib/jitsi-meet/jicofo-user-secret)"
-         ${config.services.prosody.package}/bin/prosodyctl register jvb auth.${cfg.hostName} "$(cat ${videobridgeSecret})"
-+        ${config.services.prosody.package}/bin/prosodyctl mod_roster_command subscribe focus.${cfg.hostName} focus@auth.${cfg.hostName}
+diff --git a/pkgs/misc/jitsi-meet-prosody/default.nix b/pkgs/misc/jitsi-meet-prosody/default.nix
+new file mode 100644
+index 000000000000..0ab939af0f78
+--- /dev/null
++++ b/pkgs/misc/jitsi-meet-prosody/default.nix
+@@ -0,0 +1,36 @@
++{ lib, stdenv, fetchurl, dpkg, nixosTests }:
++
++stdenv.mkDerivation rec {
++  pname = "jitsi-meet-prosody";
++  version = "1.0.5056";
++  src = fetchurl {
++    url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
++    sha256 = "06qxa9h2ry92xrk2jklp76nv3sl8nvykdvsqmhn33lz6q6vmw2xr";
++  };
++
++  dontBuild = true;
++
++  unpackCmd = "${dpkg}/bin/dpkg-deb -x $src debcontents";
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share
++    mv usr/share/jitsi-meet/prosody-plugins $out/share/
++    runHook postInstall
++  '';
++
++  passthru.tests = {
++    single-node-smoke-test = nixosTests.jitsi-meet;
++  };
++
++  meta = with lib; {
++    description = "Prosody configuration for Jitsi Meet";
++    longDescription = ''
++        This package contains configuration for Prosody to be used with Jitsi Meet.
++    '';
++    homepage = "https://github.com/jitsi/jitsi-meet/";
++    license = licenses.asl20;
++    maintainers = teams.jitsi.members;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9343baee0933..8d8850aa5d2d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19099,6 +19099,8 @@ in
  
-         # generate self-signed certificates
-         if [ ! -f /var/lib/jitsi-meet.crt ]; then
+   jitsi-meet = callPackage ../servers/web-apps/jitsi-meet { };
+ 
++  jitsi-meet-prosody = callPackage ../misc/jitsi-meet-prosody { };
++
+   jitsi-videobridge = callPackage ../servers/jitsi-videobridge { };
+ 
+   kapowbang = callPackage ../servers/kapowbang { };
