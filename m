@@ -1,31 +1,40 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] haskell.compiler.ghc8102Binary: find `-executable` -> `-perm -0100`
-Date: Mon, 05 Jul 2021 01:35:09 +0000
-Message-ID: <129289.patch.c866b8a13b88@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] haskell.compiler.ghc865Binary: Disable "pie" hardening. See #129247
+Date: Mon, 05 Jul 2021 01:35:10 +0000
+Message-ID: <129289.patch.f154c3addec1@nixpkgs.nixlore.dev>
 In-Reply-To: <129289@nixpkgs.nixlore.dev>
 References: <129289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289/commits/c866b8a13b881fe2082fb05998173a0408b9177f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289/commits/f154c3addec162c89b8c256da17129c1a7a7d7fe
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+While this does not fix `ghc865Binary` with musl, it at least prevents
+that the other, newer errors are shadowed (see #129247).
 ---
- pkgs/development/compilers/ghc/8.10.2-binary.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/8.6.5-binary.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-index a2a7f7b9eace..d77a9601deed 100644
---- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-@@ -229,7 +229,7 @@ stdenv.mkDerivation rec {
-     '' +
-     # Rename needed libraries and binaries, fix interpreter
-     lib.optionalString stdenv.isLinux ''
--      find . -type f -perm -0100 -exec patchelf \
-+      find . -type f -executable -exec patchelf \
-           --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
-     '';
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+index 8a0994b8b6a5..42b60ec32312 100644
+--- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+@@ -152,6 +152,15 @@ stdenv.mkDerivation rec {
+     done
+   '';
  
++  # In nixpkgs, musl based builds currently enable `pie` hardening by default
++  # (see `defaultHardeningFlags` in `make-derivation.nix`).
++  # But GHC cannot currently produce outputs that are ready for `-pie` linking.
++  # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
++  # See:
++  # * https://github.com/NixOS/nixpkgs/issues/129247
++  # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
++  hardeningDisable = lib.optional stdenv.targetPlatform.isMusl "pie";
++
+   doInstallCheck = true;
+   installCheckPhase = ''
+     unset ${libEnvVar}
