@@ -2,18 +2,14 @@ From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [20.09] rocksdb: 6.10.2 -> 6.12.7
 Date: Mon, 05 Jul 2021 20:09:19 +0000
-Message-ID: <102401.c874309050@nixpkgs.nixlore.dev>
+Message-ID: <102401.closed.1625515759@nixpkgs.nixlore.dev>
 In-Reply-To: <102401@nixpkgs.nixlore.dev>
 References: <102401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102401#issuecomment-874309050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102401
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately NixOS 20.09 has reached its end-of-life status on 2021-07-01, one
-month after the release of NixOS 21.05.
-
-Since we do not accept any changes to its branches anymore, I'm closing this pull
-request.
+Closed without merging.
