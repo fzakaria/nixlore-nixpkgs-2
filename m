@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dugong: 3.7.5 -> 3.8.1
-Date: Mon, 05 Jul 2021 20:50:41 +0000
-Message-ID: <129036.merged.1625518241@nixpkgs.nixlore.dev>
-In-Reply-To: <129036@nixpkgs.nixlore.dev>
-References: <129036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: hardcode ppdc path to fix #44230 and add -n to gzip to improve reproducibility
+Date: Mon, 05 Jul 2021 21:10:06 +0000
+Message-ID: <128812.rc664127449@nixpkgs.nixlore.dev>
+In-Reply-To: <128812.patch.1422563f5468@nixpkgs.nixlore.dev>
+References: <128812@nixpkgs.nixlore.dev> <128812.patch.1422563f5468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129036
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128812#discussion_r664127449
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6160e334662cd86b21f4a1a894f31af45c723f32.
+> diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
+> @@ -102,6 +102,11 @@ python3Packages.buildPythonApplication {
+>    ];
+>  
+>    prePatch = ''
+
+```suggestion
+  postPatch = ''
+```
