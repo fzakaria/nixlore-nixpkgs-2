@@ -1,27 +1,26 @@
-From: "obfusk" <obfusk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apksigcopier: init at 1.0.0
-Date: Mon, 05 Jul 2021 17:51:32 +0000
-Message-ID: <128921.rc664071717@nixpkgs.nixlore.dev>
-In-Reply-To: <128921.rc663429873@nixpkgs.nixlore.dev>
-References: <128921@nixpkgs.nixlore.dev> <128921.rc663429873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Arcan environment
+Date: Mon, 05 Jul 2021 17:52:05 +0000
+Message-ID: <128970.rc664071887@nixpkgs.nixlore.dev>
+In-Reply-To: <128970.patch.f3b1c8cee30e@nixpkgs.nixlore.dev>
+References: <128970@nixpkgs.nixlore.dev> <128970.patch.f3b1c8cee30e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128921#discussion_r664071717
-X-GitHub-Login: obfusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128970#discussion_r664071887
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/apksigcopier/default.nix b/pkgs/development/tools/apksigcopier/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +, python3Packages
-> +, installShellFiles
-> +, bash
-> +, pandoc
-> +}:
+> diff --git a/pkgs/desktops/arcan/default.nix b/pkgs/desktops/arcan/default.nix
+> @@ -0,0 +1,42 @@
+> +{ callPackage, lib, pkgs }:
 > +
-> +# FIXME: how to "recommend" apksigner like the Debian package?
+> +rec {
+> +  # Dependencies
 > +
+> +  espeak = pkgs.espeak-ng;
+> +  ffmpeg = pkgs.ffmpeg-full;
+> +  harfbuzz = pkgs.harfbuzzFull;
 
-I *might* look into packaging `apksigner` separately, like Debian does. But not any time soon.
+I think we should inherit them and list them as inputs instead of using pkgs.
