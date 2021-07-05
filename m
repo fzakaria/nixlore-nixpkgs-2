@@ -1,17 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
-Date: Sat, 03 Jul 2021 11:10:55 +0000
-Message-ID: <111616.c873391197@nixpkgs.nixlore.dev>
-In-Reply-To: <111616@nixpkgs.nixlore.dev>
-References: <111616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [20.09] pythonPackages.databricks-connect: 7.1.0 -> 7.3.7
+Date: Mon, 05 Jul 2021 20:11:58 +0000
+Message-ID: <111575.c874310191@nixpkgs.nixlore.dev>
+In-Reply-To: <111575@nixpkgs.nixlore.dev>
+References: <111575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-873391197
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111575#issuecomment-874310191
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't care who does.
+Unfortunately NixOS 20.09 has reached its end-of-life status on 2021-07-01, one
+month after the release of NixOS 21.05.
 
-In any case, now I expect we wait for Hydra for a bit, though my changes shouldn't affect anything but the bootstrap itself, and [previous](https://hydra.nixos.org/eval/1674402) failure counts certainly seemed low enough for merge to staging... so I don't think we'll need to wait for majority to finish.
+Since we do not accept any changes to its branches anymore, I'm closing this pull
+request.
