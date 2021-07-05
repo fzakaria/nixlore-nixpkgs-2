@@ -1,26 +1,55 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vigilancetech-com" <vigilancetech-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] applications/networking: /s/name/pname&version/
-Date: Mon, 05 Jul 2021 20:28:55 +0000
-Message-ID: <129359.rc664116952@nixpkgs.nixlore.dev>
-In-Reply-To: <129359.patch.62c3e45f3056@nixpkgs.nixlore.dev>
-References: <129359@nixpkgs.nixlore.dev> <129359.patch.62c3e45f3056@nixpkgs.nixlore.dev>
+Subject: sauerbraten can't connect to game servers
+Date: Mon, 05 Jul 2021 20:39:14 +0000
+Message-ID: <129366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129359#discussion_r664116952
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129366
+X-GitHub-Login: vigilancetech-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-xmpp-http-upload/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-xmpp-http-upload/default.nix
-> @@ -1,7 +1,8 @@
->  { lib, stdenv, fetchgit, pidgin, glib, libxml2 }:
->  
->  stdenv.mkDerivation {
-> -  name = "purple-xmpp-upload-2017-12-31";
-> +  pname = "purple-xmpp-upload";
-> +  version = "2017-12-31";
->  
->    src = fetchgit {
+**Describe the bug**
+Says "illegal network message type" when you try and connect.
 
-Unrelated: could be fetchFromGitHub.
+**To Reproduce**
+Steps to reproduce the behavior:
+1.  install sauerbraten
+2.  run it with sauerbraten_client
+3.  click server browser
+4.  try and connect to one
+5.  sometimes it works, but most times it does not (probably needs an upgrade)
+
+**Expected behavior**
+connects to server no problem
+
+**Screenshots**
+![image](https://user-images.githubusercontent.com/20651234/124516378-596bc500-dd96-11eb-9cb3-811d675d1eb4.png)
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+I don't know how to find this
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.118, NixOS, 20.09.4132.52090c613ad (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.11`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129366
