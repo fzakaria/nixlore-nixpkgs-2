@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.dracula: 1.0 -> 1.0.1
-Date: Mon, 05 Jul 2021 16:33:24 +0000
-Message-ID: <128833.rc664043453@nixpkgs.nixlore.dev>
-In-Reply-To: <128833.patch.385b1ac7f8a4@nixpkgs.nixlore.dev>
-References: <128833@nixpkgs.nixlore.dev> <128833.patch.385b1ac7f8a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.7.11 -> 3.7.12
+Date: Mon, 05 Jul 2021 16:33:39 +0000
+Message-ID: <128924.merged.1625502819@nixpkgs.nixlore.dev>
+In-Reply-To: <128924@nixpkgs.nixlore.dev>
+References: <128924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128833#discussion_r664043453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128924
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -127,12 +127,12 @@ in rec {
-> [...]
-> -    version = "1.0";
-> +    version = "1.0.1";
->      src = fetchFromGitHub {
->        owner = "dracula";
->        repo = "tmux";
->        rev = "v${version}";
-> -      sha256 = "YINyER/HT3L7RpTclD3UNiCRj1CL4GPCBBEUJRqUyEQ=";
-> +      sha256 = "+sKA/EkiKia/31SY1zYPz/bxLuwm6sSrGlip1DULw=";
-
-```suggestion
-      sha256 = "sha256-+sKA/EkiKia/31SY1zYPz/bxLuwm6sSrGlip1DULw=";
-```
+Merged into master as 249f41469923093ceff18c2c4c34291c54ac2c25.
