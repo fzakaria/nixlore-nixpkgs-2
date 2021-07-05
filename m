@@ -1,15 +1,19 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pidgin: 2.13.0 -> 2.14.1
-Date: Fri, 02 Jul 2021 06:22:15 +0000
-Message-ID: <102318.c872749228@nixpkgs.nixlore.dev>
-In-Reply-To: <102318@nixpkgs.nixlore.dev>
-References: <102318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] rocksdb: 6.10.2 -> 6.12.7
+Date: Mon, 05 Jul 2021 20:09:19 +0000
+Message-ID: <102401.c874309050@nixpkgs.nixlore.dev>
+In-Reply-To: <102401@nixpkgs.nixlore.dev>
+References: <102401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102318#issuecomment-872749228
-X-GitHub-Login: ony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102401#issuecomment-874309050
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like #121794 didn't included update before merge :cry: and we still have only 2.13.0
+Unfortunately NixOS 20.09 has reached its end-of-life status on 2021-07-01, one
+month after the release of NixOS 21.05.
+
+Since we do not accept any changes to its branches anymore, I'm closing this pull
+request.
