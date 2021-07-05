@@ -1,31 +1,35 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/looking-glass: init module
-Date: Mon, 05 Jul 2021 09:08:45 +0000
-Message-ID: <129282.rc663767292@nixpkgs.nixlore.dev>
-In-Reply-To: <129282@nixpkgs.nixlore.dev>
-References: <129282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slurm: 20.11.7.1 -> 20.11.8.1
+Date: Mon, 05 Jul 2021 09:10:25 +0000
+Message-ID: <129307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129282#discussion_r663767292
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129307
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/looking-glass.nix b/nixos/modules/programs/looking-glass.nix
-> @@ -0,0 +1,401 @@
-> [...]
-> +        fpsMin = mkOption {
-> +          type = types.nullOr types.int;
-> +          description = "Frame rate minimum (0 = disable - not recommended, -1 = auto detect)";
-> +          default = null;
-> +        };
-> +        showFPS = mkOption {
-> +          type = types.nullOr types.bool;
-> +          description = "Enable the FPS & UPS display";
+###### Motivation for this change
+Bugfix update
+https://github.com/SchedMD/slurm/blob/slurm-20.11/NEWS
 
-based on one of the errors,
-i suspect the `&` here needs to be escaped for the manual to build
-```suggestion
-          description = "Enable the FPS &amp; UPS display";
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129307
+base-commit: 93c9e5854d87b8e7eeafda2ead4b375d75500c80
