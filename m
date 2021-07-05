@@ -1,41 +1,40 @@
-From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
+From: "cburstedde" <cburstedde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] linux: 4.19.195 -> 4.19.196
+Subject: [PATCH 0/1] p4est, p4est-sc: fix checks with OpenMPI
 Date: Mon, 05 Jul 2021 18:13:18 +0000
-Message-ID: <129349.patch.d638fb55255c@nixpkgs.nixlore.dev>
-In-Reply-To: <129349@nixpkgs.nixlore.dev>
-References: <129349@nixpkgs.nixlore.dev>
+Message-ID: <129350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129349/commits/d638fb55255cb29c453d1c677264e5745ee2bb6a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129350
+X-GitHub-Login: cburstedde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5394f31e8cc9f24a549d6070ee6153e1f946537)
----
- pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Setting environment variables in preCheck to make MPI tests run.
+This is one commit for two packages in order not to break the dependency.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-index 42d98f1485e8..460982b6d2fc 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "4.19.195";
-+  version = "4.19.196";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,7 +13,7 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "02rdy5mdmwxli0cin5n7ab492y9fs01hhqxrjq6b4idwv5baa42m";
-+    sha256 = "0liapgaczv6lq7223wnq2cbwfb6w93iw14dv1xidcb3bnakm4h5f";
-   };
- 
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_19 ];
+###### Motivation for this change
+
+The linux checks so far require -j1, and aarch64 and darwin checks fail.
+Hoping to fix linux and aarch64 by setting `preCheck` MPI environment variables.
+The Darwin checks are disabled until the source is fixed (known incompatibility).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129350
+base-commit: 490a823e78febc182a70c902c028af4a78a37717
