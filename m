@@ -1,37 +1,35 @@
-From: "Delan Azabani" <delan@azabani.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] bore: optional for one, optionals for multiple
-Date: Mon, 05 Jul 2021 03:28:15 +0000
-Message-ID: <129295.patch.6b3be7f593d9@nixpkgs.nixlore.dev>
-In-Reply-To: <129295@nixpkgs.nixlore.dev>
-References: <129295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] usb-reset: init at 0.3
+Date: Mon, 05 Jul 2021 03:38:07 +0000
+Message-ID: <129296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129295/commits/6b3be7f593d92540d669f4809df28508c363c321
-X-GitHub-Login: delan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129296
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/bore/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
+i wanted to try out the utility
 
-diff --git a/pkgs/tools/networking/bore/default.nix b/pkgs/tools/networking/bore/default.nix
-index 365b66c5d9d0..b22cdb0c2ae4 100644
---- a/pkgs/tools/networking/bore/default.nix
-+++ b/pkgs/tools/networking/bore/default.nix
-@@ -17,11 +17,10 @@ rustPlatform.buildRustPackage rec {
-   # FIXME can’t test --all-targets and --doc in a single invocation
-   cargoTestFlags = "--features std --all-targets --workspace";
- 
--  nativeBuildInputs = [ installShellFiles ] ++ lib.optional stdenv.isDarwin [
--    llvmPackages.libclang
--  ];
-+  nativeBuildInputs = [ installShellFiles ]
-+    ++ lib.optional stdenv.isDarwin llvmPackages.libclang;
- 
--  buildInputs = lib.optional stdenv.isDarwin [
-+  buildInputs = lib.optionals stdenv.isDarwin [
-     Libsystem
-     SystemConfiguration
-   ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - not a lot of devices seem to respond, but i got some serial interface reappearing after issuing a reset with this
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129296
+base-commit: 2ec676a4d1cbf47542078b3213f54dd0861556d3
