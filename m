@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ytmdl: init at 2021.05.26
-Date: Mon, 05 Jul 2021 11:13:11 +0000
-Message-ID: <127000.rc663848417@nixpkgs.nixlore.dev>
-In-Reply-To: <127000.patch.3e2dedb80525@nixpkgs.nixlore.dev>
-References: <127000@nixpkgs.nixlore.dev> <127000.patch.3e2dedb80525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] development: /s/name/pname&version/
+Date: Mon, 05 Jul 2021 16:51:19 +0000
+Message-ID: <126993.merged.1625503879@nixpkgs.nixlore.dev>
+In-Reply-To: <126993@nixpkgs.nixlore.dev>
+References: <126993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127000#discussion_r663848417
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ytmdl/default.nix b/pkgs/tools/misc/ytmdl/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace "bs4" "beautifulsoup4"
-> +  '';
-> +
-> +
-> +  propagatedBuildInputs = [
-> +    ffmpeg
-
-I doubt this belongs in `propagatedBuildInputs`. Maybe you can use `makeWrapperArgs` to add it to `$PATH`?
+Merged into staging as 5daf2b8e90b370d101a09c48223eddf0706cd621.
