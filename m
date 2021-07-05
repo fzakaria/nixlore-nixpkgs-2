@@ -1,17 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "alesya-h" <alesya-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
-Date: Mon, 05 Jul 2021 08:45:07 +0000
-Message-ID: <91218.c873926589@nixpkgs.nixlore.dev>
-In-Reply-To: <91218@nixpkgs.nixlore.dev>
-References: <91218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pianoteq.{stage-trial,standard-trial,stage-6,stage-7}: init at 7.3.0
+Date: Mon, 05 Jul 2021 12:35:30 +0000
+Message-ID: <91254.c874078735@nixpkgs.nixlore.dev>
+In-Reply-To: <91254@nixpkgs.nixlore.dev>
+References: <91254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-873926589
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91254#issuecomment-874078735
+X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something seems to be wrong in the plasma5 session too. Screen sharing / recording fails with: `org.freedesktop.impl.portal.desktop.kde[25197]: xdp-kde-screencast: zkde_screencast_unstable_v1 does not seem to be available`
-
-Also it looks like there is no `xdg-desktop-portal-kde` user service at all, only the base `xdg-desktop-portal` service even though the plasma module explicitly adds the kde portal to extraPortals.
+@mausch actually there's a problem with the package. Right now it wraps the `.so` file, so it doesn't work as a VST plugin, only as an app. Also, VST and LV2 plugins should be installed under `/lib/vst` and `/lib/lv2` , but right now they go into `/bin`.
