@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] source combinators: extend, trace, cutAt, focusAt and more
-Date: Tue, 29 Jun 2021 12:07:39 +0000
-Message-ID: <112083.c870537118@nixpkgs.nixlore.dev>
-In-Reply-To: <112083@nixpkgs.nixlore.dev>
-References: <112083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] docker: allow overriding package inputs per docker package
+Date: Mon, 05 Jul 2021 20:11:39 +0000
+Message-ID: <112444.c874310053@nixpkgs.nixlore.dev>
+In-Reply-To: <112444@nixpkgs.nixlore.dev>
+References: <112444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083#issuecomment-870537118
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112444#issuecomment-874310053
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pretty busy, but I'll try to take a look at this soon, it looks very interesting!
+Unfortunately NixOS 20.09 has reached its end-of-life status on 2021-07-01, one
+month after the release of NixOS 21.05.
+
+Since we do not accept any changes to its branches anymore, I'm closing this pull
+request.
