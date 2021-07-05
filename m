@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssmtp: give example to create authPassFile
-Date: Mon, 05 Jul 2021 21:50:38 +0000
-Message-ID: <128855.merged.1625521838@nixpkgs.nixlore.dev>
-In-Reply-To: <128855@nixpkgs.nixlore.dev>
-References: <128855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: add wrapRc option
+Date: Mon, 05 Jul 2021 21:51:05 +0000
+Message-ID: <128827.rc664136506@nixpkgs.nixlore.dev>
+In-Reply-To: <128827.patch.82d817e24fe6@nixpkgs.nixlore.dev>
+References: <128827@nixpkgs.nixlore.dev> <128827.patch.82d817e24fe6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128827#discussion_r664136506
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0cec56cefa595e682514552395df379e6b116b6.
+> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+> @@ -162,6 +163,7 @@ let
+>          inherit withNodeJs withRuby viAlias vimAlias;
+>          inherit configure;
+>          inherit extraName;
+> +        inherit wrapRc;
+
+```suggestion
+        inherit withNodeJs withRuby viAlias vimAlias configure extraName wrapRc;
+```
