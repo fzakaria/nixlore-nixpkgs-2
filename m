@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] [staging] python3: 3.8 -> 3.9
-Date: Mon, 05 Jul 2021 19:33:48 +0000
-Message-ID: <128634.c874296525@nixpkgs.nixlore.dev>
-In-Reply-To: <128634@nixpkgs.nixlore.dev>
-References: <128634@nixpkgs.nixlore.dev>
+Subject: Re: All audio output devices gone after recent update
+Date: Mon, 05 Jul 2021 19:58:36 +0000
+Message-ID: <128893.c874304276@nixpkgs.nixlore.dev>
+In-Reply-To: <128893@nixpkgs.nixlore.dev>
+References: <128893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128634#issuecomment-874296525
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128893#issuecomment-874304276
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merging, going to fix remaining regression on `staging-next`
+https://github.com/NixOS/nixpkgs/issues/128925#issuecomment-873632394 said this issue would be fixed by #128746 . But it's still in `staging` and requires a mass rebuild making it hard to test.
