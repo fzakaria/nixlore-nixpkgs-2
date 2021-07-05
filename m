@@ -1,55 +1,89 @@
-From: "paumr" <paum@bdisk.eu>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnijfilter_4_00: fix broken build
-Date: Mon, 05 Jul 2021 16:30:30 +0000
-Message-ID: <129339.patch.340976f347a3@nixpkgs.nixlore.dev>
-In-Reply-To: <129339@nixpkgs.nixlore.dev>
-References: <129339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: 1.15.1 -> 1.16.0
+Date: Mon, 05 Jul 2021 16:33:17 +0000
+Message-ID: <129330.c874228314@nixpkgs.nixlore.dev>
+In-Reply-To: <129330@nixpkgs.nixlore.dev>
+References: <129330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129339/commits/340976f347a3e8d480c02ebe8042492609bffb6b
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129330#issuecomment-874228314
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-30286ebcc178aec1fb3797ba3ec88cf75feb282b updated glibc to 2.32.
-This removed the deprecated <sys/sysctl.h> header, which caused a build
-error on this package.
-Since this header doesn't seem to be required it was removed with this
-patch.
+Result of `nixpkgs-review pr 129330` at 4d8daf40 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit c9f2aeec17719d009d764e58e573e974212e7b10)
----
- pkgs/misc/cups/drivers/cnijfilter_4_00/default.nix     |  1 +
- .../patches/cnijfilter-4.00-7-sysctl.patch             | 10 ++++++++++
- 2 files changed, 11 insertions(+)
- create mode 100644 pkgs/misc/cups/drivers/cnijfilter_4_00/patches/cnijfilter-4.00-7-sysctl.patch
+  1 package marked as broken and skipped:
 
-diff --git a/pkgs/misc/cups/drivers/cnijfilter_4_00/default.nix b/pkgs/misc/cups/drivers/cnijfilter_4_00/default.nix
-index f6504b598cb0..1f0f7ab6e91d 100644
---- a/pkgs/misc/cups/drivers/cnijfilter_4_00/default.nix
-+++ b/pkgs/misc/cups/drivers/cnijfilter_4_00/default.nix
-@@ -41,6 +41,7 @@ in stdenv.mkDerivation {
-     ./patches/cnijfilter-4.00-4-ppd.patch
-     ./patches/cnijfilter-4.00-5-abi_x86_32.patch
-     ./patches/cnijfilter-4.00-6-headers.patch
-+    ./patches/cnijfilter-4.00-7-sysctl.patch
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/misc/cups/drivers/cnijfilter_4_00/patches/cnijfilter-4.00-7-sysctl.patch b/pkgs/misc/cups/drivers/cnijfilter_4_00/patches/cnijfilter-4.00-7-sysctl.patch
-new file mode 100644
-index 000000000000..a28ca208492b
---- /dev/null
-+++ b/pkgs/misc/cups/drivers/cnijfilter_4_00/patches/cnijfilter-4.00-7-sysctl.patch
-@@ -0,0 +1,10 @@
-+--- a/cnijnpr/src/cnijnpr.c
-++++ b/cnijnpr/src/cnijnpr.c
-+@@ -33,7 +33,6 @@
-+ #include <signal.h>
-+ #include <sys/ioctl.h>
-+ #include <net/if.h>
-+-#include <sys/sysctl.h>
-+ #include <sys/types.h>
-+ #include <unistd.h>
-+ #include <config.h>
+- odpdown
+
+  1 package failed to build:
+
+- libsForQt514.kaccounts-integration <https://gist.github.com/cbd1c0af7e13995d0a81b1403b57e231>
+
+  871 packages skipped due to time constraints:
+
+- adapta-gtk-theme
+- aerc
+- afew
+- ajour
+- almanah
+- alot (python38Packages.alot)
+- amarok (amarok-kf5)
+- angelfish
+- astroid
+- balsa
+- ...
+
+  35 packages built successfully:
+
+- gpgme
+- libblockdev
+- libsForQt5.kaccounts-integration (libsForQt515.kaccounts-integration ,plasma5Packages.kaccounts-integration)
+- libsForQt5.kactivities (libsForQt515.kactivities ,plasma5Packages.kactivities)
+- libsForQt5.kcmutils (libsForQt515.kcmutils ,plasma5Packages.kcmutils)
+- libsForQt5.kdeclarative (libsForQt515.kdeclarative ,plasma5Packages.kdeclarative)
+- libsForQt5.kded (libsForQt515.kded ,plasma5Packages.kded)
+- libsForQt5.kdesignerplugin (libsForQt515.kdesignerplugin ,plasma5Packages.kdesignerplugin)
+- libsForQt5.kinit (libsForQt515.kinit ,plasma5Packages.kinit)
+- libsForQt5.kio (libsForQt515.kio ,plasma5Packages.kio)
+- libsForQt5.knotifyconfig (libsForQt515.knotifyconfig ,plasma5Packages.knotifyconfig)
+- libsForQt5.kparts (libsForQt515.kparts ,plasma5Packages.kparts)
+- libsForQt5.krunner (libsForQt515.krunner ,plasma5Packages.krunner)
+- libsForQt5.ksmtp (libsForQt515.ksmtp ,plasma5Packages.ksmtp)
+- libsForQt5.kwallet (libsForQt515.kwallet ,plasma5Packages.kwallet)
+- libsForQt5.kxmlrpcclient (libsForQt515.kxmlrpcclient ,plasma5Packages.kxmlrpcclient)
+- libsForQt5.plasma-framework (libsForQt515.plasma-framework ,plasma5Packages.plasma-framework)
+- libsForQt5.qgpgme (libsForQt515.qgpgme ,plasma5Packages.qgpgme)
+- libsForQt512.qgpgme
+- libsForQt514.kactivities
+- libsForQt514.kcmutils
+- libsForQt514.kdeclarative
+- libsForQt514.kdesignerplugin
+- libsForQt514.kio
+- libsForQt514.knotifyconfig
+- libsForQt514.kparts
+- libsForQt514.kwallet
+- libsForQt514.kxmlrpcclient
+- libsForQt514.qgpgme
+- nasty
+- python38Packages.dulwich
+- python38Packages.gpgme
+- python39Packages.gpgme
+- sheesy-cli
+- volume_key
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `file`.
+Near pkgs/development/libraries/gpgme/default.nix:3:3:
+```
+  |
+3 | , file, which, ncurses
+  |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
