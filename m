@@ -1,37 +1,36 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] warzone2100: 4.0.1 -> 4.1.0
-Date: Mon, 05 Jul 2021 15:54:12 +0000
-Message-ID: <129335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warzone2100: 4.0.1 -> 4.1.0
+Date: Mon, 05 Jul 2021 15:54:13 +0000
+Message-ID: <129335.patch.299f265ce508@nixpkgs.nixlore.dev>
+In-Reply-To: <129335@nixpkgs.nixlore.dev>
+References: <129335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129335/commits/299f265ce50861b3733733df5da2506c8e25c054
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/warzone2100/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I added the backport label because it's a minor release with only little, non-breaking changes and additions
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/129335
-base-commit: bf498746d3e378248cb25cb2610432e24daa06ce
+diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
+index c3eebf203cb8..feadcc7f8b21 100644
+--- a/pkgs/games/warzone2100/default.nix
++++ b/pkgs/games/warzone2100/default.nix
+@@ -39,11 +39,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   inherit pname;
+-  version  = "4.0.1";
++  version  = "4.1.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/releases/${version}/${pname}_src.tar.xz";
+-    sha256 = "1f8a4kflslsjl8jrryhwg034h1yc9y3y1zmllgww3fqkz3aj4xik";
++    sha256 = "sha256-HQlphogK2jjTXV7cQ8lFNWjHMBnpStyvT3wKYjlDQW0=";
+   };
+ 
+   buildInputs = [
