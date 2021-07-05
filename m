@@ -1,54 +1,68 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] gnomeExtensions: Fix the package names
-Date: Mon, 05 Jul 2021 18:31:24 +0000
-Message-ID: <129356.patch.f5d1823254d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] linux_xanmod: 5.12.5 -> 5.12.12
+Date: Mon, 05 Jul 2021 18:31:25 +0000
+Message-ID: <129356.patch.6fb054dda077@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/f5d1823254d5e85014072b6b0dcf9e27ece941ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/6fb054dda07783fc43eecdb303940e7803a1e15c
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not realize the attribute names are derived from the Nix package names
-so I accidentally, renamed them in https://github.com/NixOS/nixpkgs/pull/124295.
-
-(cherry picked from commit 571d540abf447f97b9b4db4a1e0665ec0a4dc06f)
+(cherry picked from commit 4fa80ae13ab707bd11074cf18d6203f15d65f613)
 ---
- pkgs/desktops/gnome/extensions/buildGnomeExtension.nix | 7 +++++--
- pkgs/desktops/gnome/extensions/default.nix             | 2 +-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ .../os-specific/linux/kernel/linux-xanmod.nix | 37 +++++++++----------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-index 2d12b9983d50..3be7f5c8789a 100644
---- a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-+++ b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-@@ -47,8 +47,11 @@ let
-       license = lib.licenses.gpl2Plus; # https://wiki.gnome.org/Projects/GnomeShell/Extensions/Review#Licensing
-       maintainers = with lib.maintainers; [ piegames ];
-     };
--    # Store the extension's UUID, because we might need it at some places
--    passthru.extensionUuid = uuid;
-+    passthru = {
-+      extensionPortalSlug = pname;
-+      # Store the extension's UUID, because we might need it at some places
-+      extensionUuid = uuid;
-+    };
-   };
+diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+index eecdc09ca201..4d6ff1ce76b2 100644
+--- a/pkgs/os-specific/linux/kernel/linux-xanmod.nix
++++ b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+@@ -1,27 +1,24 @@
+ { lib, stdenv, buildLinux, fetchFromGitHub, ... } @ args:
+ 
+ let
+-  version = "5.12.5";
++  version = "5.12.12";
+   suffix = "xanmod1-cacule";
  in
-   lib.makeOverridable buildGnomeExtension
-diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-index f74398977021..1ca9a57eb990 100644
---- a/pkgs/desktops/gnome/extensions/default.nix
-+++ b/pkgs/desktops/gnome/extensions/default.nix
-@@ -48,7 +48,7 @@ let
-     ))
-     # Map all extensions to their pname, with potential overwrites
-     (map (extension:
--      lib.nameValuePair (extensionRenames.${extension.extensionUuid} or extension.pname) extension
-+      lib.nameValuePair (extensionRenames.${extension.extensionUuid} or extension.extensionPortalSlug) extension
-     ))
-     builtins.listToAttrs
-   ];
+-  buildLinux (args // rec {
+-    modDirVersion = "${version}-${suffix}";
+-    inherit version;
++buildLinux (args // rec {
++  inherit version;
++  modDirVersion = "${version}-${suffix}";
+ 
+-    src = fetchFromGitHub {
+-      owner = "xanmod";
+-      repo = "linux";
+-      rev = modDirVersion;
+-      sha256 = "sha256-u9ebl2M8zrCNdangcUdk/78KwPCYV41PIB6YKTqCgIY=";
+-      extraPostFetch = ''
+-        rm $out/.config
+-      '';
+-    };
++  src = fetchFromGitHub {
++    owner = "xanmod";
++    repo = "linux";
++    rev = modDirVersion;
++    sha256 = "sha256-99gVqdYhnBx3MDTCCHbxsljmvi+DixHp19vtNwCRM/M=";
++  };
+ 
+-    extraMeta = {
+-      branch = "5.12-cacule";
+-      maintainers = with lib.maintainers; [ fortuneteller2k ];
+-      description = "Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
+-      broken = stdenv.hostPlatform.isAarch64;
+-    };
+-  } // (args.argsOverride or { }))
++  extraMeta = {
++    branch = "5.12-cacule";
++    maintainers = with lib.maintainers; [ fortuneteller2k ];
++    description = "Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
++    broken = stdenv.hostPlatform.isAarch64;
++  };
++} // (args.argsOverride or { }))
