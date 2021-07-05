@@ -1,57 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] getmail6: 6.16 -> 6.17
-Date: Mon, 05 Jul 2021 18:30:34 +0000
-Message-ID: <129356.patch.426c25db0d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] Merge pull request #127483 from NixOS/backport-127478-to-release-21.05
+Date: Mon, 05 Jul 2021 18:30:35 +0000
+Message-ID: <129356.patch.f0393ff216c6@nixpkgs.nixlore.dev>
 In-Reply-To: <129356@nixpkgs.nixlore.dev>
 References: <129356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/426c25db0d9f78769fa95d0613fd1ba5d6271e39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129356/commits/f0393ff216c6c4ae675eb6f0a8f88ae2e3acaccb
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getmail6/getmail6/releases/tag/v6.17
-(cherry picked from commit fbf187aafe8c330f6986a182d171c17a4947d168)
----
- pkgs/tools/networking/getmail6/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/networking/getmail6/default.nix b/pkgs/tools/networking/getmail6/default.nix
-index 673ff7f83a3f..ceec2bab490e 100644
---- a/pkgs/tools/networking/getmail6/default.nix
-+++ b/pkgs/tools/networking/getmail6/default.nix
-@@ -1,16 +1,20 @@
--{ fetchFromGitHub, python3Packages, lib }:
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
- 
--python3Packages.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "getmail6";
--  version = "6.16";
-+  version = "6.17";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1y373nzbffjjjs43441cn3wrb0yq1mw2vqixhizbzdacrs45xbfa";
-+    sha256 = "sha256-pPf+98zoS1t59RoqbmS4V0OsTLMR37Wcsl9BSWuvc0k=";
-   };
- 
-+  # needs a Docker setup
-   doCheck = false;
- 
-   pythonImportsCheck = [ "getmailcore" ];
-@@ -26,6 +30,6 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://getmail6.org";
-     updateWalker = true;
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ abbe ];
-+    maintainers = with maintainers; [ abbe dotlambda ];
-   };
- }
+[nixlore: commit f0393ff216c6c4ae675eb6f0a8f88ae2e3acaccb is a merge and has no patch of its own.]
