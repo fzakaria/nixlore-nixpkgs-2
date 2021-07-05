@@ -1,38 +1,42 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] argp-standalone: Add `-fPIC`.
-Date: Mon, 05 Jul 2021 01:35:02 +0000
-Message-ID: <129289.patch.a666b155725d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] haskell.packages.ghc8102Binary: Add comments
+Date: Mon, 05 Jul 2021 01:35:03 +0000
+Message-ID: <129289.patch.947f757bba6a@nixpkgs.nixlore.dev>
 In-Reply-To: <129289@nixpkgs.nixlore.dev>
 References: <129289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289/commits/a666b155725da3033fbfae99834bec0b6752911c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289/commits/947f757bba6a540272af9339c7ad278bd0bd6c1f
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `pkgsMusl.elfutils` failing with `recompile with -fPIC`.
-
-This was discovered trying to build `pkgsMusl.haskell.compiler.ghcHEAD`.
 ---
- pkgs/development/libraries/argp-standalone/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/8.10.2-binary.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/argp-standalone/default.nix b/pkgs/development/libraries/argp-standalone/default.nix
-index 33b253718a7f..bb987d069a77 100644
---- a/pkgs/development/libraries/argp-standalone/default.nix
-+++ b/pkgs/development/libraries/argp-standalone/default.nix
-@@ -33,7 +33,11 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+index ad1a47e5cc9f..a0e84c4502be 100644
+--- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+@@ -68,8 +68,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ perl ];
+   propagatedBuildInputs = lib.optionals useLLVM [ llvmPackages.llvm ];
  
-   patchFlags = lib.optional stdenv.hostPlatform.isDarwin "-p0";
++  # Set LD_LIBRARY_PATH or equivalent so that the programs running as part
++  # of the bindist installer can find the libraries they expect.
+   # Cannot patchelf beforehand due to relative RPATHs that anticipate
+-  # the final install location/
++  # the final install location.
+   ${libEnvVar} = libPath;
  
--  preConfigure = lib.optionalString stdenv.hostPlatform.isLinux "export CFLAGS='-fgnu89-inline'";
-+  # For currently unknown reason, `-fPIC` has to be passed explicitly, otherwise
-+  # downstream software like `elfutils` will get `recompile errors like:
-+  #     libargp.a(argp-help.o): relocation R_X86_64_PC32 against symbol `program_invocation_short_name' can not be used when making a shared object; recompile with -fPIC
-+  # It seems that nixpkgs's on-by-default `-fPIC` is not in effect here.
-+  preConfigure = lib.optionalString stdenv.hostPlatform.isLinux "export CFLAGS='-fgnu89-inline -fPIC'";
+   postUnpack =
+@@ -133,6 +135,7 @@ stdenv.mkDerivation rec {
+     "--with-gmp-libraries=${lib.getLib gmp}/lib"
+     "--with-gmp-includes=${lib.getDev gmp}/include"
+   ] ++ lib.optional stdenv.isDarwin "--with-gcc=${./gcc-clang-wrapper.sh}"
++    # From: https://github.com/NixOS/nixpkgs/pull/43369/commits
+     ++ lib.optional stdenv.hostPlatform.isMusl "--disable-ld-override";
  
-   postInstall = ''
-     mkdir -p $out/lib $out/include
+   # No building is necessary, but calling make without flags ironically
