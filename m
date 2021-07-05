@@ -1,33 +1,274 @@
-From: "dlesl" <dlesl@users.noreply.github.com>
+From: "David" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elvis-erlang: init at 1.0.1
-Date: Mon, 05 Jul 2021 18:03:28 +0000
-Message-ID: <129347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elvis: init at 1.0.1
+Date: Mon, 05 Jul 2021 18:03:29 +0000
+Message-ID: <129347.patch.0d798e6a9366@nixpkgs.nixlore.dev>
+In-Reply-To: <129347@nixpkgs.nixlore.dev>
+References: <129347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129347/commits/0d798e6a93663adbc0bc8736fbc809626b4d34da
 X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129347
-base-commit: 03a8b402c5f820f045806de36187f27355640cb8
+ pkgs/development/beam-modules/default.nix     |   1 +
+ .../beam-modules/elvis-erlang/default.nix     |  46 +++++
+ .../beam-modules/elvis-erlang/rebar-deps.nix  | 168 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +-
+ 4 files changed, 216 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/beam-modules/elvis-erlang/default.nix
+ create mode 100644 pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
+
+diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
+index 6cfa2721bfcd..b6be8c3e7fbd 100644
+--- a/pkgs/development/beam-modules/default.nix
++++ b/pkgs/development/beam-modules/default.nix
+@@ -39,6 +39,7 @@ let
+ 
+       erlang-ls = callPackage ./erlang-ls { };
+       erlfmt = callPackage ./erlfmt { };
++      elvis-erlang = callPackage ./elvis-erlang { };
+ 
+       # BEAM-based languages.
+       elixir = elixir_1_12;
+diff --git a/pkgs/development/beam-modules/elvis-erlang/default.nix b/pkgs/development/beam-modules/elvis-erlang/default.nix
+new file mode 100644
+index 000000000000..81888bdde21e
+--- /dev/null
++++ b/pkgs/development/beam-modules/elvis-erlang/default.nix
+@@ -0,0 +1,46 @@
++{ fetchFromGitHub, fetchgit, fetchHex, rebar3WithPlugins, rebar3-nix, rebar3Relx
++, buildRebar3, writeScript, lib }:
++
++let
++  owner = "inaka";
++  repo = "elvis";
++in rebar3Relx rec {
++  releaseType = "escript";
++  # The package name "elvis" is already taken
++  pname = "elvis-erlang";
++  version = "1.0.1";
++  src = fetchFromGitHub {
++    inherit owner repo;
++    sha256 = "139mgd4cwc0vazxfnssyym61jd9g45wn1nc53mjfzx5dkrrn4dc5";
++    rev = version;
++  };
++  beamDeps = builtins.attrValues (import ./rebar-deps.nix {
++    inherit fetchHex fetchgit fetchFromGitHub;
++    builder = buildRebar3;
++  });
++  passthru.updateScript = writeScript "update.sh" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p bash common-updater-scripts git nix-prefetch-git gnutar gzip "rebar3WithPlugins {globalPlugins = [beamPackages.rebar3-nix];}"
++
++    set -euo pipefail
++
++    latest=$(list-git-tags https://github.com/${owner}/${repo}.git | sort -V | tail -1)
++    if [ "$latest" != "${version}" ]; then
++      nixpkgs="$(git rev-parse --show-toplevel)"
++      nix_path="$nixpkgs/pkgs/development/beam-modules/elvis-erlang"
++      update-source-version elvis-erlang "$latest" --version-key=version --print-changes --file="$nix_path/default.nix"
++      tmpdir=$(mktemp -d)
++      cp -R $(nix-build $nixpkgs --no-out-link -A elvis-erlang.src)/* "$tmpdir"
++      (cd "$tmpdir" && HOME=. rebar3 nix lock -o "$nix_path/rebar-deps.nix")
++    else
++      echo "${repo} is already up-to-date"
++    fi
++  '';
++  meta = with lib; {
++    homepage = "https://github.com/inaka/elvis";
++    description = "Erlang Style Reviewer";
++    platforms = platforms.unix;
++    license = licenses.asl20;
++    maintainers = with lib.maintainers; [ dlesl ];
++  };
++}
+diff --git a/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix b/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
+new file mode 100644
+index 000000000000..93c3db16eb93
+--- /dev/null
++++ b/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
+@@ -0,0 +1,168 @@
++# Generated by rebar3_nix
++let fetchOnly = { src, ... }: src;
++in { builder ? fetchOnly, fetchHex, fetchgit, fetchFromGitHub, overrides ? (x: y: { }) }:
++let
++  self = packages // (overrides self packages);
++  packages = with self; {
++    unicode_util_compat = builder {
++      name = "unicode_util_compat";
++      version = "0.7.0";
++      src = fetchHex {
++        pkg = "unicode_util_compat";
++        version = "0.7.0";
++        sha256 = "sha256-Je7m1n32GWDPanlCOVZlmbCeF+Zo03ACR7xJhjgVJSE=";
++      };
++      beamDeps = [ ];
++    };
++    ssl_verify_fun = builder {
++      name = "ssl_verify_fun";
++      version = "1.1.6";
++      src = fetchHex {
++        pkg = "ssl_verify_fun";
++        version = "1.1.6";
++        sha256 = "sha256-vbDSRx9FPIj/OQjnaG+G+b4yfQZcwewW+kVAGX6gRoA=";
++      };
++      beamDeps = [ ];
++    };
++    parse_trans = builder {
++      name = "parse_trans";
++      version = "3.4.0";
++      src = fetchHex {
++        pkg = "parse_trans";
++        version = "3.4.0";
++        sha256 = "sha256-+Z42iDC+pEVSIk434ElDpUh08IuFkEhd6NE4MrY6LcM=";
++      };
++      beamDeps = [ ];
++    };
++    mimerl = builder {
++      name = "mimerl";
++      version = "1.2.0";
++      src = fetchHex {
++        pkg = "mimerl";
++        version = "1.2.0";
++        sha256 = "sha256-8nhYVlCqWBmGJkY46/aY+LsZ3yl/Zq2RsYkQ38bhkyM=";
++      };
++      beamDeps = [ ];
++    };
++    metrics = builder {
++      name = "metrics";
++      version = "1.0.1";
++      src = fetchHex {
++        pkg = "metrics";
++        version = "1.0.1";
++        sha256 = "sha256-abCa3dxPdKQHFq5U0UD5O+sPuJeNhjbq3tDDG28JnxY=";
++      };
++      beamDeps = [ ];
++    };
++    idna = builder {
++      name = "idna";
++      version = "6.1.1";
++      src = fetchHex {
++        pkg = "idna";
++        version = "6.1.1";
++        sha256 = "sha256-kjdut4lEEu0ZrEdeSob3tBPBufu1vRbczVeTQVeUTOo=";
++      };
++      beamDeps = [ unicode_util_compat ];
++    };
++    certifi = builder {
++      name = "certifi";
++      version = "2.6.1";
++      src = fetchHex {
++        pkg = "certifi";
++        version = "2.6.1";
++        sha256 = "sha256-UkyXtJkbOEndXBemMSI4licsawr0RneLpGdaHf9Tu34=";
++      };
++      beamDeps = [ ];
++    };
++    zipper = builder {
++      name = "zipper";
++      version = "1.0.1";
++      src = fetchHex {
++        pkg = "zipper";
++        version = "1.0.1";
++        sha256 = "sha256-ah/T4fDMHR31ZCyaDOIXgDZBGwpclkKFHR2idr1zfC0=";
++      };
++      beamDeps = [ ];
++    };
++    lager = builder {
++      name = "lager";
++      version = "3.9.1";
++      src = fetchHex {
++        pkg = "lager";
++        version = "3.9.1";
++        sha256 = "sha256-P1m6daBKmeXxi/kcifRtzlNvg8bLQV/ibm51pivvN9w=";
++      };
++      beamDeps = [ goldrush ];
++    };
++    katana_code = builder {
++      name = "katana_code";
++      version = "1.1.2";
++      src = fetchHex {
++        pkg = "katana_code";
++        version = "1.1.2";
++        sha256 = "sha256-5+YWKkToJqA/aLUDt9kpgbiUv4NMHvDmR3g/fWaIAhw=";
++      };
++      beamDeps = [ ];
++    };
++    jsx = builder {
++      name = "jsx";
++      version = "2.10.0";
++      src = fetchHex {
++        pkg = "jsx";
++        version = "2.10.0";
++        sha256 = "sha256-moPjcEgHKYAWlo21Bvn60PAn3jdUbrg4s64QZMOgrWI=";
++      };
++      beamDeps = [ ];
++    };
++    hackney = builder {
++      name = "hackney";
++      version = "1.17.1";
++      src = fetchHex {
++        pkg = "hackney";
++        version = "1.17.1";
++        sha256 = "sha256-0sup48gQOtAyBiPp8cM+jTeKFeqr4u6K5EGJjz01oYw=";
++      };
++      beamDeps = [ certifi idna metrics mimerl parse_trans ssl_verify_fun unicode_util_compat ];
++    };
++    goldrush = builder {
++      name = "goldrush";
++      version = "0.1.9";
++      src = fetchHex {
++        pkg = "goldrush";
++        version = "0.1.9";
++        sha256 = "sha256-mctBKM/8syJ1geXU2APVQT+mQ/TrllI/d9nmk32ZTOs=";
++      };
++      beamDeps = [ ];
++    };
++    getopt = builder {
++      name = "getopt";
++      version = "1.0.2";
++      src = fetchHex {
++        pkg = "getopt";
++        version = "1.0.2";
++        sha256 = "sha256-oAKa6kMi+4KmH2h2ptnGbcmHi2y2H6oT3zGHOE/U6iY=";
++      };
++      beamDeps = [ ];
++    };
++    elvis_core = builder {
++      name = "elvis_core";
++      version = "1.1.2";
++      src = fetchHex {
++        pkg = "elvis_core";
++        version = "1.1.2";
++        sha256 = "sha256-xO5Cp6fC/FZ/Pqa1FQFkzWgpDxEA6bGaTPiG2Kocpzw=";
++      };
++      beamDeps = [ katana_code zipper ];
++    };
++    egithub = builder {
++      name = "egithub";
++      version = "0.7.0";
++      src = fetchHex {
++        pkg = "egithub";
++        version = "0.7.0";
++        sha256 = "sha256-4AnOEe/YAI0PntWdnEiOPpq+MCoPLNbWY+TMJnVvzEw=";
++      };
++      beamDeps = [ goldrush hackney jsx lager ];
++    };
++  };
++in self
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c1b84d697b5b..f4b6619809d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12343,7 +12343,7 @@ in
+   erlang_nox = beam_nox.interpreters.erlang;
+ 
+   inherit (beam.packages.erlang)
+-    erlang-ls erlfmt
++    erlang-ls erlfmt elvis-erlang
+     rebar rebar3 rebar3WithPlugins
+     fetchHex beamPackages;
+ 
