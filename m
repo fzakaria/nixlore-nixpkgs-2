@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cattrs: 1.1.2 -> 1.7.0
-Date: Tue, 06 Jul 2021 00:41:12 +0000
-Message-ID: <129181.merged.1625532072@nixpkgs.nixlore.dev>
-In-Reply-To: <129181@nixpkgs.nixlore.dev>
-References: <129181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elvis-erlang: init at 1.0.1
+Date: Tue, 06 Jul 2021 00:47:05 +0000
+Message-ID: <129347.c874385067@nixpkgs.nixlore.dev>
+In-Reply-To: <129347@nixpkgs.nixlore.dev>
+References: <129347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129181
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129347#issuecomment-874385067
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 703f8b5afbe74f4bf8874b15b4eee64674507073.
+@dlesl thank you for your contribution! ❤️ 
+It looks good to me.
+Minor point, the repo says that the escript is self contained, but `nix path-info -rS ./results/elvis-erlang` will show that the nix closure has a dependency on erlang. I checked the directory and it doesn't include erts, so I guess it's not `self-contained` but requires erlang actually. Not a big deal at all.
+It's great that this adds another example of rebar3 built package!
