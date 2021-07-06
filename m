@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hp-ams: init at 2.8.3
-Date: Tue, 06 Jul 2021 11:16:19 +0000
-Message-ID: <129423.c874674225@nixpkgs.nixlore.dev>
-In-Reply-To: <129423@nixpkgs.nixlore.dev>
-References: <129423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/security/vault: init
+Date: Tue, 06 Jul 2021 11:16:20 +0000
+Message-ID: <129426.c874674232@nixpkgs.nixlore.dev>
+In-Reply-To: <129426@nixpkgs.nixlore.dev>
+References: <129426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129423#issuecomment-874674225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129426#issuecomment-874674232
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
