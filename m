@@ -1,18 +1,35 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elvis-erlang: init at 1.0.1
-Date: Tue, 06 Jul 2021 00:47:05 +0000
-Message-ID: <129347.c874385067@nixpkgs.nixlore.dev>
-In-Reply-To: <129347@nixpkgs.nixlore.dev>
-References: <129347@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jul 2021 00:55:52 +0000
+Message-ID: <129347.rc664171294@nixpkgs.nixlore.dev>
+In-Reply-To: <129347.rc664163340@nixpkgs.nixlore.dev>
+References: <129347@nixpkgs.nixlore.dev> <129347.rc664163340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129347#issuecomment-874385067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129347#discussion_r664171294
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dlesl thank you for your contribution! ❤️ 
-It looks good to me.
-Minor point, the repo says that the escript is self contained, but `nix path-info -rS ./results/elvis-erlang` will show that the nix closure has a dependency on erlang. I checked the directory and it doesn't include erts, so I guess it's not `self-contained` but requires erlang actually. Not a big deal at all.
-It's great that this adds another example of rebar3 built package!
+> diff --git a/pkgs/development/beam-modules/elvis-erlang/default.nix b/pkgs/development/beam-modules/elvis-erlang/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +        git
+> +        nix-prefetch-git
+> +        nix
+> +        gnutar
+> +        gzip
+> +        (rebar3WithPlugins { globalPlugins = [ rebar3-nix ]; })
+> +      ]
+> +    }
+
+I'm curious about this too!
+Are we talking about something like this?
+```
+#!/usr/bin/env nix-shell
+#!nix-shell -i bash -p curl gnused nix-prefetch jq
+```
+The only problem I see with this, is the rebar3WithPlugins declaration with an attribute.
+
+also tiny thing I think common-updater-scripts already includes `coreutils git nix-prefetch-git nix`
