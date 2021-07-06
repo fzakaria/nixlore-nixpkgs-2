@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcamera: init at 1.0.0
-Date: Tue, 06 Jul 2021 14:13:31 +0000
-Message-ID: <129387.r699852670@nixpkgs.nixlore.dev>
-In-Reply-To: <129387@nixpkgs.nixlore.dev>
-References: <129387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.faker: 6.6.3 -> 8.9.1
+Date: Tue, 06 Jul 2021 14:15:02 +0000
+Message-ID: <129439.c874798789@nixpkgs.nixlore.dev>
+In-Reply-To: <129439@nixpkgs.nixlore.dev>
+References: <129439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129387#pullrequestreview-699852670
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129439#issuecomment-874798789
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Uh, I didn't notice 760c099180.  (well, it wasn't pushed when I first created the commit)  Anyway, this PR shouldn't be needed anymore.
