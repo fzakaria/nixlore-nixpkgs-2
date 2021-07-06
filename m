@@ -1,65 +1,36 @@
-From: "Babbaj" <babbaj45@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] looking-glass-obs: init
-Date: Tue, 06 Jul 2021 02:47:04 +0000
-Message-ID: <129395.patch.ad8b9f8c6085@nixpkgs.nixlore.dev>
-In-Reply-To: <129395@nixpkgs.nixlore.dev>
-References: <129395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgcenter: 0.9.0 -> 0.9.1
+Date: Tue, 06 Jul 2021 02:58:47 +0000
+Message-ID: <129396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129395/commits/ad8b9f8c60854dfa48e649b3afd7b57b24029a39
-X-GitHub-Login: babbaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129396
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/default.nix      |  1 +
- .../obs-studio/plugins/looking-glass-obs.nix  | 29 +++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
-index 477f0efa3e09..ef360487a6b1 100644
---- a/pkgs/applications/video/obs-studio/plugins/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/default.nix
-@@ -6,4 +6,5 @@
-   obs-multi-rtmp = libsForQt5.callPackage ./obs-multi-rtmp.nix {};
-   obs-ndi = libsForQt5.callPackage ./obs-ndi.nix {};
-   wlrobs = callPackage ./wlrobs.nix {};
-+  looking-glass-obs = callPackage ./looking-glass-obs.nix {};
- }
-diff --git a/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix b/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix
-new file mode 100644
-index 000000000000..1dbfef2a8649
---- /dev/null
-+++ b/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix
-@@ -0,0 +1,29 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, libbfd, SDL2, obs-studio
-+, looking-glass-client }:
-+
-+stdenv.mkDerivation {
-+  pname = "looking-glass-obs";
-+  version = looking-glass-client.version;
-+
-+  src = looking-glass-client.src;
-+
-+  sourceRoot = "source/obs";
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ obs-studio libbfd SDL2 ];
-+
-+  NIX_CFLAGS_COMPILE = "-mavx";
-+
-+  installPhase = ''
-+    mkdir -p $out/lib/obs-plugins/
-+    mv liblooking-glass-obs.so $out/lib/obs-plugins/
-+  '';
-+
-+  meta = with lib; {
-+    description = "Plugin for OBS Studio for efficient capturing of looking-glass";
-+    homepage = "https://looking-glass.io/docs/stable/obs/";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ babbaj ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
+###### Motivation for this change
+
+https://github.com/lesovsky/pgcenter/releases/tag/v0.9.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129396
+base-commit: 036dc0c709650e0c833822307af801f576d67273
