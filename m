@@ -1,336 +1,239 @@
 From: "Alex Zero" <joseph@marsden.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] intel-sgx: init at 2.13
-Date: Tue, 06 Jul 2021 12:30:14 +0000
-Message-ID: <129432.patch.1da7b6b1284d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/security/sgx: init
+Date: Tue, 06 Jul 2021 12:30:15 +0000
+Message-ID: <129432.patch.319c9ae5821f@nixpkgs.nixlore.dev>
 In-Reply-To: <129432@nixpkgs.nixlore.dev>
 References: <129432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432/commits/1da7b6b1284dbbfe016c6c9282524b352655a0ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432/commits/319c9ae5821f8a053deccb1ef36a9269ef051cc2
 X-GitHub-Login: RealityAnomaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/intel-sgx/default.nix | 296 +++++++++++++++++++
- pkgs/top-level/all-packages.nix              |   3 +
- 2 files changed, 299 insertions(+)
- create mode 100644 pkgs/os-specific/linux/intel-sgx/default.nix
+ .../from_md/release-notes/rl-2111.section.xml |   8 +
+ .../manual/release-notes/rl-2111.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/security/sgx.nix                | 167 ++++++++++++++++++
+ 4 files changed, 178 insertions(+)
+ create mode 100644 nixos/modules/security/sgx.nix
 
-diff --git a/pkgs/os-specific/linux/intel-sgx/default.nix b/pkgs/os-specific/linux/intel-sgx/default.nix
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 7d046d39de75..84870f7c454c 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -57,6 +57,14 @@
+           <link xlink:href="options.html#opt-networking.ucarp.enable">networking.ucarp</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://software.intel.com/content/www/us/en/develop/topics/software-guard-extensions.html">sgx</link>,
++          support for Intel’s Software Guard Extensions (SGX) subsystem,
++          on supported platforms. Available as
++          <link xlink:href="options.html#opt-security.sgx.enable">security.sgx</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           Users of flashrom should migrate to
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 96854ffdd745..dffb10cdef29 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -18,6 +18,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [ucarp](https://download.pureftpd.org/pub/ucarp/README), an userspace implementation of the Common Address Redundancy Protocol (CARP). Available as [networking.ucarp](options.html#opt-networking.ucarp.enable).
+ 
++- [sgx](https://software.intel.com/content/www/us/en/develop/topics/software-guard-extensions.html), support for Intel's Software Guard Extensions (SGX) subsystem, on supported platforms. Available as [security.sgx](options.html#opt-security.sgx.enable).
++
+ - Users of flashrom should migrate to [programs.flashrom.enable](options.html#opt-programs.flashrom.enable) and add themselves to the `flashrom` group to be able to access programmers supported by flashrom.
+ 
+ ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 980e7027c98c..17982c0f970e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -231,6 +231,7 @@
+   ./security/polkit.nix
+   ./security/rngd.nix
+   ./security/rtkit.nix
++  ./security/sgx.nix
+   ./security/wrappers/default.nix
+   ./security/sudo.nix
+   ./security/doas.nix
+diff --git a/nixos/modules/security/sgx.nix b/nixos/modules/security/sgx.nix
 new file mode 100644
-index 000000000000..7e407f56d3d7
+index 000000000000..cfc50a806ed4
 --- /dev/null
-+++ b/pkgs/os-specific/linux/intel-sgx/default.nix
-@@ -0,0 +1,296 @@
-+{ type, debug ? false }:
-+assert builtins.elem type [ "sdk" "psw" ];
-+
-+{ lib
-+, pkgs
-+, cmake
-+, stdenv
-+, fetchurl
-+, fetchFromGitHub
-+, coreutils
-+, autoconf
-+, automake
-+, libtool
-+, curl
-+, ocaml
-+, ocamlPackages
-+, which
-+, file
-+, git
-+, getconf
-+, gnum4
-+, openssl
-+, perl
-+, protobuf
-+, texinfo
-+, bison
-+, flex
-+}:
++++ b/nixos/modules/security/sgx.nix
+@@ -0,0 +1,167 @@
++{ config, lib, pkgs, ... }:
++with lib;
 +let
-+  sgx = rec {
-+    version = "2.13";
-+    prebuiltUrl = "https://download.01.org/intel-sgx/sgx-linux/${version}";
-+  };
-+
-+  dcap = rec {
-+    version = "1.10";
-+    prebuiltUrl = "https://download.01.org/intel-sgx/sgx-dcap/${version}/linux";
-+  };
-+
-+  prebuilt = {
-+    optlib = fetchurl {
-+      url = "${sgx.prebuiltUrl}/optimized_libs_${sgx.version}.tar.gz";
-+      sha256 = "sha256-ok/UKBR6//uGAww0dD6MuVMvfUhH5E6F/Z5DAx1PA1k=";
-+    };
-+
-+    binutils = fetchurl {
-+      url = "${sgx.prebuiltUrl}/as.ld.objdump.gold.r3.tar.gz";
-+      sha256 = "sha256-eUljypD7BWHK8+0r7h2bo5QibzVWic3aKBYebgYgpxM=";
-+    };
-+
-+    ae = fetchurl {
-+      url = "${sgx.prebuiltUrl}/prebuilt_ae_${sgx.version}.tar.gz";
-+      sha256 = "sha256-ggxxP2tFMbe6R1/bKI1hZkcnfVqxYBmYxtxQ12G4hp4=";
-+    };
-+
-+    dcap = fetchurl {
-+      url = "${dcap.prebuiltUrl}/prebuilt_dcap_${dcap.version}.tar.gz";
-+      sha256 = "sha256-lT5oEKWLyV987ifFyC3QfwP0POLNInUAwsPyPZHaWgA=";
-+    };
-+  };
++  cfg = config.security.sgx;
 +in
-+stdenv.mkDerivation {
-+  inherit (sgx) version;
-+  pname = "intel-sgx-${type}";
++{
++  options.security.sgx = {
++    enable = mkEnableOption "Intel SGX";
 +
-+  src = fetchFromGitHub {
-+    owner = "intel";
-+    repo = "linux-sgx";
-+    rev = "sgx_${sgx.version}";
-+    sha256 = "0iifafkh2hw2vy6ch50m5p0gk4nnmkppsc54ss61bhw09w6cfj1l";
-+    fetchSubmodules = true;
++    config = mkOption {
++      type = types.lines;
++      default = "";
++      description = "Configuration for the SGX daemon.";
++    };
++
++    packages = {
++      psw = mkOption {
++        default = pkgs.intel-sgx-psw;
++        defaultText = "pkgs.intel-sgx-psw";
++        description = "The SGX PSW (platform software) package to use.";
++      };
++
++      sdk = mkOption {
++        default = pkgs.intel-sgx-sdk;
++        defaultText = "pkgs.intel-sgx-sdk";
++        description = "The SGX SDK (software development kit) package to use.";
++      };
++
++      driver = mkOption {
++        type = types.package;
++        default = pkgs.linuxPackages.isgx;
++        defaultText = "pkgs.linuxPackages.isgx";
++        description = "The SGX driver package to use.";
++      };
++    };
 +  };
 +
-+  postUnpack = ''
-+    tar -zxf ${prebuilt.optlib} -C $sourceRoot
-+    tar -zxf ${prebuilt.binutils} -C $sourceRoot
-+    tar -zxf ${prebuilt.ae} -C $sourceRoot
-+    tar -zxf ${prebuilt.dcap} -C $sourceRoot/external/dcap_source/QuoteGeneration/
-+  '';
++  config = mkIf cfg.enable {
++    boot.extraModulePackages = [ cfg.packages.driver ];
++    services.udev.packages = [ cfg.packages.psw ];
 +
-+  postPatch = ''
-+    SGX_VERSION=$(awk '/STRFILEVER/ {print $3}' common/inc/internal/se_version.h|sed 's/^\"\(.*\)\"$/\1/')
++    # aesmd depends on auditd
++    security.auditd.enable = true;
 +
-+    substituteInPlace buildenv.mk \
-+        --replace /bin/cp ${coreutils}/bin/cp
-+    substituteInPlace external/dcap_source/QuoteGeneration/buildenv.mk \
-+        --replace /bin/cp ${coreutils}/bin/cp
++    # write service config file
++    environment.etc."aesmd.conf".text = cfg.config;
 +
-+    substituteInPlace external/openmp/Makefile \
-+        --replace '$(RM) -rf openmp_code/final/build $(BUILD_DIR)/libsgx_omp.a' 'rm -f $(BUILD_DIR)/libsgx_omp.a' \
-+        --replace '$(RM) -rf openmp_code' 'echo >/dev/null' \
-+        --replace 'git clone' 'true || git clone'
++    # create service user and groups
++    users = {
++      users.aesmd = {
++        group = "aesmd";
++        isSystemUser = true;
++        extraGroups = [ "sgx_prv" ];
++        description = "Intel SGX Service Account";
++      };
 +
-+    substituteInPlace psw/ae/aesm_service/source/CMakeLists.txt \
-+        --replace '/usr/bin/getconf' '${getconf}/bin/getconf'
-+    
-+    for i in linux/installer/common/sdk/pkgconfig/template/*.pc; do
-+      substituteInPlace $i \
-+        --replace /opt/intel/sgxsdk $out/usr/share/sgxsdk \
-+        --replace @LIB_FOLDER_NAME@ lib64 \
-+        --replace @SGX_VERSION@ $SGX_VERSION
-+    done
-+  '';
++      groups = {
++        aesmd = { };
++        sgx_prv = { };
++      };
++    };
 +
-+  installPhase =
-+    let build = "build/linux";
-+    in
-+    if type == "sdk" then ''
-+      # copy headers
-+      mkdir -p $out/include
-+      cp -r common/inc/* $out/include/
-+      cp psw/enclave_common/sgx_enclave_common.h $out/include/
++    systemd.services.aesmd =
++      let
++        path = "${cfg.packages.psw}/aesm";
++      in
++      {
++        description = "Intel(R) Architectural Enclave Service Manager";
++        after = [ "syslog.target" "network.target" "auditd.service" ];
++        wantedBy = [ "multi-user.target" ];
 +
-+      cp external/ippcp_internal/inc/*.h $out/include/
++        # restart when config file changes
++        restartTriggers = [ config.environment.etc."aesmd.conf".source ];
 +
-+      cp external/dcap_source/QuoteGeneration/quote_wrapper/common/inc/sgx_ql_lib_common.h $out/include/
-+      cp external/dcap_source/QuoteGeneration/quote_wrapper/common/inc/sgx_quote_3.h $out/include/
-+      cp external/dcap_source/QuoteGeneration/quote_wrapper/common/inc/sgx_ql_quote.h $out/include/
-+      cp external/dcap_source/QuoteGeneration/pce_wrapper/inc/sgx_pce.h $out/include/
-+      cp external/dcap_source/QuoteVerification/QvE/Include/sgx_qve_header.h $out/include/
-+      cp external/dcap_source/QuoteVerification/dcap_tvl/sgx_dcap_tvl.h $out/include/
-+      cp external/dcap_source/QuoteVerification/dcap_tvl/sgx_dcap_tvl.edl $out/include/
++        environment = {
++          NAME = "aesm_service";
++          AESM_PATH = "/var/opt/aesmd";
++          LD_LIBRARY_PATH = "${cfg.packages.psw}/lib:${path}";
++        };
 +
-+      cp -r sdk/tlibcxx/include $out/include/libcxx
++        serviceConfig = {
++          ExecStart = "${path}/aesm_service --no-daemon";
++          ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++          ExecStartPre = [ "${pkgs.coreutils}/bin/mkdir -p /var/opt/aesmd/data /var/opt/aesmd/fwdir/data" ];
 +
-+      # copy sample code
-+      cp -r SampleCode $out/SampleCode
-+      mkdir $out/SampleCode/RemoteAttestation/sample_libcrypto
-+      cp ${build}/libsample_libcrypto.so $out/SampleCode/RemoteAttestation/sample_libcrypto/
-+      cp sdk/sample_libcrypto/sample_libcrypto.h $out/SampleCode/RemoteAttestation/sample_libcrypto/
++          Restart = "on-failure";
++          RestartSec = "15s";
 +
-+      # copy libraries
-+      mkdir -p $out/lib64
-+      cp ${build}/libsgx_ptrace.so $out/lib64/
-+      cp ${build}/libsgx_tcrypto.a $out/lib64/
-+      cp ${build}/libsgx_tkey_exchange.a $out/lib64/
-+      cp ${build}/libsgx_trts.a $out/lib64/
-+      cp ${build}/libsgx_trts_sim.a $out/lib64/
-+      cp ${build}/libsgx_tservice.a $out/lib64/
-+      cp ${build}/libsgx_tservice_sim.a $out/lib64/
-+      cp ${build}/libsgx_tstdc.a $out/lib64/
-+      cp ${build}/libsgx_tcxx.a $out/lib64/
-+      cp ${build}/libsgx_tcmalloc.a $out/lib64/
-+      cp ${build}/libsgx_tswitchless.a $out/lib64/
-+      cp ${build}/libsgx_uswitchless.a $out/lib64/
-+      cp ${build}/libsgx_ukey_exchange.a $out/lib64/
-+      cp ${build}/libsgx_capable.a $out/lib64/
-+      cp ${build}/libsgx_capable.so $out/lib64/
-+      cp ${build}/libsgx_uprotected_fs.a $out/lib64/
-+      cp ${build}/libsgx_tprotected_fs.a $out/lib64/
-+      cp ${build}/libsgx_pcl.a $out/lib64/
-+      cp ${build}/libsgx_pclsim.a $out/lib64/
-+      cp ${build}/libsgx_pthread.a $out/lib64/
-+      cp ${build}/libsgx_omp.a $out/lib64/
++          # environment
++          User = "aesmd";
++          Group = "aesmd";
 +
-+      cp ${build}/libsgx_epid_deploy.so $out/lib64/libsgx_epid.so
-+      cp ${build}/libsgx_epid_sim.so $out/lib64/
-+      cp ${build}/libsgx_launch_deploy.so $out/lib64/libsgx_launch.so
-+      cp ${build}/libsgx_launch_sim.so $out/lib64/
-+      cp ${build}/libsgx_quote_ex_deploy.so $out/lib64/libsgx_quote_ex.so
-+      cp ${build}/libsgx_quote_ex_sim.so $out/lib64/
-+      cp ${build}/libsgx_uae_service_deploy.so $out/lib64/libsgx_uae_service.so
-+      cp ${build}/libsgx_uae_service_sim.so $out/lib64/
-+      cp ${build}/libsgx_urts_deploy.so $out/lib64/libsgx_urts.so
-+      cp ${build}/libsgx_urts_sim.so $out/lib64/libsgx_urts_sim.so
++          WorkingDirectory = "/var/opt/aesmd";
++          RuntimeDirectory = "aesmd";
++          RuntimeDirectoryMode = "0755";
++          ReadWritePaths = [ "/var/opt/aesmd" ];
 +
-+      cp -r ${build}/*.a $out/lib64/
-+      cp -r ${build}/*.so $out/lib64/
++          # Hardening
++          CapabilityBoundingSet = "";
++          DevicePolicy = "closed";
++          DeviceAllow = [
++            "/dev/isgx rw"
++            "/dev/sgx rw"
++            "/dev/sgx/enclave rw"
++            "/dev/sgx/provision rw"
++          ];
++          IPAddressDeny = "any";
++          KeyringMode = "private";
++          LockPersonality = true;
++          MemoryDenyWriteExecute = false;
++          NoNewPrivileges = true;
++          NotifyAccess = "none";
++          ProcSubset = "pid";
++          RemoveIPC = true;
 +
-+      cp -r ${build}/gdb-sgx-plugin $out/lib64/
-+      cp external/dcap_source/QuoteGeneration/build/linux/libsgx_dcap_tvl.a $out/lib64/
++          PrivateDevices = false;
++          PrivateMounts = true;
++          PrivateNetwork = false;
++          PrivateTmp = true;
++          PrivateUsers = true;
 +
-+      mkdir -p $out/lib64/cve_2020_0551_cf
-+      cp -r build/linuxCF/*.a $out/lib64/cve_2020_0551_cf/
-+      cp external/dcap_source/QuoteGeneration/build/linuxCF/libsgx_dcap_tvl.a $out/lib64/cve_2020_0551_cf/
++          ProtectClock = true;
++          ProtectControlGroups = true;
++          ProtectHome = true;
++          ProtectKernelLogs = true;
++          ProtectKernelModules = true;
++          ProtectKernelTunables = true;
++          ProtectHostname = true;
++          ProtectProc = "invisible";
++          ProtectSystem = "strict";
++          RestrictAddressFamilies = [ "AF_UNIX" ];
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
 +
-+      mkdir -p $out/lib64/cve_2020_0551_load
-+      cp -r build/linuxLOAD/*.a $out/lib64/cve_2020_0551_load/
-+      cp external/dcap_source/QuoteGeneration/build/linuxLOAD/libsgx_dcap_tvl.a $out/lib64/cve_2020_0551_load/
++          # needs the ipc syscall in order to run
++          SystemCallFilter = [
++            "@system-service"
++            "~@aio"
++            "~@clock"
++            "~@cpu-emulation"
++            "~@chown"
++            "~@debug"
++            "~@keyring"
++            "~@memlock"
++            "~@module"
++            "~@mount"
++            "~@raw-io"
++            "~@reboot"
++            "~@swap"
++            "~@privileged"
++            "~@resources"
++            "~@setuid"
++            "~@sync"
++            "~@timer"
++          ];
++          SystemCallArchitectures = "native";
++          SystemCallErrorNumber = "EPERM";
++        };
++      };
 +
-+      # copy pkgconfig
-+      mkdir -p $out/lib64/pkgconfig
-+      cp -r linux/installer/common/sdk/pkgconfig/template/*.pc $out/lib64/pkgconfig/
-+
-+      # copy binaries
-+      mkdir -p $out/bin
-+      cp ${build}/sgx_config_cpusvn $out/bin/
-+      cp ${build}/sgx_edger8r $out/bin/
-+      cp ${build}/sgx_sign $out/bin/
-+      cp ${build}/sgx_encrypt $out/bin/
-+      cp ${build}/gdb-sgx-plugin/sgx-gdb $out/bin/
-+
-+      # link sdk folder (several tools expect this exact folder structure)
-+      SDK_DIR=$out/usr/share/sgxsdk
-+      mkdir -p $SDK_DIR
-+      cp common/buildenv.mk $SDK_DIR/
-+
-+      ln -s $out/include $SDK_DIR/include
-+      ln -s $out/lib64 $SDK_DIR/lib64
-+
-+      mkdir -p $SDK_DIR/bin
-+      ln -s $out/bin $SDK_DIR/bin/x86
-+      ln -s $out/bin $SDK_DIR/bin/x64
-+    '' else ''
-+      # copy service binaries
-+      mkdir -p $out/aesm
-+      cp ${build}/libipc.so $out/aesm/
-+      cp ${build}/liboal.so $out/aesm/
-+      cp ${build}/libutils.so $out/aesm/
-+      cp ${build}/libdcap_quoteprov.so $out/aesm/
-+      cp ${build}/libsgx_default_qcnl_wrapper.so $out/aesm/
-+      cp ${build}/liburts_internal.so $out/aesm/
-+      cp ${build}/libCppMicroServices.so.4.0.0 $out/aesm/
-+      cp ${build}/aesm_service $out/aesm/
-+
-+      # signed binaries
-+      cp ${build}/le_prod_css.bin $out/aesm/
-+      cp ${build}/libsgx_le.signed.so $out/aesm/
-+      cp ${build}/libsgx_pve.signed.so $out/aesm/
-+      cp ${build}/libsgx_qe.signed.so $out/aesm/
-+      cp ${build}/libsgx_pce.signed.so $out/aesm/
-+
-+      cp external/dcap_source/QuoteGeneration/psw/ae/data/prebuilt/libsgx_qe3.signed.so $out/aesm/
-+      cp external/dcap_source/QuoteGeneration/build/linux/libsgx_pce_logic.so $out/aesm/
-+      cp external/dcap_source/QuoteGeneration/build/linux/libsgx_qe3_logic.so $out/aesm/
-+
-+      # copy bundle binaries
-+      mkdir -p $out/aesm/bundles
-+      cp ${build}/bundles/libepid_quote_service_bundle.so $out/aesm/bundles/
-+      cp ${build}/bundles/lible_launch_service_bundle.so $out/aesm/bundles/
-+      cp ${build}/bundles/liblinux_network_service_bundle.so $out/aesm/bundles/
-+      cp ${build}/bundles/libpce_service_bundle.so $out/aesm/bundles/
-+      cp ${build}/bundles/libepid_quote_service_bundle.so $out/aesm/bundles/
-+      cp ${build}/bundles/libecdsa_quote_service_bundle.so $out/aesm/bundles/
-+      cp ${build}/bundles/libquote_ex_service_bundle.so $out/aesm/bundles/
-+
-+      mkdir -p $out/aesm/data
-+      cp psw/ae/aesm_service/data/white_list_cert_to_be_verify.bin $out/aesm/data/
-+
-+      # render: copy shared libraries
-+      mkdir -p $out/lib64
-+      cp ${build}/libsgx_uae_service.so $out/lib64/
-+      cp ${build}/libsgx_epid.so $out/lib64/libsgx_epid.so.1
-+      cp ${build}/libsgx_launch.so $out/lib64/libsgx_launch.so.1
-+      cp ${build}/libsgx_quote_ex.so $out/lib64/libsgx_quote_ex.so.1
-+      cp ${build}/libsgx_urts.so $out/lib64/
-+      cp ${build}/libsgx_enclave_common.so $out/lib64/libsgx_enclave_common.so.1
-+
-+      # install provided udev rules
-+      mkdir -p $out/etc/udev/rules.d
-+      cp linux/installer/common/libsgx-enclave-common/91-sgx-enclave.rules $out/etc/udev/rules.d/
-+      cp linux/installer/common/sgx-aesm-service/92-sgx-provision.rules $out/etc/udev/rules.d/
-+    '';
-+
-+  # PSW "depends on itself" because it needs SDK headers to compile
-+  buildInputs = [
-+    curl
-+    openssl
-+  ] ++ (lib.optional (type == "psw") pkgs.intel-sgx-sdk);
-+
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    cmake
-+    libtool
-+    ocaml
-+    ocamlPackages.ocamlbuild
-+    perl
-+    protobuf
-+    which
-+    file
-+    git
-+    gnum4
-+    texinfo
-+    bison
-+    flex
-+  ];
-+
-+  makeFlags = [ type ]
-+    # include the path to the SDK for PSW builds which depend on it
-+    ++ lib.optional (type == "psw") "SGX_SDK=${pkgs.intel-sgx-sdk}/usr/share/sgxsdk"
-+    ++ lib.optional debug "DEBUG=1";
-+
-+  # must disable hardening for debug builds
-+  hardeningDisable = lib.optional debug "fortify";
-+
-+  dontUseCmakeConfigure = true;
-+
-+  meta = with lib; {
-+    description = "Intel SGX for Linux";
-+    homepage = "https://01.org/intel-softwareguard-extensions";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ citadelcore ];
-+    platforms = platforms.linux;
++    systemd.tmpfiles.rules = [
++      "d /var/opt/aesmd 0750 aesmd aesmd - -"
++      "z /var/opt/aesmd 0750 aesmd aesmd - -"
++    ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3cc31b810bb..04abb591022d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20603,6 +20603,9 @@ in
- 
-   intel-ocl = callPackage ../os-specific/linux/intel-ocl { };
- 
-+  intel-sgx-sdk = callPackage (import ../os-specific/linux/intel-sgx { type = "sdk"; }) { };
-+  intel-sgx-psw = callPackage (import ../os-specific/linux/intel-sgx { type = "psw"; }) { };
-+
-   iomelt = callPackage ../os-specific/linux/iomelt { };
- 
-   iotop = callPackage ../os-specific/linux/iotop { };
