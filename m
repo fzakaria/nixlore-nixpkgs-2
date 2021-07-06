@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfm: fix build with custom config
-Date: Tue, 06 Jul 2021 00:24:26 +0000
-Message-ID: <128826.merged.1625531066@nixpkgs.nixlore.dev>
-In-Reply-To: <128826@nixpkgs.nixlore.dev>
-References: <128826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdctl: 0.8.3 -> 0.9.0 -> 0.10.0
+Date: Tue, 06 Jul 2021 00:31:36 +0000
+Message-ID: <128948.merged.1625531496@nixpkgs.nixlore.dev>
+In-Reply-To: <128948@nixpkgs.nixlore.dev>
+References: <128948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128948
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f978a3a01f82c7d4d9edac0916a99a430d343b75.
+Merged into master as 4694e6d7dd2d89dabf5d8d65ec13b2bda164b44c.
