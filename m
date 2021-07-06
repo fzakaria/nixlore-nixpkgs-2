@@ -1,38 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.ropgadget: 6.5 -> 6.6
-Date: Tue, 06 Jul 2021 08:07:09 +0000
-Message-ID: <129411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.ROPGadget: 6.5 -> 6.6
+Date: Tue, 06 Jul 2021 08:07:10 +0000
+Message-ID: <129411.patch.cb7d50dc6a81@nixpkgs.nixlore.dev>
+In-Reply-To: <129411@nixpkgs.nixlore.dev>
+References: <129411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129411/commits/cb7d50dc6a81dc470cbb744de8473f8a881ec4fe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream 6.6
-
-Change log: https://github.com/JonathanSalwan/ROPgadget/releases/tag/v6.6
-
-Renaming from `ROPGadget` to `ropgadget`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129411
-base-commit: 56e7135fde78b5e3cb3f96c2e107978ad3a666f5
+ .../python-modules/ROPGadget/default.nix      | 28 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ROPGadget/default.nix b/pkgs/development/python-modules/ROPGadget/default.nix
+index 6be0ed48e289..aaf31f06a1cc 100644
+--- a/pkgs/development/python-modules/ROPGadget/default.nix
++++ b/pkgs/development/python-modules/ROPGadget/default.nix
+@@ -1,16 +1,30 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, capstone}:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, capstone
++}:
+ 
+ buildPythonPackage rec {
+-  pname = "ROPGadget";
++  pname = "ropgadget";
+   version = "6.6";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "dc61186e0114ec67ec7ce374df8fd2ddc2a7cba129a1242338e900a7483fba22";
++  src = fetchFromGitHub {
++    owner = "JonathanSalwan";
++    repo = "ROPgadget";
++    rev = "v${version}";
++    sha256 = "1i0gx0cwhxk6d8byvck17hh83szz3k6ndd118ha3q0r0msap0lz1";
+   };
+ 
+-  propagatedBuildInputs = [ capstone ];
++  propagatedBuildInputs = [
++    capstone
++  ];
++
++  # Test suite is working with binaries
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "ropgadget"
++  ];
+ 
+   meta = with lib; {
+     description = "Tool to search for gadgets in binaries to facilitate ROP exploitation";
