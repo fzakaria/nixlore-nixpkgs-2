@@ -1,17 +1,27 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "cburstedde" <cburstedde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_ck: init at 5.12.0
-Date: Tue, 06 Jul 2021 04:52:45 +0000
-Message-ID: <128897.c874458046@nixpkgs.nixlore.dev>
-In-Reply-To: <128897@nixpkgs.nixlore.dev>
-References: <128897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] petsc: refactor using mpi and p4est
+Date: Tue, 06 Jul 2021 05:52:52 +0000
+Message-ID: <128856.rc664253935@nixpkgs.nixlore.dev>
+In-Reply-To: <128856.rc662415034@nixpkgs.nixlore.dev>
+References: <128856@nixpkgs.nixlore.dev> <128856.rc662415034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128897#issuecomment-874458046
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128856#discussion_r664253935
+X-GitHub-Login: cburstedde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is not great that so much fails to build with it.
+> diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
+> @@ -30,23 +53,35 @@ stdenv.mkDerivation rec {
+> [...]
+> +      ''}
+> +      ${if withp4est then ''
+> +        "--with-p4est=1"
+> +        "--with-zlib-include=${zlib.dev}/include"
+> +        "--with-zlib-lib=-L${zlib}/lib -lz"
+> +      '' else ""}
+>        "--with-blas-lib=[${blas}/lib/libblas.so,${gfortran.cc.lib}/lib/libgfortran.a]"
+>        "--with-lapack-lib=[${lapack}/lib/liblapack.so,${gfortran.cc.lib}/lib/libgfortran.a]"
 
-Close PR?
+Just tested with blis 32, builds and checks ok on my home box.
