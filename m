@@ -1,65 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.types-requests: init at 2.25.0
-Date: Tue, 06 Jul 2021 15:36:33 +0000
-Message-ID: <129452.patch.b9b7ffd83306@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.censys: 1.1.1 -> 2.0.3
+Date: Tue, 06 Jul 2021 15:36:34 +0000
+Message-ID: <129452.patch.1a3723eeab81@nixpkgs.nixlore.dev>
 In-Reply-To: <129452@nixpkgs.nixlore.dev>
 References: <129452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129452/commits/b9b7ffd83306a70170e5336f1f1e174b4ab4bff4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129452/commits/1a3723eeab81849ca0888eab5f0f4cadd4fdb1a5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/types-requests/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-requests/default.nix
+ .../python-modules/censys/default.nix         | 35 +++++++++++++------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
-new file mode 100644
-index 000000000000..0450da3f1a71
---- /dev/null
-+++ b/pkgs/development/python-modules/types-requests/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
+diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
+index 23c883a48a4c..b3d152efab16 100644
+--- a/pkgs/development/python-modules/censys/default.nix
++++ b/pkgs/development/python-modules/censys/default.nix
+@@ -2,49 +2,62 @@
+ , backoff
+ , buildPythonPackage
+ , fetchFromGitHub
++, parameterized
+ , pytestCheckHook
++, pythonOlder
+ , requests
+-, pytestcov
+ , requests-mock
+-, parameterized
++, responses
++, rich
++, types-requests
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "censys";
+-  version = "1.1.1";
++  version = "2.0.3";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "censys";
+     repo = "censys-python";
+-    rev = version;
+-    sha256 = "06jwk0ps80fjzbsy24qn5bsggfpgn4ccjzjz65cdh0ap1mfvh5jf";
++    rev = "v${version}";
++    sha256 = "0ga5f6xv6rylfvalnl3cflr0w30r771gb05n5cjhxisb8an0qcb6";
+   };
+ 
+   propagatedBuildInputs = [
+     backoff
+     requests
++    rich
++    types-requests
+   ];
+ 
+   checkInputs = [
+-    pytestcov
++    parameterized
+     pytestCheckHook
+     requests-mock
+-    parameterized
++    responses
+   ];
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "rich==10.3.0" "rich" \
++      --replace "types-requests==0.1.11" "types-requests"
++    substituteInPlace pytest.ini --replace \
++      " --cov -rs -p no:warnings" ""
++  '';
 +
-+buildPythonPackage rec {
-+  pname = "types-requests";
-+  version = "2.25.0";
+   # The tests want to write a configuration file
+   preCheck = ''
+     export HOME=$(mktemp -d)
+     mkdir -p $HOME
+-    '';
+-  # All other tests require an API key
+-  pytestFlagsArray = [ "tests/test_config.py" ];
++  '';
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "022q31fgiyq6zfjv4pbpg10hh9m7x91wqfc6bdyin50hf980q3gf";
-+  };
-+
-+  # Modules doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "requests-stubs" ];
-+
-+  meta = with lib; {
-+    description = "Typing stubs for requests";
-+    homepage = "https://github.com/python/typeshed";
-+    license = licenses.asl20;
+   pythonImportsCheck = [ "censys" ];
+ 
+   meta = with lib; {
+     description = "Python API wrapper for the Censys Search Engine (censys.io)";
+     homepage = "https://github.com/censys/censys-python";
+     license = with licenses; [ asl20 ];
+-    maintainers = [ maintainers.fab ];
 +    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1d181b7f954..fdaa20bd6669 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8745,6 +8745,8 @@ in {
- 
-   types-decorator = callPackage ../development/python-modules/types-decorator { };
- 
-+  types-requests = callPackage ../development/python-modules/types-requests { };
-+
-   typesentry = callPackage ../development/python-modules/typesentry { };
- 
-   typesystem = callPackage ../development/python-modules/typesystem { };
+   };
+ }
