@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeself: disable tests for now, working around #110149
-Date: Tue, 06 Jul 2021 19:59:00 +0000
-Message-ID: <129412.c875042105@nixpkgs.nixlore.dev>
-In-Reply-To: <129412@nixpkgs.nixlore.dev>
-References: <129412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bore: init at 0.3.3
+Date: Tue, 06 Jul 2021 20:05:37 +0000
+Message-ID: <129295.merged.1625601937@nixpkgs.nixlore.dev>
+In-Reply-To: <129295@nixpkgs.nixlore.dev>
+References: <129295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129412#issuecomment-875042105
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129295
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right, I forgot the previously merged PR that didn't solve it... so I picked it directly.  Both channels should get unblocked now.
+Merged into master as 8eb54b8e0907ce37ba0eeeacfb67676d42d857bc.
