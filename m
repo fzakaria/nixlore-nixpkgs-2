@@ -1,17 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] electron-cash: fix build on darwin
-Date: Tue, 06 Jul 2021 21:53:37 +0000
-Message-ID: <129477.r700411428@nixpkgs.nixlore.dev>
-In-Reply-To: <129477@nixpkgs.nixlore.dev>
-References: <129477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trash-cli: 0.21.6.10.1 -> 0.21.6.30
+Date: Tue, 06 Jul 2021 21:55:35 +0000
+Message-ID: <129480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129477#pullrequestreview-700411428
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129480
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bumpy bump
 
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129480
+base-commit: a2cfe3fb7ee689165a5dfc35b39bc16000c68082
