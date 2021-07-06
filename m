@@ -1,23 +1,25 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: fix build for darwin
-Date: Tue, 06 Jul 2021 15:40:21 +0000
-Message-ID: <129447.rc664671152@nixpkgs.nixlore.dev>
-In-Reply-To: <129447.rc664646208@nixpkgs.nixlore.dev>
-References: <129447@nixpkgs.nixlore.dev> <129447.rc664646208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.censys: 1.1.1 -> 2.0.3
+Date: Tue, 06 Jul 2021 15:41:30 +0000
+Message-ID: <129452.c874870301@nixpkgs.nixlore.dev>
+In-Reply-To: <129452@nixpkgs.nixlore.dev>
+References: <129452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129447#discussion_r664671152
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129452#issuecomment-874870301
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-> @@ -26,7 +26,7 @@ buildGoPackage rec {
->    postInstall = ''
->      echo "complete -C $out/bin/vault vault" > vault.bash
->      installShellCompletion vault.bash
-> -
-> +  '' + lib.optionalString (!stdenv.isDarwin) ''
+Result of `nixpkgs-review pr 129452` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-will do
+  7 packages built:
+
+- python38Packages.censys
+- python38Packages.types-decorator
+- python38Packages.types-requests
+- python39Packages.censys
+- python39Packages.types-decorator
+- python39Packages.types-requests
+- theharvester
