@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datadog: 0.41.0 -> 0.42.0
-Date: Tue, 06 Jul 2021 08:50:36 +0000
-Message-ID: <128974.merged.1625561436@nixpkgs.nixlore.dev>
-In-Reply-To: <128974@nixpkgs.nixlore.dev>
-References: <128974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bytecode: 0.11.0 -> 0.12.0
+Date: Tue, 06 Jul 2021 08:57:50 +0000
+Message-ID: <129046.rc664369431@nixpkgs.nixlore.dev>
+In-Reply-To: <129046.rc663331239@nixpkgs.nixlore.dev>
+References: <129046@nixpkgs.nixlore.dev> <129046.rc663331239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128974
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129046#discussion_r664369431
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f349a085dd6514a528928b1fcfd26783e67a2d4c.
+> diff --git a/pkgs/development/python-modules/bytecode/default.nix b/pkgs/development/python-modules/bytecode/default.nix
+> @@ -2,23 +2,31 @@
+> [...]
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "097k83zr0z71pha7bafzhs4ink174wk9ls2883bic274rihsnc5r";
+> +    sha256 = "sha256-CEfDoJ+JlnxLLVnSxv7bEN891tmwG9zAvtT8GNvp8JU=";
+>    };
+>  
+> -  disabled = pythonOlder "3.5";
+> +  propagatedBuildInputs = lib.optionals (pythonOlder "3.6") [
+
+No, we don't.
