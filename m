@@ -1,23 +1,31 @@
-From: "ldeck" <ldeck@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: darwin stdenv can't bootstrap on macOS 11.0 Big Sur
-Date: Tue, 06 Jul 2021 17:06:25 +0000
-Message-ID: <104580.c874933639@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jul 2021 17:08:24 +0000
+Message-ID: <104580.c874934907@nixpkgs.nixlore.dev>
 In-Reply-To: <104580@nixpkgs.nixlore.dev>
 References: <104580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104580#issuecomment-874933639
-X-GitHub-Login: ldeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104580#issuecomment-874934907
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thefloweringash @LnL7 I see this was closed as fixed, but I'm still seeing issues (on a fresh Big Sur 11.4 install) with `ld: file not found: /usr/lib/system/libcache.dylib for architecture x86_64`
+Niv is likely pinning an older version of nixpkgs without this issue fixed
+
+Get Outlook for iOS<https://aka.ms/o0ukef>
+________________________________
+From: ldeck ***@***.***>
+Sent: Tuesday, July 6, 2021 1:06:38 PM
+To: NixOS/nixpkgs ***@***.***>
+Cc: Michael Francis ***@***.***>; Mention ***@***.***>
+Subject: Re: [NixOS/nixpkgs] darwin stdenv can't bootstrap on macOS 11.0 Big Sur (#104580)
+
+@thefloweringash<https://github.com/thefloweringash> @LnL7<https://github.com/LnL7> I see this was closed as fixed, but I'm still seeing issues (on a fresh Big Sur 11.4 install) with ld: file not found: /usr/lib/system/libcache.dylib for architecture x86_64
 
 Am I missing some work-around?
 
-
-```
 % nix-shell --run "niv update"
 ...
 building '/nix/store/nh146kfyhf0lra9nry12z2n44m59zszg-niv-0.2.18.drv'...
@@ -38,9 +46,7 @@ clang-7: error: linker command failed with exit code 1 (use -v to see invocation
 `cc' failed in phase `Linker'. (Exit code: 1)
 builder for '/nix/store/nh146kfyhf0lra9nry12z2n44m59zszg-niv-0.2.18.drv' failed with exit code 1
 error: build of '/nix/store/nh146kfyhf0lra9nry12z2n44m59zszg-niv-0.2.18.drv' failed
-```
 
-```
 nix-shell -p nix-info --run "nix-info -m"
 these paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
   /nix/store/xycwyp06s3hjafaiplh1f87jsn36mwps-nix-info
@@ -54,4 +60,7 @@ copying path '/nix/store/xycwyp06s3hjafaiplh1f87jsn36mwps-nix-info' from 'https:
  - version: `nix-env (Nix) 2.3.12`
  - channels(ldeck): `"nixpkgs-21.11pre300283.f930ea227ce"`
  - nixpkgs: `/Users/ldeck/.nix-defexpr/channels/nixpkgs`
-```
+
+—
+You are receiving this because you were mentioned.
+Reply to this email directly, view it on GitHub<https://github.com/NixOS/nixpkgs/issues/104580#issuecomment-874933639>, or unsubscribe<https://github.com/notifications/unsubscribe-auth/AADYXE5VOHZ65DRLYQRYIY3TWMZZ5ANCNFSM4T6L6LRA>.
