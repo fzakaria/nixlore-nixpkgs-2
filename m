@@ -1,26 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bytecode: 0.11.0 -> 0.12.0
-Date: Tue, 06 Jul 2021 09:08:47 +0000
-Message-ID: <129046.c874594370@nixpkgs.nixlore.dev>
-In-Reply-To: <129046@nixpkgs.nixlore.dev>
-References: <129046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.parsedatetime: skip impure tests
+Date: Tue, 06 Jul 2021 09:10:13 +0000
+Message-ID: <128781.rc664378656@nixpkgs.nixlore.dev>
+In-Reply-To: <128781.rc663084451@nixpkgs.nixlore.dev>
+References: <128781@nixpkgs.nixlore.dev> <128781.rc663084451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129046#issuecomment-874594370
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128781#discussion_r664378656
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129046` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/parsedatetime/default.nix b/pkgs/development/python-modules/parsedatetime/default.nix
+> @@ -17,13 +16,22 @@ buildPythonPackage rec {
+> [...]
+> +
+> +  disabledTests = [
+> +    # https://github.com/bear/parsedatetime/issues/263
+> +    "testDate3ConfusedHourAndYear"
+> +    # https://github.com/bear/parsedatetime/issues/215
+> +    "testFloat"
+> +  ];
+> +  pythonImportChecks = [ "parsedatetime" ];
 
-  8 packages built:
-
-- inkcut
-- inkscape-extensions.inkcut
-- python38Packages.bytecode
-- python38Packages.enaml
-- python38Packages.enamlx
-- python39Packages.bytecode
-- python39Packages.enaml
-- python39Packages.enamlx
+!
