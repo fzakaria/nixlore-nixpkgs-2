@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glusterfs: 9.2 -> 9.3
-Date: Tue, 06 Jul 2021 17:30:51 +0000
-Message-ID: <129266.merged.1625592651@nixpkgs.nixlore.dev>
-In-Reply-To: <129266@nixpkgs.nixlore.dev>
-References: <129266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-cash: fix build on darwin
+Date: Tue, 06 Jul 2021 17:32:55 +0000
+Message-ID: <129466.c874951031@nixpkgs.nixlore.dev>
+In-Reply-To: <129466@nixpkgs.nixlore.dev>
+References: <129466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129266
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129466#issuecomment-874951031
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58902f4565ee5ca6f15a8368c6cef8d0e9f3ef17.
+Result of `nixpkgs-review pr 129466` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- electron-cash
