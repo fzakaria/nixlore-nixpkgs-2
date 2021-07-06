@@ -1,35 +1,40 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "Justinas Stankevicius" <justinas@justinas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.cloudflare: update source, 2.7.0 -> 2.23.0
-Date: Tue, 06 Jul 2021 16:34:49 +0000
-Message-ID: <129461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.cloudflare: update source, 2.7.0 -> 2.23.0
+Date: Tue, 06 Jul 2021 16:34:50 +0000
+Message-ID: <129461.patch.77a2f3889297@nixpkgs.nixlore.dev>
+In-Reply-To: <129461@nixpkgs.nixlore.dev>
+References: <129461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129461/commits/77a2f3889297a9d1fa12cf78ddd4ea5cc621b066
 X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The [original repo](https://github.com/hashicorp/terraform-provider-cloudflare) has been archived and development now continues on https://github.com/cloudflare/terraform-provider-cloudflare
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129461
-base-commit: 9282b2f5a47e3e327ab563442fcb5ea5f34f099d
+ .../cluster/terraform-providers/providers.json         | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 03cceb4b868e..e738a6ad7753 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -175,11 +175,13 @@
+     "version": "0.1.0"
+   },
+   "cloudflare": {
+-    "owner": "terraform-providers",
++    "owner": "cloudflare",
++    "provider-source-address": "registry.terraform.io/cloudflare/cloudflare",
+     "repo": "terraform-provider-cloudflare",
+-    "rev": "v2.7.0",
+-    "sha256": "1r18lxhfi2sd42ja4bzxbkf5bli8iljrpqbgdcn1a7rcf44vnxa2",
+-    "version": "2.7.0"
++    "rev": "v2.23.0",
++    "sha256": "0cyw6lddw3pj5lqra78qn0nd16ffay86vc8sqa68grx7ik9jgn7l",
++    "vendorSha256": "19fdwif81lqp848jhawd09b0lalslrwadd519vsdw03v2wp4p962",
++    "version": "2.23.0"
+   },
+   "cloudinit": {
+     "owner": "hashicorp",
