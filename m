@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RealityAnomaly" <RealityAnomaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-07-03 -> 2021-07-06
-Date: Tue, 06 Jul 2021 12:49:57 +0000
-Message-ID: <129420.merged.1625575797@nixpkgs.nixlore.dev>
-In-Reply-To: <129420@nixpkgs.nixlore.dev>
-References: <129420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openenclave: init at 0.14.0
+Date: Tue, 06 Jul 2021 12:50:37 +0000
+Message-ID: <129388.rc664525063@nixpkgs.nixlore.dev>
+In-Reply-To: <129388.rc664477983@nixpkgs.nixlore.dev>
+References: <129388@nixpkgs.nixlore.dev> <129388.rc664477983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129420
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129388#discussion_r664525063
+X-GitHub-Login: RealityAnomaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f51caec3fc179127011da5568d572f096971ac63.
+> diff --git a/pkgs/development/libraries/openenclave/default.nix b/pkgs/development/libraries/openenclave/default.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +, python3
+> +}:
+> +let
+> +  intelTools = rec {
+> +    version = "2.13";
+> +    url = "https://download.01.org/intel-sgx/sgx-linux/${version}";
+> +    src = fetchurl {
+> +      url = "${url}/as.ld.objdump.gold.r3.tar.gz";
+
+Changed.
