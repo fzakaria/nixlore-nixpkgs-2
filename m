@@ -1,26 +1,15 @@
-From: "bezmuth" <bezmuth@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] citra 2020-12-07 -> 2021-06-22
-Date: Tue, 06 Jul 2021 19:41:18 +0000
-Message-ID: <128541.rc664830202@nixpkgs.nixlore.dev>
-In-Reply-To: <128541.rc661072292@nixpkgs.nixlore.dev>
-References: <128541@nixpkgs.nixlore.dev> <128541.rc661072292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tt-rss: 2021-01-29 -> 2021-06-23 and modules/tt-rss: updated config.php creation
+Date: Tue, 06 Jul 2021 21:20:36 +0000
+Message-ID: <128141.c875089708@nixpkgs.nixlore.dev>
+In-Reply-To: <128141@nixpkgs.nixlore.dev>
+References: <128141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128541#discussion_r664830202
-X-GitHub-Login: bezmuth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128141#issuecomment-875089708
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/citra/default.nix b/pkgs/misc/emulators/citra/default.nix
-> @@ -2,13 +2,13 @@
->  
->  mkDerivation {
->    pname = "citra";
-> -  version = "2020-12-07";
-> +  version = "2021-06-22";
->  
->    # Submodules
->    src = fetchgit {
-
-Awesome, sorry about that I couldn't find the fetchers docs.
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes
