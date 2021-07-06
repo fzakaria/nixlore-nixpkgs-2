@@ -1,27 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivial-builders.nix: nixpkgs-fmt
-Date: Tue, 06 Jul 2021 14:38:47 +0000
-Message-ID: <129392.rc664616955@nixpkgs.nixlore.dev>
-In-Reply-To: <129392.rc664250722@nixpkgs.nixlore.dev>
-References: <129392@nixpkgs.nixlore.dev> <129392.rc664250722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/security/sgx: init
+Date: Tue, 06 Jul 2021 14:39:09 +0000
+Message-ID: <129432.rc664617330@nixpkgs.nixlore.dev>
+In-Reply-To: <129432.patch.1da7b6b1284d@nixpkgs.nixlore.dev>
+References: <129432@nixpkgs.nixlore.dev> <129432.patch.1da7b6b1284d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129392#discussion_r664616955
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432#discussion_r664617330
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -572,49 +576,51 @@ rec {
+> diff --git a/pkgs/os-specific/linux/intel-sgx/default.nix b/pkgs/os-specific/linux/intel-sgx/default.nix
+> @@ -0,0 +1,286 @@
 > [...]
-> -   * passthru.tests.version = testVersion {
-> -   *   package = key;
-> -   *   command = "KeY --help";
-> -   *   # Wrong '2.5' version in the code. Drop on next version.
-> -   *   version = "2.5";
-> -   * };
-> -   */
-> +    *
+> +      cp ${build}/gdb-sgx-plugin/sgx-gdb $out/bin/
+> +
+> +      # link sdk folder (several tools expect this exact folder structure)
+> +      mkdir -p $out/sdk
+> +      cp common/buildenv.mk $out/sdk/
+> +
+> +      ln -s $out/include $out/sdk/include
+> +      ln -s $out/lib $out/sdk/lib
 
-happy to wait
+Can the sdk directory be moved to follow FHS?
