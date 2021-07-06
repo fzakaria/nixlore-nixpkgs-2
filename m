@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-web: 1.7.31 -> 1.7.32
-Date: Tue, 06 Jul 2021 12:40:34 +0000
-Message-ID: <129433.patch.3cfd0dc63d4a@nixpkgs.nixlore.dev>
-In-Reply-To: <129433@nixpkgs.nixlore.dev>
-References: <129433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcamera: init at 1.0.0
+Date: Tue, 06 Jul 2021 12:44:20 +0000
+Message-ID: <129387.rc664520198@nixpkgs.nixlore.dev>
+In-Reply-To: <129387.patch.6d8ce7e73f22@nixpkgs.nixlore.dev>
+References: <129387@nixpkgs.nixlore.dev> <129387.patch.6d8ce7e73f22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129433/commits/3cfd0dc63d4a7d5015125c08a3ec2350347a3a54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129387#discussion_r664520198
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/element/element-web.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    # IPA and signing
+> +    gnutls
+> +    openssl
+> +    boost
+> +
+> +    # gstreamer integration
+> +    gst_all_1.gstreamer
+> +    gst_all_1.gst-plugins-base
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-index d9aec35b04b1..602c8897f008 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-@@ -12,11 +12,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "element-web";
--  version = "1.7.31";
-+  version = "1.7.32";
- 
-   src = fetchurl {
-     url = "https://github.com/vector-im/element-web/releases/download/v${version}/element-v${version}.tar.gz";
--    sha256 = "1p0vg5bkri7qiqv5yic56hjjbb5zvhvyzsm5zi7fx3yb7zdxmr3f";
-+    sha256 = "sha256-xpRLlytByFjP3ag/v3a4jy/WKlAwngSn3pYEiEa9Fuw=";
-   };
- 
-   installPhase = ''
+How does this integration work?
+
+Is that idea that `libcamera` could be added to https://github.com/NixOS/nixpkgs/blob/3b6c3bee9174dfe56fd0e586449457467abe7116/pkgs/desktops/gnome/apps/cheese/default.nix#L81-L84 and Cheese would use libcamera as a gstreamer source?
