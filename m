@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fort-validator: init at 1.5.0
-Date: Tue, 06 Jul 2021 11:16:15 +0000
-Message-ID: <129389.c874674191@nixpkgs.nixlore.dev>
-In-Reply-To: <129389@nixpkgs.nixlore.dev>
-References: <129389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tayga: init
+Date: Tue, 06 Jul 2021 11:16:16 +0000
+Message-ID: <129390.c874674197@nixpkgs.nixlore.dev>
+In-Reply-To: <129390@nixpkgs.nixlore.dev>
+References: <129390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129389#issuecomment-874674191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129390#issuecomment-874674197
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
