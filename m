@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.10.0 -> 1.10.1
-Date: Tue, 06 Jul 2021 00:22:04 +0000
-Message-ID: <129368.r699454650@nixpkgs.nixlore.dev>
-In-Reply-To: <129368@nixpkgs.nixlore.dev>
-References: <129368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-pidfile: init at 3.0.0
+Date: Tue, 06 Jul 2021 00:22:28 +0000
+Message-ID: <129272.merged.1625530948@nixpkgs.nixlore.dev>
+In-Reply-To: <129272@nixpkgs.nixlore.dev>
+References: <129272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129368#pullrequestreview-699454650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129272
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 2aae258fd552072eb593ee858e20c278ea0d5ec0.
