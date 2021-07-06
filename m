@@ -1,15 +1,15 @@
-From: "delan" <delan@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bore: init at 0.3.3
-Date: Tue, 06 Jul 2021 13:50:43 +0000
-Message-ID: <129295.c874777929@nixpkgs.nixlore.dev>
-In-Reply-To: <129295@nixpkgs.nixlore.dev>
-References: <129295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tfsec: 0.40.7 -> 0.41.0
+Date: Tue, 06 Jul 2021 13:51:06 +0000
+Message-ID: <129406.merged.1625579466@nixpkgs.nixlore.dev>
+In-Reply-To: <129406@nixpkgs.nixlore.dev>
+References: <129406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129295#issuecomment-874777929
-X-GitHub-Login: delan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129406
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback @SuperSandro2000!
+Merged into master as 2337680a13fc894b64aec2fcc2c86302ee70f43d.
