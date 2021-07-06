@@ -1,36 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.censys: 1.1.1 -> 2.0.3
-Date: Tue, 06 Jul 2021 15:36:31 +0000
-Message-ID: <129452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.types-decorator: init at 0.1.5
+Date: Tue, 06 Jul 2021 15:36:32 +0000
+Message-ID: <129452.patch.9e56155e05e6@nixpkgs.nixlore.dev>
+In-Reply-To: <129452@nixpkgs.nixlore.dev>
+References: <129452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129452/commits/9e56155e05e65c42833a0ee185733ab58cdad485
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.0.3
-
-Change log: https://github.com/censys/censys-python/releases/tag/v2.0.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129452
-base-commit: f60054bc89085a0cbacabb814079d672853e3905
+ .../types-decorator/default.nix               | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-decorator/default.nix
+
+diff --git a/pkgs/development/python-modules/types-decorator/default.nix b/pkgs/development/python-modules/types-decorator/default.nix
+new file mode 100644
+index 000000000000..54f531e0f52f
+--- /dev/null
++++ b/pkgs/development/python-modules/types-decorator/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "types-decorator";
++  version = "0.1.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0rfg2s4y23w1xk0502sg2jqbzswalkg6infblyzgf94i4bsg1j48";
++  };
++
++  # Modules doesn't have tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "decorator-stubs" ];
++
++  meta = with lib; {
++    description = "Typing stubs for decorator";
++    homepage = "https://github.com/python/typeshed";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f97c847dac53..c1d181b7f954 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8743,6 +8743,8 @@ in {
+ 
+   typer = callPackage ../development/python-modules/typer { };
+ 
++  types-decorator = callPackage ../development/python-modules/types-decorator { };
++
+   typesentry = callPackage ../development/python-modules/typesentry { };
+ 
+   typesystem = callPackage ../development/python-modules/typesystem { };
