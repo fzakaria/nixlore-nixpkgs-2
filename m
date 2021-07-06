@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.parsedatetime: skip impure tests
-Date: Tue, 06 Jul 2021 09:10:22 +0000
-Message-ID: <128781.r699718856@nixpkgs.nixlore.dev>
-In-Reply-To: <128781@nixpkgs.nixlore.dev>
-References: <128781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bytecode: 0.11.0 -> 0.12.0
+Date: Tue, 06 Jul 2021 09:11:12 +0000
+Message-ID: <129046.r699719843@nixpkgs.nixlore.dev>
+In-Reply-To: <129046@nixpkgs.nixlore.dev>
+References: <129046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128781#pullrequestreview-699718856
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129046#pullrequestreview-699719843
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: raboof <raboof@users.noreply.github.com>
