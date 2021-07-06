@@ -1,46 +1,99 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mackerel-agent: 0.71.2 -> 0.72.1
-Date: Tue, 06 Jul 2021 07:27:02 +0000
-Message-ID: <129407.patch.85a4cd6d4c5e@nixpkgs.nixlore.dev>
-In-Reply-To: <129407@nixpkgs.nixlore.dev>
-References: <129407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packges.celery: fix build
+Date: Tue, 06 Jul 2021 07:28:08 +0000
+Message-ID: <129403.c874527866@nixpkgs.nixlore.dev>
+In-Reply-To: <129403@nixpkgs.nixlore.dev>
+References: <129403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129407/commits/85a4cd6d4c5e10e035b0de21c0ea5916cac387fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129403#issuecomment-874527866
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/mackerel-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 129403` at 2468ca4a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/mackerel-agent/default.nix b/pkgs/servers/monitoring/mackerel-agent/default.nix
-index 988d502e1432..d8987f9e5adc 100644
---- a/pkgs/servers/monitoring/mackerel-agent/default.nix
-+++ b/pkgs/servers/monitoring/mackerel-agent/default.nix
-@@ -2,20 +2,20 @@
- 
- buildGoModule rec {
-   pname = "mackerel-agent";
--  version = "0.71.2";
-+  version = "0.72.1";
- 
-   src = fetchFromGitHub {
-     owner = "mackerelio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-O67xzL4avCOh2x6qJCScOWR2TS1hfP5S6jHHELNbZWQ=";
-+    sha256 = "sha256-pUbZY+TjSZNOrmRarYVUDI0HoIUMY0LacdFSdqQ/7D4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-   checkInputs = lib.optionals (!stdenv.isDarwin) [ nettools ];
-   buildInputs = lib.optionals (!stdenv.isDarwin) [ iproute2 ];
- 
--  vendorSha256 = "sha256-iFWQoAnB0R6XwjdPvOWJdNTmEZ961zE51vDrmZ7r4Jk=";
-+  vendorSha256 = "sha256-trVfF4voye6CQ5WK78yBT86fgSUFyxaCtsZx6kXgYGE=";
- 
-   subPackages = [ "." ];
- 
+  2 packages failed to build:
+
+- python38Packages.flower <https://gist.github.com/a4e651781850308a31309471371aff1e>
+- python39Packages.flower <https://gist.github.com/83e0aec4f2edd50ef5b19584f339ed65>
+
+  17 packages built successfully:
+
+- python38Packages.celery
+- python38Packages.django-raster
+- python38Packages.djmail
+- python39Packages.celery
+- python39Packages.django-raster
+- python39Packages.djmail
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/celery/default.nix:45:5:
+```
+   |
+45 |     maintainers = [ ];
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 129403` at 2468ca4a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python38Packages.flower <https://gist.github.com/f440710f6afdced64e3e41f71fc0fd54>
+- python39Packages.flower <https://gist.github.com/3781ec07890131a5a2d2b934d18a675d>
+
+  17 packages built successfully:
+
+- python38Packages.celery
+- python38Packages.django-raster
+- python38Packages.djmail
+- python39Packages.celery
+- python39Packages.django-raster
+- python39Packages.djmail
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/celery/default.nix:45:5:
+```
+   |
+45 |     maintainers = [ ];
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
