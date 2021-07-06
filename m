@@ -1,38 +1,31 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "Felix Andreas" <felix.andreas95@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] zrythm 1.0.0-alpha.15.0.1
-Date: Tue, 06 Jul 2021 16:02:10 +0000
-Message-ID: <129457.patch.a2789a253697@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] Use libcyaml and libaudec from nixpkgs
+Date: Tue, 06 Jul 2021 16:02:11 +0000
+Message-ID: <129457.patch.1dec7381085b@nixpkgs.nixlore.dev>
 In-Reply-To: <129457@nixpkgs.nixlore.dev>
 References: <129457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129457/commits/a2789a253697bf4eae25d86aa1b449861a14c8b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129457/commits/1dec7381085beb149d5099f7029a515fc5f85e35
 X-GitHub-Login: felix-andreas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/zrythm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/zrythm/default.nix    |     6 +-
+ pkgs/development/libraries/audec/default.nix  |    27 -
+ .../libraries/libcyaml/default.nix            |    27 -
+ pkgs/top-level/all-packages.nix               | 18522 ++++++++--------
+ 4 files changed, 9544 insertions(+), 9038 deletions(-)
+ delete mode 100644 pkgs/development/libraries/audec/default.nix
+ delete mode 100644 pkgs/development/libraries/libcyaml/default.nix
+
+[nixlore: this patch is 1340254 bytes, so its hunks are left out. The file headers below are complete.]
 
 diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
-index c2080797e250..eb1474c82529 100644
---- a/pkgs/applications/audio/zrythm/default.nix
-+++ b/pkgs/applications/audio/zrythm/default.nix
-@@ -42,13 +42,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zrythm";
--  version = "0.8.252";
-+  version = "1.0.0-alpha.15.0.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0m7i8f5y3lvkbflys0iblkl6ksw6kn2b64k6gy10yd549n8adx69";
-+    sha256 = "0ps5rvpb21ndi4ja487j478r80ha68id75xp30ck2wvcv8i18z9l";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/audec/default.nix b/pkgs/development/libraries/audec/default.nix
+diff --git a/pkgs/development/libraries/libcyaml/default.nix b/pkgs/development/libraries/libcyaml/default.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/1dec7381085beb149d5099f7029a515fc5f85e35.patch
