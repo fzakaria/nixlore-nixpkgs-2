@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlfmt: init at 1.0.0
-Date: Tue, 06 Jul 2021 14:56:32 +0000
-Message-ID: <129250.merged.1625583392@nixpkgs.nixlore.dev>
-In-Reply-To: <129250@nixpkgs.nixlore.dev>
-References: <129250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos/btrfs: handle new checksum types in initrd
+Date: Tue, 06 Jul 2021 14:56:52 +0000
+Message-ID: <129438.r700059840@nixpkgs.nixlore.dev>
+In-Reply-To: <129438@nixpkgs.nixlore.dev>
+References: <129438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129250
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129438#pullrequestreview-700059840
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b4ecc3acfa7c780e047fadc1fea0a8685d1907e.
+Approved.
+
+Reviewed-by: glittershark <glittershark@users.noreply.github.com>
