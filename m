@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Link to Libera instead of Freenode
-Date: Tue, 06 Jul 2021 15:16:23 +0000
-Message-ID: <127476.r700082714@nixpkgs.nixlore.dev>
-In-Reply-To: <127476@nixpkgs.nixlore.dev>
-References: <127476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] plasma5: 5.21.5 -> 5.22
+Date: Tue, 06 Jul 2021 16:08:18 +0000
+Message-ID: <127389.c874891851@nixpkgs.nixlore.dev>
+In-Reply-To: <127389@nixpkgs.nixlore.dev>
+References: <127389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127476#pullrequestreview-700082714
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127389#issuecomment-874891851
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-there is no way to go back to freenode so I am fine with this.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Rebasing/updating to 5.22.3
