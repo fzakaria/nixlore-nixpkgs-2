@@ -1,28 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bytecode: 0.11.0 -> 0.12.0
-Date: Tue, 06 Jul 2021 00:01:50 +0000
-Message-ID: <129046.rc664160349@nixpkgs.nixlore.dev>
-In-Reply-To: <129046.patch.6f4741747c89@nixpkgs.nixlore.dev>
-References: <129046@nixpkgs.nixlore.dev> <129046.patch.6f4741747c89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dill: 0.3.1.1 -> 0.3.4
+Date: Tue, 06 Jul 2021 00:02:38 +0000
+Message-ID: <129023.rc664160493@nixpkgs.nixlore.dev>
+In-Reply-To: <129023.patch.1bec00a41183@nixpkgs.nixlore.dev>
+References: <129023@nixpkgs.nixlore.dev> <129023.patch.1bec00a41183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129046#discussion_r664160349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129023#discussion_r664160493
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bytecode/default.nix b/pkgs/development/python-modules/bytecode/default.nix
-> @@ -2,23 +2,31 @@
+> diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
+> @@ -1,37 +1,45 @@
 > [...]
-> -    sha256 = "097k83zr0z71pha7bafzhs4ink174wk9ls2883bic274rihsnc5r";
-> +    sha256 = "sha256-CEfDoJ+JlnxLLVnSxv7bEN891tmwG9zAvtT8GNvp8JU=";
->    };
->  
-> -  disabled = pythonOlder "3.5";
-> +  propagatedBuildInputs = lib.optionals (pythonOlder "3.6") [
-> +    aenum
-> +  ];
+> -      --ignore-files="test_classdef" \
+> -      --ignore-files="test_objects" \
+> -      --ignore-files="test_selected" \
+> -      --exclude="test_the_rest" \
+> -      --exclude="test_importable"
+> -  '';
+> -  # Tests seem to fail because of import pathing and referencing items/classes in modules.
+> -  # Seems to be a Nix/pathing related issue, not the codebase, so disabling failing tests.
 
-```suggestion
-```
+Should we preserve this comment?
