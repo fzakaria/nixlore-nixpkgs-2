@@ -1,27 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "j-brn" <j-brn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] discourse: Updates and fixes
-Date: Tue, 06 Jul 2021 20:06:35 +0000
-Message-ID: <129464.rc664844704@nixpkgs.nixlore.dev>
-In-Reply-To: <129464.rc664826970@nixpkgs.nixlore.dev>
-References: <129464@nixpkgs.nixlore.dev> <129464.rc664826970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kvmfr: init at $looking-glass-client.version
+Date: Tue, 06 Jul 2021 20:07:19 +0000
+Message-ID: <129460.rc664845119@nixpkgs.nixlore.dev>
+In-Reply-To: <129460.rc664834991@nixpkgs.nixlore.dev>
+References: <129460@nixpkgs.nixlore.dev> <129460.rc664834991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129464#discussion_r664844704
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129460#discussion_r664845119
+X-GitHub-Login: j-brn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-canned-replies/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-canned-replies/default.nix
-> @@ -1,11 +1,17 @@
+> diff --git a/pkgs/os-specific/linux/kvmfr/default.nix b/pkgs/os-specific/linux/kvmfr/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> -    sha256 = "0j10kxfr6v2rdd58smg2i7iac46z74qnnjk8b91jd1svazhis1ph";
-> +    rev = "e67bab68594878f50b8fd8ca866f4c168fb37ea4";
-> +    sha256 = "1gi1ivvqwijmcyyn3hmhfyz4slckm4dl7spkw4q7vyqx7gxmg5vn";
-> +  };
+> +  ];
+> +
+> +  installPhase = ''
+> +    install -D kvmfr.ko -t "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/misc/"
+> +  '';
+> +
 > +  meta = with lib; {
-> +    homepage = "https://github.com/discourse/discourse-canned-replies";
-> +    maintainers = with maintainers; [ talyz ];
-> +    license = licenses.gpl2;
+> +    description = ''
 
-Oh, right! Thanks!
+moved to `longDescription` and added a shorter `description`
