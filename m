@@ -1,27 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tts: 0.0.15.1 -> 0.1.2
-Date: Tue, 06 Jul 2021 11:10:19 +0000
-Message-ID: <129170.rc664459667@nixpkgs.nixlore.dev>
-In-Reply-To: <129170.rc663400969@nixpkgs.nixlore.dev>
-References: <129170@nixpkgs.nixlore.dev> <129170.rc663400969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix: switch the default sandbox shell from busybox to dash
+Date: Tue, 06 Jul 2021 11:15:19 +0000
+Message-ID: <129428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129170#discussion_r664459667
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129428
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gruut-ipa/default.nix b/pkgs/development/python-modules/gruut-ipa/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  pname = "gruut-ipa";
-> +  version = "0.9.2";
-> +  format = "setuptools";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "rhasspy";
-> +    repo = pname;
-> +    rev = "df74f7dff562d868ad8088b7251f9e7206271d37";
+The size difference is negligible: 178K -> 195K for me.
+As dash is the default /bin/sh for Debian (and Ubuntu) derivatives,
+I trust it will be more reliable and suitable than busybox.
 
-https://github.com/rhasspy/gruut-ipa/issues/3
+###### Motivation for this change
+
+See #110149 for real-life complications.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129428
+base-commit: 00c86ad14639887ec495b92ada9cd93a75317686
