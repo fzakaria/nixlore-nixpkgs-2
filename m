@@ -1,29 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlmap: 1.5.6 -> 1.5.7
-Date: Tue, 06 Jul 2021 05:11:53 +0000
-Message-ID: <129379.c874465245@nixpkgs.nixlore.dev>
-In-Reply-To: <129379@nixpkgs.nixlore.dev>
-References: <129379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tfswitch: init at 0.12.1119
+Date: Tue, 06 Jul 2021 05:15:42 +0000
+Message-ID: <129346.rc664241050@nixpkgs.nixlore.dev>
+In-Reply-To: <129346.rc664079741@nixpkgs.nixlore.dev>
+References: <129346@nixpkgs.nixlore.dev> <129346.rc664079741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129379#issuecomment-874465245
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129346#discussion_r664241050
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129379` at 3652a236 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8476,7 +8476,7 @@
+>      email = "sibi@psibi.in";
+>      github = "psibi";
+>      githubId = 737477;
+> -    name = "Sibi";
+> +    name = "Sibi Prabakaran";
 
-  2 packages built successfully:
-
-- sqlmap (python38Packages.sqlmap)
-- python39Packages.sqlmap
-
---------
-
-Result of `nixpkgs-review pr 129379` at 3652a236 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- sqlmap (python38Packages.sqlmap)
-- python39Packages.sqlmap
+Done.
