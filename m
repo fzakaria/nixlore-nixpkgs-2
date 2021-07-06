@@ -1,27 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.bytecode: 0.11.0 -> 0.12.0
-Date: Tue, 06 Jul 2021 08:58:10 +0000
-Message-ID: <129046.rc664369685@nixpkgs.nixlore.dev>
-In-Reply-To: <129046.rc664160349@nixpkgs.nixlore.dev>
-References: <129046@nixpkgs.nixlore.dev> <129046.rc664160349@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jul 2021 09:08:47 +0000
+Message-ID: <129046.c874594370@nixpkgs.nixlore.dev>
+In-Reply-To: <129046@nixpkgs.nixlore.dev>
+References: <129046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129046#discussion_r664369685
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129046#issuecomment-874594370
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bytecode/default.nix b/pkgs/development/python-modules/bytecode/default.nix
-> @@ -2,23 +2,31 @@
-> [...]
-> -    sha256 = "097k83zr0z71pha7bafzhs4ink174wk9ls2883bic274rihsnc5r";
-> +    sha256 = "sha256-CEfDoJ+JlnxLLVnSxv7bEN891tmwG9zAvtT8GNvp8JU=";
->    };
->  
-> -  disabled = pythonOlder "3.5";
-> +  propagatedBuildInputs = lib.optionals (pythonOlder "3.6") [
-> +    aenum
-> +  ];
+Result of `nixpkgs-review pr 129046` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Was removed. Thanks
+  8 packages built:
+
+- inkcut
+- inkscape-extensions.inkcut
+- python38Packages.bytecode
+- python38Packages.enaml
+- python38Packages.enamlx
+- python39Packages.bytecode
+- python39Packages.enaml
+- python39Packages.enamlx
