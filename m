@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reduce closure size of mkShell
-Date: Wed, 30 Jun 2021 17:45:53 +0000
-Message-ID: <112633.c871605850@nixpkgs.nixlore.dev>
-In-Reply-To: <112633@nixpkgs.nixlore.dev>
-References: <112633@nixpkgs.nixlore.dev>
+Subject: Re: package wkhtmltopdf wants a patched qt
+Date: Tue, 06 Jul 2021 09:19:24 +0000
+Message-ID: <112926.c874601987@nixpkgs.nixlore.dev>
+In-Reply-To: <112926@nixpkgs.nixlore.dev>
+References: <112926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112633#issuecomment-871605850
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112926#issuecomment-874601987
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related: #128065
+related PR: #96379
