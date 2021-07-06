@@ -1,39 +1,56 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] psi-plus: backport bugfix for missing gstreamer dependencies to release-21.05
-Date: Tue, 06 Jul 2021 20:43:15 +0000
-Message-ID: <129476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] psi-plus: bugfix for missing gstreamer dependencies
+Date: Tue, 06 Jul 2021 20:43:16 +0000
+Message-ID: <129476.patch.654d8f997105@nixpkgs.nixlore.dev>
+In-Reply-To: <129476@nixpkgs.nixlore.dev>
+References: <129476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129476/commits/654d8f997105ce07a5bad3708df9d742f5550e03
 X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Voice messages don’t work without gstreamer “base” and “good” plugins. This change adds a an override for `GST_PLUGIN_SYSTEM_PATH_1_0` environment variable providing necessary dependencies.
+Voice messages don’t work without gstreamer “base” and “good” plugins.
+This change adds a an override for GST_PLUGIN_SYSTEM_PATH_1_0
+environment variable providing necessary dependencies.
 
 (cherry picked from commit 20d4e8bd392ac12a9942fe6a21d2d73ed39231ea)
-
-See also #129393
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129476
-base-commit: 9d1350d9d56411b685ff3de5839ed6728b1bf808
+ .../instant-messengers/psi-plus/default.nix         | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+index 03f8f7b961ab..c180cdb4e01f 100644
+--- a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
++++ b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+@@ -3,6 +3,10 @@
+ , libidn, qca-qt5, libXScrnSaver, hunspell
+ , libsecret, libgcrypt, libotr, html-tidy, libgpgerror, libsignal-protocol-c
+ , usrsctp
++
++# Voice messages
++, voiceMessagesSupport ? true
++, gst_all_1
+ }:
+ 
+ mkDerivation rec {
+@@ -27,8 +31,17 @@ mkDerivation rec {
+     libidn qca-qt5 libXScrnSaver hunspell
+     libsecret libgcrypt libotr html-tidy libgpgerror libsignal-protocol-c
+     usrsctp
++  ] ++ lib.optionals voiceMessagesSupport [
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
+   ];
+ 
++  preFixup = lib.optionalString voiceMessagesSupport ''
++    qtWrapperArgs+=(
++      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
++    )
++  '';
++
+   meta = with lib; {
+     homepage = "https://psi-plus.com";
+     description = "XMPP (Jabber) client";
