@@ -1,34 +1,34 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ocamlPackages.mirage-block-ramdisk: fix tests with alcotest 1.4.0
-Date: Tue, 06 Jul 2021 20:18:21 +0000
-Message-ID: <129473.patch.43a177dc5ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ocamlPackages.mirage-channel: fix tests with alcotest 1.4.0
+Date: Tue, 06 Jul 2021 20:18:22 +0000
+Message-ID: <129473.patch.3972c4eb43bf@nixpkgs.nixlore.dev>
 In-Reply-To: <129473@nixpkgs.nixlore.dev>
 References: <129473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129473/commits/43a177dc5ddf741e6b4a2a6926528a3c7fb8f440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129473/commits/3972c4eb43bf6d9f6981fdfdefd3201d61141ae0
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/mirage-block-ramdisk/default.nix           | 5 +++++
+ pkgs/development/ocaml-modules/mirage-channel/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/mirage-block-ramdisk/default.nix b/pkgs/development/ocaml-modules/mirage-block-ramdisk/default.nix
-index 1dcc769abb67..7e8ebba73eb5 100644
---- a/pkgs/development/ocaml-modules/mirage-block-ramdisk/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-block-ramdisk/default.nix
-@@ -13,6 +13,11 @@ buildDunePackage rec {
-     sha256 = "cc0e814fd54efe7a5b7a8c5eb1c04e2dece751b7d8dee2d95908a0768896e8af";
+diff --git a/pkgs/development/ocaml-modules/mirage-channel/default.nix b/pkgs/development/ocaml-modules/mirage-channel/default.nix
+index 5b639e6fdd6e..227e821e1924 100644
+--- a/pkgs/development/ocaml-modules/mirage-channel/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-channel/default.nix
+@@ -14,6 +14,11 @@ buildDunePackage rec {
+     sha256 = "0wmb2zhiyp8n78xgcspcsyd19bhcml3kyli2caw3778wc1gyvfpc";
    };
  
 +  # Make tests compatible with alcotest 1.4.0
 +  postPatch = ''
-+    substituteInPlace test/tests.ml --replace 'Fmt.kstrf Alcotest.fail' 'Fmt.kstrf (fun s -> Alcotest.fail s)'
++    substituteInPlace test/test_channel.ml --replace 'Fmt.kstrf Alcotest.fail' 'Fmt.kstrf (fun s -> Alcotest.fail s)'
 +  '';
 +
-   minimumOCamlVersion = "4.06";
+   propagatedBuildInputs = [ cstruct logs lwt mirage-flow ];
  
-   propagatedBuildInputs = [ io-page mirage-block ];
+   doCheck = true;
