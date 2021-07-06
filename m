@@ -1,62 +1,65 @@
-From: "Scott Olson" <scott@solson.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rr-unstable: 2020-10-04 -> 2021-07-06
-Date: Tue, 06 Jul 2021 23:08:41 +0000
-Message-ID: <129481.patch.2e9dd407b890@nixpkgs.nixlore.dev>
-In-Reply-To: <129481@nixpkgs.nixlore.dev>
-References: <129481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] discourse: Updates and fixes
+Date: Tue, 06 Jul 2021 23:11:15 +0000
+Message-ID: <129464.c875142138@nixpkgs.nixlore.dev>
+In-Reply-To: <129464@nixpkgs.nixlore.dev>
+References: <129464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129481/commits/2e9dd407b89019a1d9eeaac3b2976c7ed0fcba69
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129464#issuecomment-875142138
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like the original reason for the rr-unstable package has gone
-stale, and there has been a proper release (5.4.0) since it was made.
-However, it has now been over 8 months since a release again, so I
-figured I would repurpose rr-unstable.
+Result of `nixpkgs-review pr 129464` at 39dd141e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I personally need the following unreleased commit to be able to use rr
-at all on an AMD Ryzen 5900X CPU:
+  1 package failed to build:
 
-https://github.com/rr-debugger/rr/pull/2762/commits/854b51effa25c7be3d6687ac0d6ef8afe9b3e3bb
----
- pkgs/development/tools/analysis/rr/unstable.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+- discourseAllPlugins <https://gist.github.com/f86899ec9254e806195883d8c9d28df5>
 
-diff --git a/pkgs/development/tools/analysis/rr/unstable.nix b/pkgs/development/tools/analysis/rr/unstable.nix
-index 82b644f76ae6..35098c1bcfc8 100644
---- a/pkgs/development/tools/analysis/rr/unstable.nix
-+++ b/pkgs/development/tools/analysis/rr/unstable.nix
-@@ -1,9 +1,8 @@
--# This is a temporary copy of the default.nix in this folder, with the version updated to the current tip of rr's master branch.
--# This exists because rr has not had a release in a long time, but there have been a lot of improvements including UX.
--# Some of the UX improvements help prevent foot shooting.
--# Upstream has stated that it should be fine to use master.
--# This file, and its attribute in all-packages, can be removed once rr makes a release.
--# For further information, please see https://github.com/NixOS/nixpkgs/issues/99535 "Improve support for the rr debugger in nixos containers"
-+# This is a temporary copy of the default.nix in this folder, with the version
-+# updated to the current tip of rr's master branch. This exists because rr has
-+# not had a release in a long time. Upstream has stated that it should be fine
-+# to use master. This file, and its attribute in all-packages, can be removed
-+# once rr makes a release.
- 
- { callPackage, fetchFromGitHub }:
- 
-@@ -12,12 +11,12 @@ let
- in
- 
-   rr.overrideAttrs (old: {
--    version = "unstable-2020-10-04";
-+    version = "unstable-2021-07-06";
- 
-     src = fetchFromGitHub {
-       owner = "mozilla";
-       repo = "rr";
--      rev = "9ff375813a740a0a6ebcdfcebc58bd61ab68c667";
--      sha256 = "0raifs6cg5ckpi2445inhy3hfhp4p89s1lkx9z17mcc2g1c1phf5";
-+      rev = "0fc21a8d654dabc7fb1991d76343824cb7951ea0";
-+      sha256 = "0s851rflxmvxcfw97zmplcwzhv86xmd3my78pi4c7gkj18d621i5";
-     };
-   })
+  1 package built successfully:
+
+- nixos-install-tools
+
+  4 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+bundler is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/servers/web-apps/discourse/default.nix:217:5:
+```
+    |
+217 |     buildInputs = [
+    |     ^
+```
+- warning: unused-argument
+
+Unused argument: `replace`.
+Near pkgs/servers/web-apps/discourse/default.nix:4:9:
+```
+  |
+4 | , ruby, replace, gzip, gnutar, git, cacert, util-linux, gawk
+  |         ^
+```
+- warning: unused-argument
+
+Unused argument: `meta`.
+Near pkgs/servers/web-apps/discourse/default.nix:56:7:
+```
+   |
+56 |     , meta ? null
+   |       ^
+```
+- warning: unused-argument
+
+Unused argument: `src`.
+Near pkgs/servers/web-apps/discourse/default.nix:58:7:
+```
+   |
+58 |     , src
+   |       ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
