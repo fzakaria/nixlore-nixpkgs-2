@@ -1,32 +1,27 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/top-level/make-tarball.nix
-Date: Tue, 06 Jul 2021 11:06:54 +0000
-Message-ID: <129427.patch.81a35d655007@nixpkgs.nixlore.dev>
-In-Reply-To: <129427@nixpkgs.nixlore.dev>
-References: <129427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tts: 0.0.15.1 -> 0.1.2
+Date: Tue, 06 Jul 2021 11:10:19 +0000
+Message-ID: <129170.rc664459667@nixpkgs.nixlore.dev>
+In-Reply-To: <129170.rc663400969@nixpkgs.nixlore.dev>
+References: <129170@nixpkgs.nixlore.dev> <129170.rc663400969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129427/commits/81a35d65500707f87d884cf156ac2bde70881cdd
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129170#discussion_r664459667
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/top-level/make-tarball.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/gruut-ipa/default.nix b/pkgs/development/python-modules/gruut-ipa/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  pname = "gruut-ipa";
+> +  version = "0.9.2";
+> +  format = "setuptools";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "rhasspy";
+> +    repo = pname;
+> +    rev = "df74f7dff562d868ad8088b7251f9e7206271d37";
 
-diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
-index ac6648374ab1..c5a5a4376999 100644
---- a/pkgs/top-level/make-tarball.nix
-+++ b/pkgs/top-level/make-tarball.nix
-@@ -21,7 +21,7 @@ pkgs.releaseTools.sourceTarball {
-     then builtins.substring 0 8 (nixpkgs.lastModifiedDate or nixpkgs.lastModified)
-     else toString nixpkgs.revCount}.${nixpkgs.shortRev or "dirty"}";
- 
--  buildInputs = with pkgs; [ nix.out jq lib-tests pkgs.brotli ];
-+  buildInputs = with pkgs; [ nix.out jq lib-tests brotli ];
- 
-   configurePhase = ''
-     eval "$preConfigure"
+https://github.com/rhasspy/gruut-ipa/issues/3
