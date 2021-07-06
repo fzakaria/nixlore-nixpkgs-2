@@ -1,15 +1,15 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.5.1 -> 3.6.0
-Date: Tue, 06 Jul 2021 14:58:31 +0000
-Message-ID: <129445.c874835505@nixpkgs.nixlore.dev>
-In-Reply-To: <129445@nixpkgs.nixlore.dev>
-References: <129445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.14.3 -> 0.14.4
+Date: Tue, 06 Jul 2021 14:58:36 +0000
+Message-ID: <129402.merged.1625583516@nixpkgs.nixlore.dev>
+In-Reply-To: <129402@nixpkgs.nixlore.dev>
+References: <129402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129445#issuecomment-874835505
-X-GitHub-Login: t0yv0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129402
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@austinbutler PTAL
+Merged into master as c2de97bd5d87c85b1d20aee607f98316b171aba4.
