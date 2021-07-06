@@ -1,36 +1,114 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] discourse: Use `terser` when building assets
-Date: Tue, 06 Jul 2021 16:50:54 +0000
-Message-ID: <129464.patch.61f4429fbd99@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] discourse: 2.7.4 -> 2.7.5
+Date: Tue, 06 Jul 2021 16:50:55 +0000
+Message-ID: <129464.patch.60d78d7f1f21@nixpkgs.nixlore.dev>
 In-Reply-To: <129464@nixpkgs.nixlore.dev>
 References: <129464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129464/commits/61f4429fbd99842f14e77190f171b579923522ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129464/commits/60d78d7f1f218e19b1d0997ff4798c97a274cc47
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discourse prefers to use `terser` when building js assets, see
-https://github.com/discourse/discourse/pull/12656. It still wants to
-find `uglify-js` in order to not fall back to a ruby js compression
-library, so let's keep it around for now. A fix for this has been
-submitted upstream in
-https://github.com/discourse/discourse/pull/13683.
 ---
- pkgs/servers/web-apps/discourse/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/web-apps/discourse/default.nix          |  4 ++--
+ pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock |  6 +++---
+ pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix   | 12 ++++++------
+ 3 files changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index ae5d1818c619..d018fe5fa1a5 100644
+index d018fe5fa1a5..72ea8a943dc2 100644
 --- a/pkgs/servers/web-apps/discourse/default.nix
 +++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -150,6 +150,7 @@ let
-       brotli
-       procps
-       nodePackages.uglify-js
-+      nodePackages.terser
-     ];
+@@ -9,13 +9,13 @@
+ }:
  
-     patches = [
+ let
+-  version = "2.7.4";
++  version = "2.7.5";
+ 
+   src = fetchFromGitHub {
+     owner = "discourse";
+     repo = "discourse";
+     rev = "v${version}";
+-    sha256 = "sha256-3cvrdWBXRM5F8qFEqbe8ru1U0wBqCkRxK7GAV0beJNk=";
++    sha256 = "sha256-OykWaiBAHcZy41i+aRzBHCRgwnfQUBijHjb+ofIk25M=";
+   };
+ 
+   runtimeDeps = [
+diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
+index adefcc318a6f..1f7a3641caad 100644
+--- a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
++++ b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
+@@ -209,7 +209,7 @@ GEM
+       rack (>= 1.1.3)
+     method_source (1.0.0)
+     mini_mime (1.1.0)
+-    mini_portile2 (2.5.1)
++    mini_portile2 (2.5.3)
+     mini_racer (0.4.0)
+       libv8-node (~> 15.14.0.0)
+     mini_scheduler (0.13.0)
+@@ -227,7 +227,7 @@ GEM
+     multipart-post (2.1.1)
+     mustache (1.1.1)
+     nio4r (2.5.7)
+-    nokogiri (1.11.5)
++    nokogiri (1.11.7)
+       mini_portile2 (~> 2.5.0)
+       racc (~> 1.4)
+     nokogumbo (2.0.5)
+@@ -262,7 +262,7 @@ GEM
+     omniauth-twitter (1.4.0)
+       omniauth-oauth (~> 1.1)
+       rack
+-    onebox (2.2.15)
++    onebox (2.2.17)
+       addressable (~> 2.7.0)
+       htmlentities (~> 4.3)
+       multi_json (~> 1.11)
+diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix b/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
+index 974df1ed4eae..2fe2587d25f5 100644
+--- a/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
++++ b/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
+@@ -1135,10 +1135,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0xg1x4708a4pn2wk8qs2d8kfzzdyv9kjjachg2f1phsx62ap2rx2";
++      sha256 = "1ad0mli9rc0f17zw4ibp24dbj1y39zkykijsjmnzl4gwpg5s0j6k";
+       type = "gem";
+     };
+-    version = "2.5.1";
++    version = "2.5.3";
+   };
+   mini_racer = {
+     dependencies = ["libv8-node"];
+@@ -1284,10 +1284,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1i80ny61maqzqr1fq5wgpkijmh5j8abisrmhn16kv7mzmxqg5w0m";
++      sha256 = "1vrn31385ix5k9b0yalnlzv360isv6dincbcvi8psllnwz4sjxj9";
+       type = "gem";
+     };
+-    version = "1.11.5";
++    version = "1.11.7";
+   };
+   nokogumbo = {
+     dependencies = ["nokogiri"];
+@@ -1414,10 +1414,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0a76xmwikcg2lv8k2cawzhmi2hx7j145v12mbpriby6zff797z4g";
++      sha256 = "1swlysqwfc6mb7smv52yv12sd79dchjf2f6r738wrag0wp5hazqy";
+       type = "gem";
+     };
+-    version = "2.2.15";
++    version = "2.2.17";
+   };
+   openssl = {
+     groups = ["default"];
