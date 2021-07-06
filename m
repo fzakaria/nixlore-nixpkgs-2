@@ -1,16 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.melpaBuild: package-build: 2018-10-05 -> 2021-04-13
-Date: Tue, 06 Jul 2021 16:05:17 +0000
-Message-ID: <129458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.melpaBuild: package-build: 2018-10-05 -> 2021-04-13
+Date: Tue, 06 Jul 2021 16:05:18 +0000
+Message-ID: <129458.patch.9140d4b06ff0@nixpkgs.nixlore.dev>
+In-Reply-To: <129458@nixpkgs.nixlore.dev>
+References: <129458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129458/commits/9140d4b06ff09bce8dd8e384eeef832e7811d288
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 I think this is due an update.  I've chosen to update to the latest
 version that has been merged into Melpa.
@@ -20,23 +20,61 @@ commands.
 
 My Emacs configuration with thirty-something leaf packages seems fine
 after the rebuild.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129458
-base-commit: 302d7c656544e35d0e53edbf40197d895428109d
+ .../editors/emacs/elisp-packages/libgenerated.nix           | 3 +--
+ pkgs/build-support/emacs/melpa.nix                          | 6 +++---
+ pkgs/build-support/emacs/melpa2nix.el                       | 5 ++++-
+ 3 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/libgenerated.nix b/pkgs/applications/editors/emacs/elisp-packages/libgenerated.nix
+index 2ddafc4796c0..8ecce11a7421 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/libgenerated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/libgenerated.nix
+@@ -67,8 +67,7 @@ in {
+         lib.nameValuePair ename (
+           self.callPackage ({ melpaBuild, fetchurl, ... }@pkgargs:
+           melpaBuild {
+-            inherit pname;
+-            ename = ename;
++            inherit pname ename commit;
+             version = if isNull version then "" else
+               lib.concatStringsSep "." (map toString version);
+             # TODO: Broken should not result in src being null (hack to avoid eval errors)
+diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
+index 824611b20c8a..c30d3e599062 100644
+--- a/pkgs/build-support/emacs/melpa.nix
++++ b/pkgs/build-support/emacs/melpa.nix
+@@ -38,8 +38,8 @@ import ./generic.nix { inherit lib stdenv emacs texinfo writeText; } ({
+   packageBuild = fetchFromGitHub {
+     owner = "melpa";
+     repo = "package-build";
+-    rev = "0a22c3fbbf661822ec1791739953b937a12fa623";
+-    sha256 = "0dpy5p34il600sc8ic5jdgb3glya9si3lrvhxab0swks8fdydjgs";
++    rev = "047801d301a73d4932f33f768d94a8ed26b8d524";
++    sha256 = "0ygzkpg7xc3mjjbxg1kcyz6fwbkb0prvca499f0ffmhfaiv28h59";
+   };
+ 
+   elpa2nix = ./elpa2nix.el;
+@@ -70,7 +70,7 @@ import ./generic.nix { inherit lib stdenv emacs texinfo writeText; } ({
+         -L "$NIX_BUILD_TOP/package-build" \
+         -l "$melpa2nix" \
+         -f melpa2nix-build-package \
+-        $ename $version
++        $ename $version $commit
+ 
+     runHook postBuild
+     '';
+diff --git a/pkgs/build-support/emacs/melpa2nix.el b/pkgs/build-support/emacs/melpa2nix.el
+index 99c755e2afcb..bd2aadd5aeb5 100644
+--- a/pkgs/build-support/emacs/melpa2nix.el
++++ b/pkgs/build-support/emacs/melpa2nix.el
+@@ -12,5 +12,8 @@
+   (if (not noninteractive)
+       (error "`melpa2nix-build-package' is to be used only with -batch"))
+   (pcase command-line-args-left
+-    (`(,package ,version)
++    (`(,package ,version ,commit)
++     ;; Monkey-patch package-build so it doesn't shell out to git/hg.
++     (defun package-build--get-commit (&rest _)
++       commit)
+      (package-build--package (package-recipe-lookup package) version))))
