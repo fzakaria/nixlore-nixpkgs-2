@@ -1,19 +1,20 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 300x regression in binutils `strip` performance
-Date: Tue, 06 Jul 2021 20:51:18 +0000
-Message-ID: <129467.c875072684@nixpkgs.nixlore.dev>
-In-Reply-To: <129467@nixpkgs.nixlore.dev>
-References: <129467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] electron-cash: fix build on darwin
+Date: Tue, 06 Jul 2021 20:57:08 +0000
+Message-ID: <129477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129467#issuecomment-875072684
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129477
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably not related, but FreeBSD also had a performance regression in `strip`:
+Bot-based backport to `release-21.05`, triggered by a label in #129466.
 
-> Strip is enormously slow when operating on Haskell binaries 
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=234949
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129477
+base-commit: 9d1350d9d56411b685ff3de5839ed6728b1bf808
