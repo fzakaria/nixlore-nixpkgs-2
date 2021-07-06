@@ -1,29 +1,27 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ackee: init at 3.1.1
-Date: Mon, 05 Jul 2021 23:09:35 +0000
-Message-ID: <122822.rc664151228@nixpkgs.nixlore.dev>
-In-Reply-To: <122822.patch.c86a9a31d34d@nixpkgs.nixlore.dev>
-References: <122822@nixpkgs.nixlore.dev> <122822.patch.c86a9a31d34d@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jul 2021 22:49:37 +0000
+Message-ID: <122822.rc664924874@nixpkgs.nixlore.dev>
+In-Reply-To: <122822.rc664150596@nixpkgs.nixlore.dev>
+References: <122822@nixpkgs.nixlore.dev> <122822.rc664150596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122822#discussion_r664151228
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122822#discussion_r664924874
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/ackee.nix b/nixos/modules/services/web-apps/ackee.nix
-> @@ -0,0 +1,131 @@
+> diff --git a/pkgs/servers/web-apps/ackee/default.nix b/pkgs/servers/web-apps/ackee/default.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +    };
-> +  };
+> +    cat > $out/bin/ackee <<EOF
+> +      #!${stdenv.shell}/bin/sh
+> +      exec ${nodejs}/bin/node $out/src/index.js
+> +    EOF
+> +    chmod +x $out/bin/ackee
+> +    wrapProgram $out/bin/ackee \
+> +      --set NODE_PATH "$out/node_modules"
 > +
-> +  config = mkIf cfg.enable {
-> +    # Warn on outdated mongodb
-> +    warnings = mkIf
-> +      (cfg.settings.ACKEE_MONGODB == "mongodb://localhost:27017/ackee"
-> +        && config.services.mongodb.enable == true
 
-```suggestion
-        && config.services.mongodb.enable
-```
+Yes, that works, thanks!
