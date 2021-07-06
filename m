@@ -1,27 +1,29 @@
-From: "RealityAnomaly" <RealityAnomaly@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openenclave: init at 0.14.0
-Date: Tue, 06 Jul 2021 22:09:33 +0000
-Message-ID: <129388.rc664908895@nixpkgs.nixlore.dev>
-In-Reply-To: <129388.rc664677696@nixpkgs.nixlore.dev>
-References: <129388@nixpkgs.nixlore.dev> <129388.rc664677696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trash-cli: 0.21.6.10.1 -> 0.21.6.30
+Date: Tue, 06 Jul 2021 22:10:35 +0000
+Message-ID: <129480.c875115819@nixpkgs.nixlore.dev>
+In-Reply-To: <129480@nixpkgs.nixlore.dev>
+References: <129480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129388#discussion_r664908895
-X-GitHub-Login: RealityAnomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129480#issuecomment-875115819
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openenclave/default.nix b/pkgs/development/libraries/openenclave/default.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +      ${mkWrapper "clang"}
-> +      ${mkWrapper "clang++"}
-> +    '';
-> +
-> +  buildInputs = [ openssl ];
-> +
-> +  nativeBuildInputs = [
-> +    gcc10
+Result of `nixpkgs-review pr 129480` at cb745b52 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yep, that works fine. I've changed it.
+  2 packages built successfully:
+
+- rmtrash
+- trash-cli
+
+--------
+
+Result of `nixpkgs-review pr 129480` at cb745b52 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- rmtrash
+- trash-cli
