@@ -1,20 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document arguments for qt mkDerivation hooks
-Date: Tue, 06 Jul 2021 13:29:21 +0000
-Message-ID: <129437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 21.74 -> 21.75
+Date: Tue, 06 Jul 2021 13:32:41 +0000
+Message-ID: <129365.c874763733@nixpkgs.nixlore.dev>
+In-Reply-To: <129365@nixpkgs.nixlore.dev>
+References: <129365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129437
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129365#issuecomment-874763733
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @ttuegel 
-During a quick search, I didn't find any explicit information on `qmakeFlags` and I had to check the source code to see what the appropriate name even is.
-
-- Are there any other parameters in the qt infrastructure people should know about? 
-- as far as I can tell, this isn't any sort of parameter on the nix expression side, it just gets passed through mkDerivation as an environment variable, and is then used by the hook, yes?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/129437
+`/nix/store/vxqb8j4ihhqxp5rc6wsfqgiwcv9p83bv-hwinfo-21.75/bin/hwinfo` works on my machine (NixOS) :+1:
