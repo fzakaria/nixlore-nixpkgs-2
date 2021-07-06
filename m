@@ -1,59 +1,79 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fcitx5 doesn't work on GNOME Wayland
-Date: Tue, 06 Jul 2021 14:41:01 +0000
-Message-ID: <129442@nixpkgs.nixlore.dev>
+Subject: vault no longer installs on darwin since 08ab2d3c2abd67b48d3f81f6d77e2fc240b0b4eb
+Date: Tue, 06 Jul 2021 14:50:03 +0000
+Message-ID: <129443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129442
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129443
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-Fcitx 5 doesn't work on Wayland.
+
+After 08ab2d3c2abd, (#128516) vault will not install on Mac OS.  The backport PR likely also breaks Mac OS.
 
 **To Reproduce**
-Enable GNOME 4 & Fcitx 5.
 
-```nix
-{
-  services.xserver = {
-    displayManager.gdm.enable = true;
-    desktopManager.gnome.enable = true;
-  };
-  i18n.inputMethod = {
-    enabled = "fcitx5";
-   fcitx5.addons = with pkgs; [ fcitx5-mozc ];
-  };
-}
-```
-
-1. Configure Fcitx with Mozc
-1. Make sure no browser processes (ex. google-chrome, firefox) are not running
-1. Open a browser app **via the GNOME application launcher**
-1. **Can't enable Mozc in the browser session** (can't switch input method, can't make Mozc working even if we switch the input method by `fcitx5-remote`)
-1. Kill the browser sessions
-1. Open a browser app **via command line in a terminal**
-1. This time we can make Mozc working
+Build any config including vault on Mac OS.
 
 **Expected behavior**
-Fcitx 5 & Mozc is working in a browser session run by the GNOME application launcher.
 
-**Notify maintainers**
-@poscat0x04 @Vonfry 
+vault is usable.
+
+**Screenshots**
+
+```
+jfelice@C02CW0J5ML87 dotfiles (develop)
+$ darwin-rebuild build --flake ./
+warning: Git tree '/Users/jfelice/src/dotfiles' is dirty
+building the system configuration...
+warning: Git tree '/Users/jfelice/src/dotfiles' is dirty
+error: Package ‘glibc-2.32-48’ in /nix/store/3xf8klp0rmn6iag9agsfwmzw5rw5g4vd-source/pkgs/development/libraries/glibc/default.nix:149 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnsupportedSystem = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnsupportedSystem = true; }
+       to ~/.config/nixpkgs/config.nix.
+(use '--show-trace' to show detailed location information)
+
+```
+
+Further, setting `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM` does not help.
+
+**Additional context**
+
+Add any other context about the problem here.
+
+**Notify maintainer**
+
+@jonringer @manveru 
 
 **Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.45, NixOS, 21.11.20210626.f84d5fb (Porcupine)`
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 19.4.0, macOS 10.15.4`
  - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 3.0pre20200829_f156513`
- - channels(root): `""`
- - channels(sei40kr): `"nixpkgs-21.05.1205.b72bde7c4a1"`
- - nixpkgs: `/home/sei40kr/.nix-defexpr/channels/nixpkgs`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
+ - channels(root): `"nixpkgs-20.09pre240394.ca3fa9c32a4"`
+ - nixpkgs: `/nix/store/8bz4hy23zy32ijh96wz8v3s6mr8ndlnm-source`
+
+
+Maintainer information:
+```yaml
+attribute:
+- vault
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/129442
+GitHub: https://github.com/NixOS/nixpkgs/issues/129443
