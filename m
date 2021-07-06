@@ -1,19 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.{altgraph,pyinstaller-hooks-contrib,macholib,PyInstaller,keyboard}: init at {0.17,2021.2,1.14,4.3,0.13.5}
-Date: Tue, 06 Jul 2021 15:52:19 +0000
-Message-ID: <129344.r700122881@nixpkgs.nixlore.dev>
-In-Reply-To: <129344@nixpkgs.nixlore.dev>
-References: <129344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fort-validator: init at 1.5.0
+Date: Tue, 06 Jul 2021 15:53:35 +0000
+Message-ID: <129389.rc664682020@nixpkgs.nixlore.dev>
+In-Reply-To: <129389.patch.baa2d9dcf0a5@nixpkgs.nixlore.dev>
+References: <129389@nixpkgs.nixlore.dev> <129389.patch.baa2d9dcf0a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129344#pullrequestreview-700122881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129389#discussion_r664682020
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/networking/fort-validator/default.nix b/pkgs/tools/networking/fort-validator/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    repo = "FORT-validator";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-sldN/xg+agdunTln2q03XEjSwyDtDJucv+9YizP4nw8=";
+> +  };
+> +
+> +  buildInputs = [
+> +    jansson
+> +    rsync
 
-Please cleanup the history that it follow the contributing guide.
-
-and all packages still do not have checkInputs/checkPhases and pythonImportsChecks. Please give me a ping when you are done.
+Is this linking against rsync? If it is run it should be moved to native.
