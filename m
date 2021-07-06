@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] boot.initrd.luks: add reusePassphrases support for YubiKey 2FA
-Date: Mon, 05 Jul 2021 20:11:26 +0000
-Message-ID: <107291.closed.1625515886@nixpkgs.nixlore.dev>
-In-Reply-To: <107291@nixpkgs.nixlore.dev>
-References: <107291@nixpkgs.nixlore.dev>
+Subject: Re: Can't build linux-headers on armv6l
+Date: Tue, 06 Jul 2021 07:43:44 +0000
+Message-ID: <107386.c874537181@nixpkgs.nixlore.dev>
+In-Reply-To: <107386@nixpkgs.nixlore.dev>
+References: <107386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107291
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107386#issuecomment-874537181
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@stefandeml try cherry-picking commit from https://github.com/NixOS/nixpkgs/pull/129004
