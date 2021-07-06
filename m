@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.urllib3: 1.26.5 -> 1.26.6
-Date: Tue, 06 Jul 2021 13:28:59 +0000
-Message-ID: <129276.merged.1625578139@nixpkgs.nixlore.dev>
-In-Reply-To: <129276@nixpkgs.nixlore.dev>
-References: <129276@nixpkgs.nixlore.dev>
+Subject: Document arguments for qt mkDerivation hooks
+Date: Tue, 06 Jul 2021 13:29:21 +0000
+Message-ID: <129437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129276
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129437
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9195f074a831e1336533c14f27c286c322fd4584.
+cc @ttuegel 
+During a quick search, I didn't find any explicit information on `qmakeFlags` and I had to check the source code to see what the appropriate name even is.
+
+- Are there any other parameters in the qt infrastructure people should know about? 
+- as far as I can tell, this isn't any sort of parameter on the nix expression side, it just gets passed through mkDerivation as an environment variable, and is then used by the hook, yes?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129437
