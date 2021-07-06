@@ -1,29 +1,34 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivial-builders.nix: nixpkgs-fmt
-Date: Tue, 06 Jul 2021 06:18:27 +0000
-Message-ID: <129392.rc664264517@nixpkgs.nixlore.dev>
-In-Reply-To: <129392.rc664250722@nixpkgs.nixlore.dev>
-References: <129392@nixpkgs.nixlore.dev> <129392.rc664250722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packges.celery: fix build
+Date: Tue, 06 Jul 2021 06:21:51 +0000
+Message-ID: <129403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129392#discussion_r664264517
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129403
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -572,49 +576,51 @@ rec {
-> [...]
-> -   * passthru.tests.version = testVersion {
-> -   *   package = key;
-> -   *   command = "KeY --help";
-> -   *   # Wrong '2.5' version in the code. Drop on next version.
-> -   *   version = "2.5";
-> -   * };
-> -   */
-> +    *
+###### Motivation for this change
+A lot of packages are blocked by the failing celery build, however, the `click` dependency is only used for the repl features; and shouldn't have any impact on downstream packages.
 
-I think I agree with you.
-My purpose here was just to try to fix on a formatter so that we don't need to discuss formatting anymore.
-I picked nixpkgs-fmt because I thought it was the favored one. I'm happy to use another formatter though.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129403
+base-commit: 3f18b72c1e76e909be8a50effe6e0ccd8218b1a9
