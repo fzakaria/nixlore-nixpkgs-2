@@ -1,31 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bitarray: 2.1.3 -> 2.2.0
-Date: Tue, 06 Jul 2021 08:54:34 +0000
-Message-ID: <129380.c874584218@nixpkgs.nixlore.dev>
-In-Reply-To: <129380@nixpkgs.nixlore.dev>
-References: <129380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw: support wayland
+Date: Tue, 06 Jul 2021 09:00:11 +0000
+Message-ID: <129367.rc664371305@nixpkgs.nixlore.dev>
+In-Reply-To: <129367.rc664192124@nixpkgs.nixlore.dev>
+References: <129367@nixpkgs.nixlore.dev> <129367.rc664192124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129380#issuecomment-874584218
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129367#discussion_r664371305
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
+> @@ -17,17 +19,29 @@ stdenv.mkDerivation rec {
+> [...]
+> +  ] ++ lib.optional waylandSupport [
+> +    "-DGLFW_USE_WAYLAND=ON"
+> +    "-DCMAKE_C_FLAGS=-D_GLFW_EGL_LIBRARY='\"${lib.getLib libGL}/lib/libEGL.so.1\"'"
+>    ];
+>  
+> +  postPatch = lib.optional waylandSupport ''
+> +    substituteInPlace src/wl_init.c \
+> +        --replace "libxkbcommon.so.0" "${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0"
 
-  2 packages failed to build:
-
-- glasgow (python38Packages.glasgow)
-- python39Packages.glasgow
-
-  8 packages built:
-
-- home-assistant
-- python38Packages.bitarray
-- python38Packages.pyatv
-- python38Packages.scancode-toolkit
-- python39Packages.bitarray
-- python39Packages.pyatv
-- python39Packages.scancode-toolkit
-- sacad
+I always indented nix with 2 spaces and bash with 4 spaces.
+I've seen bash being indented with 2 or 4 spaces in this repo, even sometimes with 3.
