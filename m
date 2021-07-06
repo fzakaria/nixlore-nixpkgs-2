@@ -1,29 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.censys: 1.1.1 -> 2.0.3
-Date: Tue, 06 Jul 2021 16:15:25 +0000
-Message-ID: <129452.r700146498@nixpkgs.nixlore.dev>
-In-Reply-To: <129452@nixpkgs.nixlore.dev>
-References: <129452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.cloudflare: update source, 2.7.0 -> 2.23.0
+Date: Tue, 06 Jul 2021 16:34:49 +0000
+Message-ID: <129461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129452#pullrequestreview-700146498
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129461
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+The [original repo](https://github.com/hashicorp/terraform-provider-cloudflare) has been archived and development now continues on https://github.com/cloudflare/terraform-provider-cloudflare
 
-Result of nixpkgs-review pr 129452 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
+###### Things done
 
-- python38Packages.censys
-- python38Packages.types-decorator
-- python38Packages.types-requests
-- python39Packages.censys
-- python39Packages.types-decorator
-- python39Packages.types-requests
-- theharvester
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129461
+base-commit: 9282b2f5a47e3e327ab563442fcb5ea5f34f099d
