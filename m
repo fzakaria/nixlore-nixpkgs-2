@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/security/sgx: init
-Date: Tue, 06 Jul 2021 14:37:18 +0000
-Message-ID: <129432.rc664615572@nixpkgs.nixlore.dev>
-In-Reply-To: <129432.patch.1da7b6b1284d@nixpkgs.nixlore.dev>
-References: <129432@nixpkgs.nixlore.dev> <129432.patch.1da7b6b1284d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 0.16.0 -> 0.16.1
+Date: Tue, 06 Jul 2021 14:37:23 +0000
+Message-ID: <129440.c874817868@nixpkgs.nixlore.dev>
+In-Reply-To: <129440@nixpkgs.nixlore.dev>
+References: <129440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432#discussion_r664615572
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129440#issuecomment-874817868
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/intel-sgx/default.nix b/pkgs/os-specific/linux/intel-sgx/default.nix
-> @@ -0,0 +1,286 @@
-> [...]
-> +        --replace '$(RM) -rf openmp_code' 'echo >/dev/null' \
-> +        --replace 'git clone' 'true || git clone'
-> +
-> +    substituteInPlace psw/ae/aesm_service/source/CMakeLists.txt \
-> +        --replace '/usr/bin/getconf' '${getconf}/bin/getconf'
-> +  '';
-> +
-> +  preBuild = ''
+Result of `nixpkgs-review pr 129440` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-postUnpack is probably better.
+  1 package built:
+
+- gleam
