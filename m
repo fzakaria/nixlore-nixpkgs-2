@@ -1,27 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GHA: add basic eval checks
-Date: Tue, 06 Jul 2021 11:30:36 +0000
-Message-ID: <129427.rc664471518@nixpkgs.nixlore.dev>
-In-Reply-To: <129427@nixpkgs.nixlore.dev>
-References: <129427@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant won't start
+Date: Tue, 06 Jul 2021 11:32:26 +0000
+Message-ID: <129425.c874683347@nixpkgs.nixlore.dev>
+In-Reply-To: <129425@nixpkgs.nixlore.dev>
+References: <129425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129427#discussion_r664471518
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129425#issuecomment-874683347
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/tarball.yml b/.github/workflows/tarball.yml
-> @@ -0,0 +1,15 @@
-> [...]
-> +
-> +jobs:
-> +  tests:
-> +    runs-on: ubuntu-latest
-> +    steps:
-> +    - uses: actions/checkout@v2
-> +    - uses: cachix/install-nix-action@v13
-> +    - run: nix-build pkgs/top-level/release.nix -A tarball --arg supportedSystems '[ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]'
+I downgraded to stable and I have the same problem
 
-Nit: maybe at least move it to the first place?  (Otherwise it takes quite some time to get to the error specific for aarch64-darwin, and we don't check it anywhere else so far.)
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.11.5, NixOS, 21.05.1268.21b696caf39 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(wmertens): `"home-manager, nixpkgs-21.11pre300283.f930ea227ce"`
+ - channels(root): `"nixos-21.05.1268.21b696caf39, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
