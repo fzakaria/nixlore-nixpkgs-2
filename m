@@ -1,15 +1,15 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workstyle: 0.2.1 -> unstable-2021-05-09
-Date: Tue, 06 Jul 2021 14:08:30 +0000
-Message-ID: <121628.c874793237@nixpkgs.nixlore.dev>
-In-Reply-To: <121628@nixpkgs.nixlore.dev>
-References: <121628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape/textext: init at 1.8.1
+Date: Tue, 06 Jul 2021 14:14:59 +0000
+Message-ID: <121711.c874798759@nixpkgs.nixlore.dev>
+In-Reply-To: <121711@nixpkgs.nixlore.dev>
+References: <121711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121628#issuecomment-874793237
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121711#issuecomment-874798759
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the absence. Updated to the merged upstream commit instead.
+I can confirm this works for me as well! :+1: nice
