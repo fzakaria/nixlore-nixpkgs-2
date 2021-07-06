@@ -1,27 +1,31 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GHA: add basic eval checks
-Date: Tue, 06 Jul 2021 11:41:09 +0000
-Message-ID: <129427.rc664478139@nixpkgs.nixlore.dev>
-In-Reply-To: <129427.rc664471518@nixpkgs.nixlore.dev>
-References: <129427@nixpkgs.nixlore.dev> <129427.rc664471518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openenclave: init at 0.14.0
+Date: Tue, 06 Jul 2021 11:43:05 +0000
+Message-ID: <129388.rc664479499@nixpkgs.nixlore.dev>
+In-Reply-To: <129388.patch.f2673bf0509f@nixpkgs.nixlore.dev>
+References: <129388@nixpkgs.nixlore.dev> <129388.patch.f2673bf0509f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129427#discussion_r664478139
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129388#discussion_r664479499
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/tarball.yml b/.github/workflows/tarball.yml
-> @@ -0,0 +1,15 @@
+> diff --git a/pkgs/development/libraries/openenclave/default.nix b/pkgs/development/libraries/openenclave/default.nix
+> @@ -0,0 +1,113 @@
 > [...]
 > +
-> +jobs:
-> +  tests:
-> +    runs-on: ubuntu-latest
-> +    steps:
-> +    - uses: actions/checkout@v2
-> +    - uses: cachix/install-nix-action@v13
-> +    - run: nix-build pkgs/top-level/release.nix -A tarball --arg supportedSystems '[ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]'
+> +  patchPhase = ''
+> +    patchShebangs 3rdparty/musl/append-deprecations
+> +    patchShebangs 3rdparty/openssl/append-unsupported
+> +    patchShebangs tests/crypto/data/make-test-certs
+> +    patchShebangs tests/crypto_crls_cert_chains/data/make-test-certs
+> +    patchShebangs scripts/lvi-mitigation/generate_wrapper
+> +    patchShebangs scripts/lvi-mitigation/invoke_compiler
 
-I've pushed a fix that make swap partition 8GB. :crossed_fingers:
+```suggestion
+    patchShebangs 3rdparty/musl/append-deprecations 3rdparty/openssl/append-unsupported \
+    tests/crypto/data/make-test-certs tests/crypto_crls_cert_chains/data/make-test-certs \
+    scripts/lvi-mitigation/generate_wrapper scripts/lvi-mitigation/invoke_compiler
+```
