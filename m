@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [20.09] pythonPackages.databricks-connect: 7.1.0 -> 7.3.7
-Date: Mon, 05 Jul 2021 20:11:58 +0000
-Message-ID: <111575.closed.1625515918@nixpkgs.nixlore.dev>
-In-Reply-To: <111575@nixpkgs.nixlore.dev>
-References: <111575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
+Date: Tue, 06 Jul 2021 14:05:40 +0000
+Message-ID: <111616.c874790733@nixpkgs.nixlore.dev>
+In-Reply-To: <111616@nixpkgs.nixlore.dev>
+References: <111616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111575
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-874790733
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I cleaned up the history, zero diff for the force-push.
