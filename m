@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topgrade: 7.0.1 -> 7.1.0
-Date: Tue, 06 Jul 2021 17:56:20 +0000
-Message-ID: <129465.merged.1625594180@nixpkgs.nixlore.dev>
-In-Reply-To: <129465@nixpkgs.nixlore.dev>
-References: <129465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: fix build for darwin
+Date: Tue, 06 Jul 2021 17:57:15 +0000
+Message-ID: <129447.c874966837@nixpkgs.nixlore.dev>
+In-Reply-To: <129447@nixpkgs.nixlore.dev>
+References: <129447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129465
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129447#issuecomment-874966837
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 371c7c8a0972577ce154b8f397dc5e0896ce160d.
+Result of `nixpkgs-review pr 129447` at e0cda370 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- vault
+- vault-bin
+
+--------
+
+Result of `nixpkgs-review pr 129447` at e0cda370 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- vault
+- vault-bin
