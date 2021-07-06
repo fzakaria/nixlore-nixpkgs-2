@@ -1,64 +1,39 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "felix-andreas" <felix-andreas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: evolution: Printing to file does not work (to printer neither)
-Date: Tue, 06 Jul 2021 16:01:51 +0000
-Message-ID: <129456@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] zrythm: init at 1.0.0-alpha.19.0.1
+Date: Tue, 06 Jul 2021 16:02:06 +0000
+Message-ID: <129457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129456
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129457
+X-GitHub-Login: felix-andreas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-In [Evolution] mail client, trying to print to file fails with an error message of the form:
-> The printer replied “Error opening file â/home/alexey/Documents/20210706173203_test.pdfâ: No such file or directory”.
+###### Motivation for this change
 
-[Evolution]: https://wiki.gnome.org/Apps/Evolution
+Fixes the conflicts of https://github.com/NixOS/nixpkgs/pull/85553
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Try to print a message to a file, observe the error.
-
-**Expected behavior**
-Should work.
-
-**Screenshots**
-![Print to file failed](https://user-images.githubusercontent.com/712698/124630336-9f9e5280-de82-11eb-8714-9498a97b8936.png)
-
-**Additional context**
-Printing to a printer fails too, but with a different and possibly unrelated error message:
-> The printer replied “Printer not found”.
-
-![Print to printer failed](https://user-images.githubusercontent.com/712698/124630991-3a972c80-de83-11eb-9790-fb323e7e841f.png)
-However, the printer works fine otherwise.
-
-The problem appeared after upgrading NixOS from 20.09 to 21.05.
-
-**Notify maintainers**
-@hedning, @dasj19, @maxeaubrey.
-
-**Metadata**
+I can the launch zrythm, but once I create a new project I get a error message:
 ```console
-$  nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.45-hardened1, NixOS, 21.05.1268.21b696caf39 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(alexey): `""`
- - channels(root): `"nixos-21.05.1268.21b696caf39"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+(zrythm:51107): GLib-GIO-ERROR **: 17:55:25.811: ((null):(null)): g_settings_schema_source_unref() called too many times on the default schema source
 ```
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  evolution
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/129456
+GitHub: https://github.com/NixOS/nixpkgs/pull/129457
+base-commit: 302d7c656544e35d0e53edbf40197d895428109d
