@@ -1,54 +1,37 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jstranik" <jstranik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update
-Date: Tue, 06 Jul 2021 03:38:11 +0000
-Message-ID: <129399.c874434859@nixpkgs.nixlore.dev>
-In-Reply-To: <129399@nixpkgs.nixlore.dev>
-References: <129399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Make namazu package build
+Date: Tue, 06 Jul 2021 03:42:32 +0000
+Message-ID: <129400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129399#issuecomment-874434859
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129400
+X-GitHub-Login: jstranik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Made the package build. Don't use included MMagic module, but instead
+use the nix verison which is compatible with the current version of perl.
 
-  36 packages built:
+###### Motivation for this change
+The package did not build and was marked broken.
 
-- spacevim
-- vimPlugins.YouCompleteMe
-- vimPlugins.ale
-- vimPlugins.chadtree
-- vimPlugins.completion-treesitter
-- vimPlugins.formatter-nvim
-- vimPlugins.fugitive (vimPlugins.vim-fugitive)
-- vimPlugins.gitsigns-nvim
-- vimPlugins.gruvbox-nvim
-- vimPlugins.indent-blankline-nvim-lua
-- vimPlugins.lsp_signature-nvim
-- vimPlugins.luasnip
-- vimPlugins.mkdx
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-bufdel
-- vimPlugins.nvim-bufferline-lua
-- vimPlugins.nvim-compe
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-peekup
-- vimPlugins.nvim-toggleterm-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-refactor
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.packer-nvim
-- vimPlugins.playground
-- vimPlugins.registers-nvim
-- vimPlugins.snap
-- vimPlugins.todo-comments-nvim
-- vimPlugins.vim-clap
-- vimPlugins.vim-matchup
-- vimPlugins.vim-ultest
-- vimPlugins.vim-vsnip
-- vimPlugins.vimspector
-- vimPlugins.vimtex
-- vimPlugins.which-key-nvim
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129400
+base-commit: 79b7bd36a358f90ffd287b061132641175b8d31e
