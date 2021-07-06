@@ -1,27 +1,23 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcamera: init at 1.0.0
-Date: Tue, 06 Jul 2021 15:39:24 +0000
-Message-ID: <129387.rc664670338@nixpkgs.nixlore.dev>
-In-Reply-To: <129387.rc664520198@nixpkgs.nixlore.dev>
-References: <129387@nixpkgs.nixlore.dev> <129387.rc664520198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: fix build for darwin
+Date: Tue, 06 Jul 2021 15:40:21 +0000
+Message-ID: <129447.rc664671152@nixpkgs.nixlore.dev>
+In-Reply-To: <129447.rc664646208@nixpkgs.nixlore.dev>
+References: <129447@nixpkgs.nixlore.dev> <129447.rc664646208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129387#discussion_r664670338
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129447#discussion_r664671152
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    # IPA and signing
-> +    gnutls
-> +    openssl
-> +    boost
-> +
-> +    # gstreamer integration
-> +    gst_all_1.gstreamer
-> +    gst_all_1.gst-plugins-base
+> diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+> @@ -26,7 +26,7 @@ buildGoPackage rec {
+>    postInstall = ''
+>      echo "complete -C $out/bin/vault vault" > vault.bash
+>      installShellCompletion vault.bash
+> -
+> +  '' + lib.optionalString (!stdenv.isDarwin) ''
 
-Confirmed that gstreamer is able to find and use this (I have no libcamera compatible devices, but libcamera was at least able to determine that!)
+will do
