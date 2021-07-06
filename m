@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.identify: 1.6.1 -> 2.2.10
-Date: Tue, 06 Jul 2021 01:03:33 +0000
-Message-ID: <128938.merged.1625533413@nixpkgs.nixlore.dev>
-In-Reply-To: <128938@nixpkgs.nixlore.dev>
-References: <128938@nixpkgs.nixlore.dev>
+Subject: Re: Python 37, 38, 39: Tensorflow broken
+Date: Tue, 06 Jul 2021 01:19:33 +0000
+Message-ID: <128829.c874394295@nixpkgs.nixlore.dev>
+In-Reply-To: <128829@nixpkgs.nixlore.dev>
+References: <128829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128938
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128829#issuecomment-874394295
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 036dc0c709650e0c833822307af801f576d67273.
+Would this be fixed if we upgraded to TF 2.5. There are other breakages associated with not having 2.5 https://github.com/NixOS/nixpkgs/pull/125328
