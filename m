@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Make namazu package build
-Date: Tue, 06 Jul 2021 15:10:13 +0000
-Message-ID: <129400.rc664645375@nixpkgs.nixlore.dev>
-In-Reply-To: <129400.patch.7100800ca6e8@nixpkgs.nixlore.dev>
-References: <129400@nixpkgs.nixlore.dev> <129400.patch.7100800ca6e8@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jul 2021 15:10:30 +0000
+Message-ID: <129400.r700075675@nixpkgs.nixlore.dev>
+In-Reply-To: <129400@nixpkgs.nixlore.dev>
+References: <129400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129400#discussion_r664645375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129400#pullrequestreview-700075675
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/namazu/default.nix b/pkgs/tools/text/namazu/default.nix
-> @@ -1,30 +1,21 @@
-> [...]
-> -    ( cd File-MMagic &&                              \
-> -      perl Makefile.PL                               \
-> -        LIB="$out/${perl.libPrefix}/${perl.version}" \
-> -        INSTALLSITEMAN3DIR="$out/man" &&             \
-> -      make && make install )
-> -    export PERL5LIB="$out/${perl.libPrefix}/${perl.version}:$PERL5LIB"
-> +  postInstall = ''
-> +      wrapProgram $out/bin/mknmz --set PERL5LIB ${perlPackages.makeFullPerlPath propagatedBuildInputs}
-
-```suggestion
-      wrapProgram $out/bin/mknmz --set PERL5LIB ${perlPackages.makeFullPerlPath [ perlPackages.FileMMagic ]}
-```
+Changes requested.
