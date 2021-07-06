@@ -1,72 +1,36 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] discourse: Remove architecture bound platforms from Gemfile.lock
-Date: Tue, 06 Jul 2021 16:50:53 +0000
-Message-ID: <129464.patch.a2dbc3af1d50@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] discourse: Use `terser` when building assets
+Date: Tue, 06 Jul 2021 16:50:54 +0000
+Message-ID: <129464.patch.61f4429fbd99@nixpkgs.nixlore.dev>
 In-Reply-To: <129464@nixpkgs.nixlore.dev>
 References: <129464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129464/commits/a2dbc3af1d50edb8d646817e7abe799bcf369f20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129464/commits/61f4429fbd99842f14e77190f171b579923522ea
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe bundix doesn't handle them properly? They cause runtime issues
-and don't seem necessary when the binary gems are built from scratch
-anyway.
+Discourse prefers to use `terser` when building js assets, see
+https://github.com/discourse/discourse/pull/12656. It still wants to
+find `uglify-js` in order to not fall back to a ruby js compression
+library, so let's keep it around for now. A fix for this has been
+submitted upstream in
+https://github.com/discourse/discourse/pull/13683.
 ---
- pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock | 12 +-----------
- pkgs/servers/web-apps/discourse/update.py            |  4 ++++
- 2 files changed, 5 insertions(+), 11 deletions(-)
+ pkgs/servers/web-apps/discourse/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
-index af968cdf3313..adefcc318a6f 100644
---- a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
-+++ b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
-@@ -186,11 +186,6 @@ GEM
-     jwt (2.2.3)
-     kgio (2.11.3)
-     libv8-node (15.14.0.1)
--    libv8-node (15.14.0.1-arm64-darwin-20)
--    libv8-node (15.14.0.1-x86_64-darwin-18)
--    libv8-node (15.14.0.1-x86_64-darwin-19)
--    libv8-node (15.14.0.1-x86_64-darwin-20)
--    libv8-node (15.14.0.1-x86_64-linux)
-     listen (3.5.1)
-       rb-fsevent (~> 0.10, >= 0.10.3)
-       rb-inotify (~> 0.9, >= 0.9.10)
-@@ -465,12 +460,7 @@ GEM
-     zeitwerk (2.4.2)
+diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+index ae5d1818c619..d018fe5fa1a5 100644
+--- a/pkgs/servers/web-apps/discourse/default.nix
++++ b/pkgs/servers/web-apps/discourse/default.nix
+@@ -150,6 +150,7 @@ let
+       brotli
+       procps
+       nodePackages.uglify-js
++      nodePackages.terser
+     ];
  
- PLATFORMS
--  arm64-darwin-20
-   ruby
--  x86_64-darwin-18
--  x86_64-darwin-19
--  x86_64-darwin-20
--  x86_64-linux
- 
- DEPENDENCIES
-   actionmailer (= 6.1.3.2)
-@@ -600,4 +590,4 @@ DEPENDENCIES
-   yaml-lint
- 
- BUNDLED WITH
--   2.2.16
-+   2.2.20
-diff --git a/pkgs/servers/web-apps/discourse/update.py b/pkgs/servers/web-apps/discourse/update.py
-index d10a49be58f2..ae4dadfc3a73 100755
---- a/pkgs/servers/web-apps/discourse/update.py
-+++ b/pkgs/servers/web-apps/discourse/update.py
-@@ -173,6 +173,10 @@ def update(rev):
-             f.write(repo.get_file(fn, rev))
- 
-     subprocess.check_output(['bundle', 'lock'], cwd=rubyenv_dir)
-+    for platform in ['arm64-darwin-20', 'x86_64-darwin-18',
-+                     'x86_64-darwin-19', 'x86_64-darwin-20',
-+                     'x86_64-linux']:
-+        subprocess.check_output(['bundle', 'lock', '--remove-platform', platform], cwd=rubyenv_dir)
-     subprocess.check_output(['bundix'], cwd=rubyenv_dir)
- 
-     _call_nix_update('discourse', repo.rev2version(rev))
+     patches = [
