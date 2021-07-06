@@ -1,27 +1,37 @@
-From: "j-brn" <j-brn@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kvmfr: init at $looking-glass-client.version
-Date: Tue, 06 Jul 2021 20:07:19 +0000
-Message-ID: <129460.rc664845119@nixpkgs.nixlore.dev>
-In-Reply-To: <129460.rc664834991@nixpkgs.nixlore.dev>
-References: <129460@nixpkgs.nixlore.dev> <129460.rc664834991@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/6]_ocamlPackages.alcotest:_1.3.0_=E2=86=92_1.4.0?=
+Date: Tue, 06 Jul 2021 20:18:20 +0000
+Message-ID: <129473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129460#discussion_r664845119
-X-GitHub-Login: j-brn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129473
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kvmfr/default.nix b/pkgs/os-specific/linux/kvmfr/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  ];
-> +
-> +  installPhase = ''
-> +    install -D kvmfr.ko -t "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/misc/"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = ''
+###### Motivation for this change
 
-moved to `longDescription` and added a shorter `description`
+#129434
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc maintainer @ericbmerritt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129473
+base-commit: 8eb54b8e0907ce37ba0eeeacfb67676d42d857bc
