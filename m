@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-gc: remove unnecessary text derivation
-Date: Tue, 06 Jul 2021 04:52:10 +0000
-Message-ID: <128950.closed.1625547130@nixpkgs.nixlore.dev>
-In-Reply-To: <128950@nixpkgs.nixlore.dev>
-References: <128950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_ck: init at 5.12.0
+Date: Tue, 06 Jul 2021 04:52:45 +0000
+Message-ID: <128897.c874458046@nixpkgs.nixlore.dev>
+In-Reply-To: <128897@nixpkgs.nixlore.dev>
+References: <128897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128950
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128897#issuecomment-874458046
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> It is not great that so much fails to build with it.
+
+Close PR?
