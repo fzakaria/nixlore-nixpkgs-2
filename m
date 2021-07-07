@@ -1,95 +1,95 @@
 From: "Mike Purvis" <mpurvis@clearpath.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] flann: 1.9.1 refactor
-Date: Wed, 07 Jul 2021 01:56:18 +0000
-Message-ID: <129491.patch.fd0787a6fb6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Review feedback, extra lz4 patch.
+Date: Wed, 07 Jul 2021 01:56:19 +0000
+Message-ID: <129491.patch.0590eb055e6e@nixpkgs.nixlore.dev>
 In-Reply-To: <129491@nixpkgs.nixlore.dev>
 References: <129491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129491/commits/fd0787a6fb6b7fa8926031554cfcda9aa4b25162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129491/commits/0590eb055e6ebaac467ba736d7b43ee17218287e
 X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change adds two additional patches from Debian's version of
-libflann, which most critically fix an issue where the lz4 library
-was being bundled with flann, causing header conflicts when later
-packages would independently pull flann and another lz4.
-
-While I'm here, I've also disabled the unused examples and tests,
-as well as the MatLab bindings, and placed the Python bindings behind
-a flag (am open to the default being changed to true for this).
 ---
- pkgs/development/libraries/flann/default.nix | 46 +++++++++++++++++---
- 1 file changed, 40 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/flann/default.nix | 29 ++++++++++++--------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/libraries/flann/default.nix b/pkgs/development/libraries/flann/default.nix
-index 913393804249..11ada6aea30c 100644
+index 11ada6aea30c..a2bee6f1c69c 100644
 --- a/pkgs/development/libraries/flann/default.nix
 +++ b/pkgs/development/libraries/flann/default.nix
-@@ -1,24 +1,58 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, unzip, cmake, python }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, unzip
+@@ -1,40 +1,49 @@
+ { lib
+-, stdenv
 +, cmake
-+, python ? null
-+, lz4
-+, pkg-config
-+, enablePython ? false
-+}:
-+
-+assert enablePython -> python != null;
+ , fetchFromGitHub
+ , fetchpatch
+-, unzip
+-, cmake
+-, python ? null
+ , lz4
+ , pkg-config
++, stdenv
++, unzip
+ , enablePython ? false
+ }:
  
- stdenv.mkDerivation {
-   name = "flann-1.9.1";
+-assert enablePython -> python != null;
++let
++  pname = "flann";
++  version = "1.9.1";
+ 
+-stdenv.mkDerivation {
+-  name = "flann-1.9.1";
++in stdenv.mkDerivation {
++  inherit pname version;
  
    src = fetchFromGitHub {
--    owner = "mariusmuja";
-+    owner = "flann-lib";
+     owner = "flann-lib";
      repo = "flann";
-     rev = "1.9.1";
+-    rev = "1.9.1";
++    rev = version;
      sha256 = "13lg9nazj5s9a41j61vbijy04v6839i67lqd925xmxsbybf36gjc";
    };
  
    patches = [
--    # Upstream issue: https://github.com/mariusmuja/flann/issues/369
++    # Patch HDF5_INCLUDE_DIR -> HDF_INCLUDE_DIRS.
      (fetchpatch {
--      url = "https://raw.githubusercontent.com/buildroot/buildroot/45a39b3e2ba42b72d19bfcef30db1b8da9ead51a/package/flann/0001-src-cpp-fix-cmake-3.11-build.patch";
--      sha256 = "1gmj06cmnqvwxx649mxaivd35727wj6w7710zbcmmgmsnyfh2js4";
-+      url = "https://salsa.debian.org/science-team/flann/-/raw/debian/1.9.1+dfsg-9/debian/patches/0001-Updated-fix-cmake-hdf5.patch";
-+      sha256 = "yM1ONU4mu6lctttM5YcSTg8F344TNUJXwjxXLqzr5Pk=";
-+    })
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/science-team/flann/-/raw/debian/1.9.1+dfsg-9/debian/patches/0001-src-cpp-fix-cmake-3.11-build.patch";
-+      sha256 = "REsBnbe6vlrZ+iCcw43kR5wy2o6q10RM73xjW5kBsr4=";
-+    })
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/science-team/flann/-/raw/debian/1.9.1+dfsg-9/debian/patches/0003-Use-system-version-of-liblz4.patch";
-+      sha256 = "xi+GyFn9PEjLgbJeAIEmsbp7ut9G9KIBkVulyT3nfsg=";
+       url = "https://salsa.debian.org/science-team/flann/-/raw/debian/1.9.1+dfsg-9/debian/patches/0001-Updated-fix-cmake-hdf5.patch";
+       sha256 = "yM1ONU4mu6lctttM5YcSTg8F344TNUJXwjxXLqzr5Pk=";
      })
++    # Patch no-source library workaround that breaks on CMake > 3.11.
+     (fetchpatch {
+       url = "https://salsa.debian.org/science-team/flann/-/raw/debian/1.9.1+dfsg-9/debian/patches/0001-src-cpp-fix-cmake-3.11-build.patch";
+       sha256 = "REsBnbe6vlrZ+iCcw43kR5wy2o6q10RM73xjW5kBsr4=";
+     })
++    # Avoid the bundled version of LZ4 and instead use the system one.
+     (fetchpatch {
+       url = "https://salsa.debian.org/science-team/flann/-/raw/debian/1.9.1+dfsg-9/debian/patches/0003-Use-system-version-of-liblz4.patch";
+       sha256 = "xi+GyFn9PEjLgbJeAIEmsbp7ut9G9KIBkVulyT3nfsg=";
+     })
++    # Fix LZ4 string separator issue, see: https://github.com/flann-lib/flann/pull/480
++    (fetchpatch {
++      url = "https://github.com/flann-lib/flann/commit/25eb56ec78472bd419a121c6905095a793cf8992.patch";
++      sha256 = "qt8h576Gn8uR7+T9u9bEBIRz6e6AoTKpa1JfdZVvW9s=";
++    })
    ];
  
--  nativeBuildInputs = [ unzip cmake python ];
-+  cmakeFlags = [
-+    "-DBUILD_EXAMPLES:BOOL=OFF"
-+    "-DBUILD_TESTS:BOOL=OFF"
-+    "-DBUILD_MATLAB_BINDINGS:BOOL=OFF"
-+    "-DBUILD_PYTHON_BINDINGS:BOOL=${if enablePython then "ON" else "OFF"}"
-+  ];
-+
-+  nativeBuildInputs = [
+   cmakeFlags = [
+@@ -45,13 +54,11 @@ stdenv.mkDerivation {
+   ];
+ 
+   nativeBuildInputs = [
+-    unzip
+     cmake
+     pkg-config
 +    unzip
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [] ++ lib.optionals enablePython [ python ];
-+
-+  propagatedBuildInputs = [ lz4 ];
+   ];
+ 
+-  buildInputs = [] ++ lib.optionals enablePython [ python ];
+-
+   propagatedBuildInputs = [ lz4 ];
  
    meta = {
-     homepage = "http://people.cs.ubc.ca/~mariusm/flann/";
