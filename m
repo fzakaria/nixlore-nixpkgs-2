@@ -1,15 +1,22 @@
-From: "dankamongmen" <dankamongmen@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notcurses: 2.2.4 -> 2.3.8
-Date: Wed, 07 Jul 2021 08:20:09 +0000
-Message-ID: <129499.c875396324@nixpkgs.nixlore.dev>
-In-Reply-To: <129499@nixpkgs.nixlore.dev>
-References: <129499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make namazu package build
+Date: Wed, 07 Jul 2021 08:21:15 +0000
+Message-ID: <129400.rc665151738@nixpkgs.nixlore.dev>
+In-Reply-To: <129400.patch.7100800ca6e8@nixpkgs.nixlore.dev>
+References: <129400@nixpkgs.nixlore.dev> <129400.patch.7100800ca6e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129499#issuecomment-875396324
-X-GitHub-Login: dankamongmen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129400#discussion_r665151738
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the hash got fixed up, hurrah. Autobuilders look good.
+> diff --git a/pkgs/tools/text/namazu/default.nix b/pkgs/tools/text/namazu/default.nix
+> @@ -1,30 +1,21 @@
+> -{ fetchurl, lib, stdenv, perl }:
+> +{ fetchurl, lib, stdenv, perl, perlPackages }:
+
+```suggestion
+{ fetchurl, lib, stdenv, perl, perlPackages, makeWrapper }:
+```
