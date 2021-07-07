@@ -1,35 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ruby: 2.6.7 -> 2.6.8, 2.7.3 -> 2.7.4, 3.0.1 -> 3.0.2
-Date: Wed, 07 Jul 2021 23:27:00 +0000
-Message-ID: <129586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ruby: update RVM patchsets
+Date: Wed, 07 Jul 2021 23:27:01 +0000
+Message-ID: <129586.patch.6d4b46a56d98@nixpkgs.nixlore.dev>
+In-Reply-To: <129586@nixpkgs.nixlore.dev>
+References: <129586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129586/commits/6d4b46a56d98c2d8601dedecf1542dda3df51774
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.ruby-lang.org/en/news/2021/07/07/starttls-stripping-in-net-imap/
-https://www.ruby-lang.org/en/news/2021/07/07/trusting-pasv-responses-in-net-ftp/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129586
-base-commit: bb1ff7da54b22be0b314c4dffb56212e9678e7db
+ pkgs/development/interpreters/ruby/rvm-patchsets.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/rvm-patchsets.nix b/pkgs/development/interpreters/ruby/rvm-patchsets.nix
+index 3c2113d608c5..88b75a5aa066 100644
+--- a/pkgs/development/interpreters/ruby/rvm-patchsets.nix
++++ b/pkgs/development/interpreters/ruby/rvm-patchsets.nix
+@@ -3,6 +3,6 @@
+ fetchFromGitHub {
+   owner  = "skaes";
+   repo   = "rvm-patchsets";
+-  rev    = "28c6469ce841ff3033c376e78a7043009a3bdc5c";
+-  sha256 = "0kh08hahrwif61sq0qlvgyqiymxi8c8h2dw4s3ln4aq696k4gba9";
++  rev    = "0251817e2b9d5f73370bbbb12fdf7f7089bd1ac3";
++  sha256 = "1biiq5xzzdfb4hr1sgmx14i2nr05xa9w21pc7dl8c5n4f2ilg8ss";
+ }
