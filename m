@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixUnstable: 2.4pre20210601_5985b8b -> 2.4pre20210707_02dd6bb
-Date: Wed, 07 Jul 2021 21:38:21 +0000
-Message-ID: <129574.c875952268@nixpkgs.nixlore.dev>
-In-Reply-To: <129574@nixpkgs.nixlore.dev>
-References: <129574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcft: 2.4.1 -> 2.4.2
+Date: Wed, 07 Jul 2021 21:40:39 +0000
+Message-ID: <129575.merged.1625694039@nixpkgs.nixlore.dev>
+In-Reply-To: <129575@nixpkgs.nixlore.dev>
+References: <129575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129574#issuecomment-875952268
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129575
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebuilt system, and it seems to be working fine
+Merged into master as 8c8db7e7374d13a575f9bd05ea46b40875e3c8f5.
