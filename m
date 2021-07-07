@@ -1,19 +1,17 @@
 From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] helmsman: 3.6.11 -> 3.7.0
-Date: Wed, 07 Jul 2021 02:13:09 +0000
-Message-ID: <123969.c875215530@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jul 2021 02:13:36 +0000
+Message-ID: <123969.r700516566@nixpkgs.nixlore.dev>
 In-Reply-To: <123969@nixpkgs.nixlore.dev>
 References: <123969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123969#issuecomment-875215530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123969#pullrequestreview-700516566
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- helmsman
+Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
