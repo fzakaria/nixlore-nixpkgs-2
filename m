@@ -1,23 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.24.12 -> 0.24.13
-Date: Wed, 07 Jul 2021 17:03:45 +0000
-Message-ID: <129215.r701249449@nixpkgs.nixlore.dev>
-In-Reply-To: <129215@nixpkgs.nixlore.dev>
-References: <129215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.b2sdk: 1.9.0 -> 1.11.0
+Date: Wed, 07 Jul 2021 17:04:16 +0000
+Message-ID: <129550.r701249900@nixpkgs.nixlore.dev>
+In-Reply-To: <129550@nixpkgs.nixlore.dev>
+References: <129550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129215#pullrequestreview-701249449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129550#pullrequestreview-701249900
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+getting new failure in `backblaze-b2`
 
-LGTM
-
-Result of nixpkgs-review pr 129215 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- k9s
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```
+test/unit/test_console_tool.py:466:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test/unit/test_console_tool.py:2083: in _run_command
+    self.assertEqual(expected_stdout, actual_stdout, 'stdout')
+E   AssertionError: 'abc123\n' != ''
+E   - abc123
+E    : stdout
+```
