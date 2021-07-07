@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: 2.5.3 -> 2.5.7
-Date: Wed, 07 Jul 2021 06:43:48 +0000
-Message-ID: <129462.c875331986@nixpkgs.nixlore.dev>
-In-Reply-To: <129462@nixpkgs.nixlore.dev>
-References: <129462@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Staging next
+Date: Wed, 07 Jul 2021 06:47:44 +0000
+Message-ID: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129462#issuecomment-875331986
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #129505 for `staging-21.05`.
+Another iteration is here ([docs](https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch)): https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents (soon)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129506
+base-commit: 8472d44b82084f8b638b0dca248fae61b9bd1bad
