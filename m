@@ -1,24 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aqualogic: 2.6 -> 3.3
-Date: Wed, 07 Jul 2021 16:37:33 +0000
-Message-ID: <129538.r701225416@nixpkgs.nixlore.dev>
-In-Reply-To: <129538@nixpkgs.nixlore.dev>
-References: <129538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getmail6: 6.18 -> 6.18.3
+Date: Wed, 07 Jul 2021 16:40:33 +0000
+Message-ID: <129528.r701228232@nixpkgs.nixlore.dev>
+In-Reply-To: <129528@nixpkgs.nixlore.dev>
+References: <129528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129538#pullrequestreview-701225416
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129528#pullrequestreview-701228232
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Looks good to me, and builds fine.
 
-Result of nixpkgs-review pr 129538 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Thank you!
 
-- python38Packages.aqualogic
-- python39Packages.aqualogic
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: wahjava <wahjava@users.noreply.github.com>
