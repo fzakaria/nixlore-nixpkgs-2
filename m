@@ -1,34 +1,45 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xcolor: fix build
-Date: Wed, 07 Jul 2021 05:54:42 +0000
-Message-ID: <129500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xcolor: fix build
+Date: Wed, 07 Jul 2021 05:54:43 +0000
+Message-ID: <129500.patch.64f20381dc92@nixpkgs.nixlore.dev>
+In-Reply-To: <129500@nixpkgs.nixlore.dev>
+References: <129500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129500/commits/64f20381dc92ba36cef6cd677f4ea2bdb8c19288
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://hydra.nixos.org/eval/1684571?filter=xcolor&compare=1684461&full=#tabs-still-fail
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129500
-base-commit: 02b6f00bafc5a784edbbb62e0e615411e4fb6ca2
+ pkgs/tools/graphics/xcolor/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/xcolor/default.nix b/pkgs/tools/graphics/xcolor/default.nix
+index f19a80357f35..1e8f3fd78d72 100644
+--- a/pkgs/tools/graphics/xcolor/default.nix
++++ b/pkgs/tools/graphics/xcolor/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, rustPlatform, fetchFromGitHub, pkg-config, libX11, libXcursor, libxcb, python3 }:
++{ lib, rustPlatform, fetchFromGitHub, fetchpatch, pkg-config, libX11, libXcursor, libxcb, python3 }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "xcolor";
+@@ -11,7 +11,15 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-rHqK05dN5lrvDNbRCWGghI7KJwWzNCuRDEThEeMzmio=";
+   };
+ 
+-  cargoSha256 = "sha256-lHOT/P1Sh1b53EkPIQM3l9Tozdqh60qlUDdjthj32jM=";
++  cargoPatches = [
++    # Update Cargo.lock, lexical_core doesn't build on Rust 1.52.1
++    (fetchpatch {
++      url = "https://github.com/Soft/xcolor/commit/324d80a18a39a11f2f7141b226f492e2a862d2ce.patch";
++      sha256 = "sha256-5VzXitpl/gMef40UQBh1EoHezXPyB08aflqp0mSMAVI=";
++    })
++  ];
++
++  cargoSha256 = "sha256-yD4pX+dCJvbDecsdB8tNt1VsEcyAJxNrB5WsZUhPGII=";
+ 
+   nativeBuildInputs = [ pkg-config python3 ];
+ 
