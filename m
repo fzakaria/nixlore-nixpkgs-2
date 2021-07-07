@@ -1,28 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook: remove unused input
-Date: Wed, 07 Jul 2021 21:21:25 +0000
-Message-ID: <129580.patch.e93d6ab0ff3f@nixpkgs.nixlore.dev>
-In-Reply-To: <129580@nixpkgs.nixlore.dev>
-References: <129580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maestral-gui: 1.4.5 -> 1.4.6
+Date: Wed, 07 Jul 2021 21:28:57 +0000
+Message-ID: <129561.merged.1625693337@nixpkgs.nixlore.dev>
+In-Reply-To: <129561@nixpkgs.nixlore.dev>
+References: <129561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129580/commits/e93d6ab0ff3f9999c58cea3c6e4f3554c9b221ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129561
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdbook/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index a8c5efb0a493..b43e8e52bad0 100644
---- a/pkgs/tools/text/mdbook/default.nix
-+++ b/pkgs/tools/text/mdbook/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, darwin }:
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook";
+Merged into master as c5673fa8bdc2048fd65cd70a0606c938a10985e8.
