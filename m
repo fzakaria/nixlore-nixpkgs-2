@@ -1,88 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.foolscap: 20.4.0 -> 21.7.0
-Date: Wed, 07 Jul 2021 16:44:17 +0000
-Message-ID: <129558.patch.aea1a6c3cdea@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] alsa-lib: 1.2.5 -> 1.2.5.1
+Date: Wed, 07 Jul 2021 16:44:18 +0000
+Message-ID: <129558.patch.fe5fa453274c@nixpkgs.nixlore.dev>
 In-Reply-To: <129558@nixpkgs.nixlore.dev>
 References: <129558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129558/commits/aea1a6c3cdea7b5886cfcf1e99f9ae085ad4d7a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129558/commits/fe5fa453274c6f0f3f373adcc9afb270ca5a1a7b
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/foolscap/default.nix       | 43 +++++++++++--------
- 1 file changed, 26 insertions(+), 17 deletions(-)
+Fixes musl build:
 
-diff --git a/pkgs/development/python-modules/foolscap/default.nix b/pkgs/development/python-modules/foolscap/default.nix
-index e0d38a5a1313..ea0c17d5524a 100644
---- a/pkgs/development/python-modules/foolscap/default.nix
-+++ b/pkgs/development/python-modules/foolscap/default.nix
-@@ -2,39 +2,48 @@
- , buildPythonPackage
- , fetchPypi
- , mock
--, twisted
- , pyopenssl
-+, pytestCheckHook
- , service-identity
-+, twisted
- }:
+https://git.alsa-project.org/?p=alsa-lib.git;a=commit;h=abe805ed6c7f38e48002e575535afd1f673b9bcd
+---
+ pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
+index 7d2615824a68..85be4ac58556 100644
+--- a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
++++ b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
+@@ -7,11 +7,11 @@
  
- buildPythonPackage rec {
-   pname = "foolscap";
--  version = "20.4.0";
-+  version = "21.7.0";
+ stdenv.mkDerivation rec {
+   pname = "alsa-lib";
+-  version = "1.2.5";
++  version = "1.2.5.1";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0rbw9makjmawkcxnkkngybj3n14s0dnzn9gkqqq2krcm514kmlb9";
-+    sha256 = "sha256-6dGFU4YNk1joXXZi2c2L84JtUbTs1ICgXfv0/EU2P4Q=";
+   src = fetchurl {
+     url = "mirror://alsa/lib/${pname}-${version}.tar.bz2";
+-    sha256 = "067ga0l6zr782kw8jdsqvbb20pcgnl0vkpnnz2n36fq8ii58k4lh";
++    sha256 = "13j367ris25czx8xfjln7hqj6s8a1i99v29zvqsg5jnfa3cj3132";
    };
  
--  propagatedBuildInputs = [ mock twisted pyopenssl service-identity ];
-+  propagatedBuildInputs = [
-+    mock
-+    twisted
-+    pyopenssl
-+    service-identity
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--  checkPhase = ''
--    # Either uncomment this, or remove this custom check phase entirely, if
--    # you wish to do battle with the foolscap tests. ~ C.
--    # trial foolscap
--  '';
-+  disabledTestPaths = [
-+    # Not all dependencies are present
-+    "src/foolscap/test/test_connection.py"
-+  ];
-+
-+  pythonImportsCheck = [ "foolscap" ];
- 
-   meta = with lib; {
--    homepage = "http://foolscap.lothar.com/";
--    description = "Foolscap, an RPC protocol for Python that follows the distributed object-capability model";
-+    description = "RPC protocol for Python that follows the distributed object-capability model";
-     longDescription = ''
--      "Foolscap" is the name for the next-generation RPC protocol,
--      intended to replace Perspective Broker (part of Twisted).
--      Foolscap is a protocol to implement a distributed
--      object-capabilities model in Python.
-+      "Foolscap" is the name for the next-generation RPC protocol, intended to
-+      replace Perspective Broker (part of Twisted). Foolscap is a protocol to
-+      implement a distributed object-capabilities model in Python.
-     '';
--    # See http://foolscap.lothar.com/trac/browser/LICENSE.
-+    homepage = "https://github.com/warner/foolscap";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
--
- }
+   patches = [
