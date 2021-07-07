@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Rebar3 release: add pname
-Date: Wed, 07 Jul 2021 21:07:04 +0000
-Message-ID: <129498.rc665706614@nixpkgs.nixlore.dev>
-In-Reply-To: <129498.rc665646456@nixpkgs.nixlore.dev>
-References: <129498@nixpkgs.nixlore.dev> <129498.rc665646456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: fix incorrect segment length in hls
+Date: Wed, 07 Jul 2021 21:07:22 +0000
+Message-ID: <129317.c875933492@nixpkgs.nixlore.dev>
+In-Reply-To: <129317@nixpkgs.nixlore.dev>
+References: <129317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129498#discussion_r665706614
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129317#issuecomment-875933492
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/rebar3-release.nix b/pkgs/development/beam-modules/rebar3-release.nix
-> @@ -6,6 +6,7 @@
->  }:
->  
->  { name
-
-```nix
-name = "${pname}-${version}"
-```
+@Atemu What do you think about adding the patch to the package itself instead? So two ffmpegs would need to be built but the impact would be much smaller?
