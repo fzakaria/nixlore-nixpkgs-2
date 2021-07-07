@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Arcan environment
-Date: Wed, 07 Jul 2021 00:16:22 +0000
-Message-ID: <128970.rc664953696@nixpkgs.nixlore.dev>
-In-Reply-To: <128970.patch.09eacdb0dfb4@nixpkgs.nixlore.dev>
-References: <128970@nixpkgs.nixlore.dev> <128970.patch.09eacdb0dfb4@nixpkgs.nixlore.dev>
+Subject: Re: Python 37, 38, 39: Tensorflow broken
+Date: Wed, 07 Jul 2021 00:28:08 +0000
+Message-ID: <128829.c875173217@nixpkgs.nixlore.dev>
+In-Reply-To: <128829@nixpkgs.nixlore.dev>
+References: <128829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128970#discussion_r664953696
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128829#issuecomment-875173217
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/arcan/arcan.nix b/pkgs/desktops/arcan/arcan.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +    substituteInPlace ./src/CMakeLists.txt --replace "SETUID" "# SETUID"
-> +  '';
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    makeWrapper
-> +    pkg-config
-> +  ] ++ lib.optional buildManPages [
-
-```suggestion
-  ] ++ lib.optionals buildManPages [
-```
+There is a patch for that particular error https://github.com/tensorflow/tensorflow/issues/47691#issuecomment-875132015. I haven't tested it.
