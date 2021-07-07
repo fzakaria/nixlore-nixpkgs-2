@@ -1,46 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.sqlalchemy: 1.4.19 -> 1.4.20
-Date: Wed, 07 Jul 2021 06:47:48 +0000
-Message-ID: <129506.patch.e6b9c1cd624d@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] iproute2: 5.12.0 -> 5.13.0
+Date: Wed, 07 Jul 2021 06:47:49 +0000
+Message-ID: <129506.patch.5418e2f017cf@nixpkgs.nixlore.dev>
 In-Reply-To: <129506@nixpkgs.nixlore.dev>
 References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/e6b9c1cd624dc1ef07d7d071e22c84ee14799f15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/5418e2f017cfbb82ae1d24c064dc5d374e43a582
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_20
 ---
- pkgs/development/python-modules/sqlalchemy/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/iproute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index eac1f9b49355..6c576f0b85e9 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 638983d6c17e..ea3c4d36958f 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -5,11 +5,11 @@
  
- buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "1.4.19";
-+  version = "1.4.20";
+ stdenv.mkDerivation rec {
+   pname = "iproute2";
+-  version = "5.12.0";
++  version = "5.13.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1qjwxqmsw34iw07nl1vzghj5m5inr2bs414lg9yf9drkrwys39c9";
-+    sha256 = "1l5miq1nzvg51yqw3pnaq17dgibhgx2m0il2ha79gwpyd8k3mviq";
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-nSaNuYo27ioOP/O5Ky7/9m/BE4pR5Am972qzz+FfMm8=";
++    sha256 = "sha256-cqLlN3TKyeZfe2F97rsgWfh+iWDW6XE+TXiM6pZvGzY=";
    };
  
-   propagatedBuildInputs = [
-@@ -36,8 +36,6 @@ buildPythonPackage rec {
-     sed -e 's:--max-worker-restart=5::g' -i setup.cfg
-   '';
- 
--  dontUseSetuptoolsCheck = true;
--
-   # disable mem-usage tests on mac, has trouble serializing pickle files
-   disabledTests = lib.optionals stdenv.isDarwin [
-     "MemUsageWBackendTest"
+   preConfigure = ''
