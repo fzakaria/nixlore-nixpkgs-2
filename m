@@ -1,15 +1,70 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] Merge pull request #129532 from Kloenk/darwin-uutils-coreutils
-Date: Wed, 07 Jul 2021 16:44:15 +0000
-Message-ID: <129558.patch.50434b9fbf09@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.aqualogic: 2.6 -> 3.3
+Date: Wed, 07 Jul 2021 16:44:16 +0000
+Message-ID: <129558.patch.ce35e2852d2b@nixpkgs.nixlore.dev>
 In-Reply-To: <129558@nixpkgs.nixlore.dev>
 References: <129558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129558/commits/50434b9fbf098cd470b3ce2577607146a9177b29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129558/commits/ce35e2852d2b094314c6eec29843b3a5b33e7245
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 50434b9fbf098cd470b3ce2577607146a9177b29 is a merge and has no patch of its own.]
+---
+ .../python-modules/aqualogic/default.nix      | 25 +++++++++++--------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aqualogic/default.nix b/pkgs/development/python-modules/aqualogic/default.nix
+index 9a23ebd82a9f..255248e8d924 100644
+--- a/pkgs/development/python-modules/aqualogic/default.nix
++++ b/pkgs/development/python-modules/aqualogic/default.nix
+@@ -1,33 +1,36 @@
+ { lib
++, aiohttp
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , pyserial
+ , pytestCheckHook
++, websockets
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aqualogic";
+-  version = "2.6";
++  version = "3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "swilson";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-dAC/0OjvrC8J/5pu5vcOKV/WqgkAlz0LuFl0up6FQRM=";
++    sha256 = "sha256-6YvkSUtBc3Nl/Ap3LjU0IKY2bE4k86XdSoLo+/c8dDs=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "allow-iobase-objects.patch";
+-      url = "https://github.com/swilson/aqualogic/commit/185fe25a86c82c497a55c78914b55ed39f5ca339.patch";
+-      sha256 = "072jrrsqv86bn3skibjc57111jlpm8pq2503997fl3h4v6ziwdxg";
+-    })
++  propagatedBuildInputs = [
++    pyserial
++    websockets
+   ];
+ 
+-  propagatedBuildInputs = [ pyserial ];
++  checkInputs = [
++    aiohttp
++    pytestCheckHook
++  ];
+ 
+-  checkInputs = [ pytestCheckHook ];
++  # With 3.3 the event loop is not terminated after the first test
++  # https://github.com/swilson/aqualogic/issues/9
++  doCheck = false;
+ 
+   pythonImportsCheck = [ "aqualogic" ];
+ 
