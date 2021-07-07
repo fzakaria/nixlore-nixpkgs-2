@@ -1,17 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "d12frosted" <d12frosted@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresqlBackup: only replace if successful
-Date: Wed, 07 Jul 2021 14:08:03 +0000
-Message-ID: <125696.r701054880@nixpkgs.nixlore.dev>
-In-Reply-To: <125696@nixpkgs.nixlore.dev>
-References: <125696@nixpkgs.nixlore.dev>
+Subject: Re: Linker failures when building Haskell libraries on macos
+Date: Wed, 07 Jul 2021 18:43:37 +0000
+Message-ID: <126042.c875842806@nixpkgs.nixlore.dev>
+In-Reply-To: <126042@nixpkgs.nixlore.dev>
+References: <126042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125696#pullrequestreview-701054880
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126042#issuecomment-875842806
+X-GitHub-Login: d12frosted
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+I was on `nix-env (Nix) 2.4pre20210601_5985b8b`, let me upgrade to latest unstable and see if it's still the case.
