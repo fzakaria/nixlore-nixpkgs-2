@@ -1,22 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphviz: 2.47.2 -> 2.47.3
-Date: Wed, 07 Jul 2021 18:17:05 +0000
-Message-ID: <129560.c875824803@nixpkgs.nixlore.dev>
-In-Reply-To: <129560@nixpkgs.nixlore.dev>
-References: <129560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulseeffects,easyeffects: 5.0.3 -> 6.0.0
+Date: Wed, 07 Jul 2021 18:34:04 +0000
+Message-ID: <129564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129560#issuecomment-875824803
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129564
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message should be updated `s/42/47/g`.
+New release, the main feature is updating to GTK4 and significant updates to the internal processing pipelines.
 
-This should target `staging` branch due to amount of rebuilds.
+Many dependencies no longer seem to be required, I have manually checked that mentioned plugins are still available.
 
-Otherwise [changes](https://gitlab.com/graphviz/graphviz/-/blob/2.47.3/CHANGELOG.md#2473-2021-06-19) look okay:
+###### Motivation for this change
 
-- We do not use Python 2 and the Python package is [something else](https://github.com/NixOS/nixpkgs/blob/8978759e652355f0ccca661f352a937fd4c544b0/pkgs/development/python-modules/graphviz/default.nix).
-- We do not use Perl (at least explicitly).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129564
+base-commit: 2d8e3aa2885dfce613e70ee756b8cd2ed0c23aec
