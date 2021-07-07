@@ -1,140 +1,134 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] Apply suggestions from code review
-Date: Wed, 07 Jul 2021 09:16:24 +0000
-Message-ID: <129522.patch.22e70af7e850@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] Align build inputs with what is in dune file
+Date: Wed, 07 Jul 2021 09:16:25 +0000
+Message-ID: <129522.patch.e141abc53070@nixpkgs.nixlore.dev>
 In-Reply-To: <129522@nixpkgs.nixlore.dev>
 References: <129522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129522/commits/22e70af7e850fca872f3a5f8db574cf59892e0fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129522/commits/e141abc530707fd98505c0c398b01c6ee7ba82f4
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Vincent Laporte <vbgl@users.noreply.github.com>
 ---
- pkgs/development/ocaml-modules/resto/acl.nix        |  2 ++
- .../ocaml-modules/resto/cohttp-client.nix           | 13 +------------
- pkgs/development/ocaml-modules/resto/cohttp.nix     |  6 +-----
- pkgs/development/ocaml-modules/resto/default.nix    |  4 ++--
- .../ocaml-modules/resto/ezresto-directory.nix       |  6 +-----
- pkgs/development/ocaml-modules/resto/ezresto.nix    |  6 +-----
- 6 files changed, 8 insertions(+), 29 deletions(-)
+ .../ocaml-modules/resto/cohttp-client.nix           |  7 ++++---
+ .../resto/cohttp-self-serving-client.nix            | 13 +++++++++----
+ .../ocaml-modules/resto/cohttp-server.nix           |  5 +++--
+ pkgs/development/ocaml-modules/resto/cohttp.nix     |  1 +
+ pkgs/development/ocaml-modules/resto/directory.nix  |  1 -
+ 5 files changed, 17 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/resto/acl.nix b/pkgs/development/ocaml-modules/resto/acl.nix
-index 623da2144b35..7ac05cd62da8 100644
---- a/pkgs/development/ocaml-modules/resto/acl.nix
-+++ b/pkgs/development/ocaml-modules/resto/acl.nix
-@@ -4,6 +4,8 @@ buildDunePackage {
-   pname = "resto-acl";
-   inherit (resto) src version meta useDune2 doCheck;
- 
-+    minimalOCamlVersion = "4.05";
-+
-   propagatedBuildInputs = [
-     resto
-     uri
 diff --git a/pkgs/development/ocaml-modules/resto/cohttp-client.nix b/pkgs/development/ocaml-modules/resto/cohttp-client.nix
-index b43a14a33c3d..c2599ef4df21 100644
+index c2599ef4df21..2dc651045ba5 100644
 --- a/pkgs/development/ocaml-modules/resto/cohttp-client.nix
 +++ b/pkgs/development/ocaml-modules/resto/cohttp-client.nix
-@@ -1,11 +1,6 @@
--{ lib
--, buildDunePackage
-+{ buildDunePackage
+@@ -1,8 +1,8 @@
+ { buildDunePackage
  , resto
--, resto-directory
++, resto-directory
  , resto-cohttp
--, resto-cohttp-self-serving-client
--, resto-cohttp-server
--, ezresto-directory
  , uri
- , cohttp-lwt
+-, cohttp-lwt
  , lwt
-@@ -21,10 +16,4 @@ buildDunePackage {
-     cohttp-lwt
+ }:
+ 
+@@ -11,9 +11,10 @@ buildDunePackage {
+   inherit (resto) src version meta useDune2 doCheck;
+ 
+   propagatedBuildInputs = [
+-    uri
++    resto
++    resto-directory
+     resto-cohttp
+-    cohttp-lwt
++    uri
      lwt
    ];
--
--  checkInputs = [
--    resto-cohttp-server
--    ezresto-directory
--    # resto-cohttp-self-serving-client
--  ];
  }
+diff --git a/pkgs/development/ocaml-modules/resto/cohttp-self-serving-client.nix b/pkgs/development/ocaml-modules/resto/cohttp-self-serving-client.nix
+index 4dc486066eee..88f2ef25e6a8 100644
+--- a/pkgs/development/ocaml-modules/resto/cohttp-self-serving-client.nix
++++ b/pkgs/development/ocaml-modules/resto/cohttp-self-serving-client.nix
+@@ -1,10 +1,12 @@
+ { lib
+ , buildDunePackage
+ , resto
+-, uri
++, resto-directory
++, resto-acl
++, resto-cohttp
+ , resto-cohttp-client
+ , resto-cohttp-server
+-, cohttp-lwt
++, uri
+ , lwt
+ }:
+ 
+@@ -13,10 +15,13 @@ buildDunePackage {
+   inherit (resto) src version meta useDune2 doCheck;
+ 
+   propagatedBuildInputs = [
+-    uri
++    resto
++    resto-directory
++    resto-acl
++    resto-cohttp
+     resto-cohttp-client
+     resto-cohttp-server
+-    cohttp-lwt
++    uri
+     lwt
+   ];
+ }
+diff --git a/pkgs/development/ocaml-modules/resto/cohttp-server.nix b/pkgs/development/ocaml-modules/resto/cohttp-server.nix
+index 827f8834dc61..61a5d93e9fc3 100644
+--- a/pkgs/development/ocaml-modules/resto/cohttp-server.nix
++++ b/pkgs/development/ocaml-modules/resto/cohttp-server.nix
+@@ -1,8 +1,8 @@
+ { lib
+ , buildDunePackage
+ , resto
+-, resto-acl
+ , resto-directory
++, resto-acl
+ , resto-cohttp
+ , cohttp-lwt-unix
+ , conduit-lwt-unix
+@@ -14,9 +14,10 @@ buildDunePackage {
+   inherit (resto) src version meta useDune2 doCheck;
+ 
+   propagatedBuildInputs = [
++    resto
+     resto-directory
+-    resto-cohttp
+     resto-acl
++    resto-cohttp
+     cohttp-lwt-unix
+     conduit-lwt-unix
+     lwt
 diff --git a/pkgs/development/ocaml-modules/resto/cohttp.nix b/pkgs/development/ocaml-modules/resto/cohttp.nix
-index 131a2208900c..3744fbc6aab6 100644
+index 3744fbc6aab6..c29e589057c2 100644
 --- a/pkgs/development/ocaml-modules/resto/cohttp.nix
 +++ b/pkgs/development/ocaml-modules/resto/cohttp.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, resto, resto-directory, cohttp-lwt, resto-acl, }:
-+{ buildDunePackage, resto, resto-directory, cohttp-lwt }:
+@@ -5,6 +5,7 @@ buildDunePackage {
+   inherit (resto) src version meta useDune2 doCheck;
  
- buildDunePackage {
-   pname = "resto-cohttp";
-@@ -8,8 +8,4 @@ buildDunePackage {
+   propagatedBuildInputs = [
++    resto
      resto-directory
      cohttp-lwt
    ];
--
--  checkInputs = [
--    resto-acl
--  ];
- }
-diff --git a/pkgs/development/ocaml-modules/resto/default.nix b/pkgs/development/ocaml-modules/resto/default.nix
-index c64ae741e2c7..13d55b1af210 100644
---- a/pkgs/development/ocaml-modules/resto/default.nix
-+++ b/pkgs/development/ocaml-modules/resto/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitLab, buildDunePackage, uri, json-data-encoding, json-data-encoding-bson, ezjsonm, lwt }:
-+{ lib, fetchFromGitLab, buildDunePackage, uri }:
+diff --git a/pkgs/development/ocaml-modules/resto/directory.nix b/pkgs/development/ocaml-modules/resto/directory.nix
+index 6c545d63097a..7539bf98ffd6 100644
+--- a/pkgs/development/ocaml-modules/resto/directory.nix
++++ b/pkgs/development/ocaml-modules/resto/directory.nix
+@@ -6,7 +6,6 @@ buildDunePackage {
  
- buildDunePackage rec {
-   pname = "resto";
-@@ -23,6 +23,6 @@ buildDunePackage rec {
-     description = "A minimal OCaml library for type-safe HTTP/JSON RPCs";
-     homepage = "https://gitlab.com/nomadic-labs/resto";
-     license = lib.licenses.mit;
--    maintainers = lib.maintainers.ulrikstrid;
-+    maintainers = [ lib.maintainers.ulrikstrid ];
-   };
- }
-diff --git a/pkgs/development/ocaml-modules/resto/ezresto-directory.nix b/pkgs/development/ocaml-modules/resto/ezresto-directory.nix
-index 1696d4984432..fa208cc3fbb4 100644
---- a/pkgs/development/ocaml-modules/resto/ezresto-directory.nix
-+++ b/pkgs/development/ocaml-modules/resto/ezresto-directory.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, resto, resto-acl, resto-directory, ezresto, lwt }:
-+{ buildDunePackage, resto, resto-directory, ezresto, lwt }:
- 
- buildDunePackage {
-   pname = "ezresto-directory";
-@@ -10,8 +10,4 @@ buildDunePackage {
+   propagatedBuildInputs = [
      resto
+-    resto-json
      lwt
    ];
--
--  checkInputs = [
--    resto-acl
--  ];
- }
-diff --git a/pkgs/development/ocaml-modules/resto/ezresto.nix b/pkgs/development/ocaml-modules/resto/ezresto.nix
-index 12f2045ddfb9..8b3b2c6cd71f 100644
---- a/pkgs/development/ocaml-modules/resto/ezresto.nix
-+++ b/pkgs/development/ocaml-modules/resto/ezresto.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, resto, resto-json, uri, lwt }:
-+{ lib, buildDunePackage, resto, resto-json, uri }:
- 
- buildDunePackage {
-   pname = "ezresto";
-@@ -9,8 +9,4 @@ buildDunePackage {
-     resto
-     resto-json
-   ];
--
--  checkInputs = [
--    lwt
--  ];
  }
