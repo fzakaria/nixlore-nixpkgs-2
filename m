@@ -1,34 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.distutils-extra: 2.39 -> 2.45
-Date: Wed, 07 Jul 2021 11:26:08 +0000
-Message-ID: <129529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.distutils-extra: 2.39 -> 2.45
+Date: Wed, 07 Jul 2021 11:26:09 +0000
+Message-ID: <129529.patch.72593ad85996@nixpkgs.nixlore.dev>
+In-Reply-To: <129529@nixpkgs.nixlore.dev>
+References: <129529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129529/commits/72593ad85996c02e2072cdc19a272614a7179a06
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.45
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129529
-base-commit: 8d0df26d8e115c14dd800a09e7bb8fa1289142de
+ .../python-modules/distutils_extra/default.nix  | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/distutils_extra/default.nix b/pkgs/development/python-modules/distutils_extra/default.nix
+index c2fbcdfe46c9..ffa49fec14df 100644
+--- a/pkgs/development/python-modules/distutils_extra/default.nix
++++ b/pkgs/development/python-modules/distutils_extra/default.nix
+@@ -5,17 +5,22 @@
+ 
+ buildPythonPackage rec {
+   pname = "distutils-extra";
+-  version = "2.39";
++  version = "2.45";
+ 
+   src = fetchurl {
+-    url = "https://launchpad.net/python-distutils-extra/trunk/${version}/+download/python-${pname}-${version}.tar.gz";
+-    sha256 = "1bv3h2p9ffbzyddhi5sccsfwrm3i6yxzn0m06fdxkj2zsvs28gvj";
++    url = "https://salsa.debian.org/python-team/modules/python-distutils-extra/-/archive/${version}/python-${pname}-${version}.tar.bz2";
++    sha256 = "1aifizd4nkvdnkwdna7i6xgjcqi1cf228bg8kmnwz67f5rflk3z8";
+   };
+ 
++  # Tests are out-dated as the last upstream release is from 2016
++  doCheck = false;
++
++  pythonImportsCheck = [ "DistUtilsExtra" ];
++
+   meta = with lib; {
+-    homepage = "https://launchpad.net/python-distutils-extra";
+     description = "Enhancements to Python's distutils";
+-    license = licenses.gpl2;
++    homepage = "https://launchpad.net/python-distutils-extra";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ fab ];
+   };
+-
+ }
