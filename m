@@ -1,36 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] gallery-dl: 1.18.0 -> 1.18.1
-Date: Wed, 07 Jul 2021 06:48:44 +0000
-Message-ID: <129506.patch.fd5e08411389@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] libuv: add patch for CVE-2021-22918
+Date: Wed, 07 Jul 2021 06:48:45 +0000
+Message-ID: <129506.patch.742b8f71f7e1@nixpkgs.nixlore.dev>
 In-Reply-To: <129506@nixpkgs.nixlore.dev>
 References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/fd5e084113897f56a6d8c7d3988ce832040d754a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/742b8f71f7e101bf3ecd48f28af9eda67591339e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> libuv was vulnerable to out-of-bounds reads in the uv__idna_toascii()
+> function which is used to convert strings to ASCII. This is called by
+> the DNS resolution function and can lead to information disclosures or
+> crashes.
 
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index 5cfca0b4a2bb..b617e7b2ea19 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,11 +2,11 @@
+https://github.com/libuv/libuv/commit/b7466e31e4bee160d82a68fca11b1f61d46debae
+
+Fixes: CVE-2021-22918
+---
+ pkgs/development/libraries/libuv/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 6b1a0120e49e..b630fca16701 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices }:
++{ stdenv, lib, fetchFromGitHub, fetchpatch, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices }:
  
- buildPythonApplication rec {
-   pname = "gallery_dl";
--  version = "1.18.0";
-+  version = "1.18.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a0658cd2b629ec5b24b9a893056ce7224088ee5eb760f30642131a8df0279131";
-+    sha256 = "1e231ed7122a753430d92f8c6240a99defa2b307d57f1a4cc3e48910269331a9";
+ stdenv.mkDerivation rec {
+   version = "1.41.0";
+@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-i6AYD1Ony0L2+3yWK6bxOfwoZEvd9qCg33QSqA7bRXI=";
    };
  
-   propagatedBuildInputs = [ requests ];
++  patches = [
++    (fetchpatch {
++      # Fixes out-of-bounds read in uv__idna_toascii() function
++      name = "CVE-2021-22918.patch";
++      url = "https://github.com/libuv/libuv/commit/b7466e31e4bee160d82a68fca11b1f61d46debae.patch";
++      sha256 = "0fbjy0jh7r9nrd27ag1k6am6d8p5ih7p0ywvjn53nq4cyqdqxhi7";
++    })
++  ];
++
+   postPatch = let
+     toDisable = [
+       "getnameinfo_basic" "udp_send_hang_loop" # probably network-dependent
