@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bore: init at 0.3.3
-Date: Wed, 07 Jul 2021 03:44:26 +0000
-Message-ID: <129295.c875250326@nixpkgs.nixlore.dev>
-In-Reply-To: <129295@nixpkgs.nixlore.dev>
-References: <129295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pep8-naming: fix tests
+Date: Wed, 07 Jul 2021 03:51:57 +0000
+Message-ID: <129486.rc665019909@nixpkgs.nixlore.dev>
+In-Reply-To: <129486.rc664967723@nixpkgs.nixlore.dev>
+References: <129486@nixpkgs.nixlore.dev> <129486.rc664967723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129295#issuecomment-875250326
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129486#discussion_r665019909
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/pep8-naming/default.nix b/pkgs/development/python-modules/pep8-naming/default.nix
+> @@ -12,10 +16,27 @@ buildPythonPackage rec {
+>      sha256 = "0937rnk3c2z1jkdmbw9hfm80p5k467q7rqhn6slfiprs4kflgpd1";
+>    };
+>  
+> +  patches = [
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-129295-to-release-21.05 origin/release-21.05
-cd .worktree/backport-129295-to-release-21.05
-git checkout -b backport-129295-to-release-21.05
-ancref=$(git merge-base 2ec676a4d1cbf47542078b3213f54dd0861556d3 6b3be7f593d92540d669f4809df28508c363c321)
-git cherry-pick -x $ancref..6b3be7f593d92540d669f4809df28508c363c321
+Please read your build logs more carefully. The prospector package is in a broken state and overwrites pep8-naming. Even after fixing that overwrite it is still broken, because it requires more pinning to make it work.
+
+```
+ERROR: Could not find a version that satisfies the requirement pylint-django==2.0.12 (from prospector)
+ERROR: No matching distribution found for pylint-django==2.0.12
 ```
