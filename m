@@ -1,26 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pg8000: 1.19.5 -> 1.20.0
-Date: Wed, 07 Jul 2021 17:25:11 +0000
-Message-ID: <129546.r701269149@nixpkgs.nixlore.dev>
-In-Reply-To: <129546@nixpkgs.nixlore.dev>
-References: <129546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] at-spi2-core: 2.40.1 -> 2.40.2
+Date: Wed, 07 Jul 2021 17:31:19 +0000
+Message-ID: <129225.c875793249@nixpkgs.nixlore.dev>
+In-Reply-To: <129225@nixpkgs.nixlore.dev>
+References: <129225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129546#pullrequestreview-701269149
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129225#issuecomment-875793249
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No problem. It’s not like it has been mentioned anywhere.
 
-LGTM
-
-Result of nixpkgs-review pr 129546 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- python38Packages.pg8000
-- python38Packages.testing-postgresql
-- python39Packages.pg8000
-- python39Packages.testing-postgresql
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Also note that the “picking up garbage” project is about removing unmaintained and rotting packages so this does not really fit there.
