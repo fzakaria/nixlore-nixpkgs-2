@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.9.7 -> 0.9.8
-Date: Wed, 07 Jul 2021 21:36:37 +0000
-Message-ID: <129569.merged.1625693797@nixpkgs.nixlore.dev>
-In-Reply-To: <129569@nixpkgs.nixlore.dev>
-References: <129569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixUnstable: 2.4pre20210601_5985b8b -> 2.4pre20210707_02dd6bb
+Date: Wed, 07 Jul 2021 21:38:21 +0000
+Message-ID: <129574.c875952268@nixpkgs.nixlore.dev>
+In-Reply-To: <129574@nixpkgs.nixlore.dev>
+References: <129574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129569
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129574#issuecomment-875952268
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e73a4528feedec14532c62faa7be3b474ec97190.
+rebuilt system, and it seems to be working fine
