@@ -1,118 +1,172 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] setup.sh: shellcheck 2086
-Date: Wed, 07 Jul 2021 06:49:18 +0000
-Message-ID: <129506.patch.430fdb7e0d0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] setup.sh: shellcheck 2206 + 2207
+Date: Wed, 07 Jul 2021 06:49:19 +0000
+Message-ID: <129506.patch.c335a18ea5c4@nixpkgs.nixlore.dev>
 In-Reply-To: <129506@nixpkgs.nixlore.dev>
 References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/430fdb7e0d0ceae034f37743daac4942517736c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/c335a18ea5c46ce6d8e8053c079295950ad7bb9e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/koalaman/shellcheck/wiki/SC2086
+https://github.com/koalaman/shellcheck/wiki/SC2206
+https://github.com/koalaman/shellcheck/wiki/SC2207
+
+admittedly this one is a lot less pretty
 ---
- pkgs/stdenv/generic/setup.sh | 31 ++++++++++++++++---------------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 88 ++++++++++++++++++++----------------
+ 1 file changed, 50 insertions(+), 38 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 066ef6ed9eb3..6f1b7eb35253 100644
+index 6f1b7eb35253..ebdc2cdba84c 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -11,7 +11,7 @@ if (( "${NIX_DEBUG:-0}" >= 6 )); then
-     set -x
- fi
+@@ -122,13 +122,14 @@ exitHandler() {
  
--: ${outputs:=out}
-+: "${outputs:=out}"
- 
- 
- ######################################################################
-@@ -232,7 +232,7 @@ printWords() {
- # implementation uses zip archive and zip does not support dates going back to
- # 1970.
- export SOURCE_DATE_EPOCH
--: ${SOURCE_DATE_EPOCH:=315532800}
-+: "${SOURCE_DATE_EPOCH:=315532800}"
- 
- 
- # Wildcard expansions that don't match should expand to an empty list.
-@@ -437,12 +437,12 @@ findInputs() {
- }
- 
- # Make sure all are at least defined as empty
--: ${depsBuildBuild=} ${depsBuildBuildPropagated=}
--: ${nativeBuildInputs=} ${propagatedNativeBuildInputs=} ${defaultNativeBuildInputs=}
--: ${depsBuildTarget=} ${depsBuildTargetPropagated=}
--: ${depsHostHost=} ${depsHostHostPropagated=}
--: ${buildInputs=} ${propagatedBuildInputs=} ${defaultBuildInputs=}
--: ${depsTargetTarget=} ${depsTargetTargetPropagated=}
-+: "${depsBuildBuild=}" "${depsBuildBuildPropagated=}"
-+: "${nativeBuildInputs=}" "${propagatedNativeBuildInputs=}" "${defaultNativeBuildInputs=}"
-+: "${depsBuildTarget=}" "${depsBuildTargetPropagated=}"
-+: "${depsHostHost=}" "${depsHostHostPropagated=}"
-+: "${buildInputs=}" "${propagatedBuildInputs=}" "${defaultBuildInputs=}"
-+: "${depsTargetTarget=}" "${depsTargetTargetPropagated=}"
- 
- for pkg in $depsBuildBuild $depsBuildBuildPropagated; do
-     findInputs "$pkg" -1 -1
-@@ -718,6 +718,7 @@ substituteStream() {
- 
- consumeEntire() {
-     # read returns non-0 on EOF, so we want read to fail
-+    # shellcheck disable=SC2086
-     if IFS='' read -r -N 0 $1; then
-         echo "consumeEntire(): ERROR: Input null bytes, won't process" >&2
-         return 1
-@@ -889,7 +890,7 @@ unpackPhase() {
-     # Find the source directory.
- 
-     # set to empty if unset
--    : ${sourceRoot=}
-+    : "${sourceRoot=}"
- 
-     if [ -n "${setSourceRoot:-}" ]; then
-         runOneHook setSourceRoot
-@@ -967,8 +968,8 @@ configurePhase() {
-     runHook preConfigure
- 
-     # set to empty if unset
--    : ${configureScript=}
--    : ${configureFlags=}
-+    : "${configureScript=}"
-+    : "${configureFlags=}"
- 
-     if [[ -z "$configureScript" && -x ./configure ]]; then
-         configureScript=./configure
-@@ -1022,7 +1023,7 @@ buildPhase() {
-     runHook preBuild
- 
-     # set to empty if unset
--    : ${makeFlags=}
-+    : "${makeFlags=}"
- 
-     if [[ -z "$makeFlags" && -z "${makefile:-}" && ! ( -e Makefile || -e makefile || -e GNUmakefile ) ]]; then
-         echo "no Makefile, doing nothing"
-@@ -1059,9 +1060,9 @@ checkPhase() {
-     if [[ -z "${checkTarget:-}" ]]; then
-         #TODO(@oxij): should flagsArray influence make -n?
-         if make -n ${makefile:+-f $makefile} check >/dev/null 2>&1; then
--            checkTarget=check
-+            checkTarget="check"
-         elif make -n ${makefile:+-f $makefile} test >/dev/null 2>&1; then
--            checkTarget=test
-+            checkTarget="test"
-         fi
+     if [ -n "${showBuildStats:-}" ]; then
+         times > "$NIX_BUILD_TOP/.times"
+-        local -a times=($(cat "$NIX_BUILD_TOP/.times"))
++        local -a buildTimesArray
++        IFS=" " read -r -a buildTimesArray <<< "$(cat "$NIX_BUILD_TOP/.times")"
+         # Print the following statistics:
+         # - user time for the shell
+         # - system time for the shell
+         # - user time for all child processes
+         # - system time for all child processes
+-        echo "build time elapsed: " "${times[@]}"
++        echo "build time elapsed: " "${buildTimesArray[@]}"
      fi
  
-@@ -1291,7 +1292,7 @@ genericBuild() {
-         if [[ "$curPhase" = distPhase && -z "${doDist:-}" ]]; then continue; fi
+     if (( "$exitCode" != 0 )); then
+@@ -1002,10 +1003,10 @@ configurePhase() {
+     fi
  
-         if [[ -n $NIX_LOG_FD ]]; then
--            echo "@nix { \"action\": \"setPhase\", \"phase\": \"$curPhase\" }" >&$NIX_LOG_FD
-+            echo "@nix { \"action\": \"setPhase\", \"phase\": \"$curPhase\" }" >&"$NIX_LOG_FD"
-         fi
+     if [ -n "$configureScript" ]; then
+-        # Old bash empty array hack
+-        # shellcheck disable=SC2086
+-        local flagsArray=(
+-            $configureFlags ${configureFlagsArray+"${configureFlagsArray[@]}"}
++        IFS=" " read -r -a configureFlagsTemp <<< "$configureFlags"
++        local -a flagsArray=(
++            "${configureFlagsTemp[@]}"
++            ${configureFlagsArray+"${configureFlagsArray[@]}"}
+         )
+         echoCmd 'configure flags' "${flagsArray[@]}"
+         # shellcheck disable=SC2086
+@@ -1029,14 +1030,15 @@ buildPhase() {
+         echo "no Makefile, doing nothing"
+     else
+         foundMakefile=1
+-
+-        # Old bash empty array hack
+-        # shellcheck disable=SC2086
+-        local flagsArray=(
++        IFS=" " read -r -a makeFlagsTemp <<< "$makeFlags"
++        IFS=" " read -r -a buildFlagsTemp <<< "$buildFlags"
++        local -a flagsArray=(
+             ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
+-            SHELL=$SHELL
+-            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
+-            $buildFlags ${buildFlagsArray+"${buildFlagsArray[@]}"}
++            SHELL="$SHELL"
++            "${makeFlagsTemp[@]}"
++            ${makeFlagsArray+"${makeFlagsArray[@]}"}
++            "${buildFlagsTemp[@]}"
++            ${buildFlagsArray+"${buildFlagsArray[@]}"}
+         )
  
-         showPhaseHeader "$curPhase"
+         echoCmd 'build flags' "${flagsArray[@]}"
+@@ -1069,14 +1071,17 @@ checkPhase() {
+     if [[ -z "${checkTarget:-}" ]]; then
+         echo "no check/test target in ${makefile:-Makefile}, doing nothing"
+     else
+-        # Old bash empty array hack
+-        # shellcheck disable=SC2086
+-        local flagsArray=(
++        IFS=" " read -r -a makeFlagsTemp <<< "$makeFlags"
++        IFS=" " read -r -a checkFlagsTemp <<< "${checkFlags:-VERBOSE=y}"
++        IFS=" " read -r -a checkTargetTemp <<< "${checkTarget}"
++        local -a flagsArray=(
+             ${enableParallelChecking:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
+-            SHELL=$SHELL
+-            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
+-            ${checkFlags:-VERBOSE=y} ${checkFlagsArray+"${checkFlagsArray[@]}"}
+-            ${checkTarget}
++            SHELL="$SHELL"
++            "${makeFlagsTemp[@]}"
++            ${makeFlagsArray+"${makeFlagsArray[@]}"}
++            "${checkFlagsTemp[@]}"
++            ${checkFlagsArray+"${checkFlagsArray[@]}"}
++            "${checkTargetTemp[@]}"
+         )
+ 
+         echoCmd 'check flags' "${flagsArray[@]}"
+@@ -1095,14 +1100,16 @@ installPhase() {
+     if [ -n "$prefix" ]; then
+         mkdir -p "$prefix"
+     fi
+-
+-    # Old bash empty array hack
+-    # shellcheck disable=SC2086
+-    local flagsArray=(
+-        SHELL=$SHELL
+-        $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
+-        $installFlags ${installFlagsArray+"${installFlagsArray[@]}"}
+-        ${installTargets:-install}
++    IFS=" " read -r -a makeFlagsTemp <<< "$makeFlags"
++    IFS=" " read -r -a installFlagsTemp <<< "$installFlags"
++    IFS=" " read -r -a installTargetsTemp <<< "${installTargets:-install}"
++    local -a flagsArray=(
++        SHELL="$SHELL"
++        "${makeFlagsTemp[@]}"
++        ${makeFlagsArray+"${makeFlagsArray[@]}"}
++        "${installFlagsTemp[@]}"
++        ${installFlagsArray+"${installFlagsArray[@]}"}
++        "${installTargetsTemp[@]}"
+     )
+ 
+     echoCmd 'install flags' "${flagsArray[@]}"
+@@ -1203,14 +1210,17 @@ installCheckPhase() {
+        && ! make -n ${makefile:+-f $makefile} ${installCheckTarget:-installcheck} >/dev/null 2>&1; then
+         echo "no installcheck target in ${makefile:-Makefile}, doing nothing"
+     else
+-        # Old bash empty array hack
+-        # shellcheck disable=SC2086
+-        local flagsArray=(
++        IFS=" " read -r -a makeFlagsTemp <<< "$makeFlags"
++        IFS=" " read -r -a installCheckFlagsTemp <<< "$installCheckFlags"
++        IFS=" " read -r -a installCheckTargetTemp <<< "${installCheckTarget:-installcheck}"
++        local -a flagsArray=(
+             ${enableParallelChecking:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
+-            SHELL=$SHELL
+-            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
+-            $installCheckFlags ${installCheckFlagsArray+"${installCheckFlagsArray[@]}"}
+-            ${installCheckTarget:-installcheck}
++            SHELL="$SHELL"
++            "${makeFlagsTemp[@]}"
++            ${makeFlagsArray+"${makeFlagsArray[@]}"}
++            "${installCheckFlagsTemp[@]}"
++            ${installCheckFlagsArray+"${installCheckFlagsArray[@]}"}
++            "${installCheckTargetTemp[@]}"
+         )
+ 
+         echoCmd 'installcheck flags' "${flagsArray[@]}"
+@@ -1225,10 +1235,12 @@ installCheckPhase() {
+ distPhase() {
+     runHook preDist
+ 
+-    # Old bash empty array hack
+-    # shellcheck disable=SC2086
++    IFS=" " read -r -a distFlagsTemp <<< "$distFlags"
++
+     local flagsArray=(
+-        $distFlags ${distFlagsArray+"${distFlagsArray[@]}"} ${distTarget:-dist}
++        "${distFlagsTemp[@]}"
++        ${distFlagsArray+"${distFlagsArray[@]}"}
++        ${distTarget:-dist}
+     )
+ 
+     echo 'dist flags: %q' "${flagsArray[@]}"
