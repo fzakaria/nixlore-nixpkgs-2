@@ -1,15 +1,35 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.5.1 -> 3.6.0
-Date: Wed, 07 Jul 2021 00:17:39 +0000
-Message-ID: <129445.c875168639@nixpkgs.nixlore.dev>
-In-Reply-To: <129445@nixpkgs.nixlore.dev>
-References: <129445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zeek: 4.0.2 -> 4.0.3
+Date: Wed, 07 Jul 2021 00:18:27 +0000
+Message-ID: <129487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129445#issuecomment-875168639
-X-GitHub-Login: t0yv0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129487
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a Pulumi dev on the Platform team and I use nix to manage my Mac OS dev environment, so I use this every day and I share the updates I need. I do not use NixOS currently. I don't think anyone uses Nix or Nix OS except me at the moment, but I will try to show it off to the team here and there.
+
+###### Motivation for this change
+https://github.com/zeek/zeek/releases/tag/v4.0.3
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129487
+base-commit: 03630abad5952a7a89e7a09a65c2cfa6dff9bb7f
