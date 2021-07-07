@@ -1,79 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyroma: enable tests
-Date: Wed, 07 Jul 2021 15:23:39 +0000
-Message-ID: <129548.patch.b86f54b571dc@nixpkgs.nixlore.dev>
-In-Reply-To: <129548@nixpkgs.nixlore.dev>
-References: <129548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.5.1 -> 4.5.4
+Date: Wed, 07 Jul 2021 15:25:36 +0000
+Message-ID: <129539.merged.1625671536@nixpkgs.nixlore.dev>
+In-Reply-To: <129539@nixpkgs.nixlore.dev>
+References: <129539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129548/commits/b86f54b571dc29bd491daeb23aafef18c3e60a94
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129539
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyroma/default.nix         | 40 +++++++++++++++----
- 1 file changed, 32 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyroma/default.nix b/pkgs/development/python-modules/pyroma/default.nix
-index 72a114b8ab1f..03eea0b8b5e9 100644
---- a/pkgs/development/python-modules/pyroma/default.nix
-+++ b/pkgs/development/python-modules/pyroma/default.nix
-@@ -1,24 +1,48 @@
--{ lib, buildPythonPackage, fetchPypi
--, docutils, pygments, setuptools, requests
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, docutils
-+, pygments
-+, setuptools
-+, requests
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "pyroma";
-   version = "3.2";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-+MGB4NXSkvEXka/Bj30CGKg8hc9k1vj7FXHOnSmiTko=";
-+  src = fetchFromGitHub {
-+    owner = "regebro";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0ln9w984n48nyxwzd1y48l6b18lnv52radcyizaw56lapcgxrzdr";
-   };
- 
--  propagatedBuildInputs = [ docutils pygments setuptools requests ];
-+  propagatedBuildInputs = [
-+    docutils
-+    pygments
-+    setuptools
-+    requests
-+  ];
- 
--  # Tests require network access
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [ "pyroma/tests.py" ];
-+
-+  disabledTests = [
-+    # PyPI tests require network access
-+    "PyPITest"
-+  ];
-+
-+  pythonImportsCheck = [ "pyroma" ];
- 
-   meta = with lib; {
-     description = "Test your project's packaging friendliness";
-     homepage = "https://github.com/regebro/pyroma";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+Merged into release-21.05 as 4d1e1c597d528e0a5a30eff6021a948e2626fcdd.
