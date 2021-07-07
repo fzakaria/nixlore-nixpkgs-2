@@ -1,56 +1,27 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: turbovnc: vncviewer fails to start when JAVA_HOME is set in the environment
-Date: Wed, 07 Jul 2021 21:56:33 +0000
-Message-ID: <129582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseeffects,easyeffects: 5.0.3 -> 6.0.0
+Date: Wed, 07 Jul 2021 21:57:45 +0000
+Message-ID: <129564.rc665732090@nixpkgs.nixlore.dev>
+In-Reply-To: <129564.rc665666557@nixpkgs.nixlore.dev>
+References: <129564@nixpkgs.nixlore.dev> <129564.rc665666557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129582
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129564#discussion_r665732090
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-```
-$ vncviewer
-libjawt.so path: /nix/store/wp4y3mpdvislqcs3g3hq3s2izix4gjrg-openjdk-16+36/lib/openjdk/lib
-/nix/store/28yk7g3klcf3y5h8sf8a7a740y2d46c9-turbovnc-2.2.6/bin/.vncviewer-wrapped: line 65: /nix/store/wp4y3mpdvislqcs3g3hq3s2izix4gjrg-openjdk-16+36/lib/openjdk:/nix/store/wp4y3mpdvislqcs3g3hq3s2izix4gjrg-openjdk-16+36/lib/openjdk/bin/java: No such file or directory
-```
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19749,10 +19749,12 @@ in
+> [...]
+>  
+> -  pulseeffects-pw = callPackage ../applications/audio/pulseeffects {
+> -    boost = boost172;
+> +  easyeffects = callPackage ../applications/audio/easyeffects {
+> +    glibmm = glibmm_2_68;
+>    };
+>  
+> +  pulseeffects-pw = lib.warn "pulseeffects-pw has been renamed to easyeffects." easyeffects; # Deprecated
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. make sure JAVA_HOME is set to something
-2. start `vncviewer`
-3. observe
-
-**Expected behavior**
-`vncviewer` should proceed regardless of the environment.
-
-**Additional context**
-`makeWrapper`'s `--prefix` seems to be used inappropriately given that `JAVA_HOME` is not a path-like variable. Should be `--set` or `--set-default`.
-
-https://github.com/NixOS/nixpkgs/blob/3b6c3bee9174dfe56fd0e586449457467abe7116/pkgs/tools/admin/turbovnc/default.nix#L101
-
-**Notify maintainers**
-@nh2 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.45, NixOS, 21.05.20210706.9d1350d (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
- - channels(root): `""`
- - channels(louis): `""`
- - nixpkgs: `/nix/store/r9gjdy2l63jibbqmlzn56p34ajkd4q2l-source`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/129582
+Updated.
