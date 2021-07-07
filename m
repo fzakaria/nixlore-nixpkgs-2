@@ -1,15 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.5.2 -> 4.5.4
-Date: Wed, 07 Jul 2021 10:28:59 +0000
-Message-ID: <129510.merged.1625653739@nixpkgs.nixlore.dev>
-In-Reply-To: <129510@nixpkgs.nixlore.dev>
-References: <129510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neogit: add missing dependency on plenary.nvim
+Date: Wed, 07 Jul 2021 10:30:38 +0000
+Message-ID: <129519.c875490297@nixpkgs.nixlore.dev>
+In-Reply-To: <129519@nixpkgs.nixlore.dev>
+References: <129519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129510
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129519#issuecomment-875490297
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e924907470fb8c5b36cac2e39be584b6f48c8507.
+Result of `nixpkgs-review pr 129519` at b4928b4e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.neogit
