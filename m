@@ -1,42 +1,37 @@
-From: "Andrey Kuznetsov" <fear@loathing.in>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polkadot: 0.9.7 -> 0.9.8
-Date: Wed, 07 Jul 2021 19:41:44 +0000
-Message-ID: <129569.patch.1947733a3201@nixpkgs.nixlore.dev>
-In-Reply-To: <129569@nixpkgs.nixlore.dev>
-References: <129569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.37.1 -> 1.38.0
+Date: Wed, 07 Jul 2021 19:46:27 +0000
+Message-ID: <129570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129569/commits/1947733a32019fda3847d74061749c883d299786
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129570
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/polkadot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
-index 8c549ee4e796..a1f0b17b2020 100644
---- a/pkgs/applications/blockchains/polkadot/default.nix
-+++ b/pkgs/applications/blockchains/polkadot/default.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "polkadot";
--  version = "0.9.7";
-+  version = "0.9.8";
- 
-   src = fetchFromGitHub {
-     owner = "paritytech";
-     repo = "polkadot";
-     rev = "v${version}";
--    sha256 = "sha256-swPLJIcm8XD0+/e9pGK2bDqUb7AS/5FdQ3A7Ceh5dZc=";
-+    sha256 = "sha256-5PNogoahAZUjIlQsVXwm7j5OmP3/uEEdV0vrIDXXBx8=";
-   };
- 
--  cargoSha256 = "sha256-4njx8T3kzyN63Jo0aHee5ImqcObiADvi+dHKWcRmbQw=";
-+  cargoSha256 = "0iikys90flzmnnb6l2wzag8mp91p6z9y7rjzym2sd6m7xhgbc1x6";
- 
-   nativeBuildInputs = [ clang ];
- 
+https://github.com/matrix-org/synapse/releases/tag/v1.38.0rc1
+https://github.com/matrix-org/synapse/releases/tag/v1.38.0rc2
+https://github.com/matrix-org/synapse/releases/tag/v1.38.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129570
+base-commit: 64f7cb574a6f7d5908bc18250fdd2b51771ab6b1
