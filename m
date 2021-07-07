@@ -1,73 +1,33 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.uecc: init at 0.3
-Date: Wed, 07 Jul 2021 07:43:39 +0000
-Message-ID: <129514.patch.1735bc832445@nixpkgs.nixlore.dev>
-In-Reply-To: <129514@nixpkgs.nixlore.dev>
-References: <129514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stevenblack-blocklist: 3.7.12 -> 3.7.13
+Date: Wed, 07 Jul 2021 07:46:57 +0000
+Message-ID: <129515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129514/commits/1735bc83244585d4c89e3e248e8f40d3cf27fe94
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129515
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/uecc/default.nix            | 34 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/uecc/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/uecc/default.nix b/pkgs/development/ocaml-modules/uecc/default.nix
-new file mode 100644
-index 000000000000..a9ba880531c4
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/uecc/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, fetchFromGitLab, buildDunePackage, bigstring, alcotest, cstruct, hex }:
-+
-+buildDunePackage rec {
-+  pname = "uecc";
-+  version = "0.3";
-+
-+  src = fetchFromGitLab {
-+    owner = "nomadic-labs";
-+    repo = "ocaml-uecc";
-+    rev = "v${version}";
-+    sha256 = "0m3cw34254baajscrwlrj0jp5n0yad3dhgi4jh3pz89iqykj15fr";
-+  };
-+
-+  useDune2 = true;
-+
-+  propagatedBuildInputs = [
-+    bigstring
-+  ];
-+
-+  checkInputs = [
-+    alcotest
-+    cstruct
-+    hex
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "Bindings for ECDH and ECDSA for 8-bit, 32-bit, and 64-bit processors";
-+    homepage = https://gitlab.com/nomadic-labs/ocaml-uecc;
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.ulrikstrid ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 6e25108d04fe..2d466ab54c34 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1213,6 +1213,8 @@ let
- 
-     uchar = callPackage ../development/ocaml-modules/uchar { };
- 
-+    uecc = callPackage ../development/ocaml-modules/uecc { };
-+
-     utop = callPackage ../development/tools/ocaml/utop { };
- 
-     uuidm = callPackage ../development/ocaml-modules/uuidm { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129515
+base-commit: 02b6f00bafc5a784edbbb62e0e615411e4fb6ca2
