@@ -1,17 +1,37 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: issues with neovim 0.5.0 on an M1 macbook
-Date: Wed, 07 Jul 2021 14:41:13 +0000
-Message-ID: <129099.c875662966@nixpkgs.nixlore.dev>
-In-Reply-To: <129099@nixpkgs.nixlore.dev>
-References: <129099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.httmock: 1.3.0 -> 1.4.0
+Date: Wed, 07 Jul 2021 14:43:14 +0000
+Message-ID: <129544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129099#issuecomment-875662966
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129544
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, tonight came later than I expected - I encountered the same issue on M1 and filed https://github.com/NixOS/nixpkgs/pull/129543, which fixes it.
-Seems that luajit version is not the issue here (https://github.com/NixOS/nixpkgs/pull/129542 did not work), as was suggested in https://github.com/neovim/neovim/issues/7879
-Guess we should do a bit more digging
+###### Motivation for this change
+Update to latest upstream release 1.4.0
+
+- Enable tests
+- Run `nixpkgs-fmt`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129544
+base-commit: 50434b9fbf098cd470b3ce2577607146a9177b29
