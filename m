@@ -1,47 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] pythonPackages.google-i18n-address: fix compatibility with Python 3.9
-Date: Wed, 07 Jul 2021 06:48:51 +0000
-Message-ID: <129506.patch.9ac61d128a7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.faker: 6.6.3 -> 8.8.2
+Date: Wed, 07 Jul 2021 06:48:52 +0000
+Message-ID: <129506.patch.760c09918098@nixpkgs.nixlore.dev>
 In-Reply-To: <129506@nixpkgs.nixlore.dev>
 References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/9ac61d128a7e5e3203383ee04dd9bb1d4bf2b736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/760c09918098867facbc1bd90bcf9913b0068d18
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-i18n-address/default.nix    | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/faker/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-i18n-address/default.nix b/pkgs/development/python-modules/google-i18n-address/default.nix
-index 53ce654e41bb..153377605e93 100644
---- a/pkgs/development/python-modules/google-i18n-address/default.nix
-+++ b/pkgs/development/python-modules/google-i18n-address/default.nix
-@@ -1,15 +1,22 @@
--{ buildPythonPackage, fetchPypi, pythonAtLeast, lib, requests, pytestCheckHook, mock }:
-+{ buildPythonPackage, fetchPypi, fetchpatch, lib, requests, pytestCheckHook, mock }:
+diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
+index 196c7e47b399..eb36c9777a56 100644
+--- a/pkgs/development/python-modules/faker/default.nix
++++ b/pkgs/development/python-modules/faker/default.nix
+@@ -6,16 +6,17 @@
+ , freezegun
+ , pytestCheckHook
+ , ukpostcodeparser
++, pillow
+ , validators
+ }:
  
  buildPythonPackage rec {
-   pname = "google-i18n-address";
-   version = "2.4.0";
--  disabled = pythonAtLeast "3.9";
+   pname = "Faker";
+-  version = "6.6.3";
++  version = "8.8.2";
  
    src = fetchPypi {
      inherit pname version;
-     sha256 = "8454a58f254a29988b8d1ca9ab663fd28a1f392a3d29b844d8824807db6333d7";
+-    sha256 = "c2852cadc99a4ebdbf06934e4c15e30f2307d414ead21d15605759602645f152";
++    sha256 = "sha256-IlNMOqbS7584QDojTcm3G1y4ePt2XHKZS+Xce06vCGU=";
    };
  
-+  patches = [
-+    # fix compatibility with Python 3.9
-+    (fetchpatch {
-+      url = "https://github.com/mirumee/google-i18n-address/commit/b1d63d980e8b1a666e312e1c05c9037e2920685b.patch";
-+      sha256 = "0lhsvkcgwz3i4az5hj8irbn8mj4b8yffq03isa18qp3z616adlrp";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [ requests ];
+   propagatedBuildInputs = [
+@@ -25,6 +26,7 @@ buildPythonPackage rec {
  
-   checkInputs = [ pytestCheckHook mock ];
+   checkInputs = [
+     freezegun
++    pillow
+     pytestCheckHook
+     ukpostcodeparser
+     validators
