@@ -1,66 +1,63 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] pythonPackages.pyyaml: 5.4.1 -> 5.4.1.1
-Date: Wed, 07 Jul 2021 06:48:55 +0000
-Message-ID: <129506.patch.efacbac720f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.google-i18n-address: 2.4.0 -> 2.5.0
+Date: Wed, 07 Jul 2021 06:48:56 +0000
+Message-ID: <129506.patch.81910baccc4c@nixpkgs.nixlore.dev>
 In-Reply-To: <129506@nixpkgs.nixlore.dev>
 References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/efacbac720f02e52ecc5c11ebe695af8265005e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/81910baccc4ca224d9e9ebd3be69897c9b7b2a96
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyyaml/default.nix         | 31 +++++++++++++++----
- 1 file changed, 25 insertions(+), 6 deletions(-)
+ .../google-i18n-address/default.nix           | 29 ++++++++++---------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
-index 93cfad78d50e..10073176aeb4 100644
---- a/pkgs/development/python-modules/pyyaml/default.nix
-+++ b/pkgs/development/python-modules/pyyaml/default.nix
-@@ -1,18 +1,37 @@
--{ lib, buildPythonPackage, fetchPypi, cython, libyaml, buildPackages }:
+diff --git a/pkgs/development/python-modules/google-i18n-address/default.nix b/pkgs/development/python-modules/google-i18n-address/default.nix
+index 153377605e93..e2724ac123c8 100644
+--- a/pkgs/development/python-modules/google-i18n-address/default.nix
++++ b/pkgs/development/python-modules/google-i18n-address/default.nix
+@@ -1,25 +1,26 @@
+-{ buildPythonPackage, fetchPypi, fetchpatch, lib, requests, pytestCheckHook, mock }:
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, cython
-+, libyaml
-+, isPy27
-+, python
++, requests
++, pytestCheckHook
 +}:
  
  buildPythonPackage rec {
-   pname = "PyYAML";
--  version = "5.4.1";
-+  version = "5.4.1.1";
+   pname = "google-i18n-address";
+-  version = "2.4.0";
++  version = "2.5.0";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "607774cbba28732bfa802b54baa7484215f530991055bb562efbed5b2f20a45e";
+-    sha256 = "8454a58f254a29988b8d1ca9ab663fd28a1f392a3d29b844d8824807db6333d7";
 +  src = fetchFromGitHub {
-+    owner = "yaml";
-+    repo = "pyyaml";
++    owner = "mirumee";
++    repo = "google-i18n-address";
 +    rev = version;
-+    sha256 = "1v386gzdvsjg0mgix6v03rd0cgs9dl81qvn3m547849jm8r41dx8";
++    sha256 = "0fn5sph6fq68zrjssgvnnvrkavs8arshjwgxng5dr5fsn6qii3mq";
    };
  
--  nativeBuildInputs = [ cython buildPackages.stdenv.cc ];
-+  nativeBuildInputs = [ cython ];
+-  patches = [
+-    # fix compatibility with Python 3.9
+-    (fetchpatch {
+-      url = "https://github.com/mirumee/google-i18n-address/commit/b1d63d980e8b1a666e312e1c05c9037e2920685b.patch";
+-      sha256 = "0lhsvkcgwz3i4az5hj8irbn8mj4b8yffq03isa18qp3z616adlrp";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [ requests ];
  
-   buildInputs = [ libyaml ];
+-  checkInputs = [ pytestCheckHook mock ];
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "i18naddress" ];
  
-+  checkPhase = let
-+    testdir = if isPy27 then "tests/lib" else "tests/lib3";
-+  in ''
-+    runHook preCheck
-+    PYTHONPATH="${testdir}:$PYTHONPATH" ${python.interpreter} -m test_all
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [ "yaml" ];
-+
    meta = with lib; {
-     description = "The next generation YAML parser and emitter for Python";
-     homepage = "https://github.com/yaml/pyyaml";
+     description = "Google's i18n address data packaged for Python";
