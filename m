@@ -1,12 +1,12 @@
 From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gpick: init at 0.2.6
-Date: Wed, 07 Jul 2021 19:38:56 +0000
-Message-ID: <129516.rc665655721@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jul 2021 19:39:00 +0000
+Message-ID: <129516.rc665655744@nixpkgs.nixlore.dev>
 In-Reply-To: <129516.patch.4bfe6ad113b6@nixpkgs.nixlore.dev>
 References: <129516@nixpkgs.nixlore.dev> <129516.patch.4bfe6ad113b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129516#discussion_r665655721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129516#discussion_r665655744
 X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/misc/gpick/default.nix b/pkgs/tools/misc/gpick/default.nix
 > @@ -0,0 +1,25 @@
 > [...]
-> +
 > +stdenv.mkDerivation rec {
 > +  name = "gpick";
 > +  version = "0.2.6";
@@ -23,7 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchFromGitHub {
 > +    owner = "thezbyg";
 > +    repo = name;
+> +    rev = "${name}-${version}";
 
 ```suggestion
-    repo = pname;
+    rev = "${pname}-${version}";
 ```
