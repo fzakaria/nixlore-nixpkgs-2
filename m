@@ -1,63 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.google-i18n-address: 2.4.0 -> 2.5.0
-Date: Wed, 07 Jul 2021 06:48:56 +0000
-Message-ID: <129506.patch.81910baccc4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] pythonPackages.fontmath: 0.7.0 -> 0.8.1
+Date: Wed, 07 Jul 2021 06:48:57 +0000
+Message-ID: <129506.patch.410c0b7a0bc6@nixpkgs.nixlore.dev>
 In-Reply-To: <129506@nixpkgs.nixlore.dev>
 References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/81910baccc4ca224d9e9ebd3be69897c9b7b2a96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/410c0b7a0bc68cfb46a5fc9bba3e180139bf6c29
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-i18n-address/default.nix           | 29 ++++++++++---------
- 1 file changed, 15 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/fontmath/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-i18n-address/default.nix b/pkgs/development/python-modules/google-i18n-address/default.nix
-index 153377605e93..e2724ac123c8 100644
---- a/pkgs/development/python-modules/google-i18n-address/default.nix
-+++ b/pkgs/development/python-modules/google-i18n-address/default.nix
-@@ -1,25 +1,26 @@
--{ buildPythonPackage, fetchPypi, fetchpatch, lib, requests, pytestCheckHook, mock }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, requests
-+, pytestCheckHook
-+}:
+diff --git a/pkgs/development/python-modules/fontmath/default.nix b/pkgs/development/python-modules/fontmath/default.nix
+index 7a23abdd0374..a6982037c1eb 100644
+--- a/pkgs/development/python-modules/fontmath/default.nix
++++ b/pkgs/development/python-modules/fontmath/default.nix
+@@ -1,18 +1,21 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, fonttools
++{ lib, buildPythonPackage, fetchPypi, isPy27
++, fonttools, setuptools-scm
+ , pytest, pytestrunner
+ }:
  
  buildPythonPackage rec {
-   pname = "google-i18n-address";
--  version = "2.4.0";
-+  version = "2.5.0";
+   pname = "fontMath";
+-  version = "0.6.0";
++  version = "0.8.1";
++  disabled = isPy27;
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "8454a58f254a29988b8d1ca9ab663fd28a1f392a3d29b844d8824807db6333d7";
-+  src = fetchFromGitHub {
-+    owner = "mirumee";
-+    repo = "google-i18n-address";
-+    rev = version;
-+    sha256 = "0fn5sph6fq68zrjssgvnnvrkavs8arshjwgxng5dr5fsn6qii3mq";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "09xdqdjyjlx5k9ymi36d7hkgvn55zzjzd65l2yqidkfazlmh14ss";
++    sha256 = "0m2z2wwbxwljfcrg8hx4xq538adzcjpc352yqbfw0czbgs5ixmrr";
+     extension = "zip";
    };
  
--  patches = [
--    # fix compatibility with Python 3.9
--    (fetchpatch {
--      url = "https://github.com/mirumee/google-i18n-address/commit/b1d63d980e8b1a666e312e1c05c9037e2920685b.patch";
--      sha256 = "0lhsvkcgwz3i4az5hj8irbn8mj4b8yffq03isa18qp3z616adlrp";
--    })
--  ];
--
-   propagatedBuildInputs = [ requests ];
- 
--  checkInputs = [ pytestCheckHook mock ];
-+  checkInputs = [ pytestCheckHook ];
++  nativeBuildInputs = [ setuptools-scm ];
 +
-+  pythonImportsCheck = [ "i18naddress" ];
+   propagatedBuildInputs = [ fonttools ];
+   checkInputs = [ pytest pytestrunner ];
  
-   meta = with lib; {
-     description = "Google's i18n address data packaged for Python";
