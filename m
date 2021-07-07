@@ -1,35 +1,71 @@
-From: "viric" <viric@users.noreply.github.com>
+From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add Pslab python lib
-Date: Wed, 07 Jul 2021 21:10:54 +0000
-Message-ID: <129578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pslab: init at 2.4.0
+Date: Wed, 07 Jul 2021 21:10:55 +0000
+Message-ID: <129578.patch.3c80b8044f0c@nixpkgs.nixlore.dev>
+In-Reply-To: <129578@nixpkgs.nixlore.dev>
+References: <129578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129578/commits/3c80b8044f0c386a5e2192d5597780d3457a97ce
 X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the lib to interact with the pslab electronic board.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Including the run of playback tests (without device connected)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129578
-base-commit: 694492c912319e27bc102ab33585aa213db5345f
+ .../python-modules/pslab/default.nix          | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pslab/default.nix
+
+diff --git a/pkgs/development/python-modules/pslab/default.nix b/pkgs/development/python-modules/pslab/default.nix
+new file mode 100644
+index 000000000000..3f0ee3a92205
+--- /dev/null
++++ b/pkgs/development/python-modules/pslab/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildPythonPackage, fetchFromGitHub, numpy, pyserial, scipy
++, pytest-mock, pytest, coverage}:
++
++buildPythonPackage rec {
++  pname = "pslab";
++  version = "2.4.0";
++
++  src = fetchFromGitHub {
++    owner = "fossasia";
++    repo = "pslab-python";
++    rev = "v" + version;
++    sha256 = "12n2zdbgbhrnkgf1z7hlpvgl8zycvw3qxc6fhh1srkj6j2jwvr2n";
++  };
++
++  propagatedBuildInputs = [ numpy pyserial scipy ];
++  checkInputs = [ pytest pytest-mock coverage ];
++
++  # from tox.ini
++  checkPhase = ''
++    coverage run --source pslab -m pytest
++  '';
++
++  pythonImportsCheck = [ "pslab" ];
++
++  meta = with lib; {
++    description = "The Python library for the Pocket Science Lab from FOSSASIA";
++    homepage = "https://github.com/fossasia/pslab-python";
++    license = licenses.gpl3Only;
++    maintainers = [ maintainers.viric ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e804a541330..9d04f9254480 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5577,6 +5577,8 @@ in {
+ 
+   psd-tools = callPackage ../development/python-modules/psd-tools { };
+ 
++  pslab = callPackage ../development/python-modules/pslab { };
++
+   psutil = callPackage ../development/python-modules/psutil { };
+ 
+   psycopg2 = callPackage ../development/python-modules/psycopg2 { };
