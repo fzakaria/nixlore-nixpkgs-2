@@ -1,28 +1,26 @@
-From: "slightknack" <slightknack@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging Request: Buttercup Password Manager
-Date: Wed, 07 Jul 2021 09:20:49 +0000
-Message-ID: <129523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lwt-canceler: init at 0.2
+Date: Wed, 07 Jul 2021 09:22:32 +0000
+Message-ID: <129513.rc665198630@nixpkgs.nixlore.dev>
+In-Reply-To: <129513.patch.4561ad49bd29@nixpkgs.nixlore.dev>
+References: <129513@nixpkgs.nixlore.dev> <129513.patch.4561ad49bd29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129523
-X-GitHub-Login: slightknack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129513#discussion_r665198630
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/ocaml-modules/lwt-canceler/default.nix b/pkgs/development/ocaml-modules/lwt-canceler/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, buildDunePackage, lwt }:
+> +
+> +buildDunePackage {
+> +  pname = "lwt-canceler";
+> +  version = "0.2";
+> +
+> +  src = builtins.fetchurl {
+> +    url = https://gitlab.com/nomadic-labs/lwt-canceler/-/archive/v0.2/lwt-canceler-v0.2.tar.gz;
 
-From [their repo](https://github.com/buttercup/buttercup-desktop):
-> _Buttercup is a free, open-source and cross-platform password manager, built on NodeJS with Typescript._
-
-They currently provide an AppImage, but I'm having trouble getting it to run with `appimage-run`. I think packaging this separately (i.e. build from source) would be best, but I'm not sure how to proceed. I'm new to Nix and NixOS, so help wrt this issue is appreciated!
-
-**Metadata**
-
-* homepage URL: https://buttercup.pw
-* source URL: https://github.com/buttercup/buttercup-desktop
-* license: GPL3
-* platforms: linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/129523
+What about using `fetchFromGitLab`?
