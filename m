@@ -1,35 +1,66 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.getopt: init at 20120615
-Date: Wed, 07 Jul 2021 07:26:47 +0000
-Message-ID: <129511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.getopt: init at 20120615
+Date: Wed, 07 Jul 2021 07:26:48 +0000
+Message-ID: <129511.patch.f27f81d59a91@nixpkgs.nixlore.dev>
+In-Reply-To: <129511@nixpkgs.nixlore.dev>
+References: <129511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129511/commits/f27f81d59a911006c393e74340121e7f2e0fdfa1
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a continuation of PR #129444 and #129509 which are prerequisites to make LIGO build under nix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129511
-base-commit: 02b6f00bafc5a784edbbb62e0e615411e4fb6ca2
+ .../ocaml-modules/getopt/default.nix          | 27 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/getopt/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/getopt/default.nix b/pkgs/development/ocaml-modules/getopt/default.nix
+new file mode 100644
+index 000000000000..1cdd1823c2d1
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/getopt/default.nix
+@@ -0,0 +1,27 @@
++{ lib, stdenv, ocaml, findlib, ocamlbuild }:
++
++stdenv.mkDerivation {
++  pname = "getopt";
++  version = "20120615";
++
++  src = builtins.fetchurl {
++    url = https://download.ocamlcore.org/ocaml-getopt/ocaml-getopt/20120615/ocaml-getopt-20120615.tar.gz;
++    sha256 = "1rz2mi3gddwpd249bvz6h897swiajk4d6cczrsscibwpkmdvrfwa";
++  };
++
++  buildInputs = [
++    ocaml
++    findlib
++    ocamlbuild
++  ];
++
++  doCheck = true;
++  createFindlibDestdir = true;
++
++  meta = {
++    homepage = "https://github.com/gildor478/ocaml-getopt";
++    description = "Parsing of command line arguments (similar to GNU GetOpt) for OCaml";
++    licence = lib.licenses.mit;
++    maintainers = [ lib.maintainers.ulrikstrid ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 6e25108d04fe..980be829315f 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -397,6 +397,8 @@ let
+ 
+     genspio = callPackage ../development/ocaml-modules/genspio { };
+ 
++    getopt = callPackage ../development/ocaml-modules/getopt { };
++
+     gmap = callPackage ../development/ocaml-modules/gmap { };
+ 
+     gnuplot = callPackage ../development/ocaml-modules/gnuplot {
