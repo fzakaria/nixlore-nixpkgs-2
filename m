@@ -1,26 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/54] Darwin stdenv bump LLVM to 11
-Date: Wed, 07 Jul 2021 00:51:16 +0000
-Message-ID: <126411.rc664963860@nixpkgs.nixlore.dev>
-In-Reply-To: <126411.rc664901522@nixpkgs.nixlore.dev>
-References: <126411@nixpkgs.nixlore.dev> <126411.rc664901522@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jul 2021 07:33:18 +0000
+Message-ID: <126411.rc665117062@nixpkgs.nixlore.dev>
+In-Reply-To: <126411.rc664920529@nixpkgs.nixlore.dev>
+References: <126411@nixpkgs.nixlore.dev> <126411.rc664920529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#discussion_r664963860
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#discussion_r665117062
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fltk/default.nix b/pkgs/development/libraries/fltk/default.nix
-> @@ -4,7 +4,7 @@
->  }:
->  
->  let
-> -  version = "1.3.5";
-> +  version = "1.3.6";
->  in
+> diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
+> @@ -2,10 +2,11 @@
+>  , AudioUnit, AudioToolbox, CoreAudio, CoreServices, Carbon }:
 >  
 >  stdenv.mkDerivation {
+> -  name = "portaudio-190600-20161030";
+> +  pname = "portaudio";
+> +  version = "190600-20210406";
 
-It makes it easier to overwrite.
+I am keeping this conversation unresolved until it has been addressed in the commit.
