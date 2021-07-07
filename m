@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclib: 20190909 -> 20210625, import sage update patch
-Date: Mon, 05 Jul 2021 23:59:32 +0000
-Message-ID: <123692.merged.1625529572@nixpkgs.nixlore.dev>
-In-Reply-To: <123692@nixpkgs.nixlore.dev>
-References: <123692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmsman: 3.6.11 -> 3.7.0
+Date: Wed, 07 Jul 2021 02:13:09 +0000
+Message-ID: <123969.c875215530@nixpkgs.nixlore.dev>
+In-Reply-To: <123969@nixpkgs.nixlore.dev>
+References: <123969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123692
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123969#issuecomment-875215530
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90fa755d737777ce5979f46f216f2e146d1333f6.
+Result of `nixpkgs-review pr 123969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- helmsman
