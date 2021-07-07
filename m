@@ -1,25 +1,23 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "fakedrake" <fakedrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.getopt: init at 20120615
-Date: Wed, 07 Jul 2021 11:40:03 +0000
-Message-ID: <129511.rc665290282@nixpkgs.nixlore.dev>
-In-Reply-To: <129511.patch.f27f81d59a91@nixpkgs.nixlore.dev>
-References: <129511@nixpkgs.nixlore.dev> <129511.patch.f27f81d59a91@nixpkgs.nixlore.dev>
+Subject: Rash: The Reckless Racket Shell -- Rash is a shell language, library, and REPL for Racket.
+Date: Wed, 07 Jul 2021 11:42:14 +0000
+Message-ID: <129530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129511#discussion_r665290282
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129530
+X-GitHub-Login: fakedrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/getopt/default.nix b/pkgs/development/ocaml-modules/getopt/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib, stdenv, ocaml, findlib, ocamlbuild }:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "getopt";
-> +  version = "20120615";
-> +
-> +  src = builtins.fetchurl {
+I am a bit confused as to what to do with racket packages in general but in particular I have a project that uses rash as the shell language and that's the only thing I need from racket. I [couldn't get racket2nix to work](https://github.com/fractalide/racket2nix/issues/319) and I am unsure if this issue belongs here or there.
 
-What can I do about this? The newest tag on github seems to be from 2004.
+**Metadata**
+
+* homepage URL: https://rash-lang.org/
+* source URL: https://github.com/willghatch/racket-rash
+* license: lgpl
+* platforms: anywhere racket works
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129530
