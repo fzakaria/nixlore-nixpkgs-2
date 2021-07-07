@@ -1,31 +1,16 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
-Date: Wed, 07 Jul 2021 10:10:49 +0000
-Message-ID: <127736.rc665234185@nixpkgs.nixlore.dev>
-In-Reply-To: <127736.rc665069998@nixpkgs.nixlore.dev>
-References: <127736@nixpkgs.nixlore.dev> <127736.rc665069998@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jul 2021 10:13:09 +0000
+Message-ID: <127736.c875478373@nixpkgs.nixlore.dev>
+In-Reply-To: <127736@nixpkgs.nixlore.dev>
+References: <127736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#discussion_r665234185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#issuecomment-875478373
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
-> @@ -4,18 +4,20 @@ for i in $initialPath; do
-> [...]
-> +    cat "$setup"
-> +} > "$out/setup"
->  
->  # Allow the user to install stdenv using nix-env and get the packages
->  # in stdenv.
->  mkdir $out/nix-support
-> -if [ "$propagatedUserEnvPkgs" ]; then
-> +if [ -n "${propagatedUserEnvPkgs:-}" ]; then
-
-Actually this is interesting.
-I've been running it as `/bin/osh -x -O strict:all`
-just to be able to debug and to get "potential" bugs early.
-This variable was actually undefined in some cases and so the script could fail.
-What you are saying is that I should not run it with strict:all and just try to see what comes out of it?
+@andychu Thanks again for your comment!
+I've been running under `/bin/osh -x -O strict:all` and that was probably why some stuff where changed. I'm going to just try running it with `-O oil:basic` and see if it changes for the better. I guess trying to run it under strict is a little overoptimistic for now. I'll cc you in the next PR!
