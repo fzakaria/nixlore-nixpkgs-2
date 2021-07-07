@@ -1,114 +1,48 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btcpayserver: 1.1.1 -> 1.1.2
-Date: Wed, 07 Jul 2021 13:47:48 +0000
-Message-ID: <129527.c875619235@nixpkgs.nixlore.dev>
-In-Reply-To: <129527@nixpkgs.nixlore.dev>
-References: <129527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpick: init at 0.2.6
+Date: Wed, 07 Jul 2021 13:49:58 +0000
+Message-ID: <129516.c875620962@nixpkgs.nixlore.dev>
+In-Reply-To: <129516@nixpkgs.nixlore.dev>
+References: <129516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129527#issuecomment-875619235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129516#issuecomment-875620962
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129527` at cf2bee80 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 129516` at b812e964 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package built successfully:
 
-- btcpayserver
-- nbxplorer
+- gpick
 
-  4 suggestions:
+  2 suggestions:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-Near pkgs/applications/blockchains/btcpayserver/default.nix:29:3:
+Near pkgs/tools/misc/gpick/default.nix:16:3:
 ```
    |
-29 |   buildPhase = ''
+16 |   buildInputs = [ boost pkg-config gtk3 ragel lua ];
    |   ^
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
 
-Near pkgs/applications/blockchains/nbxplorer/default.nix:29:3:
+Near pkgs/tools/misc/gpick/default.nix:4:3:
 ```
-   |
-29 |   buildPhase = ''
-   |   ^
+  |
+4 |   name = "gpick";
+  |   ^
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/blockchains/nbxplorer/default.nix:41:3:
+Near pkgs/tools/misc/gpick/default.nix:5:3:
 ```
-   |
-41 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/blockchains/btcpayserver/default.nix:43:3:
-```
-   |
-43 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 129527` at cf2bee80 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- btcpayserver
-- nbxplorer
-
-  4 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/blockchains/nbxplorer/default.nix:29:3:
-```
-   |
-29 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/blockchains/btcpayserver/default.nix:29:3:
-```
-   |
-29 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/blockchains/btcpayserver/default.nix:43:3:
-```
-   |
-43 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/blockchains/nbxplorer/default.nix:41:3:
-```
-   |
-41 |   installPhase = ''
-   |   ^
+  |
+5 |   version = "0.2.6";
+  |   ^
 ```
