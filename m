@@ -1,23 +1,24 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fcitx5 doesn't work on GNOME Wayland
-Date: Wed, 07 Jul 2021 21:42:55 +0000
-Message-ID: <129442.c875954629@nixpkgs.nixlore.dev>
-In-Reply-To: <129442@nixpkgs.nixlore.dev>
-References: <129442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {ryujinx,yuzu-ea,yuzu-mainline}: bump
+Date: Wed, 07 Jul 2021 21:43:39 +0000
+Message-ID: <129492.rc665725386@nixpkgs.nixlore.dev>
+In-Reply-To: <129492.rc665715754@nixpkgs.nixlore.dev>
+References: <129492@nixpkgs.nixlore.dev> <129492.rc665715754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129442#issuecomment-875954629
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129492#discussion_r665725386
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exporting `NIX_USER_PROFILE_DIR` and `NIX_PROFILES` worked for me:
+> diff --git a/pkgs/misc/emulators/ryujinx/default.nix b/pkgs/misc/emulators/ryujinx/default.nix
+> @@ -79,9 +79,13 @@ in stdenv.mkDerivation rec {
+>        --output $out/lib/ryujinx
+>      shopt -s extglob
+>  
+> +    # TODO: fix this hack https://github.com/Ryujinx/Ryujinx/issues/2349
+> +    mkdir -p $out/lib/sndio-6
+> +    cp ${sndio}/lib/libsndio.so $out/lib/sndio-6/libsndio.so.6
 
-```
-sh-4.4$ export NIX_USER_PROFILE_DIR="/nix/var/nix/profiles/per-user/$USER"
-sh-4.4$ export NIX_PROFILES="/run/current-system/sw /nix/var/nix/profiles/default /etc/profiles/per-user/$USER $HOME/.nix-profile"
-sh-4.4$ google-chrome-stable
-```
-
-I think those variables have nothing to do with Fcitx 5, but somehow, it works :thinking:
+Sounds good :+1:
