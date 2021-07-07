@@ -1,110 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-cal: 0.4.5 -> 0.5.11
-Date: Wed, 07 Jul 2021 08:22:18 +0000
-Message-ID: <129419.c875398004@nixpkgs.nixlore.dev>
-In-Reply-To: <129419@nixpkgs.nixlore.dev>
-References: <129419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook: 0.4.9 -> 0.4.10
+Date: Wed, 07 Jul 2021 08:25:31 +0000
+Message-ID: <129517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129419#issuecomment-875398004
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129517
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+###### Motivation for this change
+Simple version update
 
-Result of `nixpkgs-review pr 129419` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-2 packages marked as broken and skipped:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- nix-exec
-- ovftool
-
-3 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test
-- tests.trivial
-
-  1 package failed to build and already failed to build on hydra master:
-
-- vulnix: log was empty
-
-  1 package failed to build and are new build failure:
-
-- nixos-install-tools: log was empty
-
-62 packages built:
-
-- aws-c-cal
-- aws-c-event-stream
-- aws-c-io
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cachix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- go2nix
-- haskellPackages.cabal2nix-unstable
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.nix-paths
-- haskellPackages.nvfetcher
-- haskellPackages.update-nix-fetchgit
-- hercules-ci-agent
-- hubstaff
-- hydra-unstable
-- libnixxml
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- nix (nixStable)
-- nix-bundle
-- nix-direnv
-- nix-doc
-- nix-du
-- nix-index
-- nix-pin
-- nix-plugins
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-update
-- nix-update-source
-- nixUnstable
-- nixos-generators
-- nixos-rebuild
-- nixos-shell
-- nixpkgs-review
-- nixui
-- nvfetcher
-- python38Packages.nix-kernel
-- python38Packages.nixpkgs
-- python38Packages.pythonix
-- python39Packages.nix-kernel
-- python39Packages.nixpkgs
-- python39Packages.pythonix
-- update-nix-fetchgit
-- vgo2nix
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-aws-c-cal:
-
-When evaluating attribute ‘aws-c-cal’:
-warning: EvalError
-Cannot evaluate attribute ‘aws-c-cal’ in ‘/nix/store/3bgyd8mgmdx2lrpg255m20axz5xapkss-nixpkgs’.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129517
+base-commit: 1df765c102d90ec4d7708fe3dae9276bbf5b1d96
