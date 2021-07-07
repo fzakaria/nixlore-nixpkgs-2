@@ -1,26 +1,33 @@
 From: "lloeki" <lloeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: qemu: vmnet networking needs elevated permissions on darwin
-Date: Wed, 07 Jul 2021 08:37:28 +0000
-Message-ID: <121903.c875408928@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jul 2021 08:46:41 +0000
+Message-ID: <121903.c875415365@nixpkgs.nixlore.dev>
 In-Reply-To: <121903@nixpkgs.nixlore.dev>
 References: <121903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121903#issuecomment-875408928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121903#issuecomment-875415365
 X-GitHub-Login: lloeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what happens on M1:
+Of note: I did my own non-nix build of qemu 5.2 to [test lima](https://github.com/AkihiroSuda/lima/issues/42) because I could not get HVF to operate on 6.0. [UTM](https://github.com/utmapp/UTM) has a properly signed and HVF enabled qemu 6.0 though, so it's possible but I just could not find what makes it fail on my 6.0 as I build it the exact same way as 5.2:
 
 ```
-$ qemu-system-aarch64 -accel hvf -m 2048 -cpu cortex-a57 -M virt,highmem=off -drive file=/opt/qemu-5.2.0/share/qemu/edk2-aarch64-code.fd,if=pflash,format=raw,readonly=on -drive file=ovmf_vars.fd,if=pflash,format=raw -serial telnet::4444,server,nowait -drive if=none,file=disk.qcow2,format=qcow2,id=hd0 -device virtio-blk-device,drive=hd0,serial="dummyserial" -device virtio-net-device,netdev=net0 -netdev user,id=net0 -vga none -device ramfb -cdrom ubuntu-20.04.2-live-server-arm64.iso -device usb-ehci -device usb-kbd -device usb-mouse -usb -monitor stdio                    
-
-qemu-system-aarch64: -accel hvf: invalid accelerator hvf
-$ qemu-system-aarch64 -accel help 
+$ /opt/qemu-5.2.0/bin/qemu-system-aarch64 -accel help
+Accelerators supported in QEMU binary:
+hvf
+tcg
+$ /opt/qemu-6.0.0/bin/qemu-system-aarch64 -accel help
 Accelerators supported in QEMU binary:
 tcg
 ```
 
-But of course while `tcg` works, it's ungodly slow when compared to near-native speed of using `hvf`.
+In both cases [as mentioned here](https://gist.github.com/citruz/9896cd6fb63288ac95f81716756cb9aa) I had to re-sign with the entitlements for some reason:
+
+> For some reason, the qemu binary is modified during make install. You need to resign it with the correct entitlements, otherwise you will get an Unknown Error:
+>
+> ```
+> sudo codesign --entitlements /path/to/qemu/accel/hvf/entitlements.plist --force -s - `which qemu-system-aarch64`
+> ```
