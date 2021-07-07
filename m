@@ -1,39 +1,38 @@
-From: "Mike Purvis" <mpurvis@clearpath.ai>
+From: "Mike Purvis" <mpurvis@clearpathrobotics.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Add back python3 dep.
-Date: Wed, 07 Jul 2021 01:56:20 +0000
-Message-ID: <129491.patch.bc8249d79b1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Use rec instead of let.
+Date: Wed, 07 Jul 2021 01:56:21 +0000
+Message-ID: <129491.patch.44471cd70130@nixpkgs.nixlore.dev>
 In-Reply-To: <129491@nixpkgs.nixlore.dev>
 References: <129491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129491/commits/bc8249d79b1df6093262e86602d49274a5e74b51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129491/commits/44471cd7013007c8003aff098e9d1de533ec2e78
 X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/libraries/flann/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/flann/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/flann/default.nix b/pkgs/development/libraries/flann/default.nix
-index a2bee6f1c69c..c3fdb6ec6a93 100644
+index c3fdb6ec6a93..283c815b199b 100644
 --- a/pkgs/development/libraries/flann/default.nix
 +++ b/pkgs/development/libraries/flann/default.nix
-@@ -4,6 +4,7 @@
- , fetchpatch
- , lz4
- , pkg-config
-+, python3
- , stdenv
- , unzip
+@@ -10,13 +10,10 @@
  , enablePython ? false
-@@ -61,6 +62,8 @@ in stdenv.mkDerivation {
+ }:
  
-   propagatedBuildInputs = [ lz4 ];
+-let
++stdenv.mkDerivation rec {
+   pname = "flann";
+   version = "1.9.1";
  
-+  buildInputs = lib.optionals enablePython [ python3 ];
-+
-   meta = {
-     homepage = "http://people.cs.ubc.ca/~mariusm/flann/";
-     license = lib.licenses.bsd3;
+-in stdenv.mkDerivation {
+-  inherit pname version;
+-
+   src = fetchFromGitHub {
+     owner = "flann-lib";
+     repo = "flann";
