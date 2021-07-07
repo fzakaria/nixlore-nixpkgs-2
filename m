@@ -1,70 +1,88 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.aqualogic: 2.6 -> 3.3
-Date: Wed, 07 Jul 2021 16:44:16 +0000
-Message-ID: <129558.patch.ce35e2852d2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.foolscap: 20.4.0 -> 21.7.0
+Date: Wed, 07 Jul 2021 16:44:17 +0000
+Message-ID: <129558.patch.aea1a6c3cdea@nixpkgs.nixlore.dev>
 In-Reply-To: <129558@nixpkgs.nixlore.dev>
 References: <129558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129558/commits/ce35e2852d2b094314c6eec29843b3a5b33e7245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129558/commits/aea1a6c3cdea7b5886cfcf1e99f9ae085ad4d7a7
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aqualogic/default.nix      | 25 +++++++++++--------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ .../python-modules/foolscap/default.nix       | 43 +++++++++++--------
+ 1 file changed, 26 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aqualogic/default.nix b/pkgs/development/python-modules/aqualogic/default.nix
-index 9a23ebd82a9f..255248e8d924 100644
---- a/pkgs/development/python-modules/aqualogic/default.nix
-+++ b/pkgs/development/python-modules/aqualogic/default.nix
-@@ -1,33 +1,36 @@
- { lib
-+, aiohttp
+diff --git a/pkgs/development/python-modules/foolscap/default.nix b/pkgs/development/python-modules/foolscap/default.nix
+index e0d38a5a1313..ea0c17d5524a 100644
+--- a/pkgs/development/python-modules/foolscap/default.nix
++++ b/pkgs/development/python-modules/foolscap/default.nix
+@@ -2,39 +2,48 @@
  , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , pyserial
- , pytestCheckHook
-+, websockets
+ , fetchPypi
+ , mock
+-, twisted
+ , pyopenssl
++, pytestCheckHook
+ , service-identity
++, twisted
  }:
  
  buildPythonPackage rec {
-   pname = "aqualogic";
--  version = "2.6";
-+  version = "3.3";
+   pname = "foolscap";
+-  version = "20.4.0";
++  version = "21.7.0";
  
-   src = fetchFromGitHub {
-     owner = "swilson";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-dAC/0OjvrC8J/5pu5vcOKV/WqgkAlz0LuFl0up6FQRM=";
-+    sha256 = "sha256-6YvkSUtBc3Nl/Ap3LjU0IKY2bE4k86XdSoLo+/c8dDs=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0rbw9makjmawkcxnkkngybj3n14s0dnzn9gkqqq2krcm514kmlb9";
++    sha256 = "sha256-6dGFU4YNk1joXXZi2c2L84JtUbTs1ICgXfv0/EU2P4Q=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "allow-iobase-objects.patch";
--      url = "https://github.com/swilson/aqualogic/commit/185fe25a86c82c497a55c78914b55ed39f5ca339.patch";
--      sha256 = "072jrrsqv86bn3skibjc57111jlpm8pq2503997fl3h4v6ziwdxg";
--    })
+-  propagatedBuildInputs = [ mock twisted pyopenssl service-identity ];
 +  propagatedBuildInputs = [
-+    pyserial
-+    websockets
-   ];
- 
--  propagatedBuildInputs = [ pyserial ];
++    mock
++    twisted
++    pyopenssl
++    service-identity
++  ];
++
 +  checkInputs = [
-+    aiohttp
 +    pytestCheckHook
 +  ];
  
--  checkInputs = [ pytestCheckHook ];
-+  # With 3.3 the event loop is not terminated after the first test
-+  # https://github.com/swilson/aqualogic/issues/9
-+  doCheck = false;
+-  checkPhase = ''
+-    # Either uncomment this, or remove this custom check phase entirely, if
+-    # you wish to do battle with the foolscap tests. ~ C.
+-    # trial foolscap
+-  '';
++  disabledTestPaths = [
++    # Not all dependencies are present
++    "src/foolscap/test/test_connection.py"
++  ];
++
++  pythonImportsCheck = [ "foolscap" ];
  
-   pythonImportsCheck = [ "aqualogic" ];
- 
+   meta = with lib; {
+-    homepage = "http://foolscap.lothar.com/";
+-    description = "Foolscap, an RPC protocol for Python that follows the distributed object-capability model";
++    description = "RPC protocol for Python that follows the distributed object-capability model";
+     longDescription = ''
+-      "Foolscap" is the name for the next-generation RPC protocol,
+-      intended to replace Perspective Broker (part of Twisted).
+-      Foolscap is a protocol to implement a distributed
+-      object-capabilities model in Python.
++      "Foolscap" is the name for the next-generation RPC protocol, intended to
++      replace Perspective Broker (part of Twisted). Foolscap is a protocol to
++      implement a distributed object-capabilities model in Python.
+     '';
+-    # See http://foolscap.lothar.com/trac/browser/LICENSE.
++    homepage = "https://github.com/warner/foolscap";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+-
+ }
