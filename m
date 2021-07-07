@@ -1,44 +1,84 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-rerunfailures: 9.1.1 -> 10.1
-Date: Wed, 07 Jul 2021 09:50:05 +0000
-Message-ID: <129179.c875461521@nixpkgs.nixlore.dev>
-In-Reply-To: <129179@nixpkgs.nixlore.dev>
-References: <129179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.8021 -> 9.0.8761
+Date: Wed, 07 Jul 2021 09:51:06 +0000
+Message-ID: <129512.c875462230@nixpkgs.nixlore.dev>
+In-Reply-To: <129512@nixpkgs.nixlore.dev>
+References: <129512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129179#issuecomment-875461521
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129512#issuecomment-875462230
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's how the `intake` builds failed in [my second `nixpkgs-review pr 129179` run](https://github.com/NixOS/nixpkgs/pull/129179#issuecomment-874982536):
+Result of `nixpkgs-review pr 129512` at 05f7b916 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-builder for '/nix/store/w308xddgf8zym02p72zcn7gwd23wg134-python3.8-intake-0.6.2.drv' failed with exit code 1; last 10 log lines:
-  intake/cli/server/tests/test_server.py::TestServerV1Source::test_read_part_compressed
-  intake/cli/server/tests/test_server.py::TestServerV1Source::test_read_partition
-    /nix/store/6rqnw2imq3fn9hbc6irlpqiwzrk6ls64-python3.8-tornado-6.1/lib/python3.8/site-packages/tornado/testing.py:98: FutureWarning: 'pyarrow.deserialize' is deprecated as of 2.0.0 and will be removed in a future version. Use pickle or the pyarrow IPC functionality instead.
-      result = self.orig_method(*args, **kwargs)
-  
-  -- Docs: https://docs.pytest.org/en/stable/warnings.html
-  =========================== short test summary info ============================
-  ERROR intake/cli/server/tests/test_server.py::test_port_flag - ValueError: po...
-  ERROR intake/cli/server/tests/test_server.py::test_address_flag - ValueError:...
-  = 424 passed, 13 skipped, 19 deselected, 12 warnings, 2 errors in 575.62s (0:09:35) =
-```
-```
-builder for '/nix/store/z7li3jxdi3vv9crcm4kjn2c33mcg40wk-python3.9-intake-0.6.2.drv' failed with exit code 1; last 10 log lines:
-  intake/cli/server/tests/test_server.py::TestServerV1Source::test_read_part_compressed
-  intake/cli/server/tests/test_server.py::TestServerV1Source::test_read_partition
-    /nix/store/g8kpsgf1b1dn23qmkkx68843ap8l62z0-python3.9-tornado-6.1/lib/python3.9/site-packages/tornado/testing.py:98: FutureWarning: 'pyarrow.deserialize' is deprecated as of 2.0.0 and will be removed in a future version. Use pickle or the pyarrow IPC functionality instead.
-      result = self.orig_method(*args, **kwargs)
-  
-  -- Docs: https://docs.pytest.org/en/stable/warnings.html
-  =========================== short test summary info ============================
-  ERROR intake/cli/server/tests/test_server.py::test_port_flag - ValueError: po...
-  ERROR intake/cli/server/tests/test_server.py::test_address_flag - ValueError:...
-  = 424 passed, 13 skipped, 19 deselected, 12 warnings, 2 errors in 640.93s (0:10:40) =
-```
+  10 packages failed to build:
 
-/cc @costrouc as maintainer of `python3Packages.intake`.
+- python38Packages.ailment <https://gist.github.com/b1ba8741edbd89c7bcacc05ebde1b54f>
+- python38Packages.angr <https://gist.github.com/b57d3f9ca86af743d55ed6d046e1c540>
+- python38Packages.angrop <https://gist.github.com/8a367cd310c7aba8fb13b6447948eecf>
+- python38Packages.cle <https://gist.github.com/0fe6d9080f042e9e7d1eae37375cbefe>
+- python38Packages.pyvex <https://gist.github.com/96a71c955a70d26de1ef7a9724b0de96>
+- python39Packages.ailment <https://gist.github.com/0b9a999707cef99de4f25daf6f0f53b7>
+- python39Packages.angr <https://gist.github.com/fa6c27acc543a70d466c1d8ba2b4b1d9>
+- python39Packages.angrop <https://gist.github.com/8bcd4bb90550c546e19424eebc668275>
+- python39Packages.cle <https://gist.github.com/ca23ef3366f5e197f9b3ee78948f07e8>
+- python39Packages.pyvex <https://gist.github.com/2daf553c0ede49040bd847138db597cc>
+
+  4 packages built successfully:
+
+- python38Packages.archinfo
+- python38Packages.claripy
+- python39Packages.archinfo
+- python39Packages.claripy
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/ailment/default.nix:27:0:
+```
+   |
+27 |     description = "The angr Intermediate Language";
+   | ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 129512` at 05f7b916 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built successfully:
+
+- python38Packages.ailment
+- python38Packages.angr
+- python38Packages.angrop
+- python38Packages.archinfo
+- python38Packages.claripy
+- python38Packages.cle
+- python38Packages.pyvex
+- python39Packages.ailment
+- python39Packages.angr
+- python39Packages.angrop
+- python39Packages.archinfo
+- python39Packages.claripy
+- python39Packages.cle
+- python39Packages.pyvex
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/ailment/default.nix:27:0:
+```
+   |
+27 |     description = "The angr Intermediate Language";
+   | ^
+```
