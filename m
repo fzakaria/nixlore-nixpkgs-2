@@ -1,15 +1,38 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hp-ams: init at 2.8.3
-Date: Wed, 07 Jul 2021 14:02:58 +0000
-Message-ID: <129423.c875631594@nixpkgs.nixlore.dev>
-In-Reply-To: <129423@nixpkgs.nixlore.dev>
-References: <129423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aqualogic: 2.6 -> 3.3
+Date: Wed, 07 Jul 2021 14:14:10 +0000
+Message-ID: <129538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129423#issuecomment-875631594
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129538
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This introduces generic code for systemd hardening. A review from @NixOS/systemd will be greatly appreciated.
+###### Motivation for this change
+Update to latest upstream release 3.3
+
+Change log: https://github.com/swilson/aqualogic/compare/2.6...3.3
+
+Tests are no passing (https://github.com/swilson/aqualogic/issues/9).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129538
+base-commit: 50434b9fbf098cd470b3ce2577607146a9177b29
