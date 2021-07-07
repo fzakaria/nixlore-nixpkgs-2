@@ -1,39 +1,36 @@
-From: "Finn Behrens" <me@kloenk.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-coreutils: fix darwin build (missing libiconv)
-Date: Wed, 07 Jul 2021 11:43:03 +0000
-Message-ID: <129532.patch.1537d093614d@nixpkgs.nixlore.dev>
-In-Reply-To: <129532@nixpkgs.nixlore.dev>
-References: <129532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinfo: 0.6.10 -> 0.6.13
+Date: Wed, 07 Jul 2021 11:46:40 +0000
+Message-ID: <129533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129532/commits/1537d093614d98258becf48b9872a58c21bcfc91
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129533
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/uutils-coreutils/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Update to latest upstream release 0.6.13
 
-diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
-index b2d3883176c6..209a38cdcc10 100644
---- a/pkgs/tools/misc/uutils-coreutils/default.nix
-+++ b/pkgs/tools/misc/uutils-coreutils/default.nix
-@@ -5,6 +5,7 @@
- , cargo
- , sphinx
- , Security
-+, libiconv
- , prefix ? "uutils-"
- , buildMulticallBinary ? true
- }:
-@@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ rustPlatform.cargoSetupHook sphinx ];
- 
--  buildInputs = lib.optional stdenv.isDarwin Security;
-+  buildInputs = lib.optionals stdenv.isDarwin [ Security libiconv ];
- 
-   makeFlags = [
-     "CARGO=${cargo}/bin/cargo"
+Project moved to GitHub (https://github.com/baszoetekouw/pinfo).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129533
+base-commit: 4c0834929cafb7478a5e82616d484578a80a3e41
