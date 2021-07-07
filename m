@@ -1,15 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: privoxy-3.0.28: 1 advisory [7.5]
-Date: Wed, 07 Jul 2021 07:19:36 +0000
-Message-ID: <128418.closed.1625642376@nixpkgs.nixlore.dev>
-In-Reply-To: <128418@nixpkgs.nixlore.dev>
-References: <128418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport: Bump GolLand and Datagrip
+Date: Wed, 07 Jul 2021 15:28:54 +0000
+Message-ID: <128191.r701153971@nixpkgs.nixlore.dev>
+In-Reply-To: <128191@nixpkgs.nixlore.dev>
+References: <128191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128418
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128191#pullrequestreview-701153971
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 128191 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- jetbrains.datagrip
+- jetbrains.goland
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
