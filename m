@@ -1,48 +1,59 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpick: init at 0.2.6
-Date: Wed, 07 Jul 2021 13:49:58 +0000
-Message-ID: <129516.c875620962@nixpkgs.nixlore.dev>
-In-Reply-To: <129516@nixpkgs.nixlore.dev>
-References: <129516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.distutils-extra: 2.39 -> 2.45
+Date: Wed, 07 Jul 2021 13:51:41 +0000
+Message-ID: <129529.c875622346@nixpkgs.nixlore.dev>
+In-Reply-To: <129529@nixpkgs.nixlore.dev>
+References: <129529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129516#issuecomment-875620962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129529#issuecomment-875622346
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129516` at b812e964 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 129529` at 72593ad8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  17 packages built successfully:
 
-- gpick
+- kazam
+- mate.mate-tweak
+- mpdevil
+- onboard
+- onioncircuits
+- pantheon.elementary-greeter
+- pantheon.elementary-session-settings
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- pdfarranger
+- python38Packages.distutils_extra
+- python39Packages.distutils_extra
+- ulauncher
+- variety
+- xfce.catfish
 
-  2 suggestions:
+--------
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+Result of `nixpkgs-review pr 129529` at 72593ad8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+  17 packages built successfully:
 
-Near pkgs/tools/misc/gpick/default.nix:16:3:
-```
-   |
-16 |   buildInputs = [ boost pkg-config gtk3 ragel lua ];
-   |   ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/tools/misc/gpick/default.nix:4:3:
-```
-  |
-4 |   name = "gpick";
-  |   ^
-```
-Near pkgs/tools/misc/gpick/default.nix:5:3:
-```
-  |
-5 |   version = "0.2.6";
-  |   ^
-```
+- kazam
+- mate.mate-tweak
+- mpdevil
+- onboard
+- onioncircuits
+- pantheon.elementary-greeter
+- pantheon.elementary-session-settings
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- pdfarranger
+- python38Packages.distutils_extra
+- python39Packages.distutils_extra
+- ulauncher
+- variety
+- xfce.catfish
