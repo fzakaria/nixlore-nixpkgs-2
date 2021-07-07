@@ -1,37 +1,31 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "Michael Reilly" <OmnipotentEntity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] katago: Corrected git commit hash
-Date: Wed, 07 Jul 2021 16:09:17 +0000
-Message-ID: <129555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] katago: Corrected git commit hash to be the tagged version, not the old tagged version
+Date: Wed, 07 Jul 2021 16:09:18 +0000
+Message-ID: <129555.patch.17d2bc7eeb46@nixpkgs.nixlore.dev>
+In-Reply-To: <129555@nixpkgs.nixlore.dev>
+References: <129555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129555/commits/17d2bc7eeb4640a9fc75607111d2688f677bf248
 X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Corrected git commit hash to be the tagged version, not the old tagged version
-
-This is necessary for distributed training users.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129555
-base-commit: 50434b9fbf098cd470b3ce2577607146a9177b29
+ pkgs/games/katago/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
+index 2457cd1cf961..fb08ef44710e 100644
+--- a/pkgs/games/katago/default.nix
++++ b/pkgs/games/katago/default.nix
+@@ -34,7 +34,7 @@ let
+ in env.mkDerivation rec {
+   pname = "katago";
+   version = "1.9.1";
+-  githash = "b846bddd88fbc5353e4a93fa514f6cbf45358362";
++  githash = "c3220a5a404af835792c476f3f24904e4b799444";
+ 
+   src = fetchFromGitHub {
+     owner = "lightvector";
