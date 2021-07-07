@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.pvr-hts: 8.3.0 -> 8.3.1
-Date: Wed, 07 Jul 2021 08:43:02 +0000
-Message-ID: <129521.patch.5883036945f5@nixpkgs.nixlore.dev>
-In-Reply-To: <129521@nixpkgs.nixlore.dev>
-References: <129521@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] ocamlPackages.resto: init at 0.6.1
+Date: Wed, 07 Jul 2021 09:16:12 +0000
+Message-ID: <129522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129521/commits/5883036945f5ff8cc0ef16b0e1c27eae14ef560c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129522
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi-packages/pvr-hts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/kodi-packages/pvr-hts/default.nix b/pkgs/applications/video/kodi-packages/pvr-hts/default.nix
-index 5e7f39d911f1..a5e1ab02f56f 100644
---- a/pkgs/applications/video/kodi-packages/pvr-hts/default.nix
-+++ b/pkgs/applications/video/kodi-packages/pvr-hts/default.nix
-@@ -2,13 +2,13 @@
- buildKodiBinaryAddon rec {
-   pname = "pvr-hts";
-   namespace = "pvr.hts";
--  version = "8.3.0";
-+  version = "8.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "kodi-pvr";
-     repo = "pvr.hts";
-     rev = "${version}-${rel}";
--    sha256 = "1lqd0kkfv06n8ax8ywsi1rx9glvx3pwi9yj9yb3fdf39xmd3hz7y";
-+    sha256 = "sha256-bk9z2K/Y7V6wTSxaujh4l6+5gqM+nXHEKpvw6hVVHMQ=";
-   };
- 
-   meta = with lib; {
+This cherry-picks commits from https://github.com/NixOS/nixpkgs/pull/129444 so that should probably go in first, if needed I can rebase.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129522
+base-commit: eaff114326e814083bcb208caa97eab1fbedd79b
