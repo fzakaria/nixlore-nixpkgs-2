@@ -1,35 +1,46 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrs: 0.8.9 -> 0.8.10
-Date: Wed, 07 Jul 2021 22:14:09 +0000
-Message-ID: <129584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrs: 0.8.9 -> 0.8.10
+Date: Wed, 07 Jul 2021 22:14:10 +0000
+Message-ID: <129584.patch.aa359bdfde3d@nixpkgs.nixlore.dev>
+In-Reply-To: <129584@nixpkgs.nixlore.dev>
+References: <129584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129584/commits/aa359bdfde3d0d4eceb9161639be761edbeac086
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- version update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129584
-base-commit: 0b379922607e076c400e37e421eba335a97c08ce
+ pkgs/applications/blockchains/electrs.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/electrs.nix b/pkgs/applications/blockchains/electrs.nix
+index af0346196a32..cf2f4d3d47eb 100644
+--- a/pkgs/applications/blockchains/electrs.nix
++++ b/pkgs/applications/blockchains/electrs.nix
+@@ -6,20 +6,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "electrs";
+-  version = "0.8.9";
++  version = "0.8.10";
+ 
+   src = fetchFromGitHub {
+     owner = "romanz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "01fli2k5yh4iwlds97p5c36q19s3zxrqhkzp9dsjbgsf7sv35r3y";
++    sha256 = "0q7mvpflnzzm88jbsdxgvhk9jr5mvn23hhj2iwy2grnfngxsmz3y";
+   };
+ 
+   # needed for librocksdb-sys
+   nativeBuildInputs = [ llvmPackages.clang ];
+   LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+ 
+-  cargoSha256 = "1rqpadlr9r4z2z825li6vi5a21hivc3bsn5ibxshrdrwiycyyxz8";
++  cargoSha256 = "0i8npa840g4kz50n6x40z22x9apq8snw6xgjz4vn2kh67xc4c738";
+ 
+   meta = with lib; {
+     description = "An efficient re-implementation of Electrum Server in Rust";
