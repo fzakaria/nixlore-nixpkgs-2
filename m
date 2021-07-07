@@ -1,28 +1,17 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tribler: 7.4.4 -> 7.10.0
-Date: Wed, 07 Jul 2021 21:28:08 +0000
-Message-ID: <128145.rc665717781@nixpkgs.nixlore.dev>
-In-Reply-To: <128145.rc659191323@nixpkgs.nixlore.dev>
-References: <128145@nixpkgs.nixlore.dev> <128145.rc659191323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.05] sway: 1.6 -> 1.6.1, wlroots: 0.13.0 -> 0.14.0
+Date: Wed, 07 Jul 2021 21:29:04 +0000
+Message-ID: <128459.c875947145@nixpkgs.nixlore.dev>
+In-Reply-To: <128459@nixpkgs.nixlore.dev>
+References: <128459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#discussion_r665717781
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128459#issuecomment-875947145
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiohttp-apispec/default.nix b/pkgs/development/python-modules/aiohttp-apispec/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    sha256 = "0hhlmh3mc3xg68znsxyhypb5k12vg59yf72qkyw6ahg8zy3qfz2m";
-> +  };
-> +
-> +  disabled = pythonOlder "3.0";
-> +
-> +  propagatedBuildInputs = [ aiohttp webargs apispec3 jinja2 ];
-> +
-> +  doCheck = false;
+The (more, but currently less frequent) crashes I see were already an issue on sway 1.6, apart from that I don't see any issues with sway 1.6.1/wlroots 0.14.0 on 21.05. Because of that I'm going to mark it as ready for review now.
 
-I tried the hook thing before, no success. 0 tests.
-I will try the pytestFlagsArray.
+Edit: before anybody considers a merge here, an ACK from @primeos should be awaited :)
