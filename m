@@ -1,17 +1,20 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Roc Toolkit
-Date: Wed, 07 Jul 2021 19:24:15 +0000
-Message-ID: <129567.c875869917@nixpkgs.nixlore.dev>
-In-Reply-To: <129567@nixpkgs.nixlore.dev>
-References: <129567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] linux-kernel: Add dell drivers on 5.12+
+Date: Wed, 07 Jul 2021 19:38:26 +0000
+Message-ID: <129568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129567#issuecomment-875869917
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129568
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be particularly for ethernet-based audio streaming in studios, much like AES67 and Dante.
+Bot-based backport to `release-21.05`, triggered by a label in #127917.
 
-I don't have an acute need for this but it is an optional dependency for pipewire since 0.3.31: #128540.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129568
+base-commit: 97554dd958e8141b5429cf2a3619993c493f93be
