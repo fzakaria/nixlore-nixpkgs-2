@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "RealityAnomaly" <RealityAnomaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at-spi2-core: 2.40.1 -> 2.40.2
-Date: Wed, 07 Jul 2021 17:31:19 +0000
-Message-ID: <129225.c875793249@nixpkgs.nixlore.dev>
-In-Reply-To: <129225@nixpkgs.nixlore.dev>
-References: <129225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcamera: init at 1.0.0
+Date: Wed, 07 Jul 2021 17:49:00 +0000
+Message-ID: <129387.rc665586669@nixpkgs.nixlore.dev>
+In-Reply-To: <129387.rc664959838@nixpkgs.nixlore.dev>
+References: <129387@nixpkgs.nixlore.dev> <129387.rc664959838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129225#issuecomment-875793249
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129387#discussion_r665586669
+X-GitHub-Login: RealityAnomaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem. It’s not like it has been mentioned anywhere.
+> diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    python3Packages.sphinx
+> +    graphviz
+> +    doxygen
+> +  ];
+> +
+> +  mesonFlags = [ "-Dv4l2=true" ];
+> +
+> +  dontWrapQtApps = true;
 
-Also note that the “picking up garbage” project is about removing unmaintained and rotting packages so this does not really fit there.
+You raise a good point there about qcam just being a test app - I've decided to remove the qt dependencies and exclude it from the build.
