@@ -1,12 +1,12 @@
 From: "RealityAnomaly" <RealityAnomaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/security/sgx: init
-Date: Wed, 07 Jul 2021 18:11:47 +0000
-Message-ID: <129432.rc665602116@nixpkgs.nixlore.dev>
-In-Reply-To: <129432.rc664616342@nixpkgs.nixlore.dev>
-References: <129432@nixpkgs.nixlore.dev> <129432.rc664616342@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jul 2021 18:11:54 +0000
+Message-ID: <129432.rc665602189@nixpkgs.nixlore.dev>
+In-Reply-To: <129432.rc664615572@nixpkgs.nixlore.dev>
+References: <129432@nixpkgs.nixlore.dev> <129432.rc664615572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432#discussion_r665602116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432#discussion_r665602189
 X-GitHub-Login: RealityAnomaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/intel-sgx/default.nix b/pkgs/os-specific/linux/intel-sgx/default.nix
 > @@ -0,0 +1,286 @@
 > [...]
-> +      mkdir -p $out/include
-> +      cp -r common/inc/* $out/include/
-> +      cp psw/enclave_common/sgx_enclave_common.h $out/include/
+> +        --replace '$(RM) -rf openmp_code' 'echo >/dev/null' \
+> +        --replace 'git clone' 'true || git clone'
 > +
-> +      cp external/ippcp_internal/inc/ippcp.h $out/include/
-> +      cp external/ippcp_internal/inc/ippcpdefs.h $out/include/
-> +      cp external/ippcp_internal/inc/ippversion.h $out/include/
-> +      cp external/ippcp_internal/inc/sgx_ippcp.h $out/include/
+> +    substituteInPlace psw/ae/aesm_service/source/CMakeLists.txt \
+> +        --replace '/usr/bin/getconf' '${getconf}/bin/getconf'
+> +  '';
+> +
+> +  preBuild = ''
 
-Yep, I've changed this.
+Changed.
