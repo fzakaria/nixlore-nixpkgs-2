@@ -1,68 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python39Packages.flake8-future-import: fix tests
-Date: Wed, 07 Jul 2021 06:49:00 +0000
-Message-ID: <129506.patch.87f6a8dde588@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.xdis: 5.0.9 -> 5.0.10
+Date: Wed, 07 Jul 2021 06:49:01 +0000
+Message-ID: <129506.patch.4bee64c9f424@nixpkgs.nixlore.dev>
 In-Reply-To: <129506@nixpkgs.nixlore.dev>
 References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/87f6a8dde588084963e0b6e724e2a4e09db46a39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/4bee64c9f424257ba4b0ba7940543904783558f0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/rocky/python-xdis/releases/tag/5.0.10
 ---
- .../flake8-future-import/default.nix          | 34 +++++++++++++------
- 1 file changed, 24 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/xdis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flake8-future-import/default.nix b/pkgs/development/python-modules/flake8-future-import/default.nix
-index 661b7c71c33d..41e9680937db 100644
---- a/pkgs/development/python-modules/flake8-future-import/default.nix
-+++ b/pkgs/development/python-modules/flake8-future-import/default.nix
-@@ -1,4 +1,12 @@
--{ lib, isPy27, isPy38, fetchFromGitHub, buildPythonPackage, pythonOlder, fetchpatch, flake8, importlib-metadata, six }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonAtLeast
-+, isPy27
-+, flake8
-+, six
-+, python
-+}:
+diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+index 59cad86606fd..aec8b13a122c 100644
+--- a/pkgs/development/python-modules/xdis/default.nix
++++ b/pkgs/development/python-modules/xdis/default.nix
+@@ -6,14 +6,14 @@
  
  buildPythonPackage rec {
-   pname = "flake8-future-import";
-@@ -12,16 +20,22 @@ buildPythonPackage rec {
-     sha256 = "00q8n15xdnvqj454arn7xxksyrzh0dw996kjyy7g9rdk0rf8x82z";
+   pname = "xdis";
+-  version = "5.0.9";
++  version = "5.0.10";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "rocky";
+     repo = "python-xdis";
+     rev = version;
+-    sha256 = "sha256-joKPTEq0UabXMyld0DHrhC1D/Om2B5st0qa2F9r0muA=";
++    sha256 = "sha256-/3qyMgliua7W4Va1HdRbHyiR/eBQzHK+GrZVAMvMhLA=";
    };
  
--  propagatedBuildInputs = [ flake8 six ]
--    ++ lib.optionals (pythonOlder "3.8") [
--      importlib-metadata
--    ];
-+  patches = lib.optionals (pythonAtLeast "3.8") [
-+    ./fix-annotations-version.patch
-+  ] ++ lib.optionals isPy27 [
-+    # Upstream disables this test case naturally on python 3, but it also fails
-+    # inside NixPkgs for python 2. Since it's going to be deleted, we just skip it
-+    # on py2 as well.
-+    ./skip-test.patch
-+  ];
- 
--  # Upstream disables this test case naturally on python 3, but it also fails
--  # inside NixPkgs for python 2. Since it's going to be deleted, we just skip it
--  # on py2 as well.
--  patches = lib.optionals isPy38 [ ./fix-annotations-version.patch ]
--    ++ lib.optionals isPy27 [ ./skip-test.patch ];
-+  propagatedBuildInputs = [ flake8 ];
-+
-+  checkInputs = [ six ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} -m test_flake8_future_import
-+  '';
- 
-   meta = with lib; {
-     description = "A flake8 extension to check for the imported __future__ modules to make it easier to have a consistent code base";
+   checkInputs = [ pytest ];
