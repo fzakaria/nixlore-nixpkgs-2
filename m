@@ -1,31 +1,51 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ruby: update RVM patchsets
-Date: Wed, 07 Jul 2021 23:27:01 +0000
-Message-ID: <129586.patch.6d4b46a56d98@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ruby_2_6: 2.6.7 -> 2.6.8
+Date: Wed, 07 Jul 2021 23:27:02 +0000
+Message-ID: <129586.patch.2d420c15598e@nixpkgs.nixlore.dev>
 In-Reply-To: <129586@nixpkgs.nixlore.dev>
 References: <129586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129586/commits/6d4b46a56d98c2d8601dedecf1542dda3df51774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129586/commits/2d420c15598e5eb65e9a1b8419d5ba00778e30da
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.ruby-lang.org/en/news/2021/07/07/ruby-2-6-8-released/
 ---
- pkgs/development/interpreters/ruby/rvm-patchsets.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/ruby/default.nix   | 6 +++---
+ pkgs/development/interpreters/ruby/patchsets.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/ruby/rvm-patchsets.nix b/pkgs/development/interpreters/ruby/rvm-patchsets.nix
-index 3c2113d608c5..88b75a5aa066 100644
---- a/pkgs/development/interpreters/ruby/rvm-patchsets.nix
-+++ b/pkgs/development/interpreters/ruby/rvm-patchsets.nix
-@@ -3,6 +3,6 @@
- fetchFromGitHub {
-   owner  = "skaes";
-   repo   = "rvm-patchsets";
--  rev    = "28c6469ce841ff3033c376e78a7043009a3bdc5c";
--  sha256 = "0kh08hahrwif61sq0qlvgyqiymxi8c8h2dw4s3ln4aq696k4gba9";
-+  rev    = "0251817e2b9d5f73370bbbb12fdf7f7089bd1ac3";
-+  sha256 = "1biiq5xzzdfb4hr1sgmx14i2nr05xa9w21pc7dl8c5n4f2ilg8ss";
- }
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 9386eb75abdd..c51c785cf640 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -253,10 +253,10 @@ let
+ 
+ in {
+   ruby_2_6 = generic {
+-    version = rubyVersion "2" "6" "7" "";
++    version = rubyVersion "2" "6" "8" "";
+     sha256 = {
+-      src = "17m9qxalwhk95dw1qhgxbvr3kkcxs3h86yirfg5mwj35gy5pw8p4";
+-      git = "08gvknanwdfsaj3lmcv1bdqjf9lldphzi7gmlv3cfa8ligx2vbap";
++      src = "0vfam28ifl6h2wxi6p70j0hm3f1pvsp432hf75m5j25wfy2vf1qq";
++      git = "0rc3n6sk8632r0libpv8jwslc7852hgk64rvbdrspc9razjwx21c";
+     };
+   };
+ 
+diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
+index 964e0a4e28a8..0575cb626b62 100644
+--- a/pkgs/development/interpreters/ruby/patchsets.nix
++++ b/pkgs/development/interpreters/ruby/patchsets.nix
+@@ -1,7 +1,7 @@
+ { patchSet, useRailsExpress, ops, patchLevel, fetchpatch }:
+ 
+ {
+-  "2.6.7" = ops useRailsExpress [
++  "2.6.8" = ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.6/head/railsexpress/01-fix-broken-tests-caused-by-ad.patch"
+     "${patchSet}/patches/ruby/2.6/head/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.6/head/railsexpress/03-more-detailed-stacktrace.patch"
