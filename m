@@ -1,36 +1,66 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.lwt-canceler: init at 0.2
-Date: Wed, 07 Jul 2021 07:34:33 +0000
-Message-ID: <129513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.lwt-canceler: init at 0.2
+Date: Wed, 07 Jul 2021 07:34:34 +0000
+Message-ID: <129513.patch.4561ad49bd29@nixpkgs.nixlore.dev>
+In-Reply-To: <129513@nixpkgs.nixlore.dev>
+References: <129513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129513/commits/4561ad49bd29cdb6641bf43b2cf0e55240cf8d28
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a continuation of PR #129444, #129509, and #129511 which are prerequisites to make LIGO build under nix.
-The version is the specific version that LIGO needs that's why it's not the latest on opam.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129513
-base-commit: e924907470fb8c5b36cac2e39be584b6f48c8507
+ .../ocaml-modules/lwt-canceler/default.nix    | 27 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/lwt-canceler/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/lwt-canceler/default.nix b/pkgs/development/ocaml-modules/lwt-canceler/default.nix
+new file mode 100644
+index 000000000000..2e4d12082b75
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/lwt-canceler/default.nix
+@@ -0,0 +1,27 @@
++{ lib, fetchFromGitLab, buildDunePackage, lwt }:
++
++buildDunePackage rec {
++  pname = "lwt-canceler";
++  version = "0.2";
++
++  src = fetchFromGitLab {
++    owner = "nomadic-labs";
++    repo = "lwt-canceler";
++    rev = "v${version}";
++    sha256 = "07931486vg83sl1c268i0vyw61l8n8xs2krjsj43070zljqi8rf1";
++  };
++  useDune2 = true;
++
++  propagatedBuildInputs = [
++    lwt
++  ];
++
++  doCheck = true;
++
++  meta = {
++    homepage = "https://gitlab.com/nomadic-labs/lwt-canceler";
++    description = "Cancellation synchronization object";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.ulrikstrid ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 6e25108d04fe..1a7c42c8a543 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -612,6 +612,8 @@ let
+       ocaml-migrate-parsetree = ocaml-migrate-parsetree-2;
+     };
+ 
++    lwt-canceler = callPackage ../development/ocaml-modules/lwt-canceler { };
++
+     ocaml_lwt = lwt;
+ 
+     lwt_camlp4 = callPackage ../development/ocaml-modules/lwt/camlp4.nix { };
