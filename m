@@ -1,20 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixUnstable: 2.4pre20210601_5985b8b -> 2.4pre20210707_02dd6bb
-Date: Wed, 07 Jul 2021 20:37:46 +0000
-Message-ID: <129574.c875915962@nixpkgs.nixlore.dev>
-In-Reply-To: <129574@nixpkgs.nixlore.dev>
-References: <129574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwm: support cross-compilation by setting proper CC
+Date: Wed, 07 Jul 2021 20:39:16 +0000
+Message-ID: <129577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129574#issuecomment-875915962
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129577
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/129574
+###### Motivation for this change
 
-4 packages built:
-hydra-unstable nix-review nix-update nixFlakes
-```
+Support cross-compilation of dwm. This only requires setting the proper compiler.
+
+Tested build using `nix-build -A pkgsCross.aarch64-multiplatform.dwm --arg config '{ contentAddressedByDefault = true; }'`. Also tested native compilation as well.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`) -> dwm: another window manager is already running
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129577
+base-commit: 3a52368bc45611e4bb6631378b326451eb3dce1d
