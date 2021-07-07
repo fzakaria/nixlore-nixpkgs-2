@@ -1,36 +1,38 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "nixbitcoin" <nixbitcoin@i2pmail.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] btcpayserver: 1.1.1 -> 1.1.2
-Date: Wed, 07 Jul 2021 11:15:50 +0000
-Message-ID: <129527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] btcpayserver: 1.1.1 -> 1.1.2
+Date: Wed, 07 Jul 2021 11:15:51 +0000
+Message-ID: <129527.patch.b57c87ae7d20@nixpkgs.nixlore.dev>
+In-Reply-To: <129527@nixpkgs.nixlore.dev>
+References: <129527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129527/commits/b57c87ae7d20e57989064a28b7bb940ddd884242
 X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- You can run the tests with this [self-contained script](https://gist.github.com/nixbitcoin/3c0f6491919fab5fbaadc606c6ca68d3).
-
-@erikarvstedt
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129527
-base-commit: 8d0df26d8e115c14dd800a09e7bb8fa1289142de
+ pkgs/applications/blockchains/btcpayserver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
+index 7b6e3918da58..d942ac768a83 100644
+--- a/pkgs/applications/blockchains/btcpayserver/default.nix
++++ b/pkgs/applications/blockchains/btcpayserver/default.nix
+@@ -15,13 +15,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "btcpayserver";
+-  version = "1.1.1";
++  version = "1.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-cCm4CZdVtjO2nj69CgRCrcwO0lAbiQVD6KocOj4CSdY=";
++    sha256 = "sha256-A9XIKCw1dL4vUQYSu6WdmpR82dAbtKVTyjllquyRGgs=";
+   };
+ 
+   nativeBuildInputs = [ dotnetSdk dotnetPackages.Nuget makeWrapper ];
