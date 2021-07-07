@@ -1,17 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Fix synopsis for nixos-rebuild(8)
-Date: Wed, 07 Jul 2021 21:41:57 +0000
-Message-ID: <129581.r701471070@nixpkgs.nixlore.dev>
-In-Reply-To: <129581@nixpkgs.nixlore.dev>
-References: <129581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: remove unused input
+Date: Wed, 07 Jul 2021 21:44:02 +0000
+Message-ID: <129580.merged.1625694242@nixpkgs.nixlore.dev>
+In-Reply-To: <129580@nixpkgs.nixlore.dev>
+References: <129580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129581#pullrequestreview-701471070
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+Merged into master as de90426090d9fd87ea1fae0c72b72f18b7e5ca5d.
