@@ -1,172 +1,174 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] setup.sh: shellcheck 2206 + 2207
-Date: Wed, 07 Jul 2021 06:49:19 +0000
-Message-ID: <129506.patch.c335a18ea5c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] setup.sh: arithmetic fixes
+Date: Wed, 07 Jul 2021 06:49:20 +0000
+Message-ID: <129506.patch.ac27528177b3@nixpkgs.nixlore.dev>
 In-Reply-To: <129506@nixpkgs.nixlore.dev>
 References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/c335a18ea5c46ce6d8e8053c079295950ad7bb9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/ac27528177b35e45aa5c2dc0dcd40e06c6c41b05
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/koalaman/shellcheck/wiki/SC2206
-https://github.com/koalaman/shellcheck/wiki/SC2207
-
-admittedly this one is a lot less pretty
+this one is a little more controversial
+see https://github.com/oilshell/oil/issues/864
+for more information
 ---
- pkgs/stdenv/generic/setup.sh | 88 ++++++++++++++++++++----------------
- 1 file changed, 50 insertions(+), 38 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 54 ++++++++++++++++++------------------
+ 1 file changed, 27 insertions(+), 27 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 6f1b7eb35253..ebdc2cdba84c 100644
+index ebdc2cdba84c..563e32f07abd 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -122,13 +122,14 @@ exitHandler() {
+@@ -348,14 +348,14 @@ declare -a allPlatOffsets=(-1 0 1)
+ # implements.
+ findInputs() {
+     local -r pkg="$1"
+-    local -ri hostOffset="$2"
+-    local -ri targetOffset="$3"
++    local -r hostOffset="$2"
++    local -r targetOffset="$3"
  
-     if [ -n "${showBuildStats:-}" ]; then
-         times > "$NIX_BUILD_TOP/.times"
--        local -a times=($(cat "$NIX_BUILD_TOP/.times"))
-+        local -a buildTimesArray
-+        IFS=" " read -r -a buildTimesArray <<< "$(cat "$NIX_BUILD_TOP/.times")"
-         # Print the following statistics:
-         # - user time for the shell
-         # - system time for the shell
-         # - user time for all child processes
-         # - system time for all child processes
--        echo "build time elapsed: " "${times[@]}"
-+        echo "build time elapsed: " "${buildTimesArray[@]}"
-     fi
+     # Sanity check
+-    (( "$hostOffset" <= "$targetOffset" )) || exit -1
++    (( "$hostOffset" <= "$targetOffset" )) || exit 1
  
-     if (( "$exitCode" != 0 )); then
-@@ -1002,10 +1003,10 @@ configurePhase() {
-     fi
+-    local varVar="${pkgAccumVarVars[$hostOffset + 1]}"
+-    local varRef="$varVar[\$targetOffset - \$hostOffset]"
++    local varVar="${pkgAccumVarVars[$(( hostOffset + 1 ))]}"
++    local varRef="${varVar}[$(( targetOffset - hostOffset ))]"
+     local var="${!varRef}"
+     unset -v varVar varRef
  
-     if [ -n "$configureScript" ]; then
--        # Old bash empty array hack
--        # shellcheck disable=SC2086
--        local flagsArray=(
--            $configureFlags ${configureFlagsArray+"${configureFlagsArray[@]}"}
-+        IFS=" " read -r -a configureFlagsTemp <<< "$configureFlags"
-+        local -a flagsArray=(
-+            "${configureFlagsTemp[@]}"
-+            ${configureFlagsArray+"${configureFlagsArray[@]}"}
-         )
-         echoCmd 'configure flags' "${flagsArray[@]}"
-         # shellcheck disable=SC2086
-@@ -1029,14 +1030,15 @@ buildPhase() {
-         echo "no Makefile, doing nothing"
-     else
-         foundMakefile=1
--
--        # Old bash empty array hack
--        # shellcheck disable=SC2086
--        local flagsArray=(
-+        IFS=" " read -r -a makeFlagsTemp <<< "$makeFlags"
-+        IFS=" " read -r -a buildFlagsTemp <<< "$buildFlags"
-+        local -a flagsArray=(
-             ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
--            SHELL=$SHELL
--            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
--            $buildFlags ${buildFlagsArray+"${buildFlagsArray[@]}"}
-+            SHELL="$SHELL"
-+            "${makeFlagsTemp[@]}"
-+            ${makeFlagsArray+"${makeFlagsArray[@]}"}
-+            "${buildFlagsTemp[@]}"
-+            ${buildFlagsArray+"${buildFlagsArray[@]}"}
-         )
+@@ -363,7 +363,7 @@ findInputs() {
+     # nix-shell doesn't use impure bash. This should replace the O(n)
+     # case with an O(1) hash map lookup, assuming bash is implemented
+     # well :D.
+-    local varSlice="$var[*]"
++    local varSlice="${var}[*]"
+     # ${..-} to hack around old bash empty array problem
+     case "${!varSlice-}" in
+         *" $pkg "*) return 0 ;;
+@@ -380,28 +380,28 @@ findInputs() {
+     # The current package's host and target offset together
+     # provide a <=-preserving homomorphism from the relative
+     # offsets to current offset
+-    local -i mapOffsetResult
++    local mapOffsetResult
+     function mapOffset() {
+-        local -ri inputOffset="$1"
++        local -r inputOffset="$1"
+         if (( "$inputOffset" <= 0 )); then
+-            local -ri outputOffset="$inputOffset + $hostOffset"
++            local -r outputOffset=$(( inputOffset + hostOffset ))
+         else
+-            local -ri outputOffset="$inputOffset - 1 + $targetOffset"
++            local -r outputOffset=$(( inputOffset - 1 + targetOffset ))
+         fi
+         mapOffsetResult="$outputOffset"
+     }
  
-         echoCmd 'build flags' "${flagsArray[@]}"
-@@ -1069,14 +1071,17 @@ checkPhase() {
-     if [[ -z "${checkTarget:-}" ]]; then
-         echo "no check/test target in ${makefile:-Makefile}, doing nothing"
-     else
--        # Old bash empty array hack
--        # shellcheck disable=SC2086
--        local flagsArray=(
-+        IFS=" " read -r -a makeFlagsTemp <<< "$makeFlags"
-+        IFS=" " read -r -a checkFlagsTemp <<< "${checkFlags:-VERBOSE=y}"
-+        IFS=" " read -r -a checkTargetTemp <<< "${checkTarget}"
-+        local -a flagsArray=(
-             ${enableParallelChecking:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
--            SHELL=$SHELL
--            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
--            ${checkFlags:-VERBOSE=y} ${checkFlagsArray+"${checkFlagsArray[@]}"}
--            ${checkTarget}
-+            SHELL="$SHELL"
-+            "${makeFlagsTemp[@]}"
-+            ${makeFlagsArray+"${makeFlagsArray[@]}"}
-+            "${checkFlagsTemp[@]}"
-+            ${checkFlagsArray+"${checkFlagsArray[@]}"}
-+            "${checkTargetTemp[@]}"
-         )
+     # Host offset relative to that of the package whose immediate
+     # dependencies we are currently exploring.
+-    local -i relHostOffset
++    local relHostOffset
+     for relHostOffset in "${allPlatOffsets[@]}"; do
+         # `+ 1` so we start at 0 for valid index
+-        local files="${propagatedDepFilesVars[$relHostOffset + 1]}"
++        local files="${propagatedDepFilesVars[$(( relHostOffset + 1 ))]}"
  
-         echoCmd 'check flags' "${flagsArray[@]}"
-@@ -1095,14 +1100,16 @@ installPhase() {
-     if [ -n "$prefix" ]; then
-         mkdir -p "$prefix"
-     fi
--
--    # Old bash empty array hack
--    # shellcheck disable=SC2086
--    local flagsArray=(
--        SHELL=$SHELL
--        $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
--        $installFlags ${installFlagsArray+"${installFlagsArray[@]}"}
--        ${installTargets:-install}
-+    IFS=" " read -r -a makeFlagsTemp <<< "$makeFlags"
-+    IFS=" " read -r -a installFlagsTemp <<< "$installFlags"
-+    IFS=" " read -r -a installTargetsTemp <<< "${installTargets:-install}"
-+    local -a flagsArray=(
-+        SHELL="$SHELL"
-+        "${makeFlagsTemp[@]}"
-+        ${makeFlagsArray+"${makeFlagsArray[@]}"}
-+        "${installFlagsTemp[@]}"
-+        ${installFlagsArray+"${installFlagsArray[@]}"}
-+        "${installTargetsTemp[@]}"
-     )
+         # Host offset relative to the package currently being
+         # built---as absolute an offset as will be used.
+         mapOffset relHostOffset
+-        local -i hostOffsetNext="$mapOffsetResult"
++        local hostOffsetNext="$mapOffsetResult"
  
-     echoCmd 'install flags' "${flagsArray[@]}"
-@@ -1203,14 +1210,17 @@ installCheckPhase() {
-        && ! make -n ${makefile:+-f $makefile} ${installCheckTarget:-installcheck} >/dev/null 2>&1; then
-         echo "no installcheck target in ${makefile:-Makefile}, doing nothing"
-     else
--        # Old bash empty array hack
--        # shellcheck disable=SC2086
--        local flagsArray=(
-+        IFS=" " read -r -a makeFlagsTemp <<< "$makeFlags"
-+        IFS=" " read -r -a installCheckFlagsTemp <<< "$installCheckFlags"
-+        IFS=" " read -r -a installCheckTargetTemp <<< "${installCheckTarget:-installcheck}"
-+        local -a flagsArray=(
-             ${enableParallelChecking:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
--            SHELL=$SHELL
--            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
--            $installCheckFlags ${installCheckFlagsArray+"${installCheckFlagsArray[@]}"}
--            ${installCheckTarget:-installcheck}
-+            SHELL="$SHELL"
-+            "${makeFlagsTemp[@]}"
-+            ${makeFlagsArray+"${makeFlagsArray[@]}"}
-+            "${installCheckFlagsTemp[@]}"
-+            ${installCheckFlagsArray+"${installCheckFlagsArray[@]}"}
-+            "${installCheckTargetTemp[@]}"
-         )
+         # Ensure we're in bounds relative to the package currently
+         # being built.
+@@ -409,18 +409,18 @@ findInputs() {
  
-         echoCmd 'installcheck flags' "${flagsArray[@]}"
-@@ -1225,10 +1235,12 @@ installCheckPhase() {
- distPhase() {
-     runHook preDist
+         # Target offset relative to the *host* offset of the package
+         # whose immediate dependencies we are currently exploring.
+-        local -i relTargetOffset
++        local relTargetOffset
+         for relTargetOffset in "${allPlatOffsets[@]}"; do
+             (( "$relHostOffset" <= "$relTargetOffset" )) || continue
  
--    # Old bash empty array hack
--    # shellcheck disable=SC2086
-+    IFS=" " read -r -a distFlagsTemp <<< "$distFlags"
-+
-     local flagsArray=(
--        $distFlags ${distFlagsArray+"${distFlagsArray[@]}"} ${distTarget:-dist}
-+        "${distFlagsTemp[@]}"
-+        ${distFlagsArray+"${distFlagsArray[@]}"}
-+        ${distTarget:-dist}
-     )
+-            local fileRef="${files}[$relTargetOffset - $relHostOffset]"
++            local fileRef="${files}[$(( relTargetOffset - relHostOffset ))]"
+             local file="${!fileRef}"
+             unset -v fileRef
  
-     echo 'dist flags: %q' "${flagsArray[@]}"
+             # Target offset relative to the package currently being
+             # built.
+             mapOffset relTargetOffset
+-            local -i targetOffsetNext="$mapOffsetResult"
++            local targetOffsetNext="$mapOffsetResult"
+ 
+             # Once again, ensure we're in bounds relative to the
+             # package currently being built.
+@@ -474,11 +474,11 @@ done
+ # Add package to the future PATH and run setup hooks
+ activatePackage() {
+     local pkg="$1"
+-    local -ri hostOffset="$2"
+-    local -ri targetOffset="$3"
++    local -r hostOffset="$2"
++    local -r targetOffset="$3"
+ 
+     # Sanity check
+-    (( "$hostOffset" <= "$targetOffset" )) || exit -1
++    (( "$hostOffset" <= "$targetOffset" )) || exit 1
+ 
+     if [ -f "$pkg" ]; then
+         source "$pkg"
+@@ -509,14 +509,14 @@ activatePackage() {
+ }
+ 
+ _activatePkgs() {
+-    local -i hostOffset targetOffset
++    local hostOffset targetOffset
+     local pkg
+ 
+     for hostOffset in "${allPlatOffsets[@]}"; do
+-        local pkgsVar="${pkgAccumVarVars[$hostOffset + 1]}"
++        local pkgsVar="${pkgAccumVarVars[$(( hostOffset + 1 ))]}"
+         for targetOffset in "${allPlatOffsets[@]}"; do
+             (( "$hostOffset" <= "$targetOffset" )) || continue
+-            local pkgsRef="${pkgsVar}[$targetOffset - $hostOffset]"
++            local pkgsRef="${pkgsVar}[$(( targetOffset - hostOffset ))]"
+             local pkgsSlice="${!pkgsRef}[@]"
+             for pkg in ${!pkgsSlice+"${!pkgsSlice}"}; do
+                 activatePackage "$pkg" "$hostOffset" "$targetOffset"
+@@ -537,15 +537,15 @@ _activatePkgs
+ # with this information to the relevant env hook array, but bash
+ # doesn't have closures, so it's easier to just pass this in.
+ _addToEnv() {
+-    local -i depHostOffset depTargetOffset
++    local depHostOffset depTargetOffset
+     local pkg
+ 
+     for depHostOffset in "${allPlatOffsets[@]}"; do
+-        local hookVar="${pkgHookVarVars[$depHostOffset + 1]}"
+-        local pkgsVar="${pkgAccumVarVars[$depHostOffset + 1]}"
++        local hookVar="${pkgHookVarVars[$(( depHostOffset + 1 ))]}"
++        local pkgsVar="${pkgAccumVarVars[$(( depHostOffset + 1 ))]}"
+         for depTargetOffset in "${allPlatOffsets[@]}"; do
+             (( "$depHostOffset" <= "$depTargetOffset" )) || continue
+-            local hookRef="${hookVar}[$depTargetOffset - $depHostOffset]"
++            local hookRef="${hookVar}[$(( depTargetOffset - depHostOffset ))]"
+             if [[ -z "${strictDeps-}" ]]; then
+ 
+                 # Keep track of which packages we have visited before.
+@@ -570,7 +570,7 @@ _addToEnv() {
+                     visitedPkgs+=" $pkg"
+                 done
+             else
+-                local pkgsRef="${pkgsVar}[$depTargetOffset - $depHostOffset]"
++                local pkgsRef="${pkgsVar}[$(( depTargetOffset - depHostOffset ))]"
+                 local pkgsSlice="${!pkgsRef}[@]"
+                 for pkg in ${!pkgsSlice+"${!pkgsSlice}"}; do
+                     runHook "${!hookRef}" "$pkg"
