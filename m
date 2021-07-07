@@ -1,71 +1,77 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ocamlPackages.ff: init at 0.4.0
-Date: Wed, 07 Jul 2021 07:13:05 +0000
-Message-ID: <129509.patch.acbd3138fc33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ocamlPackages.tezos-rust-libs: init at 1.0
+Date: Wed, 07 Jul 2021 07:13:06 +0000
+Message-ID: <129509.patch.4bf137da67af@nixpkgs.nixlore.dev>
 In-Reply-To: <129509@nixpkgs.nixlore.dev>
 References: <129509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129509/commits/acbd3138fc331c1dc3bc7c8ff9db958f89e2d5fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129509/commits/4bf137da67af792645d36c7d33b2be15bb7eb529
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ff/default.nix | 32 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ff/default.nix
+ .../ocaml-modules/tezos-rust-libs/default.nix | 38 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/tezos-rust-libs/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/ff/default.nix b/pkgs/development/ocaml-modules/ff/default.nix
+diff --git a/pkgs/development/ocaml-modules/tezos-rust-libs/default.nix b/pkgs/development/ocaml-modules/tezos-rust-libs/default.nix
 new file mode 100644
-index 000000000000..2a51b377e883
+index 000000000000..509432970300
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/ff/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, fetchFromGitLab, buildDunePackage, zarith, alcotest }:
++++ b/pkgs/development/ocaml-modules/tezos-rust-libs/default.nix
+@@ -0,0 +1,38 @@
++{ lib, stdenv, fetchFromGitLab, findlib, cargo, rustc, opaline }:
 +
-+buildDunePackage rec {
-+  pname = "ff";
-+  version = "0.4.0";
++stdenv.mkDerivation rec {
++  pname = "tezos-rust-libs";
++  version = "1.0";
 +
 +  src = fetchFromGitLab {
-+    owner = "dannywillems";
-+    repo = "ocaml-ff";
-+    rev = version;
-+    sha256 = "1ik29srzkd0pl48p1si9p1c4f8vmx5rgm02yv2arj3vg0a1nfhdv";
++    owner = "tezos";
++    repo = "tezos-rust-libs";
++    rev = "v${version}";
++    sha256 = "1ffkzbvb0ls4wk9205g3xh2c26cmwnl68x43gh6dm9z4xsic94v5";
 +  };
 +
-+  useDune2 = true;
-+
-+  propagatedBuildInputs = [
-+    zarith
++  buildInputs = [
++    findlib
++    cargo
++    rustc
 +  ];
 +
-+  checkInputs = [
-+    alcotest
-+  ];
++  buildPhase = ''
++    mkdir .cargo
++    mv cargo-config .cargo/config
++    cargo build --target-dir target --release
++  '';
++
++  installPhase = ''
++    ${opaline}/bin/opaline -prefix $out -libdir $OCAMLFIND_DESTDIR/lib -name tezos-rust-libs
++  '';
 +
 +  doCheck = true;
 +
 +  meta = {
-+    homepage = "https://gitlab.com/dannywillems/ocaml-ff";
-+    description = "OCaml implementation of Finite Field operations";
++    homepage = "https://gitlab.com/tezos/tezos-rust-libs";
++    description = "Tezos: all rust dependencies and their dependencies";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.ulrikstrid ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 6e25108d04fe..7451dac0bb99 100644
+index 7451dac0bb99..3bf7b5d73611 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -369,6 +369,8 @@ let
+@@ -1201,6 +1201,8 @@ let
  
-     fdkaac = callPackage ../development/ocaml-modules/fdkaac { };
+     terminal_size = callPackage ../development/ocaml-modules/terminal_size { };
  
-+    ff = callPackage ../development/ocaml-modules/ff { };
++    tezos-rust-libs = callPackage ../development/ocaml-modules/tezos-rust-libs { };
 +
-     fiat-p256 = callPackage ../development/ocaml-modules/fiat-p256 { };
+     toml = callPackage ../development/ocaml-modules/toml { };
  
-     fieldslib_p4 = callPackage ../development/ocaml-modules/fieldslib { };
+     topkg = callPackage ../development/ocaml-modules/topkg { };
