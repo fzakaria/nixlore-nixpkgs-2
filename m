@@ -1,35 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.distutils-extra: 2.39 -> 2.45
-Date: Wed, 07 Jul 2021 11:33:43 +0000
-Message-ID: <129529.c875528950@nixpkgs.nixlore.dev>
-In-Reply-To: <129529@nixpkgs.nixlore.dev>
-References: <129529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.json-data-encdoing: init at 0.8, ocamlPackages.data-encdoing: init at 0.2.0
+Date: Wed, 07 Jul 2021 11:33:48 +0000
+Message-ID: <129444.c875529009@nixpkgs.nixlore.dev>
+In-Reply-To: <129444@nixpkgs.nixlore.dev>
+References: <129444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129529#issuecomment-875528950
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129444#issuecomment-875529009
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  17 packages built:
-
-- catfish (xfce.catfish)
-- kazam
-- mate.mate-tweak
-- mpdevil
-- onboard
-- onioncircuits
-- pantheon.elementary-greeter
-- pantheon.elementary-session-settings
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
-- pdfarranger
-- python38Packages.distutils_extra
-- python39Packages.distutils_extra
-- ulauncher
-- variety
+There is a typo in the first commit message.
