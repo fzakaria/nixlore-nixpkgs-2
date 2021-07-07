@@ -1,29 +1,35 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Update pkgs/development/ocaml-modules/bls12-381/default.nix
-Date: Wed, 07 Jul 2021 07:13:10 +0000
-Message-ID: <129509.patch.a1cc453f8c09@nixpkgs.nixlore.dev>
-In-Reply-To: <129509@nixpkgs.nixlore.dev>
-References: <129509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdns-recursor: 4.5.2 -> 4.5.4
+Date: Wed, 07 Jul 2021 07:18:54 +0000
+Message-ID: <129510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129509/commits/a1cc453f8c093bc39d47b79aaa985aff59438e09
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129510
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Vincent Laporte <vbgl@users.noreply.github.com>
----
- pkgs/development/ocaml-modules/bls12-381/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/bls12-381/default.nix b/pkgs/development/ocaml-modules/bls12-381/default.nix
-index b7e72a3dbd4b..08bb426d8abc 100644
---- a/pkgs/development/ocaml-modules/bls12-381/default.nix
-+++ b/pkgs/development/ocaml-modules/bls12-381/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitLab, buildDunePackage, ff, zarith, ctypes, tezos-rust-libs, ocaml, alcotest }:
-+{ lib, fetchFromGitLab, buildDunePackage, ff, zarith, ctypes, tezos-rust-libs, alcotest }:
- 
- buildDunePackage rec {
-   pname = "bls12-381";
+Version bump, only bug fixes
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via `pdns-recursor.tests`
+- [ ] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129510
+base-commit: 91887fed8dd3e8450329280c4efc4682225d4c7c
