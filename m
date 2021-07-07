@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 0.9.6 -> 0.9.8
-Date: Wed, 07 Jul 2021 17:07:18 +0000
-Message-ID: <129213.r701252753@nixpkgs.nixlore.dev>
-In-Reply-To: <129213@nixpkgs.nixlore.dev>
-References: <129213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] at-spi2-core: 2.40.1 -> 2.40.2
+Date: Wed, 07 Jul 2021 17:09:33 +0000
+Message-ID: <129225.c875777749@nixpkgs.nixlore.dev>
+In-Reply-To: <129225@nixpkgs.nixlore.dev>
+References: <129225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129213#pullrequestreview-701252753
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129225#issuecomment-875777749
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+That will not prevent r-ryantm from opening a new PR. See https://github.com/ryantm/nixpkgs-update/issues/269.
 
-LGTM
-
-Result of nixpkgs-review pr 129213 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- just
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+It needs be in nixos-unstable so that repology can see the update.
