@@ -1,90 +1,36 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/postgresqlBackup: Only replace backup when successful
-Date: Wed, 07 Jul 2021 23:45:29 +0000
-Message-ID: <129588.patch.809cc5bf28c2@nixpkgs.nixlore.dev>
-In-Reply-To: <129588@nixpkgs.nixlore.dev>
-References: <129588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 1.17.0 -> 1.18.0
+Date: Wed, 07 Jul 2021 23:49:54 +0000
+Message-ID: <129589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129588/commits/809cc5bf28c21fbc4947614fd13ece86730a3233
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129589
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, a failed backup would always overwrite ${db}.sql.gz,
-because the bash `>` redirect truncates the file; even if the
-backup was going to fail.
-On the next run, the ${db}.prev.sql.gz backup would be
-overwritten by the bad ${db}.sql.gz.
 
-Now, if the backup fails, the ${db}.in-progress.sql.gz is in an
-unknown state, but ${db}.sql.gz will not be written.
-On the next run, ${db}.prev.sql.gz (our only good backup) will
-not be overwritten because ${db}.sql.gz does not exist.
+###### Motivation for this change
 
-(cherry picked from commit 81c8189a841728a813bcde8604b80427fcf33522)
+https://github.com/syncthing/syncthing/releases/tag/v1.18.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../services/backup/postgresql-backup.nix     |  6 ++++-
- nixos/tests/postgresql.nix                    | 22 +++++++++++++++++++
- 2 files changed, 27 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
-index 8857335a6e58..f658eb756f7b 100644
---- a/nixos/modules/services/backup/postgresql-backup.nix
-+++ b/nixos/modules/services/backup/postgresql-backup.nix
-@@ -17,6 +17,8 @@ let
-       path = [ pkgs.coreutils pkgs.gzip config.services.postgresql.package ];
- 
-       script = ''
-+        set -e -o pipefail
-+
-         umask 0077 # ensure backup is only readable by postgres user
- 
-         if [ -e ${cfg.location}/${db}.sql.gz ]; then
-@@ -24,7 +26,9 @@ let
-         fi
- 
-         ${dumpCmd} | \
--          gzip -c > ${cfg.location}/${db}.sql.gz
-+          gzip -c > ${cfg.location}/${db}.in-progress.sql.gz
-+
-+        mv ${cfg.location}/${db}.in-progress.sql.gz ${cfg.location}/${db}.sql.gz
-       '';
- 
-       serviceConfig = {
-diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
-index 091e64294ac5..0369a0707190 100644
---- a/nixos/tests/postgresql.nix
-+++ b/nixos/tests/postgresql.nix
-@@ -73,8 +73,30 @@ let
-           machine.succeed(
-               "systemctl start ${backupService}.service",
-               "zcat /var/backup/postgresql/${backupName}.sql.gz | grep '<test>ok</test>'",
-+              "ls -hal /var/backup/postgresql/ >/dev/console",
-               "stat -c '%a' /var/backup/postgresql/${backupName}.sql.gz | grep 600",
-           )
-+      with subtest("Backup service fails gracefully"):
-+          # Sabotage the backup process
-+          machine.succeed("rm /run/postgresql/.s.PGSQL.5432")
-+          machine.fail(
-+              "systemctl start ${backupService}.service",
-+          )
-+          machine.succeed(
-+              "ls -hal /var/backup/postgresql/ >/dev/console",
-+              "zcat /var/backup/postgresql/${backupName}.prev.sql.gz | grep '<test>ok</test>'",
-+              "stat /var/backup/postgresql/${backupName}.in-progress.sql.gz",
-+          )
-+          # In a previous version, the second run would overwrite prev.sql.gz,
-+          # so we test a second run as well.
-+          machine.fail(
-+              "systemctl start ${backupService}.service",
-+          )
-+          machine.succeed(
-+              "stat /var/backup/postgresql/${backupName}.in-progress.sql.gz",
-+              "zcat /var/backup/postgresql/${backupName}.prev.sql.gz | grep '<test>ok</test>'",
-+          )
-+
- 
-       with subtest("Initdb works"):
-           machine.succeed("sudo -u postgres initdb -D /tmp/testpostgres2")
+GitHub: https://github.com/NixOS/nixpkgs/pull/129589
+base-commit: bb1ff7da54b22be0b314c4dffb56212e9678e7db
