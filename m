@@ -1,23 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Buttercup Password Manager
-Date: Wed, 07 Jul 2021 18:13:46 +0000
-Message-ID: <129523.c875822383@nixpkgs.nixlore.dev>
-In-Reply-To: <129523@nixpkgs.nixlore.dev>
-References: <129523@nixpkgs.nixlore.dev>
+Subject: Re: Fcitx5 doesn't work on GNOME Wayland
+Date: Wed, 07 Jul 2021 18:15:39 +0000
+Message-ID: <129442.c875823734@nixpkgs.nixlore.dev>
+In-Reply-To: <129442@nixpkgs.nixlore.dev>
+References: <129442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129523#issuecomment-875822383
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129442#issuecomment-875823734
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try packaging it yourself
-use ripgrep to search nixpkgs for npm commands that are run in the aur pkgbuild
-https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=buttercup-desktop
-read the comments too
+I put this in my configuration:
 
-for example
-`rg -Sp -C 10 'npm run build' | less -RF`
+```nix
+{
+    # Wayland sesion doesn't read environment.variables
+    environment.sessionVariables = {
+      GTK_IM_MODULE = "fcitx";
+      QT_IM_MODULE = "fcitx";
+      XMODIFIERS = "@im=fcitx";
+    };
+}
+```
 
-to build the default.nix use `nix-build -E "with import <nixpkgs> {}; callPackage ./default.nix {}"`
+and confirmed those variables in set in GNOME session. (same way as above)
+But it's still not working. There probably exists another cause.
