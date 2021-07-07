@@ -1,35 +1,48 @@
-From: "erosennin" <erosennin@users.noreply.github.com>
+From: "Andrey Golovizin" <ag@sologoc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymetar: 1.2 -> 1.3
-Date: Wed, 07 Jul 2021 15:53:11 +0000
-Message-ID: <129553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymetar: 1.2 -> 1.3
+Date: Wed, 07 Jul 2021 15:53:12 +0000
+Message-ID: <129553.patch.87a1f71d96ea@nixpkgs.nixlore.dev>
+In-Reply-To: <129553@nixpkgs.nixlore.dev>
+References: <129553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129553/commits/87a1f71d96eaa9a960c8db46c696c6ebbc18a0b5
 X-GitHub-Login: erosennin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The original homepage URL is inaccessible, changed it to the GitHub page.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129553
-base-commit: 50434b9fbf098cd470b3ce2577607146a9177b29
+ pkgs/development/python-modules/pymetar/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymetar/default.nix b/pkgs/development/python-modules/pymetar/default.nix
+index ef5273936cf4..b4ff976c8eac 100644
+--- a/pkgs/development/python-modules/pymetar/default.nix
++++ b/pkgs/development/python-modules/pymetar/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymetar";
+-  version = "1.2";
++  version = "1.3";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f9a8caa21eff5367427da55a469ef396293ae4cc93797ab2f1a66a2924fbdc68";
++    sha256 = "sha256-zhuXOZIIzh5p0CDOsiUNTqeXDoHFcf1BPg868fc7CIg=";
+   };
+ 
+   checkPhase = ''
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "A command-line tool to show the weather report by a given station ID";
+-    homepage = "http://www.schwarzvogel.de/software/pymetar.html";
++    homepage = "https://github.com/klausman/pymetar";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ erosennin ];
+   };
