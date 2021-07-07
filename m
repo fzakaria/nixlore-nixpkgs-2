@@ -1,53 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.greenlet, enable tests, fix license
-Date: Wed, 07 Jul 2021 06:47:47 +0000
-Message-ID: <129506.patch.66c36f0eb717@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.sqlalchemy: 1.4.19 -> 1.4.20
+Date: Wed, 07 Jul 2021 06:47:48 +0000
+Message-ID: <129506.patch.e6b9c1cd624d@nixpkgs.nixlore.dev>
 In-Reply-To: <129506@nixpkgs.nixlore.dev>
 References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/66c36f0eb71746f23c9682c664d43b69f27bcaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506/commits/e6b9c1cd624dc1ef07d7d071e22c84ee14799f15
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_20
 ---
- .../python-modules/greenlet/default.nix          | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/sqlalchemy/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/greenlet/default.nix b/pkgs/development/python-modules/greenlet/default.nix
-index 8762d62e59b9..4d829f3d6473 100644
---- a/pkgs/development/python-modules/greenlet/default.nix
-+++ b/pkgs/development/python-modules/greenlet/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , six
- , isPyPy
-+, python
- }:
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index eac1f9b49355..6c576f0b85e9 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -14,11 +14,11 @@
  
+ buildPythonPackage rec {
+   pname = "SQLAlchemy";
+-  version = "1.4.19";
++  version = "1.4.20";
  
-@@ -16,11 +17,18 @@ buildPythonPackage rec {
-     sha256 = "c87df8ae3f01ffb4483c796fe1b15232ce2b219f0b18126948616224d3f658ee";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1qjwxqmsw34iw07nl1vzghj5m5inr2bs414lg9yf9drkrwys39c9";
++    sha256 = "1l5miq1nzvg51yqw3pnaq17dgibhgx2m0il2ha79gwpyd8k3mviq";
    };
  
--  propagatedBuildInputs = [ six ];
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} -m unittest discover -v greenlet.tests
-+    runHook postCheck
-+  '';
+   propagatedBuildInputs = [
+@@ -36,8 +36,6 @@ buildPythonPackage rec {
+     sed -e 's:--max-worker-restart=5::g' -i setup.cfg
+   '';
  
--  meta = {
--    homepage = "https://pypi.python.org/pypi/greenlet";
-+  meta = with lib; {
-+    homepage = "https://github.com/python-greenlet/greenlet";
-     description = "Module for lightweight in-process concurrent programming";
--    license = lib.licenses.lgpl2;
-+    license = with licenses; [
-+      psfl  # src/greenlet/slp_platformselect.h & files in src/greenlet/platform/ directory
-+      mit
-+    ];
-   };
- }
+-  dontUseSetuptoolsCheck = true;
+-
+   # disable mem-usage tests on mac, has trouble serializing pickle files
+   disabledTests = lib.optionals stdenv.isDarwin [
+     "MemUsageWBackendTest"
