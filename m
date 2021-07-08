@@ -1,27 +1,31 @@
-From: "RealityAnomaly" <RealityAnomaly@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcamera: init at 1.0.0
-Date: Thu, 08 Jul 2021 09:50:38 +0000
-Message-ID: <129387.rc666043677@nixpkgs.nixlore.dev>
-In-Reply-To: <129387.rc664958915@nixpkgs.nixlore.dev>
-References: <129387@nixpkgs.nixlore.dev> <129387.rc664958915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: add PGO support
+Date: Thu, 08 Jul 2021 10:03:03 +0000
+Message-ID: <129503.rc666052872@nixpkgs.nixlore.dev>
+In-Reply-To: <129503.patch.e8f1886e387d@nixpkgs.nixlore.dev>
+References: <129503@nixpkgs.nixlore.dev> <129503.patch.e8f1886e387d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129387#discussion_r666043677
-X-GitHub-Login: RealityAnomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129503#discussion_r666052872
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
-> @@ -0,0 +1,85 @@
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -269,6 +285,11 @@ buildStdenv.mkDerivation ({
 > [...]
-> +  '';
-> +
-> +  buildInputs = [
-> +    # core requirements
-> +    python3Packages.pyyaml
-> +    python3Packages.ply
-> +    python3Packages.jinja2
-> +
+>      configureFlagsArray+=("--with-google-location-service-api-keyfile=$TMPDIR/ga")
+>      configureFlagsArray+=("--with-google-safebrowsing-api-keyfile=$TMPDIR/ga")
+> +  '') + (lib.optionalString (ltoSupport && pgoSupport) ''
+> +    configureFlagsArray+=("--enable-lto=cross")
+> +    configureFlagsArray+=("--enable-profile-use=cross")
+> +    configureFlagsArray+=("--with-pgo-jarlog=${pgo}/en-US.log")
+> +    configureFlagsArray+=("--with-pgo-profile-path=${pgo}/merged.profdata")
+>    '') + ''
 
-Hmm, it's not listed as a dependency on libcamera itself - I'm not sure how to get it to compile with it either?
+```suggestion
+  '') + lib.optionalString (ltoSupport && pgoSupport) ''
+    configureFlagsArray+=("--enable-lto=cross" "--enable-profile-use=cross" "--with-pgo-jarlog=${pgo}/en-US.log" "--with-pgo-profile-path=${pgo}/merged.profdata")
+  '' + ''
+```
