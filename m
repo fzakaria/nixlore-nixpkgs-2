@@ -1,34 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.graphtage: allow later json5 releases
-Date: Thu, 08 Jul 2021 09:01:50 +0000
-Message-ID: <129625.patch.f64a183e4dfd@nixpkgs.nixlore.dev>
-In-Reply-To: <129625@nixpkgs.nixlore.dev>
-References: <129625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micromamba: init at 0.14.1
+Date: Thu, 08 Jul 2021 09:05:45 +0000
+Message-ID: <129583.rc666010258@nixpkgs.nixlore.dev>
+In-Reply-To: <129583.patch.7eaf29cb05c2@nixpkgs.nixlore.dev>
+References: <129583@nixpkgs.nixlore.dev> <129583.patch.7eaf29cb05c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129625/commits/f64a183e4dfdfff517ed84668501f60d02744f01
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129583#discussion_r666010258
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/graphtage/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/tools/package-management/micromamba/default.nix b/pkgs/tools/package-management/micromamba/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  lib, stdenv, fetchFromGitHub, cmake,
+> +  cli11, nlohmann_json, curl, libarchive, libyamlcpp, libsolv, reproc
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "micromamba";
+> +
+> +  version = "0.14.1";
 
-diff --git a/pkgs/development/python-modules/graphtage/default.nix b/pkgs/development/python-modules/graphtage/default.nix
-index c222ea521bb8..500d157427d1 100644
---- a/pkgs/development/python-modules/graphtage/default.nix
-+++ b/pkgs/development/python-modules/graphtage/default.nix
-@@ -37,6 +37,11 @@ buildPythonPackage rec {
- 
-   checkInputs = [ pytestCheckHook ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "json5==0.9.5" "json5>=0.9.5"
-+  '';
-+
-   pythonImportsCheck = [ "graphtage" ];
- 
-   meta = with lib; {
+```suggestion
+  pname = "micromamba";
+  version = "0.14.1";
+```
