@@ -1,38 +1,104 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wshowkeys: Mark as broken
-Date: Thu, 08 Jul 2021 16:44:51 +0000
-Message-ID: <129670.patch.3938c5ed20fe@nixpkgs.nixlore.dev>
-In-Reply-To: <129670@nixpkgs.nixlore.dev>
-References: <129670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] vagrant: 2.2.16 -> 2.2.17
+Date: Thu, 08 Jul 2021 16:54:53 +0000
+Message-ID: <129626.c876595135@nixpkgs.nixlore.dev>
+In-Reply-To: <129626@nixpkgs.nixlore.dev>
+References: <129626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129670/commits/3938c5ed20fe1f02124ba30cd4197fe18c6420dd
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129626#issuecomment-876595135
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't run anymore:
-$ wshowkeys
-zwlr_layer_surface_v1@11: error 1: width 0 requested without setting left and right anchors
-wl_display_dispatch: Protocol error
+Result of `nixpkgs-review pr 129626` at 62876883 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We'll remove this package after a while. Fix #129362.
+  1 package built successfully:
 
-Reported-by: Nicolas Berbiche <nicolas@normie.dev>
----
- pkgs/tools/wayland/wshowkeys/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+- vagrant
 
-diff --git a/pkgs/tools/wayland/wshowkeys/default.nix b/pkgs/tools/wayland/wshowkeys/default.nix
-index 5f0025d6072b..d46678dbc9f0 100644
---- a/pkgs/tools/wayland/wshowkeys/default.nix
-+++ b/pkgs/tools/wayland/wshowkeys/default.nix
-@@ -35,5 +35,7 @@ in stdenv.mkDerivation rec {
-     # TODO: gpl3Only or gpl3Plus (ask upstream)?
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ primeos berbiche ];
-+    broken = true; # Unmaintained and fails to run (Wayland protocol error)
-+    # TODO (@primeos): Remove this package after the NixOS 21.11 branch-off
-   };
- }
+  4 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/vagrant/default.nix:55:5:
+```
+   |
+55 |     ./use-system-bundler-version.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/vagrant/default.nix:56:5:
+```
+   |
+56 |     ./0004-Support-system-installed-plugins.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/vagrant/default.nix:54:5:
+```
+   |
+54 |     ./unofficial-installation-nowarn.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/vagrant/default.nix:57:5:
+```
+   |
+57 |     ./0001-Revert-Merge-pull-request-12225-from-chrisroberts-re.patch
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 129626` at 62876883 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- vagrant
+
+  4 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/vagrant/default.nix:55:5:
+```
+   |
+55 |     ./use-system-bundler-version.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/vagrant/default.nix:57:5:
+```
+   |
+57 |     ./0001-Revert-Merge-pull-request-12225-from-chrisroberts-re.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/vagrant/default.nix:54:5:
+```
+   |
+54 |     ./unofficial-installation-nowarn.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/vagrant/default.nix:56:5:
+```
+   |
+56 |     ./0004-Support-system-installed-plugins.patch
+   |     ^
+```
