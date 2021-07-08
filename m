@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyftdi: 0.53.1 -> 0.53.2
-Date: Thu, 08 Jul 2021 10:54:52 +0000
-Message-ID: <129624.c876339841@nixpkgs.nixlore.dev>
-In-Reply-To: <129624@nixpkgs.nixlore.dev>
-References: <129624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micromamba: init at 0.14.1
+Date: Thu, 08 Jul 2021 10:58:08 +0000
+Message-ID: <129583.c876341617@nixpkgs.nixlore.dev>
+In-Reply-To: <129583@nixpkgs.nixlore.dev>
+References: <129583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129624#issuecomment-876339841
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129583#issuecomment-876341617
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129624` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- expliot
-- home-assistant
-- python38Packages.adext
-- python38Packages.alarmdecoder
-- python38Packages.pyftdi
-- python38Packages.pyi2cflash
-- python38Packages.pyspiflash
-- python39Packages.adext
-- python39Packages.alarmdecoder
-- python39Packages.pyftdi
-- python39Packages.pyi2cflash
-- python39Packages.pyspiflash
+@SuperSandro2000 Thanks, applied all in https://github.com/NixOS/nixpkgs/pull/129583/commits/7eaf29cb05c284cf7c0a30c70a4381e81420d144
