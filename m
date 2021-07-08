@@ -1,19 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.apache-airflow: 1.10.5 -> 2.1.1
-Date: Thu, 08 Jul 2021 22:56:32 +0000
-Message-ID: <128632.r702560331@nixpkgs.nixlore.dev>
-In-Reply-To: <128632@nixpkgs.nixlore.dev>
-References: <128632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchNodeModules: init
+Date: Thu, 08 Jul 2021 23:18:09 +0000
+Message-ID: <128749.rc666574117@nixpkgs.nixlore.dev>
+In-Reply-To: <128749.rc661860579@nixpkgs.nixlore.dev>
+References: <128749@nixpkgs.nixlore.dev> <128749.rc661860579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632#pullrequestreview-702560331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r666574117
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/fetchnodemodules/default.nix b/pkgs/build-support/fetchnodemodules/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +        # Produce a deterministic tarball
+> +        tar -czf $out --owner=0 --group=0 --numeric-owner --format=gnu \
+> +            --mtime="@$SOURCE_DATE_EPOCH" --sort=name \
+> +            node_modules
+> +    else
+> +        # Copy all modules into a directory
+> +        mkdir $out
+> +        cp -r node_modules $out
 
-You also did some mistakes when squashing. Please separate the inits of the new packages again.
-
-other than that it should be good to go now.
+I don't really have the time right now to fiddle with this.
