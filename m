@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.phonenumbers: 8.12.25 -> 8.12.26
-Date: Thu, 08 Jul 2021 07:34:16 +0000
-Message-ID: <129545.merged.1625729656@nixpkgs.nixlore.dev>
-In-Reply-To: <129545@nixpkgs.nixlore.dev>
-References: <129545@nixpkgs.nixlore.dev>
+Subject: Re: Fcitx5 doesn't work on GNOME Wayland
+Date: Thu, 08 Jul 2021 07:46:10 +0000
+Message-ID: <129442.c876212507@nixpkgs.nixlore.dev>
+In-Reply-To: <129442@nixpkgs.nixlore.dev>
+References: <129442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129545
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129442#issuecomment-876212507
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44188d64727f056e1596b89019cda5b92eb0b368.
+Setting those variables to `environment.sessionVariables` does indeed seem to work. The Fcitx5 module in NixOS already sets the `*_IM_MODULE` variables... but it does that using `environment.variables`, which should probably be changed. Does `environment.sessionVariables` work in X11 environments? Not sure what the right place for setting `NIX_PROFILES` would be but I'm pretty sure it's not in the Fcitx5 module.
