@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fltk14: fix build on apple silicon
-Date: Thu, 08 Jul 2021 23:11:44 +0000
-Message-ID: <129690.merged.1625785904@nixpkgs.nixlore.dev>
-In-Reply-To: <129690@nixpkgs.nixlore.dev>
-References: <129690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Kernels 2021-07-08
+Date: Thu, 08 Jul 2021 23:15:00 +0000
+Message-ID: <129699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129690
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129699
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a55886fbbfadb63786c738d824fded1f758fca6c.
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129699
+base-commit: 664ebda061df7791a14aac226ccda5526d218632
