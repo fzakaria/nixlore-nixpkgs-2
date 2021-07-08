@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magma: use cmake rules
-Date: Sat, 26 Jun 2021 00:12:10 +0000
-Message-ID: <97703.c868892131@nixpkgs.nixlore.dev>
-In-Reply-To: <97703@nixpkgs.nixlore.dev>
-References: <97703@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_adwaita-qt:_dark_theme_for_Qt_applications_doesn=E2=80=99t_?= =?utf-8?q?work_on_NixOS_20.09?=
+Date: Thu, 08 Jul 2021 00:22:42 +0000
+Message-ID: <98009.c876020923@nixpkgs.nixlore.dev>
+In-Reply-To: <98009@nixpkgs.nixlore.dev>
+References: <98009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97703#issuecomment-868892131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98009#issuecomment-876020923
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
