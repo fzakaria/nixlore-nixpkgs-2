@@ -1,36 +1,104 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Felix C. Stegerman" <flx@obfusk.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/39] vivaldi: 4.0.2312.24-1 -> 4.0.2312.38-1
-Date: Thu, 08 Jul 2021 17:13:12 +0000
-Message-ID: <129672.patch.ebdfaee1b05b@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/39] jiten: 1.0.0 -> 1.1.0
+Date: Thu, 08 Jul 2021 17:13:13 +0000
+Message-ID: <129672.patch.1a198a2e99b9@nixpkgs.nixlore.dev>
 In-Reply-To: <129672@nixpkgs.nixlore.dev>
 References: <129672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/ebdfaee1b05be33c72ac1df813d25cd56a0aec10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/1a198a2e99b9a27a39271d77b865be65d9a2b5dc
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/jiten/default.nix | 36 ++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index dba21d2f21ca..ad58a048c3e9 100644
---- a/pkgs/applications/networking/browsers/vivaldi/default.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -18,11 +18,11 @@ let
-   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
- in stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "4.0.2312.24-1";
-+  version = "4.0.2312.38-1";
+diff --git a/pkgs/applications/misc/jiten/default.nix b/pkgs/applications/misc/jiten/default.nix
+index 5447a2b30506..efd28fabae3a 100644
+--- a/pkgs/applications/misc/jiten/default.nix
++++ b/pkgs/applications/misc/jiten/default.nix
+@@ -1,26 +1,35 @@
+ { lib
+ , fetchFromGitHub
+-, python3Packages
++, python3
++, bash
+ , makeWrapper
++, kanjidraw
+ , pcre
+ , sqlite
+ , nodejs
+ }:
  
-   src = fetchurl {
-     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}_amd64.deb";
--    sha256 = "0cyvnabjhcn1bm5py4nhfb1yhpz5nm9qm39vb4y1fwhjd0jv38hi";
-+    sha256 = "1sdg22snphjsrmxi3fvy41dnjsxpajbhni9bpidk8msa9xgxvzpx";
+-python3Packages.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "jiten";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "obfusk";
+     repo = "jiten";
+     rev = "v${version}";
+-    sha256 = "1lg1n7f4383jdlkbma0q65yl6l159wgh886admcq7l7ap26zpqd2";
++    sha256 = "13bdx136sirbhxdhvpq5kf0r6q1xvm5zyzp454z51gy0v6rn0qrp";
++  };
++
++  nonFreeData = fetchFromGitHub {
++    owner = "obfusk";
++    repo = "jiten-nonfree-data";
++    rev = "v${version}";
++    sha256 = "16sz8i0sw7ggy6kijcx4qyl2zr6xj789x4iav0yyllx12dfgp5b1";
    };
  
-   unpackPhase = ''
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ pcre sqlite ];
+-  propagatedBuildInputs = with python3Packages; [ click flask ];
++  propagatedBuildInputs = with python3.pkgs; [ click flask kanjidraw ];
+   checkInputs = [ nodejs ];
+ 
+   preBuild = ''
+@@ -29,11 +38,16 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   postPatch = ''
+-    substituteInPlace Makefile                  --replace /bin/bash "$(command -v bash)"
+-    substituteInPlace jiten/res/jmdict/Makefile --replace /bin/bash "$(command -v bash)"
++    rmdir nonfree-data
++    ln -s ${nonFreeData} nonfree-data
++    substituteInPlace Makefile --replace /bin/bash ${bash}/bin/bash
++    substituteInPlace jiten/res/jmdict/Makefile \
++      --replace /bin/bash ${bash}/bin/bash
+   '';
+ 
+-  checkPhase = "make test";
++  checkPhase = ''
++    make test
++  '';
+ 
+   postInstall = ''
+     # requires pywebview
+@@ -59,7 +73,8 @@ python3Packages.buildPythonApplication rec {
+       • readings (romaji optional), meanings (english), jmdict entries, radicals & more
+       • search using SKIP codes
+       • search by radical
+-      • browse by frequency/level/jlpt
++      • handwritten kanji recognition
++      • browse by frequency/level/jlpt/SKIP
+ 
+       Example sentences (from Tatoeba)
+       • with english, dutch, german, french and/or spanish translation
+@@ -83,9 +98,8 @@ python3Packages.buildPythonApplication rec {
+     license = with licenses; [
+       agpl3Plus               # code
+       cc-by-sa-30             # jmdict/kanjidic
+-      unfreeRedistributable   # pitch data from wadoku is non-commercial :(
++      unfreeRedistributable   # pitch data & audio are non-commercial
+     ];
+     maintainers = [ maintainers.obfusk ];
+-    platforms = platforms.unix;
+   };
+ }
