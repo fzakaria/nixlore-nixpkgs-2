@@ -1,31 +1,42 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud: init at 22.0.0; 21.0.2 -> 21.0.3; 20.0.7 -> 20.0.11
-Date: Thu, 08 Jul 2021 12:14:46 +0000
-Message-ID: <129620.c876388949@nixpkgs.nixlore.dev>
-In-Reply-To: <129620@nixpkgs.nixlore.dev>
-References: <129620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foot: fix cross compilation
+Date: Thu, 08 Jul 2021 12:15:58 +0000
+Message-ID: <129642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129620#issuecomment-876388949
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129642
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129620` at 765c1b31 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* needs PKG_CONFIG_FOR_BUILD
 
-  2 packages built successfully:
+* in the non-native case we need wayland-scanner (build) and
+  wayland-protocols (host) separately
 
-- nextcloud21
-- nixos-install-tools
+* ar needs targetPrefix as well
 
---------
+Only tested compilation of `pkgsCross.aarch64-multiplatform.foot`, not execution.
 
-Result of `nixpkgs-review pr 129620` at e05f4101 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built successfully:
+###### Things done
 
-- nextcloud20
-- nextcloud21
-- nextcloud22
-- nixos-install-tools
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129642
+base-commit: c9e5c08eae4c0783c3ee04bf6eae20a9e9120315
