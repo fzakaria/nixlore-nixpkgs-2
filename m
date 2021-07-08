@@ -1,39 +1,42 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/39] postgresqlPackages.pg_auto_failover: 1.5.2 -> 1.6.1
-Date: Thu, 08 Jul 2021 17:12:54 +0000
-Message-ID: <129672.patch.71666a2c9257@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/39] infracost: 0.9.2 -> 0.9.3
+Date: Thu, 08 Jul 2021 17:12:55 +0000
+Message-ID: <129672.patch.375a23f22f04@nixpkgs.nixlore.dev>
 In-Reply-To: <129672@nixpkgs.nixlore.dev>
 References: <129672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/71666a2c925755a8acb697ddc536738329182e59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/375a23f22f048a98cab01cc698daf5ecd8936942
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/citusdata/pg_auto_failover/releases/tag/v1.6.1
 ---
- pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/infracost/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-index b5438d84ba83..c51cd9117a46 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/misc/infracost/default.nix b/pkgs/tools/misc/infracost/default.nix
+index abe1872c67fd..764e9ff5d777 100644
+--- a/pkgs/tools/misc/infracost/default.nix
++++ b/pkgs/tools/misc/infracost/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "pg_auto_failover";
--  version = "1.5.2";
-+  version = "1.6.1";
+ buildGoModule rec {
+   pname = "infracost";
+-  version = "0.9.2";
++  version = "0.9.3";
  
    src = fetchFromGitHub {
-     owner = "citusdata";
-     repo = pname;
+     owner = "infracost";
      rev = "v${version}";
--    sha256 = "1svzln0dc1vidb9qmg4m881pvmqqjq8d43ghb8yjl7shirawqkqx";
-+    sha256 = "0bg1qxjszqnv0c5k5vf60sh8lcfagp9d66sprkf0d83yjh5qpwlm";
+     repo = "infracost";
+-    sha256 = "sha256-TM+7Am5hoiRk/StAwCh5yAN1GKv3oPun38pvhArBoJg=";
++    sha256 = "sha256-3AH/VUKIno/jObep5GNfIpyOW5TcfZ5UZyornJWTGOw=";
    };
  
-   buildInputs = [ postgresql openssl zlib readline libkrb5 ];
+-  vendorSha256 = "sha256-6sMtM7MTFTDXwH8AKr5Dxq8rPqE92xzcWqBTixcPi+8=";
++  vendorSha256 = "sha256-zMEtVPyzwW4SrbpydDFDqgHEC0/khkrSxlEnQ5I0he8=";
+ 
+   checkInputs = [ terraform ];
+   checkPhase = "make test";
