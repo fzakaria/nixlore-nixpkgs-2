@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/borgbackup: Borgbackup retry
-Date: Sun, 04 Jul 2021 15:49:17 +0000
-Message-ID: <99196.c873614998@nixpkgs.nixlore.dev>
-In-Reply-To: <99196@nixpkgs.nixlore.dev>
-References: <99196@nixpkgs.nixlore.dev>
+Subject: Re: Specifying a custom emacs executable for the exwm.nix service
+Date: Thu, 08 Jul 2021 00:23:06 +0000
+Message-ID: <99424.c876021097@nixpkgs.nixlore.dev>
+In-Reply-To: <99424@nixpkgs.nixlore.dev>
+References: <99424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99196#issuecomment-873614998
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99424#issuecomment-876021097
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> use `preHook` to check how old the last backup is
-
-Is that even possible in an append-only scenario?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
