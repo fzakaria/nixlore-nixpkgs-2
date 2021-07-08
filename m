@@ -1,27 +1,21 @@
 From: "dlesl" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elvis-erlang: init at 1.0.1
-Date: Thu, 08 Jul 2021 20:05:26 +0000
-Message-ID: <129347.rc666484015@nixpkgs.nixlore.dev>
-In-Reply-To: <129347.rc664163340@nixpkgs.nixlore.dev>
-References: <129347@nixpkgs.nixlore.dev> <129347.rc664163340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Rebar3 release: add pname
+Date: Thu, 08 Jul 2021 20:09:12 +0000
+Message-ID: <129498.rc666486000@nixpkgs.nixlore.dev>
+In-Reply-To: <129498.rc665646456@nixpkgs.nixlore.dev>
+References: <129498@nixpkgs.nixlore.dev> <129498.rc665646456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129347#discussion_r666484015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129498#discussion_r666486000
 X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/elvis-erlang/default.nix b/pkgs/development/beam-modules/elvis-erlang/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +        git
-> +        nix-prefetch-git
-> +        nix
-> +        gnutar
-> +        gzip
-> +        (rebar3WithPlugins { globalPlugins = [ rebar3-nix ]; })
-> +      ]
-> +    }
+> diff --git a/pkgs/development/beam-modules/rebar3-release.nix b/pkgs/development/beam-modules/rebar3-release.nix
+> @@ -6,6 +6,7 @@
+>  }:
+>  
+>  { name
 
-Thanks for clarifying. Have updated the PR!
+Yea I think it's fine, it should be a simple fix for anyone affected
