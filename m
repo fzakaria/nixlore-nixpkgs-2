@@ -1,49 +1,35 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] chia: 1.1.7 -> 1.2.0
-Date: Thu, 08 Jul 2021 11:55:36 +0000
-Message-ID: <129639.patch.a6f192f24b4f@nixpkgs.nixlore.dev>
-In-Reply-To: <129639@nixpkgs.nixlore.dev>
-References: <129639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pg_auto_failover: 1.5.2 -> 1.6.1
+Date: Thu, 08 Jul 2021 11:56:42 +0000
+Message-ID: <129640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129639/commits/a6f192f24b4f97416ea7ee56ac540ddeb49e2adc
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129640
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/chia/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
-index 9bcc2ee3b467..4b0b8e75748d 100644
---- a/pkgs/applications/blockchains/chia/default.nix
-+++ b/pkgs/applications/blockchains/chia/default.nix
-@@ -6,13 +6,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "chia";
--  version = "1.1.7";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Chia-Network";
-     repo = "chia-blockchain";
-     rev = version;
--    sha256 = "05hcckkv3vhz172w9kp5lh4srakizx1l383dijs50vgx2bj30m8v";
-+    sha256 = "sha256-P5oWOQgyj+/Ia21R4PB6ID/iUPKBnW9/X5EF6RZjzS8=";
-   };
- 
-   patches = [
-@@ -70,8 +70,8 @@ python3Packages.buildPythonApplication rec {
-       --replace "aiohttp==3.7.4" "aiohttp>=3.7.4" \
-       --replace "sortedcontainers==2.3.0" "sortedcontainers>=2.3.0" \
-       --replace "click==7.1.2" "click>=7.1.2" \
--      --replace "clvm_rs==0.1.7" "clvm_rs>=0.1.7" \
--      --replace "clvm==0.9.6" "clvm>=0.9.6" \
-+      --replace "clvm_rs==0.1.8" "clvm_rs>=0.1.8" \
-+      --replace "clvm==0.9.7" "clvm>=0.9.7" \
-   '';
- 
-   preCheck = ''
+###### Motivation for this change
+https://github.com/citusdata/pg_auto_failover/releases/tag/v1.6.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129640
+base-commit: 4d586a8cec77fd2f990a84ea1de6ee304c9d4c1d
