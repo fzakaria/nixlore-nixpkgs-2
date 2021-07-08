@@ -1,36 +1,29 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 4.0.2312.24-1 -> 4.0.2312.38-1
-Date: Thu, 08 Jul 2021 13:17:21 +0000
-Message-ID: <129647.patch.ebdfaee1b05b@nixpkgs.nixlore.dev>
-In-Reply-To: <129647@nixpkgs.nixlore.dev>
-References: <129647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] home-assistant: 2021.6.6 -> 2021.7.0
+Date: Thu, 08 Jul 2021 13:20:25 +0000
+Message-ID: <129644.rc666186134@nixpkgs.nixlore.dev>
+In-Reply-To: <129644.rc666183409@nixpkgs.nixlore.dev>
+References: <129644@nixpkgs.nixlore.dev> <129644.rc666183409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129647/commits/ebdfaee1b05be33c72ac1df813d25cd56a0aec10
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129644#discussion_r666186134
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+> @@ -50,19 +50,25 @@ let
+> [...]
+>                  sha256 = "0jpgd0rk91si93857mjrizan5gc42kj1q4fi4160qgk68la88fl9";
+>                };
+> -              buildInputs = [ self.nose ];
+> -              checkPhase = "nosetests";
+> +              pythonImportsCheck = [
+> +                "zeroconf"
+> +              ];
+> +              buildInputs = with self; [
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index dba21d2f21ca..ad58a048c3e9 100644
---- a/pkgs/applications/networking/browsers/vivaldi/default.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -18,11 +18,11 @@ let
-   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
- in stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "4.0.2312.24-1";
-+  version = "4.0.2312.38-1";
- 
-   src = fetchurl {
-     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}_amd64.deb";
--    sha256 = "0cyvnabjhcn1bm5py4nhfb1yhpz5nm9qm39vb4y1fwhjd0jv38hi";
-+    sha256 = "1sdg22snphjsrmxi3fvy41dnjsxpajbhni9bpidk8msa9xgxvzpx";
-   };
- 
-   unpackPhase = ''
+Yeah, for some reason it fails when I move it over to checkInputs, quite odd.
+
+Ultimately this does not fix octoprint, just prevents eval issues.
