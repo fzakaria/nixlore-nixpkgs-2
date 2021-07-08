@@ -1,35 +1,104 @@
-From: "obfusk" <obfusk@users.noreply.github.com>
+From: "Felix C. Stegerman" <flx@obfusk.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jiten: 1.0.0 -> 1.1.0
-Date: Thu, 08 Jul 2021 13:29:52 +0000
-Message-ID: <129648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jiten: 1.0.0 -> 1.1.0
+Date: Thu, 08 Jul 2021 13:29:53 +0000
+Message-ID: <129648.patch.1a198a2e99b9@nixpkgs.nixlore.dev>
+In-Reply-To: <129648@nixpkgs.nixlore.dev>
+References: <129648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129648/commits/1a198a2e99b9a27a39271d77b865be65d9a2b5dc
 X-GitHub-Login: obfusk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* New version :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129648
-base-commit: c9e5c08eae4c0783c3ee04bf6eae20a9e9120315
+ pkgs/applications/misc/jiten/default.nix | 36 ++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/misc/jiten/default.nix b/pkgs/applications/misc/jiten/default.nix
+index 5447a2b30506..efd28fabae3a 100644
+--- a/pkgs/applications/misc/jiten/default.nix
++++ b/pkgs/applications/misc/jiten/default.nix
+@@ -1,26 +1,35 @@
+ { lib
+ , fetchFromGitHub
+-, python3Packages
++, python3
++, bash
+ , makeWrapper
++, kanjidraw
+ , pcre
+ , sqlite
+ , nodejs
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "jiten";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "obfusk";
+     repo = "jiten";
+     rev = "v${version}";
+-    sha256 = "1lg1n7f4383jdlkbma0q65yl6l159wgh886admcq7l7ap26zpqd2";
++    sha256 = "13bdx136sirbhxdhvpq5kf0r6q1xvm5zyzp454z51gy0v6rn0qrp";
++  };
++
++  nonFreeData = fetchFromGitHub {
++    owner = "obfusk";
++    repo = "jiten-nonfree-data";
++    rev = "v${version}";
++    sha256 = "16sz8i0sw7ggy6kijcx4qyl2zr6xj789x4iav0yyllx12dfgp5b1";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ pcre sqlite ];
+-  propagatedBuildInputs = with python3Packages; [ click flask ];
++  propagatedBuildInputs = with python3.pkgs; [ click flask kanjidraw ];
+   checkInputs = [ nodejs ];
+ 
+   preBuild = ''
+@@ -29,11 +38,16 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   postPatch = ''
+-    substituteInPlace Makefile                  --replace /bin/bash "$(command -v bash)"
+-    substituteInPlace jiten/res/jmdict/Makefile --replace /bin/bash "$(command -v bash)"
++    rmdir nonfree-data
++    ln -s ${nonFreeData} nonfree-data
++    substituteInPlace Makefile --replace /bin/bash ${bash}/bin/bash
++    substituteInPlace jiten/res/jmdict/Makefile \
++      --replace /bin/bash ${bash}/bin/bash
+   '';
+ 
+-  checkPhase = "make test";
++  checkPhase = ''
++    make test
++  '';
+ 
+   postInstall = ''
+     # requires pywebview
+@@ -59,7 +73,8 @@ python3Packages.buildPythonApplication rec {
+       • readings (romaji optional), meanings (english), jmdict entries, radicals & more
+       • search using SKIP codes
+       • search by radical
+-      • browse by frequency/level/jlpt
++      • handwritten kanji recognition
++      • browse by frequency/level/jlpt/SKIP
+ 
+       Example sentences (from Tatoeba)
+       • with english, dutch, german, french and/or spanish translation
+@@ -83,9 +98,8 @@ python3Packages.buildPythonApplication rec {
+     license = with licenses; [
+       agpl3Plus               # code
+       cc-by-sa-30             # jmdict/kanjidic
+-      unfreeRedistributable   # pitch data from wadoku is non-commercial :(
++      unfreeRedistributable   # pitch data & audio are non-commercial
+     ];
+     maintainers = [ maintainers.obfusk ];
+-    platforms = platforms.unix;
+   };
+ }
