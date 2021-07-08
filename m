@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grip: 4.2.1 -> 4.2.2
-Date: Thu, 08 Jul 2021 18:30:57 +0000
-Message-ID: <129677.patch.8b6c760a7a93@nixpkgs.nixlore.dev>
-In-Reply-To: <129677@nixpkgs.nixlore.dev>
-References: <129677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bic: init at 1.0.0
+Date: Thu, 08 Jul 2021 18:52:52 +0000
+Message-ID: <129678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129677/commits/8b6c760a7a9395bce29e1a6a6cfb8c4e14be4be7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129678
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/grip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/grip/default.nix b/pkgs/applications/misc/grip/default.nix
-index a30778762b27..c182db8fdd3a 100644
---- a/pkgs/applications/misc/grip/default.nix
-+++ b/pkgs/applications/misc/grip/default.nix
-@@ -15,11 +15,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "grip-4.2.1";
-+  name = "grip-4.2.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/grip/${name}.tar.gz";
--    sha256 = "sha256-3bFJURPbq9rzLsJCppRjSARhcOJxC4eSfw5VxvZgQ3Q=";
-+    sha256 = "sha256-nXtGgJeNYM8lyllNi9UdmsnVcHOCXfryWmKGZ9QFTHE=";
-   };
- 
-   nativeBuildInputs = [ pkg-config libtool ];
+Add a nix expression for the `bic` c interpreter and API explorer.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129678
+base-commit: 69014d1d7cf3808987e17b9653c095bbd8ca788a
