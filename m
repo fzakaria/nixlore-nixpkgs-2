@@ -1,25 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdkafka: Add zstd support
-Date: Thu, 08 Jul 2021 11:45:11 +0000
-Message-ID: <129520.rc666117655@nixpkgs.nixlore.dev>
-In-Reply-To: <129520.patch.0e2591aa0f9e@nixpkgs.nixlore.dev>
-References: <129520@nixpkgs.nixlore.dev> <129520.patch.0e2591aa0f9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcamera: init at 1.0.0
+Date: Thu, 08 Jul 2021 11:57:02 +0000
+Message-ID: <129387.rc666124967@nixpkgs.nixlore.dev>
+In-Reply-To: <129387.rc664958915@nixpkgs.nixlore.dev>
+References: <129387@nixpkgs.nixlore.dev> <129387.rc664958915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129520#discussion_r666117655
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129387#discussion_r666124967
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
-> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ pkg-config python3 ];
->  
-> -  buildInputs = [ zlib openssl ];
-> +  buildInputs = [ zlib zstd openssl ];
->  
->    NIX_CFLAGS_COMPILE = "-Wno-error=strict-overflow";
+> diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  '';
+> +
+> +  buildInputs = [
+> +    # core requirements
+> +    python3Packages.pyyaml
+> +    python3Packages.ply
+> +    python3Packages.jinja2
+> +
 
-Can we make patchShebangs point to the files that need to be patched.
+It is listed in readme:
+
+> for device hotplug enumeration: [optional]
+> 	libudev-dev
+
+(udev is part of systemd)
