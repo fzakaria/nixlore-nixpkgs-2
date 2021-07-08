@@ -1,27 +1,17 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefox: add PGO support
-Date: Thu, 08 Jul 2021 15:33:17 +0000
-Message-ID: <129503.rc666304231@nixpkgs.nixlore.dev>
-In-Reply-To: <129503.rc666052872@nixpkgs.nixlore.dev>
-References: <129503@nixpkgs.nixlore.dev> <129503.rc666052872@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jul 2021 15:34:14 +0000
+Message-ID: <129503.c876539159@nixpkgs.nixlore.dev>
+In-Reply-To: <129503@nixpkgs.nixlore.dev>
+References: <129503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129503#discussion_r666304231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129503#issuecomment-876539159
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -269,6 +285,11 @@ buildStdenv.mkDerivation ({
-> [...]
->      configureFlagsArray+=("--with-google-location-service-api-keyfile=$TMPDIR/ga")
->      configureFlagsArray+=("--with-google-safebrowsing-api-keyfile=$TMPDIR/ga")
-> +  '') + (lib.optionalString (ltoSupport && pgoSupport) ''
-> +    configureFlagsArray+=("--enable-lto=cross")
-> +    configureFlagsArray+=("--enable-profile-use=cross")
-> +    configureFlagsArray+=("--with-pgo-jarlog=${pgo}/en-US.log")
-> +    configureFlagsArray+=("--with-pgo-profile-path=${pgo}/merged.profdata")
->    '') + ''
+I tried it and it doesn't seem to make a difference at all. Speedometer is still around 90 while it's 118 in firefox-bin.
 
-An even better solution is to just add those flags to configureFlags: https://github.com/Atemu/nixpkgs/commit/0d94218207d76299d5f44d41bdcd09007d86ac77.
+Something isn't right here.
