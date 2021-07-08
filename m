@@ -1,37 +1,76 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/39] pythonPackages.chiavdf: 1.0.1 -> 1.0.2
-Date: Thu, 08 Jul 2021 17:12:59 +0000
-Message-ID: <129672.patch.d55d07f8e4a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/39] python3Packages.pyfronius: init at 0.5.2
+Date: Thu, 08 Jul 2021 17:13:00 +0000
+Message-ID: <129672.patch.524321e03776@nixpkgs.nixlore.dev>
 In-Reply-To: <129672@nixpkgs.nixlore.dev>
 References: <129672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/d55d07f8e4a1e728a544c66aaa29acd42af2406f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/524321e0377635f9dd4dce7e3a467d1fd895d95f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chiavdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyfronius/default.nix      | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyfronius/default.nix
 
-diff --git a/pkgs/development/python-modules/chiavdf/default.nix b/pkgs/development/python-modules/chiavdf/default.nix
-index deb7d21adc76..1b32a1d5f7cc 100644
---- a/pkgs/development/python-modules/chiavdf/default.nix
-+++ b/pkgs/development/python-modules/chiavdf/default.nix
-@@ -14,12 +14,12 @@
+diff --git a/pkgs/development/python-modules/pyfronius/default.nix b/pkgs/development/python-modules/pyfronius/default.nix
+new file mode 100644
+index 000000000000..be226d744b8b
+--- /dev/null
++++ b/pkgs/development/python-modules/pyfronius/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pyfronius";
++  version = "0.5.2";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "nielstron";
++    repo = pname;
++    rev = version;
++    sha256 = "013nlxbpicm4d07q8cjkbwh6xbji8am5la9vv5iqjyk0h4c2hgr7";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pyfronius" ];
++
++  meta = with lib; {
++    description = "Python module to communicate with Fronius Symo";
++    homepage = "https://github.com/nielstron/pyfronius";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f77b3f265a5f..c8d101cc282d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5952,6 +5952,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "chiavdf";
--  version = "1.0.1";
-+  version = "1.0.2";
-   disabled = pythonOlder "3.7";
+   pyfritzhome = callPackage ../development/python-modules/pyfritzhome { };
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-z0od/VrH580+9641lKNI7jbVMlJZKCWnoT+GljnFxmU=";
-+    hash = "sha256-YSG4Aj9gd72NOgDSYU0kPn/nZz9Pza9FE9WoG/H4PWw=";
-   };
++  pyfronius = callPackage ../development/python-modules/pyfronius { };
++
+   pyftdi = callPackage ../development/python-modules/pyftdi { };
  
-   patches = [
+   pyftgl = callPackage ../development/python-modules/pyftgl { };
