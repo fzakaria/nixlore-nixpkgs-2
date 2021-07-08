@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] GHA: add basic eval checks
-Date: Thu, 08 Jul 2021 09:20:44 +0000
-Message-ID: <129427.rc666021255@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jul 2021 09:25:28 +0000
+Message-ID: <129427.rc666024794@nixpkgs.nixlore.dev>
 In-Reply-To: <129427.rc665900619@nixpkgs.nixlore.dev>
 References: <129427@nixpkgs.nixlore.dev> <129427.rc665900619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129427#discussion_r666021255
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129427#discussion_r666024794
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # explicit list of supportedSystems is needed until aarch64-darwin becomes part of the trunk jobset
 > +    - run: nix-build pkgs/top-level/release.nix -A tarball.nixpkgs-basic-release-checks --arg supportedSystems '[ "aarch64-darwin" "aarch64-linux" "x86_64-linux" "x86_64-darwin"  ]'
 
-We also need to make sure people to not try to run this command on an older nixpkgs checkout or they are greeted with this error message: ``error: attribute 'nixpkgs-basic-release-checks' in selection path 'tarball.nixpkgs-basic-release-checks' not found``
+Could that happen?  This `.yml` is in-repo, so I don't expect it would naturally act on older commits.
