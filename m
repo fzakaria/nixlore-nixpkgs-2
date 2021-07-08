@@ -1,27 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos: Booting form LVM/LUKS fails with "failed to alloc_cipher" and "crypt: unknown target type" after upgrade
-Date: Thu, 08 Jul 2021 08:32:52 +0000
-Message-ID: <124902.c876244988@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jul 2021 09:31:08 +0000
+Message-ID: <124902.c876286759@nixpkgs.nixlore.dev>
 In-Reply-To: <124902@nixpkgs.nixlore.dev>
 References: <124902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124902#issuecomment-876244988
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124902#issuecomment-876286759
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am pretty sure I am running an unmodified Kernel and I am definitely using LUKS2 for `/` (not for the boot-partition, so GRUB is not relevant here). Also, the screenshot of the original issue report shows a failure in stage 1.
+Yeah, you are running an unmodified kernel. I also checked via doing `nix-build -A linuxPackages_5_10.kernel` and `grep encrypted ./result/lib/modules/5.10.47/modules.order`. Which returned, `kernel/security/keys/encrypted-keys/encrypted-keys.ko`. Which means nixpkgs definitely does include the module by default and adding `encrypted_keys` to the list in luksroot.nix should just work. Not sure why it was unset on my system, sorry. Do you want to do the PR for the luksroot.nix changes?
 
-
-
-Here:
-```
-$ sudo cryptsetup luksDump /dev/sdb2
-LUKS header information
-Version:       	2
-
-$ ls /boot/kernels
-65f9va1ql6x2vy23x4nqw0x18jz3a3x8-linux-5.10.45-bzImage
-```
+Someone else should also confirm that adding `encrypted_keys` to the list in luksroot.nix works for them, without the kernel config patch. Just so it is known it works for everyone else too.
