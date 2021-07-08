@@ -1,21 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
-Date: Thu, 08 Jul 2021 19:43:52 +0000
-Message-ID: <121518.c876697370@nixpkgs.nixlore.dev>
-In-Reply-To: <121518@nixpkgs.nixlore.dev>
-References: <121518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golden-cheetah: 3.5 -> 3.6-DEV2107
+Date: Thu, 08 Jul 2021 22:27:01 +0000
+Message-ID: <121373.c876784794@nixpkgs.nixlore.dev>
+In-Reply-To: <121373@nixpkgs.nixlore.dev>
+References: <121373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-876697370
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121373#issuecomment-876784794
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> @jpotier the bug report right now isn't very detailled. You might want to rebuild with `enableDebugging`, and look at the coredump - or try bumping to the latest tag (v3.6-DEV2106) to see if it's an issue there.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Bumped to `3.6-DEV2106` and I a segmentation fault as well. Debugging it is then.
