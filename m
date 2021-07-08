@@ -1,38 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-utilities: 5.10.4 -> 5.10.5
-Date: Thu, 08 Jul 2021 02:08:05 +0000
-Message-ID: <129594.patch.e0d1e49f60a5@nixpkgs.nixlore.dev>
-In-Reply-To: <129594@nixpkgs.nixlore.dev>
-References: <129594@nixpkgs.nixlore.dev>
+Subject: Document how to craft an environment with overridden glibc
+Date: Thu, 08 Jul 2021 02:12:39 +0000
+Message-ID: <129595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129594/commits/e0d1e49f60a552f7da96435689f9d8b2f4338dc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129595
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cpp-utilities/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm having trouble testing new glibc features, and I think this should be documented in the manual:
 
-diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
-index de7bf560d3ea..fdf4b469059e 100644
---- a/pkgs/development/libraries/cpp-utilities/default.nix
-+++ b/pkgs/development/libraries/cpp-utilities/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpp-utilities";
--  version = "5.10.4";
-+  version = "5.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-pZh/NbTzQR2kjMeauv1HcRn0hDBaCNRbaZ3+1qs5rxU=";
-+    sha256 = "sha256-1GAZKMfA2cB/7/TZfV+WOvjlu0sWq1loOauX4EfHogA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+How can I create a nix-shell environment where my custom-overridden glibc is used?
+
+For example, I tried:
+```sh
+nix-shell --expr 'with import <nixpkgs> {}; glibc.overrideAttrs (old: { configureFlags = (old.configureFlags or []) ++ [ "--enable-static-pie" ]; })'
+```
+But when I use `gcc` in that shell, it still uses the old, unoverridden `glibc`, so putting the overridden one into `-p` is not enough for gcc or whatever to pick it up.
+
+So I was wondering how to craft an environment in which it is picked up.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129595
