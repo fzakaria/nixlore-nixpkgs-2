@@ -1,15 +1,266 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Rebar3 release: add pname
-Date: Thu, 08 Jul 2021 11:30:06 +0000
-Message-ID: <129498.c876362531@nixpkgs.nixlore.dev>
-In-Reply-To: <129498@nixpkgs.nixlore.dev>
-References: <129498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update luajit
+Date: Thu, 08 Jul 2021 11:39:29 +0000
+Message-ID: <129542.c876367529@nixpkgs.nixlore.dev>
+In-Reply-To: <129542@nixpkgs.nixlore.dev>
+References: <129542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129498#issuecomment-876362531
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129542#issuecomment-876367529
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI looks happy, it's looking good to merge unless there are more comments.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 129542` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+25 packages marked as broken and skipped:
+
+- gimpPlugins.exposureBlend
+- gimpPlugins.texturize
+- glimpsePlugins.exposureBlend
+- glimpsePlugins.texturize
+- hawkthorne
+- linuxPackages-libre.bcc
+- linuxPackages-libre.bpftrace
+- linuxPackages-libre.oci-seccomp-bpf-hook
+- linuxPackages-libre.sysdig
+- linuxPackages_4_4.sysdig
+- linuxPackages_4_9.sysdig
+- linuxPackages_hardkernel_4_14.bcc
+- linuxPackages_hardkernel_4_14.bpftrace
+- linuxPackages_hardkernel_4_14.sysdig
+- linuxPackages_hardkernel_latest.bcc
+- linuxPackages_hardkernel_latest.bpftrace
+- linuxPackages_hardkernel_latest.sysdig
+- linuxPackages_latest-libre.bcc
+- linuxPackages_latest-libre.bpftrace
+- linuxPackages_latest-libre.oci-seccomp-bpf-hook
+- linuxPackages_latest-libre.sysdig
+- love_0_9
+- luajitPackages.digestif
+- luajitPackages.ltermbox
+- luajitPackages.luaffi
+
+  2 packages failed to build and are new build failures:
+
+- luakit: log was empty
+- obs-studio-plugins.obs-ndi: log was empty
+
+213 packages built:
+
+- _90secondportraits
+- cgit
+- enlightenment.econnman
+- enlightenment.efl
+- enlightenment.enlightenment
+- enlightenment.ephoto
+- enlightenment.evisum
+- enlightenment.rage
+- enlightenment.terminology
+- gegl
+- gimp (gimpPlugins.gimp)
+- gimp-with-plugins
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gap
+- gimpPlugins.gimplensfun
+- gimpPlugins.gmic (glimpsePlugins.gmic)
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.resynthesizer
+- gimpPlugins.waveletSharpen
+- glimpse (glimpsePlugins.gimp)
+- glimpse-with-plugins
+- glimpsePlugins.farbfeld
+- glimpsePlugins.fourier
+- glimpsePlugins.gap
+- glimpsePlugins.gimplensfun
+- glimpsePlugins.lightning
+- glimpsePlugins.lqrPlugin
+- glimpsePlugins.resynthesizer
+- glimpsePlugins.waveletSharpen
+- gnome-photos (gnome.gnome-photos)
+- gnvim
+- knot-resolver
+- koreader
+- linuxPackages.bcc (linuxPackages_5_10.bcc)
+- linuxPackages.bpftrace (linuxPackages_5_10.bpftrace)
+- linuxPackages.oci-seccomp-bpf-hook (linuxPackages_5_10.oci-seccomp-bpf-hook)
+- linuxPackages.sysdig (linuxPackages_5_10.sysdig)
+- linuxPackages_4_14.bcc
+- linuxPackages_4_14.bpftrace
+- linuxPackages_4_14.sysdig
+- linuxPackages_4_19.bcc
+- linuxPackages_4_19.bpftrace
+- linuxPackages_4_19.sysdig
+- linuxPackages_4_4.bcc
+- linuxPackages_4_4.bpftrace
+- linuxPackages_4_9.bcc
+- linuxPackages_4_9.bpftrace
+- linuxPackages_5_12.bcc
+- linuxPackages_5_12.bpftrace
+- linuxPackages_5_12.oci-seccomp-bpf-hook
+- linuxPackages_5_12.sysdig
+- linuxPackages_5_13.bcc (linuxPackages_latest.bcc)
+- linuxPackages_5_13.bpftrace (linuxPackages_latest.bpftrace)
+- linuxPackages_5_13.oci-seccomp-bpf-hook (linuxPackages_latest.oci-seccomp-bpf-hook)
+- linuxPackages_5_13.sysdig (linuxPackages_latest.sysdig)
+- linuxPackages_5_4.bcc
+- linuxPackages_5_4.bpftrace
+- linuxPackages_5_4.oci-seccomp-bpf-hook
+- linuxPackages_5_4.sysdig
+- linuxPackages_hardened.bcc
+- linuxPackages_hardened.bpftrace
+- linuxPackages_hardened.oci-seccomp-bpf-hook
+- linuxPackages_hardened.sysdig
+- linuxPackages_latest_hardened.bcc
+- linuxPackages_latest_hardened.bpftrace
+- linuxPackages_latest_hardened.oci-seccomp-bpf-hook
+- linuxPackages_latest_hardened.sysdig
+- linuxPackages_lqx.bcc
+- linuxPackages_lqx.bpftrace
+- linuxPackages_lqx.oci-seccomp-bpf-hook
+- linuxPackages_lqx.sysdig
+- linuxPackages_testing_bcachefs.bcc
+- linuxPackages_testing_bcachefs.bpftrace
+- linuxPackages_testing_bcachefs.oci-seccomp-bpf-hook
+- linuxPackages_testing_bcachefs.sysdig
+- linuxPackages_xanmod.bcc
+- linuxPackages_xanmod.bpftrace
+- linuxPackages_xanmod.oci-seccomp-bpf-hook
+- linuxPackages_xanmod.sysdig
+- linuxPackages_zen.bcc
+- linuxPackages_zen.bpftrace
+- linuxPackages_zen.oci-seccomp-bpf-hook
+- linuxPackages_zen.sysdig
+- love (love_0_10)
+- love_11
+- luabind_luajit
+- luajit (luajitPackages.lua ,luajit_2_1)
+- luajitPackages.alt-getopt
+- luajitPackages.ansicolors
+- luajitPackages.argparse
+- luajitPackages.basexx
+- luajitPackages.binaryheap
+- luajitPackages.bit32
+- luajitPackages.busted
+- luajitPackages.cassowary
+- luajitPackages.cjson
+- luajitPackages.compat53
+- luajitPackages.cosmo
+- luajitPackages.coxpcall
+- luajitPackages.cqueues
+- luajitPackages.cyrussasl
+- luajitPackages.dkjson
+- luajitPackages.fifo
+- luajitPackages.http
+- luajitPackages.inspect
+- luajitPackages.ldbus
+- luajitPackages.ldoc
+- luajitPackages.lgi
+- luajitPackages.linenoise
+- luajitPackages.ljsyscall
+- luajitPackages.lpeg
+- luajitPackages.lpeg_patterns
+- luajitPackages.lpeglabel
+- luajitPackages.lpty
+- luajitPackages.lrexlib-gnu
+- luajitPackages.lrexlib-pcre
+- luajitPackages.lrexlib-posix
+- luajitPackages.lua-cmsgpack
+- luajitPackages.lua-iconv
+- luajitPackages.lua-lsp
+- luajitPackages.lua-messagepack
+- luajitPackages.lua-resty-http
+- luajitPackages.lua-resty-jwt
+- luajitPackages.lua-resty-openidc
+- luajitPackages.lua-resty-openssl
+- luajitPackages.lua-resty-session
+- luajitPackages.lua-term
+- luajitPackages.lua-toml
+- luajitPackages.lua-yajl
+- luajitPackages.lua-zlib
+- luajitPackages.lua_cliargs
+- luajitPackages.luabitop
+- luajitPackages.luacheck
+- luajitPackages.luacov
+- luajitPackages.luadbi
+- luajitPackages.luadbi-mysql
+- luajitPackages.luadbi-postgresql
+- luajitPackages.luadbi-sqlite3
+- luajitPackages.luadoc
+- luajitPackages.luaepnf
+- luajitPackages.luaevent
+- luajitPackages.luaexpat
+- luajitPackages.luafilesystem
+- luajitPackages.lualogging
+- luajitPackages.luaossl
+- luajitPackages.luaposix
+- luajitPackages.luarepl
+- luajitPackages.luarocks
+- luajitPackages.luarocks-nix
+- luajitPackages.luasec
+- luajitPackages.luasocket
+- luajitPackages.luasql-sqlite3
+- luajitPackages.luassert
+- luajitPackages.luasystem
+- luajitPackages.luautf8
+- luajitPackages.luazip
+- luajitPackages.luuid
+- luajitPackages.luv
+- luajitPackages.luxio
+- luajitPackages.lyaml
+- luajitPackages.markdown
+- luajitPackages.mediator_lua
+- luajitPackages.moonscript
+- luajitPackages.mpack
+- luajitPackages.nvim-client
+- luajitPackages.penlight
+- luajitPackages.rapidjson
+- luajitPackages.readline
+- luajitPackages.say
+- luajitPackages.std__debug
+- luajitPackages.std_normalize
+- luajitPackages.stdlib
+- luajitPackages.vicious
+- luajitPackages.vstruct
+- luajitPackages.wrapLua
+- luajit_2_0
+- mari0
+- minetest (minetestclient_5)
+- minetestclient_4
+- minetestserver_4
+- minetestserver_5
+- mrrescue
+- neovim-qt
+- neovim-qt-unwrapped
+- neovim-remote
+- neovim-unwrapped
+- ntopng
+- nvimpager
+- obs-studio
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.wlrobs
+- openmw-tes3mp
+- orthorobot
+- osmscout-server
+- pdns-recursor
+- python38Packages.pythonefl
+- python39Packages.pythonefl
+- riko4
+- rspamd
+- sienna
+- snort
+- solarus
+- solarus-quest-editor
+- suricata
+- sysdig
+- valhalla
+- wrk
+- wrk2
