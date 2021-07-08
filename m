@@ -1,27 +1,27 @@
 From: "ivan-tkatchev" <ivan-tkatchev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.apache-airflow: 1.10.5 -> 2.1.1
-Date: Thu, 08 Jul 2021 12:04:51 +0000
-Message-ID: <128632.rc666129873@nixpkgs.nixlore.dev>
-In-Reply-To: <128632.rc666118949@nixpkgs.nixlore.dev>
-References: <128632@nixpkgs.nixlore.dev> <128632.rc666118949@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jul 2021 12:14:03 +0000
+Message-ID: <128632.rc666135928@nixpkgs.nixlore.dev>
+In-Reply-To: <128632.rc666117939@nixpkgs.nixlore.dev>
+References: <128632@nixpkgs.nixlore.dev> <128632.rc666117939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632#discussion_r666129873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632#discussion_r666135928
 X-GitHub-Login: ivan-tkatchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix b/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
-> @@ -1,20 +1,39 @@
+> diff --git a/pkgs/development/python-modules/python-nvd3/default.nix b/pkgs/development/python-modules/python-nvd3/default.nix
+> @@ -1,20 +1,18 @@
 > [...]
-> +    repo = "sqlalchemy_jsonfield";
-> +    rev = version;
-> +    sha256 = "1g5hwcnx7w7vv2021kfcsrnaflpvx6jbyvs6g5p185aipiq3j575";
-> +    leaveDotGit = true;
->    };
 >  
-> -  buildInputs = [ setuptools-scm ];
-> +  nativeBuildInputs = [ git setuptools-scm ];
+>    propagatedBuildInputs = [ python-slugify jinja2 setuptools ];
+> -
+> -  # The package in PyPI includes no testing support; only the development git version can be tested.
+> -  doCheck = false;
+> -
+> -  pythonImportsCheck = [ "nvd3" ];
+> +  checkInputs = [ pytest ];
 
-This works, but the tests require git anyways. I can move git from `nativeBuildInputs` to `checkInputs`, I guess.
+This doesn't work - no tests are run. Judging by their .travis.yml, the correct command for tests is `coverage run --source=nvd3 setup.py test`, so I guess I'll just put that into `checkPhase`.
