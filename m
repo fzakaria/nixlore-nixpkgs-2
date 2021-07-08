@@ -1,37 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-cases: 3.6.2 -> 3.6.3
-Date: Thu, 08 Jul 2021 19:56:51 +0000
-Message-ID: <129680.patch.4ac01bafa085@nixpkgs.nixlore.dev>
-In-Reply-To: <129680@nixpkgs.nixlore.dev>
-References: <129680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: disable no-semantic-interposition on darwin
+Date: Thu, 08 Jul 2021 19:58:54 +0000
+Message-ID: <129669.c876706061@nixpkgs.nixlore.dev>
+In-Reply-To: <129669@nixpkgs.nixlore.dev>
+References: <129669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129680/commits/4ac01bafa08529e681df330505df19e9396f1e37
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129669#issuecomment-876706061
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-cases/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```diff
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 997cb1c28ff..757aa2925e5 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -40,7 +40,7 @@
+ , static ? stdenv.hostPlatform.isStatic
+ , enableOptimizations ? false
+ # enableNoSemanticInterposition is a subset of the enableOptimizations flag that doesn't harm reproducibility.
+-, enableNoSemanticInterposition ? !stdenv.cc.isClang
++, enableNoSemanticInterposition ? (!stdenv.cc.isClang || (stdenv.cc.isClang && lib.versionAtLeast stdenv.cc.version "10"))
+ # enableLTO is a subset of the enableOptimizations flag that doesn't harm reproducibility.
+ # enabling LTO on 32bit arch causes downstream packages to fail when linking
+ , enableLTO ? stdenv.is64bit
+```
 
-diff --git a/pkgs/development/python-modules/pytest-cases/default.nix b/pkgs/development/python-modules/pytest-cases/default.nix
-index 9bee3808c5a7..592a13506936 100644
---- a/pkgs/development/python-modules/pytest-cases/default.nix
-+++ b/pkgs/development/python-modules/pytest-cases/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-cases";
--  version = "3.6.2";
-+  version = "3.6.3";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1hipm73s97dx37la57aif1x7myidirfslr1k6apvwyc2929y2lsk";
-+    sha256 = "sha256-ExNiaSQGFbx5BB+K+PyW4OPghdpy3SKxhiVFH9okQ7g=";
-   };
- 
-   nativeBuildInputs = [
+Like this?
