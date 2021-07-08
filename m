@@ -1,38 +1,103 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.requests-cache: 0.6.4 -> 0.7.0
-Date: Thu, 08 Jul 2021 11:10:00 +0000
-Message-ID: <129635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.requests-cache: 0.6.4 -> 0.7.0
+Date: Thu, 08 Jul 2021 11:10:01 +0000
+Message-ID: <129635.patch.737447c23b95@nixpkgs.nixlore.dev>
+In-Reply-To: <129635@nixpkgs.nixlore.dev>
+References: <129635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129635/commits/737447c23b95722e9e96fd5ba9e01162d873edb4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.7.0
-
-Change log: https://github.com/reclosedev/requests-cache/blob/master/HISTORY.md#070-2021-07-07
-
-`tvbd_api` doesn't support `requests-cache > 0.6.0` (https://github.com/dbr/tvdb_api/issues/94) yet.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129635
-base-commit: d0d2dc5ddeeaab88756d87bef1df6d975a6269fc
+ .../python-modules/requests-cache/default.nix | 38 +++++++++++--------
+ 1 file changed, 22 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/requests-cache/default.nix b/pkgs/development/python-modules/requests-cache/default.nix
+index 35cf74ca8426..e2ed5367df5e 100644
+--- a/pkgs/development/python-modules/requests-cache/default.nix
++++ b/pkgs/development/python-modules/requests-cache/default.nix
+@@ -1,52 +1,57 @@
+ { lib
++, attrs
+ , buildPythonPackage
+-, pythonOlder
++, cattrs
+ , fetchFromGitHub
+-, attrs
+ , itsdangerous
+-, requests
+-, url-normalize
++, poetry-core
+ , pytestCheckHook
++, pythonOlder
++, pyyaml
++, requests
+ , requests-mock
++, rich
+ , timeout-decorator
++, ujson
++, url-normalize
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "requests-cache";
+-  version = "0.6.4";
+-
++  version = "0.7.0";
+   disabled = pythonOlder "3.6";
+-
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "reclosedev";
+     repo = "requests-cache";
+     rev = "v${version}";
+-    sha256 = "10rvs611j16kakqx38kpqpc1v0dfb9rmbz2whpskswb1lsksv3j9";
++    sha256 = "sha256-P7JzImidUXOD4DUMdfy3sgM5RISti23wNnLwDHPoiTA=";
+   };
+ 
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
+   propagatedBuildInputs = [
+     attrs
++    cattrs
+     itsdangerous
++    pyyaml
+     requests
++    ujson
+     url-normalize
+   ];
+ 
+   checkInputs = [
+     pytestCheckHook
+     requests-mock
++    rich
+     timeout-decorator
+   ];
+ 
+-  disabledTestPaths = [
+-    # connect to database on localhost
+-    "tests/integration/test_cache.py"
+-    "tests/integration/test_dynamodb.py"
+-    "tests/integration/test_gridfs.py"
+-    "tests/integration/test_mongodb.py"
+-    "tests/integration/test_redis.py"
+-  ];
++  # Integration tests require local DBs
++  pytestFlagsArray = [ "tests/unit" ];
+ 
+   pythonImportsCheck = [ "requests_cache" ];
+ 
+@@ -54,5 +59,6 @@ buildPythonPackage rec {
+     description = "Persistent cache for requests library";
+     homepage = "https://github.com/reclosedev/requests-cache";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ fab ];
+   };
+ }
