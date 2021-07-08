@@ -1,72 +1,33 @@
-From: "figsoda" <figsoda@pm.me>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcp: init at 0.2.0
-Date: Thu, 08 Jul 2021 21:38:34 +0000
-Message-ID: <129692.patch.680a52bf76d3@nixpkgs.nixlore.dev>
-In-Reply-To: <129692@nixpkgs.nixlore.dev>
-References: <129692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nginxQuic: 1fec68e322d0 -> 5b0c229ba5fe
+Date: Thu, 08 Jul 2021 21:45:08 +0000
+Message-ID: <129693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129692/commits/680a52bf76d397aedf4e22513346b6e840ab269c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129693
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fcp/default.nix | 33 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/tools/misc/fcp/default.nix
+###### Motivation for this change
+Also enable simple test
 
-diff --git a/pkgs/tools/misc/fcp/default.nix b/pkgs/tools/misc/fcp/default.nix
-new file mode 100644
-index 000000000000..db4330e5b0f1
---- /dev/null
-+++ b/pkgs/tools/misc/fcp/default.nix
-@@ -0,0 +1,33 @@
-+{ expect, fetchFromGitHub, lib, rustPlatform, stdenv }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "fcp";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "svetlitski";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0ahd79dh48hsi4bhs4zs0a7hr55jzsjix9c61lc42ipdbqgifg2d";
-+  };
-+
-+  cargoSha256 = "1arrw4fz3f3wfjy9nb8vm707vhh4x0vv9wv8z2s07b4qcwwih8k4";
-+
-+  nativeBuildInputs = [ expect ];
-+
-+  # character_device fails with "File name too long" on darwin
-+  doCheck = !stdenv.isDarwin;
-+
-+  postPatch = ''
-+    patchShebangs tests/*.exp
-+  '';
-+
-+  meta = with lib; {
-+    description = "A significantly faster alternative to the classic Unix cp(1) command";
-+    homepage = "https://github.com/svetlitski/fcp";
-+    changelog = "https://github.com/svetlitski/fcp/releases/tag/v${version}";
-+    license = licenses.bsd3;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 786dd4e0dc21..8f464efb85a6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24050,6 +24050,8 @@ in
- 
-   fbida = callPackage ../applications/graphics/fbida { };
- 
-+  fcp = callPackage ../tools/misc/fcp { };
-+
-   fdupes = callPackage ../tools/misc/fdupes { };
- 
-   feh = callPackage ../applications/graphics/feh { };
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129693
+base-commit: 805e945e82cd7f21830436b11a504d6210ed83fa
