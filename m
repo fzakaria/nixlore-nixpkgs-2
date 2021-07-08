@@ -1,27 +1,37 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] frr: init at 7.5.1
-Date: Thu, 08 Jul 2021 21:44:03 +0000
-Message-ID: <124506.rc666537745@nixpkgs.nixlore.dev>
-In-Reply-To: <124506.patch.02d217085c62@nixpkgs.nixlore.dev>
-References: <124506@nixpkgs.nixlore.dev> <124506.patch.02d217085c62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] elfkickers: 3.1a -> 3.2
+Date: Thu, 08 Jul 2021 21:53:42 +0000
+Message-ID: <124178.c876770481@nixpkgs.nixlore.dev>
+In-Reply-To: <124178@nixpkgs.nixlore.dev>
+References: <124178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124506#discussion_r666537745
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124178#issuecomment-876770481
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
-> @@ -0,0 +1,201 @@
-> [...]
-> +
-> +              serviceConfig = {
-> +                Type = "forking";
-> +                PIDFile = "/run/frr/${daemon}.pid";
-> +                ExecStart = "@${pkgs.frr}/libexec/frr/${daemon} ${daemon} -d -f ${configFile service}"
-> +                  + optionalString (scfg.vtyListenAddress != "") " -A ${scfg.vtyListenAddress}"
-> +                  + optionalString (scfg.vtyListenPort != null) " -P ${toString scfg.vtyListenPort}";
-> +                ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+Utilities seem to work in my basic testing :), but to address the build warnings (whoa those are neat!):
 
-The upstream supplied systemd script uses `frr-reload.py` (via `frrinit.sh`). What does SIGHUP do differently?
+>     * `gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Checked: file headers mention "GPLv2+" so I think it's safe to go to gpl2Plus :).
+
+>     * `makeFlags` cannot contain spaces, please use `makeFlagsArray` in Bash.
+
+I think this can be fix by replacing with ``makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "prefix:=${placeholder "out"}" ];``.
+
+---
+
+Let's see if I can restore enough setup to add commits for these... :innocent:  (gimme a few minutes :))
+
+Also:
+
+@GrahamcOfBorg build pkgsMusl.elfkickers
+
+(works locally FWIW)
+
+Also, mostly self-note:
+
+Cross is broken because of hardcoded reference to 'ar' in a few makefiles (easy to fix), as well as attempting to build+run a utility that's not worth working around (IMO) presently, but just wanted to note it :).
