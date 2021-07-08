@@ -1,15 +1,28 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networking/eg25-manager: init at 0.3.0
-Date: Thu, 08 Jul 2021 13:22:31 +0000
-Message-ID: <129229.closed.1625750551@nixpkgs.nixlore.dev>
-In-Reply-To: <129229@nixpkgs.nixlore.dev>
-References: <129229@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant won't start
+Date: Thu, 08 Jul 2021 13:38:44 +0000
+Message-ID: <129425.c876447265@nixpkgs.nixlore.dev>
+In-Reply-To: <129425@nixpkgs.nixlore.dev>
+References: <129425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129229
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129425#issuecomment-876447265
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Indeed our onboarding situation is not ideal right now and configuring
+
+```
+{
+  services.home-assistant.config = {
+    default_config = {}
+    met = {};
+  };
+}
+```
+
+is likely the way to get started. Met is the default weather provider, that is loaded unconditionally during onboarding, but that dependency isn't part of their manifest.
+
+https://github.com/home-assistant/core/blob/933e0161501ffc160fb9009baf0112eabbae17f7/homeassistant/components/onboarding/views.py#L163-L165
