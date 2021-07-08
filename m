@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pianoteq.{stage-trial,standard-trial,stage-6,stage-7}: init at 7.3.0
-Date: Mon, 05 Jul 2021 16:44:30 +0000
-Message-ID: <91254.merged.1625503470@nixpkgs.nixlore.dev>
-In-Reply-To: <91254@nixpkgs.nixlore.dev>
-References: <91254@nixpkgs.nixlore.dev>
+Subject: Re: systemd-homed support
+Date: Thu, 08 Jul 2021 00:23:07 +0000
+Message-ID: <91243.c876021105@nixpkgs.nixlore.dev>
+In-Reply-To: <91243@nixpkgs.nixlore.dev>
+References: <91243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91254
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91243#issuecomment-876021105
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4bd3a50b29ffafa440908a7d64babd0fcb9d539.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
