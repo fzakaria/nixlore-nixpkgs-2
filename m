@@ -1,42 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/39] infracost: 0.9.2 -> 0.9.3
-Date: Thu, 08 Jul 2021 17:12:55 +0000
-Message-ID: <129672.patch.375a23f22f04@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/39] signal-desktop: 5.7.1 -> 5.8.0
+Date: Thu, 08 Jul 2021 17:12:56 +0000
+Message-ID: <129672.patch.5a5d6a785a4c@nixpkgs.nixlore.dev>
 In-Reply-To: <129672@nixpkgs.nixlore.dev>
 References: <129672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/375a23f22f048a98cab01cc698daf5ecd8936942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/5a5d6a785a4ccf5ca00c44ba4a6902830c082434
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/infracost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/infracost/default.nix b/pkgs/tools/misc/infracost/default.nix
-index abe1872c67fd..764e9ff5d777 100644
---- a/pkgs/tools/misc/infracost/default.nix
-+++ b/pkgs/tools/misc/infracost/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index a9de901cd870..9357a02a640e 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -28,7 +28,7 @@ let
+       else "");
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "5.7.1"; # Please backport all updates to the stable channel.
++  version = "5.8.0"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -38,7 +38,7 @@ in stdenv.mkDerivation rec {
  
- buildGoModule rec {
-   pname = "infracost";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "infracost";
-     rev = "v${version}";
-     repo = "infracost";
--    sha256 = "sha256-TM+7Am5hoiRk/StAwCh5yAN1GKv3oPun38pvhArBoJg=";
-+    sha256 = "sha256-3AH/VUKIno/jObep5GNfIpyOW5TcfZ5UZyornJWTGOw=";
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "1hjykjqf3n20aab9g3bwk5w8x8v61320xv6z4iqrwwdzfkb3ly20";
++    sha256 = "0icwmlnnnlsj2g1p2q4lf7hlhys3rakaim7bah5qkmhwkrzkk30y";
    };
  
--  vendorSha256 = "sha256-6sMtM7MTFTDXwH8AKr5Dxq8rPqE92xzcWqBTixcPi+8=";
-+  vendorSha256 = "sha256-zMEtVPyzwW4SrbpydDFDqgHEC0/khkrSxlEnQ5I0he8=";
- 
-   checkInputs = [ terraform ];
-   checkPhase = "make test";
+   nativeBuildInputs = [
