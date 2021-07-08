@@ -1,31 +1,34 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jxrlib; support cross-compilation
-Date: Thu, 08 Jul 2021 20:44:31 +0000
-Message-ID: <129686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jxrlib; support cross-compilation
+Date: Thu, 08 Jul 2021 20:44:32 +0000
+Message-ID: <129686.patch.cb9db8a8239a@nixpkgs.nixlore.dev>
+In-Reply-To: <129686@nixpkgs.nixlore.dev>
+References: <129686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129686/commits/cb9db8a8239a9a172f35fe344e6f6eb6b9d8a03d
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make sure jxrlib picks up the CC from the environment, where nixpkgs sets it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129686
-base-commit: 6ed56b865f897a19ba039945e7a7031184522b6f
+ pkgs/development/libraries/jxrlib/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/jxrlib/default.nix b/pkgs/development/libraries/jxrlib/default.nix
+index 3dcec13a18aa..06499e151ba1 100644
+--- a/pkgs/development/libraries/jxrlib/default.nix
++++ b/pkgs/development/libraries/jxrlib/default.nix
+@@ -13,7 +13,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0rk3hbh00nw0wgbfbqk1szrlfg3yq7w6ar16napww3nrlm9cj65w";
+   };
+ 
+-  postPatch = lib.optionalString stdenv.isDarwin ''
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace "cc" "$CC"
++  '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace Makefile \
+       --replace '-shared' '-dynamiclib -undefined dynamic_lookup' \
+       --replace '.so' '.dylib'
