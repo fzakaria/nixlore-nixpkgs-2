@@ -1,17 +1,21 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tinydb: 4.4.0 -> 4.5.0
-Date: Thu, 08 Jul 2021 22:24:35 +0000
-Message-ID: <129688.r702546923@nixpkgs.nixlore.dev>
-In-Reply-To: <129688@nixpkgs.nixlore.dev>
-References: <129688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] engauge-digitizer: init at 12.1
+Date: Thu, 08 Jul 2021 22:36:48 +0000
+Message-ID: <129664.rc666560037@nixpkgs.nixlore.dev>
+In-Reply-To: <129664.patch.5c4d869adaa6@nixpkgs.nixlore.dev>
+References: <129664@nixpkgs.nixlore.dev> <129664.patch.5c4d869adaa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129688#pullrequestreview-702546923
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129664#discussion_r666560037
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/math/engauge-digitizer/default.nix b/pkgs/applications/science/math/engauge-digitizer/default.nix
+> @@ -0,0 +1,57 @@
+> +{ lib, stdenv, fetchFromGitHub, fftw, libjpeg, log4cpp, openjpeg, libpng12, libsForQt5 } :
 
-Reviewed-by: marcus7070 <marcus7070@users.noreply.github.com>
+```suggestion
+{ lib, stdenv, fetchFromGitHub, fftw, libjpeg, log4cpp, openjpeg, libpng12, poppler , ... }:
+```
