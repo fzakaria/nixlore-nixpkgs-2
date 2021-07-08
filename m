@@ -1,36 +1,39 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3Packages.uamqp: 1.4.0 -> 1.4.1
-Date: Thu, 08 Jul 2021 20:37:11 +0000
-Message-ID: <129685.patch.f14f71094be6@nixpkgs.nixlore.dev>
-In-Reply-To: <129685@nixpkgs.nixlore.dev>
-References: <129685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foot: fix cross compilation
+Date: Thu, 08 Jul 2021 20:39:08 +0000
+Message-ID: <129642.c876730908@nixpkgs.nixlore.dev>
+In-Reply-To: <129642@nixpkgs.nixlore.dev>
+References: <129642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129685/commits/f14f71094be613fb502045a11d9f5a5dcfc6dd30
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129642#issuecomment-876730908
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uamqp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+LGTM. Builds for me, and executes the same for both aarch64 (with qemu) and native. It stops execution though, because I'm not running wayland. Haven't tested with a wayland compositor.
 
-diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
-index 8e4abc5bd0e3..b038eb5316a5 100644
---- a/pkgs/development/python-modules/uamqp/default.nix
-+++ b/pkgs/development/python-modules/uamqp/default.nix
-@@ -16,11 +16,11 @@
- 
- buildPythonPackage rec {
-   pname = "uamqp";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-XzfiLzRK1/DCmnxPW/H+KqnBuCbpYPawS2JnTQq+Vbw=";
-+    sha256 = "sha256-JNGlpu2HvwTGV77WnAQFyvJImHesE2R+ZwMAlhlyk2U=";
-   };
- 
-   patches = [
+aarch64 output:
+
+```
+qemu-aarch64 ./result/bin/foot
+info: main.c:398: version: 1.8.1 -pgo +ime +graphemes
+info: main.c:405: arch: Linux aarch64/64-bit
+info: main.c:412: locale: en_US.UTF-8
+warn: config.c:2924: no configuration found, using defaults
+ err: wayland.c:1153: failed to connect to wayland; no compositor running?
+info: main.c:579: goodbye
+```
+
+native output:
+
+```
+./result/bin/foot
+info: main.c:398: version: 1.8.1 +pgo +ime +graphemes
+info: main.c:405: arch: Linux x86_64/64-bit
+info: main.c:412: locale: en_US.UTF-8
+warn: config.c:2924: no configuration found, using defaults
+ err: wayland.c:1153: failed to connect to wayland; no compositor running?
+info: main.c:579: goodbye
+```
