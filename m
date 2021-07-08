@@ -1,17 +1,30 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud: init at 22.0.0; 21.0.2 -> 21.0.3; 20.0.7 -> 20.0.11
-Date: Thu, 08 Jul 2021 10:50:44 +0000
-Message-ID: <129620.c876337018@nixpkgs.nixlore.dev>
-In-Reply-To: <129620@nixpkgs.nixlore.dev>
-References: <129620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyftdi: 0.53.1 -> 0.53.2
+Date: Thu, 08 Jul 2021 10:54:52 +0000
+Message-ID: <129624.c876339841@nixpkgs.nixlore.dev>
+In-Reply-To: <129624@nixpkgs.nixlore.dev>
+References: <129624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129620#issuecomment-876337018
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129624#issuecomment-876339841
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bbenno hehe, I was also about to work on this :) Is it okay if I push the Nextcloud 20 update to your branch as well? :)
+Result of `nixpkgs-review pr 129624` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also Nextcloud 22 :^)
+  12 packages built:
+
+- expliot
+- home-assistant
+- python38Packages.adext
+- python38Packages.alarmdecoder
+- python38Packages.pyftdi
+- python38Packages.pyi2cflash
+- python38Packages.pyspiflash
+- python39Packages.adext
+- python39Packages.alarmdecoder
+- python39Packages.pyftdi
+- python39Packages.pyi2cflash
+- python39Packages.pyspiflash
