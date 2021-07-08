@@ -1,58 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rdkafka: Add zstd support
-Date: Thu, 08 Jul 2021 11:43:44 +0000
-Message-ID: <129520.c876369733@nixpkgs.nixlore.dev>
-In-Reply-To: <129520@nixpkgs.nixlore.dev>
-References: <129520@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jul 2021 11:45:11 +0000
+Message-ID: <129520.rc666117655@nixpkgs.nixlore.dev>
+In-Reply-To: <129520.patch.0e2591aa0f9e@nixpkgs.nixlore.dev>
+References: <129520@nixpkgs.nixlore.dev> <129520.patch.0e2591aa0f9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129520#issuecomment-876369733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129520#discussion_r666117655
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
+> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ pkg-config python3 ];
+>  
+> -  buildInputs = [ zlib openssl ];
+> +  buildInputs = [ zlib zstd openssl ];
+>  
+>    NIX_CFLAGS_COMPILE = "-Wno-error=strict-overflow";
 
-Result of `nixpkgs-review pr 129520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package marked as broken and skipped:
-
-- bareos
-
-  1 package failed to build and already failed to build on hydra master:
-
-- python38Packages.streamz: log was empty
-
-  1 package failed to build and are new build failure:
-
-- ceph-client: log was empty
-
-23 packages built:
-
-- ceph (ceph-dev)
-- ceph-csi
-- clickhouse
-- collectd
-- collectd-data
-- haskellPackages.haskakafka
-- haskellPackages.hw-kafka-client
-- haskellPackages.hw-kafka-conduit
-- haskellPackages.mu-kafka
-- haskellPackages.pipes-kafka
-- kafkacat
-- libceph
-- libserdes
-- php74Extensions.rdkafka
-- php80Extensions.rdkafka
-- python38Packages.confluent-kafka
-- python39Packages.confluent-kafka
-- python39Packages.streamz
-- qemu_full
-- rdkafka
-- rsyslog
-- sambaFull (samba4Full)
-- vector
-
----
-builder timed out for ceph-client
+Can we make patchShebangs point to the files that need to be patched.
