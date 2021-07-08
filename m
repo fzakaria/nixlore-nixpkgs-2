@@ -1,35 +1,54 @@
-From: "cjab" <cjab@users.noreply.github.com>
+From: "Chad Jablonski" <chad@jablonski.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-dadbod-ui: init at 2021-05-12
-Date: Thu, 08 Jul 2021 23:55:33 +0000
-Message-ID: <129704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-dadbod-ui: init at 2021-05-12
+Date: Thu, 08 Jul 2021 23:55:34 +0000
+Message-ID: <129704.patch.6d0661472fb4@nixpkgs.nixlore.dev>
+In-Reply-To: <129704@nixpkgs.nixlore.dev>
+References: <129704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129704/commits/6d0661472fb44e8c7acaf57f72790b43100c4b6b
 X-GitHub-Login: cjab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add vim-dadbod-ui to vimPlugins.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129704
-base-commit: 664ebda061df7791a14aac226ccda5526d218632
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index c23ffaceee00..d82dc8013c21 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -6172,6 +6172,18 @@ final: prev:
+     meta.homepage = "https://github.com/kristijanhusak/vim-dadbod-completion/";
+   };
+ 
++  vim-dadbod-ui = buildVimPluginFrom2Nix {
++    pname = "vim-dadbod-ui";
++    version = "2021-05-12";
++    src = fetchFromGitHub {
++      owner = "kristijanhusak";
++      repo = "vim-dadbod-ui";
++      rev = "09fb2f51dcd022a6be20b48a730df493f4b3ca2d";
++      sha256 = "1bsy8illa9xsawx6lfs67y2xri38fpxdb4xz25ajy43snls41say";
++    };
++    meta.homepage = "https://github.com/kristijanhusak/vim-dadbod-ui/";
++  };
++
+   vim-dasht = buildVimPluginFrom2Nix {
+     pname = "vim-dasht";
+     version = "2020-07-11";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 03d1a1ad0b47..54648236a61e 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -312,6 +312,7 @@ kristijanhusak/defx-icons
+ kristijanhusak/deoplete-phpactor
+ kristijanhusak/vim-carbon-now-sh
+ kristijanhusak/vim-dadbod-completion
++kristijanhusak/vim-dadbod-ui
+ kristijanhusak/vim-dirvish-git
+ kristijanhusak/vim-hybrid-material
+ kshenoy/vim-signature
