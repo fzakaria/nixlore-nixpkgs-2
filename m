@@ -1,15 +1,41 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/39] Merge pull request #129640 from marsam/update-pg_auto_failover
-Date: Thu, 08 Jul 2021 17:13:14 +0000
-Message-ID: <129672.patch.8979926d257c@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/39] terraform-ls: 0.18.2 -> 0.19.0
+Date: Thu, 08 Jul 2021 17:13:15 +0000
+Message-ID: <129672.patch.4a61e05e68df@nixpkgs.nixlore.dev>
 In-Reply-To: <129672@nixpkgs.nixlore.dev>
 References: <129672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/8979926d257cc9e5f078847140f0994e29e704db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/4a61e05e68dfe21b87c3b5c5691a7054afbdfdc8
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8979926d257cc9e5f078847140f0994e29e704db is a merge and has no patch of its own.]
+---
+ pkgs/development/tools/misc/terraform-ls/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/terraform-ls/default.nix b/pkgs/development/tools/misc/terraform-ls/default.nix
+index 030200e47a8c..f48c6f9e0b63 100644
+--- a/pkgs/development/tools/misc/terraform-ls/default.nix
++++ b/pkgs/development/tools/misc/terraform-ls/default.nix
+@@ -2,15 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "terraform-ls";
+-  version = "0.18.2";
++  version = "0.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-d/dn77pV9qxzAm6NVOM5KhFxYi2/xEK02zMl2TTB5rA=";
++    sha256 = "sha256-q97N9I1EzpcFlMuHe3X5rfZHt6XTytYO1inpGEvv1IQ=";
+   };
+-  vendorSha256 = "sha256-0PcMxotUEys+jGDFEEz6owbtTGAac+RwoBWEHP5ifKQ=";
++  vendorSha256 = "sha256-7XcAt0+slNIjxxf7pUl7XO/PAN2z8WmzTuI0FsjgrBM=";
+ 
+   ldflags = [ "-s" "-w" "-X main.version=v${version}" "-X main.prerelease=" ];
+ 
