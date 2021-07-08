@@ -1,33 +1,33 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginxQuic: 1fec68e322d0 -> 5b0c229ba5fe
-Date: Thu, 08 Jul 2021 21:45:10 +0000
-Message-ID: <129693.patch.95805c32408c@nixpkgs.nixlore.dev>
-In-Reply-To: <129693@nixpkgs.nixlore.dev>
-References: <129693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginxMainline: 1.21.0 -> 1.21.1
+Date: Thu, 08 Jul 2021 21:45:26 +0000
+Message-ID: <129694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129693/commits/95805c32408ca8e0540cb90a3ecc5666d44b2f4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129694
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/quic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://nginx.org/en/CHANGES
 
-diff --git a/pkgs/servers/http/nginx/quic.nix b/pkgs/servers/http/nginx/quic.nix
-index a8864864721e..8bb383d59964 100644
---- a/pkgs/servers/http/nginx/quic.nix
-+++ b/pkgs/servers/http/nginx/quic.nix
-@@ -6,8 +6,8 @@
- callPackage ./generic.nix args {
-   src = fetchhg {
-     url = "https://hg.nginx.org/nginx-quic";
--    rev = "1fec68e322d0"; # branch=quic
--    sha256 = "0nr1mjic215yc6liyv1kfwhfdija3q2sw3qdwibds5vkg330vmw8";
-+    rev = "5b0c229ba5fe"; # branch=quic
-+    sha256 = "1bb6n6b4nkc1cfllj75lwr4gjijl8883bkcvq8ncg7r4s5xs7r90";
-   };
- 
-   preConfigure = ''
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129694
+base-commit: 805e945e82cd7f21830436b11a504d6210ed83fa
