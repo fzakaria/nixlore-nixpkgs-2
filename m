@@ -1,52 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inklecate: init at 1.0.0
-Date: Thu, 08 Jul 2021 04:58:24 +0000
-Message-ID: <129591.c876125967@nixpkgs.nixlore.dev>
-In-Reply-To: <129591@nixpkgs.nixlore.dev>
-References: <129591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] soundux: init at 0.2.7
+Date: Thu, 08 Jul 2021 05:01:16 +0000
+Message-ID: <129571.rc665870895@nixpkgs.nixlore.dev>
+In-Reply-To: <129571.rc665719706@nixpkgs.nixlore.dev>
+References: <129571@nixpkgs.nixlore.dev> <129571.rc665719706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129591#issuecomment-876125967
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129571#discussion_r665870895
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129591` at 95b6a047 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/soundux/default.nix b/pkgs/applications/audio/soundux/default.nix
+> @@ -0,0 +1,59 @@
+> +{
+> +  lib, stdenv, fetchFromGitHub, cmake, ninja, pkg-config, makeWrapper, wrapGAppsHook,
+> +  libappindicator-gtk3, openssl, pipewire, pulseaudio, webkitgtk, xorg,
+> +  libpulseaudio, libwnck3,
+> +  downloaderSupport ? true, ffmpeg, youtube-dl
+> +}:
 
-  1 package built successfully:
-
-- inklecate
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/compilers/inklecate/default.nix:39:3:
-```
-   |
-39 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 129591` at 95b6a047 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- inklecate
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/compilers/inklecate/default.nix:39:3:
-```
-   |
-39 |   installPhase = ''
-   |   ^
-```
+Most code in nixpkgs follow this. nixpkgs-fmt will format the code in the same way.
