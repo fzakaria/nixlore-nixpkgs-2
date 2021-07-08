@@ -1,36 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysma: 0.6.0 -> 0.6.2
-Date: Thu, 08 Jul 2021 07:50:47 +0000
-Message-ID: <129611.patch.ceaba179c029@nixpkgs.nixlore.dev>
-In-Reply-To: <129611@nixpkgs.nixlore.dev>
-References: <129611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.zha-quirks: 0.0.58 -> 0.0.59
+Date: Thu, 08 Jul 2021 07:53:37 +0000
+Message-ID: <129612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129611/commits/ceaba179c0291840c2470bf879c1f8c82b6c28f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129612
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.0.59
 
-diff --git a/pkgs/development/python-modules/pysma/default.nix b/pkgs/development/python-modules/pysma/default.nix
-index 8a6452fb6682..15d40bce9fa8 100644
---- a/pkgs/development/python-modules/pysma/default.nix
-+++ b/pkgs/development/python-modules/pysma/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "pysma";
--  version = "0.6.0";
-+  version = "0.6.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8e997cf28c3ae7ccc90caa84aa3a3ed9245fac3e9cf76efb1467e4f4800143dc";
-+    sha256 = "sha256-nKnOWVPRFmylwUeb0yApMHdW8vGvPCLlOGkZGNYC128=";
-   };
- 
-   propagatedBuildInputs = [
+Change log: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.59
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129612
+base-commit: 44188d64727f056e1596b89019cda5b92eb0b368
