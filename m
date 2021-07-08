@@ -1,25 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: disable no-semantic-interposition on darwin
-Date: Thu, 08 Jul 2021 17:48:35 +0000
-Message-ID: <129669.rc666401782@nixpkgs.nixlore.dev>
-In-Reply-To: <129669.rc666395075@nixpkgs.nixlore.dev>
-References: <129669@nixpkgs.nixlore.dev> <129669.rc666395075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] soundux: init at 0.2.7
+Date: Thu, 08 Jul 2021 17:51:47 +0000
+Message-ID: <129571.rc666403945@nixpkgs.nixlore.dev>
+In-Reply-To: <129571.rc665719909@nixpkgs.nixlore.dev>
+References: <129571@nixpkgs.nixlore.dev> <129571.rc665719909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129669#discussion_r666401782
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129571#discussion_r666403945
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -40,7 +40,7 @@
->  , static ? stdenv.hostPlatform.isStatic
->  , enableOptimizations ? false
->  # enableNoSemanticInterposition is a subset of the enableOptimizations flag that doesn't harm reproducibility.
-> -, enableNoSemanticInterposition ? true
-> +, enableNoSemanticInterposition ? !stdenv.cc.isClang
+> diff --git a/pkgs/applications/audio/soundux/default.nix b/pkgs/applications/audio/soundux/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    cp -r dist soundux-${version} $out/opt
+> +  '';
+> +
+> +  postFixup = ''
+> +    makeWrapper $out/opt/soundux-${version} $out/bin/soundux \
+> +      --prefix LD_LIBRARY_PATH ":" ${dynamicLibraries} \
+> +      "''${gappsWrapperArgs[@]}" \
+> +      ${lib.optionalString downloaderSupport "--prefix PATH \":\" " + downloaderPath}
 
-What it says right now is: not on clang. 
-
-I left more details on the commit message, isn't that sufficient?
+So do we just not care about line-wrapping then?
