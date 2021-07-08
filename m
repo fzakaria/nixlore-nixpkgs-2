@@ -1,31 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmalert: init
-Date: Thu, 08 Jul 2021 02:05:55 +0000
-Message-ID: <129526.rc665818307@nixpkgs.nixlore.dev>
-In-Reply-To: <129526.patch.50e6d19ae781@nixpkgs.nixlore.dev>
-References: <129526@nixpkgs.nixlore.dev> <129526.patch.50e6d19ae781@nixpkgs.nixlore.dev>
+Subject: Re: Fcitx5 doesn't work on GNOME Wayland
+Date: Thu, 08 Jul 2021 02:06:19 +0000
+Message-ID: <129442.c876061842@nixpkgs.nixlore.dev>
+In-Reply-To: <129442@nixpkgs.nixlore.dev>
+References: <129442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129526#discussion_r665818307
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129442#issuecomment-876061842
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/vmalert.nix b/nixos/modules/services/monitoring/vmalert.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +      serviceConfig = {
-> +        Restart = "on-failure";
-> +        RestartSec = 1;
-> +        StartLimitBurst = 5;
-> +        StateDirectory = "vmalert";
-> +        DynamicUser = true;
-> +        ExecStart = ''
-> +          ${cfg.package}/bin/vmalert -rule /tmp/rules.yaml ${
+Please check https://github.com/fcitx/fcitx5/issues/292#issuecomment-864396920.  
+Wayland support is in progress and you may need xwayland now.  
 
-```suggestion
-          ${cfg.package}/bin/vmalert -rule ${vmalertRulesYAML} ${
-```
 
-Then we don't need the `preStart` script.
+On 2021年7月8日 at 06:19:20, Seong Yong-ju ***@***.******@***.***)) wrote:
+
+> environment.sessionVariables = { NIX_PROFILES = "${concatStringsSep " " (reverseList config.environment.profiles)}"; GTK_IM_MODULE = "fcitx"; QT_IM_MODULE = "fcitx"; XMODIFIERS = ***@***.***=fcitx"; };
+>  
+>  
+> This works great for me!
+>  
+> Use environment.sessionVariables to export GTK_IM_MODULE, QT_IM_MODULE, XMODIFIERS because Wayland session doesn't read set-environment
+> Export NIX_PROFILES, NIX_USER_PROFILE_DIRS, and other Nix basic variables in pam-environment
+>  
+>  
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub(https://github.com/NixOS/nixpkgs/issues/129442#issuecomment-875972207), or unsubscribe(https://github.com/notifications/unsubscribe-auth/AA2BI77XIZ7YSRKDHP5LNDLTWTHGRANCNFSM474XCIKA).
+>  
+>  
+>
