@@ -1,33 +1,53 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fontconfig: 2.13.93 -> 2.13.94
-Date: Thu, 08 Jul 2021 17:37:19 +0000
-Message-ID: <129675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fontconfig: 2.13.93 -> 2.13.94
+Date: Thu, 08 Jul 2021 17:37:20 +0000
+Message-ID: <129675.patch.824c83d7cee7@nixpkgs.nixlore.dev>
+In-Reply-To: <129675@nixpkgs.nixlore.dev>
+References: <129675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129675/commits/824c83d7cee7afdc095ef01a5cc0fc447bb31506
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129675
-base-commit: 9241851595e960e5093d5466564b197170dcc609
+ pkgs/development/libraries/fontconfig/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
+index 075c810131c7..22875e51842a 100644
+--- a/pkgs/development/libraries/fontconfig/default.nix
++++ b/pkgs/development/libraries/fontconfig/default.nix
+@@ -1,5 +1,4 @@
+ { lib, stdenv
+-, fetchpatch
+ , substituteAll
+ , fetchurl
+ , pkg-config
+@@ -15,21 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fontconfig";
+-  version = "2.13.93";
++  version = "2.13.94";
+ 
+   src = fetchurl {
+-    url = "http://fontconfig.org/release/${pname}-${version}.tar.xz";
+-    sha256 = "1850q4k80yxma5g3yxkvyv8i5a3xqzswwml8gjy3jmywx8qqd5pa";
++    url = "https://www.freedesktop.org/software/fontconfig/release/${pname}-${version}.tar.xz";
++    sha256 = "0g004r0bkkqz00mpm3svnnxn7d83158q0yb9ggxryizxfg5m5w55";
+   };
+ 
+-  patches = [
+-    # Fix build with no docbook2html.
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/60ce9b695ee9d1ac514a61f562e210d3278ba605.patch";
+-      sha256 = "0hfd2jdvsgackdp29dyzf5b1277pnbacihxqh9vdn63rr932ipra";
+-    })
+-  ];
+-
+   outputs = [ "bin" "dev" "lib" "out" ]; # $out contains all the config
+ 
+   nativeBuildInputs = [
