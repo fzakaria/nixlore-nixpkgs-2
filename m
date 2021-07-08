@@ -1,17 +1,15 @@
-From: "d12frosted" <d12frosted@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linker failures when building Haskell libraries on macos
-Date: Thu, 08 Jul 2021 06:21:00 +0000
-Message-ID: <126042.c876163384@nixpkgs.nixlore.dev>
-In-Reply-To: <126042@nixpkgs.nixlore.dev>
-References: <126042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysma: 0.4.3 -> 0.5.0
+Date: Thu, 08 Jul 2021 11:33:14 +0000
+Message-ID: <125941.c876364204@nixpkgs.nixlore.dev>
+In-Reply-To: <125941@nixpkgs.nixlore.dev>
+References: <125941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126042#issuecomment-876163384
-X-GitHub-Login: d12frosted
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125941#issuecomment-876364204
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If so, then it might be a nixUnstable problem.
-
-Sorry missed this part. Might be the issue with nixUnstable, but not sure how to downgrade - I am managing my env using flakes and once I try to go down, I can't build my env. Will try again later.
+I have cherry-picked this change into my staging tree, thank you!
