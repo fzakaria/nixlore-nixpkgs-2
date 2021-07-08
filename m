@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] bore: init at 0.3.3 (#129295)
-Date: Thu, 08 Jul 2021 06:48:37 +0000
-Message-ID: <129495.merged.1625726917@nixpkgs.nixlore.dev>
-In-Reply-To: <129495@nixpkgs.nixlore.dev>
-References: <129495@nixpkgs.nixlore.dev>
+Subject: Re: mysql 8.0.22 -> 8.0.25
+Date: Thu, 08 Jul 2021 06:49:20 +0000
+Message-ID: <129551.c876178007@nixpkgs.nixlore.dev>
+In-Reply-To: <129551@nixpkgs.nixlore.dev>
+References: <129551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129495
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129551#issuecomment-876178007
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as dc3497f188afb30f2293e849eeb062ba7a7385f3.
+Hello @aanderse, thank you for your response.
+
+I forgot to mention I already tried to set the `11, 14, 20` C++ standards to no avail. Specifically, I tried to set `CMAKE_CXX_FLAGS=-std=c++{11|14|20}` and `CXX_STANDARD=14`.
+
+Is there anything else I can try?
+
+EDIT: the linked Gentoo issue refers to GCC 11 while the GCC version I used is 10.3.
+EDIT 2: Tried also with GCC 11.1, same results.
