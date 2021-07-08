@@ -1,36 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-cases: 3.6.2 -> 3.6.3
-Date: Thu, 08 Jul 2021 19:56:50 +0000
-Message-ID: <129680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-cases: 3.6.2 -> 3.6.3
+Date: Thu, 08 Jul 2021 19:56:51 +0000
+Message-ID: <129680.patch.4ac01bafa085@nixpkgs.nixlore.dev>
+In-Reply-To: <129680@nixpkgs.nixlore.dev>
+References: <129680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129680/commits/4ac01bafa08529e681df330505df19e9396f1e37
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.6.3
-
-Change log: https://github.com/smarie/python-pytest-cases/releases/tag/3.6.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129680
-base-commit: 03a8b402c5f820f045806de36187f27355640cb8
+ pkgs/development/python-modules/pytest-cases/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-cases/default.nix b/pkgs/development/python-modules/pytest-cases/default.nix
+index 9bee3808c5a7..592a13506936 100644
+--- a/pkgs/development/python-modules/pytest-cases/default.nix
++++ b/pkgs/development/python-modules/pytest-cases/default.nix
+@@ -10,12 +10,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-cases";
+-  version = "3.6.2";
++  version = "3.6.3";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1hipm73s97dx37la57aif1x7myidirfslr1k6apvwyc2929y2lsk";
++    sha256 = "sha256-ExNiaSQGFbx5BB+K+PyW4OPghdpy3SKxhiVFH9okQ7g=";
+   };
+ 
+   nativeBuildInputs = [
