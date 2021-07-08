@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.apache-airflow: 1.10.5 -> 2.1.1
-Date: Thu, 08 Jul 2021 11:47:24 +0000
-Message-ID: <128632.rc666118949@nixpkgs.nixlore.dev>
-In-Reply-To: <128632.patch.f41d6886eea4@nixpkgs.nixlore.dev>
-References: <128632@nixpkgs.nixlore.dev> <128632.patch.f41d6886eea4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [21.05] gitlab: 13.12.4 -> 14.0.5
+Date: Thu, 08 Jul 2021 11:49:44 +0000
+Message-ID: <128964.c876372969@nixpkgs.nixlore.dev>
+In-Reply-To: <128964@nixpkgs.nixlore.dev>
+References: <128964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632#discussion_r666118949
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128964#issuecomment-876372969
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix b/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
-> @@ -1,20 +1,39 @@
-> [...]
-> +    repo = "sqlalchemy_jsonfield";
-> +    rev = version;
-> +    sha256 = "1g5hwcnx7w7vv2021kfcsrnaflpvx6jbyvs6g5p185aipiq3j575";
-> +    leaveDotGit = true;
->    };
->  
-> -  buildInputs = [ setuptools-scm ];
-> +  nativeBuildInputs = [ git setuptools-scm ];
+> Hmmh - On a quick search, I didn't really find an awful lot of information on how to upgrade the PostgreSQL data state.
+> 
+> That's not really the fault of the GitLab module, but I'm somewhat hesitant to force users to upgrade that version mid-release, if there's not enough documentation to do so.
 
-Can we use ``SETUPTOOLS_SCM_PRETEND_VERSION = "v${version}";`` instead of git and leaving .git?
+I understand that it's not great, but my reasoning from the first post applies: Users will _have to_ upgrade their databases if they want to receive security and bug fixes until the end of the 21.05 release cycle.
+
+The manual section for it is here: https://nixos.org/manual/nixos/stable/index.html#module-services-postgres-upgrading
