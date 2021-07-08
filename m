@@ -1,88 +1,49 @@
-From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/39] micromamba: init at 0.14.1
-Date: Thu, 08 Jul 2021 17:13:07 +0000
-Message-ID: <129672.patch.7eaf29cb05c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/39] chia: 1.1.7 -> 1.2.0
+Date: Thu, 08 Jul 2021 17:13:08 +0000
+Message-ID: <129672.patch.a6f192f24b4f@nixpkgs.nixlore.dev>
 In-Reply-To: <129672@nixpkgs.nixlore.dev>
 References: <129672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/7eaf29cb05c284cf7c0a30c70a4381e81420d144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/a6f192f24b4f97416ea7ee56ac540ddeb49e2adc
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package-management/micromamba/default.nix | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/tools/package-management/micromamba/default.nix
+ pkgs/applications/blockchains/chia/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/package-management/micromamba/default.nix b/pkgs/tools/package-management/micromamba/default.nix
-new file mode 100644
-index 000000000000..a7e563ce67e5
---- /dev/null
-+++ b/pkgs/tools/package-management/micromamba/default.nix
-@@ -0,0 +1,49 @@
-+{ lib, stdenv, fetchFromGitHub, cmake
-+, cli11, nlohmann_json, curl, libarchive, libyamlcpp, libsolv, reproc
-+}:
-+
-+let
-+  libsolv' = libsolv.overrideAttrs (oldAttrs: {
-+    cmakeFlags = oldAttrs.cmakeFlags ++ [
-+      "-DENABLE_CONDA=true"  # Maybe enable this in the original libsolv package? No idea about the implications.
-+    ];
-+  });
-+in
-+stdenv.mkDerivation rec {
-+  pname = "micromamba";
-+  version = "0.14.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "mamba-org";
-+    repo = "mamba";
-+    rev = version;
-+    sha256 = "0a5kmwk44ll4d8b2akjc0vm6ap9jfxclcw4fclvjxr2in3am9256";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [
-+    cli11
-+    nlohmann_json
-+    curl
-+    libarchive
-+    libyamlcpp
-+    libsolv'
-+    reproc
-+    # python3Packages.pybind11 # Would be necessary if someone wants to build with bindings I guess.
-+  ];
-+
-+  cmakeFlags = [
-+    "-DBUILD_BINDINGS=OFF" # Fails to build, I don't think it's necessary for now.
-+    "-DBUILD_EXE=ON"
-+  ];
-+
-+  CXXFLAGS = "-DMAMBA_USE_STD_FS";
-+
-+  meta = with lib; {
-+    description = "Reimplementation of the conda package manager";
-+    homepage = "https://github.com/mamba-org/mamba";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ mausch ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be0b60596998..4761ca23d21b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30938,6 +30938,8 @@ in
+diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+index 9bcc2ee3b467..4b0b8e75748d 100644
+--- a/pkgs/applications/blockchains/chia/default.nix
++++ b/pkgs/applications/blockchains/chia/default.nix
+@@ -6,13 +6,13 @@
  
-   mas = callPackage ../os-specific/darwin/mas { };
+ python3Packages.buildPythonApplication rec {
+   pname = "chia";
+-  version = "1.1.7";
++  version = "1.2.0";
  
-+  micromamba = callPackage ../tools/package-management/micromamba { };
-+
-   moltengamepad = callPackage ../misc/drivers/moltengamepad { };
+   src = fetchFromGitHub {
+     owner = "Chia-Network";
+     repo = "chia-blockchain";
+     rev = version;
+-    sha256 = "05hcckkv3vhz172w9kp5lh4srakizx1l383dijs50vgx2bj30m8v";
++    sha256 = "sha256-P5oWOQgyj+/Ia21R4PB6ID/iUPKBnW9/X5EF6RZjzS8=";
+   };
  
-   openzwave = callPackage ../development/libraries/openzwave { };
+   patches = [
+@@ -70,8 +70,8 @@ python3Packages.buildPythonApplication rec {
+       --replace "aiohttp==3.7.4" "aiohttp>=3.7.4" \
+       --replace "sortedcontainers==2.3.0" "sortedcontainers>=2.3.0" \
+       --replace "click==7.1.2" "click>=7.1.2" \
+-      --replace "clvm_rs==0.1.7" "clvm_rs>=0.1.7" \
+-      --replace "clvm==0.9.6" "clvm>=0.9.6" \
++      --replace "clvm_rs==0.1.8" "clvm_rs>=0.1.8" \
++      --replace "clvm==0.9.7" "clvm>=0.9.7" \
+   '';
+ 
+   preCheck = ''
