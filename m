@@ -1,37 +1,70 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.azure-servicebus: 7.3.0 -> 7.3.1
-Date: Thu, 08 Jul 2021 20:37:07 +0000
-Message-ID: <129685.patch.f06a1b40fefd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.azure-mgmt-extendedlocation: init at 1.0.0b2
+Date: Thu, 08 Jul 2021 20:37:08 +0000
+Message-ID: <129685.patch.2acb3f3b34a6@nixpkgs.nixlore.dev>
 In-Reply-To: <129685@nixpkgs.nixlore.dev>
 References: <129685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129685/commits/f06a1b40fefd10d4dc9d272eefbbb40732787599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129685/commits/2acb3f3b34a68d512d64cdc3911690131f275766
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-servicebus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../azure-mgmt-extendedlocation/default.nix   | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-mgmt-extendedlocation/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-servicebus/default.nix b/pkgs/development/python-modules/azure-servicebus/default.nix
-index 93f70108c359..bc88fece7710 100644
---- a/pkgs/development/python-modules/azure-servicebus/default.nix
-+++ b/pkgs/development/python-modules/azure-servicebus/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-extendedlocation/default.nix b/pkgs/development/python-modules/azure-mgmt-extendedlocation/default.nix
+new file mode 100644
+index 000000000000..a63810af11cc
+--- /dev/null
++++ b/pkgs/development/python-modules/azure-mgmt-extendedlocation/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildPythonPackage, fetchPypi
++, azure-common
++, azure-mgmt-core
++, msrest
++}:
++
++buildPythonPackage rec {
++  pname = "azure-mgmt-extendedlocation";
++  version = "1.0.0b2";
++
++  src = fetchPypi {
++    inherit pname version;
++    extension = "zip";
++    sha256 = "sha256-mjfH35T81JQ97jVgElWmZ8P5MwXVxZQv/QJKNLS3T8A=";
++  };
++
++  propagatedBuildInputs = [
++    azure-common
++    azure-mgmt-core
++    msrest
++  ];
++
++  pythonImportsCheck = [ "azure.mgmt.extendedlocation" ];
++
++  meta = with lib; {
++    description = "Microsoft Azure Extendedlocation Management Client Library for Python";
++    homepage = "https://github.com/Azure/azure-sdk-for-python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c8d101cc282d..4068c616c53b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -823,6 +823,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "azure-servicebus";
--  version = "7.3.0";
-+  version = "7.3.1";
+   azure-mgmt-eventhub = callPackage ../development/python-modules/azure-mgmt-eventhub { };
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "sha256-NigQxqZjekZjlu6wSrziVwbEBclxfwSK4svd0eHPKr8=";
-+    sha256 = "dc162fc572087cdf53065a2ea9517b002a6702cf382f998d69903d68c16c731e";
-   };
++  azure-mgmt-extendedlocation = callPackage ../development/python-modules/azure-mgmt-extendedlocation { };
++
+   azure-mgmt-hanaonazure = callPackage ../development/python-modules/azure-mgmt-hanaonazure { };
  
-   propagatedBuildInputs = [
+   azure-mgmt-hdinsight = callPackage ../development/python-modules/azure-mgmt-hdinsight { };
