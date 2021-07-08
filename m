@@ -1,29 +1,34 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kinect-audio-setup: init at 0.5
-Date: Thu, 08 Jul 2021 21:01:53 +0000
-Message-ID: <121881.rc666516233@nixpkgs.nixlore.dev>
-In-Reply-To: <121881.rc632927050@nixpkgs.nixlore.dev>
-References: <121881@nixpkgs.nixlore.dev> <121881.rc632927050@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jul 2021 21:12:06 +0000
+Message-ID: <121881.rc666521678@nixpkgs.nixlore.dev>
+In-Reply-To: <121881.patch.100a01c27277@nixpkgs.nixlore.dev>
+References: <121881@nixpkgs.nixlore.dev> <121881.patch.100a01c27277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121881#discussion_r666516233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121881#discussion_r666521678
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/kinect-audio-setup/default.nix b/pkgs/os-specific/linux/kinect-audio-setup/default.nix
-> @@ -0,0 +1,78 @@
+> @@ -0,0 +1,87 @@
 > [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/libexec/ $out/lib/firmware $out/lib/udev/rules.d
-> +
-> +    install -Dm755 kinect_upload_fw/kinect_upload_fw $out/libexec/
-> +
-> +    7z e -y -r "${FIRMWARE}" "UACFirmware.*" >/dev/null
+> +  firmwareUrl = "https://download.microsoft.com/download/F/9/9/F99791F2-D5BE-478A-B77A-830AD14950C3/KinectSDK-v1.0-beta2-x86.msi";
+> +  # The original URL "https://research.microsoft.com/en-us/um/legal/kinectsdk-tou_noncommercial.htm"
+> +  # redirects to the following url:
+> +  licenseUrl = "https://www.microsoft.com/en-us/legal/terms-of-use";
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "kinect-audio-setup";
+> +  version = "0.5";
 
-If somebody actually reads the build logs there is likely something they are looking for. I prefer verbosity over silent command execution in that case.
+```suggestion
+  # On update: Make sure that the `firmwareURL` is still in sync with upstream.
+  # If the project structure hasn't changed you can find the URL in the
+  # `kinect_fetch_fw` file in the project source.
+  version = "0.5";
+```
 
-The hidden information is not terribly important in this case though, so this is not a blocker for merge.
+In case there is another update in the future.
