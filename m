@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustCrate does not support features with spaces
-Date: Thu, 17 Jun 2021 06:27:55 +0000
-Message-ID: <90605.c862964894@nixpkgs.nixlore.dev>
-In-Reply-To: <90605@nixpkgs.nixlore.dev>
-References: <90605@nixpkgs.nixlore.dev>
+Subject: Re: Characters from Zapf Dingbats in PDF are not rendered (poppler/fontconfig)
+Date: Thu, 08 Jul 2021 00:22:49 +0000
+Message-ID: <90705.c876020986@nixpkgs.nixlore.dev>
+In-Reply-To: <90705@nixpkgs.nixlore.dev>
+References: <90705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90605#issuecomment-862964894
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90705#issuecomment-876020986
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
