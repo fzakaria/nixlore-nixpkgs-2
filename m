@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RealityAnomaly" <RealityAnomaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] theharvester: 3.2.3 -> 4.0.0
-Date: Thu, 08 Jul 2021 21:47:00 +0000
-Message-ID: <129474.c876767362@nixpkgs.nixlore.dev>
-In-Reply-To: <129474@nixpkgs.nixlore.dev>
-References: <129474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/security/sgx: init
+Date: Thu, 08 Jul 2021 22:04:40 +0000
+Message-ID: <129432.c876775383@nixpkgs.nixlore.dev>
+In-Reply-To: <129432@nixpkgs.nixlore.dev>
+References: <129432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129474#issuecomment-876767362
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432#issuecomment-876775383
+X-GitHub-Login: RealityAnomaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129474` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python38Packages.slowapi
-- python39Packages.slowapi
-- theharvester
+Did some more testing, and apparently the current version of the `isgx` module we have is not supported by all platforms, namely, the Intel CPU in my tablet that does not support FLC. The version I had was using the latest unstable master version. I will add a commit to this PR that updates it to the unstable version.
