@@ -1,15 +1,15 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mark wshowkeys as broken or drop
-Date: Thu, 08 Jul 2021 00:23:40 +0000
-Message-ID: <129362.c876021309@nixpkgs.nixlore.dev>
-In-Reply-To: <129362@nixpkgs.nixlore.dev>
-References: <129362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: fix incorrect segment length in hls
+Date: Thu, 08 Jul 2021 00:32:03 +0000
+Message-ID: <129317.merged.1625704323@nixpkgs.nixlore.dev>
+In-Reply-To: <129317@nixpkgs.nixlore.dev>
+References: <129317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129362#issuecomment-876021309
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129317
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We will also need to update #57602
+Merged into staging as f56f2a7cbd79c8c92d24fd5eb39134c6be8165cc.
