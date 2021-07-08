@@ -1,42 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infracost: 0.9.2 -> 0.9.3
-Date: Thu, 08 Jul 2021 05:49:48 +0000
-Message-ID: <129607.patch.375a23f22f04@nixpkgs.nixlore.dev>
-In-Reply-To: <129607@nixpkgs.nixlore.dev>
-References: <129607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphviz: 2.47.2 -> 2.47.3
+Date: Thu, 08 Jul 2021 05:58:38 +0000
+Message-ID: <129560.r701665890@nixpkgs.nixlore.dev>
+In-Reply-To: <129560@nixpkgs.nixlore.dev>
+References: <129560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129607/commits/375a23f22f048a98cab01cc698daf5ecd8936942
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129560#pullrequestreview-701665890
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/infracost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/infracost/default.nix b/pkgs/tools/misc/infracost/default.nix
-index abe1872c67fd..764e9ff5d777 100644
---- a/pkgs/tools/misc/infracost/default.nix
-+++ b/pkgs/tools/misc/infracost/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "infracost";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "infracost";
-     rev = "v${version}";
-     repo = "infracost";
--    sha256 = "sha256-TM+7Am5hoiRk/StAwCh5yAN1GKv3oPun38pvhArBoJg=";
-+    sha256 = "sha256-3AH/VUKIno/jObep5GNfIpyOW5TcfZ5UZyornJWTGOw=";
-   };
- 
--  vendorSha256 = "sha256-6sMtM7MTFTDXwH8AKr5Dxq8rPqE92xzcWqBTixcPi+8=";
-+  vendorSha256 = "sha256-zMEtVPyzwW4SrbpydDFDqgHEC0/khkrSxlEnQ5I0he8=";
- 
-   checkInputs = [ terraform ];
-   checkPhase = "make test";
+Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
