@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.gdb fails to build
-Date: Thu, 08 Jul 2021 00:22:43 +0000
-Message-ID: <108697.c876020931@nixpkgs.nixlore.dev>
-In-Reply-To: <108697@nixpkgs.nixlore.dev>
-References: <108697@nixpkgs.nixlore.dev>
+Subject: Re: Taskserver not available after reboot
+Date: Thu, 08 Jul 2021 00:22:44 +0000
+Message-ID: <108662.c876020942@nixpkgs.nixlore.dev>
+In-Reply-To: <108662@nixpkgs.nixlore.dev>
+References: <108662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108697#issuecomment-876020931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108662#issuecomment-876020942
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
