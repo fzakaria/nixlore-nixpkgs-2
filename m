@@ -1,40 +1,27 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.7.1 -> 5.8.0
-Date: Thu, 08 Jul 2021 10:31:51 +0000
-Message-ID: <129633.patch.5a5d6a785a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <129633@nixpkgs.nixlore.dev>
-References: <129633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apksigcopier: 1.0.0 -> 1.0.1
+Date: Thu, 08 Jul 2021 10:49:23 +0000
+Message-ID: <129627.rc666083597@nixpkgs.nixlore.dev>
+In-Reply-To: <129627.rc666062801@nixpkgs.nixlore.dev>
+References: <129627@nixpkgs.nixlore.dev> <129627.rc666062801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129633/commits/5a5d6a785a4ccf5ca00c44ba4a6902830c082434
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129627#discussion_r666083597
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/apksigcopier/default.nix b/pkgs/development/tools/apksigcopier/default.nix
+> @@ -42,12 +42,12 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> -      apksigcopier is a tool for copying APK signatures from a signed APK
+> -      to an unsigned one (in order to verify reproducible builds).  It can
+> -      also be used to compare two APKs with different signatures.  Its
+> -      command-line tool offers four operations:
+> +      apksigcopier is a tool for copying android APK signatures from a
+> +      signed APK to an unsigned one (in order to verify reproducible
+> +      builds).  It can also be used to compare two APKs with different
+> +      signatures.  Its command-line tool offers four operations:
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index a9de901cd870..9357a02a640e 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -28,7 +28,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.7.1"; # Please backport all updates to the stable channel.
-+  version = "5.8.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -38,7 +38,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "1hjykjqf3n20aab9g3bwk5w8x8v61320xv6z4iqrwwdzfkb3ly20";
-+    sha256 = "0icwmlnnnlsj2g1p2q4lf7hlhys3rakaim7bah5qkmhwkrzkk30y";
-   };
- 
-   nativeBuildInputs = [
+The two spaces are not rendered at search.nixos.org anyway together with the reflowing. We might as well remove that to make it easier to read.
