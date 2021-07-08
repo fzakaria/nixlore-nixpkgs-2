@@ -1,15 +1,27 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vk-cli: init at 0.7.6
-Date: Thu, 08 Jul 2021 09:56:38 +0000
-Message-ID: <128906.c876302830@nixpkgs.nixlore.dev>
-In-Reply-To: <128906@nixpkgs.nixlore.dev>
-References: <128906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udevil: refactor and fix #35650
+Date: Thu, 08 Jul 2021 10:24:36 +0000
+Message-ID: <128841.rc666067443@nixpkgs.nixlore.dev>
+In-Reply-To: <128841.patch.ec5c08171518@nixpkgs.nixlore.dev>
+References: <128841@nixpkgs.nixlore.dev> <128841.patch.ec5c08171518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128906#issuecomment-876302830
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128841#discussion_r666067443
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Okay, I'll fix it later. please check the rest of the PR.
+> diff --git a/pkgs/applications/misc/udevil/default.nix b/pkgs/applications/misc/udevil/default.nix
+> @@ -19,11 +27,18 @@ stdenv.mkDerivation {
+> [...]
+> +
+> +  meta = with lib; {
+>      description = "A command line Linux program which mounts and unmounts removable devices without a password, shows device info, and monitors device changes";
+>      homepage = "https://ignorantguru.github.io/udevil/";
+> -    platforms = lib.platforms.linux;
+> -    license = lib.licenses.gpl3;
+> +    platforms = platforms.linux;
+> +    license = licenses.gpl3;
+
+Do you know if the license is gpl3Only or gpl3Plus?
