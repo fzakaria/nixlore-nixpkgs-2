@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update luajit
-Date: Thu, 08 Jul 2021 11:39:38 +0000
-Message-ID: <129542.merged.1625744378@nixpkgs.nixlore.dev>
-In-Reply-To: <129542@nixpkgs.nixlore.dev>
-References: <129542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: add PGO support
+Date: Thu, 08 Jul 2021 11:41:38 +0000
+Message-ID: <129503.rc666115442@nixpkgs.nixlore.dev>
+In-Reply-To: <129503.rc666052872@nixpkgs.nixlore.dev>
+References: <129503@nixpkgs.nixlore.dev> <129503.rc666052872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129542
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129503#discussion_r666115442
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c1ff84d7d024a03b9cdee27d2a960d1857e8a5a.
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -269,6 +285,11 @@ buildStdenv.mkDerivation ({
+> [...]
+>      configureFlagsArray+=("--with-google-location-service-api-keyfile=$TMPDIR/ga")
+>      configureFlagsArray+=("--with-google-safebrowsing-api-keyfile=$TMPDIR/ga")
+> +  '') + (lib.optionalString (ltoSupport && pgoSupport) ''
+> +    configureFlagsArray+=("--enable-lto=cross")
+> +    configureFlagsArray+=("--enable-profile-use=cross")
+> +    configureFlagsArray+=("--with-pgo-jarlog=${pgo}/en-US.log")
+> +    configureFlagsArray+=("--with-pgo-profile-path=${pgo}/merged.profdata")
+>    '') + ''
+
+This breaks readability big time, please don't.
