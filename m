@@ -1,15 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: disable no-semantic-interposition on darwin
-Date: Thu, 08 Jul 2021 19:47:01 +0000
-Message-ID: <129669.c876699156@nixpkgs.nixlore.dev>
-In-Reply-To: <129669@nixpkgs.nixlore.dev>
-References: <129669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-cases: 3.6.2 -> 3.6.3
+Date: Thu, 08 Jul 2021 19:56:50 +0000
+Message-ID: <129680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129669#issuecomment-876699156
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129680
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`-fno-semantic-interposition` is available from clang 10 onwards. We are looking to use clang 11 as the default on all platforms in the near future (<https://github.com/NixOS/nixpkgs/pull/126411>), so we'll be able to reenable this on darwin hopefully soon. Ideally we would do a version check on that conditional, so it could work on aarch64-darwin already today.
+###### Motivation for this change
+Update to latest upstream release 3.6.3
+
+Change log: https://github.com/smarie/python-pytest-cases/releases/tag/3.6.3
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129680
+base-commit: 03a8b402c5f820f045806de36187f27355640cb8
