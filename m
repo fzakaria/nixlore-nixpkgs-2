@@ -1,113 +1,56 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/51] ghc: Refactor: Extract `ghcBinDists`
-Date: Thu, 08 Jul 2021 05:31:18 +0000
-Message-ID: <129606.patch.67e8744ef845@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/51] haskell.compiler.ghc8102Binary: Fix build on i686.
+Date: Thu, 08 Jul 2021 05:31:19 +0000
+Message-ID: <129606.patch.8a2de701f7af@nixpkgs.nixlore.dev>
 In-Reply-To: <129606@nixpkgs.nixlore.dev>
 References: <129606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129606/commits/67e8744ef8450d6bf6d529ed13dc7172842be425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129606/commits/8a2de701f7afb543fb8bd920351715bfabbe7706
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The library override that was present in the code referred to a
+name that isn't even used in current GHC bindists.
+
+Tested with:
+
+    NIX_PATH=nixpkgs=. nix-build --no-link -A haskell.compiler.ghc8102Binary --argstr system i686-linux
 ---
- .../compilers/ghc/8.10.2-binary.nix           | 71 +++++++++++--------
- 1 file changed, 43 insertions(+), 28 deletions(-)
+ pkgs/development/compilers/ghc/8.10.2-binary.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-index a0e84c4502be..69708add3e1b 100644
+index 69708add3e1b..760c22698681 100644
 --- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
 +++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-@@ -14,6 +14,47 @@
- assert stdenv.targetPlatform == stdenv.hostPlatform;
+@@ -1,5 +1,6 @@
+ { lib, stdenv
+ , fetchurl, perl, gcc
++, ncurses5
+ , ncurses6, gmp, glibc, libiconv, numactl
+ , llvmPackages
  
- let
-+  downloadsUrl = "https://downloads.haskell.org/ghc";
-+
-+  version = "8.10.2";
-+
-+  # Information about available bindists that we use in the build.
-+  ghcBinDists = {
-+    i686-linux = {
-+      src = {
-+        url = "${downloadsUrl}/${version}/ghc-${version}-i386-deb9-linux.tar.xz";
-+        sha256 = "0bvwisl4w0z5z8z0da10m9sv0mhm9na2qm43qxr8zl23mn32mblx";
-+      };
-+    };
-+    x86_64-linux = {
-+      src = {
-+        url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-deb10-linux.tar.xz";
-+        sha256 = "0chnzy9j23b2wa8clx5arwz8wnjfxyjmz9qkj548z14cqf13slcl";
-+      };
-+    };
-+    armv7l-linux = {
-+      src = {
-+        url = "${downloadsUrl}/${version}/ghc-${version}-armv7-deb10-linux.tar.xz";
-+        sha256 = "1j41cq5d3rmlgz7hzw8f908fs79gc5mn3q5wz277lk8zdf19g75v";
-+      };
-+    };
-+    aarch64-linux = {
-+      src = {
-+        url = "${downloadsUrl}/${version}/ghc-${version}-aarch64-deb10-linux.tar.xz";
-+        sha256 = "14smwl3741ixnbgi0l51a7kh7xjkiannfqx15b72svky0y4l3wjw";
-+      };
-+    };
-+    x86_64-darwin = {
-+      src = {
-+        url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-apple-darwin.tar.xz";
-+        sha256 = "1hngyq14l4f950hzhh2d204ca2gfc98pc9xdasxihzqd1jq75dzd";
-+      };
-+    };
-+  };
-+
-+  binDistUsed = ghcBinDists.${stdenv.hostPlatform.system}
-+    or (throw "cannot bootstrap GHC on this platform");
-+
+@@ -58,7 +59,11 @@ let
    useLLVM = !stdenv.targetPlatform.isx86;
  
    libPath = lib.makeLibraryPath ([
-@@ -30,40 +71,14 @@ let
-        ''"$(cat $NIX_CC/nix-support/dynamic-linker)"''
-     else
-       "${lib.getLib glibc}/lib/ld-linux*";
--
--  downloadsUrl = "https://downloads.haskell.org/ghc";
--
- in
+-    ncurses6 gmp
++    # The i686-linux bindist provided by GHC HQ is currently built on Debian 9,
++    # which link it against `libtinfo.so.5` (ncurses 5).
++    # Other bindists are linked `libtinfo.so.6` (ncurses 6).
++    (if stdenv.hostPlatform.system == "i686-linux" then ncurses5 else ncurses6)
++    gmp
+   ] ++ lib.optional (stdenv.hostPlatform.isDarwin) libiconv
+     ++ lib.optional (stdenv.hostPlatform.isAarch64) numactl);
  
- stdenv.mkDerivation rec {
--  version = "8.10.2";
-+  inherit version;
+@@ -124,7 +129,6 @@ stdenv.mkDerivation rec {
+     # Rename needed libraries and binaries, fix interpreter
+     lib.optionalString stdenv.isLinux ''
+       find . -type f -perm -0100 -exec patchelf \
+-          --replace-needed libncurses${lib.optionalString stdenv.is64bit "w"}.so.6 libncurses.so \
+           --interpreter ${glibcDynLinker} {} \;
  
-   name = "ghc-${version}-binary";
- 
--  # https://downloads.haskell.org/~ghc/8.10.2/
--  src = fetchurl ({
--    i686-linux = {
--      url = "${downloadsUrl}/${version}/ghc-${version}-i386-deb9-linux.tar.xz";
--      sha256 = "0bvwisl4w0z5z8z0da10m9sv0mhm9na2qm43qxr8zl23mn32mblx";
--    };
--    x86_64-linux = {
--      url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-deb10-linux.tar.xz";
--      sha256 = "0chnzy9j23b2wa8clx5arwz8wnjfxyjmz9qkj548z14cqf13slcl";
--    };
--    armv7l-linux = {
--      url = "${downloadsUrl}/${version}/ghc-${version}-armv7-deb10-linux.tar.xz";
--      sha256 = "1j41cq5d3rmlgz7hzw8f908fs79gc5mn3q5wz277lk8zdf19g75v";
--    };
--    aarch64-linux = {
--      url = "${downloadsUrl}/${version}/ghc-${version}-aarch64-deb10-linux.tar.xz";
--      sha256 = "14smwl3741ixnbgi0l51a7kh7xjkiannfqx15b72svky0y4l3wjw";
--    };
--    x86_64-darwin = {
--      url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-apple-darwin.tar.xz";
--      sha256 = "1hngyq14l4f950hzhh2d204ca2gfc98pc9xdasxihzqd1jq75dzd";
--    };
--  }.${stdenv.hostPlatform.system}
--    or (throw "cannot bootstrap GHC on this platform"));
-+  src = fetchurl binDistUsed.src;
- 
-   nativeBuildInputs = [ perl ];
-   propagatedBuildInputs = lib.optionals useLLVM [ llvmPackages.llvm ];
+       sed -i "s|/usr/bin/perl|perl\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
