@@ -1,31 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/39] home-assistant: update component-packages
-Date: Thu, 08 Jul 2021 17:13:01 +0000
-Message-ID: <129672.patch.406b6a53e2f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/39] pythonPackages.chiapos: 1.0.2 -> 1.0.3
+Date: Thu, 08 Jul 2021 17:13:02 +0000
+Message-ID: <129672.patch.9d33dd4c0a39@nixpkgs.nixlore.dev>
 In-Reply-To: <129672@nixpkgs.nixlore.dev>
 References: <129672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/406b6a53e2f83c8c8484d3888a92c5493a577fb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/9d33dd4c0a390b7d6aad60c0baecf0d2775cc3f7
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/chiapos/default.nix           | 4 ++--
+ .../python-modules/chiapos/dont_fetch_dependencies.patch      | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index dbe9c938c678..123984e66a49 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -287,7 +287,7 @@
-     "fritzbox" = ps: with ps; [ pyfritzhome ];
-     "fritzbox_callmonitor" = ps: with ps; [ fritzconnection ];
-     "fritzbox_netmonitor" = ps: with ps; [ fritzconnection ];
--    "fronius" = ps: with ps; [ ]; # missing inputs: pyfronius
-+    "fronius" = ps: with ps; [ pyfronius ];
-     "frontend" = ps: with ps; [ aiohttp-cors home-assistant-frontend pillow ];
-     "frontier_silicon" = ps: with ps; [ ]; # missing inputs: afsapi
-     "futurenow" = ps: with ps; [ pyfnip ];
+diff --git a/pkgs/development/python-modules/chiapos/default.nix b/pkgs/development/python-modules/chiapos/default.nix
+index e0a86f499a2a..e9f4e3266543 100644
+--- a/pkgs/development/python-modules/chiapos/default.nix
++++ b/pkgs/development/python-modules/chiapos/default.nix
+@@ -13,12 +13,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "chiapos";
+-  version = "1.0.2";
++  version = "1.0.3";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "09mwj9m9rcvcb3zn6v2xykgd4a9lpwl6c86nwl8d1iqr82gb5hb5";
++    sha256 = "sha256-2Ye0gaOsv/Hg1363E6+NmezsK9EcLEZVKKUHikM2hr0=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch b/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
+index ca18fd292ca8..dc1cfddcc41d 100644
+--- a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
++++ b/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
+@@ -23,7 +23,7 @@ index 9b4a2f5..86f849c 100644
+  FetchContent_Declare(
+    gulrak
+ -  GIT_REPOSITORY https://github.com/gulrak/filesystem.git
+--  GIT_TAG        v1.5.4
++-  GIT_TAG        v1.5.6
+ +  SOURCE_DIR @ghc_filesystem@
+  )
+  FetchContent_MakeAvailable(gulrak)
