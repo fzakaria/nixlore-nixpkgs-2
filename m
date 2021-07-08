@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.numb-nvim: init at 2021-07-05
-Date: Thu, 08 Jul 2021 09:09:19 +0000
-Message-ID: <129601.c876270789@nixpkgs.nixlore.dev>
-In-Reply-To: <129601@nixpkgs.nixlore.dev>
-References: <129601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] vagrant: 2.2.16 -> 2.2.17
+Date: Thu, 08 Jul 2021 09:11:45 +0000
+Message-ID: <129626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129601#issuecomment-876270789
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129626
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Bot-based backport to `release-21.05`, triggered by a label in #129618.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129626
+base-commit: dc3497f188afb30f2293e849eeb062ba7a7385f3
