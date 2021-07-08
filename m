@@ -1,8 +1,8 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librsvg: 2.50.6 -> 2.50.7
-Date: Thu, 08 Jul 2021 06:49:55 +0000
-Message-ID: <129524.closed.1625726995@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jul 2021 06:50:12 +0000
+Message-ID: <129524.reopened.1625727012@nixpkgs.nixlore.dev>
 In-Reply-To: <129524@nixpkgs.nixlore.dev>
 References: <129524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
