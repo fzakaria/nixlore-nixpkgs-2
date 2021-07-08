@@ -1,27 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyfronius: init at 0.5.2
-Date: Thu, 08 Jul 2021 11:51:16 +0000
-Message-ID: <128552.rc666121358@nixpkgs.nixlore.dev>
-In-Reply-To: <128552.rc660154274@nixpkgs.nixlore.dev>
-References: <128552@nixpkgs.nixlore.dev> <128552.rc660154274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.05] sway: 1.6 -> 1.6.1, wlroots: 0.13.0 -> 0.14.0
+Date: Thu, 08 Jul 2021 12:58:37 +0000
+Message-ID: <128459.c876417559@nixpkgs.nixlore.dev>
+In-Reply-To: <128459@nixpkgs.nixlore.dev>
+References: <128459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128552#discussion_r666121358
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128459#issuecomment-876417559
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyfronius/default.nix b/pkgs/development/python-modules/pyfronius/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    sha256 = "077h6qh3c3dp6wdd64137m1lwp8v74k1qqi6l5cc0wgrsq8b0m1x";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    aiohttp
-> +  ];
-> +
-> +  # Project has not published tests yet
+https://octodon.social/@emersion/106544587943751964
+> Alright, I think I fixed all known wlroots 0.14.0 regressions. Some were pretty tricky. 0.14.1 coming soon!
 
-Upstream has added a tag yesterday. Thus, now GitHub is used and the tests are running.
+Just as an FYI (not sure if it's worth it to wait for wlroots 0.14.1 before merging this or not).
