@@ -1,19 +1,15 @@
-From: "tejasag" <tejasag@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nat: init at 2.1.14
-Date: Thu, 08 Jul 2021 07:05:06 +0000
-Message-ID: <129535.c876187121@nixpkgs.nixlore.dev>
-In-Reply-To: <129535@nixpkgs.nixlore.dev>
-References: <129535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat-matrix: 0.2.0 -> 0.3.0
+Date: Thu, 08 Jul 2021 07:09:45 +0000
+Message-ID: <129186.merged.1625728185@nixpkgs.nixlore.dev>
+In-Reply-To: <129186@nixpkgs.nixlore.dev>
+References: <129186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129535#issuecomment-876187121
-X-GitHub-Login: tejasag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129186
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `maintainer-list` is still more or less alphabetically sorted. I guess that you would multiple misplacement but we should try your best.
-> 
-> `all-packages.nix` is indeed a different story. I would put the entry somewhere around line 7142 to have it in the "Application"'s block.
-
-Alright, i'll fix that
+Merged into master as 4d2afb44c163b33f336ed653e3a24b2b6293528c.
