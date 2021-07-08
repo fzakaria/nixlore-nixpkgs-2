@@ -1,35 +1,80 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libtiff: 4.2.0 -> 4.3.0; adopt
-Date: Thu, 08 Jul 2021 20:50:39 +0000
-Message-ID: <129687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libtiff: 4.2.0 -> 4.3.0; adopt; improve meta
+Date: Thu, 08 Jul 2021 20:50:40 +0000
+Message-ID: <129687.patch.b7d70449e650@nixpkgs.nixlore.dev>
+In-Reply-To: <129687@nixpkgs.nixlore.dev>
+References: <129687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129687/commits/b7d70449e650e94f35e4c8158044809a1997e320
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Tested by viewing a TIFF file in imv.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129687
-base-commit: df4f7d0155920b1075e02fb9128a13163af42068
+ .../development/libraries/libtiff/default.nix |  8 +++---
+ .../libraries/libtiff/headers.patch           | 25 ++++++++++---------
+ 2 files changed, 18 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index 46c13bbe4a9d..f481e7a0bd49 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -12,11 +12,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libtiff";
+-  version = "4.2.0";
++  version = "4.3.0";
+ 
+   src = fetchurl {
+     url = "https://download.osgeo.org/libtiff/tiff-${version}.tar.gz";
+-    sha256 = "1jrkjv0xya9radddn8idxvs2gqzp3l2b1s8knlizmn7ad3jq817b";
++    sha256 = "1j3snghqjbhwmnm5vz3dr1zm68dj15mgbx1wqld7vkl7n2nfaihf";
+   };
+ 
+   cmakeFlags = if stdenv.isDarwin then [
+@@ -47,7 +47,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Library and utilities for working with the TIFF image file format";
+-    homepage = "http://download.osgeo.org/libtiff";
++    homepage = "https://libtiff.gitlab.io/libtiff";
++    changelog = "https://libtiff.gitlab.io/libtiff/v${version}.html";
++    maintainers = with maintainers; [ qyliss ];
+     license = licenses.libtiff;
+     platforms = platforms.unix;
+   };
+diff --git a/pkgs/development/libraries/libtiff/headers.patch b/pkgs/development/libraries/libtiff/headers.patch
+index 5a00502ef281..080ab881756d 100644
+--- a/pkgs/development/libraries/libtiff/headers.patch
++++ b/pkgs/development/libraries/libtiff/headers.patch
+@@ -1,13 +1,14 @@
+-diff -ruN a/libtiff/CMakeLists.txt b/libtiff/CMakeLists.txt
+---- a/libtiff/CMakeLists.txt	2019-05-31 13:05:22.849705817 +0000
+-+++ b/libtiff/CMakeLists.txt	2020-11-27 21:50:03.527831837 +0000
+-@@ -42,6 +42,9 @@
+-   libtiffxx.map)
++diff --git i/libtiff/CMakeLists.txt w/libtiff/CMakeLists.txt
++index 90105b28..340c75cf 100755
++--- i/libtiff/CMakeLists.txt
+++++ w/libtiff/CMakeLists.txt
++@@ -31,6 +31,9 @@ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/tiffconf.h.cmake.in
++                @ONLY)
+  
+- set(tiff_HEADERS
+-+  tiffiop.h
+-+  ${CMAKE_CURRENT_BINARY_DIR}/tif_config.h
+-+  tif_dir.h
+-   tiff.h
+-   tiffio.h
+-   tiffvers.h)
++ set(tiff_public_HEADERS
+++        tiffiop.h
+++        ${CMAKE_CURRENT_BINARY_DIR}/tif_config.h
+++        tif_dir.h
++         tiff.h
++         tiffio.h
++         tiffvers.h
