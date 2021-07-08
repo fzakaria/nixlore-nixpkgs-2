@@ -1,49 +1,72 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/39] chia: 1.1.7 -> 1.2.0
-Date: Thu, 08 Jul 2021 17:13:08 +0000
-Message-ID: <129672.patch.a6f192f24b4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/39] vial: init at 0.3
+Date: Thu, 08 Jul 2021 17:13:09 +0000
+Message-ID: <129672.patch.a75a34cb12c1@nixpkgs.nixlore.dev>
 In-Reply-To: <129672@nixpkgs.nixlore.dev>
 References: <129672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/a6f192f24b4f97416ea7ee56ac540ddeb49e2adc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/a75a34cb12c1e46ed7dd9d3060ba79923c753fb0
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/chia/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/vial/default.nix | 33 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/misc/vial/default.nix
 
-diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
-index 9bcc2ee3b467..4b0b8e75748d 100644
---- a/pkgs/applications/blockchains/chia/default.nix
-+++ b/pkgs/applications/blockchains/chia/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/tools/misc/vial/default.nix b/pkgs/tools/misc/vial/default.nix
+new file mode 100644
+index 000000000000..2900a64299f0
+--- /dev/null
++++ b/pkgs/tools/misc/vial/default.nix
+@@ -0,0 +1,33 @@
++{ lib, fetchurl, appimageTools }:
++let
++  name = "vial-${version}";
++  version = "0.3";
++  pname = "Vial";
++
++  src = fetchurl {
++    url = "https://github.com/vial-kb/vial-gui/releases/download/v${version}/${pname}-v${version}-x86_64.AppImage";
++    sha256 = "sha256-hUwVp2tpKelbISQU/Q30yUeQfWp56dtgtfF/rpq1h5M=";
++  };
++
++  appimageContents = appimageTools.extractType2 { inherit name src; };
++in
++appimageTools.wrapType2 {
++  inherit name src;
++
++  extraInstallCommands = ''
++    mv $out/bin/${name} $out/bin/${pname}
++    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
++    cp -r ${appimageContents}/usr/share/icons $out/share
++
++    mkdir -p $out/etc/udev/rules.d/ # https://get.vial.today/getting-started/linux-udev.html
++    echo 'KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0666", TAG+="uaccess", TAG+="udev-acl"' > $out/etc/udev/rules.d/92-viia.rules
++  '';
++
++  meta = with lib; {
++    description = "An Open-source cross-platform (Windows, Linux and Mac) GUI and a QMK fork for configuring your keyboard in real time";
++    homepage = "https://get.vial.today";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ kranzes ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6e1bb1fd2669..a167c89fb391 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9621,6 +9621,8 @@ in
  
- python3Packages.buildPythonApplication rec {
-   pname = "chia";
--  version = "1.1.7";
-+  version = "1.2.0";
+   via = callPackage ../tools/misc/via {};
  
-   src = fetchFromGitHub {
-     owner = "Chia-Network";
-     repo = "chia-blockchain";
-     rev = version;
--    sha256 = "05hcckkv3vhz172w9kp5lh4srakizx1l383dijs50vgx2bj30m8v";
-+    sha256 = "sha256-P5oWOQgyj+/Ia21R4PB6ID/iUPKBnW9/X5EF6RZjzS8=";
-   };
++  vial = callPackage ../tools/misc/vial {};
++
+   viking = callPackage ../applications/misc/viking { };
  
-   patches = [
-@@ -70,8 +70,8 @@ python3Packages.buildPythonApplication rec {
-       --replace "aiohttp==3.7.4" "aiohttp>=3.7.4" \
-       --replace "sortedcontainers==2.3.0" "sortedcontainers>=2.3.0" \
-       --replace "click==7.1.2" "click>=7.1.2" \
--      --replace "clvm_rs==0.1.7" "clvm_rs>=0.1.7" \
--      --replace "clvm==0.9.6" "clvm>=0.9.6" \
-+      --replace "clvm_rs==0.1.8" "clvm_rs>=0.1.8" \
-+      --replace "clvm==0.9.7" "clvm>=0.9.7" \
-   '';
- 
-   preCheck = ''
+   vim-vint = callPackage ../development/tools/vim-vint { };
