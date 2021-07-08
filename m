@@ -1,38 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv.composeAndroidPackages: failed to build ndk 23.0.7272597-rc3
-Date: Tue, 06 Jul 2021 16:10:39 +0000
-Message-ID: <126910.c874893835@nixpkgs.nixlore.dev>
-In-Reply-To: <126910@nixpkgs.nixlore.dev>
-References: <126910@nixpkgs.nixlore.dev>
+Subject: Re: tiger-/tightvnc depend on unfree font
+Date: Thu, 08 Jul 2021 22:11:29 +0000
+Message-ID: <126754.c876778589@nixpkgs.nixlore.dev>
+In-Reply-To: <126754@nixpkgs.nixlore.dev>
+References: <126754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126910#issuecomment-874893835
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126754#issuecomment-876778589
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-searching for dependencies of toolchains/renderscript/prebuilt/linux-x86_64/bin/bcc_compat
-  libbcc.so -> not found!
-  libbcinfo.so -> not found!
-  libLLVM.so -> not found!
-  libc++.so -> found: /nix/store/madlmw5y19a8miwpjq1havr9mzqmxs8z-libcxx-7.1.0/lib/libc++.so
-  libncurses.so.5 -> found: /nix/store/jrrh4c5wdmrf61msllp11dirzqwyg69p-ncurses-6.2-abi5-compat/lib/libncurses.so.5
-  libtinfo.so.5 -> found: /nix/store/jrrh4c5wdmrf61msllp11dirzqwyg69p-ncurses-6.2-abi5-compat/lib/libtinfo.so.5
-setting RPATH to: /nix/store/madlmw5y19a8miwpjq1havr9mzqmxs8z-libcxx-7.1.0/lib:/nix/store/jrrh4c5wdmrf61msllp11dirzqwyg69p-ncurses-6.2-abi5-compat/lib:/nix/store/jrrh4c5wdmrf61msllp11dirz>
-searching for dependencies of toolchains/renderscript/prebuilt/linux-x86_64/bin/llvm-rs-cc
-  libclang.so -> not found!
-  libLLVM.so -> not found!
-  libc++.so -> found: /nix/store/madlmw5y19a8miwpjq1havr9mzqmxs8z-libcxx-7.1.0/lib/libc++.so
-  libncurses.so.5 -> found: /nix/store/jrrh4c5wdmrf61msllp11dirzqwyg69p-ncurses-6.2-abi5-compat/lib/libncurses.so.5
-  libtinfo.so.5 -> found: /nix/store/jrrh4c5wdmrf61msllp11dirzqwyg69p-ncurses-6.2-abi5-compat/lib/libtinfo.so.5
-setting RPATH to: /nix/store/madlmw5y19a8miwpjq1havr9mzqmxs8z-libcxx-7.1.0/lib:/nix/store/jrrh4c5wdmrf61msllp11dirzqwyg69p-ncurses-6.2-abi5-compat/lib:/nix/store/jrrh4c5wdmrf61msllp11dirz>
-autoPatchelfHook could not satisfy dependency libbcinfo.so wanted by toolchains/renderscript/prebuilt/linux-x86_64/bin/bcc_compat
-autoPatchelfHook could not satisfy dependency libLLVM.so wanted by toolchains/renderscript/prebuilt/linux-x86_64/bin/llvm-rs-cc
-autoPatchelfHook could not satisfy dependency libclang.so wanted by toolchains/renderscript/prebuilt/linux-x86_64/bin/llvm-rs-cc
-autoPatchelfHook could not satisfy dependency libbcc.so wanted by toolchains/renderscript/prebuilt/linux-x86_64/bin/bcc_compat
-Add the missing dependencies to the build inputs or set autoPatchelfIgnoreMissingDeps=true
-```
+The tigervnc client works perfectly without any font paths baked in. I wonder if this is still required for the server or if it is an artifact from years ago that is no longer necessary? The fontPath-code is [11 years](https://github.com/NixOS/nixpkgs/blame/805e945e82cd7f21830436b11a504d6210ed83fa/pkgs/tools/admin/tigervnc/default.nix#L29) old.
 
-Looks like more missing deps with NDK rc5.
+As a workaround `tigervnc.override{fontDirectories=[];}` can be used where unfree is problematic.
