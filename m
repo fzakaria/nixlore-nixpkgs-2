@@ -1,21 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.41.1 -> 0.42.0
-Date: Thu, 08 Jul 2021 06:14:39 +0000
-Message-ID: <129572.c876160251@nixpkgs.nixlore.dev>
-In-Reply-To: <129572@nixpkgs.nixlore.dev>
-References: <129572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixUnstable: 2.4pre20210601_5985b8b -> 2.4pre20210707_02dd6bb
+Date: Thu, 08 Jul 2021 06:37:19 +0000
+Message-ID: <129574.c876171650@nixpkgs.nixlore.dev>
+In-Reply-To: <129574@nixpkgs.nixlore.dev>
+References: <129574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129572#issuecomment-876160251
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129574#issuecomment-876171650
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1 package failed to build:
-pony-stable
+> I don't use any ca-references, so I can't speak to those features
 
-2 packages built:
-pony-corral ponyc
+Now that you say it, I only have `experimental-features = nix-command flakes` in my `nix.conf`. Apart from that, the hashmismatch appeared because `bundix` gave me a hash that caused problems a few minutes later while running `nix build`. Since one of our selling points is that we can trivially instantiate & realize older Nix expressions (and this doesn't seem to be the case under all circumstances anymore), this has to be cleared up IMHO.
 
-After that nixpkgs-review gave up due to connection problems.
+It currently seems as reverting https://github.com/NixOS/nix/pull/4849 on my local Nix checkout fixes the problem, so I'll file a report there later today.
