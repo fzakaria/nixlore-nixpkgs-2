@@ -1,39 +1,35 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cacert: Add Haskell x509-system compatibility
-Date: Thu, 08 Jul 2021 17:28:43 +0000
-Message-ID: <129674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cacert: Add Haskell x509-system compatibility
+Date: Thu, 08 Jul 2021 17:28:44 +0000
+Message-ID: <129674.patch.5d57104d848e@nixpkgs.nixlore.dev>
+In-Reply-To: <129674@nixpkgs.nixlore.dev>
+References: <129674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129674/commits/5d57104d848ef0e997fd436c220801165a669862
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 This allows cacert to be used with Haskell-based fetchers like
 you would with regular OpenSSL-based fetchers:
 
-    buildInputs = [ cacert ];
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+  buildInputs = [ cacert ];
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129674
-base-commit: 45ea39aecaf1637de5464da7d1d8c4361f5d2039
+ pkgs/data/misc/cacert/setup-hook.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/data/misc/cacert/setup-hook.sh b/pkgs/data/misc/cacert/setup-hook.sh
+index 77b68a5c251c..93b682fbbd12 100644
+--- a/pkgs/data/misc/cacert/setup-hook.sh
++++ b/pkgs/data/misc/cacert/setup-hook.sh
+@@ -1,3 +1,7 @@
+ export NIX_SSL_CERT_FILE=@out@/etc/ssl/certs/ca-bundle.crt
+-# left for compatibility
++
++# compatibility
++#  - openssl
+ export SSL_CERT_FILE=@out@/etc/ssl/certs/ca-bundle.crt
++#  - Haskell x509-system
++export SYSTEM_CERTIFICATE_PATH=@out@/etc/ssl/certs/ca-bundle.crt
