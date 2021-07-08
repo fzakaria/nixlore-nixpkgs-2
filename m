@@ -1,36 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tinydb: 4.4.0 -> 4.5.0
-Date: Thu, 08 Jul 2021 20:58:25 +0000
-Message-ID: <129688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tinydb: 4.4.0 -> 4.5.0
+Date: Thu, 08 Jul 2021 20:58:26 +0000
+Message-ID: <129688.patch.6a06ead8a36e@nixpkgs.nixlore.dev>
+In-Reply-To: <129688@nixpkgs.nixlore.dev>
+References: <129688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129688/commits/6a06ead8a36e823e4de37c4f56f88acf58130479
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 4.5.0
-
-Change log: https://github.com/msiemens/tinydb/releases/tag/v4.5.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129688
-base-commit: db6e03fe8aa6ee44b2fa805ebe492d45b81a9ac1
+ pkgs/development/python-modules/tinydb/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tinydb/default.nix b/pkgs/development/python-modules/tinydb/default.nix
+index db162ecc2ac9..ccbe26317027 100644
+--- a/pkgs/development/python-modules/tinydb/default.nix
++++ b/pkgs/development/python-modules/tinydb/default.nix
+@@ -3,7 +3,6 @@
+ , pythonOlder
+ , fetchFromGitHub
+ , poetry-core
+-, fetchpatch
+ , pytestCheckHook
+ , pycodestyle
+ , pyyaml
+@@ -11,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "tinydb";
+-  version = "4.4.0";
++  version = "4.5.0";
+   disabled = pythonOlder "3.5";
+   format = "pyproject";
+ 
+@@ -19,22 +18,13 @@ buildPythonPackage rec {
+     owner = "msiemens";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-3FbsnLU7G4VVhI5NYRqCEQgo51zDeAkEhH69H52zr/w=";
++    sha256 = "sha256-rJVJfsPhGTQpE6p0kzN6GDR0r9M71ADa67Oi5jLgeWY=";
+   };
+ 
+   nativeBuildInputs = [
+     poetry-core
+   ];
+ 
+-  patches = [
+-    # Switch to poetry-core, https://github.com/msiemens/tinydb/pull/391
+-    (fetchpatch {
+-      name = "switch-to-peotry-core.patch";
+-      url = "https://github.com/msiemens/tinydb/commit/5b547c18e7ce9f5925d5943dfa47d408435a0da5.patch";
+-      sha256 = "19ma9ib020b82sn1mcr7sfysqbj8h6nbb365bih1x1wn3ym8xlbc";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace pytest.ini \
+       --replace "--cov-append --cov-report term --cov tinydb" ""
