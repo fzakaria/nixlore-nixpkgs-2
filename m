@@ -1,35 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hubstaff: 1.5.19-9e79d1da -> 1.6.0-02e625d8
-Date: Thu, 08 Jul 2021 15:24:10 +0000
-Message-ID: <129665.patch.b2aedd0ff1e2@nixpkgs.nixlore.dev>
-In-Reply-To: <129665@nixpkgs.nixlore.dev>
-References: <129665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CP2K: init at 8.2.0
+Date: Thu, 08 Jul 2021 15:29:16 +0000
+Message-ID: <129662.rc666300921@nixpkgs.nixlore.dev>
+In-Reply-To: <129662.rc666286173@nixpkgs.nixlore.dev>
+References: <129662@nixpkgs.nixlore.dev> <129662.rc666286173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129665/commits/b2aedd0ff1e2bf88a43809aea4a2b1b21ce15ad4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129662#discussion_r666300921
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hubstaff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
+> @@ -25,6 +25,8 @@ stdenv.mkDerivation {
+>      ++ optional withDoc "info"; # it's dev-doc only
+>    outputBin = "dev"; # fftw-wisdom
+>  
+> +  nativeBuildInputs = [ gfortran ];
 
-diff --git a/pkgs/applications/misc/hubstaff/default.nix b/pkgs/applications/misc/hubstaff/default.nix
-index 1bc22b6613d4..b49993ddb9c3 100644
---- a/pkgs/applications/misc/hubstaff/default.nix
-+++ b/pkgs/applications/misc/hubstaff/default.nix
-@@ -4,9 +4,9 @@
- , curl, writeShellScript, common-updater-scripts }:
- 
- let
--  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.5.19-9e79d1da/Hubstaff-1.5.19-9e79d1da.sh";
--  version = "1.5.19-9e79d1da";
--  sha256 = "1l4sq8cblpl1kclkx5pgy0ldfmqa3n8bvdl5qml0n78r0lpk382j";
-+  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.6.0-02e625d8/Hubstaff-1.6.0-02e625d8.sh";
-+  version = "1.6.0-02e625d8";
-+  sha256 = "1rd4icgy25j9l1xs6djmpv2nc2ilvjpblddv95xvvz39z82sfr29";
- 
-   rpath = lib.makeLibraryPath
-     [ libX11 zlib libSM libICE libXext freetype libXrender fontconfig libXft
+I see that it triggers a lot of rebuilds ... :grimacing: I guess having those bindings does not cause any harm (except a slightly larger file), but I can also move this to a new attribute. Should we get more feedback here on such a central component?
