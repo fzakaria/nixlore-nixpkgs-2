@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.azure-mgmt-compute: 21.0.0 -> 22.0.0
-Date: Thu, 08 Jul 2021 20:37:06 +0000
-Message-ID: <129685.patch.7e2424cb8f8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.azure-servicebus: 7.3.0 -> 7.3.1
+Date: Thu, 08 Jul 2021 20:37:07 +0000
+Message-ID: <129685.patch.f06a1b40fefd@nixpkgs.nixlore.dev>
 In-Reply-To: <129685@nixpkgs.nixlore.dev>
 References: <129685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129685/commits/7e2424cb8f8ee559718bbf2af4dd7d864a95c1ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129685/commits/f06a1b40fefd10d4dc9d272eefbbb40732787599
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
+ pkgs/development/python-modules/azure-servicebus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index 171c45220d17..949de6d073c9 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -6,13 +6,13 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-servicebus/default.nix b/pkgs/development/python-modules/azure-servicebus/default.nix
+index 93f70108c359..bc88fece7710 100644
+--- a/pkgs/development/python-modules/azure-servicebus/default.nix
++++ b/pkgs/development/python-modules/azure-servicebus/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
--  version = "21.0.0";
-+  version = "22.0.0";
-   pname = "azure-mgmt-compute";
+   pname = "azure-servicebus";
+-  version = "7.3.0";
++  version = "7.3.1";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "9227c3755a70bc377d70e35e1fc6f1fab109dd88974fd2c7129867ccaa10f813";
-+    sha256 = "7d582f3a4331f681f6bc358b796d9c33d7c0d55aa95c2874fc8dbe692e6bfa6d";
+-    sha256 = "sha256-NigQxqZjekZjlu6wSrziVwbEBclxfwSK4svd0eHPKr8=";
++    sha256 = "dc162fc572087cdf53065a2ea9517b002a6702cf382f998d69903d68c16c731e";
    };
  
    propagatedBuildInputs = [
