@@ -1,22 +1,29 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CP2K: init at 8.2.0
-Date: Thu, 08 Jul 2021 15:29:16 +0000
-Message-ID: <129662.rc666300921@nixpkgs.nixlore.dev>
-In-Reply-To: <129662.rc666286173@nixpkgs.nixlore.dev>
-References: <129662@nixpkgs.nixlore.dev> <129662.rc666286173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: 1.18.1 -> 1.19.1
+Date: Thu, 08 Jul 2021 15:36:07 +0000
+Message-ID: <129649.rc666306585@nixpkgs.nixlore.dev>
+In-Reply-To: <129649.rc666294752@nixpkgs.nixlore.dev>
+References: <129649@nixpkgs.nixlore.dev> <129649.rc666294752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129662#discussion_r666300921
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129649#discussion_r666306585
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-> @@ -25,6 +25,8 @@ stdenv.mkDerivation {
->      ++ optional withDoc "info"; # it's dev-doc only
->    outputBin = "dev"; # fftw-wisdom
+> diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+> @@ -12,10 +12,10 @@ buildGoModule rec {
+> [...]
+>      repo = "telegraf";
+>      rev = "v${version}";
+> -    sha256 = "sha256-iFigbnqUXWQrhDovwQYZsr8llkB9553c5LgcKJ78yZ4=";
+> +    sha256 = "sha256-8shyNKwSg3pUxfQsIHBNnIaks/86vHuHN/SroDE3QFU=";
+>    };
 >  
-> +  nativeBuildInputs = [ gfortran ];
+> -  vendorSha256 = "sha256-m53S/L71nyioCBbIDDAWEnqStBdqTFGq16y5ozsXq1c=";
+> +  vendorSha256 = "sha256-jP6P2NShzlFCptCQ04XY4cIrONNArwthiEONEo32Btw=";
 
-I see that it triggers a lot of rebuilds ... :grimacing: I guess having those bindings does not cause any harm (except a slightly larger file), but I can also move this to a new attribute. Should we get more feedback here on such a central component?
+Strange, but it seems as it is different for darwin. The darwin `vendorSha256` is also not valid for my x86_64 linux systems.
+
+I don't know the reason and also cannot reproduce that as I don't have a darwin device.
