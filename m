@@ -1,40 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/25] python3Packages.simplisafe-python: 10.0.0 -> 11.0.1
-Date: Thu, 08 Jul 2021 12:35:31 +0000
-Message-ID: <129643.patch.9cb60c49b529@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] python3Packages.watchdog: 2.1.2 -> 2.1.3
+Date: Thu, 08 Jul 2021 12:35:32 +0000
+Message-ID: <129643.patch.09210a8442d2@nixpkgs.nixlore.dev>
 In-Reply-To: <129643@nixpkgs.nixlore.dev>
 References: <129643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129643/commits/9cb60c49b529a757624c3b8006202e1c29fe109c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129643/commits/09210a8442d2d4a7817711eb9c9095f055e9bc5c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simplisafe-python/default.nix | 4 ++--
+ pkgs/development/python-modules/watchdog/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simplisafe-python/default.nix b/pkgs/development/python-modules/simplisafe-python/default.nix
-index 3e2a90b496b6..7bcd6340acfc 100644
---- a/pkgs/development/python-modules/simplisafe-python/default.nix
-+++ b/pkgs/development/python-modules/simplisafe-python/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
+index e5d742bef28d..f9c90d0b8871 100644
+--- a/pkgs/development/python-modules/watchdog/default.nix
++++ b/pkgs/development/python-modules/watchdog/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "simplisafe-python";
--  version = "10.0.0";
-+  version = "11.0.1";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+   pname = "watchdog";
+-  version = "2.1.2";
++  version = "2.1.3";
  
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "bachya";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-VF8R+dty54GuWvYs/OqWhfGtOVieuxtfndQUxHhu5lc=";
-+    sha256 = "04fn65iwzgvxi44kgvgvxjr3nzi2f4hwlqrjxfvc5yda96qp347c";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-AjfbTZAkhZvqJ9DvtZ/nXu8pCDP9mIuOrXqHmwMIwts=";
++    sha256 = "0ifx2mj63bbh97nbsvy9rarmldkc6lnlqrkkp2s6vaq2hs76l8z5";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
