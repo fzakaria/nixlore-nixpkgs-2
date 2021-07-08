@@ -1,22 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "shreerammodi" <shreerammodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CP2K: init at 8.2.0
-Date: Thu, 08 Jul 2021 16:13:16 +0000
-Message-ID: <129662.rc666336082@nixpkgs.nixlore.dev>
-In-Reply-To: <129662.rc666286173@nixpkgs.nixlore.dev>
-References: <129662@nixpkgs.nixlore.dev> <129662.rc666286173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inklecate: init at 1.0.0
+Date: Thu, 08 Jul 2021 16:21:48 +0000
+Message-ID: <129591.rc666342474@nixpkgs.nixlore.dev>
+In-Reply-To: <129591.rc666033551@nixpkgs.nixlore.dev>
+References: <129591@nixpkgs.nixlore.dev> <129591.rc666033551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129662#discussion_r666336082
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129591#discussion_r666342474
+X-GitHub-Login: shreerammodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-> @@ -25,6 +25,8 @@ stdenv.mkDerivation {
->      ++ optional withDoc "info"; # it's dev-doc only
->    outputBin = "dev"; # fftw-wisdom
->  
-> +  nativeBuildInputs = [ gfortran ];
+> diff --git a/pkgs/development/compilers/inklecate/default.nix b/pkgs/development/compilers/inklecate/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      fetchurl {
+> +        url    = "${repo}/releases/download/v${version}/inklecate_linux.zip";
+> +        sha256 = "6e17db766222998ba0ae5a5da9857e34896e683b9ec42fad528c3f8bea7398ea";
+> +        name   = "${pname}-${version}";
+> +      }
+> +    else if stdenv.isDarwin then
+> +      fetchurl {
+> +        url    = "${repo}/releases/download/v${version}/inklecate_mac.zip";
 
-Yes, let's go with a separate attribute to keep things clean.
+Resolved by https://github.com/NixOS/nixpkgs/pull/129591/commits/7dd59fc311a3551925c745d605623e994bd08e9d
