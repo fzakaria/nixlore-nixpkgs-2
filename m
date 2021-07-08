@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "shreerammodi" <shreerammodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.41.1 -> 0.42.0
-Date: Thu, 08 Jul 2021 00:42:10 +0000
-Message-ID: <129572.merged.1625704930@nixpkgs.nixlore.dev>
-In-Reply-To: <129572@nixpkgs.nixlore.dev>
-References: <129572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inklecate: init at 1.0.0
+Date: Thu, 08 Jul 2021 00:47:02 +0000
+Message-ID: <129591.c876030664@nixpkgs.nixlore.dev>
+In-Reply-To: <129591@nixpkgs.nixlore.dev>
+References: <129591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129572
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129591#issuecomment-876030664
+X-GitHub-Login: shreerammodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5da034ebe2fc485f2ce0fc6578c49438554b17e4.
+The error is `The option lib.maintainers.shreerammodi.name' is used but not defined`. Could be because the commit that updates the maintainers list is the latter commit, I'll try reordering them
