@@ -1,72 +1,29 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dkh: init at 1.2
-Date: Thu, 08 Jul 2021 15:10:16 +0000
-Message-ID: <129663.patch.43b68c4bca07@nixpkgs.nixlore.dev>
-In-Reply-To: <129663@nixpkgs.nixlore.dev>
-References: <129663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: Add keyutils
+Date: Thu, 08 Jul 2021 15:11:00 +0000
+Message-ID: <129631.rc666285267@nixpkgs.nixlore.dev>
+In-Reply-To: <129631.patch.72780d8179dc@nixpkgs.nixlore.dev>
+References: <129631@nixpkgs.nixlore.dev> <129631.patch.72780d8179dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129663/commits/43b68c4bca0711e3b5aaa2fac84bdf4b5d915a41
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129631#discussion_r666285267
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply suggestions from code review
----
- .../science/chemistry/dkh/default.nix         | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/science/chemistry/dkh/default.nix
+> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
+> @@ -14,8 +14,8 @@ let archString = if stdenv.isAarch64 then "arm64"
+>      platformLdLibraryPath = if stdenv.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH"
+>                       else if stdenv.isLinux then "LD_LIBRARY_PATH"
+>                       else throw "unsupported platform";
+> -                     libraries = [ libunwind libuuid icu curl openssl_1_1 ] ++
+> -                       (if stdenv.isLinux then [ pam lttng-ust ] else [ darwin.Libsystem ]);
+> +    libraries = [ libunwind libuuid icu curl openssl_1_1 ] ++
+> +                  (if stdenv.isLinux then [ pam lttng-ust keyutils ] else [ darwin.Libsystem ]);
 
-diff --git a/pkgs/applications/science/chemistry/dkh/default.nix b/pkgs/applications/science/chemistry/dkh/default.nix
-new file mode 100644
-index 000000000000..a0bed24336a9
---- /dev/null
-+++ b/pkgs/applications/science/chemistry/dkh/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, stdenv, gfortran, fetchFromGitHub, cmake } :
-+
-+stdenv.mkDerivation rec {
-+  pname = "dkh";
-+  version = "1.2";
-+
-+  src = fetchFromGitHub  {
-+    owner = "psi4";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256= "1wb4qmb9f8rnrwnnw1gdhzx1fmhy628bxfrg56khxy3j5ljxkhck";
-+  };
-+
-+  nativeBuildInputs = [
-+    gfortran
-+    cmake
-+  ];
-+
-+  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
-+
-+  hardeningDisable = [
-+    "format"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Arbitrary-order scalar-relativistic Douglas-Kroll-Hess module";
-+    license = licenses.lgpl3Only;
-+    homepage = "https://github.com/psi4/dkh";
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.sheepforce ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b1113a5e02cb..18368f290c09 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29639,6 +29639,8 @@ in
-     gstreamerSupport = true;
-   });
- 
-+  dkh = callPackage ../applications/science/chemistry/dkh { };
-+
-   openmolcas = callPackage ../applications/science/chemistry/openmolcas { };
- 
-   pymol = callPackage ../applications/science/chemistry/pymol { };
+```suggestion
+    libraries = [ libunwind libuuid icu curl openssl_1_1 ]
+      ++ lib.optionals stdenv.isLinux [ pam lttng-ust keyutils ]
+      ++ lib.optionals [ darwin.Libsystem ];
+```
