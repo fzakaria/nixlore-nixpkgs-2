@@ -1,24 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] Darwin stdenv bump LLVM to 11
-Date: Wed, 07 Jul 2021 13:04:46 +0000
-Message-ID: <126411.rc665350476@nixpkgs.nixlore.dev>
-In-Reply-To: <126411.rc664920529@nixpkgs.nixlore.dev>
-References: <126411@nixpkgs.nixlore.dev> <126411.rc664920529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plexapi: 4.5.2 -> 4.6.1
+Date: Thu, 08 Jul 2021 11:32:40 +0000
+Message-ID: <126263.c876363893@nixpkgs.nixlore.dev>
+In-Reply-To: <126263@nixpkgs.nixlore.dev>
+References: <126263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#discussion_r665350476
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126263#issuecomment-876363893
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
-> @@ -2,10 +2,11 @@
->  , AudioUnit, AudioToolbox, CoreAudio, CoreServices, Carbon }:
->  
->  stdenv.mkDerivation {
-> -  name = "portaudio-190600-20161030";
-> +  pname = "portaudio";
-> +  version = "190600-20210406";
-
-Confirmed that f24c0b3 is what I meant
+I have cherry-picked this change into my staging tree, thank you!
