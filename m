@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpick: init at 0.2.6
-Date: Thu, 08 Jul 2021 00:43:30 +0000
-Message-ID: <129516.merged.1625705010@nixpkgs.nixlore.dev>
-In-Reply-To: <129516@nixpkgs.nixlore.dev>
-References: <129516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use lua 5.1 (again) with neovim on aarch64
+Date: Thu, 08 Jul 2021 00:53:46 +0000
+Message-ID: <129543.c876033245@nixpkgs.nixlore.dev>
+In-Reply-To: <129543@nixpkgs.nixlore.dev>
+References: <129543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129516
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129543#issuecomment-876033245
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4048a74e4f230f1bebc2d44d87a356f0d10a26d9.
+Result of `nixpkgs-review pr 129543` at fadf584d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- gnvim
+- neovim-qt
+- neovim-qt-unwrapped
+- neovim-remote
+- neovim-unwrapped
+- nvimpager
