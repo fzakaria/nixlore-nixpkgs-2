@@ -1,29 +1,27 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "ivan-tkatchev" <ivan-tkatchev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vk-cli: init at 0.7.6
-Date: Thu, 08 Jul 2021 11:51:45 +0000
-Message-ID: <128906.rc666121647@nixpkgs.nixlore.dev>
-In-Reply-To: <128906.rc666120569@nixpkgs.nixlore.dev>
-References: <128906@nixpkgs.nixlore.dev> <128906.rc666120569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.apache-airflow: 1.10.5 -> 2.1.1
+Date: Thu, 08 Jul 2021 11:59:48 +0000
+Message-ID: <128632.rc666126692@nixpkgs.nixlore.dev>
+In-Reply-To: <128632.rc666118586@nixpkgs.nixlore.dev>
+References: <128632@nixpkgs.nixlore.dev> <128632.rc666118586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128906#discussion_r666121647
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128632#discussion_r666126692
+X-GitHub-Login: ivan-tkatchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/vk-cli/default.nix b/pkgs/applications/networking/instant-messengers/vk-cli/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/development/python-modules/python-nvd3/default.nix b/pkgs/development/python-modules/python-nvd3/default.nix
+> @@ -1,20 +1,18 @@
 > [...]
-> +  unpackPhase = ''
-> +    mkdir -p $TMP/
-> +    7z x $src -o$TMP/
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin/
-> +    mv $TMP/vk-0.7.6-64-bin vk-cli
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "05bph75x6ss0nbavwylsbam28h4bvh88nfjgmas5bwhfgvs5zmzv";
+> +  src = fetchFromGitHub {
+> +    owner = "areski";
+> +    repo = "python-nvd3";
+> +    rev = "dc8e772597ed72f413b229856fc9a3318e57fcfc";
 
-> You are sure $TMP stays the same here?
-
-I tested this bill. And VK-CLI itself. That's right.
+I compared with the tar.gz on PyPi - python source files are identical, only the build and test supporting files differ.
