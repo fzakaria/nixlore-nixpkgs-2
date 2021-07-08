@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal/make-package: enable parallel builds
-Date: Thu, 08 Jul 2021 00:22:18 +0000
-Message-ID: <108539.c876020782@nixpkgs.nixlore.dev>
-In-Reply-To: <108539@nixpkgs.nixlore.dev>
-References: <108539@nixpkgs.nixlore.dev>
+Subject: Re: fpc for darwin
+Date: Thu, 08 Jul 2021 00:22:47 +0000
+Message-ID: <108532.c876020965@nixpkgs.nixlore.dev>
+In-Reply-To: <108532@nixpkgs.nixlore.dev>
+References: <108532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108539#issuecomment-876020782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108532#issuecomment-876020965
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
