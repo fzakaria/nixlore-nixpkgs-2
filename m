@@ -1,37 +1,36 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtiff: 4.2.0 -> 4.3.0; adopt
-Date: Thu, 08 Jul 2021 21:02:34 +0000
-Message-ID: <129687.c876743614@nixpkgs.nixlore.dev>
-In-Reply-To: <129687@nixpkgs.nixlore.dev>
-References: <129687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.yfinance: 0.1.59 -> 0.1.61
+Date: Thu, 08 Jul 2021 21:04:20 +0000
+Message-ID: <129689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129687#issuecomment-876743614
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129689
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mmh, this seems to break cross-compilation for libtiff.
+###### Motivation for this change
+Update to latest upstream release 0.1.61
 
-build log
-```
-[ 34%] Linking C shared library libtiff.so
-/nix/store/xha8y6kl52riwlbn866ac7np208iysdn-aarch64-unknown-linux-gnu-binutils-2.35.1/bin/aarch64-unknown-linux-gnu-ld: skipping incompatible /nix/store/harm95yj7ag3jrr3chrwyl8kagmplssc-glibc-2.33-45/lib/libm.so.6 when searching for /nix/store/harm95yj7ag3jrr3chrwyl8kagmplssc-glibc-2.33-45/lib/libm.so.6
-/nix/store/xha8y6kl52riwlbn866ac7np208iysdn-aarch64-unknown-linux-gnu-binutils-2.35.1/bin/aarch64-unknown-linux-gnu-ld: cannot find /nix/store/harm95yj7ag3jrr3chrwyl8kagmplssc-glibc-2.33-45/lib/libm.so.6
-/nix/store/xha8y6kl52riwlbn866ac7np208iysdn-aarch64-unknown-linux-gnu-binutils-2.35.1/bin/aarch64-unknown-linux-gnu-ld: skipping incompatible /nix/store/harm95yj7ag3jrr3chrwyl8kagmplssc-glibc-2.33-45/lib/libm.so.6 when searching for /nix/store/harm95yj7ag3jrr3chrwyl8kagmplssc-glibc-2.33-45/lib/libm.so.6
-/nix/store/xha8y6kl52riwlbn866ac7np208iysdn-aarch64-unknown-linux-gnu-binutils-2.35.1/bin/aarch64-unknown-linux-gnu-ld: skipping incompatible /nix/store/harm95yj7ag3jrr3chrwyl8kagmplssc-glibc-2.33-45/lib/libmvec.so.1 when searching for /nix/store/harm95yj7ag3jrr3chrwyl8kagmplssc-glibc-2.33-45/lib/libmvec.so.1
-/nix/store/xha8y6kl52riwlbn866ac7np208iysdn-aarch64-unknown-linux-gnu-binutils-2.35.1/bin/aarch64-unknown-linux-gnu-ld: cannot find /nix/store/harm95yj7ag3jrr3chrwyl8kagmplssc-glibc-2.33-45/lib/libmvec.so.1
-/nix/store/xha8y6kl52riwlbn866ac7np208iysdn-aarch64-unknown-linux-gnu-binutils-2.35.1/bin/aarch64-unknown-linux-gnu-ld: skipping incompatible /nix/store/harm95yj7ag3jrr3chrwyl8kagmplssc-glibc-2.33-45/lib/libmvec.so.1 when searching for /nix/store/harm95yj7ag3jrr3chrwyl8kagmplssc-glibc-2.33-45/lib/libmvec.so.1
-collect2: error: ld returned 1 exit status
-make[2]: *** [libtiff/CMakeFiles/tiff.dir/build.make:723: libtiff/libtiff.so.5.7.0] Error 1
-make[1]: *** [CMakeFiles/Makefile2:535: libtiff/CMakeFiles/tiff.dir/all] Error 2
-make: *** [Makefile:160: all] Error 2
-```
-Not sure why that is the case though.
+Change log: https://github.com/ranaroussi/yfinance/blob/main/CHANGELOG.rst#0161
 
-Changelog: http://www.simplesystems.org/libtiff/v4.3.0.html#highlights
+###### Things done
 
-(note that I don't want to block on cross-compilation failures, but it's good to keep in mind).
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Edit: I think this is an upstream issue, but I'm not 100% sure (yet).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129689
+base-commit: db6e03fe8aa6ee44b2fa805ebe492d45b81a9ac1
