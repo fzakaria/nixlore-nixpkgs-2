@@ -1,59 +1,36 @@
-From: "573" <573@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LanguageClient-neovim languageclient binary not built
-Date: Thu, 08 Jul 2021 09:40:18 +0000
-Message-ID: <129629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/geoclue2: allow Phosh to use geoclue
+Date: Thu, 08 Jul 2021 09:50:15 +0000
+Message-ID: <129630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129629
-X-GitHub-Login: 573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129630
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`LanguageClient-neovim` (https://github.com/NixOS/nixpkgs/blob/66aa4f2d4f6c3a9b025856a4aa688ed82ff9dd54/pkgs/misc/vim-plugins/generated.nix#L2365) isn't built.
+###### Motivation for this change
+Allow Phosh to use geoclue, per:
+* https://gitlab.freedesktop.org/geoclue/geoclue/-/commit/a9aea6a4948e2ff9ec5ff066cf20dac069c0d3a0 .
+* https://source.puri.sm/Librem5/phosh/-/tags/v0.11.0
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add vim and `LanguageClient-neovim` i. e. to home.nix, configure in vimrc as given in https://github.com/autozimu/LanguageClient-neovim/blob/3fb3eac6c0eeb09ddf97512f67a05c55159240f7/tests/data/vimrc
-2. Build new generation of config.
-3. Start vim observing messages such as `[LC] LanguageClient caught exception: 'Vim(return):E121: Undefined variable: s:job'`
-4. In vim run `:echo LanguageClient#binaryPath()`
-5. With path from no. 4 above run `find /nix/store/<hash>-vimplugin-LanguageClient-neovim-2021-07-08/share/vim-plugins/LanguageClient-neovim/ -name languageclient` to see there is indeed no `languageclient` binary
+###### Things done
 
-**Expected behavior**
-No errors with config as in https://github.com/autozimu/LanguageClient-neovim/blob/3fb3eac6c0eeb09ddf97512f67a05c55159240f7/tests/data/vimrc.
-Also the languageclient should signal errors in files according to filetypes added, i. e. using `rnix-lsp`.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-When I build LanguageClient-neovim manually (WSL 1) I get
-
->/nix/store/ds7r5c4z1vzrm0jw7ay712zs59p64hf7-stdenv-linux/setup: line 1312: /nix/store/02g36as1231yahcz1i9gdqfr8ynwlk05-rust-1.47.0-nightly-2020-08-26-2d8a3b918/bin/cargo: cannot execute binary file: Exec format error
-
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```log
- - system: `"x86_64-linux"`
- - host os: `Linux 4.4.0-19041-Microsoft, Arch Linux, noversion`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.10`
- - channels(dkahlenberg): `""`
- - channels(root): `""`
- - nixpkgs: `/nix/store/9ch78zqx6bwlm26ic69dpwshbjbf4jzq-nixexprs.tar.xz`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/129629
+GitHub: https://github.com/NixOS/nixpkgs/pull/129630
+base-commit: 5dd4f2dff10d7a89ab5e40aadbe36466732e247a
