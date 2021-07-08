@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysma: 0.4.3 -> 0.5.0
-Date: Thu, 08 Jul 2021 11:33:14 +0000
-Message-ID: <125941.closed.1625743994@nixpkgs.nixlore.dev>
-In-Reply-To: <125941@nixpkgs.nixlore.dev>
-References: <125941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vultr: 0.1.2 -> 1.0.1
+Date: Thu, 08 Jul 2021 12:29:29 +0000
+Message-ID: <125962.c876398197@nixpkgs.nixlore.dev>
+In-Reply-To: <125962@nixpkgs.nixlore.dev>
+References: <125962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125962#issuecomment-876398197
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That is still a problem with v2021.7.0. Please investigate.
