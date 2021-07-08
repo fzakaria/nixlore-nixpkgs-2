@@ -1,40 +1,81 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/39] signal-desktop: 5.7.1 -> 5.8.0
-Date: Thu, 08 Jul 2021 17:12:56 +0000
-Message-ID: <129672.patch.5a5d6a785a4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/39] rebar3-release: remove name attribute
+Date: Thu, 08 Jul 2021 17:12:57 +0000
+Message-ID: <129672.patch.b97a23cdd527@nixpkgs.nixlore.dev>
 In-Reply-To: <129672@nixpkgs.nixlore.dev>
 References: <129672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/5a5d6a785a4ccf5ca00c44ba4a6902830c082434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672/commits/b97a23cdd5270794300ea295a88e874e69e7099e
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/beam-modules/erlang-ls/default.nix | 5 +++--
+ pkgs/development/beam-modules/erlfmt/default.nix    | 2 +-
+ pkgs/development/beam-modules/rebar3-release.nix    | 7 +++----
+ 3 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index a9de901cd870..9357a02a640e 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -28,7 +28,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.7.1"; # Please backport all updates to the stable channel.
-+  version = "5.8.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -38,7 +38,7 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/development/beam-modules/erlang-ls/default.nix b/pkgs/development/beam-modules/erlang-ls/default.nix
+index 4e9461dc743b..7635e46237b4 100644
+--- a/pkgs/development/beam-modules/erlang-ls/default.nix
++++ b/pkgs/development/beam-modules/erlang-ls/default.nix
+@@ -12,8 +12,9 @@ let
+       });
+     });
+   };
+-in rebar3Relx {
+-  name = "erlang-ls";
++in
++rebar3Relx {
++  pname = "erlang-ls";
+   inherit version;
+   src = fetchFromGitHub {
+     inherit owner repo;
+diff --git a/pkgs/development/beam-modules/erlfmt/default.nix b/pkgs/development/beam-modules/erlfmt/default.nix
+index c903906802e3..da577f2264c0 100644
+--- a/pkgs/development/beam-modules/erlfmt/default.nix
++++ b/pkgs/development/beam-modules/erlfmt/default.nix
+@@ -1,7 +1,7 @@
+ { fetchFromGitHub, rebar3Relx, lib }:
  
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "1hjykjqf3n20aab9g3bwk5w8x8v61320xv6z4iqrwwdzfkb3ly20";
-+    sha256 = "0icwmlnnnlsj2g1p2q4lf7hlhys3rakaim7bah5qkmhwkrzkk30y";
+ rebar3Relx rec {
+-  name = "erlfmt";
++  pname = "erlfmt";
+   version = "1.0.0";
+   releaseType = "escript";
+   src = fetchFromGitHub {
+diff --git a/pkgs/development/beam-modules/rebar3-release.nix b/pkgs/development/beam-modules/rebar3-release.nix
+index 4b473b13acae..59771c340295 100644
+--- a/pkgs/development/beam-modules/rebar3-release.nix
++++ b/pkgs/development/beam-modules/rebar3-release.nix
+@@ -5,8 +5,7 @@
+ , lib
+ }:
+ 
+-{ name ? null
+-, pname ? name
++{ pname
+ , version
+ , src
+ , beamDeps ? [ ]
+@@ -27,7 +26,7 @@ with lib;
+ 
+ let
+   shell = drv: stdenv.mkDerivation {
+-    name = "interactive-shell-${drv.name}";
++    name = "interactive-shell-${drv.pname}";
+     buildInputs = [ drv ];
    };
  
-   nativeBuildInputs = [
+@@ -101,7 +100,7 @@ let
+       } // meta;
+ 
+       passthru = ({
+-        packageName = name;
++        packageName = pname;
+         env = shell self;
+       } // (if attrs ? passthru then attrs.passthru else { }));
+     } // customPhases);
