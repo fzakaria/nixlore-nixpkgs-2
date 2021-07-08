@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GHA: add basic eval checks
-Date: Thu, 08 Jul 2021 06:19:26 +0000
-Message-ID: <129427.rc665900619@nixpkgs.nixlore.dev>
-In-Reply-To: <129427.patch.7904fffeefcd@nixpkgs.nixlore.dev>
-References: <129427@nixpkgs.nixlore.dev> <129427.patch.7904fffeefcd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.phonenumbers: 8.12.25 -> 8.12.26
+Date: Thu, 08 Jul 2021 06:23:38 +0000
+Message-ID: <129545.c876164697@nixpkgs.nixlore.dev>
+In-Reply-To: <129545@nixpkgs.nixlore.dev>
+References: <129545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129427#discussion_r665900619
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129545#issuecomment-876164697
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/basic-eval.yml b/.github/workflows/basic-eval.yml
-> @@ -0,0 +1,20 @@
-> [...]
-> +  tests:
-> +    runs-on: ubuntu-latest
-> +    # we don't limit this action to only NixOS repo since the checks are cheap and useful developer feedback
-> +    steps:
-> +    - uses: actions/checkout@v2
-> +    - uses: cachix/install-nix-action@v13
-> +    # explicit list of supportedSystems is needed until aarch64-darwin becomes part of the trunk jobset
-> +    - run: nix-build pkgs/top-level/release.nix -A tarball.nixpkgs-basic-release-checks --arg supportedSystems '[ "aarch64-darwin" "aarch64-linux" "x86_64-linux" "x86_64-darwin"  ]'
+> hmm, do you mind fixing the httmock conflicts?
 
-Would gives us a build matrix a 4x speedup here?
+Thanks for checking. That changes ended in this PR by accident.
