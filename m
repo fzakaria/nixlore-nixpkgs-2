@@ -1,37 +1,51 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.chiavdf: 1.0.1 -> 1.0.2
-Date: Thu, 08 Jul 2021 11:55:34 +0000
-Message-ID: <129639.patch.d55d07f8e4a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.chiapos: 1.0.2 -> 1.0.3
+Date: Thu, 08 Jul 2021 11:55:35 +0000
+Message-ID: <129639.patch.9d33dd4c0a39@nixpkgs.nixlore.dev>
 In-Reply-To: <129639@nixpkgs.nixlore.dev>
 References: <129639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129639/commits/d55d07f8e4a1e728a544c66aaa29acd42af2406f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129639/commits/9d33dd4c0a390b7d6aad60c0baecf0d2775cc3f7
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chiavdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/chiapos/default.nix           | 4 ++--
+ .../python-modules/chiapos/dont_fetch_dependencies.patch      | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chiavdf/default.nix b/pkgs/development/python-modules/chiavdf/default.nix
-index deb7d21adc76..1b32a1d5f7cc 100644
---- a/pkgs/development/python-modules/chiavdf/default.nix
-+++ b/pkgs/development/python-modules/chiavdf/default.nix
-@@ -14,12 +14,12 @@
+diff --git a/pkgs/development/python-modules/chiapos/default.nix b/pkgs/development/python-modules/chiapos/default.nix
+index e0a86f499a2a..e9f4e3266543 100644
+--- a/pkgs/development/python-modules/chiapos/default.nix
++++ b/pkgs/development/python-modules/chiapos/default.nix
+@@ -13,12 +13,12 @@
  
  buildPythonPackage rec {
-   pname = "chiavdf";
--  version = "1.0.1";
-+  version = "1.0.2";
+   pname = "chiapos";
+-  version = "1.0.2";
++  version = "1.0.3";
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-z0od/VrH580+9641lKNI7jbVMlJZKCWnoT+GljnFxmU=";
-+    hash = "sha256-YSG4Aj9gd72NOgDSYU0kPn/nZz9Pza9FE9WoG/H4PWw=";
+-    sha256 = "09mwj9m9rcvcb3zn6v2xykgd4a9lpwl6c86nwl8d1iqr82gb5hb5";
++    sha256 = "sha256-2Ye0gaOsv/Hg1363E6+NmezsK9EcLEZVKKUHikM2hr0=";
    };
  
    patches = [
+diff --git a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch b/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
+index ca18fd292ca8..dc1cfddcc41d 100644
+--- a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
++++ b/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
+@@ -23,7 +23,7 @@ index 9b4a2f5..86f849c 100644
+  FetchContent_Declare(
+    gulrak
+ -  GIT_REPOSITORY https://github.com/gulrak/filesystem.git
+--  GIT_TAG        v1.5.4
++-  GIT_TAG        v1.5.6
+ +  SOURCE_DIR @ghc_filesystem@
+  )
+  FetchContent_MakeAvailable(gulrak)
