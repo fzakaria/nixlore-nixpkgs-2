@@ -1,17 +1,15 @@
-From: "simonkampe" <simonkampe@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libuldaq: init at 1.2.0
-Date: Thu, 08 Jul 2021 05:19:45 +0000
-Message-ID: <129469.c876135526@nixpkgs.nixlore.dev>
-In-Reply-To: <129469@nixpkgs.nixlore.dev>
-References: <129469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] IPMIView: 2.18.0 -> 2.19.0
+Date: Thu, 08 Jul 2021 05:20:19 +0000
+Message-ID: <129508.merged.1625721619@nixpkgs.nixlore.dev>
+In-Reply-To: <129508@nixpkgs.nixlore.dev>
+References: <129508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129469#issuecomment-876135526
-X-GitHub-Login: simonkampe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129508
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please combine the review comments.
-
-I combined the comments on libuldaq/default.nix, should I squash both the sorting commit and the review changes commit into one also?
+Merged into master as 8f32bda6150e57af61509574a4b956d6be3d5ed2.
