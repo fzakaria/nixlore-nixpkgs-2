@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: disable no-semantic-interposition on darwin
-Date: Thu, 08 Jul 2021 17:12:40 +0000
-Message-ID: <129669.c876606494@nixpkgs.nixlore.dev>
-In-Reply-To: <129669@nixpkgs.nixlore.dev>
-References: <129669@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/39] cacert: Add Haskell x509-system compatibility
+Date: Thu, 08 Jul 2021 17:12:51 +0000
+Message-ID: <129672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129669#issuecomment-876606494
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129672
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build python3
+See #129674
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129672
+base-commit: 45ea39aecaf1637de5464da7d1d8c4361f5d2039
