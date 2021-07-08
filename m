@@ -1,21 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [21.05] gitlab: 13.12.4 -> 14.0.5
-Date: Thu, 08 Jul 2021 11:49:44 +0000
-Message-ID: <128964.c876372969@nixpkgs.nixlore.dev>
-In-Reply-To: <128964@nixpkgs.nixlore.dev>
-References: <128964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vk-cli: init at 0.7.6
+Date: Thu, 08 Jul 2021 11:50:04 +0000
+Message-ID: <128906.rc666120569@nixpkgs.nixlore.dev>
+In-Reply-To: <128906.patch.8d20c4874909@nixpkgs.nixlore.dev>
+References: <128906@nixpkgs.nixlore.dev> <128906.patch.8d20c4874909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128964#issuecomment-876372969
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128906#discussion_r666120569
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmmh - On a quick search, I didn't really find an awful lot of information on how to upgrade the PostgreSQL data state.
-> 
-> That's not really the fault of the GitLab module, but I'm somewhat hesitant to force users to upgrade that version mid-release, if there's not enough documentation to do so.
+> diff --git a/pkgs/applications/networking/instant-messengers/vk-cli/default.nix b/pkgs/applications/networking/instant-messengers/vk-cli/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  unpackPhase = ''
+> +    mkdir -p $TMP/
+> +    7z x $src -o$TMP/
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin/
+> +    mv $TMP/vk-0.7.6-64-bin vk-cli
 
-I understand that it's not great, but my reasoning from the first post applies: Users will _have to_ upgrade their databases if they want to receive security and bug fixes until the end of the 21.05 release cycle.
-
-The manual section for it is here: https://nixos.org/manual/nixos/stable/index.html#module-services-postgres-upgrading
+You are sure $TMP stays the same here?
