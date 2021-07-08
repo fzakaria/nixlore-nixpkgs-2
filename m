@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/lighthouse: initial lighthouse ethereum service
-Date: Thu, 08 Jul 2021 00:41:08 +0000
-Message-ID: <128984.rc665792157@nixpkgs.nixlore.dev>
-In-Reply-To: <128984.patch.75a850f80a5d@nixpkgs.nixlore.dev>
-References: <128984@nixpkgs.nixlore.dev> <128984.patch.75a850f80a5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aioesphomeapi: 2.9.0 -> 4.1.0; python3Packages.zeroconf: 0.31.0 -> 0.32.0
+Date: Thu, 08 Jul 2021 00:48:03 +0000
+Message-ID: <128901.c876031087@nixpkgs.nixlore.dev>
+In-Reply-To: <128901@nixpkgs.nixlore.dev>
+References: <128901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128984#discussion_r665792157
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128901#issuecomment-876031087
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/lighthouse/default.nix b/pkgs/applications/blockchains/lighthouse/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    # Version detection requires git to be present
-> +    leaveDotGit = true;
-> +  };
-> +
-> +  # LevelDB can't be unvendored and it requires cmake to be built
-> +  nativeBuildInputs = [ pkg-config cmake protobuf git ];
-> +  buildInputs = [ openssl zlib bzip2 leveldb ];
-> +  checkInputs = [ nodePackages.ganache-cli curl gnumake ];
-
-```suggestion
-  checkInputs = [ nodePackages.ganache-cli curl ];
-```
-part of the stdenv.
+I have cherry-picked this change into my staging tree.
