@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zimg: 3.0.1 -> 3.0.2
-Date: Thu, 08 Jul 2021 23:09:50 +0000
-Message-ID: <129681.merged.1625785790@nixpkgs.nixlore.dev>
-In-Reply-To: <129681@nixpkgs.nixlore.dev>
-References: <129681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fltk14: fix build on apple silicon
+Date: Thu, 08 Jul 2021 23:11:44 +0000
+Message-ID: <129690.merged.1625785904@nixpkgs.nixlore.dev>
+In-Reply-To: <129690@nixpkgs.nixlore.dev>
+References: <129690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129690
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 317f8e79138b94f3d1f92e722b2be072fad99b24.
+Merged into master as a55886fbbfadb63786c738d824fded1f758fca6c.
