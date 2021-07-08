@@ -1,84 +1,48 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] haskellPackages.hnix: build with relude 1.0.0.1 and semialign 1.2
-Date: Thu, 08 Jul 2021 11:03:24 +0000
-Message-ID: <129634.patch.f93409efb946@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] haskellPackages.nix-linter: unbreak for hnix 0.14
+Date: Thu, 08 Jul 2021 11:03:25 +0000
+Message-ID: <129634.patch.ff8311773348@nixpkgs.nixlore.dev>
 In-Reply-To: <129634@nixpkgs.nixlore.dev>
 References: <129634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129634/commits/f93409efb946fdde8db163ccb55d9b190248a40a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129634/commits/ff83117733481f168602a3903f360ebecaa328a8
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hnix needs these versions since 0.13, but we previously patched it to
-use the versions tracked in stackage because that reduces the risk of
-multiple versions of a package being propagated in the dependency tree
-and breaking a build.
-
-One major release later, patching hnix has become quite cumbersome, so
-we'll bite the bullet for now and return to this approach if any
-problems come up.
+Change to pname is necessary in order to not confuse jailbreak-cabal.
 ---
- .../haskell-modules/configuration-common.nix  | 45 +++----------------
- 1 file changed, 5 insertions(+), 40 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ pkgs/development/tools/analysis/nix-linter/default.nix    | 4 ++--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 09943b46e465..872a7786c5c1 100644
+index 872a7786c5c1..c3607406f3d9 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -178,48 +178,13 @@ self: super: {
-   digit = doJailbreak super.digit;
+@@ -1921,4 +1921,8 @@ EOT
+     assert pkgs.lib.versionOlder self.hspec.version "2.8.2";
+     doJailbreak super.graphql;
  
-   hnix = generateOptparseApplicativeCompletion "hnix"
--    (overrideCabal super.hnix (drv: {
-+    (overrideCabal (super.hnix.override {
-+      # needs newer version of relude and semialign than stackage has
-+      relude = self.relude_1_0_0_1;
-+      semialign = self.semialign_1_2;
-+    }) (drv: {
-       # 2020-06-05: HACK: does not pass own build suite - `dontCheck`
-       doCheck = false;
--      # 2021-05-12: Revert a few dependency cleanups which depend on release
--      # that are not in stackage yet:
--      # * Depend on semialign-indexed for Data.Semialign.Indexed
--      #   (remove when semialign >= 1.2 in stackage)
--      # * Readd dependencies to text and unordered-containers.
--      #   (remove when relude >= 1.0.0.0 is in stackage, see
--      #   https://github.com/haskell-nix/hnix/issues/933)
--      libraryHaskellDepends = [
--        self.semialign-indexed
--      ] ++ drv.libraryHaskellDepends;
--      patches = [
--        # depend on semialign-indexed again
--        (pkgs.fetchpatch {
--          url = "https://github.com/haskell-nix/hnix/commit/16fc342a4f2974f855968472252cd9274609f177.patch";
--          sha256 = "0gm4gy3jpn4dqnrhnqlsavfpw9c1j1xa8002v54knnlw6vpk9niy";
--          revert = true;
--        })
--        # depend on text again
--        (pkgs.fetchpatch {
--          url = "https://github.com/haskell-nix/hnix/commit/73057618576e86bb87dfd42f62b855d24bbdf469.patch";
--          sha256 = "03cyk96d5ad362i1pnz9bs8ifr84kpv8phnr628gys4j6a0bqwzc";
--          revert = true;
--        })
--        # depend on unordered-containers again
--        (pkgs.fetchpatch {
--          url = "https://github.com/haskell-nix/hnix/commit/70643481883ed448b51221a030a76026fb5eb731.patch";
--          sha256 = "0pqmijfkysjixg3gb4kmrqdif7s2saz8qi6k337jf15i0npzln8d";
--          revert = true;
--        })
--        # allow relude < 1.0 again
--        (pkgs.fetchpatch {
--          url = "https://github.com/haskell-nix/hnix/commit/f4ea5dcb344369916586498ba33c00d0fc605a79.patch";
--          sha256 = "1ajl7d49d658xhalgf3pc5svmbq73dsysy6z434n75vb1357mx86";
--          revert = true;
--        })
--      ] ++ (drv.patches or []);
--      # make sure patches are not broken by cabal file revisions
--      revision = null;
--      editedCabalFile = null;
-     }));
++  # Too strict bounds on hnix
++  # https://github.com/Synthetica9/nix-linter/issues/56
++  nix-linter = doJailbreak super.nix-linter;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/tools/analysis/nix-linter/default.nix b/pkgs/development/tools/analysis/nix-linter/default.nix
+index f01886c883bc..6d758c2c30b8 100644
+--- a/pkgs/development/tools/analysis/nix-linter/default.nix
++++ b/pkgs/development/tools/analysis/nix-linter/default.nix
+@@ -20,8 +20,8 @@
+ }:
  
-   # Fails for non-obvious reasons while attempting to use doctest.
+ mkDerivation rec {
+-  pname = "nix-linter-unstable";
+-  version = "2021-06-16";
++  pname = "nix-linter";
++  version = "unstable-2021-06-16";
+ 
+   src = fetchFromGitHub {
+     owner = "Synthetica9";
