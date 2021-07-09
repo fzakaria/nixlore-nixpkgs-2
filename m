@@ -1,38 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] klavaro: another icon fix per PR feedback
-Date: Fri, 09 Jul 2021 01:11:36 +0000
-Message-ID: <129707.patch.5dd15bb54cb9@nixpkgs.nixlore.dev>
-In-Reply-To: <129707@nixpkgs.nixlore.dev>
-References: <129707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {optifine,fabric-installer}: init
+Date: Fri, 09 Jul 2021 01:22:26 +0000
+Message-ID: <129708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129707/commits/5dd15bb54cb9e8eebc285b9a7c871051ec1e8baf
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129708
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/klavaro/icons.patch | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
+Wanted to use these tools, and thought it would be nice to have them in nixpkgs. Note that both of these are just installers, wrapped with java.
 
-diff --git a/pkgs/games/klavaro/icons.patch b/pkgs/games/klavaro/icons.patch
-index 750a899d23d6..1717fdf44e68 100644
---- a/pkgs/games/klavaro/icons.patch
-+++ b/pkgs/games/klavaro/icons.patch
-@@ -9,6 +9,15 @@
-                        </object>
-                        <packing>
-                          <property name="expand">False</property>
-+@@ -708,7 +708,7 @@
-+                     <property name="can-default">True</property>
-+                     <property name="has-default">True</property>
-+                     <property name="tooltip-text" translatable="yes">Drag and drop text here to practice with it.</property>
-+-                    <property name="secondary-icon-name">gtk-clear</property>
-++                    <property name="secondary-icon-name">edit-clear</property>
-+                     <property name="secondary-icon-tooltip-text" translatable="yes">Press here to restart the exercise. Hotkey: [Ctrl-R]</property>
-+                     <property name="secondary-icon-tooltip-markup" translatable="yes">Press here to restart the exercise. Hotkey: [Ctrl-R]</property>
-+                     <signal name="activate" handler="on_entry_mesg_activate" after="yes" swapped="no"/>
- @@ -1232,7 +1232,7 @@
-                        <object class="GtkImage" id="image27">
-                          <property name="visible">True</property>
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129708
+base-commit: 79b7bd36a358f90ffd287b061132641175b8d31e
