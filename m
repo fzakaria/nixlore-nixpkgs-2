@@ -1,17 +1,33 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 2.8.3 -> 2.8.4
-Date: Fri, 09 Jul 2021 13:43:48 +0000
-Message-ID: <129134.c877200009@nixpkgs.nixlore.dev>
-In-Reply-To: <129134@nixpkgs.nixlore.dev>
-References: <129134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Fix GHC not building with musl
+Date: Fri, 09 Jul 2021 14:49:07 +0000
+Message-ID: <129289.rc667007181@nixpkgs.nixlore.dev>
+In-Reply-To: <129289.rc664127023@nixpkgs.nixlore.dev>
+References: <129289@nixpkgs.nixlore.dev> <129289.rc664127023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129134#issuecomment-877200009
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r667007181
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my testing it is not related to to this update, Its something with the unstable channel.
-![image](https://user-images.githubusercontent.com/56614642/125086950-c227aa00-e0d4-11eb-84c3-9a95296226f6.png)
-![image](https://user-images.githubusercontent.com/56614642/125086976-c6ec5e00-e0d4-11eb-999c-739cb5ab7baf.png)
+> diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+> @@ -361,7 +365,11 @@ stdenv.mkDerivation rec {
+>      homepage = "http://haskell.org/ghc";
+>      description = "The Glasgow Haskell Compiler";
+>      license = lib.licenses.bsd3;
+> -    platforms = ["x86_64-linux" "armv7l-linux" "aarch64-linux" "i686-linux" "x86_64-darwin"];
+> +    # HACK: since we can't encode the libc / abi in platforms, we need
+> +    # to make the platform list dependent on the evaluation platform
+> +    # in order to avoid eval errors with musl which supports less
+> +    # platforms than the default libcs (i. e. glibc / libSystem)
+
+```suggestion
+    # platforms than the default libcs (i. e. glibc / libSystem).
+    # This is done for the benefit of Hydra, so `packagePlatforms`
+    # won't return any platforms that would cause an evaluation
+    # failure for `pkgsMusl.haskell.compiler.ghc8102Binary`, as
+    # long as the evaluator runs on a platform that supports
+    # `pkgsMusl`.
+```
