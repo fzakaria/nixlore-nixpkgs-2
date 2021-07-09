@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] num-utils: init at 0.5
-Date: Sun, 04 Jul 2021 07:30:24 +0000
-Message-ID: <118185.merged.1625383824@nixpkgs.nixlore.dev>
-In-Reply-To: <118185@nixpkgs.nixlore.dev>
-References: <118185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] code-server: 3.8.0 -> 3.9.0
+Date: Fri, 09 Jul 2021 22:49:43 +0000
+Message-ID: <118317.c877495872@nixpkgs.nixlore.dev>
+In-Reply-To: <118317@nixpkgs.nixlore.dev>
+References: <118317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118185
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118317#issuecomment-877495872
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90d0160f7a5cfb4f7211d0d3f919234a6182d1fb.
+Result of `nixpkgs-review pr 118317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- code-server
