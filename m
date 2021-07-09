@@ -1,42 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] juju: 2.9.5 -> 2.9.7
-Date: Fri, 09 Jul 2021 10:16:12 +0000
-Message-ID: <129742.patch.791da2734857@nixpkgs.nixlore.dev>
-In-Reply-To: <129742@nixpkgs.nixlore.dev>
-References: <129742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] engauge-digitizer: init at 12.1
+Date: Fri, 09 Jul 2021 10:16:16 +0000
+Message-ID: <129664.rc666840660@nixpkgs.nixlore.dev>
+In-Reply-To: <129664.patch.5c4d869adaa6@nixpkgs.nixlore.dev>
+References: <129664@nixpkgs.nixlore.dev> <129664.patch.5c4d869adaa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129742/commits/791da2734857fc4d879b20ea50251ff1f6d7ff8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129664#discussion_r666840660
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/juju/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/science/math/engauge-digitizer/default.nix b/pkgs/applications/science/math/engauge-digitizer/default.nix
+> @@ -0,0 +1,56 @@
+> +{ lib, stdenv, fetchFromGitHub, fftw, libjpeg, log4cpp, openjpeg
+> +, libpng12, poppler, qtbase, qt5, qmake, wrapQtAppsHook
+> +} :
 
-diff --git a/pkgs/applications/networking/juju/default.nix b/pkgs/applications/networking/juju/default.nix
-index a91255f54e34..ced8b2fd415b 100644
---- a/pkgs/applications/networking/juju/default.nix
-+++ b/pkgs/applications/networking/juju/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "juju";
--  version = "2.9.5";
-+  version = "2.9.7";
- 
-   src = fetchFromGitHub {
-     owner = "juju";
-     repo = "juju";
-     rev = "juju-${version}";
--    sha256 = "sha256-oBwusx63a8AWNHqlNtG0S/SiIRM55fbc/CGN2MFJDYA=";
-+    sha256 = "sha256-jGrN0tsLO8gmkyZ1zNYzZd29mCQgLP7lSF0LkOygbyc=";
-   };
- 
--  vendorSha256 = "sha256-VHUDqDsfY0c6r5sJbMX7JcXTIBXze9cd5qHqZWZAC2g=";
-+  vendorSha256 = "sha256-0JNoOSNxJrJkph8OGzgQ7sdslnGC36e3Ap0uMpqriX0=";
- 
-   # Disable tests because it attempts to use a mongodb instance
-   doCheck = false;
+```suggestion
+}:
+```
