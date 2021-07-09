@@ -1,23 +1,22 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-doc: 0.5.0 -> 0.5.1
-Date: Fri, 09 Jul 2021 18:18:35 +0000
-Message-ID: <129712.c877371657@nixpkgs.nixlore.dev>
-In-Reply-To: <129712@nixpkgs.nixlore.dev>
-References: <129712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CP2K: init at 8.2.0
+Date: Fri, 09 Jul 2021 18:22:12 +0000
+Message-ID: <129662.c877373630@nixpkgs.nixlore.dev>
+In-Reply-To: <129662@nixpkgs.nixlore.dev>
+References: <129662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129712#issuecomment-877371657
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129662#issuecomment-877373630
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     * warning: [unclear-gpl](https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md)
->       `lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
->       Near pkgs/tools/package-management/nix-doc/default.nix:25:5:
->       ```
->          |
->       25 |     license = licenses.lgpl3;
->          |     ^
->       ```
-Fixed.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 129662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- cp2k
+- fftw
