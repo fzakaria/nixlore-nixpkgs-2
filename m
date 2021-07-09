@@ -1,31 +1,15 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/gitlab: improve psql assertion message
-Date: Fri, 09 Jul 2021 09:15:50 +0000
-Message-ID: <129734.patch.c5a0551dc49b@nixpkgs.nixlore.dev>
-In-Reply-To: <129734@nixpkgs.nixlore.dev>
-References: <129734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtiff: 4.2.0 -> 4.3.0; adopt
+Date: Fri, 09 Jul 2021 09:17:34 +0000
+Message-ID: <129687.c877043783@nixpkgs.nixlore.dev>
+In-Reply-To: <129687@nixpkgs.nixlore.dev>
+References: <129687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129734/commits/c5a0551dc49b287d12d043298f9b7a4c8c355885
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129687#issuecomment-877043783
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitlab.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 40e35ed1cd16..1514cc0665df 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -911,7 +911,7 @@ in {
-       }
-       {
-         assertion = versionAtLeast postgresqlPackage.version "12.0.0";
--        message = "PostgreSQL >=12 is required to run GitLab 14.";
-+        message = "PostgreSQL >=12 is required to run GitLab 14. Follow the instructions in the manual section for upgrading PostgreSQL here: https://nixos.org/manual/nixos/stable/index.html#module-services-postgres-upgrading";
-       }
-     ];
- 
+[`ffdad3129fb352fc5f7075fe1ff2acee90da90ae`](https://gitlab.com/libtiff/libtiff/-/commit/ffdad3129fb352fc5f7075fe1ff2acee90da90ae) is the first bad commit.
