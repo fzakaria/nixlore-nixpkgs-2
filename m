@@ -1,15 +1,53 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/48] Merge staging-next-21.05 into staging-21.05
-Date: Fri, 09 Jul 2021 17:39:11 +0000
-Message-ID: <129778.patch.e6d264029016@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/48] libuv: add patch for CVE-2021-22918
+Date: Fri, 09 Jul 2021 17:39:12 +0000
+Message-ID: <129778.patch.03d3dc166640@nixpkgs.nixlore.dev>
 In-Reply-To: <129778@nixpkgs.nixlore.dev>
 References: <129778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129778/commits/e6d26402901651d54745bb144a4279ee914159e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129778/commits/03d3dc16664056d208fabdaf78542a0ba3ea0d36
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e6d26402901651d54745bb144a4279ee914159e0 is a merge and has no patch of its own.]
+> libuv was vulnerable to out-of-bounds reads in the uv__idna_toascii()
+> function which is used to convert strings to ASCII. This is called by
+> the DNS resolution function and can lead to information disclosures or
+> crashes.
+
+https://github.com/libuv/libuv/commit/b7466e31e4bee160d82a68fca11b1f61d46debae
+
+Fixes: CVE-2021-22918
+(cherry picked from commit 742b8f71f7e101bf3ecd48f28af9eda67591339e)
+---
+ pkgs/development/libraries/libuv/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 6b1a0120e49e..b630fca16701 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices }:
++{ stdenv, lib, fetchFromGitHub, fetchpatch, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices }:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.41.0";
+@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-i6AYD1Ony0L2+3yWK6bxOfwoZEvd9qCg33QSqA7bRXI=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Fixes out-of-bounds read in uv__idna_toascii() function
++      name = "CVE-2021-22918.patch";
++      url = "https://github.com/libuv/libuv/commit/b7466e31e4bee160d82a68fca11b1f61d46debae.patch";
++      sha256 = "0fbjy0jh7r9nrd27ag1k6am6d8p5ih7p0ywvjn53nq4cyqdqxhi7";
++    })
++  ];
++
+   postPatch = let
+     toDisable = [
+       "getnameinfo_basic" "udp_send_hang_loop" # probably network-dependent
