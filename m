@@ -1,46 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mikepurvis" <mikepurvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/litestream: init
-Date: Fri, 09 Jul 2021 17:09:12 +0000
-Message-ID: <129468.rc667096187@nixpkgs.nixlore.dev>
-In-Reply-To: <129468.rc665821867@nixpkgs.nixlore.dev>
-References: <129468@nixpkgs.nixlore.dev> <129468.rc665821867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flann: refactor
+Date: Fri, 09 Jul 2021 17:16:31 +0000
+Message-ID: <129491.c877335965@nixpkgs.nixlore.dev>
+In-Reply-To: <129491@nixpkgs.nixlore.dev>
+References: <129491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129468#discussion_r667096187
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129491#issuecomment-877335965
+X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/litestream.nix b/nixos/modules/services/network-filesystems/litestream.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    systemd.services.litestream = {
-> +      description = "Litestream";
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "networking.target" ];
-> +      script = ''
-> +        exec ${cfg.package}/bin/litestream replicate
-> +      '';
-> +      serviceConfig = {
+Have pushed a new version which I believe addresses all the feedback, and am locally re-running `nixpkgs-review pr 129491`, will post the results of that when available, but I believe Hugin is now fixed based on a source build.
 
-The permissions could be changed when litestream is enabled, either by Grafana or in a privileged manner by Litestream. Grafana does not enforce the permissions but will warn about them not matching:
+Regarding the Python story, it turns out it's pretty goofy; it isn't bindings at all, but rather just a handful of uninstalled files that make up a ctypes wrapper:
 
-https://github.com/grafana/grafana/blob/dc3e17b/pkg/services/sqlstore/sqlstore.go#L318-L321
-
-If the permissions would be modified to 660 then group permissions would be sufficient, litestream could possibly run with
-
-```nix
-preStart = "+" + pkgs.writeShellScript "grant-grafana-db-permissions" ''
-  chmod -v 0660 /var/lib/grafana/grafana.db
-'';
-serviceConfig = { 
-  DynamicUser = true;
-  User = "litestream";
-  SupplementaryGroups = [
-    "grafana"
-  ];
-};
+```
+$ find result/ | grep py
+result/share/flann/python
+result/share/flann/python/setup.py
+result/share/flann/python/pyflann
+result/share/flann/python/pyflann/index.py
+result/share/flann/python/pyflann/__init__.py
+result/share/flann/python/pyflann/exceptions.py
+result/share/flann/python/pyflann/flann_ctypes.py
 ```
 
-No other great ideas, but indeed services really should not run as root.
+So I've left this is in for now, but it won't be much use to anyone unless the packaging is further updated to actually `python3 setup.py install` these.
