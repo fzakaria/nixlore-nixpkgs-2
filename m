@@ -1,42 +1,83 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] psi-plus: add more build options
-Date: Fri, 09 Jul 2021 02:06:48 +0000
-Message-ID: <129710@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/7]_psi-plus:_Add_=E2=80=9CchatType=E2=80=9D_build_opti?= =?utf-8?q?on?=
+Date: Fri, 09 Jul 2021 02:06:49 +0000
+Message-ID: <129710.patch.d0a4e3f82a89@nixpkgs.nixlore.dev>
+In-Reply-To: <129710@nixpkgs.nixlore.dev>
+References: <129710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129710/commits/d0a4e3f82a89f83fca157502f68baec021593cd7
 X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Psi+ supports these three options for chat log:
 
-Psi+ itself supports many cmake build options. For instance “chat type” is a very common one that people customize for themselves. But on the Nix side there is no native representation of those options. It would be a lot nicer to have simple Nix-side build options. This MR adds Nix-native customization options for these:
-
-1. `CHAT_TYPE`
-2. Customizable `ENABLE_PLUGINS` option
-3. `BUILD_PSIMEDIA`
-4. `extraCmakeFlags` that only adds additional cmake flags to what we already have. In case a user doesn’t wanna override original value completely.
-
-I tested builds with all 3 possible values of “chat type”. And I also tested other options as well. All works fine.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+1. Basic (without any web stuff involved)
+2. WebKit
+3. QtWebEngine
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129710
-base-commit: 79b7bd36a358f90ffd287b061132641175b8d31e
+ .../instant-messengers/psi-plus/default.nix   | 24 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+index c180cdb4e01f..4d45681f691e 100644
+--- a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
++++ b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+@@ -1,5 +1,5 @@
+ { lib, mkDerivation, fetchFromGitHub, cmake
+-, qtbase, qtmultimedia, qtx11extras, qttools, qtwebengine
++, qtbase, qtmultimedia, qtx11extras, qttools
+ , libidn, qca-qt5, libXScrnSaver, hunspell
+ , libsecret, libgcrypt, libotr, html-tidy, libgpgerror, libsignal-protocol-c
+ , usrsctp
+@@ -7,8 +7,20 @@
+ # Voice messages
+ , voiceMessagesSupport ? true
+ , gst_all_1
++
++, chatType ? "basic" # See the assertion below for available options
++, qtwebkit
++, qtwebengine
+ }:
+ 
++assert builtins.isBool voiceMessagesSupport;
++
++assert builtins.elem (lib.toLower chatType) [
++  "basic"     # Basic implementation, no web stuff involved
++  "webkit"    # Legacy one, based on WebKit (see https://wiki.qt.io/Qt_WebKit)
++  "webengine" # QtWebEngine (see https://wiki.qt.io/QtWebEngine)
++];
++
+ mkDerivation rec {
+   pname = "psi-plus";
+   version = "1.5.1520";
+@@ -21,20 +33,24 @@ mkDerivation rec {
+   };
+ 
+   cmakeFlags = [
++    "-DCHAT_TYPE=${chatType}"
+     "-DENABLE_PLUGINS=ON"
+   ];
+ 
+   nativeBuildInputs = [ cmake qttools ];
+ 
+   buildInputs = [
+-    qtbase qtmultimedia qtx11extras qtwebengine
++    qtbase qtmultimedia qtx11extras
+     libidn qca-qt5 libXScrnSaver hunspell
+     libsecret libgcrypt libotr html-tidy libgpgerror libsignal-protocol-c
+     usrsctp
+-  ] ++ lib.optionals voiceMessagesSupport [
++  ]
++  ++ lib.optionals voiceMessagesSupport [
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+-  ];
++  ]
++  ++ lib.optional (chatType == "webkit") qtwebkit
++  ++ lib.optional (chatType == "webengine") qtwebengine;
+ 
+   preFixup = lib.optionalString voiceMessagesSupport ''
+     qtWrapperArgs+=(
