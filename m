@@ -1,35 +1,38 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] psi-plus: 1.5.1520 -> 1.5.1549
-Date: Fri, 09 Jul 2021 22:37:20 +0000
-Message-ID: <129798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] psi-plus: 1.5.1520 -> 1.5.1549
+Date: Fri, 09 Jul 2021 22:37:21 +0000
+Message-ID: <129798.patch.c921b5f52632@nixpkgs.nixlore.dev>
+In-Reply-To: <129798@nixpkgs.nixlore.dev>
+References: <129798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129798/commits/c921b5f52632acc72f30b2582f9e387a97795fba
 X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version update: 1.5.1520 -> 1.5.1549
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129798
-base-commit: a0005de253a11840fa7eeb76493535053bb49024
+ .../networking/instant-messengers/psi-plus/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+index c180cdb4e01f..6c7cdf675e64 100644
+--- a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
++++ b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+@@ -11,13 +11,13 @@
+ 
+ mkDerivation rec {
+   pname = "psi-plus";
+-  version = "1.5.1520";
++  version = "1.5.1549";
+ 
+   src = fetchFromGitHub {
+     owner = "psi-plus";
+     repo = "psi-plus-snapshots";
+     rev = version;
+-    sha256 = "0cj811qv0n8xck2qrnps2ybzrpvyjqz7nxkyccpaivq6zxj6mc12";
++    sha256 = "0jpv6qzfg6xjwkrnci7fav27nxm174i9l5g4vmsbchqpwfk90z2m";
+   };
+ 
+   cmakeFlags = [
