@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] spacenav: init package and module
-Date: Fri, 25 Jun 2021 10:17:27 +0000
-Message-ID: <94234.c868395804@nixpkgs.nixlore.dev>
-In-Reply-To: <94234@nixpkgs.nixlore.dev>
-References: <94234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/darwin: put compiler-rt into bootstrap tarball
+Date: Fri, 09 Jul 2021 12:48:51 +0000
+Message-ID: <94426.c877162303@nixpkgs.nixlore.dev>
+In-Reply-To: <94426@nixpkgs.nixlore.dev>
+References: <94426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94234#issuecomment-868395804
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94426#issuecomment-877162303
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For posterity: This has been implemented in https://github.com/NixOS/nixpkgs/pull/118617.
+This was subsumed by bootstrap changes in #105026.
