@@ -1,15 +1,17 @@
-From: "larsr" <larsr@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update math classes
-Date: Fri, 09 Jul 2021 16:01:30 +0000
-Message-ID: <129766.c877289905@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jul 2021 16:07:43 +0000
+Message-ID: <129766.c877294211@nixpkgs.nixlore.dev>
 In-Reply-To: <129766@nixpkgs.nixlore.dev>
 References: <129766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129766#issuecomment-877289905
-X-GitHub-Login: larsr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129766#issuecomment-877294211
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Zimmi48 The unfortunate need to keep using the old math-class version for compilers <= 8.10 is because of the change to using `lia` instead of `omega` [here](https://github.com/coq-community/math-classes/blob/b94b24aa387abb90740acf7cc24286bf27d0fb50/theory/monoid_normalization.v#L76). Perhaps one should use something else than `lia` to keep backwards compatibility?  Or is it better to forge ahead and only support old coq versions with old library versions?
+>  Or is it better to forge ahead and only support old coq versions with old library versions?
+
+Yeah, that's my point of view. Library maintainers can only do so much and support a reasonable range of Coq version. Beyond that, it becomes too difficult.
