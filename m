@@ -1,27 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] psi-plus: add more build options
-Date: Fri, 09 Jul 2021 12:43:51 +0000
-Message-ID: <129710.rc666920494@nixpkgs.nixlore.dev>
-In-Reply-To: <129710.rc666857856@nixpkgs.nixlore.dev>
-References: <129710@nixpkgs.nixlore.dev> <129710.rc666857856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] watson: fix build problem with click 8
+Date: Fri, 09 Jul 2021 12:43:55 +0000
+Message-ID: <129755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129710#discussion_r666920494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129755
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-> @@ -21,20 +43,30 @@ mkDerivation rec {
-> [...]
-> +      usrsctp
-> +    ]
-> +    ++ lib.optionals voiceMessagesSupport [
-> +      gst_all_1.gst-plugins-base
-> +      gst_all_1.gst-plugins-good
-> +    ]
-> +    ++ lib.optional (chatType == "webkit") qtwebkit
-> +    ++ lib.optional (chatType == "webengine") qtwebengine;
 
-Yeah, maybe it needs to be intended, too.
+###### Motivation for this change
+
+Watson currently fails to build. The reason is that pythonPackages brings click 8. Unfortunately, watson is not ready to consume this library version yet. Fix by explicitly pulling in click 7 as dependency. See these upstream discussions:
+
+https://github.com/TailorDev/Watson/issues/430
+https://github.com/TailorDev/Watson/pull/432
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129755
+base-commit: 32b9c9a1890a7a6329a12e69a816e9254f431006
