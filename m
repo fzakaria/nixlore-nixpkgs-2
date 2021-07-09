@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 4.4.6 -> 4.4.7
-Date: Fri, 09 Jul 2021 12:44:05 +0000
-Message-ID: <129747.merged.1625834645@nixpkgs.nixlore.dev>
-In-Reply-To: <129747@nixpkgs.nixlore.dev>
-References: <129747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-sachet: init at 0.3.1
+Date: Fri, 09 Jul 2021 12:46:32 +0000
+Message-ID: <129753.c877160997@nixpkgs.nixlore.dev>
+In-Reply-To: <129753@nixpkgs.nixlore.dev>
+References: <129753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129747
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129753#issuecomment-877160997
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01c064e98c8d6372fd01600ce30e737906321d59.
+@SuperSandro2000 reformatted using nixpkgs-fmt and implemented your suggestions
