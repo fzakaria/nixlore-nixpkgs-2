@@ -1,17 +1,45 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: init at <unversioned>
-Date: Fri, 09 Jul 2021 06:05:36 +0000
-Message-ID: <129696.r702705083@nixpkgs.nixlore.dev>
-In-Reply-To: <129696@nixpkgs.nixlore.dev>
-References: <129696@nixpkgs.nixlore.dev>
+Subject: Re: zrepl: ssh connection type not supported
+Date: Fri, 09 Jul 2021 06:17:50 +0000
+Message-ID: <129698.c876944178@nixpkgs.nixlore.dev>
+In-Reply-To: <129698@nixpkgs.nixlore.dev>
+References: <129698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129696#pullrequestreview-702705083
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129698#issuecomment-876944178
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a good idea.
+```nix
+nixpkgs.overlays = let
+    pkgsMaster = ( pkgs.fetchFromGitHub {
+    owner = "NixOS";
+    repo = "nixpkgs";
+    rev = "7078db04e0dc300693b4856efa28b0e8efa638d7";
+    # when you change the rev remember to set this to 52 zeroes and fill it
+    # with the sha256 you get once you rebuild
+    sha256 = "1dx1syqv6pz1w3bi6qw4i4r6c81rpwji5bxsvdljx12xi9mfyfvw";
+    });
 
-I've done something [similar](https://github.com/NixOS/nixpkgs/pull/122784) with `nixos-install-tools`. That ran into a (solved) complication with tooling rebuilding it because of a dependency on the manual (and all options). Despite its name, `nixos-option` doesn't have such a build dependency, so that problem won't apply here.
+    masterOverlay = self: super: {
+      master = super.callPackage import pkgsMaster { config = super.config; };
+    };
+
+  in
+  [
+    masterOverlay
+    (self: super: {
+        master1 = import pkgsMaster { overlays = []; };
+        zrepl = self.master1.zrepl;
+    })
+  ];
+```
+
+with that snippet you can also use packages from master in your systemPackages
+```nix
+environment.systemPackages = with pkgs; [
+	master.somepackage
+];
+```
