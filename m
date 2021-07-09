@@ -1,38 +1,57 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] klavaro: 3.11 -> 3.13, espeak support
-Date: Fri, 09 Jul 2021 01:11:32 +0000
-Message-ID: <129707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] klavaro: 3.11 -> 3.13, espeak support
+Date: Fri, 09 Jul 2021 01:11:33 +0000
+Message-ID: <129707.patch.65eed885d636@nixpkgs.nixlore.dev>
+In-Reply-To: <129707@nixpkgs.nixlore.dev>
+References: <129707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129707/commits/65eed885d636e74eb3349b3aacee5e945a99f092
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Update klavaro
-* ensure espeak is available
-* bump gtkdatabox to latest (and gtk3) as klavaro requires this
-  * (gtkdatabox appears otherwise unused in our tree)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* espeak fixup from #64488
+* gtkdatabox
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129707
-base-commit: c7fe08cea2652bad4cf4f460ac1eb1e8b346802e
+ pkgs/games/klavaro/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/klavaro/default.nix b/pkgs/games/klavaro/default.nix
+index 2a8f68ddd2cc..25bfb4daee28 100644
+--- a/pkgs/games/klavaro/default.nix
++++ b/pkgs/games/klavaro/default.nix
+@@ -2,23 +2,29 @@
+ , fetchurl
+ , makeWrapper
+ , curl
++, espeak
+ , file
+ , gtk3
++, gtkdatabox
+ , intltool
+ , pkg-config
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "klavaro";
+-  version = "3.11";
++  version = "3.13";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/klavaro/${pname}-${version}.tar.bz2";
+-    sha256 = "1rkxaqb62w4mv86fcnmr32lq6y0h4hh92wmsy5ddb9a8jnzx6r7w";
++    sha256 = "0z6c3lqikk50mkz3ipm93l48qj7b98lxyip8y6ndg9y9k0z0n878";
+   };
+ 
+   nativeBuildInputs = [ intltool makeWrapper pkg-config ];
+-  buildInputs = [ curl gtk3 ];
++  buildInputs = [ curl gtk3 gtkdatabox ];
++
++  postPatch = ''
++    substituteInPlace src/tutor.c --replace '"espeak ' '"${espeak}/bin/espeak '
++  '';
+ 
+   postInstall = ''
+     wrapProgram $out/bin/klavaro \
