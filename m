@@ -1,30 +1,17 @@
-From: "Peng Mei Yu" <pmy@xqzp.net>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/smartdns: Restart service when config changes
-Date: Fri, 09 Jul 2021 06:04:03 +0000
-Message-ID: <129718.patch.b68547486ef6@nixpkgs.nixlore.dev>
-In-Reply-To: <129718@nixpkgs.nixlore.dev>
-References: <129718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-option: init at <unversioned>
+Date: Fri, 09 Jul 2021 06:05:36 +0000
+Message-ID: <129696.r702705083@nixpkgs.nixlore.dev>
+In-Reply-To: <129696@nixpkgs.nixlore.dev>
+References: <129696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129718/commits/b68547486ef6150e2ec9b862702c28595385478a
-X-GitHub-Login: pmeiyu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129696#pullrequestreview-702705083
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/smartdns.nix | 1 +
- 1 file changed, 1 insertion(+)
+This is a good idea.
 
-diff --git a/nixos/modules/services/networking/smartdns.nix b/nixos/modules/services/networking/smartdns.nix
-index f1888af70416..f84c727f0343 100644
---- a/nixos/modules/services/networking/smartdns.nix
-+++ b/nixos/modules/services/networking/smartdns.nix
-@@ -54,6 +54,7 @@ in {
- 
-     systemd.packages = [ pkgs.smartdns ];
-     systemd.services.smartdns.wantedBy = [ "multi-user.target" ];
-+    systemd.services.smartdns.restartTriggers = [ confFile ];
-     environment.etc."smartdns/smartdns.conf".source = confFile;
-     environment.etc."default/smartdns".source =
-       "${pkgs.smartdns}/etc/default/smartdns";
+I've done something [similar](https://github.com/NixOS/nixpkgs/pull/122784) with `nixos-install-tools`. That ran into a (solved) complication with tooling rebuilding it because of a dependency on the manual (and all options). Despite its name, `nixos-option` doesn't have such a build dependency, so that problem won't apply here.
