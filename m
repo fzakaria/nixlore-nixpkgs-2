@@ -1,38 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nivadis" <nivadis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-07-06 -> 2021-07-09
-Date: Fri, 09 Jul 2021 08:52:11 +0000
-Message-ID: <129731.patch.7737f568065f@nixpkgs.nixlore.dev>
-In-Reply-To: <129731@nixpkgs.nixlore.dev>
-References: <129731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: remove expires header
+Date: Fri, 09 Jul 2021 08:52:12 +0000
+Message-ID: <129732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129731/commits/7737f568065fdd8bd00a26da6a29d73b77cc1580
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129732
+X-GitHub-Login: nivadis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+nextcloud default nginx config did not include the expires config
+see: https://docs.nextcloud.com/server/latest/admin_manual/installation/nginx.html
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 2c096d100e27..11ef4e1550d9 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-07-06";
-+  version = "2021-07-09";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-tRdA3GwU+jko+N+LOCHOA6RqFp3rkhyARwSTXRXoDww=";
-+    sha256 = "sha256-FjiQ+L3eW+od41Vz00t/LhagS3SUT+PA5GvtZ6lhoFU=";
-   };
- 
-   installPhase = ''
+###### Motivation for this change
+nextcloud default nginx config did not include the expires config
+see: https://docs.nextcloud.com/server/latest/admin_manual/installation/nginx.html
+
+the expires header causes problems with deck when using with multiple people
+
+Fixes: https://github.com/NixOS/nixpkgs/issues/122872
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129732
+base-commit: f29159e2e8f5484eb64d82b9dcb8e15f205f781c
