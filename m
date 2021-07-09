@@ -1,38 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cpython: 3.6.13 -> 3.6.14, 3.7.10 -> 3.7.11, 3.8.10 -> 3.8.11, 3.9.5 -> 3.9.6
-Date: Fri, 09 Jul 2021 22:04:28 +0000
-Message-ID: <129797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python38: 3.8.10 -> 3.8.11
+Date: Fri, 09 Jul 2021 22:04:29 +0000
+Message-ID: <129797.patch.250f0514f2cf@nixpkgs.nixlore.dev>
+In-Reply-To: <129797@nixpkgs.nixlore.dev>
+References: <129797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129797/commits/250f0514f2cfbf1c4f099870c329eb6ecc6a0115
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://docs.python.org/release/3.9.6/whatsnew/changelog.html#changelog
-https://docs.python.org/release/3.8.11/whatsnew/changelog.html#changelog
-https://docs.python.org/release/3.7.11/whatsnew/changelog.html#changelog
-https://docs.python.org/release/3.6.14/whatsnew/changelog.html#changelog
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129797
-base-commit: 9889bdb6fb70e94532184d18cd418dd975afd610
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index be0d6ce1e43b..7944f2f345b0 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -122,10 +122,10 @@ with pkgs;
+       sourceVersion = {
+         major = "3";
+         minor = "8";
+-        patch = "10";
++        patch = "11";
+         suffix = "";
+       };
+-      sha256 = "1n8rjb3jn0j8dvi1qn94rxayc9rh982d8wgkrjy41n1x15k4mwka";
++      sha256 = "1chg8b0m1yrz50lizid20zha0dmj40z0iih3jqcrg7pyxca126pv";
+     };
+     python39 = {
+       sourceVersion = {
