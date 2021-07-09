@@ -1,65 +1,55 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql: 8.0.22 -> 8.0.25
-Date: Fri, 09 Jul 2021 04:33:36 +0000
-Message-ID: <129661.c876905860@nixpkgs.nixlore.dev>
-In-Reply-To: <129661@nixpkgs.nixlore.dev>
-References: <129661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nheko Matrix client with with Spaces support
+Date: Fri, 09 Jul 2021 04:38:26 +0000
+Message-ID: <129715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129661#issuecomment-876905860
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129715
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129661` at d44293e8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package skipped due to time constraints:
+Hacky WIP for the not-yet-released [`nheko`](https://nheko-reborn.github.io/) Matrix desktop client to support a basic form of Matrix spaces.
 
-- libmysqlconnectorcpp
+In case other Matrix users want to try out Spaces with a desktop client that can do E2E encryption.
 
-  1 package built successfully:
+Not intended to be merged before the next nheko release is out, but it would make sense to already start addressing the WIP issues, some of which will benefit from fixing upstream issues _before_ that next release.
 
-- mysql80
+This just compiles the latest git version and applies small changes to make the compile errors go away. Many of them should be upstreamed / fixed more properly, but I don't have time right now. This will be relevant when the next version of `nheko` is released.
 
-  3 suggestions:
+## Usage instructions
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+* You will need to wipe your local profile (`mv ~/.local/share/nheko ~/.local/share/nheko.moved`) because the version isn't properly backwards compatible with the release version. Wiithout this, Spaces won't appear on the left, and the stdout/stderr will show some lmdb incompatibility errors.
 
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+## TODO
 
-Near pkgs/servers/sql/mysql/8.0.x.nix:76:5:
-```
-   |
-76 |     license = licenses.gpl2;
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+* [ ] Fix the ugly hacks / upstream proper fixes, like the `CMakeList.txt` boost dependency declaration.
+  * You can see what's wrong by commenting out the ugly hacks.
+* [ ] Regarget against `master` instead of `release-21.05`.
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/servers/sql/mysql/8.0.x.nix:17:5:
-```
-   |
-17 |     ./abi-check.patch
-   |     ^
-```
-- warning: unused-argument
+###### Things done
 
-Unused argument: `perl`.
-Near pkgs/servers/sql/mysql/8.0.x.nix:3:12:
-```
-  |
-3 | , numactl, perl, cctools, CoreServices, developer_cmds, libtirpc, rpcsvc-proto, curl
-  |            ^
-```
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 129661` at d44293e8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
 
-  1 package skipped due to time constraints:
+FYI maintainers @ekleog @fpletz
 
-- libmysqlconnectorcpp
-
-  1 package built successfully:
-
-- mysql80
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129715
+base-commit: 605634580515f6093d56c69165f67b5c6ad37be9
