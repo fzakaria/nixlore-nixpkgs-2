@@ -1,35 +1,28 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.BTrees: remove patch for file that doesn't exist
-Date: Fri, 09 Jul 2021 19:40:36 +0000
-Message-ID: <129786.patch.59bad37f4f50@nixpkgs.nixlore.dev>
-In-Reply-To: <129786@nixpkgs.nixlore.dev>
-References: <129786@nixpkgs.nixlore.dev>
+Subject: package mod_tls for apache httpd
+Date: Fri, 09 Jul 2021 19:41:49 +0000
+Message-ID: <129787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129786/commits/59bad37f4f5054addbaeefa1df3770f4eac47633
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129787
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/btrees/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+**Project description**
+mod_tls provides a Rust implementation of the TLS stack for the popular Apache httpd server.
+nixpkgs will be a great place to showcase this work so people can experiment and provide feedback to the ongoing development of mod_tls.
 
-diff --git a/pkgs/development/python-modules/btrees/default.nix b/pkgs/development/python-modules/btrees/default.nix
-index 1fadf927a448..cebe542de263 100644
---- a/pkgs/development/python-modules/btrees/default.nix
-+++ b/pkgs/development/python-modules/btrees/default.nix
-@@ -15,12 +15,6 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ persistent zope_interface ];
-   checkInputs = [ zope_testrunner ];
- 
--  # disable a failing test that looks broken
--  postPatch = ''
--    substituteInPlace BTrees/tests/common.py \
--      --replace "testShortRepr" "no_testShortRepr"
--  '';
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "d33323655924192c4ac998d9ee3002e787915d19c1e17a6baf47c9a63d9556e3";
+**Metadata**
+
+* homepage URL:  https://github.com/abetterinternet/mod_tls
+* source URL: https://github.com/abetterinternet/mod_tls
+* license: Apache 2.0
+* platforms: linux, (maybe darwin)
+
+I initially created this in https://github.com/abetterinternet/mod_tls/issues/6. 
+I plan to use this issue for tracking a WIP PR to add it to nixpkgs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129787
