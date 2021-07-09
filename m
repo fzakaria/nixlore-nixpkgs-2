@@ -1,35 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python37: 3.7.10 -> 3.7.11
-Date: Fri, 09 Jul 2021 22:04:32 +0000
-Message-ID: <129797.patch.b322c5ecaab8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cpython: 3.6.13 -> 3.6.14, 3.7.10 -> 3.7.11, 3.8.10 -> 3.8.11, 3.9.5 -> 3.9.6
+Date: Fri, 09 Jul 2021 22:05:04 +0000
+Message-ID: <129797.c877480054@nixpkgs.nixlore.dev>
 In-Reply-To: <129797@nixpkgs.nixlore.dev>
 References: <129797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129797/commits/b322c5ecaab811090690b026e1db857de6523e64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129797#issuecomment-877480054
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@GrahamcOfBorg build python37.tests python38.tests python39.tests
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 91c9bf7a8171..9f68819c6c56 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -171,10 +171,10 @@ in {
-     sourceVersion = {
-       major = "3";
-       minor = "7";
--      patch = "10";
-+      patch = "11";
-       suffix = "";
-     };
--    sha256 = "+NgudXLIbsnVXIYnquUEAST9IgOvQAw4PIIbmAMG7ms=";
-+    sha256 = "0d57b5a47wapzpkkq5rbvvi4caylc35j5910b64rxxn4nmm1kd6x";
-     inherit (darwin) configd;
-     inherit passthruFun;
-   };
+```
+❯ nix-build -A python36.tests
+error: numpy-1.20.3 not supported for interpreter python3.6
+```
