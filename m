@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Submodule refactor
-Date: Fri, 09 Jul 2021 10:28:04 +0000
-Message-ID: <108833.c877084572@nixpkgs.nixlore.dev>
-In-Reply-To: <108833@nixpkgs.nixlore.dev>
-References: <108833@nixpkgs.nixlore.dev>
+Subject: Re: texinfo: texinfoInteractive t/malformed-split.sh hangs
+Date: Fri, 09 Jul 2021 11:28:13 +0000
+Message-ID: <108675.c877118089@nixpkgs.nixlore.dev>
+In-Reply-To: <108675@nixpkgs.nixlore.dev>
+References: <108675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108833#issuecomment-877084572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108675#issuecomment-877118089
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
