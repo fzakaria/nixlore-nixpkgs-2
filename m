@@ -1,19 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: disable no-semantic-interposition on darwin
-Date: Fri, 09 Jul 2021 12:43:26 +0000
-Message-ID: <129669.c877159258@nixpkgs.nixlore.dev>
-In-Reply-To: <129669@nixpkgs.nixlore.dev>
-References: <129669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] psi-plus: add more build options
+Date: Fri, 09 Jul 2021 12:43:31 +0000
+Message-ID: <129710.rc666920309@nixpkgs.nixlore.dev>
+In-Reply-To: <129710.rc666857708@nixpkgs.nixlore.dev>
+References: <129710@nixpkgs.nixlore.dev> <129710.rc666857708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129669#issuecomment-877159258
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129710#discussion_r666920309
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting #macos:nixos.org:
+> diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+> @@ -21,20 +43,30 @@ mkDerivation rec {
+> [...]
+> +    "-DBUILD_PSIMEDIA=${if enablePsiMedia then "ON" else "OFF"}"
+> +  ] ++ (
+> +    assert builtins.all builtins.isString extraCmakeFlags; extraCmakeFlags
+> +  );
+> +
+> +  nativeBuildInputs =
+> +    [ cmake qttools ]
+> +    ++ lib.optional enablePsiMedia pkg-config;
 
-> @thefloweringash: I had a quick look. it might be a lack of libclang_rt (aka compiler-rt) in the bootstrap tarball
-
-Can someone familiar with the bootstrap tarballs give that a try?
+I don't know 🤔 I would just use nixpkgs-fmt and use that.
