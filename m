@@ -1,15 +1,27 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_ocamlPackages.alcotest:_1.3.0_=E2=86=92_1.4.0?=
-Date: Fri, 09 Jul 2021 06:23:04 +0000
-Message-ID: <129473.merged.1625811784@nixpkgs.nixlore.dev>
-In-Reply-To: <129473@nixpkgs.nixlore.dev>
-References: <129473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.json-data-encdoing: init at 0.8, ocamlPackages.data-encdoing: init at 0.2.0
+Date: Fri, 09 Jul 2021 06:28:53 +0000
+Message-ID: <129444.rc666703135@nixpkgs.nixlore.dev>
+In-Reply-To: <129444.patch.1ab784593d6f@nixpkgs.nixlore.dev>
+References: <129444@nixpkgs.nixlore.dev> <129444.patch.1ab784593d6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129444#discussion_r666703135
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d6adb6f7d62be1257808d055696a07dd3ec68f6.
+> diff --git a/pkgs/development/ocaml-modules/json-data-encoding/default.nix b/pkgs/development/ocaml-modules/json-data-encoding/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  ];
+> +
+> +  doCheck = true;
+> +
+> +  meta = {
+> +    homepage = "https://gitlab.com/nomadic-labs/json-data-encoding";
+> +    description = "Type-safe encoding to and decoding from JSON";
+> +    license = lib.licenses.lgpl3;
+
+Are you sure that this is the correct license information?
