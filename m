@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] elfkickers: 3.1a -> 3.2
-Date: Fri, 09 Jul 2021 11:33:57 +0000
-Message-ID: <124178.merged.1625830437@nixpkgs.nixlore.dev>
-In-Reply-To: <124178@nixpkgs.nixlore.dev>
-References: <124178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] frr: init at 7.5.1
+Date: Fri, 09 Jul 2021 13:32:35 +0000
+Message-ID: <124506.rc666952049@nixpkgs.nixlore.dev>
+In-Reply-To: <124506.rc666545517@nixpkgs.nixlore.dev>
+References: <124506@nixpkgs.nixlore.dev> <124506.rc666545517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124178
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124506#discussion_r666952049
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e75e57eb4730b0b7bb3ec9c8e9b551ea554ace7.
+> diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
+> @@ -0,0 +1,201 @@
+> [...]
+> +              serviceConfig = {
+> +                Type = "forking";
+> +                PIDFile = "/run/frr/${daemon}.pid";
+> +                ExecStart = "@${pkgs.frr}/libexec/frr/${daemon} ${daemon} -d -f ${configFile service}"
+> +                  + optionalString (scfg.vtyListenAddress != "") " -A ${scfg.vtyListenAddress}"
+> +                  + optionalString (scfg.vtyListenPort != null) " -P ${toString scfg.vtyListenPort}";
+> +                ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+> +                Restart = "on-abnormal";
+
+Further, this systemd unit *must* reloadIfChanged, otherwise this tears down all routing protocol sessions, removes routes from RIB every time a config change is made, etc...
