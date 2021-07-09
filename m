@@ -1,36 +1,30 @@
-From: "Payas Relekar" <relekarpayas@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unciv : 3.13.12-patch -> 3.15.9
-Date: Fri, 09 Jul 2021 16:22:15 +0000
-Message-ID: <129769.patch.4b0dcec686f5@nixpkgs.nixlore.dev>
-In-Reply-To: <129769@nixpkgs.nixlore.dev>
-References: <129769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oracle-instantclient: add instantclient-tools
+Date: Fri, 09 Jul 2021 16:28:22 +0000
+Message-ID: <129706.c877307423@nixpkgs.nixlore.dev>
+In-Reply-To: <129706@nixpkgs.nixlore.dev>
+References: <129706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129769/commits/4b0dcec686f5917036a33acd606188e043b2b303
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129706#issuecomment-877307423
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/unciv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 129706` at e3b72807 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/unciv/default.nix b/pkgs/games/unciv/default.nix
-index 6d9deb022e7c..307138c03aaa 100644
---- a/pkgs/games/unciv/default.nix
-+++ b/pkgs/games/unciv/default.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "unciv";
--  version = "3.13.12-patch1";
-+  version = "3.15.9";
- 
-   src = fetchurl {
-     url = "https://github.com/yairm210/Unciv/releases/download/${version}/Unciv.jar";
--    sha256 = "sha256-SgDfa3henwUb+oKybFJhvo1GkmC24wWz3U78etk+Dsk=";
-+    sha256 = "sha256-ONp7M6nMlVjxNnsIveDpqV7/WahydphP16DFDrcjY4E=";
-   };
- 
-   dontUnpack = true;
+  9 packages failed to build:
+
+- perl530Packages.DBDOracle <https://gist.github.com/8c93bf0434a1352e0eea712af5f44888>
+- perl532Packages.DBDOracle <https://gist.github.com/b4d3aed9cb021a45f354dbd5e1a77553>
+- php74Extensions.oci8 <https://gist.github.com/8f2be68742047436f2f1d7ba7da24438>
+- php74Extensions.pdo_oci <https://gist.github.com/14e779b7a120072527de4ec8a6bd2bea>
+- php80Extensions.oci8 <https://gist.github.com/6cbb368822b1f3fa0f8b29092719d4e1>
+- php80Extensions.pdo_oci <https://gist.github.com/e5fe912c2b0d2ff83db55ab9343cbd7a>
+- python38Packages.cx_oracle <https://gist.github.com/a9849f8190a4f289769c7e0557cb99fd>
+- python38Packages.patator <https://gist.github.com/b52a4a1a2a45d933f567363d48ba8af7>
+- python39Packages.cx_oracle <https://gist.github.com/530c7a02aaf7d415ef866b57cf2320cb>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
