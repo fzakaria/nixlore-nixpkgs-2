@@ -1,28 +1,45 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package mod_tls for apache httpd
-Date: Fri, 09 Jul 2021 19:41:49 +0000
-Message-ID: <129787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] begin packaging mod_tls
+Date: Fri, 09 Jul 2021 19:45:25 +0000
+Message-ID: <129788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129788
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-mod_tls provides a Rust implementation of the TLS stack for the popular Apache httpd server.
-nixpkgs will be a great place to showcase this work so people can experiment and provide feedback to the ongoing development of mod_tls.
+`mod_tls` brings memory-safety to the apache httpd's TLS stack.
 
-**Metadata**
+This PR brings it to nixpkgs!
 
-* homepage URL:  https://github.com/abetterinternet/mod_tls
-* source URL: https://github.com/abetterinternet/mod_tls
-* license: Apache 2.0
-* platforms: linux, (maybe darwin)
+I need to workout local testing and follow the guide further in
+mod_tls's compiling documentation.
 
-I initially created this in https://github.com/abetterinternet/mod_tls/issues/6. 
-I plan to use this issue for tracking a WIP PR to add it to nixpkgs.
+See [my discourse post for learning
+notes](https://discourse.nixos.org/t/nix-packaging-basics/14001)
+
+Close #129787.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/129787
+GitHub: https://github.com/NixOS/nixpkgs/pull/129788
+base-commit: aa1561e7801dd25964202e980dfbb3e1d9924d74
