@@ -1,63 +1,160 @@
 From: "Gauvain 'GovanifY' Roussel-Tarbouriech" <gauvain@govanify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-sachet: init at 0.3.1
-Date: Fri, 09 Jul 2021 12:26:11 +0000
-Message-ID: <129753.patch.613ac8e2bd26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/prometheus.sachet: add module
+Date: Fri, 09 Jul 2021 12:26:12 +0000
+Message-ID: <129753.patch.3ade72d0ef66@nixpkgs.nixlore.dev>
 In-Reply-To: <129753@nixpkgs.nixlore.dev>
 References: <129753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129753/commits/613ac8e2bd26953950164194f7a28b651b3a427a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129753/commits/3ade72d0ef66d58e162f832463279ccf0eb4b182
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/sachet.nix | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/servers/monitoring/prometheus/sachet.nix
+ .../from_md/release-notes/rl-2211.section.xml |  8 ++
+ .../manual/release-notes/rl-2211.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/monitoring/prometheus/sachet.nix | 88 +++++++++++++++++++
+ 4 files changed, 99 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/sachet.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/sachet.nix b/pkgs/servers/monitoring/prometheus/sachet.nix
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 383c9d8a04cd..734ac0f74e70 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -146,6 +146,14 @@
+           <link xlink:href="options.html#opt-services.hadoop.hbase.enable">services.hadoop.hbase</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://github.com/messagebird/sachet/">Sachet</link>,
++          an SMS alerting tool for the Prometheus Alertmanager.
++          Available as
++          <link linkend="opt-services.prometheus.sachet.enable">services.prometheus.sachet</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://github.com/leetronics/infnoise">infnoise</link>,
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 53daf9544634..f5265f1ded99 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -61,6 +61,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [HBase cluster](https://hbase.apache.org/), a distributed, scalable, big data store. Available as [services.hadoop.hbase](options.html#opt-services.hadoop.hbase.enable).
+ 
++- [Sachet](https://github.com/messagebird/sachet/), an SMS alerting tool for the Prometheus Alertmanager. Available as [services.prometheus.sachet](#opt-services.prometheus.sachet.enable).
++
+ - [infnoise](https://github.com/leetronics/infnoise), a hardware True Random Number Generator dongle.
+   Available as [services.infnoise](options.html#opt-services.infnoise.enable).
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 6e979561fa03..8effea5d0d4a 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -688,6 +688,7 @@
+   ./services/monitoring/prometheus/alertmanager.nix
+   ./services/monitoring/prometheus/exporters.nix
+   ./services/monitoring/prometheus/pushgateway.nix
++  ./services/monitoring/prometheus/sachet.nix
+   ./services/monitoring/prometheus/xmpp-alerts.nix
+   ./services/monitoring/riemann.nix
+   ./services/monitoring/riemann-dash.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/sachet.nix b/nixos/modules/services/monitoring/prometheus/sachet.nix
 new file mode 100644
-index 000000000000..7bf7b4dc26a5
+index 000000000000..f40229df8f1e
 --- /dev/null
-+++ b/pkgs/servers/monitoring/prometheus/sachet.nix
-@@ -0,0 +1,25 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
++++ b/nixos/modules/services/monitoring/prometheus/sachet.nix
+@@ -0,0 +1,88 @@
++{ config, pkgs, lib, ... }:
 +
-+buildGoModule rec {
-+  pname = "sachet";
-+  version = "0.3.1";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "messagebird";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-zcFViE1/B+wrkxZ3YIyfy2IBbxLvXOf8iK/6eqZb1ZQ=";
++let
++  cfg = config.services.prometheus.sachet;
++  configFile = pkgs.writeText "sachet.yml" (builtins.toJSON cfg.configuration);
++in
++{
++  options = {
++    services.prometheus.sachet = {
++      enable = mkEnableOption "Sachet, an SMS alerting tool for the Prometheus Alertmanager";
++
++      configuration = mkOption {
++        type = types.nullOr types.attrs;
++        default = null;
++        example = literalExample ''
++          {
++            providers = {
++              twilio = {
++                # environment variables gets expanded at runtime
++                account_sid = "$TWILIO_ACCOUNT";
++                auth_token = "$TWILIO_TOKEN";
++              };
++            };
++            templates = [ ./some-template.tmpl ];
++            receivers = [{
++              name = "pager";
++              provider = "twilio";
++              to = [ "+33123456789" ];
++              text = "{{ template \"message\" . }}";
++            }];
++          }
++        '';
++        description = ''
++          Sachet's configuration as a nix attribute set.
++        '';
++      };
++
++      address = mkOption {
++        type = types.str;
++        default = "localhost";
++        description = ''
++          The address Sachet will listen to.
++        '';
++      };
++
++      port = mkOption {
++        type = types.port;
++        default = 9876;
++        description = ''
++          The port Sachet will listen to.
++        '';
++      };
++
++    };
 +  };
 +
-+  vendorSha256 = null;
++  config = mkIf cfg.enable {
++    assertions = singleton {
++      assertion = cfg.configuration != null;
++      message = "Cannot enable Sachet without a configuration.";
++    };
 +
-+  meta = with lib; {
-+    description = "An SMS alerting tool for Prometheus's Alertmanager";
-+    homepage = "https://github.com/messagebird/sachet";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ govanify ];
++    systemd.services.sachet = {
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" "network-online.target" ];
++      script = ''
++        ${pkgs.envsubst}/bin/envsubst -i "${configFile}" > /tmp/sachet.yaml
++        exec ${pkgs.prometheus-sachet}/bin/sachet -config /tmp/sachet.yaml -listen-address ${cfg.address}:${builtins.toString cfg.port}
++      '';
++
++      serviceConfig = {
++        Restart = "always";
++
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectControlGroups = true;
++
++        DynamicUser = true;
++        PrivateTmp = true;
++        WorkingDirectory = "/tmp/";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cbc581f2d37e..6abef14b91a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23145,6 +23145,7 @@ with pkgs;
-   prometheus-redis-exporter = callPackage ../servers/monitoring/prometheus/redis-exporter.nix { };
-   prometheus-rabbitmq-exporter = callPackage ../servers/monitoring/prometheus/rabbitmq-exporter.nix { };
-   prometheus-rtl_433-exporter = callPackage ../servers/monitoring/prometheus/rtl_433-exporter.nix { };
-+  prometheus-sachet = callPackage ../servers/monitoring/prometheus/sachet.nix { };
-   prometheus-script-exporter = callPackage ../servers/monitoring/prometheus/script-exporter.nix { };
-   prometheus-smartctl-exporter = callPackage ../servers/monitoring/prometheus/smartctl-exporter { };
-   prometheus-smokeping-prober = callPackage ../servers/monitoring/prometheus/smokeping-prober.nix { };
