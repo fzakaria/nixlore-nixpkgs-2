@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NKJe" <NKJe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Fri, 09 Jul 2021 19:26:10 +0000
-Message-ID: <129506.c877408412@nixpkgs.nixlore.dev>
-In-Reply-To: <129506@nixpkgs.nixlore.dev>
-References: <129506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] protonvpn-gui, protonvpn-cli: init at 1.0.1, 3.7.2
+Date: Fri, 09 Jul 2021 19:35:09 +0000
+Message-ID: <129333.rc667170995@nixpkgs.nixlore.dev>
+In-Reply-To: <129333.rc664055737@nixpkgs.nixlore.dev>
+References: <129333@nixpkgs.nixlore.dev> <129333.rc664055737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506#issuecomment-877408412
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129333#discussion_r667170995
+X-GitHub-Login: NKJe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andresilva: not sure if the decision is really my call, but to me this fontconfig change so far doesn't sound like worth "skipping ahead" of other changes.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26357,10 +26357,14 @@ in
+>  
+>    protonmail-bridge = callPackage ../applications/networking/protonmail-bridge { };
+>  
+> -  protonvpn-cli = callPackage ../applications/networking/protonvpn-cli { };
+> +  protonvpn-community-cli = callPackage ../applications/networking/protonvpn-community-cli { };
+> +
+> +  protonvpn-legacy-gui = callPackage ../applications/networking/protonvpn-legacy-gui { };
+
+I've added official to the new packages, and reverted to name changes of the old packages.
