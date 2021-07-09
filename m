@@ -1,15 +1,34 @@
 From: "michaelhthomas" <michaelhthomas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] md-tangle: init at 1.9.1
-Date: Fri, 09 Jul 2021 19:11:55 +0000
-Message-ID: <129776.closed.1625857915@nixpkgs.nixlore.dev>
-In-Reply-To: <129776@nixpkgs.nixlore.dev>
-References: <129776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] md-tangle: init at 1.9.1
+Date: Fri, 09 Jul 2021 19:19:27 +0000
+Message-ID: <129785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129785
 X-GitHub-Login: michaelhthomas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+This adds [md-tangle](https://github.com/joakimmj/md-tangle) to nixpkgs, a python tool which "tangles" source code from Markdown documents, similar to Emacs Org-mode and org-babel-tangle.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129785
+base-commit: 8743b115bbac05b0dd802149594c747bbab1de26
