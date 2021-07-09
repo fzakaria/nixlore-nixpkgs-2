@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] CP2K: init at 8.2.0
-Date: Fri, 09 Jul 2021 08:36:50 +0000
-Message-ID: <129662.rc666776333@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jul 2021 08:37:20 +0000
+Message-ID: <129662.rc666776677@nixpkgs.nixlore.dev>
 In-Reply-To: <129662.rc666286173@nixpkgs.nixlore.dev>
 References: <129662@nixpkgs.nixlore.dev> <129662.rc666286173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129662#discussion_r666776333
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129662#discussion_r666776677
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  nativeBuildInputs = [ gfortran ];
 
-@SuperSandro2000 I was referring to `fftw`. I think we should have separate attribute for `fftw` with Fortran enabled. CP2K of course needs to build with fortran.
+Except the rebuilds I don't see any reason. If adding this as an optional attribute, we get the Fortran bindings on top, but they live in the same *.so files, so it would be somehow redundant. Then again, there is `fftwFloat` `fftwLongDouble`. How would we deal with the Fortran bindings then? `fftwLongDoubleFortran`, `fftwFloatFortran` etc?
