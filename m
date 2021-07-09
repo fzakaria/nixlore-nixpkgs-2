@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwup: 1.8.3 -> 1.8.4
-Date: Fri, 09 Jul 2021 12:38:54 +0000
-Message-ID: <129752.c877156822@nixpkgs.nixlore.dev>
-In-Reply-To: <129752@nixpkgs.nixlore.dev>
-References: <129752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-sachet: init at 0.3.1
+Date: Fri, 09 Jul 2021 12:39:33 +0000
+Message-ID: <129753.rc666917951@nixpkgs.nixlore.dev>
+In-Reply-To: <129753.patch.613ac8e2bd26@nixpkgs.nixlore.dev>
+References: <129753@nixpkgs.nixlore.dev> <129753.patch.613ac8e2bd26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129752#issuecomment-877156822
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129753#discussion_r666917951
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129752` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/monitoring/prometheus/sachet.nix b/pkgs/servers/monitoring/prometheus/sachet.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +}:
+> +{
+> +  prometheus-sachet = buildGoModule rec {
 
-  1 package built:
+```suggestion
 
-- fwup
+buildGoModule rec {
+```
