@@ -1,36 +1,40 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_psi-plus:_Add_=E2=80=9Cunclechu=E2=80=9D_to_the_lis?= =?utf-8?q?t_of_maintainers?=
-Date: Fri, 09 Jul 2021 21:51:45 +0000
-Message-ID: <129795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add unclechu
+Date: Fri, 09 Jul 2021 21:51:46 +0000
+Message-ID: <129795.patch.4492c776eb42@nixpkgs.nixlore.dev>
+In-Reply-To: <129795@nixpkgs.nixlore.dev>
+References: <129795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129795/commits/4492c776eb4245cbe10e025197304a01239881e5
 X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-See https://github.com/NixOS/nixpkgs/pull/129710#issuecomment-877328671
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Viacheslav Lotsmanov
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129795
-base-commit: 45fc7d4a35c5343e58541a7847f6415654ccbb37
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index afecbf6f539e..a27f6317a8ce 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10868,6 +10868,16 @@
+     githubId = 1607770;
+     name = "Ulrik Strid";
+   };
++  unclechu = {
++    name = "Viacheslav Lotsmanov";
++    email = "lotsmanov89@gmail.com";
++    github = "unclechu";
++    githubId = 799353;
++    keys = [{
++      longkeyid = "rsa4096/0xD276FF7467007335";
++      fingerprint = "EE59 5E29 BB5B F2B3 5ED2  3F1C D276 FF74 6700 7335";
++    }];
++  };
+   unode = {
+     email = "alves.rjc@gmail.com";
+     github = "unode";
