@@ -1,26 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule might produce different checksum depending on the platform (linux <> darwin)
-Date: Fri, 09 Jul 2021 22:56:30 +0000
-Message-ID: <129730.c877497905@nixpkgs.nixlore.dev>
-In-Reply-To: <129730@nixpkgs.nixlore.dev>
-References: <129730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxen: init at 9.1.3
+Date: Fri, 09 Jul 2021 22:57:36 +0000
+Message-ID: <129573.rc667246526@nixpkgs.nixlore.dev>
+In-Reply-To: <129573.rc665785661@nixpkgs.nixlore.dev>
+References: <129573@nixpkgs.nixlore.dev> <129573.rc665785661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129730#issuecomment-877497905
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129573#discussion_r667246526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-diff -rq /nix/store/9d1rp6pmfaa1sxj5ni40jd5xwwzwdhfc-telegraf-1.19.1-go-modules /nix/store/izq65v2jbqjfb29289hcpkwfkwb8yfqc-telegraf-1.19.1-go-modules
-Only in /nix/store/izq65v2jbqjfb29289hcpkwfkwb8yfqc-telegraf-1.19.1-go-modules/github.com/Microsoft: ApplicationInsights-Go
-Only in /nix/store/9d1rp6pmfaa1sxj5ni40jd5xwwzwdhfc-telegraf-1.19.1-go-modules/github.com: microsoft~nix~case~hack~1
-```
-___
-https://github.com/NixOS/nixpkgs/blob/3f92843767e8e1b83b2401a9ccc44f8debc6919d/pkgs/tools/misc/opentelemetry-collector/default.nix#L18-L20
-```
-diff -rq /nix/store/x3mqwlqzrpgbnczsy8ca02ynnc1nsijv-opentelemetry-collector-0.26.0-go-modules /nix/store/naii9fxpfcr2kcj845g3b7hp9ghh6xbm-opentelemetry-collector-0.26.0-go-modules
-Only in /nix/store/x3mqwlqzrpgbnczsy8ca02ynnc1nsijv-opentelemetry-collector-0.26.0-go-modules/github.com/Microsoft: ApplicationInsights-Go
-Only in /nix/store/naii9fxpfcr2kcj845g3b7hp9ghh6xbm-opentelemetry-collector-0.26.0-go-modules/github.com: microsoft~nix~case~hack~1
-```
+> diff --git a/pkgs/applications/blockchains/oxen/default.nix b/pkgs/applications/blockchains/oxen/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    repo = "oxen-core";
+> +    rev = "v${version}";
+> +    sha256 = "11g3wqn0syk47yfcsdql5737kpad8skwdxhifn2yaz9zy8n3xqqb";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  # Required for static linking, the only supported install path
+> +  lbzmqsrc = fetchurl {
+
+Thats a pity.
