@@ -1,27 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbredir: 0.9.0 -> 0.10.0
-Date: Fri, 09 Jul 2021 19:04:51 +0000
-Message-ID: <129318.rc667156951@nixpkgs.nixlore.dev>
-In-Reply-To: <129318.rc664035350@nixpkgs.nixlore.dev>
-References: <129318@nixpkgs.nixlore.dev> <129318.rc664035350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Fix GHC not building with musl
+Date: Fri, 09 Jul 2021 19:15:24 +0000
+Message-ID: <129289.rc667162009@nixpkgs.nixlore.dev>
+In-Reply-To: <129289.patch.63b1e6e48990@nixpkgs.nixlore.dev>
+References: <129289@nixpkgs.nixlore.dev> <129289.patch.63b1e6e48990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129318#discussion_r667156951
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r667162009
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/usbredir/default.nix b/pkgs/development/libraries/usbredir/default.nix
-> @@ -1,26 +1,52 @@
+> diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+> @@ -14,68 +15,191 @@
 > [...]
->  
-> -  NIX_CFLAGS_COMPILE = "-Wno-error";
-> +  nativeBuildInputs = [
-> +    cmake
-> +    glib
-> +    meson
-> +    ninja
-> +    pkg-config
+> +              lib.optionalString (fileToCheckFor != null) ''
+> +                echo "Checking bindist for ${fileToCheckFor} to ensure that is still used"
+> +                if ! readelf -d ${buildExeGlob} | grep "${fileToCheckFor}"; then
+> +                  echo >&2 "File ${fileToCheckFor} could not be found in ${binDistUsed.exePathForLibraryCheck} for arch ${stdenv.hostPlatform.system}, please check that ghcBinDists correctly reflect the bindist dependencies!"; exit 1;
+> +                fi
+> +
+> +                echo "Checking that the nix package ${nixPackage} contains ${fileToCheckFor}"
+> +                if ! test -e "${lib.makeLibraryPath [nixPackage]}/${fileToCheckFor}"; then
 
-ninja/meson & pkg-config seem to be required, but I can compile without cmake as well.
+Nitpick: I feel like the following would be clearer if equivalent.
+
+```suggestion
+                if ! test -e "${lib.getLib nixPackage}/lib/${fileToCheckFor}"; then
+```
