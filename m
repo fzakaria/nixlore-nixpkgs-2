@@ -1,36 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cachelib: 0.1.1 -> 0.2.0
-Date: Fri, 09 Jul 2021 20:02:13 +0000
-Message-ID: <129790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cachelib: 0.1.1 -> 0.2.0
+Date: Fri, 09 Jul 2021 20:02:14 +0000
+Message-ID: <129790.patch.4d859c66ee0e@nixpkgs.nixlore.dev>
+In-Reply-To: <129790@nixpkgs.nixlore.dev>
+References: <129790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129790/commits/4d859c66ee0eb59cd85a9e9f035f331fbbef6e2b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.2.0
-
-Change log: https://cachelib.readthedocs.io/en/stable/changes/#version-0-2-0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129790
-base-commit: aa1561e7801dd25964202e980dfbb3e1d9924d74
+ pkgs/development/python-modules/cachelib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cachelib/default.nix b/pkgs/development/python-modules/cachelib/default.nix
+index 154c67bb379f..7721f5d7d5fc 100644
+--- a/pkgs/development/python-modules/cachelib/default.nix
++++ b/pkgs/development/python-modules/cachelib/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "cachelib";
+-  version = "0.1.1";
++  version = "0.2.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "47e95a67d68c729cbad63285a790a06f0e0d27d71624c6e44c1ec3456bb4476f";
++    sha256 = "sha256-3LX6/mtrVEqqjQyssS1wu/m79ywEHxf8rRYY23vt6to=";
+   };
+ 
+   meta = with lib; {
