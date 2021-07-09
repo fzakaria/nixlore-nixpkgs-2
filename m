@@ -1,26 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ericr3r" <ericr3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] klavaro: 3.11 -> 3.13, espeak support
-Date: Fri, 09 Jul 2021 01:33:42 +0000
-Message-ID: <129707.c876848185@nixpkgs.nixlore.dev>
-In-Reply-To: <129707@nixpkgs.nixlore.dev>
-References: <129707@nixpkgs.nixlore.dev>
+Subject: fwup needs update to version 1.8.4
+Date: Fri, 09 Jul 2021 01:35:33 +0000
+Message-ID: <129709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129707#issuecomment-876848185
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129709
+X-GitHub-Login: ericr3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps espeak support should be optional?
+###### Checklist
 
-If it's available via PATH it'll work and the increase in closure size is fairly significant actually:
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-429M -> 1.1GB :(. (I think I'm measuring this properly anyway haha)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Even so personally I'd rather just ship it full and make lives easier for folks who want or need it, but dunno.  Seems a little sad to optimize disk space at the cost of accessibility needs of some users, and unfortunately options aren't particularly discoverable.
+###### Project name
+`nix search` name: fwup
 
-----
+current version: 1.8.3
+desired version: 1.8.4
 
-* Yes, it works from PATH if available, FWIW
-* if not available the GUI experience can be a little confusing, as it just silently doesn't work.  Console logs a message including this text: "Espeak not installed, so we'll say nothing" but not sure if folks will see that.
+###### Notify maintainers
+
+maintainers: @georgewhewell
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129709
