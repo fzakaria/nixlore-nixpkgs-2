@@ -1,15 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] oci-image: init scripts to build and upload image
-Date: Thu, 08 Jul 2021 22:41:12 +0000
-Message-ID: <119856.c876790022@nixpkgs.nixlore.dev>
-In-Reply-To: <119856@nixpkgs.nixlore.dev>
-References: <119856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [WIP]: initrd: Use systemd
+Date: Fri, 09 Jul 2021 22:54:43 +0000
+Message-ID: <120015.rc667245881@nixpkgs.nixlore.dev>
+In-Reply-To: <120015.patch.cad9847a422f@nixpkgs.nixlore.dev>
+References: <120015@nixpkgs.nixlore.dev> <120015.patch.cad9847a422f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119856#issuecomment-876790022
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120015#discussion_r667245881
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though I'm 99% sure this is not the *reason* you don't see the graphical menu with GRUB. So yes, it probably should be removed, but I expect it will change nothing.
+> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+> @@ -917,5 +917,17 @@ in
+>      boot.initrd.postDeviceCommands = commonFunctions + preCommands + concatStrings (mapAttrsToList openCommand postLVM) + postCommands;
+>  
+>      environment.systemPackages = [ pkgs.cryptsetup ];
+> +
+> +    boot.initrd.emergencyPackages = [ pkgs.cryptsetup ];
+
+Can we now remove cryptsetup from systemPackages?
