@@ -1,16 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spidermonkey_68: fix cross eval
-Date: Fri, 09 Jul 2021 09:30:24 +0000
-Message-ID: <129737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spidermonkey_68: fix cross
+Date: Fri, 09 Jul 2021 09:30:25 +0000
+Message-ID: <129737.patch.2744b220deeb@nixpkgs.nixlore.dev>
+In-Reply-To: <129737@nixpkgs.nixlore.dev>
+References: <129737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129737/commits/2744b220deeb39ed87c25caad7886da40632400c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The use of unspliced llvmPackages in configureFlags was causing an
 eval failure when cross-compiling, but since later versions of
@@ -18,23 +18,37 @@ Firefox/Spidermonkey can correctly detect clang and libclang without
 those arguments being specified, we can just backport that
 patch (which applies cleanly), and not have to worry about it any
 more.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129737
-base-commit: 15586a40557a9d3b1822ed4a9241b3c797d8a52a
+ pkgs/development/interpreters/spidermonkey/68.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/spidermonkey/68.nix b/pkgs/development/interpreters/spidermonkey/68.nix
+index f867e606140f..ccb9271bd40a 100644
+--- a/pkgs/development/interpreters/spidermonkey/68.nix
++++ b/pkgs/development/interpreters/spidermonkey/68.nix
+@@ -14,6 +14,15 @@ in stdenv.mkDerivation rec {
+     sha256 = "0azdinwqjfv2q37gqpxmfvzsk86pvsi6cjaq1310zs26gric5j1f";
+   };
+ 
++  patches = [
++    # Backport a change from Firefox 75 that fixes finding the
++    # location of clang and libclang.
++    (fetchpatch {
++      url = "https://hg.mozilla.org/mozilla-central/raw-rev/ccd1356fc8f1d0bfa9d896e88d3cc924425623da";
++      sha256 = "005g3mfmal9nw32khrgyiv3221z7pazfhhm2qvgc8d48i2yzj3j0";
++    })
++  ];
++
+   outputs = [ "out" "dev" ];
+   setOutputFlags = false; # Configure script only understands --includedir
+ 
+@@ -55,9 +64,6 @@ in stdenv.mkDerivation rec {
+     "--with-system-zlib"
+     "--with-system-icu"
+ 
+-    "--with-libclang-path=${llvmPackages.libclang.lib}/lib"
+-    "--with-clang-path=${llvmPackages.clang}/bin/clang"
+-
+     "--enable-shared-js"
+     "--enable-readline"
+     # Fedora and Arch disable optimize, but it doesn't seme to be necessary
