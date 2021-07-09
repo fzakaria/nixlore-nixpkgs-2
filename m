@@ -1,25 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Electron
-Date: Fri, 09 Jul 2021 08:16:00 +0000
-Message-ID: <129703.c877005724@nixpkgs.nixlore.dev>
-In-Reply-To: <129703@nixpkgs.nixlore.dev>
-References: <129703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 92.0.4515.80 -> 92.0.4515.93
+Date: Fri, 09 Jul 2021 08:20:14 +0000
+Message-ID: <129727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129703#issuecomment-877005724
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129727
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+###### Motivation for this change
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-129703-to-release-21.05 origin/release-21.05
-cd .worktree/backport-129703-to-release-21.05
-git checkout -b backport-129703-to-release-21.05
-ancref=$(git merge-base 664ebda061df7791a14aac226ccda5526d218632 7cb4e3bb01a14ae7a595a0043c3225c529ad02d0)
-git cherry-pick -x $ancref..7cb4e3bb01a14ae7a595a0043c3225c529ad02d0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129727
+base-commit: cc18fcade2c347427f0da4769b8aa75c1afe394f
