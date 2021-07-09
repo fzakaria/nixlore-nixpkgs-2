@@ -1,12 +1,12 @@
 From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] realmd: init at 0.17.0
-Date: Fri, 09 Jul 2021 22:35:23 +0000
-Message-ID: <128464.rc667241012@nixpkgs.nixlore.dev>
-In-Reply-To: <128464.rc661041575@nixpkgs.nixlore.dev>
-References: <128464@nixpkgs.nixlore.dev> <128464.rc661041575@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jul 2021 22:57:43 +0000
+Message-ID: <128464.rc667246562@nixpkgs.nixlore.dev>
+In-Reply-To: <128464.rc661041431@nixpkgs.nixlore.dev>
+References: <128464@nixpkgs.nixlore.dev> <128464.rc661041431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128464#discussion_r667241012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128464#discussion_r667246562
 X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,35 +15,35 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/realmd/default.nix b/pkgs/os-specific/linux/realmd/default.nix
 > @@ -0,0 +1,73 @@
 > [...]
-> +    sed -i '/INSTALL_PROGRAM.\+localstatedir/d' service/Makefile.am
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://gitlab.freedesktop.org/realmd/realmd";
-> +    description = "Service + helpers for configuring Kerberos, AD-membership and other online identities";
-> +    platforms = platforms.linux;
-> +    license = licenses.lgpl21;
+> +    libkrb5
+> +    libtool
+> +    libxslt
+> +    openldap
+> +    pkg-config
+> +    polkit
+> +    systemd
+> +    xmlto
 
-Looks like `lgpl21Plus` to me, as:
-- the [corresponding commit](https://gitlab.freedesktop.org/realmd/realmd/-/commit/e915a592d4ee3aaf98c62a4dd8c1d4b216a4291f) states:
-  > Update license to LGPL v2.1
-  > 
-  > Since parts of the code are LGPL v2.1 or later, while most of the code
-  > is LGPL v2.0 or later, update the overall license be LGPL v2.1.
-  > 
-  > https://bugs.freedesktop.org/show_bug.cgi?id=57943
-- the [license itself](https://gitlab.freedesktop.org/realmd/realmd/-/blob/master/COPYING) states:
-  > Each version is given a distinguishing version number.  If the Library
-  > specifies a version number of this License which applies to it and
-  > "any later version", you have the option of following the terms and
-  > conditions either of that version or of any later version published by
-  > the Free Software Foundation.  If the Library does not specify a
-  > license version number, you may choose any version ever published by
-  > the Free Software Foundation.
+Without `pkg-config` in `buildInputs`, it fails:
+```
+checking for XML::Parser... ok
+checking for pkg-config... no
+checking for locale.h... yes
+checking for LC_MESSAGES... yes
+checking for CFPreferencesCopyAppValue... no
+checking for CFLocaleCopyCurrent... no
+checking for libintl.h... yes
+checking for ngettext in libc... yes
+checking for dgettext in libc... yes
+checking for bind_textdomain_codeset... yes
+checking for msgfmt... (cached) /nix/store/mnfr685721nrrv1wb8pilbdnl2d57gm5-gettext-0.21/bin/msgfmt
+checking for dcgettext... yes
+checking if msgfmt accepts -c... yes
+checking for gmsgfmt... (cached) /nix/store/mnfr685721nrrv1wb8pilbdnl2d57gm5-gettext-0.21/bin/msgfmt
+checking for xgettext... (cached) /nix/store/mnfr685721nrrv1wb8pilbdnl2d57gm5-gettext-0.21/bin/xgettext
+./configure: line 7662: syntax error near unexpected token `GLIB,'
+./configure: line 7662: `PKG_CHECK_MODULES(GLIB,'
+builder for '/nix/store/1fjdp5bckxc81x8s0vsynmrjb8p453n2-realmd-0.17.0.drv' failed with exit code 2
+```
 
-  and…
-
-  > This library is free software; you can redistribute it and/or
-  > modify it under the terms of the GNU Lesser General Public
-  > License as published by the Free Software Foundation; either
-  > version 2.1 of the License, or (at your option) any later version.
+Applied your suggestion + re-added `pkg-config`.
