@@ -1,22 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_psi-plus:_Add_=E2=80=9Cunclechu=E2=80=9D_to_the?= =?utf-8?q?_list_of_maintainers?=
-Date: Fri, 09 Jul 2021 23:06:07 +0000
-Message-ID: <129795.rc667248460@nixpkgs.nixlore.dev>
-In-Reply-To: <129795.patch.4492c776eb42@nixpkgs.nixlore.dev>
-References: <129795@nixpkgs.nixlore.dev> <129795.patch.4492c776eb42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cachelib: 0.1.1 -> 0.2.0
+Date: Fri, 09 Jul 2021 23:09:05 +0000
+Message-ID: <129790.r703437922@nixpkgs.nixlore.dev>
+In-Reply-To: <129790@nixpkgs.nixlore.dev>
+References: <129790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129795#discussion_r667248460
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129790#pullrequestreview-703437922
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10868,6 +10868,16 @@
->      githubId = 1607770;
->      name = "Ulrik Strid";
->    };
-> +  unclechu = {
+Approved.
 
-Please add yourself as a maintainer by adding an alphabetically sorted entry to `maintainers/maintainer-list.nix` and commit this change into a separate commit with the message ``maintainers: add NAME`` into this PR.
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/129790
+
+1 package failed to build:
+octoprint
+
+4 packages built:
+python38Packages.cachelib python38Packages.howdoi python39Packages.cachelib python39Packages.howdoi
+
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
