@@ -1,34 +1,65 @@
-From: "michaelhthomas" <michaelhthomas@users.noreply.github.com>
+From: "Michael Thomas" <michaelhthomas@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] md-tangle: init at 1.9.1
-Date: Fri, 09 Jul 2021 17:35:48 +0000
-Message-ID: <129776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] md-tangle: init at 1.9.1
+Date: Fri, 09 Jul 2021 17:35:49 +0000
+Message-ID: <129776.patch.70bf9a2bf928@nixpkgs.nixlore.dev>
+In-Reply-To: <129776@nixpkgs.nixlore.dev>
+References: <129776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129776/commits/70bf9a2bf9287492e7d83118b71273759aa9e418
 X-GitHub-Login: michaelhthomas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds [md-tangle](https://github.com/joakimmj/md-tangle) to nixpkgs, a python tool which "tangles" source code from Markdown documents, similar to Emacs Org-mode and org-babel-tangle.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129776
-base-commit: aa1561e7801dd25964202e980dfbb3e1d9924d74
+ pkgs/development/tools/md-tangle/default.nix | 27 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/tools/md-tangle/default.nix
+
+diff --git a/pkgs/development/tools/md-tangle/default.nix b/pkgs/development/tools/md-tangle/default.nix
+new file mode 100644
+index 000000000000..abf40c8bcd9a
+--- /dev/null
++++ b/pkgs/development/tools/md-tangle/default.nix
+@@ -0,0 +1,27 @@
++{ lib, python3Packages, fetchFromGitHub }:
++
++with python3Packages;
++
++buildPythonApplication rec {
++  pname = "md-tangle";
++  version = "1.3.0";
++  doCheck = false;
++
++  src = fetchFromGitHub {
++    owner = "joakimmj";
++    repo = "md-tangle";
++    rev = "v${version}";
++    sha256 = "1xsqbq7kbgq5r050b07ixfn5v0w61a8nwd9d0vbbyjqgc8i6m6c6"; # Fix
++  };
++
++  propagatedBuildInputs = [
++    setuptools
++  ];
++
++  meta = with lib; {
++    description = "Generates (\"tangles\") source code from Markdown documents";
++    homepage = "https://github.com/joakimmj/md-tangle";
++    license = licenses.mit;
++    maintainers = with maintainers; [ womfoo SuperSandro2000 ]; #fix this too
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a5e28631f8d..a990a692666c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32272,4 +32272,6 @@ in
+   zthrottle = callPackage ../tools/misc/zthrottle { };
+ 
+   zktree = callPackage ../applications/misc/zktree {};
++
++  md-tangle = callPackage ../development/tools/md-tangle { };
+ }
