@@ -1,44 +1,437 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxcd: 0.16.0 -> 0.16.1
-Date: Fri, 09 Jul 2021 07:51:15 +0000
-Message-ID: <129726.patch.cc10f53eb0ce@nixpkgs.nixlore.dev>
-In-Reply-To: <129726@nixpkgs.nixlore.dev>
-References: <129726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: 2.13.93 -> 2.13.94
+Date: Fri, 09 Jul 2021 08:05:06 +0000
+Message-ID: <129675.c876998513@nixpkgs.nixlore.dev>
+In-Reply-To: <129675@nixpkgs.nixlore.dev>
+References: <129675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129726/commits/cc10f53eb0ceb34ff02b5cb101388f482d2b1042
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129675#issuecomment-876998513
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/fluxcd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 129675` at 824c83d7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index 26e971b8c446..baf67f2b6816 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
- 
- let
--  version = "0.16.0";
-+  version = "0.16.1";
- 
-   manifests = fetchzip {
-     url = "https://github.com/fluxcd/flux2/releases/download/v${version}/manifests.tar.gz";
-@@ -19,10 +19,10 @@ buildGoModule rec {
-     owner = "fluxcd";
-     repo = "flux2";
-     rev = "v${version}";
--    sha256 = "sha256-r9Tg6aU8aIA87Mw+HFMdPe9uC+3bfGOnuAIrmB1nlRs=";
-+    sha256 = "sha256-OjbyDg+3dSJco162NubK12pbmwib6uGlJQxVaJOzSig=";
-   };
- 
--  vendorSha256 = "sha256-zaOOwgljqhmIXZPZSMgMsVi02bBqQOag+6uVhxKsu9U=";
-+  vendorSha256 = "sha256-GPbuHv/Xi9sWWZ6SIlW8cm5bY1gTO41vygx2C8dEt0k=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  107 packages marked as broken and skipped:
+
+- adobe-reader
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- adoptopenjdk-jre-openj9-bin-13
+- adoptopenjdk-jre-openj9-bin-14
+- adoptopenjdk-openj9-bin-13
+- adoptopenjdk-openj9-bin-14
+- airtame
+- autotrace
+- blastem
+- cassandra_2_1
+- cassandra_2_2
+- clickshare-csc1
+- curaByDagoma
+- cura_stable
+- displaycal
+- dvd-slideshow
+- eagle7
+- electron_3
+- electron_4
+- electron_5
+- epsxe
+- erlang_basho_R16B02
+- eterm
+- evilvte
+- ffmpeg_2
+- ffmpeg_2_8
+- ffmpeg_3
+- ffmpeg_3_4
+- globalplatform
+- gnash
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- googleearth-pro
+- gppcscconnectionplugin
+- gpshell
+- grass
+- green-pdfviewer
+- gtmess
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- hplipWithPlugin_3_16_11
+- hplip_3_16_11
+- impressive
+- invoice2data
+- jboss
+- jfbpdf
+- jfbview
+- k2pdfopt
+- keyfinder
+- libav
+- libav_0_8
+- libav_11
+- libav_12
+- libgroove
+- linuxPackages_hardkernel_4_14.akvcam
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_4_14.xpadneo
+- linuxPackages_hardkernel_latest.akvcam
+- linuxPackages_hardkernel_latest.virtualbox
+- linuxPackages_hardkernel_latest.xpadneo
+- loxodo
+- metamorphose2
+- mfcl8690cdwcupswrapper
+- mrxvt
+- mupdf_1_17
+- natron
+- obinskit
+- ocropus
+- odpdown
+- openrw
+- opentsdb
+- oven-media-engine
+- pcsxr
+- pdfdiff
+- pdfread
+- pgadmin
+- pig
+- plover.stable
+- riak
+- ring-daemon
+- scallion
+- scribus
+- scyther
+- spark
+- staruml
+- stepmania
+- termplay
+- torchat
+- tvheadend
+- twinkle
+- unicap
+- vdrPlugins.markad
+- vdrPlugins.vaapidevice
+- vdrPlugins.xineliboutput
+- winpdb
+- xpdf
+
+  1 package failed to build:
+
+- ocz-ssd-guru <https://gist.github.com/666b7446759a0d4b07436697b2aadd30>
+
+  15532 packages skipped due to time constraints:
+
+- AusweisApp2
+- CHOWTapeModel
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- MIDIVisualizer
+- OSCAR
+- OVMF
+- OVMF-CSM
+- OVMF-secureBoot
+- ...
+
+  25 packages built successfully:
+
+- atk (gnome.atk ,gnome2.atk)
+- cairo (gnome2.cairo)
+- fontconfig
+- gd
+- gdk-pixbuf
+- gobject-introspection (gnome.gobject-introspection)
+- gsettings-desktop-schemas (gnome.gsettings-desktop-schemas)
+- libsoup (gnome.libsoup)
+- pango (gnome2.pango)
+- harfbuzz
+- json-glib
+- lib2geom
+- libass
+- libnotify
+- libva
+- libva-minimal
+- libxkbcommon (libxkbcommon_8)
+- python39Packages.pycairo
+- python39Packages.pygobject3
+- spideroak
+- wayland-protocols
+- wayland-scanner
+- xfractint
+- xlibsWrapper (xorg.xlibsWrapper)
+- xorg.libXft
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `substituteAll`.
+Near pkgs/development/libraries/fontconfig/default.nix:2:3:
+```
+  |
+2 | , substituteAll
+  |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 129675` at 824c83d7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  208 packages marked as broken and skipped:
+
+- OVMF-CSM
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- airtame
+- ams-lv2
+- apfelgrid
+- applgrid
+- artyFX
+- asymptote
+- autotrace
+- betaflight-configurator
+- blastem
+- bless
+- cassandra_2_1
+- cassandra_2_2
+- colmapWithCuda
+- cura_stable
+- deeptools
+- devede
+- displaycal
+- dvd-slideshow
+- easyeffects
+- electron_3
+- electron_4
+- electron_5
+- emuflight-configurator
+- eterm
+- evilvte
+- exodus
+- ffmpeg_2
+- ffmpeg_2_8
+- ffmpeg_3
+- ffmpeg_3_4
+- firestarter
+- forge
+- globalplatform
+- gmtk
+- gnome_mplayer
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- gopro
+- gppcscconnectionplugin
+- gpshell
+- grass
+- green-pdfviewer
+- gtkd
+- gtmess
+- hplipWithPlugin_3_16_11
+- hplip_3_16_11
+- impressive
+- intel-compute-runtime
+- intel-media-driver
+- invoice2data
+- isabelle
+- jboss
+- jfbpdf
+- jfbview
+- k2pdfopt
+- k3d
+- keyfinder
+- libav
+- libav_0_8
+- libav_11
+- libav_12
+- libgroove
+- librealsenseWithCuda
+- libvmi
+- linuxPackages_hardkernel_4_14.akvcam
+- linuxPackages_hardkernel_4_14.xpadneo
+- linuxPackages_hardkernel_latest.akvcam
+- linuxPackages_hardkernel_latest.xpadneo
+- linuxPackages_testing_bcachefs.akvcam
+- linuxPackages_testing_bcachefs.xpadneo
+- loxodo
+- luxcorerender
+- magma
+- mame
+- meo
+- metamorphose2
+- mrxvt
+- mupdf_1_17
+- mvapich
+- natron
+- nixui
+- nvtop
+- obs-studio-plugins.obs-ndi
+- ocropus
+- odpdown
+- onedrive
+- openems
+- openrw
+- opentsdb
+- pcsxr
+- pdfdiff
+- pgadmin
+- photoflow
+- pig
+- plover.stable
+- poedit
+- polymake
+- processing
+- pulseeffects-legacy
+- python38Packages.HTSeq
+- python38Packages.caffe
+- python38Packages.cnvkit
+- python38Packages.dask-gateway
+- python38Packages.dask-jobqueue
+- python38Packages.dask-ml
+- python38Packages.dask-mpi
+- python38Packages.dask-xgboost
+- python38Packages.datashader
+- python38Packages.fipy
+- python38Packages.foundationdb51
+- python38Packages.foundationdb52
+- python38Packages.foundationdb60
+- python38Packages.foundationdb61
+- python38Packages.foxdot
+- python38Packages.ignite
+- python38Packages.pycuda
+- python38Packages.pygmt
+- python38Packages.pynvml
+- python38Packages.pyrealsense2WithCuda
+- python38Packages.python-csxcad
+- python38Packages.python-openems
+- python38Packages.pythonnet
+- python38Packages.pytorchWithCuda
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.streamz
+- python38Packages.stumpy
+- python38Packages.tensorflowWithCuda
+- python38Packages.textacy
+- python38Packages.thinc
+- python39Packages.HTSeq
+- python39Packages.caffe
+- python39Packages.cnvkit
+- python39Packages.dask-gateway
+- python39Packages.dask-jobqueue
+- python39Packages.dask-ml
+- python39Packages.dask-mpi
+- python39Packages.dask-xgboost
+- python39Packages.datashader
+- python39Packages.fipy
+- python39Packages.foundationdb51
+- python39Packages.foundationdb52
+- python39Packages.foundationdb60
+- python39Packages.foundationdb61
+- python39Packages.foxdot
+- python39Packages.ignite
+- python39Packages.pycuda
+- python39Packages.pygmt
+- python39Packages.pynvml
+- python39Packages.pyrealsense2WithCuda
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- python39Packages.pythonnet
+- python39Packages.pytorchWithCuda
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.streamz
+- python39Packages.stumpy
+- python39Packages.tensorflowWithCuda
+- python39Packages.textacy
+- python39Packages.thinc
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- qlandkartegt
+- qubes-core-vchan-xen
+- ring-daemon
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- root5
+- scribus
+- siril
+- sonic-pi
+- spark
+- split2flac
+- spotifywm
+- spring
+- springLobby
+- stepmania
+- termplay
+- tilix
+- tlaps
+- torchat
+- truecrack-cuda
+- truvari
+- tvheadend
+- twinkle
+- unetbootin
+- unicap
+- vbam
+- vcs
+- winpdb
+- xfitter
+- xpdf
+- yosys-bluespec
+- zandronum
+
+  14220 packages skipped due to time constraints:
+
+- AusweisApp2
+- CHOWTapeModel
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- MIDIVisualizer
+- OVMF
+- OVMF-secureBoot
+- R
+- SDL2
+- ...
+
+  20 packages built successfully:
+
+- atk (gnome.atk ,gnome2.atk)
+- cairo (gnome2.cairo)
+- fontconfig
+- gd
+- gdk-pixbuf
+- gobject-introspection (gnome.gobject-introspection)
+- libsoup (gnome.libsoup)
+- pango (gnome2.pango)
+- harfbuzz
+- json-glib
+- lib2geom
+- libass
+- libnotify
+- python39Packages.pycairo
+- python39Packages.pygobject3
+- spideroak
+- tix
+- tk (tk-8_6)
+- xlibsWrapper (xorg.xlibsWrapper)
+- xorg.libXft
