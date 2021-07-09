@@ -1,272 +1,50 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "tomcur" <tomcur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.05] cacert: Add Haskell x509-system compatibility
-Date: Fri, 09 Jul 2021 10:52:20 +0000
-Message-ID: <129717.c877097321@nixpkgs.nixlore.dev>
-In-Reply-To: <129717@nixpkgs.nixlore.dev>
-References: <129717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rPackages.R_cache: fix build
+Date: Fri, 09 Jul 2021 11:05:50 +0000
+Message-ID: <129746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129717#issuecomment-877097321
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129746
+X-GitHub-Login: tomcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129717` at 7f1931a7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Disable R.cache checks as it tries to write to home folder storage in its tests.
 
-  231 packages marked as broken and skipped:
+###### Motivation for this change
 
-- OVMF-CSM
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- airtame
-- ams-lv2
-- artyFX
-- asymptote
-- attract-mode
-- autotrace
-- betaflight-configurator
-- blastem
-- bless
-- bud
-- cargo-rr
-- cassandra_2_1
-- cassandra_2_2
-- colmapWithCuda
-- cura_stable
-- deeptools
-- devede
-- displaycal
-- docear
-- dockbarx
-- dvd-slideshow
-- electron_3
-- electron_4
-- electron_5
-- evilvte
-- exodus
-- facter
-- ffmpeg_2
-- ffmpeg_2_8
-- ffmpeg_3
-- ffmpeg_3_4
-- firestarter
-- flamerobin
-- forge
-- gb-backup
-- git-dit
-- gitin
-- globalplatform
-- globulation2
-- gmtk
-- gnome_mplayer
-- gnuradio3_7
-- gnuradio3_7Packages.ais
-- gnuradio3_7Packages.gnuradio
-- gnuradio3_7Packages.gsm
-- gnuradio3_7Packages.limesdr
-- gnuradio3_7Packages.nacl
-- gnuradio3_7Packages.osmosdr
-- gnuradio3_7Packages.rds
-- go_1_14
-- gogoclient
-- gopro
-- gppcscconnectionplugin
-- gpshell
-- grass
-- green-pdfviewer
-- gtkd
-- hplipWithPlugin_3_16_11
-- hplipWithPlugin_3_18_5
-- hplip_3_16_11
-- hplip_3_18_5
-- hydrus
-- ib-controller
-- ib-tws
-- impressive
-- intecture-cli
-- invoice2data
-- isabelle
-- jboss
-- jre8Plugin
-- jrePlugin
-- k2pdfopt
-- k3d
-- keyfinder
-- libav
-- libav_0_8
-- libav_11
-- libav_12
-- libgroove
-- libvirt_5_9_0
-- libvmi
-- linuxPackages_hardkernel_4_14.akvcam
-- linuxPackages_hardkernel_4_14.openrazer
-- linuxPackages_hardkernel_4_14.xpadneo
-- linuxPackages_hardkernel_4_14.zfs
-- linuxPackages_hardkernel_4_14.zfsStable
-- linuxPackages_hardkernel_4_14.zfsUnstable
-- linuxPackages_hardkernel_latest.akvcam
-- linuxPackages_hardkernel_latest.openrazer
-- linuxPackages_hardkernel_latest.xpadneo
-- linuxPackages_hardkernel_latest.zfs
-- linuxPackages_hardkernel_latest.zfsStable
-- linuxPackages_hardkernel_latest.zfsUnstable
-- linuxPackages_testing_bcachefs.akvcam
-- linuxPackages_testing_bcachefs.oci-seccomp-bpf-hook
-- linuxPackages_testing_bcachefs.openrazer
-- linuxPackages_testing_bcachefs.xpadneo
-- linuxPackages_testing_bcachefs.zfs
-- linuxPackages_testing_bcachefs.zfsStable
-- linuxPackages_testing_bcachefs.zfsUnstable
-- loxodo
-- luxcorerender
-- magma
-- mame
-- meo
-- metamorphose2
-- natron
-- nixui
-- nomad_0_12
-- nvtop
-- obs-ndi
-- ocropus
-- odpdown
-- onedrive
-- openems
-- openrw
-- opentsdb
-- oraclejdk
-- oraclejdk8
-- oraclejre
-- oraclejre8
-- pcsxr
-- pdfdiff
-- pgadmin
-- photoflow
-- pig
-- plover.stable
-- poedit
-- polymake
-- processing
-- pulseeffects-legacy
-- pulseeffects-pw
-- python38Packages.HTSeq
-- python38Packages.caffe
-- python38Packages.cnvkit
-- python38Packages.dask-gateway
-- python38Packages.dask-jobqueue
-- python38Packages.dask-ml
-- python38Packages.dask-mpi
-- python38Packages.dask-xgboost
-- python38Packages.datashader
-- python38Packages.fipy
-- python38Packages.foundationdb51
-- python38Packages.foundationdb52
-- python38Packages.foundationdb60
-- python38Packages.foundationdb61
-- python38Packages.foxdot
-- python38Packages.ignite
-- python38Packages.pycuda
-- python38Packages.pygmt
-- python38Packages.pynvml
-- python38Packages.python-csxcad
-- python38Packages.python-openems
-- python38Packages.pythonnet
-- python38Packages.pytorchWithCuda
-- python38Packages.spacy
-- python38Packages.spacy-transformers
-- python38Packages.streamz
-- python38Packages.stumpy
-- python38Packages.tensorflowWithCuda
-- python38Packages.textacy
-- python39Packages.HTSeq
-- python39Packages.caffe
-- python39Packages.cnvkit
-- python39Packages.dask-gateway
-- python39Packages.dask-jobqueue
-- python39Packages.dask-mpi
-- python39Packages.dask-xgboost
-- python39Packages.fipy
-- python39Packages.foundationdb51
-- python39Packages.foundationdb52
-- python39Packages.foundationdb60
-- python39Packages.foundationdb61
-- python39Packages.foxdot
-- python39Packages.ignite
-- python39Packages.pycuda
-- python39Packages.pygmt
-- python39Packages.pynvml
-- python39Packages.python-csxcad
-- python39Packages.python-openems
-- python39Packages.pythonnet
-- python39Packages.pytorchWithCuda
-- python39Packages.streamz
-- python39Packages.tensorflowWithCuda
-- qemu_xen
-- qemu_xen-light
-- qemu_xen_4_10
-- qemu_xen_4_10-light
-- qlandkartegt
-- qubes-core-vchan-xen
-- ring-daemon
-- scribus
-- secretscanner
-- shotgun
-- sipwitch
-- sonic-pi
-- spark
-- split2flac
-- spotifywm
-- spring
-- springLobby
-- stepmania
-- termplay
-- tilix
-- tlaps
-- torchat
-- truvari
-- tvheadend
-- twinkle
-- unetbootin
-- unicap
-- vbam
-- vcs
-- vp
-- wimlib
-- winpdb
-- wt
-- wt3
-- wt4
-- xfce.xfce4-dockbarx-plugin
-- xfce.xfce4_dockbarx_plugin
-- xpdf
-- xsw
-- yosys-bluespec
-- zandronum
-- zgv
+Prior to this change the build fails with:
+```
+$ nix-build -A rPackages.R_cache
+this derivation will be built:
+  /nix/store/35wf9bdk9pnfi53b7vsh85ky25ny749p-r-R.cache-0.15.0.drv
+...
+* installing *source* package 'R.cache' ...
+...
+Warning in normalizePath("~") :
+  path[1]="/homeless-shelter": No such file or directory
+Error: package or namespace load failed for 'R.cache':
+ .onLoad failed in loadNamespace() for 'R.cache', details:
+  call: mkdirs.default(parent, mustWork = mustWork, maxTries = maxTries,
+  error: Failed to create directory (tried 5 times), most likely because of lack of file permissions (directory '' exists but nothing beyond): /homeless-shelter
+```
+###### Things done
 
-  16241 packages skipped due to time constraints:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- AusweisApp2
-- CHOWTapeModel
-- DisnixWebService
-- EBTKS
-- EmptyEpsilon
-- Fabric (python38Packages.Fabric)
-- MIDIVisualizer
-- MMA
-- OVMF
-- OVMF-secureBoot
-- ...
-
-  6 packages built successfully:
-
-- cacert
-- perl530Packages.IOSocketSSL
-- perl530Packages.MozillaCA
-- perl532Packages.IOSocketSSL
-- perl532Packages.LWPProtocolHttps (perl532Packages.LWPProtocolhttps)
-- perl532Packages.MozillaCA
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129746
+base-commit: 40f95ae12ac630b76e8f4aa2d378fd2f2a959ff5
