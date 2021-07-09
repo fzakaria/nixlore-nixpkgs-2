@@ -1,23 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxen: init at 9.1.3
-Date: Fri, 09 Jul 2021 23:17:15 +0000
-Message-ID: <129573.rc667250907@nixpkgs.nixlore.dev>
-In-Reply-To: <129573.rc665785454@nixpkgs.nixlore.dev>
-References: <129573@nixpkgs.nixlore.dev> <129573.rc665785454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.154.0 -> 0.155.0
+Date: Fri, 09 Jul 2021 23:19:37 +0000
+Message-ID: <129725.c877505290@nixpkgs.nixlore.dev>
+In-Reply-To: <129725@nixpkgs.nixlore.dev>
+References: <129725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129573#discussion_r667250907
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129725#issuecomment-877505290
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-> @@ -37,7 +37,8 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ makeWrapper ];
->  
-> -  buildInputs = [ openssl nettle expat libevent ]
-> +  propagatedBuildInputs = [ libevent ];
+Result of `nixpkgs-review pr 129725` at 36308698 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-for dynamically linked programs, the `.private` libs should not be propagated. Please put libevent back into `buildInputs`
+  1 package built successfully:
+
+- flow
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/analysis/flow/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
