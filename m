@@ -1,35 +1,48 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix-doc: 0.5.0 -> 0.5.1
-Date: Fri, 09 Jul 2021 03:28:47 +0000
-Message-ID: <129712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-doc: 0.5.0 -> 0.5.1
+Date: Fri, 09 Jul 2021 03:28:48 +0000
+Message-ID: <129712.patch.29793d92de1d@nixpkgs.nixlore.dev>
+In-Reply-To: <129712@nixpkgs.nixlore.dev>
+References: <129712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129712/commits/29793d92de1d92992f907f0997675f7abf73bf2e
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Now, `inherit a b;` makes tags for `a` and `b`.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129712
-base-commit: 53072cc0666112eebe9bc5d18dd46abb12f0dcbe
+ pkgs/tools/package-management/nix-doc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix-doc/default.nix b/pkgs/tools/package-management/nix-doc/default.nix
+index af83d04e8110..672643503254 100644
+--- a/pkgs/tools/package-management/nix-doc/default.nix
++++ b/pkgs/tools/package-management/nix-doc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-doc";
+-  version = "0.5.0";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "lf-";
+     repo = "nix-doc";
+-    sha256 = "1s0nlbn5fcgqfns8gpx3i87k5qivd8ar59rklvd7fbn6ckrmzi6m";
++    sha256 = "0yx5y90shdjwihbjrvv2m3bycgpdalafc9q4acfczfaymag8ggad";
+   };
+ 
+   doCheck = true;
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  cargoSha256 = "0xmw3fyic0fcg7a6z8dr3lv367bxqdhdrlrl2hhlz59xg5kq8b3f";
++  cargoSha256 = "11bcn111j4iqwqwpp26w7rnycasbhiixaqb1rq4ry2402hvl90j7";
+ 
+   meta = with lib; {
+     description = "An interactive Nix documentation tool";
