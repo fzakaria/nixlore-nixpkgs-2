@@ -1,17 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-sachet: init at 0.3.1
-Date: Fri, 09 Jul 2021 12:39:58 +0000
-Message-ID: <129753.r703006811@nixpkgs.nixlore.dev>
-In-Reply-To: <129753@nixpkgs.nixlore.dev>
-References: <129753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwup: 1.8.3 -> 1.8.4
+Date: Fri, 09 Jul 2021 12:40:19 +0000
+Message-ID: <129752.r703007407@nixpkgs.nixlore.dev>
+In-Reply-To: <129752@nixpkgs.nixlore.dev>
+References: <129752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129753#pullrequestreview-703006811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129752#pullrequestreview-703007407
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please reformat the file.
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
