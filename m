@@ -1,30 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oracle-instantclient: add instantclient-tools
-Date: Fri, 09 Jul 2021 16:28:22 +0000
-Message-ID: <129706.c877307423@nixpkgs.nixlore.dev>
-In-Reply-To: <129706@nixpkgs.nixlore.dev>
-References: <129706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-doc: 0.5.0 -> 0.5.1
+Date: Fri, 09 Jul 2021 16:31:33 +0000
+Message-ID: <129712.c877309337@nixpkgs.nixlore.dev>
+In-Reply-To: <129712@nixpkgs.nixlore.dev>
+References: <129712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129706#issuecomment-877307423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129712#issuecomment-877309337
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129706` at e3b72807 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 129712` at 29793d92 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  9 packages failed to build:
+  1 package built successfully:
 
-- perl530Packages.DBDOracle <https://gist.github.com/8c93bf0434a1352e0eea712af5f44888>
-- perl532Packages.DBDOracle <https://gist.github.com/b4d3aed9cb021a45f354dbd5e1a77553>
-- php74Extensions.oci8 <https://gist.github.com/8f2be68742047436f2f1d7ba7da24438>
-- php74Extensions.pdo_oci <https://gist.github.com/14e779b7a120072527de4ec8a6bd2bea>
-- php80Extensions.oci8 <https://gist.github.com/6cbb368822b1f3fa0f8b29092719d4e1>
-- php80Extensions.pdo_oci <https://gist.github.com/e5fe912c2b0d2ff83db55ab9343cbd7a>
-- python38Packages.cx_oracle <https://gist.github.com/a9849f8190a4f289769c7e0557cb99fd>
-- python38Packages.patator <https://gist.github.com/b52a4a1a2a45d933f567363d48ba8af7>
-- python39Packages.cx_oracle <https://gist.github.com/530c7a02aaf7d415ef866b57cf2320cb>
+- nix-doc
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/package-management/nix-doc/default.nix:25:5:
+```
+   |
+25 |     license = licenses.lgpl3;
+   |     ^
+```
