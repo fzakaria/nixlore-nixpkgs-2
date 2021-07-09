@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-doc: 0.5.0 -> 0.5.1
-Date: Fri, 09 Jul 2021 19:01:50 +0000
-Message-ID: <129712.merged.1625857310@nixpkgs.nixlore.dev>
-In-Reply-To: <129712@nixpkgs.nixlore.dev>
-References: <129712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_68: fix cross eval
+Date: Fri, 09 Jul 2021 19:05:41 +0000
+Message-ID: <129737.c877397998@nixpkgs.nixlore.dev>
+In-Reply-To: <129737@nixpkgs.nixlore.dev>
+References: <129737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129712
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129737#issuecomment-877397998
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa1561e7801dd25964202e980dfbb3e1d9924d74.
+Building this to see how far it comes, but first need to build LLVM :(.
