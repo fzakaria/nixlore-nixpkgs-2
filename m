@@ -1,29 +1,29 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tecnoballz: init at 0.93.1
-Date: Fri, 09 Jul 2021 16:48:56 +0000
-Message-ID: <129770.patch.ff1b1874f8ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] powermanga: init at 0.93.1
+Date: Fri, 09 Jul 2021 16:48:57 +0000
+Message-ID: <129770.patch.0851d84fed3d@nixpkgs.nixlore.dev>
 In-Reply-To: <129770@nixpkgs.nixlore.dev>
 References: <129770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129770/commits/ff1b1874f8ff974a79f7f353c33d38738335d7ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129770/commits/0851d84fed3d63481f4f8554003bec5b30ba8673
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/tecnoballz/default.nix | 68 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/games/tecnoballz/default.nix
+ pkgs/games/powermanga/default.nix | 58 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/games/powermanga/default.nix
 
-diff --git a/pkgs/games/tecnoballz/default.nix b/pkgs/games/tecnoballz/default.nix
+diff --git a/pkgs/games/powermanga/default.nix b/pkgs/games/powermanga/default.nix
 new file mode 100644
-index 000000000000..d13468b78e00
+index 000000000000..ce3f5b9bf557
 --- /dev/null
-+++ b/pkgs/games/tecnoballz/default.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/games/powermanga/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
 +, stdenv
 +, fetchurl
@@ -31,18 +31,16 @@ index 000000000000..d13468b78e00
 +, automake
 +, SDL
 +, SDL_mixer
-+, SDL_image
-+, libmikmod
-+, tinyxml
++, libpng
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "tecnoballz";
++  pname = "powermanga";
 +  version = "0.93.1";
 +
 +  src = fetchurl {
-+    url = "https://linux.tlk.fr/games/TecnoballZ/download/tecnoballz-${version}.tgz";
-+    sha256 = "sha256-WRW76e+/eXE/KwuyOjzTPFQnKwNznbIrUrz14fnvgug=";
++    url = "https://linux.tlk.fr/games/Powermanga/download/powermanga-${version}.tgz";
++    sha256 = "sha256-2nU/zoOQWm2z/Y6mXHDFfWYjYshsQp1saVRBcUT5Q+g=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -53,16 +51,8 @@ index 000000000000..d13468b78e00
 +  buildInputs = [
 +    SDL
 +    SDL_mixer
-+    SDL_image
-+    libmikmod
-+    tinyxml
++    libpng
 +  ];
-+
-+  # Newer compilers introduced warnings
-+  postPatch = ''
-+    substituteInPlace configure.ac \
-+      --replace "-Werror" ""
-+  '';
 +
 +  preConfigure = ''
 +    ./bootstrap
@@ -71,21 +61,21 @@ index 000000000000..d13468b78e00
 +  installFlags = [
 +    # Default is $(out)/games
 +    "gamesdir=$(out)/bin"
-+    # We set the scoredir to $TMPDIR at install time.
++    # We set the scoredir to $TMPDIR.
 +    # Otherwise it will try to write in /var/games at install time
 +    "scoredir=$(TMPDIR)"
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://linux.tlk.fr/games/TecnoballZ/";
-+    downloadPage = "https://linux.tlk.fr/games/TecnoballZ/download/";
-+    description = "A brick breaker game with a sophisticated system of weapons and bonuses";
++    homepage = "https://linux.tlk.fr/games/Powermanga/";
++    downloadPage = "https://linux.tlk.fr/games/Powermanga/download/";
++    description = "An arcade 2D shoot-em-up game";
 +    longDescription = ''
-+      A exciting Brick Breaker with 50 levels of game and 11 special levels,
-+      distributed on the 2 modes of game to give the player a sophisticated
-+      system of attack weapons with an enormous power of fire that can be build
-+      by gaining bonuses. Numerous decors, musics and sounds complete this great
-+      game. This game was ported from the Commodore Amiga.
++      Powermanga is an arcade 2D shoot-em-up game with 41 levels and more than
++      200 sprites. It runs in 320x200 or 640x400 pixels, with Window mode or
++      full screen and support for 8, 15, 16, 24, and 32 bpp. As you go through
++      the levels, you will destroy enemy spaceships and bosses, collect gems to
++      power up your ship and get special powers, helpers and weapons.
 +    '';
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ fgaz ];
@@ -93,15 +83,15 @@ index 000000000000..d13468b78e00
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f632b5fda83..497f6e829cc6 100644
+index 497f6e829cc6..d6e3798a74d5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -29234,6 +29234,8 @@ in
+@@ -29020,6 +29020,8 @@ in
  
-   tbe = libsForQt5.callPackage ../games/the-butterfly-effect { };
+   pokerth-server = libsForQt5.callPackage ../games/pokerth { target = "server"; };
  
-+  tecnoballz = callPackage ../games/tecnoballz { };
++  powermanga = callPackage ../games/powermanga { };
 +
-   teetertorture = callPackage ../games/teetertorture { };
+   prboom = callPackage ../games/prboom { };
  
-   teeworlds = callPackage ../games/teeworlds { };
+   pysolfc = python3Packages.callPackage ../games/pysolfc { };
