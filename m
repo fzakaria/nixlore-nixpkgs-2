@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pillow: 8.2.0 -> 8.3.1
-Date: Fri, 09 Jul 2021 02:56:21 +0000
-Message-ID: <128936.c876874769@nixpkgs.nixlore.dev>
-In-Reply-To: <128936@nixpkgs.nixlore.dev>
-References: <128936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.packages.laravel-installer: init at 4.2.7
+Date: Fri, 09 Jul 2021 03:09:44 +0000
+Message-ID: <128796.c876879474@nixpkgs.nixlore.dev>
+In-Reply-To: <128796@nixpkgs.nixlore.dev>
+References: <128796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128936#issuecomment-876874769
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128796#issuecomment-876879474
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build home-assistant whipper octoprint
+@talyz good to merge?
