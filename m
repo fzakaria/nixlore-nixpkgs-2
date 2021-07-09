@@ -1,17 +1,52 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update math classes
-Date: Fri, 09 Jul 2021 16:07:43 +0000
-Message-ID: <129766.c877294211@nixpkgs.nixlore.dev>
-In-Reply-To: <129766@nixpkgs.nixlore.dev>
-References: <129766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bic: init at 1.0.0
+Date: Fri, 09 Jul 2021 16:11:38 +0000
+Message-ID: <129678.c877296905@nixpkgs.nixlore.dev>
+In-Reply-To: <129678@nixpkgs.nixlore.dev>
+References: <129678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129766#issuecomment-877294211
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129678#issuecomment-877296905
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Or is it better to forge ahead and only support old coq versions with old library versions?
+Result of `nixpkgs-review pr 129678` at 07a4f1dd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah, that's my point of view. Library maintainers can only do so much and support a reasonable range of Coq version. Beyond that, it becomes too difficult.
+  1 package built successfully:
+
+- bic
+
+  3 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+flex is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/interpreters/bic/default.nix:12:3:
+```
+   |
+12 |   buildInputs = [ readline gmp flex bison];
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/interpreters/bic/default.nix:14:3:
+```
+   |
+14 |   meta = {
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+bison is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/interpreters/bic/default.nix:12:3:
+```
+   |
+12 |   buildInputs = [ readline gmp flex bison];
+   |   ^
+```
