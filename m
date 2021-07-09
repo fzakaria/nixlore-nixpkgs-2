@@ -1,15 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NKJe" <NKJe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv : 3.13.12-patch -> 3.15.9
-Date: Fri, 09 Jul 2021 22:54:03 +0000
-Message-ID: <129769.merged.1625871243@nixpkgs.nixlore.dev>
-In-Reply-To: <129769@nixpkgs.nixlore.dev>
-References: <129769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] headscale: init at 0.2.2
+Date: Fri, 09 Jul 2021 22:54:13 +0000
+Message-ID: <129799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129799
+X-GitHub-Login: NKJe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccae99671d070076cf1c882dd35eb87df8d0bfab.
+###### Motivation for this change
+Fixes #127887. Adds `headscale`, which is an implementation of Tailscale coordination server.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129799
+base-commit: 33d15b9f582057de35553ff7aa3e4f3a01a563a8
