@@ -1,27 +1,38 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_psi-plus:_Add_=E2=80=9Cunclechu=E2=80=9D_to_the?= =?utf-8?q?_list_of_maintainers?=
-Date: Fri, 09 Jul 2021 23:49:13 +0000
-Message-ID: <129795.rc667257464@nixpkgs.nixlore.dev>
-In-Reply-To: <129795.rc667248460@nixpkgs.nixlore.dev>
-References: <129795@nixpkgs.nixlore.dev> <129795.rc667248460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ip2unix: 2.1.3 -> 2.1.4
+Date: Fri, 09 Jul 2021 23:56:23 +0000
+Message-ID: <129803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129795#discussion_r667257464
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129803
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10868,6 +10868,16 @@
->      githubId = 1607770;
->      name = "Ulrik Strid";
->    };
-> +  unclechu = {
+Upstream changes:
 
-@SuperSandro2000 to clarify, it is alphabetically sorted on the top-level. It goes after `ulrikstrid`.
+  * Fix ordering between systemd socket file descriptor names and rules.
+  * Fix usage of C library path as discovered by Meson.
 
-To make sure I don’t mess up I put my entry after last entry that start with `u`, selected all entries that are starting with `u` and applied this command in vim:
-``` viml
-'<,'>!perl -E '@o=(); while (<>) { if (/^  };/) { push @o, $x.$_; $x=""; } else { $x.=$_ } }; print join "", sort @o' 2>&1
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129803
+base-commit: 45fc7d4a35c5343e58541a7847f6415654ccbb37
