@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Thu, 08 Jul 2021 23:18:09 +0000
-Message-ID: <128749.rc666574117@nixpkgs.nixlore.dev>
-In-Reply-To: <128749.rc661860579@nixpkgs.nixlore.dev>
-References: <128749@nixpkgs.nixlore.dev> <128749.rc661860579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pillow: 8.2.0 -> 8.3.1
+Date: Fri, 09 Jul 2021 02:56:21 +0000
+Message-ID: <128936.c876874769@nixpkgs.nixlore.dev>
+In-Reply-To: <128936@nixpkgs.nixlore.dev>
+References: <128936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r666574117
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128936#issuecomment-876874769
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchnodemodules/default.nix b/pkgs/build-support/fetchnodemodules/default.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +        # Produce a deterministic tarball
-> +        tar -czf $out --owner=0 --group=0 --numeric-owner --format=gnu \
-> +            --mtime="@$SOURCE_DATE_EPOCH" --sort=name \
-> +            node_modules
-> +    else
-> +        # Copy all modules into a directory
-> +        mkdir $out
-> +        cp -r node_modules $out
-
-I don't really have the time right now to fiddle with this.
+@GrahamcOfBorg build home-assistant whipper octoprint
