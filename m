@@ -1,19 +1,19 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watson: fix build problem with click 8
-Date: Fri, 09 Jul 2021 13:46:04 +0000
-Message-ID: <129755.r703066700@nixpkgs.nixlore.dev>
-In-Reply-To: <129755@nixpkgs.nixlore.dev>
-References: <129755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineUnstable: 6.11 -> 6.12
+Date: Fri, 09 Jul 2021 14:03:36 +0000
+Message-ID: <129654.r703084071@nixpkgs.nixlore.dev>
+In-Reply-To: <129654@nixpkgs.nixlore.dev>
+References: <129654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129755#pullrequestreview-703066700
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129654#pullrequestreview-703084071
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks! I have tested your changes successfully.
+`nixpkgs-review` passes, my Windows software still works (with staging), so LGTM.
 
-Reviewed-by: oxzi <oxzi@users.noreply.github.com>
+Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
