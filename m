@@ -1,40 +1,32 @@
 From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add unclechu
-Date: Fri, 09 Jul 2021 21:51:46 +0000
-Message-ID: <129795.patch.4492c776eb42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] psi-plus: add unclechu to the maintainers list
+Date: Fri, 09 Jul 2021 21:51:47 +0000
+Message-ID: <129795.patch.d1f2cd1b02fa@nixpkgs.nixlore.dev>
 In-Reply-To: <129795@nixpkgs.nixlore.dev>
 References: <129795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129795/commits/4492c776eb4245cbe10e025197304a01239881e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129795/commits/d1f2cd1b02fa43e44f1676321a1692f7a43444d3
 X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Viacheslav Lotsmanov
+See https://github.com/NixOS/nixpkgs/pull/129710#issuecomment-877328671
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../networking/instant-messengers/psi-plus/default.nix          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index afecbf6f539e..a27f6317a8ce 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10868,6 +10868,16 @@
-     githubId = 1607770;
-     name = "Ulrik Strid";
+diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+index c180cdb4e01f..04db0cf79471 100644
+--- a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
++++ b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+@@ -45,7 +45,7 @@ mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://psi-plus.com";
+     description = "XMPP (Jabber) client";
+-    maintainers = with maintainers; [ orivej misuzu ];
++    maintainers = with maintainers; [ orivej misuzu unclechu ];
+     license = licenses.gpl2Only;
+     platforms = platforms.linux;
    };
-+  unclechu = {
-+    name = "Viacheslav Lotsmanov";
-+    email = "lotsmanov89@gmail.com";
-+    github = "unclechu";
-+    githubId = 799353;
-+    keys = [{
-+      longkeyid = "rsa4096/0xD276FF7467007335";
-+      fingerprint = "EE59 5E29 BB5B F2B3 5ED2  3F1C D276 FF74 6700 7335";
-+    }];
-+  };
-   unode = {
-     email = "alves.rjc@gmail.com";
-     github = "unode";
