@@ -1,20 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildGoModule might produce different checksum depending on the platform (linux <> darwin)
-Date: Fri, 09 Jul 2021 08:46:34 +0000
-Message-ID: <129730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: 1.18.1 -> 1.19.1
+Date: Fri, 09 Jul 2021 08:47:02 +0000
+Message-ID: <129649.rc666783206@nixpkgs.nixlore.dev>
+In-Reply-To: <129649.rc666294752@nixpkgs.nixlore.dev>
+References: <129649@nixpkgs.nixlore.dev> <129649.rc666294752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129649#discussion_r666783206
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+> @@ -12,10 +12,10 @@ buildGoModule rec {
+> [...]
+>      repo = "telegraf";
+>      rev = "v${version}";
+> -    sha256 = "sha256-iFigbnqUXWQrhDovwQYZsr8llkB9553c5LgcKJ78yZ4=";
+> +    sha256 = "sha256-8shyNKwSg3pUxfQsIHBNnIaks/86vHuHN/SroDE3QFU=";
+>    };
+>  
+> -  vendorSha256 = "sha256-m53S/L71nyioCBbIDDAWEnqStBdqTFGq16y5ozsXq1c=";
+> +  vendorSha256 = "sha256-jP6P2NShzlFCptCQ04XY4cIrONNArwthiEONEo32Btw=";
 
-Discovered in https://github.com/NixOS/nixpkgs/pull/129649/files#r666294752
-
-To investigate this we would need someone with both Linux and macOS to provide the module derivations for both.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/129730
+Let's not mark all packages broken just because there is a bug in buildGoModule. https://github.com/NixOS/nixpkgs/issues/129730
