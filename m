@@ -1,66 +1,38 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Telegram client (tdesktop) shows most text in monospace
-Date: Fri, 09 Jul 2021 09:12:49 +0000
-Message-ID: <129733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitlab: 14.0.2 -> 14.0.5
+Date: Fri, 09 Jul 2021 09:15:48 +0000
+Message-ID: <129734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129733
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129734
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-After a `nixos-rebuild` and booting into the resulting new system, Telegram showed most UI and content text in some monospace font. Previously such text wasn't in monospace. Some other fonts seem also different, e.g. a serif italic proportional font where Telegram used to have sans italic proportional font.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. be on nixpkgs-unstable
-2. launch `telegram-desktop`
+###### Motivation for this change
 
-or:
-1. be in a checkout of `nixpkgs` `master` (currently f29159e2e8f5484eb64d82b9dcb8e15f205f781c)
-2. `nix run -f . tdesktop -c telegram-desktop`
+https://about.gitlab.com/releases/2021/07/06/gitlab-14-0-3-released/
+https://about.gitlab.com/releases/2021/07/07/critical-security-release-gitlab-14-0-4-released/
+https://about.gitlab.com/releases/2021/07/08/gitlab-14-0-5-released/
 
-**Expected behavior**
-Only text intended to represent code or similar stuff should be shown in monospace, other text in a proportional font.
+###### Things done
 
-**Screenshots**
-How it looked in `/nix/store/1d709yyhi0x54nrmsy4czwrbzsb9blc6-nixos-system-nixos-21.11pre300226.20887e4bbfd/sw/bin/telegram-desktop` a.k.a. `/nix/store/js89hmvfpki2v2b2fdyfkpyzakfkaj0l-telegram-desktop-2.8.4/bin/telegram-desktop`:
-
-![Bildschirmfoto von 2021-07-09 10-49-16](https://user-images.githubusercontent.com/97746/125052611-71985880-e0a4-11eb-9d35-c1d767838ae2.png)
-
-How it looks in `/nix/store/rn54rx0aa1r2mvak88ffibb3xidn75fn-nixos-system-nixos-21.11pre300903.00c86ad1463/sw/bin/telegram-desktop` a.k.a. `/nix/store/fyw97fawn0zy31gxyvgiamiz7bgqkxma-telegram-desktop-2.8.4/bin/telegram-desktop`:
-
-![Bildschirmfoto von 2021-07-09 10-50-56](https://user-images.githubusercontent.com/97746/125052655-7f4dde00-e0a4-11eb-972f-b973a45594a6.png)
-
-**Additional context**
-Manually launching the new Telegram version `/nix/store/fyw97fawn0zy31gxyvgiamiz7bgqkxma-telegram-desktop-2.8.4/bin/telegram-desktop` from a system bootet into the old NixOS generation `/nix/store/1d709yyhi0x54nrmsy4czwrbzsb9blc6-nixos-system-nixos-21.11pre300226.20887e4bbfd` has the same effect.
-
-**Notify maintainers**
-
-@primeos @abbradar
-
-**Metadata**
-Output of `nix-shell -p nix-info --run "nix-info -m"`:
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.47, NixOS, 21.11pre300903.00c86ad1463 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.11pre300903.00c86ad1463, nixos-unstable-21.03pre257780.e9158eca70a"`
- - channels(das-g): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- tdesktop
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/129733
+GitHub: https://github.com/NixOS/nixpkgs/pull/129734
+base-commit: eaff114326e814083bcb208caa97eab1fbedd79b
