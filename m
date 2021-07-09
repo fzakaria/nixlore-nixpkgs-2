@@ -1,24 +1,67 @@
-From: "larsr" <larsr@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update math classes
-Date: Fri, 09 Jul 2021 17:27:11 +0000
-Message-ID: <129766.rc667105889@nixpkgs.nixlore.dev>
-In-Reply-To: <129766.rc667053511@nixpkgs.nixlore.dev>
-References: <129766@nixpkgs.nixlore.dev> <129766.rc667053511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.onedark-nvim: init at 2021-06-18
+Date: Fri, 09 Jul 2021 17:28:49 +0000
+Message-ID: <129774.c877343129@nixpkgs.nixlore.dev>
+In-Reply-To: <129774@nixpkgs.nixlore.dev>
+References: <129774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129766#discussion_r667105889
-X-GitHub-Login: larsr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129774#issuecomment-877343129
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/math-classes/default.nix b/pkgs/development/coq-modules/math-classes/default.nix
-> @@ -4,8 +4,10 @@ with lib; mkCoqDerivation {
->  
->    pname = "math-classes";
->    inherit version;
-> -  defaultVersion = if versions.range "8.6" "8.12" coq.coq-version then "8.12.0" else null;
-> +  defaultVersion = if versions.range "8.11" "8.13" coq.coq-version then "8.13.0" else
-> +                   if versions.range "8.6"  "8.10" coq.coq-version then "8.12.0" else null;
+Result of `nixpkgs-review pr 129774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If you don't mind, I'll keep the if formulation for now. Hopefully the condition can be returned to its previous simple  form some day if https://github.com/coq-community/math-classes/pull/102 is approved.
+  49 packages built:
+
+- spacevim
+- vimPlugins.ale
+- vimPlugins.auto-session
+- vimPlugins.chadtree
+- vimPlugins.coc-lua
+- vimPlugins.coc-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.defx-nvim
+- vimPlugins.denite (vimPlugins.denite-nvim)
+- vimPlugins.deoplete-fish
+- vimPlugins.deoplete-khard
+- vimPlugins.deoplete-nvim
+- vimPlugins.echodoc (vimPlugins.echodoc-vim)
+- vimPlugins.edge
+- vimPlugins.ferret
+- vimPlugins.friendly-snippets
+- vimPlugins.fugitive (vimPlugins.vim-fugitive)
+- vimPlugins.gitsigns-nvim
+- vimPlugins.lazygit-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.luasnip
+- vimPlugins.minimap-vim
+- vimPlugins.neogit
+- vimPlugins.nord-nvim
+- vimPlugins.numb-nvim
+- vimPlugins.nvim-compe
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-toggleterm-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.onedark-nvim
+- vimPlugins.packer-nvim
+- vimPlugins.polyglot (vimPlugins.vim-polyglot)
+- vimPlugins.sonokai
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.thesaurus_query-vim
+- vimPlugins.todo-comments-nvim
+- vimPlugins.vim-clap
+- vimPlugins.vim-move
+- vimPlugins.vim-mundo
+- vimPlugins.vim-startuptime
+- vimPlugins.vim-test
+- vimPlugins.vimtex
