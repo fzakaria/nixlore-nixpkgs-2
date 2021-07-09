@@ -1,29 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] powermanga,tecnoballz: init at 0.93.1
-Date: Fri, 09 Jul 2021 17:40:28 +0000
-Message-ID: <129770.c877349995@nixpkgs.nixlore.dev>
-In-Reply-To: <129770@nixpkgs.nixlore.dev>
-References: <129770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxen: init at 9.1.3
+Date: Fri, 09 Jul 2021 17:42:21 +0000
+Message-ID: <129573.rc667114182@nixpkgs.nixlore.dev>
+In-Reply-To: <129573.rc665785454@nixpkgs.nixlore.dev>
+References: <129573@nixpkgs.nixlore.dev> <129573.rc665785454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129770#issuecomment-877349995
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129573#discussion_r667114182
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129770` at 0851d84f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+> @@ -37,7 +37,8 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ makeWrapper ];
+>  
+> -  buildInputs = [ openssl nettle expat libevent ]
+> +  propagatedBuildInputs = [ libevent ];
 
-  2 packages built successfully:
+The unbound pkgconfig says:
+Requires.private:   libcrypto libssl libevent
 
-- powermanga
-- tecnoballz
-
---------
-
-Result of `nixpkgs-review pr 129770` at 0851d84f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- powermanga
-- tecnoballz
+Maybe its pkgconfig is wrong (meant for static lib). Likely I already had openssl and I missed simply libevent here, so I added it.
+Should I add openssl to propagated? I don't want to patch its pkgconfig.
