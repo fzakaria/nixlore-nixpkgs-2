@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway: regular segfaults
-Date: Thu, 08 Jul 2021 12:56:02 +0000
-Message-ID: <127413.c876415773@nixpkgs.nixlore.dev>
-In-Reply-To: <127413@nixpkgs.nixlore.dev>
-References: <127413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/desktop-manager/none: add option to run XDG autostart files
+Date: Fri, 09 Jul 2021 01:10:25 +0000
+Message-ID: <127367.c876840864@nixpkgs.nixlore.dev>
+In-Reply-To: <127367@nixpkgs.nixlore.dev>
+References: <127367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127413#issuecomment-876415773
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127367#issuecomment-876840864
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bugreport is in https://github.com/swaywm/sway/issues/6372. As suggested there, I'm currently running with ASan to have some more information when the next crash occurs :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/558
