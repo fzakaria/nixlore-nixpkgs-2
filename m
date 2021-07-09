@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] EmptyEpsilon: 2021.03.31 -> 2021.06.23
-Date: Fri, 09 Jul 2021 12:42:43 +0000
-Message-ID: <129739.merged.1625834563@nixpkgs.nixlore.dev>
-In-Reply-To: <129739@nixpkgs.nixlore.dev>
-References: <129739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: disable no-semantic-interposition on darwin
+Date: Fri, 09 Jul 2021 12:43:26 +0000
+Message-ID: <129669.c877159258@nixpkgs.nixlore.dev>
+In-Reply-To: <129669@nixpkgs.nixlore.dev>
+References: <129669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129739
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129669#issuecomment-877159258
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32b9c9a1890a7a6329a12e69a816e9254f431006.
+Quoting #macos:nixos.org:
+
+> @thefloweringash: I had a quick look. it might be a lack of libclang_rt (aka compiler-rt) in the bootstrap tarball
+
+Can someone familiar with the bootstrap tarballs give that a try?
