@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [20.09]: Jellyfin 10.7.1 backport
-Date: Mon, 05 Jul 2021 20:08:07 +0000
-Message-ID: <120523.closed.1625515687@nixpkgs.nixlore.dev>
-In-Reply-To: <120523@nixpkgs.nixlore.dev>
-References: <120523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions for creating package tests
+Date: Fri, 09 Jul 2021 12:00:17 +0000
+Message-ID: <120534.c877134594@nixpkgs.nixlore.dev>
+In-Reply-To: <120534@nixpkgs.nixlore.dev>
+References: <120534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120523
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534#issuecomment-877134594
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Are such `passthru.tests` being built on hydra?
