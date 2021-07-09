@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "larsr" <larsr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Telegram client (tdesktop) shows most text in monospace
-Date: Fri, 09 Jul 2021 15:57:14 +0000
-Message-ID: <129733.c877287221@nixpkgs.nixlore.dev>
-In-Reply-To: <129733@nixpkgs.nixlore.dev>
-References: <129733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update math classes
+Date: Fri, 09 Jul 2021 16:01:30 +0000
+Message-ID: <129766.c877289905@nixpkgs.nixlore.dev>
+In-Reply-To: <129766@nixpkgs.nixlore.dev>
+References: <129766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129733#issuecomment-877287221
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129766#issuecomment-877289905
+X-GitHub-Login: larsr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some upstream issues for telegram-desktop about its font handling. It hardcodes Open Sans (`opensans-ttf`) and there is no way to change it. Previously it would fall back to the system sans-serif font if Open Sans is not present, seems like it no longer does that. This could be related to the recent fontconfig update: #129724
+@Zimmi48 The unfortunate need to keep using the old math-class version for compilers <= 8.10 is because of the change to using `lia` instead of `omega` [here](https://github.com/coq-community/math-classes/blob/b94b24aa387abb90740acf7cc24286bf27d0fb50/theory/monoid_normalization.v#L76). Perhaps one should use something else than `lia` to keep backwards compatibility?  Or is it better to forge ahead and only support old coq versions with old library versions?
