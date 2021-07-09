@@ -1,27 +1,25 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.json-data-encdoing: init at 0.8, ocamlPackages.data-encdoing: init at 0.2.0
-Date: Fri, 09 Jul 2021 08:49:01 +0000
-Message-ID: <129444.rc666784511@nixpkgs.nixlore.dev>
-In-Reply-To: <129444.rc666703135@nixpkgs.nixlore.dev>
-References: <129444@nixpkgs.nixlore.dev> <129444.rc666703135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdkafka: Add zstd support
+Date: Fri, 09 Jul 2021 09:20:31 +0000
+Message-ID: <129520.rc666805781@nixpkgs.nixlore.dev>
+In-Reply-To: <129520.rc666117655@nixpkgs.nixlore.dev>
+References: <129520@nixpkgs.nixlore.dev> <129520.rc666117655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129444#discussion_r666784511
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129520#discussion_r666805781
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/json-data-encoding/default.nix b/pkgs/development/ocaml-modules/json-data-encoding/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  ];
-> +
-> +  doCheck = true;
-> +
-> +  meta = {
-> +    homepage = "https://gitlab.com/nomadic-labs/json-data-encoding";
-> +    description = "Type-safe encoding to and decoding from JSON";
-> +    license = lib.licenses.lgpl3;
+> diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
+> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ pkg-config python3 ];
+>  
+> -  buildInputs = [ zlib openssl ];
+> +  buildInputs = [ zlib zstd openssl ];
+>  
+>    NIX_CFLAGS_COMPILE = "-Wno-error=strict-overflow";
 
-Thanks for the clarification.
+Files are getting patched two lines down but GitHubs excellent review system does not allow me to tag that line.
