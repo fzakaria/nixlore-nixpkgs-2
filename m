@@ -1,15 +1,15 @@
-From: "sbellem" <sbellem@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/security/sgx: init
-Date: Sat, 10 Jul 2021 17:24:51 +0000
-Message-ID: <129432.c877672632@nixpkgs.nixlore.dev>
-In-Reply-To: <129432@nixpkgs.nixlore.dev>
-References: <129432@nixpkgs.nixlore.dev>
+Subject: Re: 300x regression in binutils `strip` performance
+Date: Sat, 10 Jul 2021 17:27:25 +0000
+Message-ID: <129467.c877673013@nixpkgs.nixlore.dev>
+In-Reply-To: <129467@nixpkgs.nixlore.dev>
+References: <129467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432#issuecomment-877672632
-X-GitHub-Login: sbellem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129467#issuecomment-877673013
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding the `sgx` version, `2.13.3` is the latest and contains bug fixes.
+That there is a backport implies that there will be a minor release in the 2.36 series?
