@@ -1,19 +1,19 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemu, runInLinuxVM: fix KVM availability check
-Date: Sat, 10 Jul 2021 18:16:34 +0000
-Message-ID: <125948.r703520134@nixpkgs.nixlore.dev>
-In-Reply-To: <125948@nixpkgs.nixlore.dev>
-References: <125948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootRockPro64: Fix boot hanging
+Date: Sat, 10 Jul 2021 18:21:42 +0000
+Message-ID: <125730.c877681624@nixpkgs.nixlore.dev>
+In-Reply-To: <125730@nixpkgs.nixlore.dev>
+References: <125730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125948#pullrequestreview-703520134
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125730#issuecomment-877681624
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry, no, there's interest.
 
-Definitely an improvement on the current situation
+The PR was lost to time. It would have been okay for you to ask earlier.
 
-Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
+We'll need a quick rebase to include only the U-Boot patch; the arm-trusted-firmware hash was changed by another PR. This change is still (probably) required for 2021.07, given the patch hasn't been merged by upstream yet.
