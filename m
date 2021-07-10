@@ -1,39 +1,35 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "dgliwka" <dgliwka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxptp: 3.1 -> 3.1.1
-Date: Sat, 10 Jul 2021 11:29:10 +0000
-Message-ID: <129842.patch.a49908946c8f@nixpkgs.nixlore.dev>
-In-Reply-To: <129842@nixpkgs.nixlore.dev>
-References: <129842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.ratelim: init at 0.1.6
+Date: Sat, 10 Jul 2021 11:39:23 +0000
+Message-ID: <129843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129842/commits/a49908946c8fa13cebbb5d62671015f171eebda1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129843
+X-GitHub-Login: dgliwka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVEs 2021-3570 and 2021-3571
+###### Motivation for this change
 
-(cherry picked from commit 4d881f91494fed25350ec77239a7d06ff08fa91a)
+Simple Python library that limits the number of times a function can be called during a time interval
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/linuxptp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/linuxptp/default.nix b/pkgs/os-specific/linux/linuxptp/default.nix
-index 4f58c9f3f2ad..4c14d2ecae3d 100644
---- a/pkgs/os-specific/linux/linuxptp/default.nix
-+++ b/pkgs/os-specific/linux/linuxptp/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "linuxptp";
--  version = "3.1";
-+  version = "3.1.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/linuxptp/${pname}-${version}.tgz";
--    sha256 = "0zff502w3nlycgv2ad8cy8nd0hqf34kzpzcygi7prp0lrw8mp3zm";
-+    sha256 = "1nf0w4xyzg884v8blb81zkk6q8p6zbiq9lx61jdqwbbzkdgqbmll";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/129843
+base-commit: 77319590f6f529379a3a2242c9b9b1fd27a38f18
