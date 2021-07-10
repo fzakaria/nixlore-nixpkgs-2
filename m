@@ -1,22 +1,15 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cask: Fix shebang of cask executable
-Date: Sat, 10 Jul 2021 13:44:21 +0000
-Message-ID: <123134.rc667341055@nixpkgs.nixlore.dev>
-In-Reply-To: <123134.rc637572557@nixpkgs.nixlore.dev>
-References: <123134@nixpkgs.nixlore.dev> <123134.rc637572557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: add password_file option to scrapeConfig's basic_auth
+Date: Sat, 10 Jul 2021 19:18:38 +0000
+Message-ID: <123252.merged.1625944718@nixpkgs.nixlore.dev>
+In-Reply-To: <123252@nixpkgs.nixlore.dev>
+References: <123252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123134#discussion_r667341055
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123252
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/cask/default.nix b/pkgs/development/tools/cask/default.nix
-> @@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
->  
->    buildPhase = ''
->      emacs --batch -L . -f batch-byte-compile cask.el cask-cli.el
-> +    patchShebangs bin/cask
-
-The suggested solution does not produce the expected result. As soon as I add the `--host` argument to the patchShebangs command the resulting executable is not correctly patched anymore.
+Merged into master as 336494e19f4110a9024f994a5628743f77fbade2.
