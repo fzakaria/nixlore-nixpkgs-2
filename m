@@ -1,70 +1,19 @@
-From: "Dawid Gliwka" <dawid.gliwka@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.ratelim: init at 0.1.6
-Date: Sat, 10 Jul 2021 11:39:25 +0000
-Message-ID: <129843.patch.1dbc93ad5431@nixpkgs.nixlore.dev>
-In-Reply-To: <129843@nixpkgs.nixlore.dev>
-References: <129843@nixpkgs.nixlore.dev>
+Subject: Re: ACME needs to check revocation for unexpired certificates.
+Date: Sat, 10 Jul 2021 11:46:59 +0000
+Message-ID: <129838.c877624758@nixpkgs.nixlore.dev>
+In-Reply-To: <129838@nixpkgs.nixlore.dev>
+References: <129838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129843/commits/1dbc93ad543121f66b0a5a812e2147895f482375
-X-GitHub-Login: dgliwka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129838#issuecomment-877624758
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ratelim/default.nix        | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/ratelim/default.nix
+This behavior was introduced in https://github.com/NixOS/nixpkgs/pull/114752 to work around network problems during or perhaps shortly after NixOS activation, causing deployment failures for no good reason.
+To resolve this issue, it should _try_ to contact the CA but ignore network-related errors.
+Note that we are not supposed to retry, to avoid overloading the CA when it is under load. However, retries will happen as part of base load thanks to the timer unit.
 
-diff --git a/pkgs/development/python-modules/ratelim/default.nix b/pkgs/development/python-modules/ratelim/default.nix
-new file mode 100644
-index 000000000000..8fc3323ce1b5
---- /dev/null
-+++ b/pkgs/development/python-modules/ratelim/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, decorator
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ratelim";
-+  version = "0.1.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "07dirdd8y23706110nb0lfz5pzbrcvd9y74h64la3y8igqbk4vc2";
-+  };
-+
-+  propagatedBuildInputs = [
-+    decorator
-+  ];
-+
-+  pythonImportsCheck = [ "ratelim" ];
-+
-+  # package has no tests
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/themiurgo/ratelim";
-+    description = "Simple Python library that limits the number of times a function can be called during a time interval";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dgliwka ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e61983ead98..f040c561ee0c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7418,6 +7418,8 @@ in {
-     gdal = pkgs.gdal_2;
-   };
- 
-+  ratelim = callPackage ../development/python-modules/ratelim { };
-+
-   ratelimit = callPackage ../development/python-modules/ratelimit { };
- 
-   ratelimiter = callPackage ../development/python-modules/ratelimiter { };
+Ideally we improve the activation (switch) logic but this is a hard problem, as pointed out by @arianvp https://github.com/NixOS/nixpkgs/issues/85794#issuecomment-617936402.
