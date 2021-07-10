@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 300x regression in binutils `strip` performance
-Date: Sat, 10 Jul 2021 17:27:25 +0000
-Message-ID: <129467.c877673013@nixpkgs.nixlore.dev>
-In-Reply-To: <129467@nixpkgs.nixlore.dev>
-References: <129467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sat, 10 Jul 2021 17:42:31 +0000
+Message-ID: <129506.c877675386@nixpkgs.nixlore.dev>
+In-Reply-To: <129506@nixpkgs.nixlore.dev>
+References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129467#issuecomment-877673013
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506#issuecomment-877675386
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That there is a backport implies that there will be a minor release in the 2.36 series?
+@vcunat: Look at the build time: `35m 49s` - this looks like infinite recursion. Bisecting...
