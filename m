@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.61.0 -> 1.62.0
-Date: Sat, 10 Jul 2021 15:13:26 +0000
-Message-ID: <129847.merged.1625930006@nixpkgs.nixlore.dev>
-In-Reply-To: <129847@nixpkgs.nixlore.dev>
-References: <129847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rhythmbox daap support
+Date: Sat, 10 Jul 2021 15:23:11 +0000
+Message-ID: <129819.rc667352018@nixpkgs.nixlore.dev>
+In-Reply-To: <129819.rc667344310@nixpkgs.nixlore.dev>
+References: <129819@nixpkgs.nixlore.dev> <129819.rc667344310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129847
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129819#discussion_r667352018
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77319590f6f529379a3a2242c9b9b1fd27a38f18.
+> diff --git a/pkgs/applications/audio/rhythmbox/default.nix b/pkgs/applications/audio/rhythmbox/default.nix
+> @@ -33,6 +34,8 @@ in stdenv.mkDerivation rec {
+>      wrapGAppsHook
+>    ];
+>  
+> +  propagatedBuildInputs = [ libdmapsharing ];
+
+Maybe I don't understand what propagating means. My intent is that environments which include rhythmbox should also include libdmapsharing.
