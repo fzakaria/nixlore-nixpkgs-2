@@ -1,32 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: Add pzstd to compiled binaries
-Date: Sat, 10 Jul 2021 14:59:08 +0000
-Message-ID: <128824.c877651252@nixpkgs.nixlore.dev>
-In-Reply-To: <128824@nixpkgs.nixlore.dev>
-References: <128824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome-flashback: backport gnome-flashback and panel fixes
+Date: Sat, 10 Jul 2021 16:29:29 +0000
+Message-ID: <128635.c877664879@nixpkgs.nixlore.dev>
+In-Reply-To: <128635@nixpkgs.nixlore.dev>
+References: <128635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128824#issuecomment-877651252
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128635#issuecomment-877664879
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer like this?
-
-```
-qemu-aarch64 ./result-bin/bin/zstdcat --version
-1.5.0
-```
-
-Or this? 
-```
-nix-build -A pkgsCross.aarch64-multiplatform.zstd --arg config '{ contentAddressedByDefault = true; }'
-...snip...
-/nix/store/linwzbq45sx47dggw6ydckaxyy0zswgs-zstd-aarch64-unknown-linux-gnu-1.5.0-bin
-```
-
-
-Note that the content addressed part is not required, 
-
-I'm just doing that because I have continuous builds on hydra doing that, hopefully reducing the amount of rebuilds significantly (otherwise I think running hydra on staging wouldn't work well).
+@gazally it works for me, can you see anything suspicious in `journalctl`?
