@@ -1,27 +1,15 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] realmd: init at 0.17.0
-Date: Fri, 09 Jul 2021 23:22:51 +0000
-Message-ID: <128464.rc667252099@nixpkgs.nixlore.dev>
-In-Reply-To: <128464.rc661041523@nixpkgs.nixlore.dev>
-References: <128464@nixpkgs.nixlore.dev> <128464.rc661041523@nixpkgs.nixlore.dev>
+Subject: Re: Freezer, music player, package
+Date: Sat, 10 Jul 2021 00:06:41 +0000
+Message-ID: <128258.c877517024@nixpkgs.nixlore.dev>
+In-Reply-To: <128258@nixpkgs.nixlore.dev>
+References: <128258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128464#discussion_r667252099
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128258#issuecomment-877517024
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/realmd/default.nix b/pkgs/os-specific/linux/realmd/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  preConfigure = ''
-> +    # service/Makefile.am expects to find the file "service/realmd-NixOS.conf", which:
-> +    # - isn't provided by upstream
-> +    # - doesn't make sense in this context and should rather be provided by a module configuring the realmd service
-> +    sed -i /DISTRO/d service/Makefile.am
-> +    # don't install "/var/cache" and "/var/lib" - this is provided by the service unit at runtime
-> +    sed -i '/INSTALL_PROGRAM.\+cachedir/d' service/Makefile.am
-> +    sed -i '/INSTALL_PROGRAM.\+localstatedir/d' service/Makefile.am
-
-Using a patch now, `substituteInPlace` looked messy in this case…
+Already have a default.nix for it, for the appimage and the .deb. I am willing to make a PR for it tomorrow.
