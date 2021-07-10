@@ -1,37 +1,71 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sx: init at 2.1.7
-Date: Sat, 10 Jul 2021 03:22:41 +0000
-Message-ID: <129816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sx: init at 2.1.7
+Date: Sat, 10 Jul 2021 03:22:42 +0000
+Message-ID: <129816.patch.6c3c1e46a2a9@nixpkgs.nixlore.dev>
+In-Reply-To: <129816@nixpkgs.nixlore.dev>
+References: <129816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129816/commits/6c3c1e46a2a90c891920c9487598770a24d71922
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-sx is a simple alternative to both xinit(1) and startx(1) for starting an Xorg server.
-
-https://github.com/earnestly/sx
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129816
-base-commit: 26f64b251cbac73569e2f5cf83b27f1b0f1fe011
+ pkgs/tools/X11/sx/default.nix   | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  4 ++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/X11/sx/default.nix
+
+diff --git a/pkgs/tools/X11/sx/default.nix b/pkgs/tools/X11/sx/default.nix
+new file mode 100644
+index 000000000000..c03d4443fcf0
+--- /dev/null
++++ b/pkgs/tools/X11/sx/default.nix
+@@ -0,0 +1,30 @@
++{ coreutils, fetchFromGitHub, lib, makeWrapper, stdenv, util-linux, xauth, xorgserver }:
++
++stdenv.mkDerivation rec {
++  pname = "sx";
++  version = "2.1.7";
++
++  src = fetchFromGitHub {
++    owner = "earnestly";
++    repo = pname;
++    rev = version;
++    sha256 = "0xv15m30nhcknasqiybj5wwf7l91q4a4jf6xind8x5x00c6br6nl";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  postInstall = ''
++    wrapProgram $out/bin/sx \
++      --prefix PATH : ${lib.makeBinPath [ coreutils util-linux xorgserver xauth ]}
++  '';
++
++  meta = with lib; {
++    description = "Simple alternative to both xinit and startx for starting a Xorg server";
++    homepage = "https://github.com/earnestly/sx";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 786dd4e0dc21..22e7ba0bfc65 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9114,6 +9114,10 @@ in
+ 
+   squeekboard = callPackage ../applications/accessibility/squeekboard { };
+ 
++  sx = callPackage ../tools/X11/sx {
++    inherit (xorg) xauth xorgserver;
++  };
++
+   t = callPackage ../tools/misc/t { };
+ 
+   tabnine = callPackage ../development/tools/tabnine { };
