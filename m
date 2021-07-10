@@ -1,56 +1,80 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] linuxManualConfig: patch all shebangs in scripts/
-Date: Sat, 10 Jul 2021 00:33:23 +0000
-Message-ID: <129806.patch.61ab7e84de28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] buildLinux: apply hostPlatform.linux-kernel.makeFlags to generate-config.pl
+Date: Sat, 10 Jul 2021 00:33:24 +0000
+Message-ID: <129806.patch.89deec562345@nixpkgs.nixlore.dev>
 In-Reply-To: <129806@nixpkgs.nixlore.dev>
 References: <129806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129806/commits/61ab7e84de28ec85dc026a88301f7aa63d2aa1d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129806/commits/89deec56234511babe7478a44f684afcec83b394
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are many scripts in `scripts/` which may be called by the build,
-depending on how the user chooses to configure the kernel. For example,
-`scripts/jobserver-exec` is called whenever the kernel is being built
-with LLVM tooling, and without this patch that build will fail due to
-the broken shebang.
+This enforces that the configuration generated will obey any/all flags
+set in the platform/stdenv configuration. This is crucial, for example,
+if you'd like to build a kernel using clang.
 
-This patch makes us fix _all_ scripts, as well as add a dependency on
-python3Minimal, since a lot of the aforementioned scripts are written in
-Python3 instead of shell.
+Without this patch, anything you set in
+`stdenv.hostPlatform.linux-kernel.makeFlags` is wholly ignored during
+config generation, causing (for example) any changes in the desired
+toolchain (e.g. `LLVM`, `LLVM_IAS`) to not be reflected in the generated
+config, and for the subsequent build to fail.
 ---
- pkgs/os-specific/linux/kernel/manual-config.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/generate-config.pl | 3 ++-
+ pkgs/os-specific/linux/kernel/generic.nix        | 8 ++++++--
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index fda2881a8d2a..d40a36936a26 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -1,5 +1,5 @@
- { lib, buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
--, libelf, cpio, elfutils, zstd, gawk
-+, libelf, cpio, elfutils, zstd, gawk, python3Minimal
- , writeTextFile
- }:
+diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
+index 82e1cb66e2be..df807188f14f 100644
+--- a/pkgs/os-specific/linux/kernel/generate-config.pl
++++ b/pkgs/os-specific/linux/kernel/generate-config.pl
+@@ -19,6 +19,7 @@ my $autoModules = $ENV{'AUTO_MODULES'};
+ my $preferBuiltin = $ENV{'PREFER_BUILTIN'};
+ my $ignoreConfigErrors = $ENV{'ignoreConfigErrors'};
+ my $buildRoot = $ENV{'BUILD_ROOT'};
++my $makeFlags = $ENV{'MAKE_FLAGS'};
+ $SIG{PIPE} = 'IGNORE';
  
-@@ -121,7 +121,7 @@ let
-         # See also https://kernelnewbies.org/BuildId
-         sed -i Makefile -e 's|--build-id=[^ ]*|--build-id=none|'
+ # Read the answers.
+@@ -40,7 +41,7 @@ close ANSWERS;
+ sub runConfig {
  
--        patchShebangs scripts/ld-version.sh
-+        patchShebangs scripts
-       '';
+     # Run `make config'.
+-    my $pid = open2(\*IN, \*OUT, "make -C $ENV{SRC} O=$buildRoot config SHELL=bash ARCH=$ENV{ARCH} CC=$ENV{CC} HOSTCC=$ENV{HOSTCC} HOSTCXX=$ENV{HOSTCXX}");
++    my $pid = open2(\*IN, \*OUT, "make -C $ENV{SRC} O=$buildRoot config SHELL=bash ARCH=$ENV{ARCH} CC=$ENV{CC} HOSTCC=$ENV{HOSTCC} HOSTCXX=$ENV{HOSTCXX} $makeFlags");
  
-       postPatch = ''
-@@ -307,7 +307,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPat
-   enableParallelBuilding = true;
+     # Parse the output, look for questions and then send an
+     # appropriate answer.
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index b35c84513e69..f208da7f30ec 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -116,6 +116,8 @@ let
+     # e.g. "bzImage"
+     kernelTarget = stdenv.hostPlatform.linux-kernel.target;
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
--  nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr gawk zstd ]
-+  nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr gawk zstd python3Minimal ]
-       ++ optional  (stdenv.hostPlatform.linux-kernel.target == "uImage") buildPackages.ubootTools
-       ++ optional  (lib.versionAtLeast version "4.14" && lib.versionOlder version "5.8") libelf
-       # Removed util-linuxMinimal since it should not be a dependency.
++    makeFlags = lib.optionals (stdenv.hostPlatform.linux-kernel ? makeFlags) stdenv.hostPlatform.linux-kernel.makeFlags;
++
+     prePatch = kernel.prePatch + ''
+       # Patch kconfig to print "###" after every question so that
+       # generate-config.pl from the generic builder can answer them.
+@@ -137,13 +139,15 @@ let
+       make -C . O="$buildRoot" $kernelBaseConfig \
+           ARCH=$kernelArch \
+           HOSTCC=$HOSTCC HOSTCXX=$HOSTCXX HOSTAR=$HOSTAR HOSTLD=$HOSTLD \
+-          CC=$CC OBJCOPY=$OBJCOPY OBJDUMP=$OBJDUMP READELF=$READELF
++          CC=$CC OBJCOPY=$OBJCOPY OBJDUMP=$OBJDUMP READELF=$READELF \
++          $makeFlags
+ 
+       # Create the config file.
+       echo "generating kernel configuration..."
+       ln -s "$kernelConfigPath" "$buildRoot/kernel-config"
+       DEBUG=1 ARCH=$kernelArch KERNEL_CONFIG="$buildRoot/kernel-config" AUTO_MODULES=$autoModules \
+-           PREFER_BUILTIN=$preferBuiltin BUILD_ROOT="$buildRoot" SRC=. perl -w $generateConfig
++        PREFER_BUILTIN=$preferBuiltin BUILD_ROOT="$buildRoot" SRC=. MAKE_FLAGS="$makeFlags" \
++        perl -w $generateConfig
+     '';
+ 
+     installPhase = "mv $buildRoot/.config $out";
