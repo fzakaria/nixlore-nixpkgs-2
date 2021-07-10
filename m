@@ -1,25 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: fix generate.sh failing on path with space
-Date: Sat, 10 Jul 2021 00:52:36 +0000
-Message-ID: <129765.rc667266946@nixpkgs.nixlore.dev>
-In-Reply-To: <129765.patch.1ec09ca60a4a@nixpkgs.nixlore.dev>
-References: <129765@nixpkgs.nixlore.dev> <129765.patch.1ec09ca60a4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.poetry: 1.1.6 -> 1.1.7
+Date: Sat, 10 Jul 2021 01:13:11 +0000
+Message-ID: <129807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129765#discussion_r667266946
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129807
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/generate.sh b/pkgs/development/node-packages/generate.sh
-> @@ -3,7 +3,7 @@ set -eu -o pipefail
->  
->  DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
->  node2nix=$(nix-build ../../.. -A nodePackages.node2nix)
-> -cd ${DIR}
-> +cd "${DIR}"
+###### Motivation for this change
 
-```suggestion
-cd "$DIR"
-```
+Upgrade package to latest.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129807
+base-commit: 70fda407f14bb8fdd75fcd1a2a75b85d7cc403b3
