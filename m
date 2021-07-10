@@ -1,71 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sx: init at 2.1.7
-Date: Sat, 10 Jul 2021 03:22:42 +0000
-Message-ID: <129816.patch.6c3c1e46a2a9@nixpkgs.nixlore.dev>
-In-Reply-To: <129816@nixpkgs.nixlore.dev>
-References: <129816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mx-puppet-discord: add module
+Date: Sat, 10 Jul 2021 03:22:44 +0000
+Message-ID: <129749.rc667282165@nixpkgs.nixlore.dev>
+In-Reply-To: <129749.patch.040129fa318a@nixpkgs.nixlore.dev>
+References: <129749@nixpkgs.nixlore.dev> <129749.patch.040129fa318a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129816/commits/6c3c1e46a2a90c891920c9487598770a24d71922
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129749#discussion_r667282165
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/sx/default.nix   | 30 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  4 ++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/X11/sx/default.nix
+> diff --git a/nixos/modules/services/misc/mx-puppet-discord.nix b/nixos/modules/services/misc/mx-puppet-discord.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +  settingsFile = settingsFormat.generate "mx-puppet-discord-config.json" cfg.settings;
+> +
+> +in {
+> +  options = {
+> +    services.mx-puppet-discord = {
+> +      enable = mkEnableOption ''
+> +        mx-puppet-discord is a discord puppeting bridge for matrix.
+> +        It handles bridging private and group DMs, as well as Guilds (servers).
 
-diff --git a/pkgs/tools/X11/sx/default.nix b/pkgs/tools/X11/sx/default.nix
-new file mode 100644
-index 000000000000..c03d4443fcf0
---- /dev/null
-+++ b/pkgs/tools/X11/sx/default.nix
-@@ -0,0 +1,30 @@
-+{ coreutils, fetchFromGitHub, lib, makeWrapper, stdenv, util-linux, xauth, xorgserver }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "sx";
-+  version = "2.1.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "earnestly";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0xv15m30nhcknasqiybj5wwf7l91q4a4jf6xind8x5x00c6br6nl";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/sx \
-+      --prefix PATH : ${lib.makeBinPath [ coreutils util-linux xorgserver xauth ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Simple alternative to both xinit and startx for starting a Xorg server";
-+    homepage = "https://github.com/earnestly/sx";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 786dd4e0dc21..22e7ba0bfc65 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9114,6 +9114,10 @@ in
- 
-   squeekboard = callPackage ../applications/accessibility/squeekboard { };
- 
-+  sx = callPackage ../tools/X11/sx {
-+    inherit (xorg) xauth xorgserver;
-+  };
-+
-   t = callPackage ../tools/misc/t { };
- 
-   tabnine = callPackage ../development/tools/tabnine { };
+Trailing period not required. Already provided by `mkEnableOption`.
