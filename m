@@ -1,35 +1,35 @@
-From: "dgliwka" <dgliwka@users.noreply.github.com>
+From: "Dawid Gliwka" <dawid.gliwka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.ratelim: init at 0.1.6
-Date: Sat, 10 Jul 2021 11:39:23 +0000
-Message-ID: <129843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dgliwka
+Date: Sat, 10 Jul 2021 11:39:24 +0000
+Message-ID: <129843.patch.66811ee57013@nixpkgs.nixlore.dev>
+In-Reply-To: <129843@nixpkgs.nixlore.dev>
+References: <129843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129843/commits/66811ee570135af3217c855a138c1a788cf6bd0c
 X-GitHub-Login: dgliwka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Simple Python library that limits the number of times a function can be called during a time interval
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129843
-base-commit: 77319590f6f529379a3a2242c9b9b1fd27a38f18
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 98ac2f8dfac0..ef102e3a7a3d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2571,6 +2571,12 @@
+     githubId = 4708206;
+     name = "Daniel Fox Franke";
+   };
++  dgliwka = {
++    email = "dawid.gliwka@gmail.com";
++    github = "dgliwka";
++    githubId = 33262214;
++    name = "Dawid Gliwka";
++  };
+   dgonyeo = {
+     email = "derek@gonyeo.com";
+     github = "dgonyeo";
