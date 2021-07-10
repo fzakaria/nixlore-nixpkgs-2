@@ -1,27 +1,25 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.json-data-encdoing: init at 0.8, ocamlPackages.data-encdoing: init at 0.2.0
-Date: Sat, 10 Jul 2021 14:44:08 +0000
-Message-ID: <129444.rc667347557@nixpkgs.nixlore.dev>
-In-Reply-To: <129444.rc666703477@nixpkgs.nixlore.dev>
-References: <129444@nixpkgs.nixlore.dev> <129444.rc666703477@nixpkgs.nixlore.dev>
+Subject: Re: 300x regression in binutils `strip` performance
+Date: Sat, 10 Jul 2021 14:58:12 +0000
+Message-ID: <129467.c877651117@nixpkgs.nixlore.dev>
+In-Reply-To: <129467@nixpkgs.nixlore.dev>
+References: <129467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129444#discussion_r667347557
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129467#issuecomment-877651117
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/json-data-encoding/bson.nix b/pkgs/development/ocaml-modules/json-data-encoding/bson.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "https://gitlab.com/nomadic-labs/json-data-encoding";
-> +    description = "Type-safe encoding to and decoding from JSON (bson support)";
-> +    license = lib.licenses.lgpl3;
-> +    maintainers = [ lib.maintainers.ulrikstrid ];
-> +  };
+Applying the master commit
 
-I won't have time before Monday, but it's up to you. If you want me to reuse it I'll do that
+https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=956ea65cd707707c0f725930214cbc781367a831
+
+directly won't compile, but the backport to the 2.36 series
+
+https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=84fd26d8209e99fc3a432dd0b09b6c053de1ce65
+
+will compile (provived in https://sourceware.org/bugzilla/show_bug.cgi?id=28058#c4).
+
+The difference is `FALSE` vs `false` in boolean syntax.
