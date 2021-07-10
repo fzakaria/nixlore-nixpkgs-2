@@ -1,38 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charge-lnd: 0.1.3 -> 0.2.1
-Date: Sat, 10 Jul 2021 11:12:19 +0000
-Message-ID: <129841.patch.1b89efa8104f@nixpkgs.nixlore.dev>
-In-Reply-To: <129841@nixpkgs.nixlore.dev>
-References: <129841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claws-mail: 3.17.8 -> 4.0.0
+Date: Sat, 10 Jul 2021 11:22:00 +0000
+Message-ID: <129833.c877621309@nixpkgs.nixlore.dev>
+In-Reply-To: <129833@nixpkgs.nixlore.dev>
+References: <129833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129841/commits/1b89efa8104f3445353066e9da4bc8c24715b30a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129833#issuecomment-877621309
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/charge-lnd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 129833` at 045128f5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/blockchains/charge-lnd/default.nix b/pkgs/applications/blockchains/charge-lnd/default.nix
-index a3341a25b144..cc0f801efd68 100644
---- a/pkgs/applications/blockchains/charge-lnd/default.nix
-+++ b/pkgs/applications/blockchains/charge-lnd/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "charge-lnd";
--  version = "0.1.3";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "accumulator";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0npn45qbbsbzj5qy9kwx662hml1y610ysmfl89sda02l6wf1sp3y";
-+    sha256 = "0l4h3fdvln03ycbg3xngh8vkhgrz4ad864yyn4gmdjp0ypi69qa1";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+  3 packages built successfully:
+
+- claws-mail-gtk2
+- claws-mail-gtk3
+- nixos-install-tools
+
+  2 suggestions:
+
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`configureFlags` cannot contain spaces, please use `configureFlagsArray` in Bash.
+
+Near pkgs/applications/networking/mailreaders/claws-mail/default.nix:150:3:
+```
+    |
+150 |   configureFlags =
+    |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/mailreaders/claws-mail/default.nix:127:15:
+```
+    |
+127 |   patches = [ ./mime.patch ];
+    |               ^
+```
+--------
+
+Result of `nixpkgs-review pr 129833` at c0c0d205 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- claws-mail
+- claws-mail-gtk2
+- nixos-install-tools
