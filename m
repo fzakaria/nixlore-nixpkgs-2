@@ -1,18 +1,40 @@
-From: "Armoken" <Armoken@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ability to change permissions of user home directory
-Date: Sat, 10 Jul 2021 20:53:58 +0000
-Message-ID: <129885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-make: 0.34.0 -> 0.35.0
+Date: Sat, 10 Jul 2021 20:56:30 +0000
+Message-ID: <129840.c877703229@nixpkgs.nixlore.dev>
+In-Reply-To: <129840@nixpkgs.nixlore.dev>
+References: <129840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129885
-X-GitHub-Login: Armoken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129840#issuecomment-877703229
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to setup minidlna server which run from minidlna user and can't read directories with media content from my user's home directory due to 700 permissions on it.
+Result of `nixpkgs-review pr 129840` at b06b59fd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think that option **users.user.homeDirectoryPermissions** wich require integer or string chmod value will be enough comfortable.
+  1 package built successfully:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/129885
+- cargo-make
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `fetchurl`.
+Near pkgs/development/tools/rust/cargo-make/default.nix:3:3:
+```
+  |
+3 | , fetchurl
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `runCommand`.
+Near pkgs/development/tools/rust/cargo-make/default.nix:4:3:
+```
+  |
+4 | , runCommand
+  |   ^
+```
