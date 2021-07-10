@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxlsxwriter: 1.0.8 -> 1.0.9
-Date: Sat, 10 Jul 2021 06:27:21 +0000
-Message-ID: <129817.patch.92ff12c6d68c@nixpkgs.nixlore.dev>
-In-Reply-To: <129817@nixpkgs.nixlore.dev>
-References: <129817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nettools: Add mii-tool
+Date: Sat, 10 Jul 2021 06:47:39 +0000
+Message-ID: <129818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129817/commits/92ff12c6d68cee8a70e9e786b16e3ab41811e1d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129818
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libxlsxwriter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add missing tool mii-tool.
 
-diff --git a/pkgs/development/libraries/libxlsxwriter/default.nix b/pkgs/development/libraries/libxlsxwriter/default.nix
-index ce9a72f00c1c..dfeaeed8ca80 100644
---- a/pkgs/development/libraries/libxlsxwriter/default.nix
-+++ b/pkgs/development/libraries/libxlsxwriter/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libxlsxwriter";
--  version = "1.0.8";
-+  version = "1.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "jmcnamara";
-     repo = "libxlsxwriter";
-     rev = "RELEASE_${version}";
--    sha256 = "1z9bkg0pfkzxbpj2rys4mx9wmcxyjjqsg0nbiaabsg455q00plki";
-+    sha256 = "sha256-6MMQr0ynMmfZj+RFoKtLB/f1nTBfn9tcYpzyUwnfB3M=";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+I started mii-tool on a x86_64 machine.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129818
+base-commit: 77e4ca2baf3fcc6e73382280c6bf010d5cd7a70a
