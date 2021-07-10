@@ -1,41 +1,31 @@
 From: "kvtb" <76634406+kvtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] test-driver.py: handle qemu process exit
-Date: Sat, 10 Jul 2021 09:11:36 +0000
-Message-ID: <129829.patch.8403e00de5c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fix linter warning
+Date: Sat, 10 Jul 2021 09:11:37 +0000
+Message-ID: <129829.patch.8f5314cccc3d@nixpkgs.nixlore.dev>
 In-Reply-To: <129829@nixpkgs.nixlore.dev>
 References: <129829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129829/commits/8403e00de5c78cdad685cb518da16da493d5cdaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129829/commits/8f5314cccc3d09ad949a434eca3102d9c4758a29
 X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/test-driver.py | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/lib/test-driver/test-driver.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index 7f4dd5963c92..021acc825a8e 100644
+index 021acc825a8e..67d02314a662 100644
 --- a/nixos/lib/test-driver/test-driver.py
 +++ b/nixos/lib/test-driver/test-driver.py
-@@ -449,6 +449,8 @@ class Machine:
- 
-         while True:
-             chunk = self.shell.recv(4096).decode(errors="ignore")
-+            if len(chunk) == 0:
-+                 raise Exception(f"command `{command}` failed (qemu died)")
-             match = status_code_pattern.match(chunk)
-             if match:
-                 output += match[1]
-@@ -608,7 +610,8 @@ class Machine:
-             self.start()
+@@ -611,7 +611,7 @@ class Machine:
  
              tic = time.time()
--            self.shell.recv(1024)
-+            if self.shell.recv(1024) == 0:
-+                 raise Exception("connect failed (qemu died)")
+             if self.shell.recv(1024) == 0:
+-                 raise Exception("connect failed (qemu died)")
++                raise Exception("connect failed (qemu died)")
              # TODO: Timeout
              toc = time.time()
  
