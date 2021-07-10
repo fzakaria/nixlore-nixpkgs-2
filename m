@@ -1,106 +1,28 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] psi-plus: add more build options
-Date: Sat, 10 Jul 2021 03:54:29 +0000
-Message-ID: <129710.rc667285132@nixpkgs.nixlore.dev>
-In-Reply-To: <129710.rc666857708@nixpkgs.nixlore.dev>
-References: <129710@nixpkgs.nixlore.dev> <129710.rc666857708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetty: 9.4.41.v20210516 -> 9.4.43.v20210629
+Date: Sat, 10 Jul 2021 03:55:58 +0000
+Message-ID: <129811.r703468370@nixpkgs.nixlore.dev>
+In-Reply-To: <129811@nixpkgs.nixlore.dev>
+References: <129811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129710#discussion_r667285132
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129811#pullrequestreview-703468370
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-> @@ -21,20 +43,30 @@ mkDerivation rec {
-> [...]
-> +    "-DBUILD_PSIMEDIA=${if enablePsiMedia then "ON" else "OFF"}"
-> +  ] ++ (
-> +    assert builtins.all builtins.isString extraCmakeFlags; extraCmakeFlags
-> +  );
-> +
-> +  nativeBuildInputs =
-> +    [ cmake qttools ]
-> +    ++ lib.optional enablePsiMedia pkg-config;
+Approved.
 
-@SuperSandro2000 sorry, I’m missing the point. Here is the diff that `nixpkgs-fmt` against that file gives me:
-``` diff
-diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-index a6a27c7fc0f..14f5a3a1c98 100644
---- a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-@@ -1,7 +1,21 @@
--{ lib, mkDerivation, fetchFromGitHub, cmake
--, qtbase, qtmultimedia, qtx11extras, qttools
--, libidn, qca-qt5, libXScrnSaver, hunspell
--, libsecret, libgcrypt, libotr, html-tidy, libgpgerror, libsignal-protocol-c
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, cmake
-+, qtbase
-+, qtmultimedia
-+, qtx11extras
-+, qttools
-+, libidn
-+, qca-qt5
-+, libXScrnSaver
-+, hunspell
-+, libsecret
-+, libgcrypt
-+, libotr
-+, html-tidy
-+, libgpgerror
-+, libsignal-protocol-c
- , usrsctp
- 
- , chatType ? "basic" # See the assertion below for available options
-@@ -10,19 +24,19 @@
- 
- , enablePlugins ? true
- 
--# Voice messages
-+  # Voice messages
- , voiceMessagesSupport ? true
- , gst_all_1
- 
- , enablePsiMedia ? false
- , pkg-config
- 
--, extraCmakeFlags ? [] # In addition to existing ones
-+, extraCmakeFlags ? [ ] # In addition to existing ones
- }:
- 
- assert builtins.elem (lib.toLower chatType) [
--  "basic"     # Basic implementation, no web stuff involved
--  "webkit"    # Legacy one, based on WebKit (see https://wiki.qt.io/Qt_WebKit)
-+  "basic" # Basic implementation, no web stuff involved
-+  "webkit" # Legacy one, based on WebKit (see https://wiki.qt.io/Qt_WebKit)
-   "webengine" # QtWebEngine (see https://wiki.qt.io/QtWebEngine)
- ];
- 
-@@ -56,9 +70,19 @@ mkDerivation rec {
- 
-   buildInputs =
-     [
--      qtbase qtmultimedia qtx11extras
--      libidn qca-qt5 libXScrnSaver hunspell
--      libsecret libgcrypt libotr html-tidy libgpgerror libsignal-protocol-c
-+      qtbase
-+      qtmultimedia
-+      qtx11extras
-+      libidn
-+      qca-qt5
-+      libXScrnSaver
-+      hunspell
-+      libsecret
-+      libgcrypt
-+      libotr
-+      html-tidy
-+      libgpgerror
-+      libsignal-protocol-c
-       usrsctp
-     ]
-     ++ lib.optionals voiceMessagesSupport [
+Confirmed that jetty works:
+
 ```
+nix-build -A jetty https://github.com/r-ryantm/nixpkgs/archive/9ee9cd1e370f4de3293b417acdfe756e723c6ec9.tar.gz
+nix run nixpkgs.openjdk -c java -jar ./result/start.jar
+ERROR : Nothing to start, exiting ...
+
+Usage: java -jar $JETTY_HOME/start.jar [options] [properties] [configs]
+       java -jar $JETTY_HOME/start.jar --help  # for more information
+```
+
+Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
