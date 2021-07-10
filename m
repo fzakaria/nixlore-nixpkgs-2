@@ -1,15 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gprolog: 1.4.5 -> 1.5.0
-Date: Sat, 10 Jul 2021 09:41:18 +0000
-Message-ID: <129800.merged.1625910078@nixpkgs.nixlore.dev>
-In-Reply-To: <129800@nixpkgs.nixlore.dev>
-References: <129800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: groundwork to enable LLVM/LTO builds
+Date: Sat, 10 Jul 2021 09:45:25 +0000
+Message-ID: <129806.c877607728@nixpkgs.nixlore.dev>
+In-Reply-To: <129806@nixpkgs.nixlore.dev>
+References: <129806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129800
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129806#issuecomment-877607728
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efa318ad550a4bf1274a7e269e17e9ca9476a113.
+@lovesegfault This may be somewhat unrelated to the PR, but you mentioned trying to compile the kernel with LLVM, so I wanted to share it.
+
+I also tried to get the kernel to compile with LLVM, because of LTO support.
+There's an overlay for this in my nixos-config, if you want to take a look: <https://github.com/samuelgrf/nixos-config/tree/linux-zen-clang-lto>, the related files are inside `overlays/linux_zen` & `overlays/linuxPackages_zen`.
+
+Just be aware that it is unfinished, even though the Zen kernel builds fine with LLVM LTO, it unfortunately doesn't boot.
+In the last commit I tried to apply the same overlay to Linux 5.13, but builds fail with linking errors.
+Also, some of the options set inside `structuredExtraConfig` are unrelated to building with LLVM, I just like to enable them in my kernel builds for better performance.
