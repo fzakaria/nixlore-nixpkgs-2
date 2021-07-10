@@ -1,22 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Rhythmbox daap support
-Date: Sat, 10 Jul 2021 14:11:28 +0000
-Message-ID: <129819.rc667344310@nixpkgs.nixlore.dev>
-In-Reply-To: <129819.patch.797338de5067@nixpkgs.nixlore.dev>
-References: <129819@nixpkgs.nixlore.dev> <129819.patch.797338de5067@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jul 2021 14:14:57 +0000
+Message-ID: <129819.c877644743@nixpkgs.nixlore.dev>
+In-Reply-To: <129819@nixpkgs.nixlore.dev>
+References: <129819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129819#discussion_r667344310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129819#issuecomment-877644743
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/rhythmbox/default.nix b/pkgs/applications/audio/rhythmbox/default.nix
-> @@ -33,6 +34,8 @@ in stdenv.mkDerivation rec {
->      wrapGAppsHook
->    ];
->  
-> +  propagatedBuildInputs = [ libdmapsharing ];
-
-Why are you propagating it?
+Patch is here: https://gitlab.gnome.org/GNOME/rhythmbox/-/merge_requests/12
