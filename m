@@ -1,16 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build omnisharp-roslyn from source
-Date: Sat, 10 Jul 2021 15:33:57 +0000
-Message-ID: <126487.c877656620@nixpkgs.nixlore.dev>
-In-Reply-To: <126487@nixpkgs.nixlore.dev>
-References: <126487@nixpkgs.nixlore.dev>
+Subject: Re: Kernel rfkill interface changes in 5.11 requiring userspace fixes
+Date: Sat, 10 Jul 2021 20:21:13 +0000
+Message-ID: <126486.c877698709@nixpkgs.nixlore.dev>
+In-Reply-To: <126486@nixpkgs.nixlore.dev>
+References: <126486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126487#issuecomment-877656620
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126486#issuecomment-877698709
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not a personal preference, but recommended by nixpkgs contributing docs. Thanks!
-@SuperSandro2000 could you merge this please?
+Above is no longer necessary with 5.60. I'll open a bump for that instead.
