@@ -1,15 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] linuxptp: 3.1 -> 3.1.1
-Date: Sat, 10 Jul 2021 12:18:49 +0000
-Message-ID: <129842.merged.1625919529@nixpkgs.nixlore.dev>
-In-Reply-To: <129842@nixpkgs.nixlore.dev>
-References: <129842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_68: fix cross eval
+Date: Sat, 10 Jul 2021 12:23:26 +0000
+Message-ID: <129737.r703496861@nixpkgs.nixlore.dev>
+In-Reply-To: <129737@nixpkgs.nixlore.dev>
+References: <129737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129842
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129737#pullrequestreview-703496861
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as cf59fbd539681f5ec2f4a82cf77aae7ab827a03f.
+Approved.
+
+LGTM
+
+Although in general, we should try to get rid of `spidermonkey_68`, because it's not supported upstream. You're probably pulling it in through `libproxy` right now, which will not depend on it anymore if #126558 is merged.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
