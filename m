@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termius: unbreak
-Date: Sat, 10 Jul 2021 19:29:42 +0000
-Message-ID: <129868.c877691923@nixpkgs.nixlore.dev>
-In-Reply-To: <129868@nixpkgs.nixlore.dev>
-References: <129868@nixpkgs.nixlore.dev>
+Subject: Re: Telegram client (tdesktop) shows most text in monospace
+Date: Sat, 10 Jul 2021 19:34:04 +0000
+Message-ID: <129733.c877692518@nixpkgs.nixlore.dev>
+In-Reply-To: <129733@nixpkgs.nixlore.dev>
+References: <129733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129868#issuecomment-877691923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129733#issuecomment-877692518
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changed the version to the correct one in the latest push
+https://nixpk.gs/pr-tracker.html?pr=129675
