@@ -1,45 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-make: 0.34.0 -> 0.35.0
-Date: Sat, 10 Jul 2021 11:06:54 +0000
-Message-ID: <129840.patch.b06b59fdb71d@nixpkgs.nixlore.dev>
-In-Reply-To: <129840@nixpkgs.nixlore.dev>
-References: <129840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node2nix: Remove `node_` prefix in buildNodePackage
+Date: Sat, 10 Jul 2021 11:07:13 +0000
+Message-ID: <129697.c877619224@nixpkgs.nixlore.dev>
+In-Reply-To: <129697@nixpkgs.nixlore.dev>
+References: <129697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129840/commits/b06b59fdb71dad25ff2db660288078cbc6b600fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129697#issuecomment-877619224
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-make/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
-index d5fd7ee4a839..01173474db6f 100644
---- a/pkgs/development/tools/rust/cargo-make/default.nix
-+++ b/pkgs/development/tools/rust/cargo-make/default.nix
-@@ -13,11 +13,11 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-make";
--  version = "0.34.0";
-+  version = "0.35.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-/9v9nedLoXwuFuqw3W4RjTwvNIlisbiPCcVF/0oH4fw=";
-+    sha256 = "sha256-pC3iX5jAPBArxs+YECDyUW5+MP+/f2HMLZNjo+BoKOE=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration libiconv ];
- 
--  cargoSha256 = "sha256-clav4lGDuWvwzq78Kw+vtz+boNcZnNH+NHH7ZaZYSC4=";
-+  cargoSha256 = "sha256-Zp2LoeCnpYupi/QY3Ft1VQ+O/y3I96UaouEFs9QpbLg=";
- 
-   # Some tests fail because they need network access.
-   # However, Travis ensures a proper build.
+I opened https://github.com/svanderburg/node2nix/pull/243 . Should I override the source or apply the change as patch? **Edit:** turns out `buildNodePackage` hard-codes weird things so the question already resolves on a technical standpoint. I overrode the source.
