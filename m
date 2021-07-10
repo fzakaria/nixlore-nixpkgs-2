@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node2nix: Remove `node_` prefix in buildNodePackage
-Date: Sat, 10 Jul 2021 00:43:33 +0000
-Message-ID: <129697.c877524551@nixpkgs.nixlore.dev>
-In-Reply-To: <129697@nixpkgs.nixlore.dev>
-References: <129697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-sachet: init at 0.3.1
+Date: Sat, 10 Jul 2021 00:44:23 +0000
+Message-ID: <129753.c877524745@nixpkgs.nixlore.dev>
+In-Reply-To: <129753@nixpkgs.nixlore.dev>
+References: <129753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129697#issuecomment-877524551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129753#issuecomment-877524745
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can do a PR and we fetch that instead.
+I think you also want to add service integration for this.
