@@ -1,17 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME needs to check revocation for unexpired certificates.
-Date: Sat, 10 Jul 2021 13:18:28 +0000
-Message-ID: <129838.c877636672@nixpkgs.nixlore.dev>
-In-Reply-To: <129838@nixpkgs.nixlore.dev>
-References: <129838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matcha-gtk-theme: 2021-06-24 -> 2021-07-08
+Date: Sat, 10 Jul 2021 13:19:43 +0000
+Message-ID: <129821.r703500085@nixpkgs.nixlore.dev>
+In-Reply-To: <129821@nixpkgs.nixlore.dev>
+References: <129821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129838#issuecomment-877636672
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129821#pullrequestreview-703500085
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we could call Lego, and ignore failures if the cert still has expiry time left. That isn't optimal but maybe is good enough? It may be worth reaching out to the Lego devs and seeing if there is some sort of different error code for transient conditions like this. 
+Approved.
 
-I'll also look more into the service ordering. It seems like there should be a way to strongly bind to the DNS service. But maybe this isn't possible through a target and it would still result in the acme service being killed which would need to be handled somewhat gracefully.
+Reviewed-by: romildo <romildo@users.noreply.github.com>
