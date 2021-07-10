@@ -1,35 +1,57 @@
-From: "canndrew" <canndrew@users.noreply.github.com>
+From: "Andrew Cann" <shum@canndrew.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eternity-engine: 3.43.02 -> 4.02.00
-Date: Sat, 10 Jul 2021 09:49:36 +0000
-Message-ID: <129832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eternity-engine: 3.42.02 -> 4.02.00
+Date: Sat, 10 Jul 2021 09:49:37 +0000
+Message-ID: <129832.patch.0c8ba484a8a0@nixpkgs.nixlore.dev>
+In-Reply-To: <129832@nixpkgs.nixlore.dev>
+References: <129832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129832/commits/0c8ba484a8a009e5f83880bd9bd5003cce836ebc
 X-GitHub-Login: canndrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update eternity engine to the most recent version. Some new WADs require the latest version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129832
-base-commit: f082ab00bd29de3bea7faa1a9654fc45151f86a2
+ pkgs/games/eternity-engine/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/games/eternity-engine/default.nix b/pkgs/games/eternity-engine/default.nix
+index 421115561055..cdff7fab1e12 100644
+--- a/pkgs/games/eternity-engine/default.nix
++++ b/pkgs/games/eternity-engine/default.nix
+@@ -1,27 +1,28 @@
+-{ lib, stdenv, cmake, libGL, SDL, SDL_mixer, SDL_net, fetchFromGitHub, makeWrapper }:
++{ lib, stdenv, cmake, libGL, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "eternity-engine";
+-  version = "3.42.02";
++  version = "4.02.00";
+   src = fetchFromGitHub {
+     owner = "team-eternity";
+     repo = "eternity";
+     rev = version;
+-    sha256 = "00kpq4k23hjmzjaymw3sdda7mqk8fjq6dzf7fmdal9fm7lfmj41k";
++    sha256 = "0dlz7axbiw003bgwk2hl43w8r2bwnxhi042i1xwdiwaja0cpnf5y";
++    fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [ cmake makeWrapper ];
+-  buildInputs = [ libGL SDL SDL_mixer SDL_net ];
++  buildInputs = [ libGL SDL2 SDL2_mixer SDL2_net ];
+ 
+   installPhase = ''
+-    install -Dm755 source/eternity $out/lib/eternity/eternity
++    install -Dm755 eternity/eternity $out/lib/eternity/eternity
+     cp -r $src/base $out/lib/eternity/base
+     mkdir $out/bin
+     makeWrapper $out/lib/eternity/eternity $out/bin/eternity
+   '';
+ 
+   meta = {
+-    homepage = "http://doomworld.com/eternity";
++    homepage = "https://doomworld.com/eternity";
+     description = "New school Doom port by James Haley";
+     license = lib.licenses.gpl3;
+     platforms = lib.platforms.linux;
