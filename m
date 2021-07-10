@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.poetry: 1.1.6 -> 1.1.7
-Date: Sat, 10 Jul 2021 21:11:30 +0000
-Message-ID: <129807.merged.1625951490@nixpkgs.nixlore.dev>
-In-Reply-To: <129807@nixpkgs.nixlore.dev>
-References: <129807@nixpkgs.nixlore.dev>
+Subject: pkg request: creep2 (fork of "a pretty sweet 4px wide pixel font")
+Date: Sat, 10 Jul 2021 21:13:11 +0000
+Message-ID: <129888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129807
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129888
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70122271d74c6041d7cb5bdfd9fa2f979570a882.
+**Project description**
+
+"A copy of the 'creep' font by romeovs but with a strict character bounding box"
+
+(creep, the original: https://github.com/romeovs/creep)
+
+context: https://news.ycombinator.com/item?id=27790888
+
+**Metadata**
+
+* homepage URL: https://github.com/raymond-w-ko/creep2
+* source URL: https://github.com/raymond-w-ko/creep2
+* license: MIT
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129888
