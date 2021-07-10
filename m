@@ -1,28 +1,57 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: 9.4.41.v20210516 -> 9.4.43.v20210629
-Date: Sat, 10 Jul 2021 03:55:58 +0000
-Message-ID: <129811.r703468370@nixpkgs.nixlore.dev>
-In-Reply-To: <129811@nixpkgs.nixlore.dev>
-References: <129811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bctoolbox: 4.5.20 -> 5.0.0
+Date: Sat, 10 Jul 2021 03:57:40 +0000
+Message-ID: <129751.c877558360@nixpkgs.nixlore.dev>
+In-Reply-To: <129751@nixpkgs.nixlore.dev>
+References: <129751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129811#pullrequestreview-703468370
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129751#issuecomment-877558360
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 129751` at 398f2e5f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Confirmed that jetty works:
+  7 packages skipped due to time constraints:
 
-```
-nix-build -A jetty https://github.com/r-ryantm/nixpkgs/archive/9ee9cd1e370f4de3293b417acdfe756e723c6ec9.tar.gz
-nix run nixpkgs.openjdk -c java -jar ./result/start.jar
-ERROR : Nothing to start, exiting ...
+- belle-sip
+- liblinphone
+- lime
+- linphone
+- mediastreamer
+- mediastreamer-openh264
+- msilbc
 
-Usage: java -jar $JETTY_HOME/start.jar [options] [properties] [configs]
-       java -jar $JETTY_HOME/start.jar --help  # for more information
-```
+  6 packages built successfully:
 
-Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
+- bctoolbox
+- belcard
+- belr
+- bzrtp
+- ortp
+- trx
+
+--------
+
+Result of `nixpkgs-review pr 129751` at 398f2e5f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages skipped due to time constraints:
+
+- belle-sip
+- liblinphone
+- lime
+- linphone
+- mediastreamer
+- mediastreamer-openh264
+- msilbc
+
+  6 packages built successfully:
+
+- bctoolbox
+- belcard
+- belr
+- bzrtp
+- ortp
+- trx
