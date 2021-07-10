@@ -1,31 +1,40 @@
-From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] configuration-ghc-9.0.x.nix: s/hlint_3_3_0/hlint_3_3_1/
-Date: Sat, 10 Jul 2021 08:33:18 +0000
-Message-ID: <129825.patch.0e47e9e3f5cd@nixpkgs.nixlore.dev>
-In-Reply-To: <129825@nixpkgs.nixlore.dev>
-References: <129825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/tests/chromium: Print the content of chrome://{sandbox,gpu}
+Date: Sat, 10 Jul 2021 08:36:32 +0000
+Message-ID: <129826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129825/commits/0e47e9e3f5cd0dba952d481691b7e9eba401d1ab
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129826
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+```console
+$ nix-build nixos/tests/chromium.nix -A stable -A ungoogled -A chrome-stable -A chrome-beta -A chrome-dev
+/nix/store/binyv1h0ys3nwwdc1w6cv6w8ihxzqqwq-vm-test-run-chromium-stable
+/nix/store/6yvn486fcjpj05qfsil0ra2wljl1bax6-vm-test-run-chromium-ungoogled
+/nix/store/8bmf7adkcinqh7f8v4f6wrbdb4xy5ypy-vm-test-run-chromium-chrome-stable
+/nix/store/cmqcxsrghfmn356b8s8vmzcr8gkd8ra1-vm-test-run-chromium-chrome-beta
+/nix/store/s1f89lx5v0j6qqysaqxl9q9z7k634cyg-vm-test-run-chromium-chrome-dev
+```
+###### Things done
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 7731c73f0f64..20c64dbbccf9 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -106,7 +106,7 @@ self: super: {
-   retry = dontCheck super.retry;
- 
-   # hlint 3.3 needs a ghc-lib-parser newer than the one from stackage
--  hlint = super.hlint_3_3_0.overrideScope (self: super: {
-+  hlint = super.hlint_3_3_1.overrideScope (self: super: {
-     ghc-lib-parser = overrideCabal self.ghc-lib-parser_9_0_1_20210324 {
-       doHaddock = false;
-     };
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129826
+base-commit: faec8bbbf78f3a1e3439c321c2270b2f9209bff1
