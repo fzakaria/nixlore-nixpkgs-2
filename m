@@ -1,34 +1,38 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urlscan: 0.9.5 -> 0.9.6
-Date: Sat, 10 Jul 2021 20:45:11 +0000
-Message-ID: <129883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urlscan: 0.9.5 -> 0.9.6
+Date: Sat, 10 Jul 2021 20:45:12 +0000
+Message-ID: <129883.patch.a5d2a209452e@nixpkgs.nixlore.dev>
+In-Reply-To: <129883@nixpkgs.nixlore.dev>
+References: <129883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129883/commits/a5d2a209452edbeb426428af50c983dd8259da91
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129883
-base-commit: 231a31be87f8718885331fdf13a9ef235c402bb2
+ pkgs/applications/misc/urlscan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/urlscan/default.nix b/pkgs/applications/misc/urlscan/default.nix
+index a56a09a8e348..576d66659a3a 100644
+--- a/pkgs/applications/misc/urlscan/default.nix
++++ b/pkgs/applications/misc/urlscan/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "urlscan";
+-  version = "0.9.5";
++  version = "0.9.6";
+ 
+   src = fetchFromGitHub {
+     owner = "firecat53";
+     repo = pname;
+     rev = version;
+-    sha256 = "16g7dzvjcfhaz52wbmcapamy55l7vfhgizqy3m8dv9gkmy8vap89";
++    sha256 = "D+WJ1HG1gXIFtIpaqazFqC9Y4GBCUsz88U8q8W9tHFA=";
+   };
+ 
+   propagatedBuildInputs = [ python3Packages.urwid ];
