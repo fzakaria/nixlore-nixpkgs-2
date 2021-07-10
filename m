@@ -1,27 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "sbellem" <sbellem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Fix GHC not building with musl
-Date: Sat, 10 Jul 2021 00:50:18 +0000
-Message-ID: <129289.rc667266635@nixpkgs.nixlore.dev>
-In-Reply-To: <129289.rc667162009@nixpkgs.nixlore.dev>
-References: <129289@nixpkgs.nixlore.dev> <129289.rc667162009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/security/sgx: init
+Date: Sat, 10 Jul 2021 02:23:10 +0000
+Message-ID: <129432.c877540901@nixpkgs.nixlore.dev>
+In-Reply-To: <129432@nixpkgs.nixlore.dev>
+References: <129432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r667266635
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432#issuecomment-877540901
+X-GitHub-Login: sbellem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-> @@ -14,68 +15,191 @@
-> [...]
-> +              lib.optionalString (fileToCheckFor != null) ''
-> +                echo "Checking bindist for ${fileToCheckFor} to ensure that is still used"
-> +                if ! readelf -d ${buildExeGlob} | grep "${fileToCheckFor}"; then
-> +                  echo >&2 "File ${fileToCheckFor} could not be found in ${binDistUsed.exePathForLibraryCheck} for arch ${stdenv.hostPlatform.system}, please check that ghcBinDists correctly reflect the bindist dependencies!"; exit 1;
-> +                fi
-> +
-> +                echo "Checking that the nix package ${nixPackage} contains ${fileToCheckFor}"
-> +                if ! test -e "${lib.makeLibraryPath [nixPackage]}/${fileToCheckFor}"; then
+Hi @CitadelCore! Thanks for your work! I attempted a pull request (https://github.com/NixOS/nixpkgs/pull/126990) a few weeks ago for the SGX SDK alone. Our works partially overlap, and it probably will not make sense to keep my PR up. 
 
-Good point, done.
+The main motivation for my approach was reproducibility. Consequently, the IPP Crypto library is built from source, addressing concerns expressed in https://github.com/intel/linux-sgx/issues/363. Also, since recent versions of `binutils` contain the mitigations that Intel includes in their prebuilt binaries, (see https://github.com/intel/linux-sgx/issues/719#issuecomment-863870168), I simply used the recent `binutils` from nixpkgs.
+
+From the point of view of reproducible builds, if the IPP Crypto is not built from source, a verifier will need to use Intel's toolchain to verify the reproducibility of the IPP Crypto, which is very cumbersome. Same reasoning goes for `binutils`.
