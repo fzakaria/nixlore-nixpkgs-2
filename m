@@ -1,28 +1,24 @@
-From: "dgliwka" <dgliwka@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.ratelim: init at 0.1.6
-Date: Sat, 10 Jul 2021 15:27:34 +0000
-Message-ID: <129843.rc667352381@nixpkgs.nixlore.dev>
-In-Reply-To: <129843.rc667336430@nixpkgs.nixlore.dev>
-References: <129843@nixpkgs.nixlore.dev> <129843.rc667336430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rhythmbox daap support
+Date: Sat, 10 Jul 2021 15:33:05 +0000
+Message-ID: <129819.rc667353012@nixpkgs.nixlore.dev>
+In-Reply-To: <129819.rc667344310@nixpkgs.nixlore.dev>
+References: <129819@nixpkgs.nixlore.dev> <129819.rc667344310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129843#discussion_r667352381
-X-GitHub-Login: dgliwka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129819#discussion_r667353012
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ratelim/default.nix b/pkgs/development/python-modules/ratelim/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, decorator
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "ratelim";
-> +  version = "0.1.1";
+> diff --git a/pkgs/applications/audio/rhythmbox/default.nix b/pkgs/applications/audio/rhythmbox/default.nix
+> @@ -33,6 +34,8 @@ in stdenv.mkDerivation rec {
+>      wrapGAppsHook
+>    ];
+>  
+> +  propagatedBuildInputs = [ libdmapsharing ];
 
-It is a dependency for [Geocoder](https://geocoder.readthedocs.io) – library I would like to use.
-I modified package code to get version 0.1.6 from PyPI.
+`propagatedBuildInputs` do not do that. They only make it so that if you add `rhythmbox` to `buildInputs` of some other package, it would be as if you added `libdmapsharing` to its `buildInputs` as well.
+
+Here you simply want a C program to be linked against a C library (I assume) so `buildInputs` should be sufficient. The compiler/linker will ensure that the library path is stored in the `DT_RUNPATH` entry of the resulting ELF file – no need to deal with any environments.
