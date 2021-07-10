@@ -1,83 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.service-identity: 18.1.0 -> 21.1.0
-Date: Sat, 10 Jul 2021 21:01:21 +0000
-Message-ID: <129886.patch.da48970e5c6f@nixpkgs.nixlore.dev>
-In-Reply-To: <129886@nixpkgs.nixlore.dev>
-References: <129886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pastel: 0.8.0 -> 0.8.1
+Date: Sat, 10 Jul 2021 21:09:19 +0000
+Message-ID: <129887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129886/commits/da48970e5c6f396c50936df0cade510513bf2b44
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129887
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../service_identity/default.nix              | 36 ++++++++++++-------
- 1 file changed, 23 insertions(+), 13 deletions(-)
+###### Motivation for this change
+Closes #129760
 
-diff --git a/pkgs/development/python-modules/service_identity/default.nix b/pkgs/development/python-modules/service_identity/default.nix
-index 5465fe7c9942..d7c37e7c433b 100644
---- a/pkgs/development/python-modules/service_identity/default.nix
-+++ b/pkgs/development/python-modules/service_identity/default.nix
-@@ -1,37 +1,47 @@
- { lib
-+, attrs
- , buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
- , cryptography
-+, fetchFromGitHub
-+, idna
- , ipaddress
- , pyasn1
- , pyasn1-modules
--, idna
--, attrs
--, pytest
-+, pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
--  pname = "service_identity";
--  version = "18.1.0";
-+  pname = "service-identity";
-+  version = "21.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "pyca";
-     repo = pname;
-     rev = version;
--    sha256 = "1aw475ksmd4vpl8cwfdcsw2v063nbhnnxpy633sb75iqp9aazhlx";
-+    sha256 = "sha256-pWc2rU3ULqEukMhd1ySY58lTm3s8f/ayQ7CY4nG24AQ=";
-   };
- 
-   propagatedBuildInputs = [
--    pyasn1 pyasn1-modules idna attrs cryptography
--  ] ++ lib.optionals (pythonOlder "3.3") [ ipaddress ];
-+    attrs
-+    cryptography
-+    idna
-+    pyasn1
-+    pyasn1-modules
-+  ] ++ lib.optionals (pythonOlder "3.3") [
-+    ipaddress
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--  checkInputs = [ pytest ];
--  checkPhase = "py.test";
-+  pythonImportsCheck = [ "service_identity" ];
- 
-   meta = with lib; {
-     description = "Service identity verification for pyOpenSSL";
--    license = licenses.mit;
-     homepage = "https://service-identity.readthedocs.io";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+~~Upstream forgot to create a release for v0.8.1
+i made a issue about it https://github.com/sharkdp/pastel/issues/144~~
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129887
+base-commit: 1fdd3cc60d4d9cf1037589ef5d5a2cceef9d4460
