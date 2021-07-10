@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgal_5: 5.2.2 -> 5.3
-Date: Sat, 10 Jul 2021 09:52:19 +0000
-Message-ID: <129756.merged.1625910739@nixpkgs.nixlore.dev>
-In-Reply-To: <129756@nixpkgs.nixlore.dev>
-References: <129756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: fix generate.sh failing on path with space
+Date: Sat, 10 Jul 2021 10:03:21 +0000
+Message-ID: <129765.rc667319757@nixpkgs.nixlore.dev>
+In-Reply-To: <129765.rc667266946@nixpkgs.nixlore.dev>
+References: <129765@nixpkgs.nixlore.dev> <129765.rc667266946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129756
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129765#discussion_r667319757
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9e81f7ad8795503a55e8f90836d31c04f282af8.
+> diff --git a/pkgs/development/node-packages/generate.sh b/pkgs/development/node-packages/generate.sh
+> @@ -3,7 +3,7 @@ set -eu -o pipefail
+>  
+>  DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
+>  node2nix=$(nix-build ../../.. -A nodePackages.node2nix)
+> -cd ${DIR}
+> +cd "${DIR}"
+
+Would you like me to squash the commits?
