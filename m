@@ -1,46 +1,34 @@
 From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add unclechu
-Date: Sat, 10 Jul 2021 02:28:15 +0000
-Message-ID: <129813.patch.00be69adb15c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] psi-plus: add unclechu to the maintainers list
+Date: Sat, 10 Jul 2021 02:28:16 +0000
+Message-ID: <129813.patch.8af422400e81@nixpkgs.nixlore.dev>
 In-Reply-To: <129813@nixpkgs.nixlore.dev>
 References: <129813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129813/commits/00be69adb15ca5332ffe41d636c5f76822130eb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129813/commits/8af422400e81695a13a08232081beb6008908a5c
 X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Viacheslav Lotsmanov
+See https://github.com/NixOS/nixpkgs/pull/129710#issuecomment-877328671
 
-(cherry picked from commit 4492c776eb4245cbe10e025197304a01239881e5)
-
-Conflicts:
-maintainers/maintainer-list.nix (“ulrikstrid” user wasn’t there but in
-master branch “unclechu” goes right after it)
+(cherry picked from commit d1f2cd1b02fa43e44f1676321a1692f7a43444d3)
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../networking/instant-messengers/psi-plus/default.nix          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index eb42ca53cd2c..5389c52864eb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10381,6 +10381,16 @@
-     githubId = 347983;
-     name = "Udo Spallek";
+diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+index c180cdb4e01f..04db0cf79471 100644
+--- a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
++++ b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+@@ -45,7 +45,7 @@ mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://psi-plus.com";
+     description = "XMPP (Jabber) client";
+-    maintainers = with maintainers; [ orivej misuzu ];
++    maintainers = with maintainers; [ orivej misuzu unclechu ];
+     license = licenses.gpl2Only;
+     platforms = platforms.linux;
    };
-+  unclechu = {
-+    name = "Viacheslav Lotsmanov";
-+    email = "lotsmanov89@gmail.com";
-+    github = "unclechu";
-+    githubId = 799353;
-+    keys = [{
-+      longkeyid = "rsa4096/0xD276FF7467007335";
-+      fingerprint = "EE59 5E29 BB5B F2B3 5ED2  3F1C D276 FF74 6700 7335";
-+    }];
-+  };
-   unode = {
-     email = "alves.rjc@gmail.com";
-     github = "unode";
