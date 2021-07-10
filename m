@@ -1,24 +1,34 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "maaslalani" <maaslalani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Oracle Cloud Image - tracking issue
-Date: Sat, 10 Jul 2021 21:32:13 +0000
-Message-ID: <129891.c877707357@nixpkgs.nixlore.dev>
-In-Reply-To: <129891@nixpkgs.nixlore.dev>
-References: <129891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slides: 0.4.0 -> 0.4.1
+Date: Sat, 10 Jul 2021 21:49:53 +0000
+Message-ID: <129892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129891#issuecomment-877707357
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129892
+X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far it sounds like folks are kexec-ing into a naive KVM NixOS image with success. This makes me think that a relatively simple GHA workflow could be authored that:
+###### Motivation for this change
+Bump `slides` package to latest (`v0.4.1`)
 
-- builds image
-- uploads to Oracle Cloud blob storage
-- create Oracle Cloud image from the blob storage URI
-- (??) make these images public so that our users can pull them
+###### Things done
 
-I know in Azure this is not feasible because the owning organization has to pay for out-going bandwidth. I don't know if this is the case for Oracle or not.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Finally, a detail I left out -- it might be "important" for us to do this because free-tier users can not use custom images. Having official NixOS images available means that users could try Oracle Cloud + NixOS + aarch64 without having to pay for anything.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129892
+base-commit: 70122271d74c6041d7cb5bdfd9fa2f979570a882
