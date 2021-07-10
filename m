@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-language-server: 2020-10-08 -> 2021-05-20
-Date: Sat, 10 Jul 2021 15:10:01 +0000
-Message-ID: <129827.merged.1625929801@nixpkgs.nixlore.dev>
-In-Reply-To: <129827@nixpkgs.nixlore.dev>
-References: <129827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/darwin: update bootstrap tools for x86_64-darwin
+Date: Sat, 10 Jul 2021 15:10:38 +0000
+Message-ID: <129854.c877653061@nixpkgs.nixlore.dev>
+In-Reply-To: <129854@nixpkgs.nixlore.dev>
+References: <129854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129827
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129854#issuecomment-877653061
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d33d71ab5d6cf4f85e1fb0eadc3e2d5daa52424.
+So:
+- [x] basic re-test that python3 builds
+- [x] upload the tarballs
+- [x] fixup the URL and merge
