@@ -1,57 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bctoolbox: 4.5.20 -> 5.0.0
-Date: Sat, 10 Jul 2021 03:57:40 +0000
-Message-ID: <129751.c877558360@nixpkgs.nixlore.dev>
-In-Reply-To: <129751@nixpkgs.nixlore.dev>
-References: <129751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbsd: Use rsync to speed up source merging
+Date: Sat, 10 Jul 2021 04:01:01 +0000
+Message-ID: <129809.c877558830@nixpkgs.nixlore.dev>
+In-Reply-To: <129809@nixpkgs.nixlore.dev>
+References: <129809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129751#issuecomment-877558360
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129809#issuecomment-877558830
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129751` at 398f2e5f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+~~Hmm it fails building GHC looking for `<machine/arch.h>`, which makes it sound like the headers got messed up.~~
 
-  7 packages skipped due to time constraints:
-
-- belle-sip
-- liblinphone
-- lime
-- linphone
-- mediastreamer
-- mediastreamer-openh264
-- msilbc
-
-  6 packages built successfully:
-
-- bctoolbox
-- belcard
-- belr
-- bzrtp
-- ortp
-- trx
-
---------
-
-Result of `nixpkgs-review pr 129751` at 398f2e5f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages skipped due to time constraints:
-
-- belle-sip
-- liblinphone
-- lime
-- linphone
-- mediastreamer
-- mediastreamer-openh264
-- msilbc
-
-  6 packages built successfully:
-
-- bctoolbox
-- belcard
-- belr
-- bzrtp
-- ortp
-- trx
+Fixed now.
