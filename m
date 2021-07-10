@@ -1,36 +1,70 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "Maas Lalani" <maaslalani0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fennel: init at 0.9.2
-Date: Sat, 10 Jul 2021 19:39:55 +0000
-Message-ID: <129874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fennel: init at 0.9.2
+Date: Sat, 10 Jul 2021 19:39:56 +0000
+Message-ID: <129874.patch.93d219c8b640@nixpkgs.nixlore.dev>
+In-Reply-To: <129874@nixpkgs.nixlore.dev>
+References: <129874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129874/commits/93d219c8b640f987f5c4d4218ab75811e7bb5497
 X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds https://fennel-lang.org/ to `nixpkgs` to compile fennel to lua.
-
-Closes https://github.com/NixOS/nixpkgs/pull/106987
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129874
-base-commit: 15ddd8316a81c32b55b318ea69c97505d27e793b
+ pkgs/development/compilers/fennel/default.nix | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/compilers/fennel/default.nix
+
+diff --git a/pkgs/development/compilers/fennel/default.nix b/pkgs/development/compilers/fennel/default.nix
+new file mode 100644
+index 000000000000..6165a522c3aa
+--- /dev/null
++++ b/pkgs/development/compilers/fennel/default.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchFromSourcehut, installShellFiles, lua }:
++
++stdenv.mkDerivation rec {
++  pname = "fennel";
++  version = "0.9.2";
++
++  src = fetchFromSourcehut {
++    owner = "~technomancy";
++    repo = pname;
++    rev = version;
++    sha256 = "1kpm3lzxzwkhxm4ghpbx8iw0ni7gb73y68lsc3ll2rcx0fwv9303";
++  };
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildInputs = [ lua ];
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  postInstall = ''
++    installManPage fennel.1
++  '';
++
++  meta = with lib; {
++    description = "A Lua Lisp language";
++    homepage = "https://fennel-lang.org/";
++    license = licenses.mit;
++    platforms = lua.meta.platforms;
++    maintainers = [ maintainers.maaslalani ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac525f720f28..5875dd50556a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10760,6 +10760,8 @@ in
+ 
+   fasmg = callPackage ../development/compilers/fasmg { };
+ 
++  fennel = callPackage ../development/compilers/fennel { };
++
+   flasm = callPackage ../development/compilers/flasm { };
+ 
+   flyctl = callPackage ../development/web/flyctl { };
