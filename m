@@ -1,25 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trezor-suite: 21.6.1 -> 21.6.2
-Date: Sat, 10 Jul 2021 01:15:25 +0000
-Message-ID: <129808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamPackages.steam-fhsenv: fix Proton
+Date: Sat, 10 Jul 2021 01:15:26 +0000
+Message-ID: <129805.c877530443@nixpkgs.nixlore.dev>
+In-Reply-To: <129805@nixpkgs.nixlore.dev>
+References: <129805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129808
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129805#issuecomment-877530443
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/trezor/trezor-suite/releases/tag/v21.6.2
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/129808
-base-commit: 70fda407f14bb8fdd75fcd1a2a75b85d7cc403b3
+This does not fix Dota 2 (native, not Proton) for me when applied on 21.05 (as asked in https://github.com/NixOS/nixpkgs/issues/128021#issuecomment-877522618).
