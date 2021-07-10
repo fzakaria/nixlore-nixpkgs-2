@@ -1,22 +1,33 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: groundwork to enable LLVM/LTO builds
-Date: Sat, 10 Jul 2021 09:45:25 +0000
-Message-ID: <129806.c877607728@nixpkgs.nixlore.dev>
-In-Reply-To: <129806@nixpkgs.nixlore.dev>
-References: <129806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glances: 3.2.0 -> 3.2.1
+Date: Sat, 10 Jul 2021 09:47:05 +0000
+Message-ID: <129831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129806#issuecomment-877607728
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129831
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lovesegfault This may be somewhat unrelated to the PR, but you mentioned trying to compile the kernel with LLVM, so I wanted to share it.
+###### Motivation for this change
 
-I also tried to get the kernel to compile with LLVM, because of LTO support.
-There's an overlay for this in my nixos-config, if you want to take a look: <https://github.com/samuelgrf/nixos-config/tree/linux-zen-clang-lto>, the related files are inside `overlays/linux_zen` & `overlays/linuxPackages_zen`.
+###### Things done
 
-Just be aware that it is unfinished, even though the Zen kernel builds fine with LLVM LTO, it unfortunately doesn't boot.
-In the last commit I tried to apply the same overlay to Linux 5.13, but builds fail with linking errors.
-Also, some of the options set inside `structuredExtraConfig` are unrelated to building with LLVM, I just like to enable them in my kernel builds for better performance.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129831
+base-commit: efa318ad550a4bf1274a7e269e17e9ca9476a113
