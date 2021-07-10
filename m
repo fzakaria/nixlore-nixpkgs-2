@@ -1,34 +1,36 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aws-sam-translator: 1.36.0 -> 1.37.0 | aws-sam-cli: 1.23.0 -> 1.26.0
-Date: Sat, 10 Jul 2021 07:12:08 +0000
-Message-ID: <129820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aws-sam-translator: 1.36.0 -> 1.37.0
+Date: Sat, 10 Jul 2021 07:12:09 +0000
+Message-ID: <129820.patch.907eab093dc9@nixpkgs.nixlore.dev>
+In-Reply-To: <129820@nixpkgs.nixlore.dev>
+References: <129820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129820/commits/907eab093dc99d837da836390610bf137075acbd
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #129565
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129820
-base-commit: fc50ff8d5ff5a9e111a9264ac9b590eb8ee7311f
+ .../development/python-modules/aws-sam-translator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aws-sam-translator/default.nix b/pkgs/development/python-modules/aws-sam-translator/default.nix
+index 166ba0b72498..bad8ee9bd2de 100644
+--- a/pkgs/development/python-modules/aws-sam-translator/default.nix
++++ b/pkgs/development/python-modules/aws-sam-translator/default.nix
+@@ -10,11 +10,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "aws-sam-translator";
+-  version = "1.36.0";
++  version = "1.37.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "fa1b990d9329d19052e7b91cf0b19371ed9d31a529054b616005884cd662b584";
++    sha256 = "0p2qd8gwxsfq17nmrlkpf31aqbfzjrwjk3n4p8vhci8mm11dk138";
+   };
+ 
+   # Tests are not included in the PyPI package
