@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pillow: 8.2.0 -> 8.3.1
-Date: Sat, 10 Jul 2021 02:35:55 +0000
-Message-ID: <128936.c877542607@nixpkgs.nixlore.dev>
-In-Reply-To: <128936@nixpkgs.nixlore.dev>
-References: <128936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/filesystems: switch to exfatprogs if applicable kernel
+Date: Sat, 10 Jul 2021 05:15:44 +0000
+Message-ID: <128624.c877569226@nixpkgs.nixlore.dev>
+In-Reply-To: <128624@nixpkgs.nixlore.dev>
+References: <128624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128936#issuecomment-877542607
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128624#issuecomment-877569226
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #129814 for `staging-21.05`.
+Ping on this?
