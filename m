@@ -1,36 +1,26 @@
-From: "Sage Raflik" <neonfuz@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papermc: 1.16.5r771 -> 1.17.1r97
-Date: Sat, 10 Jul 2021 18:39:56 +0000
-Message-ID: <129870.patch.b18a3d0583f1@nixpkgs.nixlore.dev>
-In-Reply-To: <129870@nixpkgs.nixlore.dev>
-References: <129870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: groundwork to enable LLVM/LTO builds
+Date: Sat, 10 Jul 2021 18:40:41 +0000
+Message-ID: <129806.c877684500@nixpkgs.nixlore.dev>
+In-Reply-To: <129806@nixpkgs.nixlore.dev>
+References: <129806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129870/commits/b18a3d0583f1c262845dd30761922fa5761693ca
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129806#issuecomment-877684500
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/papermc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> @lovesegfault This may be somewhat unrelated to the PR, but you mentioned trying to compile the kernel with LLVM, so I wanted to share it.
+> 
+> I also tried to get the kernel to compile with LLVM, because of LTO support.
+> There's an overlay for this in my nixos-config, if you want to take a look: https://github.com/samuelgrf/nixos-config/tree/linux-zen-clang-lto, the related files are inside `overlays/linux_zen` & `overlays/linuxPackages_zen`.
+> 
+> Just be aware that it is unfinished, even though the Zen kernel builds fine with LLVM LTO, it unfortunately doesn't boot.
+> In the last commit I tried to apply the same overlay to Linux 5.13, but builds fail with linking errors.
+> Also, some of the options set inside `structuredExtraConfig` are unrelated to building with LLVM, I just like to enable them in my kernel builds for better performance.
 
-diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
-index 72612394fe2a..6740b51cfd92 100644
---- a/pkgs/games/papermc/default.nix
-+++ b/pkgs/games/papermc/default.nix
-@@ -1,10 +1,10 @@
- { lib, stdenv, fetchurl, bash, jre }:
- let
--  mcVersion = "1.16.5";
--  buildNum = "771";
-+  mcVersion = "1.17.1";
-+  buildNum = "97";
-   jar = fetchurl {
-     url = "https://papermc.io/api/v1/paper/${mcVersion}/${buildNum}/download";
--    sha256 = "1lmlfhigbzbkgzfq6knglka0ccf4i32ch25gkny0c5fllmsnm08l";
-+    sha256 = "sha256:0d7q6v5w872phcgkha7j5sxniqq9wqbh1jxdvyvy6d2jl74g1gzw";
-   };
- in stdenv.mkDerivation {
-   pname = "papermc";
+Ah, that is extremely helpful! I have been hacking on this myself :)
+
+Are you on the NixOS Matrix? I'd love to chat more, maybe we can get this working & upstreamed.
