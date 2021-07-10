@@ -1,27 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mx-puppet-discord: add module
-Date: Sat, 10 Jul 2021 03:21:59 +0000
-Message-ID: <129749.rc667282060@nixpkgs.nixlore.dev>
-In-Reply-To: <129749.patch.040129fa318a@nixpkgs.nixlore.dev>
-References: <129749@nixpkgs.nixlore.dev> <129749.patch.040129fa318a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sx: init at 2.1.7
+Date: Sat, 10 Jul 2021 03:22:41 +0000
+Message-ID: <129816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129749#discussion_r667282060
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129816
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mx-puppet-discord.nix b/nixos/modules/services/misc/mx-puppet-discord.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +        UMask = 0027;
-> +
-> +        ExecStart = ''
-> +          ${pkgs.mx-puppet-discord}/bin/mx-puppet-discord -c ${settingsFile}
-> +        '';
-> +      };
-> +
-> +      restartTriggers = [ settingsFile ];
+###### Motivation for this change
 
-This doesn't do what you think it does. It actually does nothing. It simply ensures the path in the nix store to this file exists in the `systemd` service as a string. Every time you change the config you get a new path in the nix store so switching configurations forces the service to restart - only because it is a new service file. Since you already included the path in your service this is redundant and can be removed.
+sx is a simple alternative to both xinit(1) and startx(1) for starting an Xorg server.
+
+https://github.com/earnestly/sx
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129816
+base-commit: 26f64b251cbac73569e2f5cf83b27f1b0f1fe011
