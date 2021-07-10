@@ -1,19 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Armoken" <Armoken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpscan: 6.1.3.2 -> 6.1.4
-Date: Sat, 10 Jul 2021 20:53:24 +0000
-Message-ID: <129882.c877702812@nixpkgs.nixlore.dev>
-In-Reply-To: <129882@nixpkgs.nixlore.dev>
-References: <129882@nixpkgs.nixlore.dev>
+Subject: Ability to change permissions of user home directory
+Date: Sat, 10 Jul 2021 20:53:58 +0000
+Message-ID: <129885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129882#issuecomment-877702812
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129885
+X-GitHub-Login: Armoken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I am trying to setup minidlna server which run from minidlna user and can't read directories with media content from my user's home directory due to 700 permissions on it.
 
-  1 package built:
+I think that option **users.user.homeDirectoryPermissions** wich require integer or string chmod value will be enough comfortable.
 
-- wpscan
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129885
