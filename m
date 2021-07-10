@@ -1,15 +1,29 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.05] pythonPackages.pillow: 8.2.0 -> 8.3.1
-Date: Sat, 10 Jul 2021 13:42:54 +0000
-Message-ID: <129814.merged.1625924574@nixpkgs.nixlore.dev>
-In-Reply-To: <129814@nixpkgs.nixlore.dev>
-References: <129814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] psi-plus: add more build options
+Date: Sat, 10 Jul 2021 13:53:01 +0000
+Message-ID: <129710.rc667341998@nixpkgs.nixlore.dev>
+In-Reply-To: <129710.rc666857708@nixpkgs.nixlore.dev>
+References: <129710@nixpkgs.nixlore.dev> <129710.rc666857708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129814
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129710#discussion_r667341998
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as ee7d4438697fb83becca2ad1c1e7372dfe369827.
+> diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+> @@ -21,20 +43,30 @@ mkDerivation rec {
+> [...]
+> +    "-DBUILD_PSIMEDIA=${if enablePsiMedia then "ON" else "OFF"}"
+> +  ] ++ (
+> +    assert builtins.all builtins.isString extraCmakeFlags; extraCmakeFlags
+> +  );
+> +
+> +  nativeBuildInputs =
+> +    [ cmake qttools ]
+> +    ++ lib.optional enablePsiMedia pkg-config;
+
+@SuperSandro2000 
+1. I changed that style to one that you proposed and I also replaced all `lib.optional` to `lib.optionals` even if it’s only one element inside, thus there are no more weird indentation cases, and also less potential merge conflicts in the future
+2. I also applied `nixpkgs-fmt` on that file
