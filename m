@@ -1,26 +1,63 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: groundwork to enable LLVM/LTO builds
-Date: Sat, 10 Jul 2021 18:40:41 +0000
-Message-ID: <129806.c877684500@nixpkgs.nixlore.dev>
-In-Reply-To: <129806@nixpkgs.nixlore.dev>
-References: <129806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.nemo: 5.0.0 -> 5.0.3
+Date: Sat, 10 Jul 2021 18:40:57 +0000
+Message-ID: <129866.c877684531@nixpkgs.nixlore.dev>
+In-Reply-To: <129866@nixpkgs.nixlore.dev>
+References: <129866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129806#issuecomment-877684500
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129866#issuecomment-877684531
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lovesegfault This may be somewhat unrelated to the PR, but you mentioned trying to compile the kernel with LLVM, so I wanted to share it.
-> 
-> I also tried to get the kernel to compile with LLVM, because of LTO support.
-> There's an overlay for this in my nixos-config, if you want to take a look: https://github.com/samuelgrf/nixos-config/tree/linux-zen-clang-lto, the related files are inside `overlays/linux_zen` & `overlays/linuxPackages_zen`.
-> 
-> Just be aware that it is unfinished, even though the Zen kernel builds fine with LLVM LTO, it unfortunately doesn't boot.
-> In the last commit I tried to apply the same overlay to Linux 5.13, but builds fail with linking errors.
-> Also, some of the options set inside `structuredExtraConfig` are unrelated to building with LLVM, I just like to enable them in my kernel builds for better performance.
+Result of `nixpkgs-review pr 129866` at 43ab29e0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ah, that is extremely helpful! I have been hacking on this myself :)
+  4 packages built successfully:
 
-Are you on the NixOS Matrix? I'd love to chat more, maybe we can get this working & upstreamed.
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.nemo
+
+  3 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/desktops/cinnamon/nemo/default.nix:2:3:
+```
+  |
+2 | , fetchpatch
+  |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/desktops/cinnamon/nemo/default.nix:70:5:
+```
+   |
+70 |     license = [ licenses.gpl2 licenses.lgpl2 ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl2` is a deprecated license, please check if project uses `lgpl2Plus` or `lgpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/desktops/cinnamon/nemo/default.nix:70:5:
+```
+   |
+70 |     license = [ licenses.gpl2 licenses.lgpl2 ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 129866` at 43ab29e0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-screensaver
+- cinnamon.nemo
