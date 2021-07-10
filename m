@@ -1,39 +1,59 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "Guillaume Maudoux" <layus.on@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbird: improve integration by depending on xdg-utils
-Date: Sat, 10 Jul 2021 14:08:22 +0000
-Message-ID: <129850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird: improve integration by depending on xdg-utils
+Date: Sat, 10 Jul 2021 14:08:23 +0000
+Message-ID: <129850.patch.6f85ca4366ba@nixpkgs.nixlore.dev>
+In-Reply-To: <129850@nixpkgs.nixlore.dev>
+References: <129850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129850/commits/6f85ca4366ba70ece65858bcce450b3d3145ebe0
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In the absence of xdg-utils (on linux, when firefox defaults to that) thunderbird incorrectly reports that it is not the default mail reader. It could be wiser to skip that "integration" when the command is not found, but it is not how thunderbird proceeds. See https://searchfox.org/comm-central/rev/c530d3a7895a1b0b4034946d6e27f275637bf379/mail/components/shell/nsGNOMEShellService.cpp#225-247
-
-Furthermore, the use of SNAP_NAME introduced in https://github.com/NixOS/nixpkgs/pull/61980 force thunderbird to run in snap mode, making xdg-utils a hard requirement, because in that mode it does not use the gnome service for that (see searchfox link above).
-
-This commit (re?)introduces xdg-utils as a dependency for thunderbird and thunderbird-bin.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129850
-base-commit: 8d8d78f1f684b6f7176073c23d34b4fc472d5d54
+ .../networking/mailreaders/thunderbird-bin/default.nix          | 2 ++
+ .../applications/networking/mailreaders/thunderbird/default.nix | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+index f3634b744aa4..ae4999b4f5f2 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+@@ -41,6 +41,7 @@
+ , pango
+ , runtimeShell
+ , writeScript
++, xdg-utils
+ , xidel
+ }:
+ 
+@@ -164,6 +165,7 @@ stdenv.mkDerivation {
+         --set MOZ_LEGACY_PROFILES 1 \
+         --set MOZ_ALLOW_DOWNGRADE 1 \
+         --prefix PATH : "${lib.getBin gnupg}/bin" \
++        --prefix PATH : "${lib.getBin xdg-utils}/bin" \
+         --prefix LD_LIBRARY_PATH : "${lib.getLib gpgme}/lib"
+     '';
+ 
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index 00c6b5cbf27a..743f04fffe83 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -50,6 +50,7 @@
+ , unzip
+ , which
+ , writeScript
++, xdg-utils
+ , xidel
+ , xorg
+ , yasm
+@@ -311,6 +312,7 @@ stdenv.mkDerivation rec {
+       --set MOZ_LEGACY_PROFILES 1
+       --set MOZ_ALLOW_DOWNGRADE 1
+       --prefix PATH : "${lib.getBin gnupg}/bin"
++      --prefix PATH : "${lib.getBin xdg-utils}/bin"
+       --prefix LD_LIBRARY_PATH : "${lib.getLib gpgme}/lib"
+     )
+   '';
