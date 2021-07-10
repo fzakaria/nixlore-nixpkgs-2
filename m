@@ -1,57 +1,15 @@
-From: "Andrew Cann" <shum@canndrew.org>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eternity-engine: 3.42.02 -> 4.02.00
-Date: Sat, 10 Jul 2021 09:49:37 +0000
-Message-ID: <129832.patch.0c8ba484a8a0@nixpkgs.nixlore.dev>
-In-Reply-To: <129832@nixpkgs.nixlore.dev>
-References: <129832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgal_5: 5.2.2 -> 5.3
+Date: Sat, 10 Jul 2021 09:52:19 +0000
+Message-ID: <129756.merged.1625910739@nixpkgs.nixlore.dev>
+In-Reply-To: <129756@nixpkgs.nixlore.dev>
+References: <129756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129832/commits/0c8ba484a8a009e5f83880bd9bd5003cce836ebc
-X-GitHub-Login: canndrew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129756
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/eternity-engine/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/games/eternity-engine/default.nix b/pkgs/games/eternity-engine/default.nix
-index 421115561055..cdff7fab1e12 100644
---- a/pkgs/games/eternity-engine/default.nix
-+++ b/pkgs/games/eternity-engine/default.nix
-@@ -1,27 +1,28 @@
--{ lib, stdenv, cmake, libGL, SDL, SDL_mixer, SDL_net, fetchFromGitHub, makeWrapper }:
-+{ lib, stdenv, cmake, libGL, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   pname = "eternity-engine";
--  version = "3.42.02";
-+  version = "4.02.00";
-   src = fetchFromGitHub {
-     owner = "team-eternity";
-     repo = "eternity";
-     rev = version;
--    sha256 = "00kpq4k23hjmzjaymw3sdda7mqk8fjq6dzf7fmdal9fm7lfmj41k";
-+    sha256 = "0dlz7axbiw003bgwk2hl43w8r2bwnxhi042i1xwdiwaja0cpnf5y";
-+    fetchSubmodules = true;
-   };
- 
-   nativeBuildInputs = [ cmake makeWrapper ];
--  buildInputs = [ libGL SDL SDL_mixer SDL_net ];
-+  buildInputs = [ libGL SDL2 SDL2_mixer SDL2_net ];
- 
-   installPhase = ''
--    install -Dm755 source/eternity $out/lib/eternity/eternity
-+    install -Dm755 eternity/eternity $out/lib/eternity/eternity
-     cp -r $src/base $out/lib/eternity/base
-     mkdir $out/bin
-     makeWrapper $out/lib/eternity/eternity $out/bin/eternity
-   '';
- 
-   meta = {
--    homepage = "http://doomworld.com/eternity";
-+    homepage = "https://doomworld.com/eternity";
-     description = "New school Doom port by James Haley";
-     license = lib.licenses.gpl3;
-     platforms = lib.platforms.linux;
+Merged into master as f9e81f7ad8795503a55e8f90836d31c04f282af8.
