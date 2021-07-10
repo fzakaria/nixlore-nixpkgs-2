@@ -1,15 +1,24 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.terser: init at 5.7.1
-Date: Sat, 10 Jul 2021 11:53:20 +0000
-Message-ID: <129668.c877625644@nixpkgs.nixlore.dev>
-In-Reply-To: <129668@nixpkgs.nixlore.dev>
-References: <129668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiosmb: 0.2.48 -> 0.2.49
+Date: Sat, 10 Jul 2021 11:57:53 +0000
+Message-ID: <129844.c877626260@nixpkgs.nixlore.dev>
+In-Reply-To: <129844@nixpkgs.nixlore.dev>
+References: <129844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129668#issuecomment-877625644
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129844#issuecomment-877626260
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to backport this to stable? What's the stance on backporting `nodePackages` changes?
+Result of `nixpkgs-review pr 129844` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python38Packages.aiosmb
+- python38Packages.lsassy
+- python38Packages.pypykatz
+- python39Packages.aiosmb
+- python39Packages.lsassy
+- python39Packages.pypykatz
