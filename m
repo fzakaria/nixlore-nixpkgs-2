@@ -1,30 +1,45 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nettools: Add mii-tool
-Date: Sat, 10 Jul 2021 06:47:40 +0000
-Message-ID: <129818.patch.370a25c0eeec@nixpkgs.nixlore.dev>
-In-Reply-To: <129818@nixpkgs.nixlore.dev>
-References: <129818@nixpkgs.nixlore.dev>
+Subject: Re: Fail2Ban does not spawn server when using nftables
+Date: Sat, 10 Jul 2021 07:02:57 +0000
+Message-ID: <129736.c877583604@nixpkgs.nixlore.dev>
+In-Reply-To: <129736@nixpkgs.nixlore.dev>
+References: <129736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129818/commits/370a25c0eeec6451db0a1fa424308e661b340fea
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129736#issuecomment-877583604
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/net-tools/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+This bad configuration:
+```
+    fail2ban.package = pkgs.nftables
+```
+ Correct example variant:
+```
+  services.fail2ban = {
+    enable = true;
+    package = pkgs.fail2ban;
+    packageFirewall = pkgs.nftables;
+    banaction = "nftables-multiport";
+    banaction-allports = "nftables-allport";
+    bantime-increment.enable = true;
+    ignoreIP = [ "192.168.0.0/16" ];
+    daemonConfig = ''
+      [Definition]
+      loglevel     = INFO
+      logtarget    = SYSLOG
+      socket       = /run/fail2ban/fail2ban.sock
+      pidfile      = /run/fail2ban/fail2ban.pid
+      dbfile       = /var/lib/fail2ban/fail2ban.sqlite3
+    '';
+    jails = {
+      sshd = ''
+        maxretry = 3
+        mode     = aggressive
+      '';
+    };
+  };
 
-diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
-index c9410c27df96..9630b5c0c7a1 100644
---- a/pkgs/os-specific/linux/net-tools/default.nix
-+++ b/pkgs/os-specific/linux/net-tools/default.nix
-@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
-     "HAVE_SERIAL_TOOLS=1"
-     "HAVE_HOSTNAME_TOOLS=1"
-     "HAVE_HOSTNAME_SYMLINKS=1"
-+    "HAVE_MII=1"
-   ];
- 
-   meta = {
+```
