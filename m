@@ -1,40 +1,73 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests/chromium: Print the content of chrome://{sandbox,gpu}
-Date: Sat, 10 Jul 2021 08:36:32 +0000
-Message-ID: <129826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/chromium: Refactor launching the browser process
+Date: Sat, 10 Jul 2021 08:36:33 +0000
+Message-ID: <129826.patch.8c52061b1fce@nixpkgs.nixlore.dev>
+In-Reply-To: <129826@nixpkgs.nixlore.dev>
+References: <129826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129826/commits/8c52061b1fce2036b70836e5dcdfcf4b702dd405
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-```console
-$ nix-build nixos/tests/chromium.nix -A stable -A ungoogled -A chrome-stable -A chrome-beta -A chrome-dev
-/nix/store/binyv1h0ys3nwwdc1w6cv6w8ihxzqqwq-vm-test-run-chromium-stable
-/nix/store/6yvn486fcjpj05qfsil0ra2wljl1bax6-vm-test-run-chromium-ungoogled
-/nix/store/8bmf7adkcinqh7f8v4f6wrbdb4xy5ypy-vm-test-run-chromium-chrome-stable
-/nix/store/cmqcxsrghfmn356b8s8vmzcr8gkd8ra1-vm-test-run-chromium-chrome-beta
-/nix/store/s1f89lx5v0j6qqysaqxl9q9z7k634cyg-vm-test-run-chromium-chrome-dev
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It should now be more flexible and less error-prone.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129826
-base-commit: faec8bbbf78f3a1e3439c321c2270b2f9209bff1
+ nixos/tests/chromium.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
+index c17d1953894c..06d92cd0c037 100644
+--- a/nixos/tests/chromium.nix
++++ b/nixos/tests/chromium.nix
+@@ -63,8 +63,8 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
+         return "su - ${user} -c " + shlex.quote(cmd)
+ 
+ 
+-    def get_browser_call():
+-        """Returns the name of the browser binary as well as CLI options."""
++    def launch_browser():
++        """Launches the web browser with the correct options."""
+         # Determine the name of the binary:
+         pname = "${getName chromiumPkg.name}"
+         if pname.find("chromium") != -1:
+@@ -76,12 +76,19 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
+         else:  # For google-chrome-beta and as fallback:
+             binary = pname
+         # Add optional CLI options:
+-        options = ""
++        options = []
+         major_version = "${versions.major (getVersion chromiumPkg.name)}"
+         if major_version > "91":
+             # To avoid a GPU crash:
+-            options += "--use-gl=angle --use-angle=swiftshader"
+-        return f"{binary} {options}"
++            options += ["--use-gl=angle", "--use-angle=swiftshader"]
++        options.append("file://${startupHTML}")
++        # Launch the process:
++        machine.succeed(ru(f'ulimit -c unlimited; {binary} {shlex.join(options)} & disown'))
++        if binary.startswith("google-chrome"):
++            # Need to click away the first window:
++            machine.wait_for_text("Make Google Chrome the default browser")
++            machine.screenshot("google_chrome_default_browser_prompt")
++            machine.send_key("ret")
+ 
+ 
+     def create_new_win():
+@@ -142,14 +149,7 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
+ 
+     machine.wait_for_x()
+ 
+-    url = "file://${startupHTML}"
+-    machine.succeed(ru(f'ulimit -c unlimited; {get_browser_call()} "{url}" & disown'))
+-
+-    if get_browser_call().startswith("google-chrome"):
+-        # Need to click away the first window:
+-        machine.wait_for_text("Make Google Chrome the default browser")
+-        machine.screenshot("google_chrome_default_browser_prompt")
+-        machine.send_key("ret")
++    launch_browser()
+ 
+     machine.wait_for_text("startup done")
+     machine.wait_until_succeeds(
