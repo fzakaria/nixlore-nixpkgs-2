@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.json-data-encdoing: init at 0.8, ocamlPackages.data-encdoing: init at 0.2.0
-Date: Sat, 10 Jul 2021 11:57:51 +0000
-Message-ID: <129444.rc667330714@nixpkgs.nixlore.dev>
-In-Reply-To: <129444.rc666703477@nixpkgs.nixlore.dev>
-References: <129444@nixpkgs.nixlore.dev> <129444.rc666703477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: 1.12.1 -> 1.12.2
+Date: Sat, 10 Jul 2021 12:17:23 +0000
+Message-ID: <129094.c877628902@nixpkgs.nixlore.dev>
+In-Reply-To: <129094@nixpkgs.nixlore.dev>
+References: <129094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129444#discussion_r667330714
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129094#issuecomment-877628902
+X-GitHub-Login: DianaOlympos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/json-data-encoding/bson.nix b/pkgs/development/ocaml-modules/json-data-encoding/bson.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "https://gitlab.com/nomadic-labs/json-data-encoding";
-> +    description = "Type-safe encoding to and decoding from JSON (bson support)";
-> +    license = lib.licenses.lgpl3;
-> +    maintainers = [ lib.maintainers.ulrikstrid ];
-> +  };
-
-Do you intend to remove the duplicated parts or shall I merge as is?
+@yu-re-ka do you know what in the behaviour change broke pleroma ? because this is behaviour that should be transparent to the user as far as i can tell
