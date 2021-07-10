@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.identify: 2.2.10 -> 2.2.11
-Date: Sat, 10 Jul 2021 16:18:31 +0000
-Message-ID: <129858.c877663397@nixpkgs.nixlore.dev>
-In-Reply-To: <129858@nixpkgs.nixlore.dev>
-References: <129858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: 0.6.4 -> 0.6.5
+Date: Sat, 10 Jul 2021 16:20:42 +0000
+Message-ID: <129761.c877663690@nixpkgs.nixlore.dev>
+In-Reply-To: <129761@nixpkgs.nixlore.dev>
+References: <129761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129858#issuecomment-877663397
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129761#issuecomment-877663690
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- pre-commit (python38Packages.pre-commit)
-- python38Packages.identify
-- python39Packages.identify
-- python39Packages.pre-commit
-- wlc
+Thanks @Kranzes! `lsof` is [no longer required](https://github.com/flightlessmango/MangoHud/pull/556/commits/f1eae9325357af29af71f088ca95ded93c92adf7), but that can just be cleaned up in the next update.
