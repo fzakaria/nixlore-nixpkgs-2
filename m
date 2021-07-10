@@ -1,22 +1,28 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "dgliwka" <dgliwka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rhythmbox daap support
-Date: Sat, 10 Jul 2021 15:23:11 +0000
-Message-ID: <129819.rc667352018@nixpkgs.nixlore.dev>
-In-Reply-To: <129819.rc667344310@nixpkgs.nixlore.dev>
-References: <129819@nixpkgs.nixlore.dev> <129819.rc667344310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.ratelim: init at 0.1.6
+Date: Sat, 10 Jul 2021 15:27:34 +0000
+Message-ID: <129843.rc667352381@nixpkgs.nixlore.dev>
+In-Reply-To: <129843.rc667336430@nixpkgs.nixlore.dev>
+References: <129843@nixpkgs.nixlore.dev> <129843.rc667336430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129819#discussion_r667352018
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129843#discussion_r667352381
+X-GitHub-Login: dgliwka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/rhythmbox/default.nix b/pkgs/applications/audio/rhythmbox/default.nix
-> @@ -33,6 +34,8 @@ in stdenv.mkDerivation rec {
->      wrapGAppsHook
->    ];
->  
-> +  propagatedBuildInputs = [ libdmapsharing ];
+> diff --git a/pkgs/development/python-modules/ratelim/default.nix b/pkgs/development/python-modules/ratelim/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, buildPythonPackage
+> +, fetchFromGitHub
+> +, decorator
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "ratelim";
+> +  version = "0.1.1";
 
-Maybe I don't understand what propagating means. My intent is that environments which include rhythmbox should also include libdmapsharing.
+It is a dependency for [Geocoder](https://geocoder.readthedocs.io) – library I would like to use.
+I modified package code to get version 0.1.6 from PyPI.
