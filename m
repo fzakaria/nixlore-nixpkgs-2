@@ -1,25 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 300x regression in binutils `strip` performance
-Date: Sat, 10 Jul 2021 14:58:12 +0000
-Message-ID: <129467.c877651117@nixpkgs.nixlore.dev>
-In-Reply-To: <129467@nixpkgs.nixlore.dev>
-References: <129467@nixpkgs.nixlore.dev>
+Subject: Re: My NixOS system reports incorrect hashes
+Date: Sat, 10 Jul 2021 15:24:57 +0000
+Message-ID: <129471.c877655229@nixpkgs.nixlore.dev>
+In-Reply-To: <129471@nixpkgs.nixlore.dev>
+References: <129471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129467#issuecomment-877651117
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129471#issuecomment-877655229
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying the master commit
+This is intentional behaviour (although I don't know where it's documented). Nix notices that your new `src` definition has the same hash as the old one, and since they have the same hash, they're assumed to be the same file. Therefore Nix skips "redownloading" the sources (since it thinks they're the same).
 
-https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=956ea65cd707707c0f725930214cbc781367a831
-
-directly won't compile, but the backport to the 2.36 series
-
-https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=84fd26d8209e99fc3a432dd0b09b6c053de1ce65
-
-will compile (provived in https://sourceware.org/bugzilla/show_bug.cgi?id=28058#c4).
-
-The difference is `FALSE` vs `false` in boolean syntax.
+In practice, this just means that, to get a new hash, you have to change something about the hash to "invalidate" it. The easiest way to do this is to just change a random character in the hash to `1` (or some other valid character).
