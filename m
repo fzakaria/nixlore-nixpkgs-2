@@ -1,37 +1,46 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_psi-plus:_backport_=E2=80=9Cadd_unclechu_to_maintai?= =?utf-8?q?ners=E2=80=9D_to_release-21.05?=
-Date: Sat, 10 Jul 2021 02:28:14 +0000
-Message-ID: <129813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add unclechu
+Date: Sat, 10 Jul 2021 02:28:15 +0000
+Message-ID: <129813.patch.00be69adb15c@nixpkgs.nixlore.dev>
+In-Reply-To: <129813@nixpkgs.nixlore.dev>
+References: <129813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129813/commits/00be69adb15ca5332ffe41d636c5f76822130eb2
 X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Viacheslav Lotsmanov
 
-Backport of #129795 to release-21.05.
+(cherry picked from commit 4492c776eb4245cbe10e025197304a01239881e5)
 
-Actually, I’m not sure if it makes sense or not to backport this kind of changes. As far as I can see the bot may request a review for a change made in a package where I am in the list of maintainers. So if someone makes a change in `release-21.05` branch whilst I’m a maintainer only in `master` branch I won’t be notified. Is this a correct assumption?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Conflicts:
+maintainers/maintainer-list.nix (“ulrikstrid” user wasn’t there but in
+master branch “unclechu” goes right after it)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129813
-base-commit: 9376bf7b34218e2a7f92af91089b0cb413a605e2
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index eb42ca53cd2c..5389c52864eb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10381,6 +10381,16 @@
+     githubId = 347983;
+     name = "Udo Spallek";
+   };
++  unclechu = {
++    name = "Viacheslav Lotsmanov";
++    email = "lotsmanov89@gmail.com";
++    github = "unclechu";
++    githubId = 799353;
++    keys = [{
++      longkeyid = "rsa4096/0xD276FF7467007335";
++      fingerprint = "EE59 5E29 BB5B F2B3 5ED2  3F1C D276 FF74 6700 7335";
++    }];
++  };
+   unode = {
+     email = "alves.rjc@gmail.com";
+     github = "unode";
