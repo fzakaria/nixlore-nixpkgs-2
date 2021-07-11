@@ -1,33 +1,40 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snakemake: 6.5.0 -> 6.5.3
-Date: Sun, 11 Jul 2021 14:41:02 +0000
-Message-ID: <129943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snakemake: 6.5.0 -> 6.5.3
+Date: Sun, 11 Jul 2021 14:41:03 +0000
+Message-ID: <129943.patch.45bed6d99f7b@nixpkgs.nixlore.dev>
+In-Reply-To: <129943@nixpkgs.nixlore.dev>
+References: <129943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129943/commits/45bed6d99f7b8ef9130e0bf60d1768be37e685f2
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129943
-base-commit: 15ddd8316a81c32b55b318ea69c97505d27e793b
+ pkgs/applications/science/misc/snakemake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
+index 8919f85e44d9..5ecde8396069 100644
+--- a/pkgs/applications/science/misc/snakemake/default.nix
++++ b/pkgs/applications/science/misc/snakemake/default.nix
+@@ -2,7 +2,7 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "snakemake";
+-  version = "6.5.0";
++  version = "6.5.3";
+ 
+   propagatedBuildInputs = with python3Packages; [
+     appdirs
+@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "b166ec74537e02553fcaf0ddcffc32dfdb9dcaa1260af297a56eded6a179b2ee";
++    sha256 = "a06839346425c74542e6e2e6047db3133cd747ef89e1ebd87dad1fbba041f62d";
+   };
+ 
+   doCheck = false; # Tests depend on Google Cloud credentials at ${HOME}/gcloud-service-key.json
