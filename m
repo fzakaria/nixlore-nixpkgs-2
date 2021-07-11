@@ -1,13 +1,13 @@
-From: "rui314" <rui314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mold: init at 0.9.2
-Date: Sun, 11 Jul 2021 15:18:30 +0000
-Message-ID: <128889.rc667496713@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jul 2021 16:31:57 +0000
+Message-ID: <128889.rc667505786@nixpkgs.nixlore.dev>
 In-Reply-To: <128889.rc664159695@nixpkgs.nixlore.dev>
 References: <128889@nixpkgs.nixlore.dev> <128889.rc664159695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#discussion_r667496713
-X-GitHub-Login: rui314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#discussion_r667505786
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    ln -s "$out/lib/mold/mold-wrapper.so" "$out/bin/mold-wrapper.so";
 
-You can remove a symlink in 0.9.2, as mold installed as $out/bin/mold checks if $out/lib/mold-wrapper.so exists whatever $bin is. But 0.9.1 unfortunately tries to do that only if $bin is /usr or /usr/local. So, I think we need it for now.
+You can also fetch the commit it was changed as a patch.
