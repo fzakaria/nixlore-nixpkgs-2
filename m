@@ -1,33 +1,40 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "cidkid" <67574902+cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Gnome: Add appstream refresh so new apps are picked up
-Date: Sun, 11 Jul 2021 04:00:31 +0000
-Message-ID: <129907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnome: Add appstream activationScript in gnome.nix
+Date: Sun, 11 Jul 2021 04:00:32 +0000
+Message-ID: <129907.patch.7b19b993e391@nixpkgs.nixlore.dev>
+In-Reply-To: <129907@nixpkgs.nixlore.dev>
+References: <129907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129907/commits/7b19b993e3911419a64762d13e63c6939eeeb65e
 X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129907
-base-commit: 606194e1c0c34b4b00048651356eedb2c0628621
+ nixos/modules/services/x11/desktop-managers/gnome.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+index b0859321a525..3782d3590684 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
+@@ -314,8 +314,16 @@ in
+       # Override GSettings schemas
+       environment.sessionVariables.NIX_GSETTINGS_OVERRIDES_DIR = "${nixos-gsettings-desktop-schemas}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
+ 
+-       # If gnome is installed, build vim for gtk3 too.
++      # If gnome is installed, build vim for gtk3 too.
+       nixpkgs.config.vim.gui = "gtk3";
++      
++      # Appstream refresh so gnome picks up new or changed applications without having to restart gnome
++      system.activationScripts = {
++        appstream.text =
++        ''
++          ${pkgs.appstream}/bin/appstreamcli refresh-cache --force
++        '';
++      };
+     })
+ 
+     (mkIf flashbackEnabled {
