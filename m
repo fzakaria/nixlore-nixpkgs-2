@@ -1,33 +1,34 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "enderger" <enderger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake/lib.nixosSystem: add `_file`-keys for error-location if needed
-Date: Sun, 11 Jul 2021 22:34:30 +0000
-Message-ID: <129924.rc667544644@nixpkgs.nixlore.dev>
-In-Reply-To: <129924.patch.e14c24593420@nixpkgs.nixlore.dev>
-References: <129924@nixpkgs.nixlore.dev> <129924.patch.e14c24593420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.lsp-rooter-nvim: init at 2021-05-25
+Date: Sun, 11 Jul 2021 22:41:11 +0000
+Message-ID: <129973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129924#discussion_r667544644
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129973
+X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flake.nix b/flake.nix
-> @@ -47,8 +47,16 @@
-> [...]
-> +                  (builtins.unsafeGetAttrPos "modules" args).file;
->                in
-> -              modules ++ [
-> +              (map (m:
-> +                if lib.isFunction m || lib.isAttrs m then
-> +                  { _file = moduleDeclarationFile; imports = [ m ]; }
-> +                else
-> +                  m)
+###### Motivation for this change
+This is the first of several missing Vim plugins I would like to see in Nixpkgs.
 
-I think we don't need the `if` here
-```suggestion
-                {
-                  _file = moduleDeclarationFile;
-                  imports = [ m ];
-                }
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129973
+base-commit: 1657d1a4aae5e77a84e08c610f0a32de4b79c28a
