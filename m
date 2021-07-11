@@ -1,34 +1,30 @@
-From: "cidkid" <67574902+cidkidnix@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gnome: make appstream area smaller
-Date: Sun, 11 Jul 2021 04:00:33 +0000
-Message-ID: <129907.patch.65ec9d1f6931@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update nixos/modules/services/x11/desktop-managers/gnome.nix
+Date: Sun, 11 Jul 2021 04:00:34 +0000
+Message-ID: <129907.patch.f379c57a5ce0@nixpkgs.nixlore.dev>
 In-Reply-To: <129907@nixpkgs.nixlore.dev>
 References: <129907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129907/commits/65ec9d1f69316f8c6e76d214080b005b2f7556ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129907/commits/f379c57a5ce001b0ebc1d902001097db7675d72c
 X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/desktop-managers/gnome.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ nixos/modules/services/x11/desktop-managers/gnome.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index 3782d3590684..ef97f5187b5d 100644
+index ef97f5187b5d..01a3e3924920 100644
 --- a/nixos/modules/services/x11/desktop-managers/gnome.nix
 +++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -319,10 +319,7 @@ in
-       
+@@ -316,7 +316,6 @@ in
+ 
+       # If gnome is installed, build vim for gtk3 too.
+       nixpkgs.config.vim.gui = "gtk3";
+-      
        # Appstream refresh so gnome picks up new or changed applications without having to restart gnome
        system.activationScripts = {
--        appstream.text =
--        ''
--          ${pkgs.appstream}/bin/appstreamcli refresh-cache --force
--        '';
-+        appstream.text = "${pkgs.appstream}/bin/appstreamcli refresh-cache --force";
-       };
-     })
- 
+         appstream.text = "${pkgs.appstream}/bin/appstreamcli refresh-cache --force";
