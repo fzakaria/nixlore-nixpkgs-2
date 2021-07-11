@@ -1,13 +1,13 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] setup.sh: fix faulty array inclusion condition
-Date: Sun, 11 Jul 2021 02:52:22 +0000
-Message-ID: <129903.rc667412318@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jul 2021 03:04:32 +0000
+Message-ID: <129903.rc667413307@nixpkgs.nixlore.dev>
 In-Reply-To: <129903.rc667409476@nixpkgs.nixlore.dev>
 References: <129903@nixpkgs.nixlore.dev> <129903.rc667409476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129903#discussion_r667412318
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129903#discussion_r667413307
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,9 +22,8 @@ Content-Transfer-Encoding: 8bit
 > -    fi
 > +    for el in "${!var:-}[@]"; do
 
-> Oh wow, I just realised, I was testing in another shell, this doesn't work in bash. My apologies!
-I was testing with osh, that I assumed to be equivalent, but in this case it is not.
-
-No problem, at least we're now on the same page, that's at least a start.
-
-Btw.: Thanks for doing the OSH stdenv work :-)
+I tested something new with bash, could you take a look when you have a moment?
+it's using bash reference with `-n` introduced in bash 4.3
+Since what we actually have is a reference, i thought we might as well make it explicit.
+I tried to take into account the fact that the array might be undefined by going through an empty array.
+Curious to have your thoughts.
