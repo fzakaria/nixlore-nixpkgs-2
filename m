@@ -1,71 +1,22 @@
-From: "Malte Voos" <malte@malvo.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n2n: init at 2.8
-Date: Sun, 11 Jul 2021 08:23:17 +0000
-Message-ID: <129914.patch.2e090199f602@nixpkgs.nixlore.dev>
-In-Reply-To: <129914@nixpkgs.nixlore.dev>
-References: <129914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devtools: init at 0.6.1
+Date: Sun, 11 Jul 2021 08:46:20 +0000
+Message-ID: <129898.rc667446215@nixpkgs.nixlore.dev>
+In-Reply-To: <129898.patch.f3cb27405c3a@nixpkgs.nixlore.dev>
+References: <129898@nixpkgs.nixlore.dev> <129898.patch.f3cb27405c3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129914/commits/2e090199f60254009a5206e684f6b0aac5c43800
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129898#discussion_r667446215
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/n2n/default.nix | 32 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/networking/n2n/default.nix
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4787,6 +4787,12 @@
+>      githubId = 1982341;
+>      name = "Jack Cummings";
+>    };
+> +  jdahm = {
 
-diff --git a/pkgs/tools/networking/n2n/default.nix b/pkgs/tools/networking/n2n/default.nix
-new file mode 100644
-index 000000000000..aec4a1c5f530
---- /dev/null
-+++ b/pkgs/tools/networking/n2n/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "n2n";
-+  version = "2.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "ntop";
-+    repo = "n2n";
-+    rev = version;
-+    hash = "sha256-2xJ8gYVZJZoKs6PZ/9GacgxQ+/3tmnRntT1AbPe1At4=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+
-+  postPatch = ''
-+    patchShebangs autogen.sh
-+  '';
-+
-+  preAutoreconf = ''
-+    ./autogen.sh
-+  '';
-+
-+  PREFIX = placeholder "out";
-+
-+  meta = with lib; {
-+    description = "Peer-to-peer VPN";
-+    homepage = "https://www.ntop.org/products/n2n/";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ malvo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3ca6d840318f..f53f08e1da94 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3067,6 +3067,8 @@ in
- 
-   mq-cli = callPackage ../tools/system/mq-cli { };
- 
-+  n2n = callPackage ../tools/networking/n2n { };
-+
-   nextdns = callPackage ../applications/networking/nextdns { };
- 
-   ngadmin = callPackage ../applications/networking/ngadmin { };
+This should be part of a separate commit in this PR.
