@@ -1,54 +1,36 @@
-From: "Daniel Hutzley" <endergeryt@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.feline-nvim: init at 2021-07-11
-Date: Sun, 11 Jul 2021 22:47:31 +0000
-Message-ID: <129974.patch.44fa76748e61@nixpkgs.nixlore.dev>
-In-Reply-To: <129974@nixpkgs.nixlore.dev>
-References: <129974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: add aarch64-darwin to update script
+Date: Sun, 11 Jul 2021 22:50:21 +0000
+Message-ID: <129975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129974/commits/44fa76748e61b7f027ba771384a15bac3ae346b5
-X-GitHub-Login: enderger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129975
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
+With the merge of https://github.com/NixOS/nixpkgs/pull/129969 (shout out @hexagonal-sun!), we now have aarch64-darwin support for vscode in nixpkgs! This PR adds this new platform to the update script as well.
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index c0fad78503f7..b1be9a32faa6 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1508,6 +1508,18 @@ final: prev:
-     meta.homepage = "https://github.com/konfekt/fastfold/";
-   };
- 
-+  feline-nvim = buildVimPluginFrom2Nix {
-+    pname = "feline-nvim";
-+    version = "2021-07-11";
-+    src = fetchFromGitHub {
-+      owner = "famiu";
-+      repo = "feline.nvim";
-+      rev = "4c04c967691d028b4056f726735db329039cdff2";
-+      sha256 = "18z9dl58mfmffysr8g5drd6iy79fwn463lagp629cdghrjxcq65c";
-+    };
-+    meta.homepage = "https://github.com/famiu/feline.nvim/";
-+  };
-+
-   fennel-vim = buildVimPluginFrom2Nix {
-     pname = "fennel-vim";
-     version = "2020-11-15";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index f9cf2d34d61f..60538973fb42 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -137,6 +137,7 @@ esneider/YUNOcommit.vim
- euclidianAce/BetterLua.vim
- euclio/vim-markdown-composer
- f-person/git-blame.nvim
-+famiu/feline.nvim
- farmergreg/vim-lastplace
- fatih/vim-go
- fcpg/vim-osc52
+###### Things done
+
+I've tested that the script works as intended.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129975
+base-commit: 00ab017fec960b30abb90c4dfcd53815d38fc72a
