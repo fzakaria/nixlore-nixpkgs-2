@@ -1,17 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Sun, 11 Jul 2021 08:47:23 +0000
-Message-ID: <119110.c877764041@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jul 2021 10:20:26 +0000
+Message-ID: <119110.c877775166@nixpkgs.nixlore.dev>
 In-Reply-To: <119110@nixpkgs.nixlore.dev>
 References: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-877764041
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-877775166
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How can fix it?
+Update PeerTube to 3.3.0-rc.1.
 
-I don't know. The yarn.lock file itself is also huge.
+> Also fine for me. Documentation should still be added though.
+
+Can you add documentation?
+
+In `support/doc/tools.md` added example commands to NixOS.
+[peertube-tools-help.patch.txt](https://github.com/NixOS/nixpkgs/files/6796722/peertube-tools-help.patch.txt)
