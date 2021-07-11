@@ -1,15 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] [WIP]: initrd: Use systemd
-Date: Sat, 10 Jul 2021 20:56:37 +0000
-Message-ID: <120015.c877703245@nixpkgs.nixlore.dev>
-In-Reply-To: <120015@nixpkgs.nixlore.dev>
-References: <120015@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jul 2021 05:45:58 +0000
+Message-ID: <120015.rc667426253@nixpkgs.nixlore.dev>
+In-Reply-To: <120015.patch.7fd29f666f7c@nixpkgs.nixlore.dev>
+References: <120015@nixpkgs.nixlore.dev> <120015.patch.7fd29f666f7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120015#issuecomment-877703245
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120015#discussion_r667426253
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To clarify, the point of the rust program is to do away with the "extra utils" idea in its entirety. Programs placed in their original paths in the initrd. So we don't want to copy whole closures, or even whole store paths. Just the files indicated by the nixos configuration, and minimal set of files those strictly depend on.
+> diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +{ stdenvNoCC, perl, cpio, ubootTools, lib, pkgsBuildHost, makeInitrdNGTool, patchelf, runCommand, glibc, strip-nondeterminism
+> +# Name of the derivation (not of the resulting file!)
+> +, name ? "initrd"
+> +
+> +# Program used to compress the cpio archive; use "cat" for no compression.
+> +# This can also be a function which takes a package set and returns the path to the compressor,
+> +# such as `pkgs: "${pkgs.lzop}/bin/lzop"`.
+> +, compressor ? "gzip"
+
+Out of curiosity - what is the reason of choosing `gzip`? No need for extra dependencies?
