@@ -1,36 +1,18 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gnome-disk-utility: 40.1 -> 40.2
-Date: Sun, 11 Jul 2021 09:03:07 +0000
-Message-ID: <129917.patch.27214b3408ec@nixpkgs.nixlore.dev>
-In-Reply-To: <129917@nixpkgs.nixlore.dev>
-References: <129917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leftwm: set rpath in all executables
+Date: Sun, 11 Jul 2021 09:03:59 +0000
+Message-ID: <129823.c877766087@nixpkgs.nixlore.dev>
+In-Reply-To: <129823@nixpkgs.nixlore.dev>
+References: <129823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129917/commits/27214b3408ecfb13197cfea708d9ed1f83739a8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129823#issuecomment-877766087
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/core/gnome-disk-utility/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Mic92 thanks for this quick fix.
+I'm afraid I won't be able to actually test this, as I have no NixOS system myself. I am merely a contributor to `leftwm` and thought I bring this to your attention as it surfaced in the mentioned issue.
 
-diff --git a/pkgs/desktops/gnome/core/gnome-disk-utility/default.nix b/pkgs/desktops/gnome/core/gnome-disk-utility/default.nix
-index c11a1df883a0..ead50f1c9d1a 100644
---- a/pkgs/desktops/gnome/core/gnome-disk-utility/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-disk-utility/default.nix
-@@ -27,11 +27,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-disk-utility";
--  version = "40.1";
-+  version = "40.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-disk-utility/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-KkuZrBHKIzlLKMVYS56WKE6MWk2mXPBiB95U9Csf8UE=";
-+    sha256 = "sha256-ztES6qh9j/ohOv1NC62TnPp662cbeySIWaHchNb1Iec=";
-   };
- 
-   nativeBuildInputs = [
+But it appears from a following up comment by @winston0410 that `leftwm-check` is working for them now. Maybe he could quickly confirm here as well?
