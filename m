@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal: fix darwin builds
-Date: Thu, 01 Jul 2021 16:36:51 +0000
-Message-ID: <109137.c872392514@nixpkgs.nixlore.dev>
-In-Reply-To: <109137@nixpkgs.nixlore.dev>
-References: <109137@nixpkgs.nixlore.dev>
+Subject: Re: Support building and installing docs in `buildDunePackage`
+Date: Sun, 11 Jul 2021 19:54:08 +0000
+Message-ID: <109136.c877852083@nixpkgs.nixlore.dev>
+In-Reply-To: <109136@nixpkgs.nixlore.dev>
+References: <109136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109137#issuecomment-872392514
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109136#issuecomment-877852083
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@manveru please fix the merge conflict.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
