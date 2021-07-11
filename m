@@ -1,40 +1,38 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Gytis Ivaskevicius" <me@gytis.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cinnamon.nemo: 5.0.0 -> 5.0.3
-Date: Sun, 11 Jul 2021 05:35:05 +0000
-Message-ID: <129910.patch.7527373f441f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pure-prompt 1.16.0 -> 1.17.0
+Date: Sun, 11 Jul 2021 05:35:06 +0000
+Message-ID: <129910.patch.4efe40bb6c1b@nixpkgs.nixlore.dev>
 In-Reply-To: <129910@nixpkgs.nixlore.dev>
 References: <129910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129910/commits/7527373f441f17889fafd556cf7b69151ec055c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129910/commits/4efe40bb6c1b93ea5113be19e49abd32235005c8
 X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cinnamon/nemo/default.nix | 4 ++--
+ pkgs/shells/zsh/pure-prompt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
-index e48b205d1802..c801342ff2c2 100644
---- a/pkgs/desktops/cinnamon/nemo/default.nix
-+++ b/pkgs/desktops/cinnamon/nemo/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/shells/zsh/pure-prompt/default.nix b/pkgs/shells/zsh/pure-prompt/default.nix
+index a15c9b5bbb99..0ba449870b83 100644
+--- a/pkgs/shells/zsh/pure-prompt/default.nix
++++ b/pkgs/shells/zsh/pure-prompt/default.nix
+@@ -4,13 +4,13 @@ with lib;
  
  stdenv.mkDerivation rec {
-   pname = "nemo";
--  version = "5.0.0";
-+  version = "5.0.3";
+   pname = "pure-prompt";
+-  version = "1.16.0";
++  version = "1.17.0";
  
-   # TODO: add plugins support (see https://github.com/NixOS/nixpkgs/issues/78327)
- 
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "07n9p93iyrzb7636qqwknq8dd3im1y6wb9jfvif96mbvvdwsnfyz";
-+    sha256 = "sha256-Ah1Rp/o4LPdYm+wj2W5ljjMkCI3PgoAHrlM8yEQP77o=";
+   src = fetchFromGitHub {
+     owner = "sindresorhus";
+     repo = "pure";
+     rev = "v${version}";
+-    sha256 = "sha256-fnk4lLRASX7FFAovAiRd9sm4jNlnFIJ78UCzdsXYVfM=";
++    sha256 = "sha256-6j6QZtsA5ZgfXthYjXRrND2zAJwZx0/6WRI1f3c+2mE=";
    };
  
-   outputs = [ "out" "dev" ];
+   installPhase = ''
