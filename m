@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] chrysalis: init at 0.7.9
-Date: Mon, 05 Jul 2021 20:07:50 +0000
-Message-ID: <106687.closed.1625515670@nixpkgs.nixlore.dev>
-In-Reply-To: <106687@nixpkgs.nixlore.dev>
-References: <106687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: fix missing gschema settings
+Date: Sun, 11 Jul 2021 14:23:48 +0000
+Message-ID: <106711.c877808757@nixpkgs.nixlore.dev>
+In-Reply-To: <106711@nixpkgs.nixlore.dev>
+References: <106711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106687
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106711#issuecomment-877808757
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
