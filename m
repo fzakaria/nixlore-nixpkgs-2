@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grml-zsh-config: 0.18.0 -> 0.19.0
-Date: Sun, 11 Jul 2021 09:52:50 +0000
-Message-ID: <129921.patch.ceae8b7df8ae@nixpkgs.nixlore.dev>
-In-Reply-To: <129921@nixpkgs.nixlore.dev>
-References: <129921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/51] haskellPackages: update stackage and hackage
+Date: Sun, 11 Jul 2021 09:54:42 +0000
+Message-ID: <129606.c877772033@nixpkgs.nixlore.dev>
+In-Reply-To: <129606@nixpkgs.nixlore.dev>
+References: <129606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129921/commits/ceae8b7df8ae3ed58a40e3efb309128b98cf5fdf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-877772033
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/grml-zsh-config/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We won't be able to fix rel8 (release won't come in time) and an opaleye downgrade is not an option (part of stackage). I guess I'll try overriding an older opaleye version in, but just leaving it broken is also fine by me.
 
-diff --git a/pkgs/shells/zsh/grml-zsh-config/default.nix b/pkgs/shells/zsh/grml-zsh-config/default.nix
-index 4844d3fcbf27..07d72a6b4362 100644
---- a/pkgs/shells/zsh/grml-zsh-config/default.nix
-+++ b/pkgs/shells/zsh/grml-zsh-config/default.nix
-@@ -5,13 +5,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "grml-zsh-config";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "grml";
-     repo = "grml-etc-core";
-     rev = "v${version}";
--    sha256 = "sha256-5QwP+dMOm6UBbQ1X1OcHawHSi3DJIciny2sV7biE18c=";
-+    sha256 = "sha256-Vn8NzpvJ1W/+UUuhr1plLqskVBUOFJHvy+hxKE3DmIs=";
-   };
- 
-   buildInputs = [ zsh coreutils txt2tags procps ]
+See https://github.com/circuithub/rel8/issues/95#issuecomment-877715705.
