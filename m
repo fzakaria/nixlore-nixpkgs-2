@@ -1,31 +1,34 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 2.93.0 -> 2.93.1
-Date: Sun, 11 Jul 2021 21:03:08 +0000
-Message-ID: <129941.rc667535159@nixpkgs.nixlore.dev>
-In-Reply-To: <129941.patch.520c2971d1da@nixpkgs.nixlore.dev>
-References: <129941@nixpkgs.nixlore.dev> <129941.patch.520c2971d1da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] idutils: fix by using latest gnulib
+Date: Sun, 11 Jul 2021 21:07:57 +0000
+Message-ID: <129904.c877861802@nixpkgs.nixlore.dev>
+In-Reply-To: <129904@nixpkgs.nixlore.dev>
+References: <129904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129941#discussion_r667535159
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129904#issuecomment-877861802
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -26,11 +26,11 @@ let
-> [...]
->    pname = "blender";
-> -  version = "2.93.0";
-> +  version = "2.93.1";
->  
->    src = fetchurl {
->      url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
-> -    sha256 = "0f2rpqa39sir6g90khd2d2fs4kss0zhk7vya1nscf5yp8r566fxs";
-> +    sha256 = "sha256-IdriOBw/DlpH6B0GKqC1nKnhTZwrIL8U9hkMS20BHNg=";
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Not sure if this checksum is correct:
+Result of `nixpkgs-review pr 129904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    sha256 = "1n0w05nln30ryqaby81bki6y3acwnnh2l1hxx13ml3iz3hwf5ni1";
-```
+14 packages built:
+
+- gnu-pw-mgr
+- gnulib
+- grub
+- idutils
+- lbzip2
+- lua51Packages.lrexlib-gnu
+- luaPackages.lrexlib-gnu (lua52Packages.lrexlib-gnu)
+- lua53Packages.lrexlib-gnu
+- luajitPackages.lrexlib-gnu
+- python38Packages.condaInstallHook
+- python39Packages.condaInstallHook
+- safeeyes
+- surf-display
+- xprintidle-ng
