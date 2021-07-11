@@ -1,44 +1,33 @@
-From: "lambda-11235" <lambda-11235@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bash_kernel 0.7.2: Jupyter kernel fails to run.
-Date: Sun, 11 Jul 2021 03:47:24 +0000
-Message-ID: <129906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Gnome: Add appstream refresh so new apps are picked up
+Date: Sun, 11 Jul 2021 04:00:31 +0000
+Message-ID: <129907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129906
-X-GitHub-Login: lambda-11235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129907
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When running a Jupyter bash notebook the kernel fails with
-```
-[I 20:37:18.473 NotebookApp] Kernel started: 1403ac24-1d89-49c8-bb6b-8a77ff21e0ee, name: bash
-/nix/store/zv167zw7gwr9h0gpkfcikdfqnscrd0q6-python3-3.8.9/bin/python3.8: No module named bash_kernel
-```
+###### Motivation for this change
 
-Note that when using the `python3.8` interpreter `import bash_kernel` work without error.
+###### Things done
 
-**To Reproduce**
-1. Install python3 packages notebook and bash_kernel.
-2. Run `jupyter-notebook` and try to launch a bash notebook.
-
-**Expected behavior**
-Jupyter should be able to import the bash_kernel module.
-
-**Notify maintainers**
-@zimbatm
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.37, NixOS, 21.05.1408.9376bf7b342 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.05.1408.9376bf7b342"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/129906
+GitHub: https://github.com/NixOS/nixpkgs/pull/129907
+base-commit: 606194e1c0c34b4b00048651356eedb2c0628621
