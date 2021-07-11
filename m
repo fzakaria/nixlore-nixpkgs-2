@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terminal-colors: init at 3.0.1
-Date: Sun, 11 Jul 2021 21:49:01 +0000
-Message-ID: <129972.rc667539941@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jul 2021 21:49:09 +0000
+Message-ID: <129972.rc667539961@nixpkgs.nixlore.dev>
 In-Reply-To: <129972.patch.3ef54d2032dd@nixpkgs.nixlore.dev>
 References: <129972@nixpkgs.nixlore.dev> <129972.patch.3ef54d2032dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129972#discussion_r667539941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129972#discussion_r667539961
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,11 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +  '';
 > +
-> +  # Upstream shebang uses /usr/bin/env, which is not present in Nix
-> +  # sandbox, so we need to patch it before running help2man, otherwise
-> +  # it would fail with "no such file or directory".
-> +  buildPhase = ''
-> +    patchShebangs .
-> +    help2man -n 'display terminal colors' -N ./$name > $name.1
+> +  installPhase = ''
+> +    mkdir -p $out/bin $man/share/man/man1
+> +    install -m755 ./$name $out/bin
+> +    install -m644 ./$name.1 $man/share/man/man1
+> +  '';
+> +}
 
-```suggestion
-    help2man -n 'display terminal colors' -N ./$pname > $pname.1
-```
+Missing meta.
