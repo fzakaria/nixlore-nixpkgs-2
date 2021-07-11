@@ -1,67 +1,45 @@
-From: "John-Rodriguez-Git" <John-Rodriguez-Git@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscodium icon
-Date: Sun, 11 Jul 2021 17:56:11 +0000
-Message-ID: <129955@nixpkgs.nixlore.dev>
+Subject: Re: Can't override Wayland package via programs.xwayland.package
+Date: Sun, 11 Jul 2021 18:01:21 +0000
+Message-ID: <129922.c877839404@nixpkgs.nixlore.dev>
+In-Reply-To: <129922@nixpkgs.nixlore.dev>
+References: <129922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129955
-X-GitHub-Login: John-Rodriguez-Git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129922#issuecomment-877839404
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-No Icon is shown for VsCodium in Cinnamon. In KDE Plasma there is only the correct Icon in the Task bar.
+@jtrees you can use `package = lib.mkForce unstable.xwayland;` as a "workaround" (also requires `lib` in `{ config, pkgs, lib, ... }:`).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-In my bash history I have both:
-1. nix-env -iA nixos.vscodium-fhs
-2. sudo nix-env -iA nixos.vscodium-fhs
-3. ...
+@lyodaom we should likely apply this change to the XWayland package:
+```diff
+diff --git a/nixos/modules/programs/xwayland.nix b/nixos/modules/programs/xwayland.nix
+index 7e9a424a715..f6a0737a0ef 100644
+--- a/nixos/modules/programs/xwayland.nix
++++ b/nixos/modules/programs/xwayland.nix
+@@ -25,6 +25,9 @@ in
 
-**Expected behavior**
-I expect that the Icon, that is shown in the KDE Panel, is shown everywhere, at the appropiate places, instead of a placeholder or nothing. The icon shown in the Plasma Panel is the correct one that is also used here: https://github.com/VSCodium 
+     package = mkOption {
+       type = types.path;
++      default = pkgs.xwayland.override (oldArgs: {
++        inherit (cfg) defaultFontPath;
++      });
+       description = "The Xwayland package";
+     };
 
-**Screenshots**
-KDE Plasma:
-![Screenshot_20210711_190519](https://user-images.githubusercontent.com/87267596/125204106-c8a45600-e27b-11eb-957a-acdcc35b629e.png)
+@@ -37,9 +40,5 @@ in
 
-In the Open with dialog:
-![Screenshot_20210711_191301](https://user-images.githubusercontent.com/87267596/125204152-15882c80-e27c-11eb-9801-5b4415b254cc.png)
-![Screenshot_20210711_191400](https://user-images.githubusercontent.com/87267596/125204171-305aa100-e27c-11eb-8290-86491b7e6675.png)
-Hmm, it appears multiple times in this dialog.
+     environment.systemPackages = [ cfg.package ];
 
-Cinnamon:
-![2021-07-11_20-21](https://user-images.githubusercontent.com/87267596/125206115-c515cc80-e285-11eb-8101-b83920ef374a.png)
-
-
-**Additional context**
-Here is the Icon for the .desktop file defined: https://github.com/NixOS/nixpkgs/blob/nixos-21.05/pkgs/applications/editors/vscode/generic.nix#L33
-
-**Notify maintainers**
-@Synthetica9 
-@turion 
-Thanks for packaging vscodium!
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.48, NixOS, 21.05.1408.9376bf7b342 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
- - channels(root): `"nixos-21.05.1408.9376bf7b342"`
- - channels(linux): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: vscodium-fhs
+-    programs.xwayland.package = pkgs.xwayland.override (oldArgs: {
+-      inherit (cfg) defaultFontPath;
+-    });
+-
+   };
+ }
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/129955
+Ideally with `defaultText = literalExample ''...` to provide a nice textual example in `man configuration.nix`, etc.
