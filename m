@@ -1,22 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.devtools: init at 0.6.1
-Date: Sun, 11 Jul 2021 08:46:20 +0000
-Message-ID: <129898.rc667446215@nixpkgs.nixlore.dev>
-In-Reply-To: <129898.patch.f3cb27405c3a@nixpkgs.nixlore.dev>
-References: <129898@nixpkgs.nixlore.dev> <129898.patch.f3cb27405c3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitui: 0.16.1 -> 0.16.2
+Date: Sun, 11 Jul 2021 08:46:48 +0000
+Message-ID: <129895.c877763954@nixpkgs.nixlore.dev>
+In-Reply-To: <129895@nixpkgs.nixlore.dev>
+References: <129895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129898#discussion_r667446215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129895#issuecomment-877763954
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4787,6 +4787,12 @@
->      githubId = 1982341;
->      name = "Jack Cummings";
->    };
-> +  jdahm = {
+Result of `nixpkgs-review pr 129895` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This should be part of a separate commit in this PR.
+  1 package built:
+
+- gitui
