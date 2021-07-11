@@ -1,52 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grml-zsh-config: 0.18.0 -> 0.19.0
-Date: Sun, 11 Jul 2021 12:05:00 +0000
-Message-ID: <129921.c877787900@nixpkgs.nixlore.dev>
-In-Reply-To: <129921@nixpkgs.nixlore.dev>
-References: <129921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-devel-docs: 40.0 -> 40.3
+Date: Sun, 11 Jul 2021 12:07:10 +0000
+Message-ID: <129929.c877788297@nixpkgs.nixlore.dev>
+In-Reply-To: <129929@nixpkgs.nixlore.dev>
+References: <129929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129921#issuecomment-877787900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129929#issuecomment-877788297
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129921` at ceae8b7d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 129929` at 1884bf77 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- grml-zsh-config
+- gnome.gnome-devel-docs
 
-  3 suggestions:
+  2 suggestions:
 
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+intltool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/desktops/gnome/devtools/gnome-devel-docs/default.nix:16:3:
+```
+   |
+16 |   buildInputs = [ intltool itstool libxml2 ];
+   |   ^
+```
 - warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+`fdl12` is a deprecated license, please check if project uses `fdl12Plus` or `fdl12Only` and change `meta.license` accordingly.
 
-Near pkgs/shells/zsh/grml-zsh-config/default.nix:37:5:
+Near pkgs/desktops/gnome/devtools/gnome-devel-docs/default.nix:22:5:
 ```
    |
-37 |     license = licenses.gpl2;
+22 |     license = licenses.fdl12;
    |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/shells/zsh/grml-zsh-config/default.nix:26:3:
-```
-   |
-26 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/shells/zsh/grml-zsh-config/default.nix:20:3:
-```
-   |
-20 |   buildPhase = ''
-   |   ^
 ```
