@@ -1,20 +1,27 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: groundwork to enable LLVM/LTO builds
-Date: Sun, 11 Jul 2021 08:10:59 +0000
-Message-ID: <129806.c877759730@nixpkgs.nixlore.dev>
-In-Reply-To: <129806@nixpkgs.nixlore.dev>
-References: <129806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devtools: init at 0.6.1
+Date: Sun, 11 Jul 2021 08:16:41 +0000
+Message-ID: <129898.rc667442519@nixpkgs.nixlore.dev>
+In-Reply-To: <129898.patch.f3cb27405c3a@nixpkgs.nixlore.dev>
+References: <129898@nixpkgs.nixlore.dev> <129898.patch.f3cb27405c3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129806#issuecomment-877759730
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129898#discussion_r667442519
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome!
-I'll test the overlay in a few hours and report back here.
+> diff --git a/pkgs/development/python-modules/devtools/default.nix b/pkgs/development/python-modules/devtools/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "1ms2kp1h395880k1bcn71ap53s33ffb2jxnzx3x2hpfkjisk0m50";
+> +  };
+> +
+> +  propagatedBuildInputs = [ pygments ];
+> +
+> +  # tests not distributed on pypi
+> +  doCheck = false;
 
-> Are you on the NixOS Matrix?
-
-Not yet, I'll create an account soon.
+There are GitHub releases present. Please use those and run the [tests](https://github.com/samuelcolvin/python-devtools/tree/master/tests).
