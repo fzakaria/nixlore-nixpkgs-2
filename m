@@ -1,25 +1,23 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Staging next
-Date: Sun, 11 Jul 2021 02:09:21 +0000
-Message-ID: <129506.c877729641@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jul 2021 02:20:55 +0000
+Message-ID: <129506.c877730636@nixpkgs.nixlore.dev>
 In-Reply-To: <129506@nixpkgs.nixlore.dev>
 References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506#issuecomment-877729641
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506#issuecomment-877730636
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada:
-> Is there a simple way to test any potential fix?
+Thank you for your help on this!
 
-You could test via a small property test for parts of the implementation:
-
-Nix expression (disclaimer: **really** ugly copypasta)
-```nix
-{ pkgs ? import <nixpkgs> {} }:
+trying to test the original version on my machine fails
+with
+```
+{ pkgs ? import <nixpkgs> { } }:
 
 let
   original = mkScript ''
@@ -31,9 +29,11 @@ let
   '';
 
   newVersion = mkScript ''
-    if [[ "''${var}[*]" = *" $pkg "* ]]; then
-      return 0
-    fi
+    local varSlice="$var[*]"
+    case "''${!varSlice-}" in
+      *" $pkg "*) return 0;;
+    esac
+   unset -v varSlice
   '';
 
   mkScript = snippet: pkgs.writeScript "find-inputs.sh" ''
@@ -130,9 +130,27 @@ let
     test_find_inputs()
   '';
 
-in pkgs.runCommand "test" {
+in
+pkgs.runCommand "test"
+{
   inherit testScript;
   nativeBuildInputs = [ pkgs.python3 pkgs.python3Packages.hypothesis ];
 } "python3 \"$testScript\" && touch \"$out\""
 ```
-A less isolated way would be to test it via @vcunat's method above: https://github.com/NixOS/nixpkgs/commit/01a6015c39cdf939cea5df46f16ae2b2bc5979a3, eg. by using a separate `git worktree` and pointing `setupScript` to the file of the worktree you're currently working on and then continuously building `wineWowPackages.full`.
+I called it test.nix and just tried `nix-build test.nix`
+the failure is
+```
+Traceback (most recent call last):
+  File "/nix/store/hhx069zw2aqzcvi445x45ds6a3bhrkvf-test.py", line 3, in <module>
+    from hypothesis import given, settings
+  File "/nix/store/q1gsdhrfbjcli728lvqms66p4lp6fz5d-python3.8-hypothesis-5.30.0/lib/python3.8/site-packages/hypothesis/__init__.py", line 27, in <module>
+    from hypothesis.entry_points import run
+  File "/nix/store/q1gsdhrfbjcli728lvqms66p4lp6fz5d-python3.8-hypothesis-5.30.0/lib/python3.8/site-packages/hypothesis/entry_points.py", line 23, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+```
+The problem with the test of wine is that I am on darwin, and so I can't build those wine packages.
+
+If somebody can test https://github.com/NixOS/nixpkgs/pull/129903 I would be curious to know the result. @vcunat maybe?
+
+Otherwise, if it's too much trouble, Feel free to revert the commit (ideally not the PR, but I would understand both).
