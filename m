@@ -1,31 +1,52 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] fdroidserver: updated substituteInPlace according to setup.py
-Date: Sun, 11 Jul 2021 11:56:10 +0000
-Message-ID: <129931.patch.cc79de7c3fbb@nixpkgs.nixlore.dev>
-In-Reply-To: <129931@nixpkgs.nixlore.dev>
-References: <129931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grml-zsh-config: 0.18.0 -> 0.19.0
+Date: Sun, 11 Jul 2021 12:05:00 +0000
+Message-ID: <129921.c877787900@nixpkgs.nixlore.dev>
+In-Reply-To: <129921@nixpkgs.nixlore.dev>
+References: <129921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129931/commits/cc79de7c3fbb892e3ec85f3751291adfa5ea8d7c
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129921#issuecomment-877787900
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fdroidserver/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 129921` at ceae8b7d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
-index 99d227a438b3..af851e252110 100644
---- a/pkgs/development/tools/fdroidserver/default.nix
-+++ b/pkgs/development/tools/fdroidserver/default.nix
-@@ -16,7 +16,7 @@ python.pkgs.buildPythonApplication rec {
- 
-   postPatch = ''
-     substituteInPlace fdroidserver/common.py --replace "FDROID_PATH = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))" "FDROID_PATH = '$out/bin'"
--    substituteInPlace setup.py --replace "pyasn1-modules == 0.2.1" "pyasn1-modules"
-+    substituteInPlace setup.py --replace "pyasn1-modules >= 0.2.1, < 0.3" "pyasn1-modules"
-   '';
- 
-   preConfigure = ''
+  1 package built successfully:
+
+- grml-zsh-config
+
+  3 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/shells/zsh/grml-zsh-config/default.nix:37:5:
+```
+   |
+37 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/shells/zsh/grml-zsh-config/default.nix:26:3:
+```
+   |
+26 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/shells/zsh/grml-zsh-config/default.nix:20:3:
+```
+   |
+20 |   buildPhase = ''
+   |   ^
+```
