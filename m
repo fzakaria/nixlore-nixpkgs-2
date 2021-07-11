@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.ImageExifTool: 12.16 -> 12.29
-Date: Sun, 11 Jul 2021 17:07:21 +0000
-Message-ID: <129936.c877833238@nixpkgs.nixlore.dev>
-In-Reply-To: <129936@nixpkgs.nixlore.dev>
-References: <129936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geeqie: 1.5.1 -> 1.6
+Date: Sun, 11 Jul 2021 17:13:08 +0000
+Message-ID: <129897.c877833958@nixpkgs.nixlore.dev>
+In-Reply-To: <129897@nixpkgs.nixlore.dev>
+References: <129897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129936#issuecomment-877833238
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129897#issuecomment-877833958
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.mat2
+Okay that seems to work.  I can launch the current geeqie without disabling clutter.  Is that an upstream issue?
