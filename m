@@ -1,17 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "ryanbooker" <ryanbooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nheko Matrix client with with Spaces support
-Date: Sun, 11 Jul 2021 10:18:19 +0000
-Message-ID: <129715.c877774870@nixpkgs.nixlore.dev>
-In-Reply-To: <129715@nixpkgs.nixlore.dev>
-References: <129715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.57.1 -> 1.58.0
+Date: Sun, 11 Jul 2021 10:26:39 +0000
+Message-ID: <129893.c877775919@nixpkgs.nixlore.dev>
+In-Reply-To: <129893@nixpkgs.nixlore.dev>
+References: <129893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129715#issuecomment-877774870
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129893#issuecomment-877775919
+X-GitHub-Login: ryanbooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for you work! 
-
-Since nheko releases regularly, I'm strongly against updating to a random git commit. I'm for letting this one just sit here until they do a proper release and then apply the update.
+VS Code has a native Apple Silicon version. Is there any plan to add support for that?
