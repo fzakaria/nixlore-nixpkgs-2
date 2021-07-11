@@ -1,31 +1,52 @@
-From: "Mica Semrick" <mica@silentumbrella.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openexr: 2.5.3 -> 3.0.5
-Date: Sun, 11 Jul 2021 06:00:57 +0000
-Message-ID: <129911.patch.b5aa003ef7e6@nixpkgs.nixlore.dev>
-In-Reply-To: <129911@nixpkgs.nixlore.dev>
-References: <129911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pure-prompt 1.16.0 -> 2021-07-10
+Date: Sun, 11 Jul 2021 06:27:10 +0000
+Message-ID: <129910.c877749062@nixpkgs.nixlore.dev>
+In-Reply-To: <129910@nixpkgs.nixlore.dev>
+References: <129910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129911/commits/b5aa003ef7e6546ea4a13286668ceb3ea8e02f52
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129910#issuecomment-877749062
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openexr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 129910` at 8e7283a1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/openexr/default.nix b/pkgs/development/libraries/openexr/default.nix
-index dc8004d8f481..5ab3fc0e0700 100644
---- a/pkgs/development/libraries/openexr/default.nix
-+++ b/pkgs/development/libraries/openexr/default.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openexr";
--  version = "2.5.3";
-+  version = "3.0.5";
- 
-   outputs = [ "bin" "dev" "out" "doc" ];
- 
+  1 package built successfully:
+
+- pure-prompt
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/shells/zsh/pure-prompt/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 129910` at 8e7283a1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- pure-prompt
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/shells/zsh/pure-prompt/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
