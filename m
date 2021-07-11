@@ -1,27 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infracost: improvements
-Date: Sun, 11 Jul 2021 15:19:49 +0000
-Message-ID: <129935.rc667496815@nixpkgs.nixlore.dev>
-In-Reply-To: <129935.rc667483328@nixpkgs.nixlore.dev>
-References: <129935@nixpkgs.nixlore.dev> <129935.rc667483328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.4.9 -> 1.4.11
+Date: Sun, 11 Jul 2021 15:23:40 +0000
+Message-ID: <129939.c877820403@nixpkgs.nixlore.dev>
+In-Reply-To: <129939@nixpkgs.nixlore.dev>
+References: <129939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129935#discussion_r667496815
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129939#issuecomment-877820403
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/infracost/default.nix b/pkgs/tools/misc/infracost/default.nix
-> @@ -10,15 +10,56 @@ buildGoModule rec {
-> [...]
-> -    homepage = "https://github.com/infracost/infracost";
-> +    longDescription = ''
-> +      Infracost shows hourly and monthly cost estimates for a Terraform project.
-> +      This helps developers, DevOps et al. quickly see the cost breakdown and
-> +      compare different deployment options upfront.
-> +    '';
->      license = [ licenses.asl20 ];
->      maintainers = [ maintainers.davegallant ];
-
-Fixed
+@symphorien is it ok nowadays to use SRI hashes in Nixpkgs? And in that case isn't `hash =` preferred? I can't find a policy about this on the Nixpkgs manual, but I was once told to avoid SRI hash for better backward compatibility. If you didn't already know, you could convert with:
+```
+$ nix hash to-base32 sha256-HPmS2Z1PIEM9fc6EerCEigQJg5BK/115zOW2uxFqjP0=
+1zccd88vpdp5riwmvzsaj21hj14ahjq7m16fglyl682gkpcr5y8w
+```
