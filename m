@@ -1,36 +1,28 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support PDF output for PlantUML
-Date: Sun, 11 Jul 2021 13:58:25 +0000
-Message-ID: <129937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infracost: improvements
+Date: Sun, 11 Jul 2021 13:59:36 +0000
+Message-ID: <129935.rc667486192@nixpkgs.nixlore.dev>
+In-Reply-To: <129935.rc667483328@nixpkgs.nixlore.dev>
+References: <129935@nixpkgs.nixlore.dev> <129935.rc667483328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129937
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129935#discussion_r667486192
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps too it’s worth considering (for future updates) configuring the plantuml derivation with the apache batik dependency so as to support the `-tpdf` option out of the box. 
+> diff --git a/pkgs/tools/misc/infracost/default.nix b/pkgs/tools/misc/infracost/default.nix
+> @@ -10,15 +10,56 @@ buildGoModule rec {
+> [...]
+> -    homepage = "https://github.com/infracost/infracost";
+> +    longDescription = ''
+> +      Infracost shows hourly and monthly cost estimates for a Terraform project.
+> +      This helps developers, DevOps et al. quickly see the cost breakdown and
+> +      compare different deployment options upfront.
+> +    '';
+>      license = [ licenses.asl20 ];
+>      maintainers = [ maintainers.davegallant ];
 
-_Originally posted by @ldeck in https://github.com/NixOS/nixpkgs/issues/101084#issuecomment-712375364_
-
-Dependencies as of 1.2021.8:
-
-- [ ] elk-full.jar
-- [ ] avalon-framework-4.2.0.jar
-- [ ] batik-all-1.7.jar
-- [ ] commons-io-1.3.1.jar
-- [ ] commons-logging-1.0.4.jar
-- [ ] fop.jar
-- [ ] xml-apis-ext-1.3.04.jar
-- [ ] xmlgraphics-commons-1.4.jar
-- [ ] jlatexmath-minimal-1.0.3.jar
-- [ ] jlm_cyrillic.jar
-- [ ] jlm_greek.jar
-- [ ] vizjs.jar
-- [ ] j2v8_linux_x86_64-3.1.6.jar
-- [ ] j2v8_macosx_x86_64-3.1.6.jar
-- [x] ditaa0_9.jar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/129937
+Ahh i thought i commit amend and forcepushed..
+Ill fix this when i get back
