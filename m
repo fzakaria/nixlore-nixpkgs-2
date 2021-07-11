@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "legendofa" <legendofa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: present how to create a vim-plugin overlay
-Date: Sun, 11 Jul 2021 12:10:30 +0000
-Message-ID: <126633.c877788770@nixpkgs.nixlore.dev>
-In-Reply-To: <126633@nixpkgs.nixlore.dev>
-References: <126633@nixpkgs.nixlore.dev>
+Subject: Re: Anki does not pick up gtk theme
+Date: Sun, 11 Jul 2021 15:23:18 +0000
+Message-ID: <126630.c877820349@nixpkgs.nixlore.dev>
+In-Reply-To: <126630@nixpkgs.nixlore.dev>
+References: <126630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126633#issuecomment-877788770
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126630#issuecomment-877820349
+X-GitHub-Login: legendofa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I switched the package to this one to update the version `2.1.15 -> 2.1.44`: https://github.com/NixOS/nixpkgs/blob/nixos-21.05/pkgs/games/anki/bin.nix#L31
 
-https://discourse.nixos.org/t/how-do-i-add-a-vim-scripts-plugin-to-vim/14020/3
+The problem persits.
