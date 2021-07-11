@@ -1,31 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hamlib: 3.3 -> 4.2
-Date: Sun, 11 Jul 2021 17:29:18 +0000
-Message-ID: <129950.rc667512269@nixpkgs.nixlore.dev>
-In-Reply-To: <129950.patch.a3f4b6f890d6@nixpkgs.nixlore.dev>
-References: <129950@nixpkgs.nixlore.dev> <129950.patch.a3f4b6f890d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geeqie: 1.5.1 -> 1.6
+Date: Sun, 11 Jul 2021 17:29:46 +0000
+Message-ID: <129897.rc667512322@nixpkgs.nixlore.dev>
+In-Reply-To: <129897.patch.2652e7194512@nixpkgs.nixlore.dev>
+References: <129897@nixpkgs.nixlore.dev> <129897.patch.2652e7194512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129950#discussion_r667512269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129897#discussion_r667512322
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hamlib/default.nix b/pkgs/development/libraries/hamlib/default.nix
-> @@ -1,20 +1,46 @@
+> diff --git a/pkgs/applications/graphics/geeqie/default.nix b/pkgs/applications/graphics/geeqie/default.nix
+> @@ -23,12 +39,23 @@ stdenv.mkDerivation rec {
 > [...]
-> +    ++ lib.optionals perlBindings [ perl
-> +                                    perlPackages.ExtUtilsMakeMaker ];
 >  
-> -  configureFlags = [ "--with-perl-binding" "--with-python-binding"
-> -                     "--with-tcl-binding" "--with-rigmatrix" ];
-> +  configureFlags = lib.optionals perlBindings [ "--with-perl-binding" ]
-> +                ++ lib.optionals tclBindings [ "--with-tcl-binding" "--with-tcl=${tcl}/lib/" ]
-> +                ++ lib.optionals pythonBindings [ "--with-python-binding" ];
+> -  nativeBuildInputs = [ pkg-config autoconf automake gettext intltool
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    autoconf
+> +    automake
+> +    gettext
+> +    intltool
 
-```suggestion
-  configureFlags = lib.optionals perlBindings [ "--with-perl-binding" ]
-    ++ lib.optionals tclBindings [ "--with-tcl-binding" "--with-tcl=${tcl}/lib/" ]
-    ++ lib.optionals pythonBindings [ "--with-python-binding" ];
-```
+This could be simplified with autoreconfHook.
