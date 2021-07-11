@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.57.1_=E2=86=92_0.58.0?=
-Date: Sat, 10 Jul 2021 14:39:40 +0000
-Message-ID: <124806.c877648372@nixpkgs.nixlore.dev>
-In-Reply-To: <124806@nixpkgs.nixlore.dev>
-References: <124806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.fastparquet: 0.5.0 -> 0.6.3
+Date: Sun, 11 Jul 2021 10:41:52 +0000
+Message-ID: <124862.merged.1626000112@nixpkgs.nixlore.dev>
+In-Reply-To: <124862@nixpkgs.nixlore.dev>
+References: <124862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124806#issuecomment-877648372
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124862
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW 0.59 has a [release candidate](https://pypi.org/project/meson/0.59.0rc1/) now.
+Merged into master as 44b661a52f76887dcad90b1b0530c4ee8b882224.
