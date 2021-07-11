@@ -1,34 +1,73 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mihai Fufezan" <fufexan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] easyeffects: re-add plugins
-Date: Sun, 11 Jul 2021 20:41:34 +0000
-Message-ID: <129968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easyeffects: re-add plugins
+Date: Sun, 11 Jul 2021 20:41:35 +0000
+Message-ID: <129968.patch.2701ca547aa2@nixpkgs.nixlore.dev>
+In-Reply-To: <129968@nixpkgs.nixlore.dev>
+References: <129968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129968/commits/2701ca547aa2f932c1554aee19793a2b98657cb0
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix the problem discussed in  #129564: Easyeffects not being able to detect plugins.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129968
-base-commit: 9afe59f2e6a6aced8886b79ff5a49b5757cdd7bc
+ .../audio/easyeffects/default.nix             | 24 ++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
+index 9bbbaf22f429..ee4d16d6b36d 100644
+--- a/pkgs/applications/audio/easyeffects/default.nix
++++ b/pkgs/applications/audio/easyeffects/default.nix
+@@ -1,6 +1,8 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , desktop-file-utils
+ , fetchFromGitHub
++, calf
+ , fftwFloat
+ , glib
+ , glibmm
+@@ -12,6 +14,7 @@
+ , libsamplerate
+ , libsndfile
+ , lilv
++, lsp-plugins
+ , lv2
+ , meson
+ , ninja
+@@ -23,6 +26,7 @@
+ , rubberband
+ , speexdsp
+ , wrapGAppsHook
++, zam-plugins
+ , zita-convolver
+ }:
+ 
+@@ -72,6 +76,24 @@ stdenv.mkDerivation rec {
+     patchShebangs meson_post_install.py
+   '';
+ 
++  preFixup =
++    let
++      lv2Plugins = [
++        calf # limiter, compressor exciter, bass enhancer and others
++        lsp-plugins # delay
++      ];
++      ladspaPlugins = [
++        rubberband # pitch shifting
++        zam-plugins # maximizer
++      ];
++    in
++    ''
++      gappsWrapperArgs+=(
++        --set LV2_PATH "${lib.makeSearchPath "lib/lv2" lv2Plugins}"
++        --set LADSPA_PATH "${lib.makeSearchPath "lib/ladspa" ladspaPlugins}"
++      )
++    '';
++
+   separateDebugInfo = true;
+ 
+   meta = with lib; {
