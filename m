@@ -1,52 +1,44 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lambda-11235" <lambda-11235@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsrecon: 0.9.1 -> 0.10.1
-Date: Sun, 11 Jul 2021 03:33:19 +0000
-Message-ID: <129889.c877735645@nixpkgs.nixlore.dev>
-In-Reply-To: <129889@nixpkgs.nixlore.dev>
-References: <129889@nixpkgs.nixlore.dev>
+Subject: bash_kernel 0.7.2: Jupyter kernel fails to run.
+Date: Sun, 11 Jul 2021 03:47:24 +0000
+Message-ID: <129906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129889#issuecomment-877735645
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129906
+X-GitHub-Login: lambda-11235
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129889` at e9a2fe1f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- dnsrecon
-
-  1 suggestion:
-
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '1.0.0' doesn't match anything in file 'dnsrecon.py'
-Near pkgs/tools/security/dnsrecon/default.nix:41:0:
+**Describe the bug**
+When running a Jupyter bash notebook the kernel fails with
 ```
-   |
-41 |     description = "DNS Enumeration Script";
-   | ^
+[I 20:37:18.473 NotebookApp] Kernel started: 1403ac24-1d89-49c8-bb6b-8a77ff21e0ee, name: bash
+/nix/store/zv167zw7gwr9h0gpkfcikdfqnscrd0q6-python3-3.8.9/bin/python3.8: No module named bash_kernel
 ```
---------
 
-Result of `nixpkgs-review pr 129889` at e9a2fe1f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Note that when using the `python3.8` interpreter `import bash_kernel` work without error.
 
-  1 package built successfully:
+**To Reproduce**
+1. Install python3 packages notebook and bash_kernel.
+2. Run `jupyter-notebook` and try to launch a bash notebook.
 
-- dnsrecon
+**Expected behavior**
+Jupyter should be able to import the bash_kernel module.
 
-  1 suggestion:
+**Notify maintainers**
+@zimbatm
 
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '1.0.0' doesn't match anything in file 'dnsrecon.py'
-Near pkgs/tools/security/dnsrecon/default.nix:41:0:
+**Metadata**
 ```
-   |
-41 |     description = "DNS Enumeration Script";
-   | ^
-```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.37, NixOS, 21.05.1408.9376bf7b342 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(root): `"nixos-21.05.1408.9376bf7b342"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129906
