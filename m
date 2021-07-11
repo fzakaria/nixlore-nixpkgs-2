@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ledger-live-desktop: fix missing gschema settings
-Date: Sun, 11 Jul 2021 14:23:48 +0000
-Message-ID: <106711.c877808757@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jul 2021 14:24:54 +0000
+Message-ID: <106711.c877808924@nixpkgs.nixlore.dev>
 In-Reply-To: <106711@nixpkgs.nixlore.dev>
 References: <106711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106711#issuecomment-877808757
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106711#issuecomment-877808924
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Still relevant
