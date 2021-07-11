@@ -1,15 +1,27 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "morganava" <morganava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: gupnp-1.2.0: 1 advisory [8.1]
-Date: Sun, 11 Jul 2021 10:06:03 +0000
-Message-ID: <128372.closed.1625997963@nixpkgs.nixlore.dev>
-In-Reply-To: <128372@nixpkgs.nixlore.dev>
-References: <128372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ricochet-refresh: init at 3.0.10
+Date: Sun, 11 Jul 2021 11:48:19 +0000
+Message-ID: <128440.rc667468891@nixpkgs.nixlore.dev>
+In-Reply-To: <128440.rc661050205@nixpkgs.nixlore.dev>
+References: <128440@nixpkgs.nixlore.dev> <128440.rc661050205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128372
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128440#discussion_r667468891
+X-GitHub-Login: morganava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/networking/instant-messengers/ricochet-refresh/default.nix b/pkgs/applications/networking/instant-messengers/ricochet-refresh/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  # nix by default strips binaries (to save space?) but there is
+> +  # an outstanding issue where this breaks if rpath is set to a longer value
+> +  # using patchelf prior
+> +  # see: https://github.com/NixOS/patchelf/issues/10
+> +  dontStrip = true;
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/blueprint-freespeech/ricochet-refresh/releases/download/v${version}-release/ricochet-refresh-${version}-linux-x86_64.tar.gz";
+
+No, this is a binary release
