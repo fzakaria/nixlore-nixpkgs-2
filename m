@@ -1,38 +1,85 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Jeremy Kolb" <kjeremy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] open-vm-tools: 11.2.5 -> 11.3.0
-Date: Sun, 11 Jul 2021 23:39:11 +0000
-Message-ID: <129978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] open-vm-tools: 11.2.5 -> 11.3.0
+Date: Sun, 11 Jul 2021 23:39:12 +0000
+Message-ID: <129978.patch.398cab1a2b7a@nixpkgs.nixlore.dev>
+In-Reply-To: <129978@nixpkgs.nixlore.dev>
+References: <129978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129978/commits/398cab1a2b7a957a5abc6a5f19089f09ae07df78
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Enables KMS for Wayland and installs the proper udev rules.
-
-Fixes #102388
-Fixes #45751
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Move to the latest version of open-vm-tools. This fixes automatic KMS.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129978
-base-commit: d8f8f31af9d77a48220e4e8a301d1e79774cb7d2
+ .../virtualization/open-vm-tools/default.nix  | 29 ++++---------------
+ 1 file changed, 5 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
+index e74799574443..2a87b9067884 100644
+--- a/pkgs/applications/virtualization/open-vm-tools/default.nix
++++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
+@@ -1,18 +1,19 @@
+ { stdenv, lib, fetchFromGitHub, makeWrapper, autoreconfHook, fetchpatch,
+-  fuse, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto,
++  bash, fuse, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto,
+   libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst,
+   pkg-config, glib, gdk-pixbuf-xlib, gtk3, gtkmm3, iproute2, dbus, systemd, which,
++  linux-pam, libdrm, udev,
+   withX ? true }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "open-vm-tools";
+-  version = "11.2.5";
++  version = "11.3.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "vmware";
+     repo   = "open-vm-tools";
+     rev    = "stable-${version}";
+-    sha256 = "sha256-Jv+NSKw/+l+b4lfVGgCZFlcTScO/WAO/d7DtI0FAEV4=";
++    sha256 = "1yfffxc7drr1hyg28jcvly7jn1bm4ca76lmma5ykbmba2qqszx49";
+   };
+ 
+   sourceRoot = "${src.name}/open-vm-tools";
+@@ -20,26 +21,10 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config ];
+-  buildInputs = [ fuse glib icu libdnet libmspack libtirpc openssl pam procps rpcsvc-proto xercesc ]
++  buildInputs = [ fuse glib icu libdnet libdrm libmspack libtirpc openssl pam procps rpcsvc-proto udev xercesc ]
+       ++ lib.optionals withX [ gdk-pixbuf-xlib gtk3 gtkmm3 libX11 libXext libXinerama libXi libXrender libXrandr libXtst ];
+ 
+-  patches = [
+-    # Fix building with glib 2.68. Remove after next release.
+-    # We drop AUTHORS due to conflicts when applying.
+-    # https://github.com/vmware/open-vm-tools/pull/505
+-    (fetchpatch {
+-      url = "https://github.com/vmware/open-vm-tools/commit/82931a1bcb39d5132910c7fb2ddc086c51d06662.patch";
+-      stripLen = 1;
+-      excludes = [ "AUTHORS" ];
+-      sha256 = "0yz5hnngr5vd4416hvmh8734a9vxa18d2xd37kl7if0p9vik6zlg";
+-    })
+-  ];
+-
+   postPatch = ''
+-     # Build bugfix for 10.1.0, stolen from Arch PKGBUILD
+-     mkdir -p common-agent/etc/config
+-     sed -i 's|.*common-agent/etc/config/Makefile.*|\\|' configure.ac
+-
+      sed -i 's,etc/vmware-tools,''${prefix}/etc/vmware-tools,' Makefile.am
+      sed -i 's,^confdir = ,confdir = ''${prefix},' scripts/Makefile.am
+      sed -i 's,usr/bin,''${prefix}/usr/bin,' scripts/Makefile.am
+@@ -60,10 +45,6 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   NIX_CFLAGS_COMPILE = builtins.toString [
+-    # igrone glib-2.62 deprecations
+-    # Drop in next stable release.
+-    "-DGLIB_DISABLE_DEPRECATION_WARNINGS"
+-
+     # fix build with gcc9
+     "-Wno-error=address-of-packed-member"
+     "-Wno-error=format-overflow"
