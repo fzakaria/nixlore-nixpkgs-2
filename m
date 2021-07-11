@@ -1,10 +1,12 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tea: use fetchFromGitea instead of fetchgit
-Date: Sun, 11 Jul 2021 18:56:11 +0000
-Message-ID: <129961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tea: use fetchFromGitea instead of fetchgit
+Date: Sun, 11 Jul 2021 18:56:12 +0000
+Message-ID: <129961.patch.91eea5481c7c@nixpkgs.nixlore.dev>
+In-Reply-To: <129961@nixpkgs.nixlore.dev>
+References: <129961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129961/commits/91eea5481c7c889a0817125a30bea7e85adcc27d
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,28 @@ Content-Transfer-Encoding: 8bit
 Function fetchFromGitea downloads source as tarball from gitea service
 instead of cloning whole repository, which is more bandwidth and cpu
 efficient.
-
-This commit does causes no rebuilds.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129961
-base-commit: 1fdd3cc60d4d9cf1037589ef5d5a2cceef9d4460
+ pkgs/tools/misc/tea/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/tea/default.nix b/pkgs/tools/misc/tea/default.nix
+index 06e54559db9a..a7af4fec7ba4 100644
+--- a/pkgs/tools/misc/tea/default.nix
++++ b/pkgs/tools/misc/tea/default.nix
+@@ -1,11 +1,13 @@
+-{ lib, buildGoModule, fetchgit }:
++{ lib, buildGoModule, fetchFromGitea }:
+ 
+ buildGoModule rec {
+   pname = "tea";
+   version = "0.7.0";
+ 
+-  src = fetchgit {
+-    url = "https://gitea.com/gitea/tea";
++  src = fetchFromGitea {
++    domain = "gitea.com";
++    owner = "gitea";
++    repo = "tea";
+     rev = "v${version}";
+     sha256 = "sha256-Kq+A6YELfBJ04t7pPnX8Ulh4NSMFn3AHggplLD9J8MY=";
+   };
