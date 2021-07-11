@@ -1,28 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.57.1 -> 1.58.0
-Date: Sun, 11 Jul 2021 03:08:58 +0000
-Message-ID: <129901.c877734054@nixpkgs.nixlore.dev>
-In-Reply-To: <129901@nixpkgs.nixlore.dev>
-References: <129901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webex: init at version 41.7.0.19440
+Date: Sun, 11 Jul 2021 03:10:00 +0000
+Message-ID: <129851.c877734134@nixpkgs.nixlore.dev>
+In-Reply-To: <129851@nixpkgs.nixlore.dev>
+References: <129851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129901#issuecomment-877734054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129851#issuecomment-877734134
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129901` at a88d1e5c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- vscodium
-- vscodium-fhs
-
---------
-
-Result of `nixpkgs-review pr 129901` at a88d1e5c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 129851` at 83d6c6eb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- vscodium
+- webex
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/instant-messengers/webex/default.nix:66:3:
+```
+   |
+66 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/networking/instant-messengers/webex/default.nix:49:3:
+```
+   |
+49 |   buildPhase = ''
+   |   ^
+```
