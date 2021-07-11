@@ -1,16 +1,28 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.4.9 -> 1.4.11
-Date: Sun, 11 Jul 2021 16:46:28 +0000
-Message-ID: <129939.c877830640@nixpkgs.nixlore.dev>
-In-Reply-To: <129939@nixpkgs.nixlore.dev>
-References: <129939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quill-qr: init at 0.1.0
+Date: Sun, 11 Jul 2021 16:50:11 +0000
+Message-ID: <129908.rc667507942@nixpkgs.nixlore.dev>
+In-Reply-To: <129908.patch.85f3a06c9f13@nixpkgs.nixlore.dev>
+References: <129908@nixpkgs.nixlore.dev> <129908.patch.85f3a06c9f13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129939#issuecomment-877830640
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129908#discussion_r667507942
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien, @SuperSandro2000, thanks.
-Regarding the `sha256` vs. `hash`, there is https://github.com/NixOS/nixpkgs/pull/112388
+> diff --git a/pkgs/tools/security/quill-qr/default.nix b/pkgs/tools/security/quill-qr/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  wrapperPath = with lib; makeBinPath [
+> +    qrencode
+> +    coreutils
+> +    jq
+> +    gzip
+> +    util-linux
+> +  ];
+> +
+
+```suggestion
+```
