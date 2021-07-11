@@ -1,16 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.4.9 -> 1.4.11
-Date: Sun, 11 Jul 2021 15:52:19 +0000
-Message-ID: <129939.c877823927@nixpkgs.nixlore.dev>
-In-Reply-To: <129939@nixpkgs.nixlore.dev>
-References: <129939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiojobs: 0.2.2 -> 0.3.0
+Date: Sun, 11 Jul 2021 15:55:05 +0000
+Message-ID: <129947.c877824303@nixpkgs.nixlore.dev>
+In-Reply-To: <129947@nixpkgs.nixlore.dev>
+References: <129947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129939#issuecomment-877823927
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129947#issuecomment-877824303
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked on matrix and apparently yes: https://github.com/NixOS/nixpkgs/pull/89308#issuecomment-643803495
-I see no reason to backport this PR (edit: anyway it's fine on 21.05 as well...)
+Result of `nixpkgs-review pr 129947` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.aiojobs
+- python39Packages.aiojobs
