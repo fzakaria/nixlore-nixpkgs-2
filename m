@@ -1,40 +1,32 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snakemake: 6.5.0 -> 6.5.3
-Date: Sun, 11 Jul 2021 14:41:03 +0000
-Message-ID: <129943.patch.45bed6d99f7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snakemake: 6.5.0 -> 6.5.3
+Date: Sun, 11 Jul 2021 14:41:47 +0000
+Message-ID: <129943.c877811188@nixpkgs.nixlore.dev>
 In-Reply-To: <129943@nixpkgs.nixlore.dev>
 References: <129943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129943/commits/45bed6d99f7b8ef9130e0bf60d1768be37e685f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129943#issuecomment-877811188
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/snakemake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[6.5.3] - 2021-07-06
+====================
+- Fixed a bug occuring when using --resources in the command line interface (johanneskoester).
+- Minor improvements in the docs (johanneskoester).
 
-diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
-index 8919f85e44d9..5ecde8396069 100644
---- a/pkgs/applications/science/misc/snakemake/default.nix
-+++ b/pkgs/applications/science/misc/snakemake/default.nix
-@@ -2,7 +2,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "snakemake";
--  version = "6.5.0";
-+  version = "6.5.3";
- 
-   propagatedBuildInputs = with python3Packages; [
-     appdirs
-@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "b166ec74537e02553fcaf0ddcffc32dfdb9dcaa1260af297a56eded6a179b2ee";
-+    sha256 = "a06839346425c74542e6e2e6047db3133cd747ef89e1ebd87dad1fbba041f62d";
-   };
- 
-   doCheck = false; # Tests depend on Google Cloud credentials at ${HOME}/gcloud-service-key.json
+[6.5.2] - 2021-07-02
+====================
+- Create directory pointed to by tmpdir resource if it does not yet exist (johanneskoester).
+- Use a single core again in dryrun if --cores is not specified (johanneskoester).
+- Bugfix for FTP remote provider (jmeppley).
+- Improved documentation (corneliusroemer).
+
+
+[6.5.1] - 2021-06-24
+====================
+- Extended best practices document (johanneskoester)
+- Restore ``-j all`` behavior for local execution as a (deprecated) way of running Snakemake on all cores. Recommended now: ``--cores all`` (johanneskoester).
+- Improved handling and better error messages for checkpoints (johanneskoester).
