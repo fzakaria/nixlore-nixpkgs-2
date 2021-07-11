@@ -1,38 +1,94 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swayr: init at 0.6.1
-Date: Sun, 11 Jul 2021 00:44:10 +0000
-Message-ID: <129902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swayr: init at 0.6.1
+Date: Sun, 11 Jul 2021 00:44:11 +0000
+Message-ID: <129902.patch.51dbc48b3bae@nixpkgs.nixlore.dev>
+In-Reply-To: <129902@nixpkgs.nixlore.dev>
+References: <129902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129902/commits/51dbc48b3baed382797a5009dc6a510a56028887
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://git.sr.ht/~tsdh/swayr
-
-Swayr is a window switcher (and more) for sway
-
-Swayr consists of a demon, and a client. The demon swayrd records window/workspace creations, deletions, and focus changes using sway's JSON IPC interface. The client swayr offers subcommands, see swayr --help, and sends them to the demon which executes them.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129902
-base-commit: 0c98c6bbc43daa8af7554a3efe1983c0c096d979
+ pkgs/tools/wayland/swayr/default.nix      | 30 +++++++++++++++++++++++
+ pkgs/tools/wayland/swayr/icon-paths.patch | 17 +++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 3 files changed, 49 insertions(+)
+ create mode 100644 pkgs/tools/wayland/swayr/default.nix
+ create mode 100644 pkgs/tools/wayland/swayr/icon-paths.patch
+
+diff --git a/pkgs/tools/wayland/swayr/default.nix b/pkgs/tools/wayland/swayr/default.nix
+new file mode 100644
+index 000000000000..24a830a7277c
+--- /dev/null
++++ b/pkgs/tools/wayland/swayr/default.nix
+@@ -0,0 +1,30 @@
++{ lib, fetchFromSourcehut, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "swayr";
++  version = "0.6.1";
++
++  src = fetchFromSourcehut {
++    owner = "~tsdh";
++    repo = "swayr";
++    rev = "v${version}";
++    sha256 = "1865064q8jb75nfb0hbx4swbbijpibm0n7m4cid8qgylzp4bxvs2";
++  };
++
++  cargoSha256 = "0w6zjnywifdlaw01xz2824lwm4b6r1b7r99wi3p12vgbrmks4jcr";
++
++  patches = [
++    ./icon-paths.patch
++  ];
++
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
++
++  meta = with lib; {
++    description = "A window switcher (and more) for sway";
++    homepage = "https://git.sr.ht/~tsdh/swayr";
++    license = with licenses; [ gpl3Plus ];
++    maintainers = with maintainers; [ artturin ];
++  };
++}
+diff --git a/pkgs/tools/wayland/swayr/icon-paths.patch b/pkgs/tools/wayland/swayr/icon-paths.patch
+new file mode 100644
+index 000000000000..8fafc4c4153c
+--- /dev/null
++++ b/pkgs/tools/wayland/swayr/icon-paths.patch
+@@ -0,0 +1,17 @@
++diff --git a/src/config.rs b/src/config.rs
++index de7d04b..291114b 100644
++--- a/src/config.rs
+++++ b/src/config.rs
++@@ -197,6 +197,12 @@ impl Default for Format {
++             ),
++             urgency_end: Some("</span>".to_string()),
++             icon_dirs: Some(vec![
+++                "/run/current-system/sw/share/icons/hicolor/scalable/apps".to_string(),
+++                "/run/current-system/sw/share/icons/hicolor/48x48/apps".to_string(),
+++                "/run/current-system/sw/share/pixmaps".to_string(),
+++                "~/.nix-profile/share/icons/hicolor/scalable/apps".to_string(),
+++                "~/.nix-profile/share/icons/hicolor/48x48/apps".to_string(),
+++                "~/.nix-profile/share/pixmaps".to_string(),
++                 "/usr/share/icons/hicolor/scalable/apps".to_string(),
++                 "/usr/share/icons/hicolor/48x48/apps".to_string(),
++                 "/usr/share/pixmaps".to_string(),
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d6b95e8f4a3..f3dede5b7e5c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2301,6 +2301,8 @@ in
+ 
+   swaycwd = callPackage ../tools/wayland/swaycwd { };
+ 
++  swayr = callPackage ../tools/wayland/swayr { };
++
+   wayland-utils = callPackage ../tools/wayland/wayland-utils { };
+ 
+   wayland-proxy-virtwl = callPackage ../tools/wayland/wayland-proxy-virtwl { };
