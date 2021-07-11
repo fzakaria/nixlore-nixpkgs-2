@@ -1,29 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n2n: init at 2.8
-Date: Sun, 11 Jul 2021 16:21:10 +0000
-Message-ID: <129914.rc667504483@nixpkgs.nixlore.dev>
-In-Reply-To: <129914.rc667482418@nixpkgs.nixlore.dev>
-References: <129914@nixpkgs.nixlore.dev> <129914.rc667482418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] p7zip: update owner info
+Date: Sun, 11 Jul 2021 16:22:50 +0000
+Message-ID: <129949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129914#discussion_r667504483
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129949
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/n2n/default.nix b/pkgs/tools/networking/n2n/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ autoconf automake pkg-config ];
-> +
-> +  preConfigure = ''
-> +    patchShebangs autogen.sh
-> +    ./autogen.sh
-> +  '';
+###### Motivation for this change
 
-> than adding a magic hook.
+The repo has been transferred from https://github.com/szcnick to https://github.com/jinfeihan57. GitHub's redirect works fine but it would be better if the info is updated.
 
-The hook is not magic, it is a shortcut.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129949
+base-commit: eed20f01e43e94f0adae14e8407e8ef386897060
