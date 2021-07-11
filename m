@@ -1,22 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-colors: init at 3.0.1
-Date: Sun, 11 Jul 2021 22:00:25 +0000
-Message-ID: <129972.rc667541003@nixpkgs.nixlore.dev>
-In-Reply-To: <129972.rc667539873@nixpkgs.nixlore.dev>
-References: <129972@nixpkgs.nixlore.dev> <129972.rc667539873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Gnome: Add appstream refresh so new apps are picked up
+Date: Sun, 11 Jul 2021 22:01:48 +0000
+Message-ID: <129907.c877867443@nixpkgs.nixlore.dev>
+In-Reply-To: <129907@nixpkgs.nixlore.dev>
+References: <129907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129972#discussion_r667541003
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129907#issuecomment-877867443
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/terminal-colors/default.nix b/pkgs/applications/misc/terminal-colors/default.nix
-> @@ -0,0 +1,37 @@
-> +{ stdenv, lib, help2man, python3, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "terminal-colors";
-
-Fixed
+So both this PR and https://github.com/NixOS/nixpkgs/pull/118100 solves the same issue (but differently)?
