@@ -1,73 +1,29 @@
-From: "Mihai Fufezan" <fufexan@pm.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] easyeffects: re-add plugins
-Date: Sun, 11 Jul 2021 20:41:35 +0000
-Message-ID: <129968.patch.2701ca547aa2@nixpkgs.nixlore.dev>
-In-Reply-To: <129968@nixpkgs.nixlore.dev>
-References: <129968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quill: init at 0.2.1
+Date: Sun, 11 Jul 2021 20:41:54 +0000
+Message-ID: <129881.rc667532928@nixpkgs.nixlore.dev>
+In-Reply-To: <129881.patch.6ca65a0946d9@nixpkgs.nixlore.dev>
+References: <129881@nixpkgs.nixlore.dev> <129881.patch.6ca65a0946d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129968/commits/2701ca547aa2f932c1554aee19793a2b98657cb0
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129881#discussion_r667532928
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/easyeffects/default.nix             | 24 ++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/security/quill/default.nix b/pkgs/tools/security/quill/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  registry = "file://local-registry";
+> +
+> +  preBuild = ''
+> +    export REGISTRY_TRANSPORT_PROTO_INCLUDES=${ic}/rs/registry/transport/proto
+> +    export IC_BASE_TYPES_PROTO_INCLUDES=${ic}/rs/types/base_types/proto
+> +    export IC_PROTOBUF_PROTO_INCLUDES=${ic}/rs/protobuf/def
+> +    export IC_NNS_COMMON_PROTO_INCLUDES=${ic}/rs/nns/common/proto
+> +    export PROTOC=$(which protoc)
 
-diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
-index 9bbbaf22f429..ee4d16d6b36d 100644
---- a/pkgs/applications/audio/easyeffects/default.nix
-+++ b/pkgs/applications/audio/easyeffects/default.nix
-@@ -1,6 +1,8 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , desktop-file-utils
- , fetchFromGitHub
-+, calf
- , fftwFloat
- , glib
- , glibmm
-@@ -12,6 +14,7 @@
- , libsamplerate
- , libsndfile
- , lilv
-+, lsp-plugins
- , lv2
- , meson
- , ninja
-@@ -23,6 +26,7 @@
- , rubberband
- , speexdsp
- , wrapGAppsHook
-+, zam-plugins
- , zita-convolver
- }:
- 
-@@ -72,6 +76,24 @@ stdenv.mkDerivation rec {
-     patchShebangs meson_post_install.py
-   '';
- 
-+  preFixup =
-+    let
-+      lv2Plugins = [
-+        calf # limiter, compressor exciter, bass enhancer and others
-+        lsp-plugins # delay
-+      ];
-+      ladspaPlugins = [
-+        rubberband # pitch shifting
-+        zam-plugins # maximizer
-+      ];
-+    in
-+    ''
-+      gappsWrapperArgs+=(
-+        --set LV2_PATH "${lib.makeSearchPath "lib/lv2" lv2Plugins}"
-+        --set LADSPA_PATH "${lib.makeSearchPath "lib/ladspa" ladspaPlugins}"
-+      )
-+    '';
-+
-   separateDebugInfo = true;
- 
-   meta = with lib; {
+```suggestion
+    export PROTOC=${buildPackages.protobuf}/bin/protoc
+```
