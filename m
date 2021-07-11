@@ -1,25 +1,37 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayr: init at 0.6.1
-Date: Sun, 11 Jul 2021 00:51:24 +0000
-Message-ID: <129902.c877723252@nixpkgs.nixlore.dev>
-In-Reply-To: <129902@nixpkgs.nixlore.dev>
-References: <129902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] setup.sh: fix faulty array inclusion condition
+Date: Sun, 11 Jul 2021 01:15:16 +0000
+Message-ID: <129903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129902#issuecomment-877723252
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129903
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the default config hardcodes icon dirs, i'll try to fix it
+###### Motivation for this change
 
-```icon_dirs = [
-    '/usr/share/icons/hicolor/scalable/apps',
-    '/usr/share/icons/hicolor/48x48/apps',
-    '/usr/share/pixmaps',
-]
-```
+Fixing breakage on https://github.com/NixOS/nixpkgs/pull/129506
 
-reported upstream
-https://todo.sr.ht/~tsdh/swayr/3
+I haven't finished all the tests on my local. I'm opening this in case there is a faster/more comprehensive way to test on hydra
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129903
+base-commit: b7e408dd17f6868ff5d3f50d4b44eaee067412cc
