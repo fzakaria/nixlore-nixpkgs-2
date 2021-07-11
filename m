@@ -1,27 +1,17 @@
 From: "morganava" <morganava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ricochet-refresh: init at 3.0.10
-Date: Sun, 11 Jul 2021 11:48:19 +0000
-Message-ID: <128440.rc667468891@nixpkgs.nixlore.dev>
-In-Reply-To: <128440.rc661050205@nixpkgs.nixlore.dev>
-References: <128440@nixpkgs.nixlore.dev> <128440.rc661050205@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jul 2021 11:50:01 +0000
+Message-ID: <128440.c877785874@nixpkgs.nixlore.dev>
+In-Reply-To: <128440@nixpkgs.nixlore.dev>
+References: <128440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128440#discussion_r667468891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128440#issuecomment-877785874
 X-GitHub-Login: morganava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/ricochet-refresh/default.nix b/pkgs/applications/networking/instant-messengers/ricochet-refresh/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  # nix by default strips binaries (to save space?) but there is
-> +  # an outstanding issue where this breaks if rpath is set to a longer value
-> +  # using patchelf prior
-> +  # see: https://github.com/NixOS/patchelf/issues/10
-> +  dontStrip = true;
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/blueprint-freespeech/ricochet-refresh/releases/download/v${version}-release/ricochet-refresh-${version}-linux-x86_64.tar.gz";
+Ok I believe that is all of your feedback resolved. It took quite a bit of finagling to get the copyDesktopItem script to run properly. Your documentation should probably be updated to include how to use it.
 
-No, this is a binary release
+In general, it's a bit hard to figure out what the current best-practices are for new packages.
