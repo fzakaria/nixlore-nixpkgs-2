@@ -1,12 +1,12 @@
 From: "Matthew Leach" <dev@mattleach.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] direwolf: use hamlib 4.2
-Date: Sun, 11 Jul 2021 16:33:12 +0000
-Message-ID: <129950.patch.60354bc4ea0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] gpredict: use hamlib 4.2
+Date: Sun, 11 Jul 2021 16:33:13 +0000
+Message-ID: <129950.patch.a7fe887c538a@nixpkgs.nixlore.dev>
 In-Reply-To: <129950@nixpkgs.nixlore.dev>
 References: <129950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129950/commits/60354bc4ea0b6ed4fd58b53e51438e0eb384de62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129950/commits/a7fe887c538a25674a2960489895a992fe841d21
 X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 162a29c7f66d..53727238adbe 100644
+index 53727238adbe..2e3ea88125ce 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23520,7 +23520,9 @@ in
-     inherit (pkgs.gnome2) libart_lgpl libgnomeui;
-   };
+@@ -5471,7 +5471,9 @@ in
  
--  direwolf = callPackage ../applications/radio/direwolf { };
-+  direwolf = callPackage ../applications/radio/direwolf {
+   gpp = callPackage ../development/tools/gpp { };
+ 
+-  gpredict = callPackage ../applications/science/astronomy/gpredict { };
++  gpredict = callPackage ../applications/science/astronomy/gpredict {
 +    hamlib = hamlib_4;
 +  };
  
-   dirt = callPackage ../applications/audio/dirt {};
+   gptfdisk = callPackage ../tools/system/gptfdisk { };
  
