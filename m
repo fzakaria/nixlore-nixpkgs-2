@@ -1,15 +1,19 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: 2.5.3 -> 3.0.5
-Date: Sun, 11 Jul 2021 17:14:15 +0000
-Message-ID: <129911.closed.1626023655@nixpkgs.nixlore.dev>
-In-Reply-To: <129911@nixpkgs.nixlore.dev>
-References: <129911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.ImageExifTool: 12.16 -> 12.29
+Date: Sun, 11 Jul 2021 17:14:32 +0000
+Message-ID: <129936.r703607968@nixpkgs.nixlore.dev>
+In-Reply-To: <129936@nixpkgs.nixlore.dev>
+References: <129936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129911
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129936#pullrequestreview-703607968
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
