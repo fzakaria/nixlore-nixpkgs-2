@@ -1,29 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portaudio: 190600-20161030 -> 190700_20210406
-Date: Sun, 11 Jul 2021 21:09:46 +0000
-Message-ID: <129928.rc667535891@nixpkgs.nixlore.dev>
-In-Reply-To: <129928.patch.9d1ef5706ad5@nixpkgs.nixlore.dev>
-References: <129928@nixpkgs.nixlore.dev> <129928.patch.9d1ef5706ad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbsd: Split out path merging from bsd setup hook
+Date: Sun, 11 Jul 2021 21:11:08 +0000
+Message-ID: <129971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129928#discussion_r667535891
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129971
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
-> @@ -1,32 +1,31 @@
-> [...]
->  stdenv.mkDerivation {
-> -  name = "portaudio-190600-20161030";
-> +  name = "portaudio-190700_20210406";
->  
->    src = fetchurl {
-> -    url = "http://www.portaudio.com/archives/pa_stable_v190600_20161030.tgz";
-> -    sha256 = "04qmin6nj144b8qb9kkd9a52xfvm0qdgm8bg8jbl7s3frmyiv8pm";
-> +    url = "http://files.portaudio.com/archives/pa_stable_v190700_20210406.tgz";
+###### Motivation for this change
 
-```suggestion
-    url = "http://files.portaudio.com/archives/pa_stable_v${190700_20210406}.tgz";
-```
+I plan on doing the sources for FreeBSD differently. Indeed we might
+want to change this for NetBSD too eventually.
+
+In any event, the way we manage sources is not intrinsically the same
+across BSDs so it makes sense to pull this out.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129971
+base-commit: babb761ac622c87ca51dbcede7668c73ba1217df
