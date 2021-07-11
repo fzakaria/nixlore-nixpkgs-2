@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt-offline: 1.8.1 -> 1.8.2
-Date: Wed, 07 Jul 2021 22:38:15 +0000
-Message-ID: <90298.closed.1625697495@nixpkgs.nixlore.dev>
-In-Reply-To: <90298@nixpkgs.nixlore.dev>
-References: <90298@nixpkgs.nixlore.dev>
+Subject: Re: p11-kit binaries are in p11-kit.dev
+Date: Sun, 11 Jul 2021 13:23:34 +0000
+Message-ID: <90156.c877799296@nixpkgs.nixlore.dev>
+In-Reply-To: <90156@nixpkgs.nixlore.dev>
+References: <90156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90298
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90156#issuecomment-877799296
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
