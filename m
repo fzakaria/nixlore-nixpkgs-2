@@ -1,27 +1,43 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] idutils: fix by using latest gnulib
-Date: Sun, 11 Jul 2021 09:27:31 +0000
-Message-ID: <129904.rc667451306@nixpkgs.nixlore.dev>
-In-Reply-To: <129904.patch.95172d9ebefc@nixpkgs.nixlore.dev>
-References: <129904@nixpkgs.nixlore.dev> <129904.patch.95172d9ebefc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hepmc3: 3.2.3 -> 3.2.4
+Date: Sun, 11 Jul 2021 09:38:43 +0000
+Message-ID: <129918.c877770230@nixpkgs.nixlore.dev>
+In-Reply-To: <129918@nixpkgs.nixlore.dev>
+References: <129918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129904#discussion_r667451306
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129918#issuecomment-877770230
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/idutils/default.nix b/pkgs/tools/misc/idutils/default.nix
-> @@ -1,27 +1,31 @@
-> [...]
-> +    (cd gnulib-tests; rm -r !(Makefile.am))
-> +    shopt -u extglob
-> +    substituteInPlace ./configure.ac --replace "AC_PREREQ(2.61)" "AC_PREREQ(2.64)"
-> +    ./bootstrap --force --gnulib-srcdir=${gnulib} --skip-po --bootstrap-sync --no-git
->      '';
->  
-> -  buildInputs = lib.optional stdenv.isLinux emacs;
-> +  buildInputs = [ gnulib autoconf bison automake gettext gperf texinfo perl rsync gawk ] ++ lib.optional stdenv.isLinux emacs;
+Result of `nixpkgs-review pr 129918` at 0f229740 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The `autoconf`,  `authomake`, `bison`, `texinfo`, `perl`, `rsync` and `gawk` all likely should be in `nativeBuildInputs` unless they are used as runtime dependencies. Also I assume you remembered to try using `autoreconfHook`, right?
+  3 packages built successfully:
+
+- hepmc3
+- python38Packages.hepmc3
+- python39Packages.hepmc3
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/physics/hepmc3/default.nix:44:5:
+```
+   |
+44 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 129918` at 0f229740 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- hepmc3
+- python38Packages.hepmc3
+- python39Packages.hepmc3
