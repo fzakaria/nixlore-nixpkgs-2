@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup.sh: fix faulty array inclusion condition
-Date: Sun, 11 Jul 2021 05:20:58 +0000
-Message-ID: <129903.c877743498@nixpkgs.nixlore.dev>
-In-Reply-To: <129903@nixpkgs.nixlore.dev>
-References: <129903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: groundwork to enable LLVM/LTO builds
+Date: Sun, 11 Jul 2021 05:33:26 +0000
+Message-ID: <129806.c877744386@nixpkgs.nixlore.dev>
+In-Reply-To: <129806@nixpkgs.nixlore.dev>
+References: <129806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129903#issuecomment-877743498
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129806#issuecomment-877744386
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the two scripts are functionaly equivalent, but trying to prove this while staging-next is blocked does not seem like a good idea.
+Okay, I got a fully LTO'd kernel built with LLVM under Nix. It isn't pretty though, our tooling just isn't ready for this yet.
+
+I'll push to my repo in a bit and post a link here.
