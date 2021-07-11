@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tea: use fetchFromGitea instead of fetchgit
-Date: Sun, 11 Jul 2021 21:37:12 +0000
-Message-ID: <129961.merged.1626039432@nixpkgs.nixlore.dev>
-In-Reply-To: <129961@nixpkgs.nixlore.dev>
-References: <129961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pidgin: 2.13.0 -> 2.14.6
+Date: Sun, 11 Jul 2021 21:38:29 +0000
+Message-ID: <129962.rc667538850@nixpkgs.nixlore.dev>
+In-Reply-To: <129962.patch.7997c258db3f@nixpkgs.nixlore.dev>
+References: <129962@nixpkgs.nixlore.dev> <129962.patch.7997c258db3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129962#discussion_r667538850
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07a318da2ad3d5765ea9e56a003aef1bd1190ead.
+> diff --git a/pkgs/development/libraries/libgnt/default.nix b/pkgs/development/libraries/libgnt/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "An ncurses toolkit for creating text-mode graphical user interfaces";
+> +    homepage = "https://keep.imfreedom.org/libgnt/libgnt/";
+> +    license = licenses.gpl2Plus;
+> +    platforms = platforms.unix;
+> +  };
+> +}
+> +
+
+One final new line to much.
