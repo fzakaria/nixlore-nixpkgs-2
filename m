@@ -1,15 +1,29 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] ccls: set resource directory
-Date: Sun, 11 Jul 2021 16:18:50 +0000
-Message-ID: <129944.merged.1626020330@nixpkgs.nixlore.dev>
-In-Reply-To: <129944@nixpkgs.nixlore.dev>
-References: <129944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n2n: init at 2.8
+Date: Sun, 11 Jul 2021 16:21:10 +0000
+Message-ID: <129914.rc667504483@nixpkgs.nixlore.dev>
+In-Reply-To: <129914.rc667482418@nixpkgs.nixlore.dev>
+References: <129914@nixpkgs.nixlore.dev> <129914.rc667482418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129944
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129914#discussion_r667504483
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as f130eb0777a30d3cb491153649540ac752d2cbd0.
+> diff --git a/pkgs/tools/networking/n2n/default.nix b/pkgs/tools/networking/n2n/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ autoconf automake pkg-config ];
+> +
+> +  preConfigure = ''
+> +    patchShebangs autogen.sh
+> +    ./autogen.sh
+> +  '';
+
+> than adding a magic hook.
+
+The hook is not magic, it is a shortcut.
