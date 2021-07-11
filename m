@@ -1,40 +1,399 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/kea: init
-Date: Sun, 11 Jul 2021 23:44:19 +0000
-Message-ID: <129980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/kea: init
+Date: Sun, 11 Jul 2021 23:44:20 +0000
+Message-ID: <129980.patch.caf70ceed4f6@nixpkgs.nixlore.dev>
+In-Reply-To: <129980@nixpkgs.nixlore.dev>
+References: <129980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129980/commits/caf70ceed4f6184a046f3ff6e5dd694b0545ef1b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- [x] Adds module for the Kea DHCP servers.
-- [x] Updates the kea prometheus-exporter module to be compatible with the kea module.
-- [x] Update to the prometheus-exporters default serviceConfig, so a specific username can be set, and still be overridden by endusers.
-- [x] Adopt maintainership of kea
-- [x] NixOS test for kea
-- [x] Changelog entry
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129980
-base-commit: 5e9429689a988bac273a98b3f85cb71d1aa15eb0
+ nixos/modules/module-list.nix             |   1 +
+ nixos/modules/services/networking/kea.nix | 361 ++++++++++++++++++++++
+ 2 files changed, 362 insertions(+)
+ create mode 100644 nixos/modules/services/networking/kea.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f510f3951615..28f36ca82b9e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -727,6 +727,7 @@
+   ./services/networking/iwd.nix
+   ./services/networking/jicofo.nix
+   ./services/networking/jitsi-videobridge.nix
++  ./services/networking/kea.nix
+   ./services/networking/keepalived/default.nix
+   ./services/networking/keybase.nix
+   ./services/networking/kippo.nix
+diff --git a/nixos/modules/services/networking/kea.nix b/nixos/modules/services/networking/kea.nix
+new file mode 100644
+index 000000000000..72773b83a496
+--- /dev/null
++++ b/nixos/modules/services/networking/kea.nix
+@@ -0,0 +1,361 @@
++{ config
++, lib
++, pkgs
++, ...
++}:
++
++with lib;
++
++let
++  cfg = config.services.kea;
++
++  format = pkgs.formats.json {};
++
++  ctrlAgentConfig = format.generate "kea-ctrl-agent.conf" {
++    Control-agent = cfg.ctrl-agent.settings;
++  };
++  dhcp4Config = format.generate "kea-dhcp4.conf" {
++    Dhcp4 = cfg.dhcp4.settings;
++  };
++  dhcp6Config = format.generate "kea-dhcp6.conf" {
++    Dhcp6 = cfg.dhcp6.settings;
++  };
++  dhcpDdnsConfig = format.generate "kea-dhcp-ddns.conf" {
++    DhcpDdns = cfg.dhcp-ddns.settings;
++  };
++
++  package = pkgs.kea;
++in
++{
++  options.services.kea = with types; {
++    ctrl-agent = mkOption {
++      description = ''
++        Kea Control Agent configuration
++      '';
++      default = {};
++      type = submodule {
++        options = {
++          enable = mkEnableOption "Kea Control Agent";
++
++          extraArgs = mkOption {
++            type = listOf str;
++            default = [];
++            description = ''
++              List of additonal arguments to pass to the daemon.
++            '';
++          };
++
++          settings = mkOption {
++            type = format.type;
++            default = null;
++            description = ''
++              Kea Control Agent configuration as an attribute set, see <link xlink:href="https://kea.readthedocs.io/en/kea-${package.version}/arm/agent.html"/>.
++            '';
++          };
++        };
++      };
++    };
++
++    dhcp4 = mkOption {
++      description = ''
++        DHCP4 Server configuration
++      '';
++      default = {};
++      type = submodule {
++        options = {
++          enable = mkEnableOption "Kea DHCP4 server";
++
++          extraArgs = mkOption {
++            type = listOf str;
++            default = [];
++            description = ''
++              List of additonal arguments to pass to the daemon.
++            '';
++          };
++
++          settings = mkOption {
++            type = format.type;
++            default = null;
++            example = {
++              valid-lifetime = 4000;
++              renew-timer = 1000;
++              rebind-timer = 2000;
++              interfaces-config = {
++                interfaces = [
++                  "eth0"
++                ];
++              };
++              lease-database = {
++                type = "memfile";
++                persist = true;
++                name = "/var/lib/kea/dhcp4.leases";
++              };
++              subnet4 = [ {
++                subnet = "192.0.2.0/24";
++                pools = [ {
++                  pool = "192.0.2.100 - 192.0.2.240";
++                } ];
++              } ];
++            };
++            description = ''
++              Kea DHCP4 configuration as an attribute set, see <link xlink:href="https://kea.readthedocs.io/en/kea-${package.version}/arm/dhcp4-srv.html"/>.
++            '';
++          };
++        };
++      };
++    };
++
++    dhcp6 = mkOption {
++      description = ''
++        DHCP6 Server configuration
++      '';
++      default = {};
++      type = submodule {
++        options = {
++          enable = mkEnableOption "Kea DHCP6 server";
++
++          extraArgs = mkOption {
++            type = listOf str;
++            default = [];
++            description = ''
++              List of additonal arguments to pass to the daemon.
++            '';
++          };
++
++          settings = mkOption {
++            type = format.type;
++            default = null;
++            example = {
++              valid-lifetime = 4000;
++              renew-timer = 1000;
++              rebind-timer = 2000;
++              preferred-lifetime = 3000;
++              interfaces-config = {
++                interfaces = [
++                  "eth0"
++                ];
++              };
++              lease-database = {
++                type = "memfile";
++                persist = true;
++                name = "/var/lib/kea/dhcp6.leases";
++              };
++              subnet6 = [ {
++                subnet = "2001:db8:1::/64";
++                pools = [ {
++                  pool = "2001:db8:1::1-2001:db8:1::ffff";
++                } ];
++              } ];
++            };
++            description = ''
++              Kea DHCP6 configuration as an attribute set, see <link xlink:href="https://kea.readthedocs.io/en/kea-${package.version}/arm/dhcp6-srv.html"/>.
++            '';
++          };
++        };
++      };
++    };
++
++    dhcp-ddns = mkOption {
++      description = ''
++        Kea DHCP-DDNS configuration
++      '';
++      default = {};
++      type = submodule {
++        options = {
++          enable = mkEnableOption "Kea DDNS server";
++
++          extraArgs = mkOption {
++            type = listOf str;
++            default = [];
++            description = ''
++              List of additonal arguments to pass to the daemon.
++            '';
++          };
++
++          settings = mkOption {
++            type = format.type;
++            default = null;
++            example = {
++              ip-address = "127.0.0.1";
++              port = 53001;
++              dns-server-timeout = 100;
++              ncr-protocol = "UDP";
++              ncr-format = "JSON";
++              tsig-keys = [ ];
++              forward-ddns = {
++                ddns-domains = [ ];
++              };
++              reverse-ddns = {
++                ddns-domains = [ ];
++              };
++            };
++            description = ''
++              Kea DHCP-DDNS configuration as an attribute set, see <link xlink:href="https://kea.readthedocs.io/en/kea-${package.version}/arm/ddns.html"/>.
++            '';
++          };
++        };
++      };
++    };
++  };
++
++  config = let
++    commonServiceConfig = {
++      ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++      DynamicUser = true;
++      User = "kea";
++      ConfigurationDirectory = "kea";
++      RuntimeDirectory = "kea";
++      StateDirectory = "kea";
++      UMask = "0077";
++    };
++  in mkIf (cfg.ctrl-agent.enable || cfg.dhcp4.enable || cfg.dhcp6.enable || cfg.dhcp-ddns.enable) (mkMerge [
++  {
++    environment.systemPackages = [ package ];
++  }
++
++  (mkIf cfg.ctrl-agent.enable {
++
++    environment.etc."kea/ctrl-agent.conf".source = ctrlAgentConfig;
++
++    systemd.services.kea-ctrl-agent = {
++      description = "Kea Control Agent";
++      documentation = [
++        "man:kea-ctrl-agent(8)"
++        "https://kea.readthedocs.io/en/kea-${package.version}/arm/agent.html"
++      ];
++
++      after = [
++        "network-online.target"
++        "time-sync.target"
++      ];
++      wantedBy = [
++        "kea-dhcp4-server.service"
++        "kea-dhcp6-server.service"
++        "kea-dhcp-ddns-server.service"
++      ];
++
++      environment = {
++        KEA_PIDFILE_DIR = "/run/kea";
++      };
++
++      serviceConfig = {
++        ExecStart = "${package}/bin/kea-ctrl-agent -c /etc/kea/ctrl-agent.conf ${lib.escapeShellArgs cfg.dhcp4.extraArgs}";
++        KillMode = "process";
++        Restart = "on-failure";
++      } // commonServiceConfig;
++    };
++  })
++
++  (mkIf cfg.dhcp4.enable {
++
++    environment.etc."kea/dhcp4-server.conf".source = dhcp4Config;
++
++    systemd.services.kea-dhcp4-server = {
++      description = "Kea DHCP4 Server";
++      documentation = [
++        "man:kea-dhcp4(8)"
++        "https://kea.readthedocs.io/en/kea-${package.version}/arm/dhcp4-srv.html"
++      ];
++
++      after = [
++        "network-online.target"
++        "time-sync.target"
++      ];
++      wantedBy = [
++        "multi-user.target"
++      ];
++
++      environment = {
++        KEA_PIDFILE_DIR = "/run/kea";
++      };
++
++      serviceConfig = {
++        ExecStart = "${package}/bin/kea-dhcp4 -c /etc/kea/dhcp4-server.conf ${lib.escapeShellArgs cfg.dhcp4.extraArgs}";
++        # Kea does not request capabilities by itself
++        AmbientCapabilities = [
++          "CAP_NET_BIND_SERVICE"
++          "CAP_NET_RAW"
++        ];
++        CapabilityBoundingSet = [
++          "CAP_NET_BIND_SERVICE"
++          "CAP_NET_RAW"
++        ];
++      } // commonServiceConfig;
++    };
++  })
++
++  (mkIf cfg.dhcp6.enable {
++
++    environment.etc."kea/dhcp6-server.conf".source = dhcp6Config;
++
++    systemd.services.kea-dhcp6-server = {
++      description = "Kea DHCP6 Server";
++      documentation = [
++        "man:kea-dhcp6(8)"
++        "https://kea.readthedocs.io/en/kea-${package.version}/arm/dhcp6-srv.html"
++      ];
++
++      after = [
++        "network-online.target"
++        "time-sync.target"
++      ];
++      wantedBy = [
++        "multi-user.target"
++      ];
++
++      environment = {
++        KEA_PIDFILE_DIR = "/run/kea";
++      };
++
++      serviceConfig = {
++        ExecStart = "${package}/bin/kea-dhcp6 -c /etc/kea/dhcp6-server.conf ${lib.escapeShellArgs cfg.dhcp6.extraArgs}";
++        # Kea does not request capabilities by itself
++        AmbientCapabilities = [
++          "CAP_NET_BIND_SERVICE"
++        ];
++        CapabilityBoundingSet = [
++          "CAP_NET_BIND_SERVICE"
++        ];
++      } // commonServiceConfig;
++    };
++  })
++
++  (mkIf cfg.dhcp-ddns.enable {
++
++    environment.etc."kea/dhcp-ddns.conf".source = dhcpDdnsConfig;
++
++    systemd.services.kea-dhcp-ddns-server = {
++      description = "Kea DHCP-DDNS Server";
++      documentation = [
++        "man:kea-dhcp-ddns(8)"
++        "https://kea.readthedocs.io/en/kea-${package.version}/arm/ddns.html"
++      ];
++
++      after = [
++        "network-online.target"
++        "time-sync.target"
++      ];
++      wantedBy = [
++        "multi-user.target"
++      ];
++
++      environment = {
++        KEA_PIDFILE_DIR = "/run/kea";
++      };
++
++      serviceConfig = {
++        ExecStart = "${package}/bin/kea-dhcp-ddns -c /etc/kea/dhcp-ddns.conf ${lib.escapeShellArgs cfg.dhcp-ddns.extraArgs}";
++        AmbientCapabilites = [
++          "CAP_NET_BIND_SERVICE"
++        ];
++        CapabilityBoundingSet = [
++          "CAP_NET_BIND_SERVICE"
++        ];
++      } // commonServiceConfig;
++    };
++  })
++
++  ]);
++
++  meta.maintainers = with maintainers; [ hexa ];
++}
