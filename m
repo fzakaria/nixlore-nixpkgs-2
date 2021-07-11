@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_frama-c:_23.0-rc1_=E2=86=92_23.0?=
-Date: Sun, 11 Jul 2021 21:12:44 +0000
-Message-ID: <129768.r703623742@nixpkgs.nixlore.dev>
-In-Reply-To: <129768@nixpkgs.nixlore.dev>
-References: <129768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pure-prompt: 1.16.0 -> 1.17.0
+Date: Sun, 11 Jul 2021 21:17:34 +0000
+Message-ID: <129970.r703624060@nixpkgs.nixlore.dev>
+In-Reply-To: <129970@nixpkgs.nixlore.dev>
+References: <129970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129768#pullrequestreview-703623742
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129970#pullrequestreview-703624060
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Reviewed-by: pacien <pacien@users.noreply.github.com>
