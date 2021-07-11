@@ -1,17 +1,21 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "dawidsowa" <dawidsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] avro-cpp: 1.8.2 -> 1.10.2
-Date: Sun, 11 Jul 2021 19:08:21 +0000
-Message-ID: <129416.r703615702@nixpkgs.nixlore.dev>
-In-Reply-To: <129416@nixpkgs.nixlore.dev>
-References: <129416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.18.0 -> 1.18.1
+Date: Sun, 11 Jul 2021 21:54:56 +0000
+Message-ID: <129482.r703626467@nixpkgs.nixlore.dev>
+In-Reply-To: <129482@nixpkgs.nixlore.dev>
+References: <129482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129416#pullrequestreview-703615702
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129482#pullrequestreview-703626467
+X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: liff <liff@users.noreply.github.com>
+LGTM
+
+Tested on Fedora 34
+
+Reviewed-by: dawidsowa <dawidsowa@users.noreply.github.com>
