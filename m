@@ -1,33 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.ImageExifTool: 12.16 -> 12.29
-Date: Sun, 11 Jul 2021 16:53:10 +0000
-Message-ID: <129936.c877831462@nixpkgs.nixlore.dev>
-In-Reply-To: <129936@nixpkgs.nixlore.dev>
-References: <129936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cobalt: fix darwin build
+Date: Sun, 11 Jul 2021 16:54:13 +0000
+Message-ID: <129758.merged.1626022453@nixpkgs.nixlore.dev>
+In-Reply-To: <129758@nixpkgs.nixlore.dev>
+References: <129758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129936#issuecomment-877831462
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129758
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  15 packages built:
-
-- digikam
-- exiftool (perl532Packages.ImageExifTool)
-- fgallery
-- gcstar
-- hugin
-- mat2 (python38Packages.mat2)
-- megapixels
-- metadata-cleaner
-- pdf-redact-tools
-- perl530Packages.ImageExifTool
-- python39Packages.mat2
-- rapid-photo-downloader
-- shutter
-- styx
-- timelapse-deflicker
+Merged into master as b15ff3e91ebc2510410ed605bfb0f1dcdf230611.
