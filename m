@@ -1,13 +1,13 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] setup.sh: fix faulty array inclusion condition
-Date: Sun, 11 Jul 2021 02:34:02 +0000
-Message-ID: <129903.rc667410813@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jul 2021 02:36:50 +0000
+Message-ID: <129903.rc667411061@nixpkgs.nixlore.dev>
 In-Reply-To: <129903.rc667409476@nixpkgs.nixlore.dev>
 References: <129903@nixpkgs.nixlore.dev> <129903.rc667409476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129903#discussion_r667410813
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129903#discussion_r667411061
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,5 +22,30 @@ Content-Transfer-Encoding: 8bit
 > -    fi
 > +    for el in "${!var:-}[@]"; do
 
-Oh wow, I just realised, I was testing in another shell, this doesn't work in bash. My apologies!
-I was testing with osh, that I assumed to be equivalent, but in this case it is not.
+Running that outputs:
+
+```
+el: one[@]
+```
+
+So exactly *not* what it's supposed to do, it *should* do something like this:
+
+```bash
+array=(one two three)
+elementRef=two
+ref=array
+refSlice="$ref[*]"
+for el in "${!refSlice}"; do
+  echo "el: $el"
+  if [[ "$el" = "$elementRef" ]]; then
+    echo "success"
+    return 0
+  fi
+done
+```
+
+Output:
+
+```
+el: one two three
+```
