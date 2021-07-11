@@ -1,49 +1,51 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "John-Rodriguez-Git" <John-Rodriguez-Git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquibase: 4.4.0 -> 4.4.1
-Date: Sun, 11 Jul 2021 19:09:32 +0000
-Message-ID: <129960.c877847171@nixpkgs.nixlore.dev>
-In-Reply-To: <129960@nixpkgs.nixlore.dev>
-References: <129960@nixpkgs.nixlore.dev>
+Subject: cinnamon applets
+Date: Sun, 11 Jul 2021 19:10:14 +0000
+Message-ID: <129963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129960#issuecomment-877847171
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129963
+X-GitHub-Login: John-Rodriguez-Git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129960` at 77155ed2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+In cinnamon you can add applets to your Panel, like this:
+![2021-07-11_20-48](https://user-images.githubusercontent.com/87267596/125206824-6fdbba00-e289-11eb-825a-bb5d75b6bc22.png)
+Cinnamon has its own Applet manager:
+![2021-07-11_20-50](https://user-images.githubusercontent.com/87267596/125206856-96015a00-e289-11eb-994f-0aa0eb204529.png)
+Which installs Applets from https://cinnamon-spices.linuxmint.com/applets/popular git repo: https://github.com/linuxmint/cinnamon-spices-applets
 
-  1 package built successfully:
-
-- liquibase
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/tools/database/liquibase/default.nix:64:5:
+Some Applets work, some require other packages to be installed.
+I have a problem with the System Monitor: https://cinnamon-spices.linuxmint.com/applets/view/88
+It cant find Gtop: https://github.com/linuxmint/cinnamon-spices-applets/blob/8c42fc0e080e17a609e48ac52316321835ae02e6/sysmonitor%40orcus/files/sysmonitor%40orcus/3.2/applet.js#L86
+https://github.com/linuxmint/cinnamon-spices-applets/blob/master/sysmonitor%40orcus/files/sysmonitor%40orcus/3.2/init.js#L6
+I already installed nix-env -iA nixos.libgtop but the applet still doesnt work, this is the error thats printed to the console, if I `cinnamon --replace`
 ```
-   |
-64 |     maintainers = with maintainers; [ ];
-   |     ^
+Cjs-Message: 21:12:27.611: JS LOG: [LookingGlass/info] Requiring GTop, version none: Typelib file for namespace 'GTop' (any version) not found
+Cjs-Message: 21:12:27.612: JS LOG: [LookingGlass/trace] 
+<----------------
+anonymous@/home/linux/.local/share/cinnamon/applets/sysmonitor@orcus/3.2/init.js:8:5
+createExports@/nix/store/mcgfxmdqp7k0sg6jy91gwq9whii235g6-cinnamon-common-4.8.6/share/cinnamon/js/misc/fileUtils.js:219:11
+requireModule@/nix/store/mcgfxmdqp7k0sg6jy91gwq9whii235g6-cinnamon-common-4.8.6/share/cinnamon/js/misc/fileUtils.js:281:16
+require@/nix/store/mcgfxmdqp7k0sg6jy91gwq9whii235g6-cinnamon-common-4.8.6/share/cinnamon/js/misc/fileUtils.js:222:24
+anonymous@/home/linux/.local/share/cinnamon/applets/sysmonitor@orcus/3.2/providers.js:6:23
+createExports@/nix/store/mcgfxmdqp7k0sg6jy91gwq9whii235g6-cinnamon-common-4.8.6/share/cinnamon/js/misc/fileUtils.js:219:11
+requireModule@/nix/store/mcgfxmdqp7k0sg6jy91gwq9whii235g6-cinnamon-common-4.8.6/share/cinnamon/js/misc/fileUtils.js:281:16
+require@/nix/store/mcgfxmdqp7k0sg6jy91gwq9whii235g6-cinnamon-common-4.8.6/share/cinnamon/js/misc/fileUtils.js:222:24
+anonymous@/home/linux/.local/share/cinnamon/applets/sysmonitor@orcus/3.2/applet.js:35:17
+createExports@/nix/store/mcgfxmdqp7k0sg6jy91gwq9whii235g6-cinnamon-common-4.8.6/share/cinnamon/js/misc/fileUtils.js:219:11
+requireModule/</<@/nix/store/mcgfxmdqp7k0sg6jy91gwq9whii235g6-cinnamon-common-4.8.6/share/cinnamon/js/misc/fileUtils.js:291:25
+---------------->
+
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+**Metadata**
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+* homepage URL: https://cinnamon-spices.linuxmint.com/applets/popular
+* source URL: https://github.com/linuxmint/cinnamon-spices-applets
+* license: I didnt found any
+* platforms: linux,
 
-Near pkgs/development/tools/database/liquibase/default.nix:27:3:
-```
-   |
-27 |   installPhase =
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 129960` at 77155ed2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- liquibase
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129963
