@@ -1,19 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.ImageExifTool: 12.16 -> 12.29
-Date: Sun, 11 Jul 2021 16:31:20 +0000
-Message-ID: <129936.r703604903@nixpkgs.nixlore.dev>
-In-Reply-To: <129936@nixpkgs.nixlore.dev>
-References: <129936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infracost: improvements
+Date: Sun, 11 Jul 2021 16:32:29 +0000
+Message-ID: <129935.rc667505862@nixpkgs.nixlore.dev>
+In-Reply-To: <129935.patch.8c6d56dddbfd@nixpkgs.nixlore.dev>
+References: <129935@nixpkgs.nixlore.dev> <129935.patch.8c6d56dddbfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129936#pullrequestreview-703604903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129935#discussion_r667505862
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/infracost/default.nix b/pkgs/tools/misc/infracost/default.nix
+> @@ -10,16 +10,57 @@ buildGoModule rec {
+> [...]
+> +    longDescription = ''
+> +      Infracost shows hourly and monthly cost estimates for a Terraform project.
+> +      This helps developers, DevOps et al. quickly see the cost breakdown and
+> +      compare different deployment options upfront.
+> +    '';
+>      license = [ licenses.asl20 ];
+> -    maintainers = [ maintainers.davegallant ];
+> +    maintainers = [ maintainers.davegallant jk ];
 
-ping me if this is not merged in a day or two
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+    maintainers = with maintainers; [ davegallant jk ];
+```
