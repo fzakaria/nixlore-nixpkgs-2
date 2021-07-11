@@ -1,28 +1,28 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] ocamlPackages.resto: init at 0.6.1
-Date: Sun, 11 Jul 2021 07:51:28 +0000
-Message-ID: <129522.rc667439430@nixpkgs.nixlore.dev>
-In-Reply-To: <129522.patch.22e70af7e850@nixpkgs.nixlore.dev>
-References: <129522@nixpkgs.nixlore.dev> <129522.patch.22e70af7e850@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jul 2021 08:06:15 +0000
+Message-ID: <129522.rc667441217@nixpkgs.nixlore.dev>
+In-Reply-To: <129522.patch.e141abc53070@nixpkgs.nixlore.dev>
+References: <129522@nixpkgs.nixlore.dev> <129522.patch.e141abc53070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129522#discussion_r667439430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129522#discussion_r667441217
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/resto/acl.nix b/pkgs/development/ocaml-modules/resto/acl.nix
-> @@ -0,0 +1,11 @@
-> +{ lib, buildDunePackage, resto, uri }:
+> diff --git a/pkgs/development/ocaml-modules/resto/cohttp.nix b/pkgs/development/ocaml-modules/resto/cohttp.nix
+> @@ -0,0 +1,15 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    resto-directory
+> +    cohttp-lwt
+> +  ];
 > +
-> +buildDunePackage {
-> +  pname = "resto-acl";
-> +  inherit (resto) src version meta useDune2 doCheck;
-> +
+> +  checkInputs = [
+> +    resto-acl
+> +  ];
 
 ```suggestion
-
-    minimalOCamlVersion = "4.05";
-
 ```
