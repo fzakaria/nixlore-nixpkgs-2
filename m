@@ -1,34 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pidgin: 2.13.0 -> 2.14.6
-Date: Sun, 11 Jul 2021 21:39:35 +0000
-Message-ID: <129962.rc667538937@nixpkgs.nixlore.dev>
-In-Reply-To: <129962.patch.7997c258db3f@nixpkgs.nixlore.dev>
-References: <129962@nixpkgs.nixlore.dev> <129962.patch.7997c258db3f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.advantage-air: 0.2.2 -> 0.2.5
+Date: Sun, 11 Jul 2021 21:39:59 +0000
+Message-ID: <129945.c877865315@nixpkgs.nixlore.dev>
+In-Reply-To: <129945@nixpkgs.nixlore.dev>
+References: <129945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129962#discussion_r667538937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129945#issuecomment-877865315
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgnt/default.nix b/pkgs/development/libraries/libgnt/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +, gtk-doc, docbook-xsl-nons
-> +, glib, ncurses, libxml2
-> +}:
-> +let
-> +  # Pidgin will get build-time dependency on gtk-doc anyway (through gstreamer).
-> +  docs = true;
-> +in
-> +stdenv.mkDerivation rec {
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-```suggestion
-, glib, ncurses, libxml2
-# Pidgin will get build-time dependency on gtk-doc anyway (through gstreamer).
-, buildDocs
-}:
+Result of `nixpkgs-review pr 129945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-stdenv.mkDerivation rec {
-```
+3 packages built:
+
+- home-assistant
+- python38Packages.advantage-air
+- python39Packages.advantage-air
