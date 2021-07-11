@@ -1,32 +1,64 @@
-From: "ajs124" <git@ajs124.de>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhcp: was relicensed from ISC to MPL2.0 in 2018
-Date: Sun, 11 Jul 2021 20:12:14 +0000
-Message-ID: <129965.patch.c8fefce416a6@nixpkgs.nixlore.dev>
-In-Reply-To: <129965@nixpkgs.nixlore.dev>
-References: <129965@nixpkgs.nixlore.dev>
+Subject: ddccontrol service not created
+Date: Sun, 11 Jul 2021 20:17:42 +0000
+Message-ID: <129966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129965/commits/c8fefce416a60927f5d7d54c268a240c793b64c4
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129966
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://downloads.isc.org/isc/dhcp/4.4.0/dhcp-4.4.0-RELNOTES
----
- pkgs/tools/networking/dhcp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
 
-diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
-index 5d71f9641fd9..2a722d17c01f 100644
---- a/pkgs/tools/networking/dhcp/default.nix
-+++ b/pkgs/tools/networking/dhcp/default.nix
-@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
-    '';
- 
-     homepage = "https://www.isc.org/dhcp/";
--    license = licenses.isc;
-+    license = licenses.mpl20;
-     platforms = platforms.unix;
-   };
- }
+Recent versions of ddccontrol require a service to be started. This service is not implemented in nixos. 
+
+**To Reproduce**
+
+```
+$sudo ddccontrol -p
+ddccontrol version 0.5.2
+Copyright 2004-2005 Oleg I. Vdovikin (oleg@cs.msu.su)
+Copyright 2004-2006 Nicolas Boichat (nicolas@boichat.ch)
+This program comes with ABSOLUTELY NO WARRANTY.
+You may redistribute copies of this program under the terms of the GNU General Public License.
+
+D-Bus connection failed with error: Error calling StartServiceByName for ddccontrol.DDCControl: Unit ddccontrol.service not found..
+Failed to open D-Bus proxy, try with DDCCONTROL_NO_DBUS=1.
+```
+
+**Expected behavior**
+
+ddccontrol should probe i2c devices for known devices.
+
+**Additional context**
+
+The same bug was reported and fixed in fedora: 
+
+https://bugzilla.redhat.com/show_bug.cgi?id=1917264
+
+More info:
+
+https://github.com/ddccontrol/ddccontrol/issues/36
+
+**Notify maintainers**
+
+@pakhfn [maintainer]
+
+@jtojnar [upgraded from 0.4.4 to 0.5.1]
+
+@r-ryantm [upgraded to 0.5.2]
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.43, NixOS, 21.05.1076.bad3ccd099e (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(jyp): `"stable-21.05.1353.c06613c25df"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/129966
