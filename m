@@ -1,36 +1,33 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blender: 2.93.0 -> 2.93.1
-Date: Sun, 11 Jul 2021 14:20:03 +0000
-Message-ID: <129941.patch.520c2971d1da@nixpkgs.nixlore.dev>
-In-Reply-To: <129941@nixpkgs.nixlore.dev>
-References: <129941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.awkward: 1.3.0 -> 1.4.0
+Date: Sun, 11 Jul 2021 14:26:33 +0000
+Message-ID: <129942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129941/commits/520c2971d1da6936c706138bdbe6b339f888d1c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129942
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/blender/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 305ab8917130..26ca38981341 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -26,11 +26,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "blender";
--  version = "2.93.0";
-+  version = "2.93.1";
- 
-   src = fetchurl {
-     url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
--    sha256 = "0f2rpqa39sir6g90khd2d2fs4kss0zhk7vya1nscf5yp8r566fxs";
-+    sha256 = "sha256-IdriOBw/DlpH6B0GKqC1nKnhTZwrIL8U9hkMS20BHNg=";
-   };
- 
-   patches = lib.optional stdenv.isDarwin ./darwin.patch;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/129942
+base-commit: 15ddd8316a81c32b55b318ea69c97505d27e793b
