@@ -1,39 +1,30 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update pkgs/applications/virtualization/open-vm-tools/default.nix
-Date: Sun, 11 Jul 2021 23:39:16 +0000
-Message-ID: <129978.patch.c619e1187952@nixpkgs.nixlore.dev>
-In-Reply-To: <129978@nixpkgs.nixlore.dev>
-References: <129978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-template: 0.1.0 -> 0.1.1
+Date: Sun, 11 Jul 2021 23:39:19 +0000
+Message-ID: <129976.rc667552255@nixpkgs.nixlore.dev>
+In-Reply-To: <129976.patch.70580fdab7f7@nixpkgs.nixlore.dev>
+References: <129976@nixpkgs.nixlore.dev> <129976.patch.70580fdab7f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129978/commits/c619e11879529877bd102b5f1eeff7e78daa4c87
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129976#discussion_r667552255
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/open-vm-tools/default.nix        | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/tools/package-management/nix-template/default.nix b/pkgs/tools/package-management/nix-template/default.nix
+> @@ -1,17 +1,31 @@
+> [...]
+> +    sha256 = "sha256-A1b/fgSr27sfMDnTi4R3PUZfhAdLA5wUOd4yh9/4Bnk=";
+>    };
+>  
+> -  cargoSha256 = "0hp31b5q4s6grkha2jz55945cbjkqdpvx1l8m49zv5prczhd7mz5";
+> +  cargoSha256 = "sha256-resyY/moqLo4KWOKUvFJiOWealCmcEsLFgkN12slKN0=";
+> +
+> +  nativeBuildInputs = [ makeWrapper pkg-config ];
+> +  buildInputs = [ openssl ];
 
-diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-index 3c8c90a98a36..da0a07c60a55 100644
---- a/pkgs/applications/virtualization/open-vm-tools/default.nix
-+++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
-@@ -1,9 +1,10 @@
--{ stdenv, lib, fetchFromGitHub, makeWrapper, autoreconfHook,
--  bash, fuse, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto,
--  libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst,
--  pkg-config, glib, gdk-pixbuf-xlib, gtk3, gtkmm3, iproute2, dbus, systemd, which,
--  libdrm, udev,
--  withX ? true }:
-+{ stdenv, lib, fetchFromGitHub, makeWrapper, autoreconfHook
-+, bash, fuse, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto
-+, libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst
-+, pkg-config, glib, gdk-pixbuf-xlib, gtk3, gtkmm3, iproute2, dbus, systemd, which
-+, libdrm, udev
-+, withX ? true
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "open-vm-tools";
+```suggestion
+  buildInputs = [ openssl ]
+    ++ lib.optional stdenv.isDarwin Security;
+```
