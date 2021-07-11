@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cinnamon Menu Editor - Properties, Edit Desktop File dont work
-Date: Sun, 11 Jul 2021 16:01:13 +0000
-Message-ID: <129946.c877825109@nixpkgs.nixlore.dev>
-In-Reply-To: <129946@nixpkgs.nixlore.dev>
-References: <129946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] ccls: set resource directory
+Date: Sun, 11 Jul 2021 16:18:41 +0000
+Message-ID: <129944.c877827318@nixpkgs.nixlore.dev>
+In-Reply-To: <129944@nixpkgs.nixlore.dev>
+References: <129944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129946#issuecomment-877825109
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129944#issuecomment-877827318
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Open the menu editor through the terminal and edit the properties then send the output
+Cool! I didn't know that you can also set the label *after* the merge as well.
