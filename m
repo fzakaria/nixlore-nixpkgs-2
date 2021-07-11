@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.lsp-rooter-nvim: init at 2021-05-25
-Date: Sun, 11 Jul 2021 23:34:26 +0000
-Message-ID: <129973.c877878798@nixpkgs.nixlore.dev>
-In-Reply-To: <129973@nixpkgs.nixlore.dev>
-References: <129973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.feline-nvim: init at 2021-07-11
+Date: Sun, 11 Jul 2021 23:35:35 +0000
+Message-ID: <129974.c877878945@nixpkgs.nixlore.dev>
+In-Reply-To: <129974@nixpkgs.nixlore.dev>
+References: <129974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129973#issuecomment-877878798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129974#issuecomment-877878945
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129973` at dd2293c1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 129974` at 50ed2bee run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package failed to build:
 
-- vimPlugins.vim-clap <https://gist.github.com/b91d6a9a9d60c6b25f08aca0226498ad>
+- vimPlugins.vim-clap <https://gist.github.com/6aed9ecf729802ad181f31f57b94a265>
 
   2 packages built successfully:
 
@@ -50,11 +50,11 @@ Please exercise your independent judgement. Does something look off? Please file
 
 --------
 
-Result of `nixpkgs-review pr 129973` at dd2293c1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 129974` at 50ed2bee run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package failed to build:
 
-- vimPlugins.vim-clap <https://gist.github.com/276ecf9c2ced5a8260968ce6c880d34d>
+- vimPlugins.vim-clap <https://gist.github.com/ee4fef1737bda3246141c84d222cc776>
 
   55 packages built successfully:
 
@@ -70,9 +70,9 @@ Result of `nixpkgs-review pr 129973` at dd2293c1 run on x86_64-linux [1](https:/
 - vimPlugins.deoplete-khard
 - vimPlugins.deoplete-nvim
 - vimPlugins.edge
+- vimPlugins.feline-nvim
 - vimPlugins.ferret
 - vimPlugins.lf-vim
-- vimPlugins.lsp-rooter-nvim
 - vimPlugins.lsp_signature-nvim
 - vimPlugins.luasnip
 - vimPlugins.minimap-vim
@@ -118,7 +118,7 @@ Result of `nixpkgs-review pr 129973` at dd2293c1 run on x86_64-linux [1](https:/
 
 - warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
 
 Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
 ```
@@ -128,7 +128,7 @@ Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
 ```
 - warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
 
 Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
 ```
