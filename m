@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.formatter-nvim: init at 2021-06-23
-Date: Sun, 11 Jul 2021 10:01:29 +0000
-Message-ID: <127898.c877772775@nixpkgs.nixlore.dev>
-In-Reply-To: <127898@nixpkgs.nixlore.dev>
-References: <127898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nginxModules.rtmp: 1.2.1 -> 1.2.2
+Date: Sun, 11 Jul 2021 20:25:09 +0000
+Message-ID: <127730.merged.1626035109@nixpkgs.nixlore.dev>
+In-Reply-To: <127730@nixpkgs.nixlore.dev>
+References: <127730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127898#issuecomment-877772775
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127730
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-do-i-add-a-vim-scripts-plugin-to-vim/14020/2
+Merged into release-21.05 as a18e883c9bf9c55b95ef7470805d8a96923423b0.
