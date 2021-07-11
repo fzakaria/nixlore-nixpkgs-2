@@ -1,17 +1,17 @@
-From: "legendofa" <legendofa@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Anki does not pick up gtk theme
-Date: Sun, 11 Jul 2021 15:23:18 +0000
-Message-ID: <126630.c877820349@nixpkgs.nixlore.dev>
-In-Reply-To: <126630@nixpkgs.nixlore.dev>
-References: <126630@nixpkgs.nixlore.dev>
+Subject: Re: ccls can't find standard headers
+Date: Sun, 11 Jul 2021 15:24:13 +0000
+Message-ID: <126936.c877820477@nixpkgs.nixlore.dev>
+In-Reply-To: <126936@nixpkgs.nixlore.dev>
+References: <126936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126630#issuecomment-877820349
-X-GitHub-Login: legendofa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126936#issuecomment-877820477
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched the package to this one to update the version `2.1.15 -> 2.1.44`: https://github.com/NixOS/nixpkgs/blob/nixos-21.05/pkgs/games/anki/bin.nix#L31
+> can this perhaps be back-ported to release-21.05?
 
-The problem persits.
+https://github.com/NixOS/nixpkgs/pull/129944
