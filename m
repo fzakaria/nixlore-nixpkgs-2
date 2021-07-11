@@ -1,25 +1,15 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fennel: init at 0.9.2
-Date: Sun, 11 Jul 2021 15:48:14 +0000
-Message-ID: <129874.rc667500279@nixpkgs.nixlore.dev>
-In-Reply-To: <129874.rc667464918@nixpkgs.nixlore.dev>
-References: <129874@nixpkgs.nixlore.dev> <129874.rc667464918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseeffects,easyeffects: 5.0.3 -> 6.0.0
+Date: Sun, 11 Jul 2021 15:50:20 +0000
+Message-ID: <129564.c877823671@nixpkgs.nixlore.dev>
+In-Reply-To: <129564@nixpkgs.nixlore.dev>
+References: <129564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129874#discussion_r667500279
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129564#issuecomment-877823671
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/fennel/default.nix b/pkgs/development/compilers/fennel/default.nix
-> @@ -0,0 +1,29 @@
-> +{ lib, stdenv, fetchurl, installShellFiles, lua }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "fennel";
-> +  version = "0.9.2";
-> +
-> +  src = fetchurl {
-
-@nagy 👍 Done, thanks!
+I can confirm the same output when launching from a terminal. In addition to that, using any plugins for playback results in no sound.
