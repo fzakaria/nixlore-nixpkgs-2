@@ -1,36 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.libsass: 0.20.1 -> 0.21.0
-Date: Mon, 12 Jul 2021 07:33:14 +0000
-Message-ID: <129999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.libsass: 0.20.1 -> 0.21.0
+Date: Mon, 12 Jul 2021 07:33:15 +0000
+Message-ID: <129999.patch.7e7c190af86b@nixpkgs.nixlore.dev>
+In-Reply-To: <129999@nixpkgs.nixlore.dev>
+References: <129999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129999/commits/7e7c190af86b1c26917d0445ea8ca124fe42c617
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.21.0
-
-Change log: https://sass.github.io/libsass-python/changes.html#version-0-21-1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129999
-base-commit: dbdde6249fa068e1d514aeeaeb4618f8dbbb63cb
+ .../python-modules/libsass/default.nix        | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/libsass/default.nix b/pkgs/development/python-modules/libsass/default.nix
+index 9feb5b1d2425..5cc36906610b 100644
+--- a/pkgs/development/python-modules/libsass/default.nix
++++ b/pkgs/development/python-modules/libsass/default.nix
+@@ -1,14 +1,21 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, libsass, six, pytest, werkzeug }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, libsass
++, six
++, pytestCheckHook
++, werkzeug
++}:
+ 
+ buildPythonPackage rec {
+   pname = "libsass";
+-  version = "0.20.1";
++  version = "0.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sass";
+     repo = "libsass-python";
+     rev = version;
+-    sha256 = "1r0kgl7i6nnhgjl44sjw57k08gh2qr7l8slqih550dyxbf1akbxh";
++    sha256 = "sha256-4doz3kkRlyfVfeUarYw2tcybeDVeE2jpgmHxFJsPiVc=";
+   };
+ 
+   buildInputs = [ libsass ];
+@@ -20,16 +27,16 @@ buildPythonPackage rec {
+   '';
+ 
+   checkInputs = [
+-    pytest
++    pytestCheckHook
+     werkzeug
+   ];
+ 
+-  checkPhase = ''
+-    pytest sasstests.py
+-  '';
++  pytestFlagsArray = [ "sasstests.py" ];
++
++  pythonImportsCheck = [ "sass" ];
+ 
+   meta = with lib; {
+-    description = "A straightforward binding of libsass for Python. Compile Sass/SCSS in Python with no Ruby stack at all!";
++    description = "Python binding for libsass to compile Sass/SCSS";
+     homepage = "https://sass.github.io/libsass-python/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ SuperSandro2000 ];
