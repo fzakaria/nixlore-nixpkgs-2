@@ -1,15 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] wlroots: 0.14.0 -> 0.14.1
-Date: Mon, 12 Jul 2021 08:13:27 +0000
-Message-ID: <130000.c878070331@nixpkgs.nixlore.dev>
-In-Reply-To: <130000@nixpkgs.nixlore.dev>
-References: <130000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langdetect: 1.0.7 -> 1.0.9
+Date: Mon, 12 Jul 2021 08:22:23 +0000
+Message-ID: <129998.c878076728@nixpkgs.nixlore.dev>
+In-Reply-To: <129998@nixpkgs.nixlore.dev>
+References: <129998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130000#issuecomment-878070331
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129998#issuecomment-878076728
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto `release-21.05`. When I prepared this last night, `wlroots-0.14` wasn't on `release-21.05` which is why I branched from `staging-21.05` in the first place :)
+Result of `nixpkgs-review pr 129998` at 7bea8f17 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- python38Packages.langdetect
+- python39Packages.langdetect
+- searx
+
+--------
+
+Result of `nixpkgs-review pr 129998` at 7bea8f17 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- paperless
+- python38Packages.langdetect
+- python39Packages.langdetect
+- searx
