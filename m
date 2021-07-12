@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: add PGO support
-Date: Mon, 12 Jul 2021 09:17:18 +0000
-Message-ID: <129503.c878114284@nixpkgs.nixlore.dev>
-In-Reply-To: <129503@nixpkgs.nixlore.dev>
-References: <129503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.json-data-encdoing: init at 0.8, ocamlPackages.data-encdoing: init at 0.2.0
+Date: Mon, 12 Jul 2021 09:29:43 +0000
+Message-ID: <129444.merged.1626082183@nixpkgs.nixlore.dev>
+In-Reply-To: <129444@nixpkgs.nixlore.dev>
+References: <129444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129503#issuecomment-878114284
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129444
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works! Now getting consistent 124 points instead of 98!
+Merged into master as a164e1d0a17549cc4c238cfe9c32a0bac97b24e1.
