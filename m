@@ -1,12 +1,12 @@
 From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ocamlPackages.bls12-381
-Date: Mon, 12 Jul 2021 07:46:50 +0000
-Message-ID: <129509.rc667701109@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jul 2021 07:47:01 +0000
+Message-ID: <129509.rc667701240@nixpkgs.nixlore.dev>
 In-Reply-To: <129509.rc666875347@nixpkgs.nixlore.dev>
 References: <129509@nixpkgs.nixlore.dev> <129509.rc666875347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129509#discussion_r667701109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129509#discussion_r667701240
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    findlib
 > +  ];
 
-the install fails if I don't have `findlib` as a dependency, I guess it's because I'm using `$OCAMLFIND_DESTDIR` in the `installPhase`
+`topkg` can be removed, thank you
