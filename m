@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "NKJe" <NKJe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdf2psf: 1.203 -> 1.204
-Date: Mon, 12 Jul 2021 15:26:35 +0000
-Message-ID: <130004.merged.1626103595@nixpkgs.nixlore.dev>
-In-Reply-To: <130004@nixpkgs.nixlore.dev>
-References: <130004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.2.2 -> 0.3.2
+Date: Mon, 12 Jul 2021 15:29:07 +0000
+Message-ID: <129990.r704253106@nixpkgs.nixlore.dev>
+In-Reply-To: <129990@nixpkgs.nixlore.dev>
+References: <129990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130004
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129990#pullrequestreview-704253106
+X-GitHub-Login: NKJe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6db0e92064c120ad00ba75370cc04320232a1d96.
+We should consider closing this PR as a new version has been released.
