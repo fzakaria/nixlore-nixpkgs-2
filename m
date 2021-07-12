@@ -1,120 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] borgbackup: enable tests, clean up
-Date: Mon, 12 Jul 2021 21:41:57 +0000
-Message-ID: <130051.patch.3848948f778b@nixpkgs.nixlore.dev>
-In-Reply-To: <130051@nixpkgs.nixlore.dev>
-References: <130051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-cola: avoid double wrapping
+Date: Mon, 12 Jul 2021 21:50:22 +0000
+Message-ID: <130052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130051/commits/3848948f778baea87e52ff8757d54905dd0ccd79
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130052
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/borgbackup/default.nix | 70 ++++++++++++++++++++----
- 1 file changed, 59 insertions(+), 11 deletions(-)
+###### Motivation for this change
+Git Cola's bin/ scripts are currently wrapped in two nested wrappers.
 
-diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
-index 89e1f3e7e47b..ad78dcacd78d 100644
---- a/pkgs/tools/backup/borgbackup/default.nix
-+++ b/pkgs/tools/backup/borgbackup/default.nix
-@@ -1,4 +1,15 @@
--{ lib, stdenv, python3, acl, libb2, lz4, zstd, openssl, openssh, nixosTests }:
-+{ lib
-+, stdenv
-+, acl
-+, e2fsprogs
-+, libb2
-+, lz4
-+, openssh
-+, openssl
-+, python3
-+, zstd
-+, nixosTests
-+}:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "borgbackup";
-@@ -9,17 +20,33 @@ python3.pkgs.buildPythonApplication rec {
-     sha256 = "0x0ncy0b0bmf586hbdgrif3gjmkdw760vfnfxndr493v07y29fbs";
-   };
- 
-+  postPatch = ''
-+    # sandbox does not support setuid/setgid/sticky bits
-+    substituteInPlace src/borg/testsuite/archiver.py \
-+      --replace "0o4755" "0o0755"
-+  '';
-+
-   nativeBuildInputs = with python3.pkgs; [
-     setuptools-scm
-     # For building documentation:
--    sphinx guzzle_sphinx_theme
-+    sphinx
-+    guzzle_sphinx_theme
-   ];
-+
-   buildInputs = [
--    libb2 lz4 zstd openssl
--  ] ++ lib.optionals stdenv.isLinux [ acl ];
-+    libb2
-+    lz4
-+    zstd
-+    openssl
-+  ] ++ lib.optionals stdenv.isLinux [
-+    acl
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-+    cython
-+    llfuse
-     packaging
--    cython llfuse
-+    pyfuse3
-   ];
- 
-   preConfigure = ''
-@@ -53,15 +80,36 @@ python3.pkgs.buildPythonApplication rec {
-   '';
- 
-   checkInputs = with python3.pkgs; [
--    pytest
-+    e2fsprogs
-+    pytest-benchmark
-+    pytest-xdist
-+    pytestCheckHook
-   ];
- 
--  checkPhase = ''
--    HOME=$(mktemp -d) py.test --pyargs borg.testsuite
--  '';
-+  pytestFlagsArray = [
-+    "--numprocesses" "auto"
-+    "--benchmark-skip"
-+    "--pyargs" "borg.testsuite"
-+  ];
- 
--  # 64 failures, needs pytest-benchmark
--  doCheck = false;
-+  disabledTests = [
-+    # fuse: device not found, try 'modprobe fuse' first
-+    "test_fuse"
-+    "test_fuse_allow_damaged_files"
-+    "test_fuse_mount_hardlinks"
-+    "test_fuse_mount_options"
-+    "test_fuse_versions_view"
-+    "test_readonly_mount"
-+    # Error: Permission denied while trying to write to /var/{,tmp}
-+    "test_get_cache_dir"
-+    "test_get_keys_dir"
-+    "test_get_security_dir"
-+    "test_get_config_dir"
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$TEMP
-+  '';
- 
-   passthru.tests = {
-     inherit (nixosTests) borgbackup;
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130052
+base-commit: ea011981f6b8e1c76e3dc0250ac8f804a89e7bbd
