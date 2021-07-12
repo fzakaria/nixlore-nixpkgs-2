@@ -1,44 +1,42 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-prefetch-git: don't fetch everything when given a hash
-Date: Mon, 12 Jul 2021 19:37:26 +0000
-Message-ID: <130040.patch.11df41199ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <130040@nixpkgs.nixlore.dev>
-References: <130040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] texlive: generate fmtutil.cnf
+Date: Mon, 12 Jul 2021 19:39:54 +0000
+Message-ID: <130041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130040/commits/11df41199ba8a1497d8530dbf478ef10147a93bb
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130041
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's hugely inefficient as we can't use shallow cloning (--depth=1).
+###### Motivation for this change
+This is a necessary piece towards fixing #101405: we need an accurate `fmtutil.cnf` to ensure `texlinks` generates links only for the installed formats (see https://github.com/NixOS/nixpkgs/issues/101405#issuecomment-714838611).
 
-This has been tested and adapted for quite a few hosts fetchgit is used on in
-Nixpkgs. For those where fetching the hash directly doesn't work (most notably
-git.savannah.gnu.org), we simply fall back to the old method.
+Bonus side effect: we can drop `|| true` from the `fmtutil` call in `texlive.combine` (this also works as test that the file is generated correctly).
+
+To fix #101405, one should also remove the symlinks from `texlive.bin.core` but I don't know how to do that.
+
+For good measure, I have added a test that we do not miss any format in `fmtutil.cnf`.
+
+Cc @veprbl
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/fetchgit/nix-prefetch-git | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index 661e0d674c58..8110d670e41c 100755
---- a/pkgs/build-support/fetchgit/nix-prefetch-git
-+++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -140,7 +140,7 @@ url_to_name(){
-     fi
- }
- 
--# Fetch everything and checkout the right sha1
-+# Fetch and checkout the right sha1
- checkout_hash(){
-     local hash="$1"
-     local ref="$2"
-@@ -149,6 +149,7 @@ checkout_hash(){
-         hash=$(hash_from_ref "$ref")
-     fi
- 
-+    clean_git fetch ${builder:+--progress} --depth=1 origin "$hash" || \
-     clean_git fetch -t ${builder:+--progress} origin || return 1
- 
-     local object_type=$(git cat-file -t "$hash")
+GitHub: https://github.com/NixOS/nixpkgs/pull/130041
+base-commit: 061afaf4eda81f62dcf80420d6acfd4d3871caf0
