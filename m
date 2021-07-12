@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc-arm-embedded: add numVersion attribute for convenience
-Date: Mon, 12 Jul 2021 11:05:11 +0000
-Message-ID: <130005.c878186141@nixpkgs.nixlore.dev>
-In-Reply-To: <130005@nixpkgs.nixlore.dev>
-References: <130005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rhythmbox daap support
+Date: Mon, 12 Jul 2021 11:05:24 +0000
+Message-ID: <129819.rc667834946@nixpkgs.nixlore.dev>
+In-Reply-To: <129819.patch.797338de5067@nixpkgs.nixlore.dev>
+References: <129819@nixpkgs.nixlore.dev> <129819.patch.797338de5067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130005#issuecomment-878186141
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129819#discussion_r667834946
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/applications/audio/rhythmbox/default.nix b/pkgs/applications/audio/rhythmbox/default.nix
+> @@ -18,6 +19,25 @@
+> [...]
+> +  # This PR would solve the issue:
+> +  # https://gitlab.gnome.org/GNOME/rhythmbox/-/merge_requests/12
+> +  # Unfortunately applying this patch produces a rhythmbox which
+> +  # cannot fetch data from DAAP shares.
+> +
+> +  libdmapsharing_3 = libdmapsharing.overrideAttrs (old : rec {
+> +    version = "2.9.41";
+> +      src = fetchFromGitLab {
+
+Indentation is off here.
