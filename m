@@ -1,32 +1,27 @@
-From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.shellFor: Fix typo in the comments
-Date: Mon, 12 Jul 2021 03:53:04 +0000
-Message-ID: <129988.patch.da2b859eaabc@nixpkgs.nixlore.dev>
-In-Reply-To: <129988@nixpkgs.nixlore.dev>
-References: <129988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] idutils: fix by using latest gnulib
+Date: Mon, 12 Jul 2021 03:53:18 +0000
+Message-ID: <129904.rc667607205@nixpkgs.nixlore.dev>
+In-Reply-To: <129904.rc667533411@nixpkgs.nixlore.dev>
+References: <129904@nixpkgs.nixlore.dev> <129904.rc667533411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129988/commits/da2b859eaabc4d2fa171df7578a5b4ee792d9300
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129904#discussion_r667607205
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-“hpkgs” → “haskellPkgs”
----
- pkgs/development/haskell-modules/make-package-set.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/idutils/default.nix b/pkgs/tools/misc/idutils/default.nix
+> @@ -1,27 +1,31 @@
+> [...]
+>  stdenv.mkDerivation rec {
+> -  name = "idutils-4.6";
+> +  pname = "idutils";
+> +  version = "4.6";
+>  
+>    src = fetchurl {
+> -    url = "mirror://gnu/idutils/${name}.tar.xz";
+> +    url = "mirror://gnu/idutils/${pname}-${version}.tar.xz";
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index 5d178e3b5a1b..b79aace9e3b7 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -348,7 +348,7 @@ in package-set { inherit pkgs lib callPackage; } self // {
-         #       );
-         #     });
-         #   in
--        #   hpkgs.shellFor {
-+        #   haskellPkgs.shellFor {
-         #     packages = p: [ p.foo ];
-         #     genericBuilderArgsModifier = args: args // { doCheck = true; doBenchmark = true };
-         #   }
+@SuperSandro2000  We were inserting these silly pname's for years and now you want to revert that one at a time.
