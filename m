@@ -1,61 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spectacle: add dependencies required to annotate screenshots
-Date: Mon, 12 Jul 2021 11:48:27 +0000
-Message-ID: <130007.c878212665@nixpkgs.nixlore.dev>
-In-Reply-To: <130007@nixpkgs.nixlore.dev>
-References: <130007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] istioctl: 1.9.4 -> 1.10.2
+Date: Mon, 12 Jul 2021 11:49:38 +0000
+Message-ID: <130010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130007#issuecomment-878212665
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130010
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130007` at a3738776 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The `gen-charts` (`create_assets_gen.sh`) target is no longer required. See istio/istio#29963 for details.
 
-  1 package failed to build:
+###### Motivation for this change
 
-- libsForQt514.spectacle <https://gist.github.com/a8bc5196dade80cb569f5013724eb2cd>
+Version update.
 
-  1 package skipped due to time constraints:
+###### Things done
 
-- libsForQt512.spectacle
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  7 packages built successfully:
-
-- libsForQt5.kcolorpicker (libsForQt515.kcolorpicker ,plasma5Packages.kcolorpicker)
-- libsForQt5.kimageannotator (libsForQt515.kimageannotator ,plasma5Packages.kimageannotator)
-- libsForQt5.spectacle (libsForQt515.spectacle ,plasma5Packages.spectacle)
-- libsForQt512.kcolorpicker
-- libsForQt512.kimageannotator
-- libsForQt514.kcolorpicker
-- libsForQt514.kimageannotator
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 130007` at a3738776 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- libsForQt514.spectacle <https://gist.github.com/24c4da0e1932779f1b83935818bfbb2b>
-
-  1 package skipped due to time constraints:
-
-- libsForQt512.spectacle
-
-  7 packages built successfully:
-
-- libsForQt5.kcolorpicker (libsForQt515.kcolorpicker ,plasma5Packages.kcolorpicker)
-- libsForQt5.kimageannotator (libsForQt515.kimageannotator ,plasma5Packages.kimageannotator)
-- libsForQt5.spectacle (libsForQt515.spectacle ,plasma5Packages.spectacle)
-- libsForQt512.kcolorpicker
-- libsForQt512.kimageannotator
-- libsForQt514.kcolorpicker
-- libsForQt514.kimageannotator
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130010
+base-commit: eaff114326e814083bcb208caa97eab1fbedd79b
