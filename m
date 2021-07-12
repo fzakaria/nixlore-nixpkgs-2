@@ -1,27 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] idutils: fix by using latest gnulib
-Date: Mon, 12 Jul 2021 03:53:18 +0000
-Message-ID: <129904.rc667607205@nixpkgs.nixlore.dev>
-In-Reply-To: <129904.rc667533411@nixpkgs.nixlore.dev>
-References: <129904@nixpkgs.nixlore.dev> <129904.rc667533411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-template: 0.1.0 -> 0.1.1
+Date: Mon, 12 Jul 2021 04:00:37 +0000
+Message-ID: <129976.rc667609108@nixpkgs.nixlore.dev>
+In-Reply-To: <129976.rc667552255@nixpkgs.nixlore.dev>
+References: <129976@nixpkgs.nixlore.dev> <129976.rc667552255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129904#discussion_r667607205
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129976#discussion_r667609108
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/idutils/default.nix b/pkgs/tools/misc/idutils/default.nix
-> @@ -1,27 +1,31 @@
+> diff --git a/pkgs/tools/package-management/nix-template/default.nix b/pkgs/tools/package-management/nix-template/default.nix
+> @@ -1,17 +1,31 @@
 > [...]
->  stdenv.mkDerivation rec {
-> -  name = "idutils-4.6";
-> +  pname = "idutils";
-> +  version = "4.6";
+> +    sha256 = "sha256-A1b/fgSr27sfMDnTi4R3PUZfhAdLA5wUOd4yh9/4Bnk=";
+>    };
 >  
->    src = fetchurl {
-> -    url = "mirror://gnu/idutils/${name}.tar.xz";
-> +    url = "mirror://gnu/idutils/${pname}-${version}.tar.xz";
+> -  cargoSha256 = "0hp31b5q4s6grkha2jz55945cbjkqdpvx1l8m49zv5prczhd7mz5";
+> +  cargoSha256 = "sha256-resyY/moqLo4KWOKUvFJiOWealCmcEsLFgkN12slKN0=";
+> +
+> +  nativeBuildInputs = [ makeWrapper pkg-config ];
+> +  buildInputs = [ openssl ];
 
-@SuperSandro2000  We were inserting these silly pname's for years and now you want to revert that one at a time.
+applied
