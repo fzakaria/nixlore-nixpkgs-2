@@ -1,34 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Updates for Home Assistant 2021.7.2
-Date: Mon, 12 Jul 2021 22:29:45 +0000
-Message-ID: <130055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.pymazda: 0.1.6 -> 0.2.0
+Date: Mon, 12 Jul 2021 22:29:46 +0000
+Message-ID: <130055.patch.85a17e7ae605@nixpkgs.nixlore.dev>
+In-Reply-To: <130055@nixpkgs.nixlore.dev>
+References: <130055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130055/commits/85a17e7ae605f995c975fd12dde6eb00dd339e94
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates that will be required for Home Assistant 2021.7.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130055
-base-commit: b09661d41fb93562fd53f31574dbf781b130ac44
+ pkgs/development/python-modules/pymazda/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymazda/default.nix b/pkgs/development/python-modules/pymazda/default.nix
+index f4b9f0b1f01e..66ab62d927b3 100644
+--- a/pkgs/development/python-modules/pymazda/default.nix
++++ b/pkgs/development/python-modules/pymazda/default.nix
+@@ -8,12 +8,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymazda";
+-  version = "0.1.6";
++  version = "0.2.0";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-fQcycOMNYCO6bP344DTLxNf/YoliEITyxsnIDyTPO5E=";
++    sha256 = "sha256-tEe70gvEglxqECiPjS3k29zZi70OSGMv6JxhrXqPhnY=";
+   };
+ 
+   propagatedBuildInputs = [
