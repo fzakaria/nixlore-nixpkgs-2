@@ -1,15 +1,15 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "nitsky" <nitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 37, 38, 39: Tensorflow broken
-Date: Mon, 12 Jul 2021 14:44:22 +0000
-Message-ID: <128829.c878338708@nixpkgs.nixlore.dev>
-In-Reply-To: <128829@nixpkgs.nixlore.dev>
-References: <128829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mold: init at 0.9.2
+Date: Mon, 12 Jul 2021 18:40:24 +0000
+Message-ID: <128889.closed.1626115224@nixpkgs.nixlore.dev>
+In-Reply-To: <128889@nixpkgs.nixlore.dev>
+References: <128889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128829#issuecomment-878338708
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889
+X-GitHub-Login: nitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That patch seems to make my test above pass. I'll submit a PR for this today.
+Closed without merging.
