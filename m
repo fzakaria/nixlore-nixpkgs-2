@@ -1,63 +1,46 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kimageannotator: init at 0.5.1
-Date: Mon, 12 Jul 2021 10:57:10 +0000
-Message-ID: <130007.patch.b4f96d2543ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] spectacle: add deps for annotating screenshots
+Date: Mon, 12 Jul 2021 10:57:11 +0000
+Message-ID: <130007.patch.6f4921289310@nixpkgs.nixlore.dev>
 In-Reply-To: <130007@nixpkgs.nixlore.dev>
 References: <130007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130007/commits/b4f96d2543ef2188c989084737f1165446d44fa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130007/commits/6f49212893102c82c1231ad0e29a7329a507008a
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/kimageannotator/default.nix     | 24 +++++++++++++++++++
- pkgs/top-level/qt5-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/kimageannotator/default.nix
+ pkgs/applications/kde/spectacle.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/kimageannotator/default.nix b/pkgs/development/libraries/kimageannotator/default.nix
-new file mode 100644
-index 000000000000..3188415ea045
---- /dev/null
-+++ b/pkgs/development/libraries/kimageannotator/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, mkDerivation, fetchFromGitHub, cmake, qtbase, kcolorpicker, qttools }:
-+
-+mkDerivation rec {
-+  pname = "kimageannotator";
-+  version = "0.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ksnip";
-+    repo = "kImageAnnotator";
-+    rev = "v${version}";
-+    sha256 = "0hfvrd78lgwd7bccz0fx2pr7g0v3s401y5plra63rxwk55ffkxf8";
-+  };
-+
-+  nativeBuildInputs = [ cmake qttools ];
-+  buildInputs = [ qtbase kcolorpicker ];
-+
+diff --git a/pkgs/applications/kde/spectacle.nix b/pkgs/applications/kde/spectacle.nix
+index c6861b218deb..67a027440cf3 100644
+--- a/pkgs/applications/kde/spectacle.nix
++++ b/pkgs/applications/kde/spectacle.nix
+@@ -4,17 +4,20 @@
+   ki18n, xcb-util-cursor,
+   kconfig, kcoreaddons, kdbusaddons, kdeclarative, kio, kipi-plugins,
+   knotifications, kscreen, kwidgetsaddons, kwindowsystem, kxmlgui, libkipi,
+-  qtx11extras, knewstuff, kwayland, qttools
++  qtbase, qtx11extras, knewstuff, kwayland, qttools, kcolorpicker, kimageannotator
+ }:
+ 
+ mkDerivation {
+   pname = "spectacle";
+-  meta = with lib; { maintainers = with maintainers; [ ttuegel ]; };
 +  meta = with lib; {
-+    description = "Tool for annotating images";
-+    homepage = "https://github.com/ksnip/kImageAnnotator";
-+    license = licenses.lgpl3Plus;
-+    maintainers = with maintainers; [ fliegendewurst ];
-+    platforms = platforms.linux;
++    maintainers = with maintainers; [ ttuegel ];
++    broken = versionOlder qtbase.version "5.15";
 +  };
-+}
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index eb75d05d4f77..4c3518436de8 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -88,6 +88,8 @@ in (kdeFrameworks // plasma5 // plasma5.thirdParty // kdeGear // qt5 // {
- 
-   kf5gpgmepp = callPackage ../development/libraries/kf5gpgmepp { };
- 
-+  kimageannotator = callPackage ../development/libraries/kimageannotator { };
-+
-   kproperty = callPackage ../development/libraries/kproperty { };
- 
-   kpeoplevcard = callPackage ../development/libraries/kpeoplevcard { };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+     kconfig kcoreaddons kdbusaddons kdeclarative ki18n kio knotifications
+     kscreen kwidgetsaddons kwindowsystem kxmlgui libkipi qtx11extras xcb-util-cursor
+-    knewstuff kwayland
++    knewstuff kwayland kcolorpicker kimageannotator
+   ];
+   postPatch = ''
+     substituteInPlace desktop/org.kde.spectacle.desktop.cmake \
