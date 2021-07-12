@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC does not build with musl (ZuriHac 2021 edition)
-Date: Mon, 12 Jul 2021 03:04:19 +0000
-Message-ID: <129247.c877933576@nixpkgs.nixlore.dev>
-In-Reply-To: <129247@nixpkgs.nixlore.dev>
-References: <129247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Mon, 12 Jul 2021 03:13:46 +0000
+Message-ID: <129506.c877937117@nixpkgs.nixlore.dev>
+In-Reply-To: <129506@nixpkgs.nixlore.dev>
+References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129247#issuecomment-877933576
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506#issuecomment-877937117
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged PR #129289 into `haskell-updates` that fixes this.
-
-Close this issue when `master` has those changes.
+We are only moving forward, even on staging branches, so it's gotta be a revert commit.
