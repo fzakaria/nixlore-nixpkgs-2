@@ -1,17 +1,19 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2021.06.01-16.19.44 -> 2021.07.12-12.30.59
-Date: Mon, 12 Jul 2021 19:35:29 +0000
-Message-ID: <130038.r704472859@nixpkgs.nixlore.dev>
-In-Reply-To: <130038@nixpkgs.nixlore.dev>
-References: <130038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chia: 1.2.0 -> 1.2.1
+Date: Mon, 12 Jul 2021 19:36:23 +0000
+Message-ID: <130037.c878541067@nixpkgs.nixlore.dev>
+In-Reply-To: <130037@nixpkgs.nixlore.dev>
+References: <130037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130038#pullrequestreview-704472859
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130037#issuecomment-878541067
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 130037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: babariviere <babariviere@users.noreply.github.com>
+  1 package built:
+
+- chia
