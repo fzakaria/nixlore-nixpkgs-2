@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glfw: support wayland
-Date: Mon, 12 Jul 2021 01:25:46 +0000
-Message-ID: <129367.rc667570079@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jul 2021 01:25:53 +0000
+Message-ID: <129367.rc667570110@nixpkgs.nixlore.dev>
 In-Reply-To: <129367.rc664192124@nixpkgs.nixlore.dev>
 References: <129367@nixpkgs.nixlore.dev> <129367.rc664192124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129367#discussion_r667570079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129367#discussion_r667570110
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
