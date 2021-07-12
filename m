@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-task: 3.5.0 -> 3.6.0
-Date: Mon, 12 Jul 2021 04:09:19 +0000
-Message-ID: <129989.patch.3226db2a897c@nixpkgs.nixlore.dev>
-In-Reply-To: <129989@nixpkgs.nixlore.dev>
-References: <129989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-colors: init at 3.0.1
+Date: Mon, 12 Jul 2021 04:19:00 +0000
+Message-ID: <129972.rc667613522@nixpkgs.nixlore.dev>
+In-Reply-To: <129972.rc667540043@nixpkgs.nixlore.dev>
+References: <129972@nixpkgs.nixlore.dev> <129972.rc667540043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129989/commits/3226db2a897c24913d2c261938b1945605608296
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129972#discussion_r667613522
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-task/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/terminal-colors/default.nix b/pkgs/applications/misc/terminal-colors/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    patchShebangs .
+> +    help2man -n 'display terminal colors' -N ./$name > $name.1
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin $man/share/man/man1
+> +    install -m755 ./$name $out/bin
+> +    install -m644 ./$name.1 $man/share/man/man1
 
-diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-index 280e0c1e986b..d9b32c2c5248 100644
---- a/pkgs/development/tools/go-task/default.nix
-+++ b/pkgs/development/tools/go-task/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-task";
--  version = "3.5.0";
-+  version = "3.6.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "task";
-     rev = "v${version}";
--    sha256 = "sha256-oXr98guqEvE/rpRJF5NMjQYZtzbrh1F/neXYbLaCGUg=";
-+    sha256 = "sha256-3DTjxcMxgaTMunctHaCgOX5/P85lJDRin6RpMuv9Rfg=";
-   };
- 
-   vendorSha256 = "sha256-bsVzV2M31BA7X6aq8na7v56uGYgne4OwR5kz/utmQHI=";
+Today I learned. Thanks. Adjusted.
