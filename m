@@ -1,56 +1,403 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] istioctl: 1.9.4 -> 1.10.2
-Date: Mon, 12 Jul 2021 11:49:39 +0000
-Message-ID: <130010.patch.97575deb7eba@nixpkgs.nixlore.dev>
-In-Reply-To: <130010@nixpkgs.nixlore.dev>
-References: <130010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc-arm-embedded: use numVersion as version, rename version to release
+Date: Mon, 12 Jul 2021 11:59:05 +0000
+Message-ID: <130008.c878218410@nixpkgs.nixlore.dev>
+In-Reply-To: <130008@nixpkgs.nixlore.dev>
+References: <130008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130010/commits/97575deb7eba2458dbe56252a90deec6b54541c9
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130008#issuecomment-878218410
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `gen-charts` (`create_assets_gen.sh`) target is no longer required.
-See istio/istio#29963 for details.
----
- .../networking/cluster/istioctl/default.nix      | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+Result of `nixpkgs-review pr 130008` at d66917c4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/istioctl/default.nix b/pkgs/applications/networking/cluster/istioctl/default.nix
-index 85b6c623ae36..3c69fe05cfc4 100644
---- a/pkgs/applications/networking/cluster/istioctl/default.nix
-+++ b/pkgs/applications/networking/cluster/istioctl/default.nix
-@@ -1,26 +1,20 @@
--{ lib, buildGoModule, fetchFromGitHub, go-bindata, installShellFiles }:
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
- 
- buildGoModule rec {
-   pname = "istioctl";
--  version = "1.9.4";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "istio";
-     repo = "istio";
-     rev = version;
--    sha256 = "sha256-QyiGDk9lA9Y49VpRNRGNbir/ql/Vzp6wsZ1LGodGTks=";
-+    sha256 = "sha256-jzLffTAGlNeglzoJ3AG4d0pwrkXmT5ttJxr2z4MwP90=";
-   };
--  vendorSha256 = "sha256-N+7xajNkxuaC1yDTkPCg80bl2gRy2+Sa4Qq1A8zSGD8=";
-+  vendorSha256 = "sha256-q/m1H6gcnn35ULi+e8fVuJg8eIXhzizGwXJmyf1Hfy4=";
- 
-   doCheck = false;
- 
--  nativeBuildInputs = [ go-bindata installShellFiles ];
--
--  # Bundle charts
--  preBuild = ''
--    patchShebangs operator/scripts
--    operator/scripts/create_assets_gen.sh
--  '';
-+  nativeBuildInputs = [ installShellFiles ];
- 
-   # Bundle release metadata
-   buildFlagsArray = let
+  1 package skipped due to time constraints:
+
+- tinygo
+
+  4 packages built successfully:
+
+- blackmagic
+- gcc-arm-embedded (gcc-arm-embedded-10)
+- gcc-arm-embedded-9
+- opentx
+
+  10 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/9/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/10/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/10/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/9/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/9/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/compilers/gcc-arm-embedded/10/default.nix:33:3:
+```
+   |
+33 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/compilers/gcc-arm-embedded/9/default.nix:33:3:
+```
+   |
+33 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/10/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/9/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/10/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 130008` at d66917c4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- tinygo
+
+  11 packages built successfully:
+
+- blackmagic
+- gcc-arm-embedded (gcc-arm-embedded-10)
+- gcc-arm-embedded-6
+- gcc-arm-embedded-7
+- gcc-arm-embedded-8
+- gcc-arm-embedded-9
+- numworks-epsilon
+- opentx
+- proxmark3
+- proxmark3-rrg
+- proxmark3-unstable
+
+  25 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/compilers/gcc-arm-embedded/10/default.nix:33:3:
+```
+   |
+33 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/compilers/gcc-arm-embedded/6/default.nix:31:3:
+```
+   |
+31 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/6/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/9/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/7/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/8/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/compilers/gcc-arm-embedded/7/default.nix:31:3:
+```
+   |
+31 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/10/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/8/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/6/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/10/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/6/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/9/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/7/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/9/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/compilers/gcc-arm-embedded/8/default.nix:31:3:
+```
+   |
+31 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/9/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/6/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/compilers/gcc-arm-embedded/9/default.nix:33:3:
+```
+   |
+33 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/10/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/10/default.nix:50:5:
+```
+   |
+50 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/7/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/8/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/7/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/compilers/gcc-arm-embedded/8/default.nix:48:5:
+```
+   |
+48 |     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+   |     ^
+```
