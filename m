@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/kea: init
-Date: Mon, 12 Jul 2021 00:43:44 +0000
-Message-ID: <129980.rc667561832@nixpkgs.nixlore.dev>
-In-Reply-To: <129980.rc667560408@nixpkgs.nixlore.dev>
-References: <129980@nixpkgs.nixlore.dev> <129980.rc667560408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cod: unstable-2020-09-10 -> 0.1.0
+Date: Mon, 12 Jul 2021 00:49:40 +0000
+Message-ID: <129951.c877893877@nixpkgs.nixlore.dev>
+In-Reply-To: <129951@nixpkgs.nixlore.dev>
+References: <129951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129980#discussion_r667561832
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129951#issuecomment-877893877
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/kea.nix b/nixos/modules/services/networking/kea.nix
-> @@ -0,0 +1,363 @@
-> [...]
-> +      ConfigurationDirectory = "kea";
-> +      RuntimeDirectory = "kea";
-> +      StateDirectory = "kea";
-> +      UMask = "0077";
-> +    };
-> +  in mkIf cfg.enable (mkMerge [
-> +  {
-> +    environment.systemPackages = with pkgs; [ kea ];
-
-Because `package` was a last minute refactor and I missed this one. :man_facepalming:
+You need to invalidate it otherwise it will just keep using the old one.
