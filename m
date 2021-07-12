@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: 89.0.2 -> 90.0
-Date: Mon, 12 Jul 2021 15:49:56 +0000
-Message-ID: <130019.c878391349@nixpkgs.nixlore.dev>
-In-Reply-To: <130019@nixpkgs.nixlore.dev>
-References: <130019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trivy: 0.18.3 -> 0.19.0 -> 0.19.1
+Date: Mon, 12 Jul 2021 15:52:17 +0000
+Message-ID: <130026.c878393185@nixpkgs.nixlore.dev>
+In-Reply-To: <130026@nixpkgs.nixlore.dev>
+References: <130026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130019#issuecomment-878391349
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130026#issuecomment-878393185
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should add the tag to automatically backport this to `release-21.05`.
+Result of `nixpkgs-review pr 130026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That has to be evaluated on a case-by-case basis. Might require a certain nss or rust-cbindgen backport as well.
+  1 package built:
+
+- trivy
