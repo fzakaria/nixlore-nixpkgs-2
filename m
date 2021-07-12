@@ -1,15 +1,15 @@
-From: "Thelta" <Thelta@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenCV with enableCuda and enableUnfree options doesn't build
-Date: Sat, 10 Jul 2021 17:12:04 +0000
-Message-ID: <121050.closed.1625937124@nixpkgs.nixlore.dev>
-In-Reply-To: <121050@nixpkgs.nixlore.dev>
-References: <121050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.frozendict: 1.2 -> 2.0.3
+Date: Mon, 12 Jul 2021 00:52:14 +0000
+Message-ID: <120737.c877894665@nixpkgs.nixlore.dev>
+In-Reply-To: <120737@nixpkgs.nixlore.dev>
+References: <120737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121050
-X-GitHub-Login: Thelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120737#issuecomment-877894665
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+octoprint is broken now anyways, probably after f6f96866b047740488451f3dc5da33715601731f and reverting that also doesn't fix it, because then flask doesn't build anymore.
