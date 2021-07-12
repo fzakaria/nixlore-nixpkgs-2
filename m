@@ -1,54 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.aiohomekit: 0.4.2 -> 0.5.1
-Date: Mon, 12 Jul 2021 22:29:52 +0000
-Message-ID: <130055.patch.6b826368e237@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.pysma: 0.6.2 -> 0.6.4
+Date: Mon, 12 Jul 2021 22:29:53 +0000
+Message-ID: <130055.patch.57ae7e3e9472@nixpkgs.nixlore.dev>
 In-Reply-To: <130055@nixpkgs.nixlore.dev>
 References: <130055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130055/commits/6b826368e23762746428bd7310f9a3a750e5dd48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130055/commits/57ae7e3e9472c2d81c271e1a5a736114fcdd9ea3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiohomekit/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pysma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
-index 981a541e9ec8..f720cdf9b133 100644
---- a/pkgs/development/python-modules/aiohomekit/default.nix
-+++ b/pkgs/development/python-modules/aiohomekit/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, commentjson
- , cryptography
- , fetchFromGitHub
- , poetry-core
-@@ -11,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/pysma/default.nix b/pkgs/development/python-modules/pysma/default.nix
+index 15d40bce9fa8..4f04038d6507 100644
+--- a/pkgs/development/python-modules/pysma/default.nix
++++ b/pkgs/development/python-modules/pysma/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "aiohomekit";
--  version = "0.4.2";
-+  version = "0.5.1";
-   format = "pyproject";
+   pname = "pysma";
+-  version = "0.6.2";
++  version = "0.6.4";
  
-   src = fetchFromGitHub {
-     owner = "Jc2k";
-     repo = pname;
-     rev = version;
--    sha256 = "12v9szalh3yzfqgmspk4ch8l38kzmhwzjn9jvsq632n4zhjd7qg4";
-+    sha256 = "sha256-Fo9KWBcN6Y/fa7vkWugSer5L7+hOWz99+hw6Hz1LAMM=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-nKnOWVPRFmylwUeb0yApMHdW8vGvPCLlOGkZGNYC128=";
++    sha256 = "sha256-hnvbQOilsoHn1qc/pKJ2Eq1VwJi+HbGlAAJwiME1Pgc=";
    };
  
-   nativeBuildInputs = [
-@@ -26,6 +27,7 @@ buildPythonPackage rec {
-   ];
- 
    propagatedBuildInputs = [
-+    commentjson
-     cryptography
-     zeroconf
-   ];
