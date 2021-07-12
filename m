@@ -1,25 +1,36 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rebar3 not bulding on mac M1 due to failed checks
-Date: Mon, 12 Jul 2021 12:45:43 +0000
-Message-ID: <130012.c878249454@nixpkgs.nixlore.dev>
-In-Reply-To: <130012@nixpkgs.nixlore.dev>
-References: <130012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Package linkerd edge 21.7.2
+Date: Mon, 12 Jul 2021 12:52:47 +0000
+Message-ID: <130013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130012#issuecomment-878249454
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130013
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for filing the bug!
+###### Motivation for this change
 
-Given the limited resources of the machines that build the binary cache, I don't think we can expect at this point to have different versions of packages in the binary cache. In this case the "default" version of erlang is 24 that is why rebar3 is available in the cache for that version.
-I think in a perfect world, we can have both major versions of erlang building packages when there was a recent transition.
+* Update of linkerd_edge: 21.7.1 -> 21.7.2
+* Minor refactor (alphabetical order)
 
-Having had a quick look at the tests, it looks to be some file access problem
-https://github.com/erlang/rebar3/blob/master/test/rebar_file_utils_SUITE.erl#L101
+###### Things done
 
-I'm sure there could be a way to fix those tests by overriding some of the test phase attributes. We can also potentially disable the tests completely for darwin Aarch64.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Out of curiosity, are you using this on a project that has not done the transition to R24 yet? Is that planned in the future or the project is too big and it won't happen? (just out of curiosity, feel free to ignore those questions if you feel they are too much).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130013
+base-commit: c303cb45662d7d07e25cbd2b86785889f9e58eb3
