@@ -1,27 +1,17 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clojure-lsp: 2021.06.01-16.19.44 -> 2021.07.12-12.30.59
-Date: Mon, 12 Jul 2021 19:22:51 +0000
-Message-ID: <130038.rc668194170@nixpkgs.nixlore.dev>
-In-Reply-To: <130038.patch.9fb637ac66bc@nixpkgs.nixlore.dev>
-References: <130038@nixpkgs.nixlore.dev> <130038.patch.9fb637ac66bc@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jul 2021 19:23:40 +0000
+Message-ID: <130038.r704463920@nixpkgs.nixlore.dev>
+In-Reply-To: <130038@nixpkgs.nixlore.dev>
+References: <130038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130038#discussion_r668194170
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130038#pullrequestreview-704463920
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-> @@ -1,28 +1,26 @@
-> [...]
->    GRAALVM_HOME = graalvm11-ce;
->    CLOJURE_LSP_JAR = jar;
->    CLOJURE_LSP_XMX = "-J-Xmx4g";
->  
-> -  patches = lib.optionals stdenv.isDarwin [ ./disable-check-toolchain.patch ];
-> -
-> -  buildInputs = [ graalvm11-ce ];
-> +  buildInputs = [ graalvm11-ce clojure ];
+Approved.
 
-The api tests now need clojure installed
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
