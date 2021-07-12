@@ -1,33 +1,31 @@
-From: "bhavitsharma" <bhavitsharma@users.noreply.github.com>
+From: "Bhavit Sharma" <bhavit.sharma804@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logseq 0.2.2 -> 0.2.3
-Date: Mon, 12 Jul 2021 21:25:08 +0000
-Message-ID: <130049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logseq 0.2.2 -> 0.2.3
+Date: Mon, 12 Jul 2021 21:25:09 +0000
+Message-ID: <130049.patch.b6c1134f48c2@nixpkgs.nixlore.dev>
+In-Reply-To: <130049@nixpkgs.nixlore.dev>
+References: <130049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130049/commits/b6c1134f48c27d57ee85d0a730849b96e89b0237
 X-GitHub-Login: bhavitsharma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130049
-base-commit: c29191d61bbba6ea370c56ba3216af90429af84f
+ pkgs/applications/misc/logseq/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
+index f281ab5a4cbb..c7b84c2f5ce6 100644
+--- a/pkgs/applications/misc/logseq/default.nix
++++ b/pkgs/applications/misc/logseq/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
+-    sha256 = "LTwgLG/jUVOSR29LkLJ9q5wpPMK78yFvGtglzMG0ZC0=";
++    sha256 = "sha256-LTwgLG/jUVOSR29LkLJ9q5wpPMK78yFvGtglzMG0ZC0=";
+     name = "${pname}-${version}.AppImage";
+   };
+ 
