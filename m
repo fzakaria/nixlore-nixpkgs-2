@@ -1,15 +1,15 @@
-From: "madonius" <madonius@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing documentation for boot.initrd.extraUtilsCommands
-Date: Tue, 06 Jul 2021 09:57:03 +0000
-Message-ID: <107641.c874626130@nixpkgs.nixlore.dev>
-In-Reply-To: <107641@nixpkgs.nixlore.dev>
-References: <107641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules-closure.sh: rewrite to use modinfo
+Date: Mon, 12 Jul 2021 23:15:21 +0000
+Message-ID: <107871.c878659175@nixpkgs.nixlore.dev>
+In-Reply-To: <107871@nixpkgs.nixlore.dev>
+References: <107871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107641#issuecomment-874626130
-X-GitHub-Login: madonius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107871#issuecomment-878659175
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
