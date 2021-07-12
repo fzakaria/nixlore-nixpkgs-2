@@ -1,19 +1,21 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.melpaBuild: package-build: 2018-10-05 -> 2021-04-13
-Date: Mon, 12 Jul 2021 18:29:04 +0000
-Message-ID: <129458.r704420005@nixpkgs.nixlore.dev>
-In-Reply-To: <129458@nixpkgs.nixlore.dev>
-References: <129458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: add PGO support
+Date: Mon, 12 Jul 2021 18:40:31 +0000
+Message-ID: <129503.c878505845@nixpkgs.nixlore.dev>
+In-Reply-To: <129503@nixpkgs.nixlore.dev>
+References: <129503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129458#pullrequestreview-704420005
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129503#issuecomment-878505845
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+```
+Mozilla Firefox 90.0
+derivation '/nix/store/4mr7clyq2hb0lsj1vw3bx960yw26bk09-firefox-unwrapped-90.0.drv' may not be deterministic: output '/nix/store/qlgyx58rjzk0z7milxw8010m34b2ixlw-firefox-unwrapped-90.0' differs
+error: build of '/nix/store/4mr7clyq2hb0lsj1vw3bx960yw26bk09-firefox-unwrapped-90.0.drv' failed
+```
 
-This does seem really reasonable!
-
-Reviewed-by: antifuchs <antifuchs@users.noreply.github.com>
+FWIW: Firefox is not reproducible on x86_64 right now.
