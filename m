@@ -1,15 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/kea: init
-Date: Mon, 12 Jul 2021 00:40:07 +0000
-Message-ID: <129980.r703641893@nixpkgs.nixlore.dev>
-In-Reply-To: <129980@nixpkgs.nixlore.dev>
-References: <129980@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jul 2021 00:43:12 +0000
+Message-ID: <129980.rc667561725@nixpkgs.nixlore.dev>
+In-Reply-To: <129980.rc667559459@nixpkgs.nixlore.dev>
+References: <129980@nixpkgs.nixlore.dev> <129980.rc667559459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129980#pullrequestreview-703641893
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129980#discussion_r667561725
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/networking/kea.nix b/nixos/modules/services/networking/kea.nix
+> @@ -0,0 +1,363 @@
+> [...]
+> +
+> +  ctrlAgentConfig = format.generate "kea-ctrl-agent.conf" {
+> +    Control-agent = cfg.ctrl-agent.settings;
+> +  };
+> +  dhcp4Config = format.generate "kea-dhcp4.conf" {
+> +    Dhcp4 = cfg.dhcp4.settings;
+> +  };
+> +  dhcp6Config = format.generate "kea-dhcp4.conf" {
+
+Is my copy/paste really that bad? :open_mouth:
