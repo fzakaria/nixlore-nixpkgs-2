@@ -1,15 +1,15 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineUnstable: 6.11 -> 6.12
-Date: Mon, 12 Jul 2021 09:25:45 +0000
-Message-ID: <129654.c878120092@nixpkgs.nixlore.dev>
-In-Reply-To: <129654@nixpkgs.nixlore.dev>
-References: <129654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geopy: 2.1.0 -> 2.2.0
+Date: Mon, 12 Jul 2021 09:45:44 +0000
+Message-ID: <130002.r703920437@nixpkgs.nixlore.dev>
+In-Reply-To: <130002@nixpkgs.nixlore.dev>
+References: <130002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129654#issuecomment-878120092
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130002#pullrequestreview-703920437
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000  It was ready already ;)  This round is just hashes update, no magic ;)
+LGTM
