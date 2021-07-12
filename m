@@ -1,55 +1,33 @@
-From: "mz-pdm" <mz-pdm@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: podman: Network interface lost after exiting from an attached container
-Date: Mon, 12 Jul 2021 17:38:11 +0000
-Message-ID: <130031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishPlugins.done: 1.16.1 -> 1.16.3
+Date: Mon, 12 Jul 2021 17:40:25 +0000
+Message-ID: <130032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130031
-X-GitHub-Login: mz-pdm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130032
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-When I start a Podman container and attach to it, then exit the container and start it again, its non-loopback network interface is no longer present. When I start and stop the container without attaching to it the network interface is present after the next start, even if it was previously lost.
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Run a Podman container and attach to it, e.g.: `podman run -it --name test debian`.
-2. Check the network interfaces: `ip link`. `lo` and `tap0` are present.
-3. Run `exit`.
-4. Start the container again without attaching to it: `podman start test`.
-5. Check the network interfaces: `podman exec test ip link`. Only `lo` is present.
-6. Restart the container: `podman stop test; podman start test` (note that `podman restart` may exhibit a similar problem with older versions due to another Podman bug).
-7. Check again: `podman exec test ip link`. Both `lo` and `tap0` are present again.
-
-**Expected behavior**
-In step 5. above, `tap0` interface is present.
-
-**Additional context**
-The problem is present in both 21.05 and unstable.
-I'm reporting this issue on NixOS rather than on Podman because I couldn't reproduce it on other distributions.
-
-**Notify maintainers**
-@marsam @adisbladis @saschagrunert @vdemeester @zowoq 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.48, NixOS, 21.05.1408.9376bf7b342 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.05.1408.9376bf7b342, nixos-unstable-21.11pre301414.45fc7d4a35c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/130031
+GitHub: https://github.com/NixOS/nixpkgs/pull/130032
+base-commit: caafc22e575ec36b530e4a2919a85ed5e1217d0d
