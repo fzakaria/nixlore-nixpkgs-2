@@ -1,27 +1,34 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "arjix" <arjix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zola: 0.13.0 -> unstable-2021-07-10
-Date: Mon, 12 Jul 2021 12:56:17 +0000
-Message-ID: <129956.rc667906170@nixpkgs.nixlore.dev>
-In-Reply-To: <129956.rc667576703@nixpkgs.nixlore.dev>
-References: <129956@nixpkgs.nixlore.dev> <129956.rc667576703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.nengo: init at 3.1.0
+Date: Mon, 12 Jul 2021 12:57:39 +0000
+Message-ID: <130014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129956#discussion_r667906170
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130014
+X-GitHub-Login: arjix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zola/default.nix b/pkgs/applications/misc/zola/default.nix
-> @@ -1,37 +1,37 @@
-> [...]
-> -      -t $out/share/bash-completion/completions
-> -    install -D -m 444 completions/_zola \
-> -      -t $out/share/zsh/site-functions
-> -    install -D -m 444 completions/zola.fish \
-> -      -t $out/share/fish/vendor_completions.d
-> +    installShellCompletion --fish completions/zola.fish
-> +    installShellCompletion --zsh completions/_zola
-> +    installShellCompletion --bash completions/zola.bash
+###### Motivation for this change
+Add nengo to python packages
 
-Applied, thanks for the feedback.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130014
+base-commit: 53caacaf56640d04180775aee016d2f16d6f083c
