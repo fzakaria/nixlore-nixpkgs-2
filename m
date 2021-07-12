@@ -1,176 +1,213 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/systembus-notify: add support for system services notifying users
-Date: Mon, 12 Jul 2021 08:05:36 +0000
-Message-ID: <130003.patch.7fe1f2dc0c23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/earlyoom: use the newly introduced systembus-notify option
+Date: Mon, 12 Jul 2021 08:05:37 +0000
+Message-ID: <130003.patch.59a3eebac646@nixpkgs.nixlore.dev>
 In-Reply-To: <130003@nixpkgs.nixlore.dev>
 References: <130003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130003/commits/7fe1f2dc0c2343d6c8f22580540719d6d5f5da6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130003/commits/59a3eebac64686671b429143656f0853bfc1f886
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also some cleanups.
 ---
- .../from_md/release-notes/rl-2205.section.xml | 11 +++++
- .../manual/release-notes/rl-2205.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- .../services/system/systembus-notify.nix      | 27 ++++++++++++
- .../misc/systembus-notify/default.nix         | 44 ++++++++++++++++---
- 5 files changed, 80 insertions(+), 5 deletions(-)
- create mode 100644 nixos/modules/services/system/systembus-notify.nix
+ nixos/modules/services/system/earlyoom.nix | 155 ++++++++++-----------
+ 1 file changed, 70 insertions(+), 85 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 4f4a5a3394e6..cd8af47bed34 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -241,6 +241,17 @@
-           <link linkend="opt-services.prosody-filer.enable">services.prosody-filer</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://github.com/rfjakob/systembus-notify">systembus-notify</link>,
-+          allow system level notifications to reach the users. Available
-+          as
-+          <link xlink:href="opt-services.systembus-notify.enable">services.systembus-notify</link>.
-+          Please keep in mind that this service should only be enabled
-+          on machines with fully trusted users, as any local user is
-+          able to DoS user sessions by spamming notifications.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <link xlink:href="https://github.com/audreyt/ethercalc">ethercalc</link>,
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index c4281561f165..0648e4b2f448 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -70,6 +70,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
+index b355df056bc1..ddd5bcebcdd5 100644
+--- a/nixos/modules/services/system/earlyoom.nix
++++ b/nixos/modules/services/system/earlyoom.nix
+@@ -1,81 +1,73 @@
+ { config, lib, pkgs, ... }:
  
- - [prosody-filer](https://github.com/ThomasLeister/prosody-filer), a server for handling XMPP HTTP Upload requests. Available at [services.prosody-filer](#opt-services.prosody-filer.enable).
+-with lib;
+-
+ let
+-  ecfg = config.services.earlyoom;
++  cfg = config.services.earlyoom;
++
++  inherit (lib)
++    mkDefault mkEnableOption mkIf mkOption types
++    mkRemovedOptionModule
++    concatStringsSep optional;
++
+ in
+ {
+-  options = {
+-    services.earlyoom = {
++  options.services.earlyoom = {
++    enable = mkEnableOption "Early out of memory killing";
  
-+- [systembus-notify](https://github.com/rfjakob/systembus-notify), allow system level notifications to reach the users. Available as [services.systembus-notify](opt-services.systembus-notify.enable). Please keep in mind that this service should only be enabled on machines with fully trusted users, as any local user is able to DoS user sessions by spamming notifications.
-+
- - [ethercalc](https://github.com/audreyt/ethercalc), an online collaborative
-   spreadsheet. Available as [services.ethercalc](options.html#opt-services.ethercalc.enable).
- 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 6430993d5c63..21820f5b37a3 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -985,6 +985,7 @@
-   ./services/system/nscd.nix
-   ./services/system/saslauthd.nix
-   ./services/system/self-deploy.nix
-+  ./services/system/systembus-notify.nix
-   ./services/system/uptimed.nix
-   ./services/torrent/deluge.nix
-   ./services/torrent/flexget.nix
-diff --git a/nixos/modules/services/system/systembus-notify.nix b/nixos/modules/services/system/systembus-notify.nix
-new file mode 100644
-index 000000000000..e918bc552ece
---- /dev/null
-+++ b/nixos/modules/services/system/systembus-notify.nix
-@@ -0,0 +1,27 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg = config.services.systembus-notify;
-+
-+  inherit (lib) mkEnableOption mkIf;
-+
-+in
-+{
-+  options.services.systembus-notify = {
-+    enable = mkEnableOption ''
-+      System bus notification support
-+
-+      WARNING: enabling this option (while convenient) should *not* be done on a
-+      machine where you do not trust the other users as it allows any other
-+      local user to DoS your session by spamming notifications.
-+    '';
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd = {
-+      packages = with pkgs; [ systembus-notify ];
-+
-+      user.services.systembus-notify.wantedBy = [ "graphical-session.target" ];
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Enable early out of memory killing.
+-        '';
+-      };
++    freeMemThreshold = mkOption {
++      type = types.ints.between 1 100;
++      default = 10;
++      description = ''
++        Minimum of availabe memory (in percent).
++        If the free memory falls below this threshold and the analog is true for
++        <option>services.earlyoom.freeSwapThreshold</option>
++        the killing begins.
++      '';
 +    };
-+  };
-+}
-diff --git a/pkgs/applications/misc/systembus-notify/default.nix b/pkgs/applications/misc/systembus-notify/default.nix
-index 6e5405ce988e..770cd8584010 100644
---- a/pkgs/applications/misc/systembus-notify/default.nix
-+++ b/pkgs/applications/misc/systembus-notify/default.nix
-@@ -1,5 +1,30 @@
--{ lib, stdenv, fetchFromGitHub, systemd }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, formats
-+, systemd
-+}:
  
-+let
-+  ini = formats.ini { };
-+
-+  unit = ini.generate "systembus-notify.service" {
-+    Unit = {
-+      Description = "system bus notification daemon";
+-      freeMemThreshold = mkOption {
+-        type = types.int;
+-        default = 10;
+-        description = ''
+-          Minimum of availabe memory (in percent).
+-          If the free memory falls below this threshold and the analog is true for
+-          <option>services.earlyoom.freeSwapThreshold</option>
+-          the killing begins.
+-        '';
+-      };
++    freeSwapThreshold = mkOption {
++      type = types.ints.between 1 100;
++      default = 10;
++      description = ''
++        Minimum of availabe swap space (in percent).
++        If the available swap space falls below this threshold and the analog
++        is true for <option>services.earlyoom.freeMemThreshold</option>
++        the killing begins.
++      '';
 +    };
-+
-+    Service = {
-+      Type = "exec";
-+      ExecStart = "@out@/bin/systembus-notify";
-+      PrivateTmp = true;
-+      ProtectHome = true;
-+      ProtectSystem = "strict";
-+      Restart = "on-failure";
-+      Slice = "background.slice";
+ 
+-      freeSwapThreshold = mkOption {
+-        type = types.int;
+-        default = 10;
+-        description = ''
+-          Minimum of availabe swap space (in percent).
+-          If the available swap space falls below this threshold and the analog
+-          is true for <option>services.earlyoom.freeMemThreshold</option>
+-          the killing begins.
+-        '';
+-      };
++    # TODO: remove or warn after 1.7 (https://github.com/rfjakob/earlyoom/commit/7ebc4554)
++    ignoreOOMScoreAdjust = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Ignore oom_score_adjust values of processes.
++      '';
 +    };
-+  };
-+
-+in
- stdenv.mkDerivation rec {
-   pname = "systembus-notify";
-   version = "1.1";
-@@ -8,23 +33,32 @@ stdenv.mkDerivation rec {
-     owner = "rfjakob";
-     repo = "systembus-notify";
-     rev = "v${version}";
--    sha256 = "1pdn45rfpwhrf20hs87qmk2j8sr7ab8161f81019wnypnb1q2fsv";
-+    sha256 = "sha256-WzuBw7LXW54CCMgFE9BSJ2skxaz4IA2BcBny63Ihtt0=";
+ 
+-      # TODO: remove or warn after 1.7 (https://github.com/rfjakob/earlyoom/commit/7ebc4554)
+-      ignoreOOMScoreAdjust = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Ignore oom_score_adjust values of processes.
+-        '';
+-      };
++    enableDebugInfo = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Enable debugging messages.
++      '';
++    };
+ 
+-      enableDebugInfo = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Enable debugging messages.
+-        '';
+-      };
++    enableNotifications = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Send notifications about killed processes via the system d-bus.
+ 
+-      notificationsCommand = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        description = ''
+-          This option is deprecated and ignored by earlyoom since 1.6.
+-          Use <option>services.earlyoom.enableNotifications</option> instead.
+-        '';
+-      };
++        WARNING: enabling this option (while convenient) should *not* be done on a
++        machine where you do not trust the other users as it allows any other
++        local user to DoS your session by spamming notifications.
+ 
+-      enableNotifications = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Send notifications about killed processes via the system d-bus.
+-          To actually see the notifications in your GUI session, you need to have
+-          <literal>systembus-notify</literal> running as your user.
++        To actually see the notifications in your GUI session, you need to have
++        <literal>systembus-notify</literal> running as your user which this
++        option handles.
+ 
+-          See <link xlink:href="https://github.com/rfjakob/earlyoom#notifications">README</link> for details.
+-        '';
+-      };
++        See <link xlink:href="https://github.com/rfjakob/earlyoom#notifications">README</link> for details.
++      '';
+     };
    };
  
-   buildInputs = [ systemd ];
+@@ -83,37 +75,30 @@ in
+     (mkRemovedOptionModule [ "services" "earlyoom" "useKernelOOMKiller" ] ''
+       This option is deprecated and ignored by earlyoom since 1.2.
+     '')
++    (mkRemovedOptionModule [ "services" "earlyoom" "notificationsCommand" ] ''
++      This option is deprecated and ignored by earlyoom since 1.6.
++    '')
+   ];
  
-   installPhase = ''
-     runHook preInstall
--    install -Dm755 systembus-notify -t $out/bin
--    install -Dm644 systembus-notify.desktop -t $out/etc/xdg/autostart
-+
-+    install -Dm555 -t $out/bin systembus-notify
-+    install -Dm444 -t $out/share/systembus-notify systembus-notify.desktop
-+
-+    install -d $out/lib/systemd/user
-+    substitute ${unit} $out/lib/systemd/user/${unit.name} \
-+      --subst-var out
-+
-     runHook postInstall
-   '';
+-  config = mkIf ecfg.enable {
+-    assertions = [
+-      { assertion = ecfg.freeMemThreshold > 0 && ecfg.freeMemThreshold <= 100;
+-        message = "Needs to be a positive percentage"; }
+-      { assertion = ecfg.freeSwapThreshold > 0 && ecfg.freeSwapThreshold <= 100;
+-        message = "Needs to be a positive percentage"; }
+-    ];
+-
+-    # TODO: reimplement this option as -N after 1.7 (https://github.com/rfjakob/earlyoom/commit/afe03606)
+-    warnings = optional (ecfg.notificationsCommand != null)
+-      "`services.earlyoom.notificationsCommand` is deprecated and ignored by earlyoom since 1.6.";
++  config = mkIf cfg.enable {
++    services.systembus-notify.enable = mkDefault cfg.enableNotifications;
  
-+  # requires a running dbus instance
-+  doCheck = false;
-+
-   meta = with lib; {
-     description = "System bus notification daemon";
-     homepage = "https://github.com/rfjakob/systembus-notify";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ peterhoeg ];
-     platforms = platforms.linux;
--    maintainers = with maintainers; [];
+     systemd.services.earlyoom = {
+       description = "Early OOM Daemon for Linux";
+       wantedBy = [ "multi-user.target" ];
+-      path = optional ecfg.enableNotifications pkgs.dbus;
++      path = optional cfg.enableNotifications pkgs.dbus;
+       serviceConfig = {
+-        StandardOutput = "null";
+         StandardError = "journal";
+         ExecStart = concatStringsSep " " ([
+           "${pkgs.earlyoom}/bin/earlyoom"
+-          "-m ${toString ecfg.freeMemThreshold}"
+-          "-s ${toString ecfg.freeSwapThreshold}"
+-        ] ++ optional ecfg.ignoreOOMScoreAdjust "-i"
+-          ++ optional ecfg.enableDebugInfo "-d"
+-          ++ optional ecfg.enableNotifications "-n");
++          "-m ${toString cfg.freeMemThreshold}"
++          "-s ${toString cfg.freeSwapThreshold}"
++        ]
++        ++ optional cfg.ignoreOOMScoreAdjust "-i"
++        ++ optional cfg.enableDebugInfo "-d"
++        ++ optional cfg.enableNotifications "-n"
++        );
+       };
+     };
+-
+-    environment.systemPackages = optional ecfg.enableNotifications pkgs.systembus-notify;
    };
  }
