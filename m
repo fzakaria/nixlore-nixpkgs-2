@@ -1,35 +1,62 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] citrix_workspace: 21.03.0 -> 21.06.0
-Date: Mon, 12 Jul 2021 12:14:41 +0000
-Message-ID: <130011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] citrix-workspace: 21.03.0 -> 21.06.0
+Date: Mon, 12 Jul 2021 12:14:42 +0000
+Message-ID: <130011.patch.ae0be8b220de@nixpkgs.nixlore.dev>
+In-Reply-To: <130011@nixpkgs.nixlore.dev>
+References: <130011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130011/commits/ae0be8b220de792d04d8aa71db0a12e61d1f3812
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Latest is greatest.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130011
-base-commit: eaff114326e814083bcb208caa97eab1fbedd79b
+ .../networking/remote/citrix-workspace/sources.nix    | 11 +++++++++++
+ pkgs/top-level/all-packages.nix                       |  3 ++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/sources.nix b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
+index 1256f47041aa..3fadac3f2912 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/sources.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
+@@ -89,6 +89,17 @@ let
+       x86suffix = "38";
+       homepage  = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
+     };
++
++    "21.06.0" = {
++      major     = "21";
++      minor     = "6";
++      patch     = "0";
++      x64hash   = "f3f98c60b0aaac31eb44dc98f22ee7ae7df229c960d5d29785eb5e9554f85f68";
++      x86hash   = "c2d9652ad9488a9ff171e62df8455ebe6890bcfade1cc289893ee35322d9d812";
++      x64suffix = "28";
++      x86suffix = "28";
++      homepage  = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
++    };
+   };
+ 
+   # Retain attribute-names for abandoned versions of Citrix workspace to
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1615b6344033..2209993fa800 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3652,7 +3652,7 @@ in
+ 
+   circus = callPackage ../tools/networking/circus { };
+ 
+-  citrix_workspace = citrix_workspace_21_03_0;
++  citrix_workspace = citrix_workspace_21_06_0;
+ 
+   inherit (callPackage ../applications/networking/remote/citrix-workspace { })
+     citrix_workspace_20_04_0
+@@ -3662,6 +3662,7 @@ in
+     citrix_workspace_20_12_0
+     citrix_workspace_21_01_0
+     citrix_workspace_21_03_0
++    citrix_workspace_21_06_0
+   ;
+ 
+   citra = libsForQt5.callPackage ../misc/emulators/citra { };
