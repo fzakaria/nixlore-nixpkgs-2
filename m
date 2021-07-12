@@ -1,17 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/51] haskellPackages: update stackage and hackage
-Date: Mon, 12 Jul 2021 07:09:14 +0000
-Message-ID: <129606.c878029373@nixpkgs.nixlore.dev>
-In-Reply-To: <129606@nixpkgs.nixlore.dev>
-References: <129606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mako: 1.5 -> 1.6
+Date: Mon, 12 Jul 2021 07:20:02 +0000
+Message-ID: <129996.c878036010@nixpkgs.nixlore.dev>
+In-Reply-To: <129996@nixpkgs.nixlore.dev>
+References: <129996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-878029373
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129996#issuecomment-878036010
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like #129289 is causing evaluation errors on Hydra: https://hydra.nixos.org/eval/1685596#tabs-errors
+Result of `nixpkgs-review pr 129996` at bdf42f22 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah, knew about that one, it's mostly harmless. We could get rid of it by replacing 8.6.5 with 8.10.2 everywhere in bootstrapping, since I don't think there is a musl bindist for 8.6.5.
+  3 packages built successfully:
+
+- mako
+- python38Packages.loo-py
+- python39Packages.loo-py
+
+--------
+
+Result of `nixpkgs-review pr 129996` at bdf42f22 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- mako
+- python38Packages.loo-py
+- python39Packages.loo-py
