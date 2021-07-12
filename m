@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-colors: init at 3.0.1
-Date: Mon, 12 Jul 2021 01:24:29 +0000
-Message-ID: <129972.rc667569818@nixpkgs.nixlore.dev>
-In-Reply-To: <129972.rc667540043@nixpkgs.nixlore.dev>
-References: <129972@nixpkgs.nixlore.dev> <129972.rc667540043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] esphome, platformio: fix build
+Date: Mon, 12 Jul 2021 01:26:41 +0000
+Message-ID: <129899.merged.1626053201@nixpkgs.nixlore.dev>
+In-Reply-To: <129899@nixpkgs.nixlore.dev>
+References: <129899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129972#discussion_r667569818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129899
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/terminal-colors/default.nix b/pkgs/applications/misc/terminal-colors/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    patchShebangs .
-> +    help2man -n 'display terminal colors' -N ./$name > $name.1
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin $man/share/man/man1
-> +    install -m755 ./$name $out/bin
-> +    install -m644 ./$name.1 $man/share/man/man1
-
-install creates it when you give it -D.
+Merged into master as 22777612fe346ab474252c8da0b7a3b5d89c3965.
