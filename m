@@ -1,34 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pandoc: add citerefentry patch
-Date: Mon, 12 Jul 2021 03:22:47 +0000
-Message-ID: <129986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pandoc: add citerefentry patch
+Date: Mon, 12 Jul 2021 03:22:48 +0000
+Message-ID: <129986.patch.a16729565048@nixpkgs.nixlore.dev>
+In-Reply-To: <129986@nixpkgs.nixlore.dev>
+References: <129986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129986/commits/a167295650487893bd03b637550073cf34bd6be7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This fixes the formatting on search.nixos.org.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129986
-base-commit: 0a5d426155829253bdcef9c63578a16c67d73fec
+ pkgs/development/tools/pandoc/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/tools/pandoc/default.nix b/pkgs/development/tools/pandoc/default.nix
+index 4f65d5fa5db3..7c286218d8e2 100644
+--- a/pkgs/development/tools/pandoc/default.nix
++++ b/pkgs/development/tools/pandoc/default.nix
+@@ -8,6 +8,14 @@ in
+     configureFlags = drv.configureFlags or [] ++ ["-fembed_data_files"];
+     buildDepends = drv.buildDepends or [] ++ [haskellPackages.file-embed];
+     buildTools = (drv.buildTools or []) ++ [ removeReferencesTo ];
++    patches = (drv.patches or []) ++ [
++      # Support citerefentry DocBook element.
++      # https://github.com/jgm/pandoc/pull/7437
++      (fetchpatch {
++        url = "https://github.com/jgm/pandoc/commit/06408d08e5ccf06a6a04c9b77470e6a67d98e52c.patch";
++        sha256 = "gOtrWVylzwgu0YLD4SztqlXxtaXXGOf8nTqLwUBS7qs=";
++      })
++    ];
+   })).overrideAttrs (drv: {
+ 
+     # These libraries are still referenced, because they generate
