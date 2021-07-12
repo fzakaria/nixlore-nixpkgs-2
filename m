@@ -1,15 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc-arm-embedded: add numVersion attribute for convenience
-Date: Mon, 12 Jul 2021 11:05:06 +0000
-Message-ID: <130005.merged.1626087906@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jul 2021 11:05:11 +0000
+Message-ID: <130005.c878186141@nixpkgs.nixlore.dev>
 In-Reply-To: <130005@nixpkgs.nixlore.dev>
 References: <130005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130005#issuecomment-878186141
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaff114326e814083bcb208caa97eab1fbedd79b.
+Thanks!
