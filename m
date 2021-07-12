@@ -1,15 +1,15 @@
-From: "NKJe" <NKJe@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] headscale: 0.2.2 -> 0.3.2
-Date: Mon, 12 Jul 2021 15:29:07 +0000
-Message-ID: <129990.r704253106@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jul 2021 15:32:56 +0000
+Message-ID: <129990.closed.1626103976@nixpkgs.nixlore.dev>
 In-Reply-To: <129990@nixpkgs.nixlore.dev>
 References: <129990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129990#pullrequestreview-704253106
-X-GitHub-Login: NKJe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129990
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should consider closing this PR as a new version has been released.
+Closed without merging.
