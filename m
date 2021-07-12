@@ -1,35 +1,53 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix lib.mkFixStrictness and deprecate
-Date: Mon, 12 Jul 2021 05:32:54 +0000
-Message-ID: <129993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Partially revert "lib/modules: Drop mkStrict and mkFixStrictness"
+Date: Mon, 12 Jul 2021 05:32:55 +0000
+Message-ID: <129993.patch.99bc203025a0@nixpkgs.nixlore.dev>
+In-Reply-To: <129993@nixpkgs.nixlore.dev>
+References: <129993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129993/commits/99bc203025a0ff1265eedc6ff3d6c7aa1f320c09
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+mkFixStrictness was never properly deprecated and should only be
+removed after warning for some time.
 
-Removal without deprecation in #125991 broke nixops-aws.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This partially reverts commit 8fb9984690c878fcd768e967190957441de05d11.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/129993
-base-commit: 93524fa8767947de724714fae9dd3617f84f00be
+ lib/default.nix | 4 ++--
+ lib/modules.nix | 4 ++++
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index ccfee2ebe303..ccae0bbc3ab4 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -115,8 +115,8 @@ let
+       mergeModules' mergeOptionDecls evalOptionValue mergeDefinitions
+       pushDownProperties dischargeProperties filterOverrides
+       sortProperties fixupOptionType mkIf mkAssert mkMerge mkOverride
+-      mkOptionDefault mkDefault mkForce mkVMOverride
+-      mkOrder mkBefore mkAfter mkAliasDefinitions
++      mkOptionDefault mkDefault mkForce mkVMOverride mkStrict
++      mkFixStrictness mkOrder mkBefore mkAfter mkAliasDefinitions
+       mkAliasAndWrapDefinitions fixMergeModules mkRemovedOptionModule
+       mkRenamedOptionModule mkMergedOptionModule mkChangedOptionModule
+       mkAliasOptionModule doRename;
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 58c6cda58e49..99b9a8a31eac 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -713,6 +713,10 @@ rec {
+   mkForce = mkOverride 50;
+   mkVMOverride = mkOverride 10; # used by ‘nixos-rebuild build-vm’
+ 
++  mkStrict = builtins.trace "`mkStrict' is obsolete; use `mkOverride 0' instead." (mkOverride 0);
++
++  mkFixStrictness = id; # obsolete, no-op
++
+   mkOrder = priority: content:
+     { _type = "order";
+       inherit priority content;
