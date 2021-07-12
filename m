@@ -1,35 +1,49 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vndr: 2018-06-23 -> 2020-07-28
-Date: Mon, 12 Jul 2021 14:28:41 +0000
-Message-ID: <130018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vndr: 2018-06-23 -> 2020-07-28
+Date: Mon, 12 Jul 2021 14:28:42 +0000
+Message-ID: <130018.patch.9dd316969abd@nixpkgs.nixlore.dev>
+In-Reply-To: <130018@nixpkgs.nixlore.dev>
+References: <130018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130018/commits/9dd316969abd935aa57702bd8c692eba9d4e5131
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-cc @vdemeester
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130018
-base-commit: eb93bf6eed08d06bc4eb08b534e544b1f9b4e966
+ pkgs/development/tools/vndr/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/vndr/default.nix b/pkgs/development/tools/vndr/default.nix
+index 82f0018ce699..d4e665adc414 100644
+--- a/pkgs/development/tools/vndr/default.nix
++++ b/pkgs/development/tools/vndr/default.nix
+@@ -2,8 +2,8 @@
+ 
+ buildGoPackage rec {
+   pname = "vndr-unstable";
+-  version = "2018-06-23";
+-  rev = "81cb8916aad3c8d06193f008dba3e16f82851f52";
++  version = "2020-07-28";
++  rev = "f12b881cb8f081a5058408a58f429b9014833fc6";
+ 
+   goPackagePath = "github.com/LK4D4/vndr";
+   excludedPackages = "test";
+@@ -12,13 +12,13 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "LK4D4";
+     repo = "vndr";
+-    sha256 = "0c0k0cic35d1141az72gbf8r0vm9zaq4xi8v1sqpxhlzf28m297l";
++    sha256 = "04za4x8p8qzwjlp4i0j0gsb4xx0x9f4yp3ab0b97r50pah1ac2g3";
+   };
+ 
+   meta = {
+     description = "Stupid golang vendoring tool, inspired by docker vendor script";
+     homepage = "https://github.com/LK4D4/vndr";
+-    maintainers = with lib.maintainers; [ vdemeester ];
++    maintainers = with lib.maintainers; [ vdemeester rvolosatovs ];
+     license = lib.licenses.asl20;
+   };
+ }
