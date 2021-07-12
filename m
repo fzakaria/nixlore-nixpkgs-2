@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syslinux fails to build when disabling cache
-Date: Mon, 12 Jul 2021 19:05:08 +0000
-Message-ID: <130033.c878521445@nixpkgs.nixlore.dev>
-In-Reply-To: <130033@nixpkgs.nixlore.dev>
-References: <130033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langdetect: 1.0.7 -> 1.0.9
+Date: Mon, 12 Jul 2021 19:05:15 +0000
+Message-ID: <129998.merged.1626116715@nixpkgs.nixlore.dev>
+In-Reply-To: <129998@nixpkgs.nixlore.dev>
+References: <129998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130033#issuecomment-878521445
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129998
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh?
-
-What does this mean? I'm not up-to-date with experimental Nix features. But seeing it breaks existing code, doesn't that mean it's a regression in Nix?
+Merged into master as 03804392d3de7c2e6d0d1e65c9d27d0e9a17a8a7.
