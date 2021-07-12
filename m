@@ -1,16 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luakit: 2.2.1 -> 2.3
-Date: Sun, 11 Jul 2021 22:17:55 +0000
-Message-ID: <114717.c877869178@nixpkgs.nixlore.dev>
-In-Reply-To: <114717@nixpkgs.nixlore.dev>
-References: <114717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dwarf-fortress: 0.47.04 -> 0.47.05
+Date: Mon, 12 Jul 2021 03:33:57 +0000
+Message-ID: <114710.r703689935@nixpkgs.nixlore.dev>
+In-Reply-To: <114710@nixpkgs.nixlore.dev>
+References: <114710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114717#issuecomment-877869178
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114710#pullrequestreview-703689935
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIR luasocket had some linking problems, and I disabled it.
-Have you tried?
+Approved.
+
+i dont actually play dwarf-fortress but the pr builds and the game launches
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
