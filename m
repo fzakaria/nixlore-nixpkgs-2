@@ -1,15 +1,15 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: conda-shell fails to start "no such file"
-Date: Sat, 10 Jul 2021 19:17:04 +0000
-Message-ID: <114183.c877690137@nixpkgs.nixlore.dev>
-In-Reply-To: <114183@nixpkgs.nixlore.dev>
-References: <114183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infracost: init at 0.7.20
+Date: Mon, 12 Jul 2021 01:23:33 +0000
+Message-ID: <114402.closed.1626053013@nixpkgs.nixlore.dev>
+In-Reply-To: <114402@nixpkgs.nixlore.dev>
+References: <114402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114183#issuecomment-877690137
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114402
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just documented this in https://nixos.wiki/wiki/Python#micromamba
+Closed without merging.
