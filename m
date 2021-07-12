@@ -1,31 +1,66 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] brasero: move makeWrapper to nativeBuildInputs
-Date: Mon, 12 Jul 2021 20:27:48 +0000
-Message-ID: <130044.patch.25be3c82d404@nixpkgs.nixlore.dev>
-In-Reply-To: <130044@nixpkgs.nixlore.dev>
-References: <130044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: don't fetch everything when given a hash
+Date: Mon, 12 Jul 2021 20:27:49 +0000
+Message-ID: <130040.c878572674@nixpkgs.nixlore.dev>
+In-Reply-To: <130040@nixpkgs.nixlore.dev>
+References: <130040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130044/commits/25be3c82d404f373742540780ef1cf1cd0102010
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130040#issuecomment-878572674
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/cd-dvd/brasero/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 130040` at 11df4119 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/cd-dvd/brasero/wrapper.nix b/pkgs/tools/cd-dvd/brasero/wrapper.nix
-index 8112b0971f3d..5371e8d526b8 100644
---- a/pkgs/tools/cd-dvd/brasero/wrapper.nix
-+++ b/pkgs/tools/cd-dvd/brasero/wrapper.nix
-@@ -6,7 +6,7 @@ in symlinkJoin {
-   name = "brasero-${brasero-original.version}";
- 
-   paths = [ brasero-original ];
--  buildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper ];
- 
-   postBuild = ''
-     wrapProgram $out/bin/brasero \
+  2 packages failed to build:
+
+- haskellPackages.update-nix-fetchgit <https://gist.github.com/fbca9a8301700926d19f6bb40c054d34>
+- update-nix-fetchgit <https://gist.github.com/be04786b0b60eedf5aa5bd6b795604ee>
+
+  12 packages built successfully:
+
+- bundix
+- cabal2nix
+- crate2nix
+- dep2nix
+- go2nix
+- haskellPackages.cabal2nix-unstable
+- haskellPackages.nvfetcher
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update-source
+- nvfetcher
+- vgo2nix
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 130040` at 11df4119 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- haskellPackages.update-nix-fetchgit <https://gist.github.com/49bc5a21b18a9f07a22e9ded878131ed>
+- update-nix-fetchgit <https://gist.github.com/61aefb009d9022a996c51f1e5034ef4a>
+
+  13 packages built successfully:
+
+- bundix
+- cabal2nix
+- crate2nix
+- crystal2nix
+- dep2nix
+- go2nix
+- haskellPackages.cabal2nix-unstable
+- haskellPackages.nvfetcher
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update-source
+- nvfetcher
+- vgo2nix
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
