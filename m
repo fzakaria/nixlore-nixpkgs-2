@@ -1,27 +1,34 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hamlib: 3.3 -> 4.2
-Date: Mon, 12 Jul 2021 18:39:15 +0000
-Message-ID: <129950.rc668167383@nixpkgs.nixlore.dev>
-In-Reply-To: <129950.rc667538693@nixpkgs.nixlore.dev>
-References: <129950@nixpkgs.nixlore.dev> <129950.rc667538693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-analyzer: 2021-07-05 -> 2021-07-12
+Date: Mon, 12 Jul 2021 18:39:53 +0000
+Message-ID: <130035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129950#discussion_r668167383
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130035
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hamlib/default.nix b/pkgs/development/libraries/hamlib/default.nix
-> @@ -1,20 +1,50 @@
-> [...]
-> - boost, libtool, perlPackages }:
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +, perl
-> +, swig
-> +, gd
-> +, python2
+###### Motivation for this change
+Version bump. Tested the vscode extension.
 
-Indeed, I've managed to get this building with `python3`.  Changes pushed.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130035
+base-commit: 59ad08ab75fdeaf7c98c8743eccbaed7bf5c7b56
