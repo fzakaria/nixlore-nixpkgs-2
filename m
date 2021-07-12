@@ -1,15 +1,15 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "hyperreal64" <hyperreal64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_adwaita-qt:_dark_theme_for_Qt_applications_doesn=E2=80=99t_?= =?utf-8?q?work_on_NixOS_20.09?=
-Date: Thu, 08 Jul 2021 01:05:20 +0000
-Message-ID: <98009.closed.1625706320@nixpkgs.nixlore.dev>
-In-Reply-To: <98009@nixpkgs.nixlore.dev>
-References: <98009@nixpkgs.nixlore.dev>
+Subject: Re: gpg path of pinentry listed by nixos is not installed ...
+Date: Mon, 12 Jul 2021 10:33:00 +0000
+Message-ID: <97861.c878166170@nixpkgs.nixlore.dev>
+In-Reply-To: <97861@nixpkgs.nixlore.dev>
+References: <97861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98009
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97861#issuecomment-878166170
+X-GitHub-Login: hyperreal64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there a fix or workaround for this yet that just hasn't been pushed to stable?
