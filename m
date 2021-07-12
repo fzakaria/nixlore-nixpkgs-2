@@ -1,15 +1,33 @@
-From: "mixmixmix" <mixmixmix@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flask-appbuilder crashes on initialisation
-Date: Mon, 12 Jul 2021 10:51:51 +0000
-Message-ID: <129557.c878177391@nixpkgs.nixlore.dev>
-In-Reply-To: <129557@nixpkgs.nixlore.dev>
-References: <129557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] spectacle: add dependencies required to annotate screenshots
+Date: Mon, 12 Jul 2021 10:57:08 +0000
+Message-ID: <130007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129557#issuecomment-878177391
-X-GitHub-Login: mixmixmix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130007
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff @DavHau @dotlambda @SCOTT-HAMILTON:  You've been fixing this package before. Is it possible for us to avoid getting versions that are broken? Do we perform any user testing when updating python packages? I'd be happy to help with that.
+###### Motivation for this change
+Closes #129676
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files: annotation editor works
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130007
+base-commit: 9ea790e2f024bfaaf891890dea752a9d1ff8f3e3
