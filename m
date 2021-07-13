@@ -1,39 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyupgrade: 2.20.0 -> 2.21.0
-Date: Tue, 13 Jul 2021 21:47:07 +0000
-Message-ID: <130135.patch.b541e7616691@nixpkgs.nixlore.dev>
-In-Reply-To: <130135@nixpkgs.nixlore.dev>
-References: <130135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kfctl: init at 1.2.0
+Date: Tue, 13 Jul 2021 21:47:25 +0000
+Message-ID: <130128.rc669132887@nixpkgs.nixlore.dev>
+In-Reply-To: <130128.patch.30ce6d8a0cc5@nixpkgs.nixlore.dev>
+References: <130128@nixpkgs.nixlore.dev> <130128.patch.30ce6d8a0cc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130135/commits/b541e7616691b5236a9ce73739c57434827451b7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130128#discussion_r669132887
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyupgrade/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/kfctl/default.nix b/pkgs/applications/networking/cluster/kfctl/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
+> +    for shell in bash zsh; do
+> +      $out/bin/kfctl completion $shell > eksctl.$shell
+> +      installShellCompletion eksctl.$shell
+> +    done
 
-diff --git a/pkgs/development/python-modules/pyupgrade/default.nix b/pkgs/development/python-modules/pyupgrade/default.nix
-index 229ac69259dd..07f21881c50b 100644
---- a/pkgs/development/python-modules/pyupgrade/default.nix
-+++ b/pkgs/development/python-modules/pyupgrade/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyupgrade";
--  version = "2.20.0";
-+  version = "2.21.0";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "asottile";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Wq15JU6sbXPZSk/vAX6fTuc3vxZeRy9dSCNGGv2utY4=";
-+    sha256 = "sha256-W0zaziTkXReEuLhcd6jEHH/dS1YSZNiWDro+tTH7Ftg=";
-   };
- 
-   checkInputs = [ pytestCheckHook ];
+```suggestion
+  installShellCompletion --cmd eksctl \
+    --bash <($out/bin/kfctl completion bash) \
+    --zsh <($out/bin/kfctl completion zsh)
+```
