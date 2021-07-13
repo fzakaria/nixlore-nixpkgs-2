@@ -1,19 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plausible: Fix shell scripting errors, runtime fixes
-Date: Tue, 13 Jul 2021 10:20:42 +0000
-Message-ID: <130062.r705008858@nixpkgs.nixlore.dev>
-In-Reply-To: <130062@nixpkgs.nixlore.dev>
-References: <130062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ociTools: various improvements
+Date: Tue, 13 Jul 2021 11:23:57 +0000
+Message-ID: <130061.rc668671105@nixpkgs.nixlore.dev>
+In-Reply-To: <130061.rc668357281@nixpkgs.nixlore.dev>
+References: <130061@nixpkgs.nixlore.dev> <130061.rc668357281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130062#pullrequestreview-705008858
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130061#discussion_r668671105
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/oci-tools/default.nix b/pkgs/build-support/oci-tools/default.nix
+> @@ -1,12 +1,18 @@
+>  { lib, writeText, runCommand, writeReferencesToFile }:
+>  
+> +let
+> +  currentSystemSplit = lib.splitString "-" builtins.currentSystem;
+> +  currentOS = lib.last currentSystemSplit;
+> +  currentArch = lib.head currentSystemSplit;
+> +in
 
-@ofborg test plausible
+Avoid `builtins.currentSystem`. A drop-in is `hostPlatform.system`, but you probably want something like `hostPlatform.parsed.cpu.name` and `hostPlatform.parsed.kernel.name`.
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Seems to match at least for x86-64 and for linux, but I don't know what format `buildContainer` really needs.
