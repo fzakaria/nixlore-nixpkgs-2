@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] gnomeExtensions: Some more cleanup
-Date: Tue, 13 Jul 2021 23:27:16 +0000
-Message-ID: <124315.rc669174792@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jul 2021 23:37:28 +0000
+Message-ID: <124315.rc669179086@nixpkgs.nixlore.dev>
 In-Reply-To: <124315.rc669163844@nixpkgs.nixlore.dev>
 References: <124315@nixpkgs.nixlore.dev> <124315.rc669163844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r669174792
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r669179086
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  "EasyScreenCast@iacopodeenosee.gmail.com" = "easyScreenCast";
 > +  "gnome-fuzzy-app-search@gnome-shell-extensions.Czarlie.gitlab.com" = "fuzzy-app-search";
 
-I guess we could add a comment like `extensionPortal slug differs from the attribute name so it is not used.` to the `passthru`. And have these in a separate section `These are manually packaged extensions that have different attribute name from the slug on the extension portal`.
+I just noticed/remembered: Most of these extensions are not manually packaged anymore (all except three or something), thus we can't easily override that actually.
