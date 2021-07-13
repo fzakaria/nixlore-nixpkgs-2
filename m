@@ -1,34 +1,58 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyperv-daemons: use python3 for kernels that support it
-Date: Tue, 13 Jul 2021 17:36:10 +0000
-Message-ID: <130117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyperv-daemons: use python3 for kernels that support it
+Date: Tue, 13 Jul 2021 17:36:11 +0000
+Message-ID: <130117.patch.698bf970e11e@nixpkgs.nixlore.dev>
+In-Reply-To: <130117@nixpkgs.nixlore.dev>
+References: <130117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130117/commits/698bf970e11e11ff2b2dc087c87e1c9ce17f9d5e
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Support for python3 was added in https://github.com/torvalds/linux/commit/8a99c920092f444cf9f1d737ae76527102886d8e
 it is therefore supported in every kernel including and after 4.19
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130117
-base-commit: e223f84cd8c279b892c53f5d779d6e63eb4277eb
+ pkgs/os-specific/linux/hyperv-daemons/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/hyperv-daemons/default.nix b/pkgs/os-specific/linux/hyperv-daemons/default.nix
+index 2b6bf6fc63ad..a659908a7a09 100644
+--- a/pkgs/os-specific/linux/hyperv-daemons/default.nix
++++ b/pkgs/os-specific/linux/hyperv-daemons/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, python, kernel, makeWrapper, writeText
++{ stdenv, lib, python2, python3, kernel, makeWrapper, writeText
+ , gawk, iproute2 }:
+ 
+ let
+@@ -9,6 +9,7 @@ let
+     inherit (kernel) src version;
+ 
+     nativeBuildInputs = [ makeWrapper ];
++    buildInputs = [ (if lib.versionOlder version "4.19" then python2 else python3) ];
+ 
+     # as of 4.9 compilation will fail due to -Werror=format-security
+     hardeningDisable = [ "format" ];
+@@ -33,10 +34,6 @@ let
+       install -Dm755 hv_get_dhcp_info.sh $out/${libexec}/hv_get_dhcp_info
+       install -Dm755 hv_get_dns_info.sh  $out/${libexec}/hv_get_dns_info
+ 
+-      # I don't know why this isn't being handled automatically by fixupPhase
+-      substituteInPlace $out/bin/lsvmbus \
+-        --replace '/usr/bin/env python' ${python.interpreter}
+-
+       runHook postInstall
+     '';
+ 
+@@ -86,7 +83,7 @@ in stdenv.mkDerivation {
+     Wants=hv-fcopy.service hv-kvp.service hv-vss.service
+     EOF
+ 
+-    for f in $lib/lib/systemd/system/* ; do
++    for f in $lib/lib/systemd/system/*.service ; do
+       substituteInPlace $f --replace @out@ ${daemons}/bin
+     done
+ 
