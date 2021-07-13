@@ -1,15 +1,27 @@
-From: "joaquinito2048" <joaquinito2048@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: BiglyBT, Vuze continuation
-Date: Sun, 11 Jul 2021 09:24:53 +0000
-Message-ID: <124253.c877768740@nixpkgs.nixlore.dev>
-In-Reply-To: <124253@nixpkgs.nixlore.dev>
-References: <124253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] gnomeExtensions: Some more cleanup
+Date: Tue, 13 Jul 2021 22:57:08 +0000
+Message-ID: <124315.rc669163844@nixpkgs.nixlore.dev>
+In-Reply-To: <124315.patch.bffbf4617a1b@nixpkgs.nixlore.dev>
+References: <124315@nixpkgs.nixlore.dev> <124315.patch.bffbf4617a1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124253#issuecomment-877768740
-X-GitHub-Login: joaquinito2048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r669163844
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request is closed, because i are banned.
+> diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+> @@ -26,4 +26,16 @@
+> [...]
+> +
+> +  # These are overrides for the manually packaged ones (some of which got deleted – as in: replaced with
+> +  # some automatic packaging –, but we still need the "old" name for backwards compatibility).
+> +  "appindicatorsupport@rgcjonas.gmail.com" = "appindicator";
+> +  "unredirect@vaina.lt" = "disable-unredirect";
+> +  "drawOnYourScreen@abakkk.framagit.org" = "draw-on-your-screen";
+> +  "EasyScreenCast@iacopodeenosee.gmail.com" = "easyScreenCast";
+> +  "gnome-fuzzy-app-search@gnome-shell-extensions.Czarlie.gitlab.com" = "fuzzy-app-search";
+
+Why not do this in passthru as well? Probably should comment that actual slug is `gnome-fuzzy-app-search`.
