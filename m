@@ -1,23 +1,33 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebar3: skip failing tests on M1 chip
-Date: Tue, 13 Jul 2021 07:51:54 +0000
-Message-ID: <130074.c878861952@nixpkgs.nixlore.dev>
-In-Reply-To: <130074@nixpkgs.nixlore.dev>
-References: <130074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k0sctl: init at 0.9.0
+Date: Tue, 13 Jul 2021 07:57:45 +0000
+Message-ID: <130060.rc668519763@nixpkgs.nixlore.dev>
+In-Reply-To: <130060.patch.cf06420c478b@nixpkgs.nixlore.dev>
+References: <130060@nixpkgs.nixlore.dev> <130060.patch.cf06420c478b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130074#issuecomment-878861952
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130060#discussion_r668519763
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dlesl I'm not sure which machine you are on most of the time.
-A little summary of the issue is that some tests fail on an M1. 
-Those tests failure appear to be related to file permissions.
-I don't know much about the issue itself, I'm just tagging you in case you have more information.
-I realise you might be busy, no worries at all if you can't reply.
+> diff --git a/pkgs/applications/networking/cluster/k0sctl/default.nix b/pkgs/applications/networking/cluster/k0sctl/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  vendorSha256 = "sha256-bsXXWyeZXZLV6igEvyvPpS92FruGiLDx/5CCTKPe0EU=";
+> +
+> +  meta = {
+> +    description = "A bootstrapping and management tool for k0s clusters.";
+> +    homepage = "https://k0sproject.io/";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ nickcao ];
 
-I'm planning to merge this next monday unless there is a manifestation from someone.
-
-@jaen just out of curiosity. Did you try to build rebar3 from source on an M1? (suggested by Thomas, it could be a way to find out if it is an M1 problem or not).
+```suggestion
+  meta = with lib; {
+    description = "A bootstrapping and management tool for k0s clusters.";
+    homepage = "https://k0sproject.io/";
+    license = licenses.asl20;
+    maintainers = with maintainers; [ nickcao ];
+```
