@@ -1,72 +1,36 @@
 From: "kvtb" <76634406+kvtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] spirv-llvm-translator: 8.0.1 -> 12.0.0
-Date: Tue, 13 Jul 2021 20:16:47 +0000
-Message-ID: <130127.patch.d83b9212503c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] lit: 0.10.0 -> 12.0.0
+Date: Tue, 13 Jul 2021 20:16:48 +0000
+Message-ID: <130127.patch.02ee7749ed70@nixpkgs.nixlore.dev>
 In-Reply-To: <130127@nixpkgs.nixlore.dev>
 References: <130127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130127/commits/d83b9212503cbebdde691170f2dbc8d7705155ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130127/commits/02ee7749ed706c262c7da22f04b5f735fb812666
 X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../spirv-llvm-translator/default.nix         | 29 ++++++++++---------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ pkgs/development/tools/misc/lit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-index e4549a7d65d7..6d9fde1a7acd 100644
---- a/pkgs/development/compilers/spirv-llvm-translator/default.nix
-+++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-@@ -1,33 +1,36 @@
--{ lib, stdenv
-+{ lib
- , fetchFromGitHub
- , cmake
--, pkg-config
--
- , lit
--, llvm_8
-+, llvmPackages_12
- }:
+diff --git a/pkgs/development/tools/misc/lit/default.nix b/pkgs/development/tools/misc/lit/default.nix
+index 7c7549e3844c..aca3915d6bbe 100644
+--- a/pkgs/development/tools/misc/lit/default.nix
++++ b/pkgs/development/tools/misc/lit/default.nix
+@@ -2,11 +2,11 @@
  
--stdenv.mkDerivation rec {
--  pname = "SPIRV-LLVM-Translator";
--  version = "8.0.1-2";
-+llvmPackages_12.stdenv.mkDerivation rec {
-+  pname = "spirv-llvm-translator";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "lit";
+-  version = "0.10.0";
 +  version = "12.0.0";
  
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-LLVM-Translator";
-     rev = "v${version}";
--    sha256 = "0hxalc3fkliqs61hpr97phbm3qsx4b8vgnlg30aimzr6aas403r5";
-+    sha256 = "0d6v7h00z7ipcn2qlidma2fs5ywf85ji1k6gskw2mh5szwggcajg";
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "13s8v9s2f284fnh47xdyc75gq2i9pndl39q8v4wl7v7lwri2hv8r";
++    sha256 = "1b5l9xjdfz4fccz6cag37lgpxjpw98a5879y3j9szy1k00hx71z1";
    };
  
--  nativeBuildInputs = [ pkg-config cmake llvm_8.dev ];
-+  nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ llvm_8 ];
-+  buildInputs = [ llvmPackages_12.llvm ];
- 
-   checkInputs = [ lit ];
- 
--  cmakeFlags = [ "-DLLVM_INCLUDE_TESTS=ON" ];
-+  cmakeFlags = [ "-DLLVM_INCLUDE_TESTS=ON"
-+                 "-DLLVM_EXTERNAL_LIT=${lit}/bin/lit"
-+               ];
-+  # also make `llvm-spirv`
-+  postBuild = "make llvm-spirv";
-+
-+  doCheck = true;
- 
--  # FIXME: CMake tries to run "/llvm-lit" which of course doesn't exist
--  doCheck = false;
-+  postInstall = "install -Dm755 tools/llvm-spirv/llvm-spirv -t ${placeholder "out"}/bin";
- 
-   meta = with lib; {
-     homepage    = "https://github.com/KhronosGroup/SPIRV-LLVM-Translator";
+   passthru = {
