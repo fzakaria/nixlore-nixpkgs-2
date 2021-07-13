@@ -1,25 +1,30 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geeqie: 1.5.1 -> 1.6
-Date: Tue, 13 Jul 2021 02:11:58 +0000
-Message-ID: <129897.rc668375789@nixpkgs.nixlore.dev>
-In-Reply-To: <129897.rc667512357@nixpkgs.nixlore.dev>
-References: <129897@nixpkgs.nixlore.dev> <129897.rc667512357@nixpkgs.nixlore.dev>
+Subject: Re: Rebar3 not bulding on mac M1 due to failed checks
+Date: Tue, 13 Jul 2021 02:28:36 +0000
+Message-ID: <130012.c878729173@nixpkgs.nixlore.dev>
+In-Reply-To: <130012@nixpkgs.nixlore.dev>
+References: <130012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129897#discussion_r668375789
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130012#issuecomment-878729173
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/geeqie/default.nix b/pkgs/applications/graphics/geeqie/default.nix
-> @@ -56,7 +83,7 @@ stdenv.mkDerivation rec {
->  
->      license = licenses.gpl2Plus;
->  
-> -    homepage = "http://geeqie.sourceforge.net";
-> +    homepage = "https://github.com/BestImageViewer/geeqie";
->  
->      maintainers = with maintainers; [ jfrankenau pSub markus1189 ];
+Out of curiosity I tried to build R23.rebar3 with my darwin non M1 system, and the tests all passed. So I guess it is an M1 specific issue.
 
-Yes, done.
+Regarding overriding the test attribute, I was thinking of something more "radical" like
+inside the derivation itself have something like
+`doCheck = ! ( stdenv.isDarwin && stdenv.isAarch64);`
+If you are interested in making a PR like that, I think we can merge it relatively fast.
+
+Regarding overriding particular attributes, I meant something a little complicated that would potentially require some work.
+- Try to get a nix-shell like suggested here by jonringer https://discourse.nixos.org/t/debug-a-failed-derivation-with-breakpointhook-and-cntr/8669/2, add strace to it
+- Build and install the binary.
+- Check what files exactly are being "deleted" and failing. My hunch here is that in a lot of derivations you need to define specific temp directories or environment variable that the system relies on to know which file to delete when it talks about tmp. It might be just a matter of `tmpfile=$(mktemp)` or something like that before the checkPhase runs.
+
+I'm not advising one way or another. 2 will take more time but can potentially result in more fixes related to M1.
+1 will definitely be quicker, assuming that if it builds it's probably okay.
+
+What you mention about the override not working is curious, it's not what I meant originally, but I would have assumed it would work. I've never had to override anything before.
