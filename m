@@ -1,59 +1,52 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modemmanager: 1.16.6 -> 1.16.8
-Date: Tue, 13 Jul 2021 18:55:07 +0000
-Message-ID: <130122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modemmanager: 1.16.6 -> 1.16.8
+Date: Tue, 13 Jul 2021 18:55:08 +0000
+Message-ID: <130122.patch.b8edd5a22448@nixpkgs.nixlore.dev>
+In-Reply-To: <130122@nixpkgs.nixlore.dev>
+References: <130122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130122/commits/b8edd5a22448dfec5c0afe5ad470f7a8f1b6a4e8
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-https://lists.freedesktop.org/archives/modemmanager-devel/2021-July/008737.html
-```
-ModemManager 1.16.8
--------------------------------------------
-
-  * MBIM:
-    ** Fixed wrong session id management when multiple bearers are created.
-
-  * Modem interface:
-    ** Fixed the enabling operation on multiple plugins that don't have explicit power up/down operations.
-
-  * libmm-glib:
-    ** Modem interface: added missing input argument checks.
-    ** Messaging interface: fixed get_supported_storages() handling when it's called several consecutive times.
-    ** 3GPP interface: fixed initial EPS bearer settings property updates.
-
-  * plugins:
-    ** cinterion: fixed double free when loading initial EPS context.
-
-  * udev:
-    ** Explicitly ignore "FIREHOSE" WWAN ports.
-    ** Add support to match WWAN type via sysfs attributes.
-
-  * Several other minor improvements and fixes.
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130122
-base-commit: 5779c9a1dd9fc558263f7897b425a319fba29195
+ pkgs/tools/networking/modem-manager/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
+index 2a99c127acbc..9d8f13a40709 100644
+--- a/pkgs/tools/networking/modem-manager/default.nix
++++ b/pkgs/tools/networking/modem-manager/default.nix
+@@ -1,26 +1,17 @@
+-{ lib, stdenv, fetchurl, fetchpatch
++{ lib, stdenv, fetchurl
+ , glib, udev, libgudev, polkit, ppp, gettext, pkg-config, python3
+ , libmbim, libqmi, systemd, vala, gobject-introspection, dbus
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "modem-manager";
+-  version = "1.16.6";
++  version = "1.16.8";
+ 
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/ModemManager/ModemManager-${version}.tar.xz";
+-    sha256 = "05wn94x71qr36avxjzvyf56nj5illynnf9nn15b17lv61wkbd41a";
++    sha256 = "sha256-If36+UFxJhrZ2ZdxiU9a3kvDnvPR/x1CEFTRRxPpeIA=";
+   };
+ 
+-  patches = [
+-    # Fix a broken test.
+-    # https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/merge_requests/556
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/commit/a324667386f35df0c3b3bbf615fa0560d215485d.patch";
+-      sha256 = "1xj9gfl6spbp4xdp6gn76k8zvzam5m6lgmbiwdn6ixffzhlfwi5l";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ vala gobject-introspection gettext pkg-config ];
+ 
+   buildInputs = [ glib udev libgudev polkit ppp libmbim libqmi systemd ];
