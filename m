@@ -1,15 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syslinux fails to build when disabling cache
-Date: Tue, 13 Jul 2021 04:29:56 +0000
-Message-ID: <130033.c878770047@nixpkgs.nixlore.dev>
-In-Reply-To: <130033@nixpkgs.nixlore.dev>
-References: <130033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 2.3.8 -> 2.4.0
+Date: Tue, 13 Jul 2021 05:43:09 +0000
+Message-ID: <130043.r704764243@nixpkgs.nixlore.dev>
+In-Reply-To: <130043@nixpkgs.nixlore.dev>
+References: <130043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130033#issuecomment-878770047
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130043#pullrequestreview-704764243
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed on the Dev Matrix channel, turns out it's ArchLinux that moved some of their infra to a self-hosted GitLab, breaking a ton of URLs. Fun!
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 130043 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- nuclei
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
