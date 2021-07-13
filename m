@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.kimageformats: fix CVE-2021-36083
-Date: Tue, 13 Jul 2021 21:50:31 +0000
-Message-ID: <130115.rc669134400@nixpkgs.nixlore.dev>
-In-Reply-To: <130115.patch.816bfbffb1e5@nixpkgs.nixlore.dev>
-References: <130115@nixpkgs.nixlore.dev> <130115.patch.816bfbffb1e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {re3,reVC,reLCS}: init at unstable-2021-09-03
+Date: Tue, 13 Jul 2021 21:51:18 +0000
+Message-ID: <130089.rc669134752@nixpkgs.nixlore.dev>
+In-Reply-To: <130089.rc669098303@nixpkgs.nixlore.dev>
+References: <130089@nixpkgs.nixlore.dev> <130089.rc669098303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130115#discussion_r669134400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130089#discussion_r669134752
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kde-frameworks/kimageformats.nix b/pkgs/development/libraries/kde-frameworks/kimageformats.nix
-> @@ -15,10 +15,19 @@ mkDerivation {
+> diff --git a/pkgs/games/re3/default.nix b/pkgs/games/re3/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
->  
->    nativeBuildInputs = [ extra-cmake-modules ];
->    buildInputs = [ karchive openexr libavif qtbase ];
->    outputs = [ "out" ]; # plugins only
->    CXXFLAGS = "-I${getDev ilmbase}/include/OpenEXR";
 > +
-> +  meta = with lib; {
-> +    broken = lib.versionOlder qtbase.version "5.14";
+> +  lcs = callPackage ./base.nix rec {
+> +    pname = "reLCS";
+> +    version = "12-07-2021";
+> +
+> +    src = fetchFromGitHub {
+> +      repo = "re3";
+> +      owner = "GTAmodding";
 
-```suggestion
-    broken = versionOlder qtbase.version "5.14";
-```
+Yes, it should have this order to make it easier to find the repo.
