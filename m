@@ -1,15 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golden-cheetah: 3.5 -> 3.6-DEV2107
-Date: Mon, 12 Jul 2021 23:06:35 +0000
-Message-ID: <121373.merged.1626131195@nixpkgs.nixlore.dev>
-In-Reply-To: <121373@nixpkgs.nixlore.dev>
-References: <121373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
+Date: Tue, 13 Jul 2021 10:29:48 +0000
+Message-ID: <121518.c878972325@nixpkgs.nixlore.dev>
+In-Reply-To: <121518@nixpkgs.nixlore.dev>
+References: <121518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121373
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-878972325
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 069a093fab9d9e6a1af0bff8a0a3f8f96e62c10d.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
