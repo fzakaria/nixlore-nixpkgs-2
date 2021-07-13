@@ -1,25 +1,25 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: nanodbc
-Date: Tue, 13 Jul 2021 21:40:15 +0000
-Message-ID: <130134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] func: init at 3.0.3568
+Date: Tue, 13 Jul 2021 21:41:31 +0000
+Message-ID: <130069.r705672141@nixpkgs.nixlore.dev>
+In-Reply-To: <130069@nixpkgs.nixlore.dev>
+References: <130069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130134
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130069#pullrequestreview-705672141
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A small C++ wrapper for the native C ODBC API.
-This is needed for `irods` version bump to 4.2.9 in the context of #129416 .
+Approved.
 
-**Metadata**
+@jshcmpbll `func` additional looks good to me 🙂 
 
-* homepage URL: https://github.com/nanodbc/nanodbc
-* source URL: https://github.com/nanodbc/nanodbc
-* license: mit
-* platforms: unix
+> I ran nixpkgs-fmt on pkgs/top-level/all-packages.nix
+>
+> I'm okay with dropping this and leaving the formatting as is but I think we should make the format consistent and I think this is the best method..
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/130134
+Dont have strong feelings about this either way but checkout: https://github.com/NixOS/nixpkgs/issues/120832 This might be a bit disruptive for PRs still in progress since its touching so many lines (something else to consider). At the very least, I would leave the reformat for `all-packages.nix` as a separate commit outside of the `func: init` commit.
+
+Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
