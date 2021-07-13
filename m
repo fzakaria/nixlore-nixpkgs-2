@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portaudio: 190600-20161030 -> 190700_20210406
-Date: Tue, 13 Jul 2021 22:53:21 +0000
-Message-ID: <129928.merged.1626216801@nixpkgs.nixlore.dev>
-In-Reply-To: <129928@nixpkgs.nixlore.dev>
-References: <129928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake/lib.nixosSystem: add `_file`-keys for error-location if needed
+Date: Tue, 13 Jul 2021 23:19:48 +0000
+Message-ID: <129924.c879467724@nixpkgs.nixlore.dev>
+In-Reply-To: <129924@nixpkgs.nixlore.dev>
+References: <129924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129928
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129924#issuecomment-879467724
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e9429689a988bac273a98b3f85cb71d1aa15eb0.
+Haven't tested it myself, but I think this should be fine.
