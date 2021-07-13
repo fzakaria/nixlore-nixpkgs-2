@@ -1,15 +1,15 @@
-From: "jaen" <jaen@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rebar3 not bulding on mac M1 due to failed checks
-Date: Tue, 13 Jul 2021 07:59:34 +0000
-Message-ID: <130012.c878866711@nixpkgs.nixlore.dev>
-In-Reply-To: <130012@nixpkgs.nixlore.dev>
-References: <130012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [21.05] nextcloud: version updates
+Date: Tue, 13 Jul 2021 08:00:46 +0000
+Message-ID: <130050.merged.1626163246@nixpkgs.nixlore.dev>
+In-Reply-To: <130050@nixpkgs.nixlore.dev>
+References: <130050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130012#issuecomment-878866711
-X-GitHub-Login: jaen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130050
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so running `./bootstrap && ./rebar3 ct` seems to fail the same way when ran in `nix shell nixpkgs#beam.packages.erlangR23.erlang`. I guess that can be reported to the upstream then?
+Merged into release-21.05 as 8b98eb8fd1ee97b512973bf3f836c3da3970cab2.
