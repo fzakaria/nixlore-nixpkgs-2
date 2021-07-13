@@ -1,29 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyupgrade: 2.20.0 -> 2.21.0
-Date: Tue, 13 Jul 2021 22:03:00 +0000
-Message-ID: <130135.c879432430@nixpkgs.nixlore.dev>
-In-Reply-To: <130135@nixpkgs.nixlore.dev>
-References: <130135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {re3,reVC,reLCS}: init at unstable-2021-09-03
+Date: Tue, 13 Jul 2021 22:05:23 +0000
+Message-ID: <130089.rc669141463@nixpkgs.nixlore.dev>
+In-Reply-To: <130089.rc669134985@nixpkgs.nixlore.dev>
+References: <130089@nixpkgs.nixlore.dev> <130089.rc669134985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130135#issuecomment-879432430
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130089#discussion_r669141463
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130135` at b541e761 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/re3/default.nix b/pkgs/games/re3/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  lcs = callPackage ./base.nix rec {
+> +    pname = "reLCS";
+> +    version = "unstable-2021-07-12";
+> +
+> +    src = fetchFromGitHub {
+> +      repo = "re3";
+> +      owner = "GTAmodding";
+> +      rev = "6f0f9d7d695056575120ff49cc01297419c0d0e4";
 
-  2 packages built successfully:
-
-- pyupgrade (python38Packages.pyupgrade)
-- python39Packages.pyupgrade
-
---------
-
-Result of `nixpkgs-review pr 130135` at b541e761 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- pyupgrade (python38Packages.pyupgrade)
-- python39Packages.pyupgrade
+No, different branches mean different commits
