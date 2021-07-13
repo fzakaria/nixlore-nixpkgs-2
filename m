@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] gnomeExtensions: Some more cleanup
-Date: Tue, 13 Jul 2021 22:57:41 +0000
-Message-ID: <124315.rc669164048@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jul 2021 23:01:43 +0000
+Message-ID: <124315.rc669165489@nixpkgs.nixlore.dev>
 In-Reply-To: <124315.patch.bffbf4617a1b@nixpkgs.nixlore.dev>
 References: <124315@nixpkgs.nixlore.dev> <124315.patch.bffbf4617a1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r669164048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r669165489
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,11 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
 > @@ -26,4 +26,16 @@
-> [...]
-> +  "appindicatorsupport@rgcjonas.gmail.com" = "appindicator";
-> +  "unredirect@vaina.lt" = "disable-unredirect";
-> +  "drawOnYourScreen@abakkk.framagit.org" = "draw-on-your-screen";
-> +  "EasyScreenCast@iacopodeenosee.gmail.com" = "easyScreenCast";
-> +  "gnome-fuzzy-app-search@gnome-shell-extensions.Czarlie.gitlab.com" = "fuzzy-app-search";
-> +  "paperwm@hedning:matrix.org" = "paperwm";
-> +  "timepp@zagortenay333" = "timepp";
-> +  "TopIcons@phocean.net" = "topicons-plus";
+>  
+>    # That extension is broken because of https://github.com/NixOS/nixpkgs/issues/118612
+>    #"flypie@schneegans.github.com" = null;
+> +
+> +  # These are overrides for the manually packaged ones (some of which got deleted – as in: replaced with
+> +  # some automatic packaging –, but we still need the "old" name for backwards compatibility).
 
-And this one. Probably should comment that actual slug is https://extensions.gnome.org/extension/1031/topicons/
+Maybe something like: “These are overrides for extensions that were manually packaged in the past but were replaced by automatic packaging. We preserve the old attribute name for backwards compatibility.”
