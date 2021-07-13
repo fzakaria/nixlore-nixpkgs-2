@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] istioctl: 1.9.4 -> 1.10.2
-Date: Tue, 13 Jul 2021 21:58:52 +0000
-Message-ID: <130010.merged.1626213532@nixpkgs.nixlore.dev>
-In-Reply-To: <130010@nixpkgs.nixlore.dev>
-References: <130010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorflow: Fix numpy==1.20 support
+Date: Tue, 13 Jul 2021 21:59:57 +0000
+Message-ID: <130022.rc669138877@nixpkgs.nixlore.dev>
+In-Reply-To: <130022.patch.fe76d162e2ab@nixpkgs.nixlore.dev>
+References: <130022@nixpkgs.nixlore.dev> <130022.patch.fe76d162e2ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130022#discussion_r669138877
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c348c82485f1e2752c6d431b64e2b97f184ca9f.
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -335,7 +337,7 @@ let
+>        description = "Computation using data flow graphs for scalable machine learning";
+>        homepage = "http://tensorflow.org";
+
+```suggestion
+      homepage = "https://tensorflow.org";
+```
