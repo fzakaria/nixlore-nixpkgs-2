@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: remove empty list
-Date: Tue, 13 Jul 2021 20:48:06 +0000
-Message-ID: <130126.merged.1626209286@nixpkgs.nixlore.dev>
-In-Reply-To: <130126@nixpkgs.nixlore.dev>
-References: <130126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix neo4j java home
+Date: Tue, 13 Jul 2021 20:52:03 +0000
+Message-ID: <130114.rc669101887@nixpkgs.nixlore.dev>
+In-Reply-To: <130114.patch.2ed8c5f4a901@nixpkgs.nixlore.dev>
+References: <130114@nixpkgs.nixlore.dev> <130114.patch.2ed8c5f4a901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130126
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130114#discussion_r669101887
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dac74fead8737d6bf0823f22da26c7344f69bc0a.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19911,7 +19911,7 @@ in
+>  
+>    check_systemd = callPackage ../servers/monitoring/nagios/plugins/check_systemd.nix { };
+>  
+> -  neo4j = callPackage ../servers/nosql/neo4j { };
+> +  neo4j = callPackage ../servers/nosql/neo4j { jre = jre8_headless; };
+
+```suggestion
+  neo4j = callPackage ../servers/nosql/neo4j {
+    jre = jre8_headless;
+  };
+```
