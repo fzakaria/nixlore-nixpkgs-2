@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] userhosts: init at 1.0.0
-Date: Tue, 13 Jul 2021 23:47:58 +0000
-Message-ID: <130045.rc669182729@nixpkgs.nixlore.dev>
-In-Reply-To: <130045.patch.263f2f666a98@nixpkgs.nixlore.dev>
-References: <130045@nixpkgs.nixlore.dev> <130045.patch.263f2f666a98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2021.06.01-16.19.44 -> 2021.07.12-12.30.59
+Date: Tue, 13 Jul 2021 23:49:48 +0000
+Message-ID: <130038.merged.1626220188@nixpkgs.nixlore.dev>
+In-Reply-To: <130038@nixpkgs.nixlore.dev>
+References: <130038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130045#discussion_r669182729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130038
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/userhosts/default.nix b/pkgs/tools/networking/userhosts/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "userhosts";
-> +  version = "1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "bobvanderlinden";
-> +    repo = "hosts";
-> +    rev = "a91d2e93e8606073542a24f2dda6b9e62f2ad494";
-
-Can we get git tags?
+Merged into master as fe88f6415cf542eeeb39b5c12444e78ea60d0831.
