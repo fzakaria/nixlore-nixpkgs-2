@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.kimageformats: fix CVE-2021-36083
-Date: Tue, 13 Jul 2021 22:38:30 +0000
-Message-ID: <130115.c879451853@nixpkgs.nixlore.dev>
-In-Reply-To: <130115@nixpkgs.nixlore.dev>
-References: <130115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhythmbox: add support for more features (depend on more libraries)
+Date: Tue, 13 Jul 2021 22:40:12 +0000
+Message-ID: <130118.rc669156665@nixpkgs.nixlore.dev>
+In-Reply-To: <130118.patch.d6ec883de2bd@nixpkgs.nixlore.dev>
+References: <130118@nixpkgs.nixlore.dev> <130118.patch.d6ec883de2bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130115#issuecomment-879451853
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130118#discussion_r669156665
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/audio/rhythmbox/default.nix b/pkgs/applications/audio/rhythmbox/default.nix
+> @@ -66,11 +67,27 @@ in stdenv.mkDerivation rec {
+> [...]
+> +    "--enable-daap"
+> +    "--enable-libnotify"
+> +    "--with-libsecret"
+> +  ];
+> +
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+> +      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-130115-to-release-21.05 origin/release-21.05
-cd .worktree/backport-130115-to-release-21.05
-git checkout -b backport-130115-to-release-21.05
-ancref=$(git merge-base cea6f61f2e31c56e3fc746231ad797436f6bbe9f 816bfbffb1e51fd5da4a4a215ac98b763a8a6595)
-git cherry-pick -x $ancref..816bfbffb1e51fd5da4a4a215ac98b763a8a6595
-```
+This should be done automatically: https://github.com/NixOS/nixpkgs/blob/a68f9c2b77662562249f7a11a9cc736d0b28f6af/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh#L34-L36
