@@ -1,33 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.crate: mark broken
-Date: Tue, 13 Jul 2021 06:04:48 +0000
-Message-ID: <130017.rc668452440@nixpkgs.nixlore.dev>
-In-Reply-To: <130017.patch.ae94a0c644d6@nixpkgs.nixlore.dev>
-References: <130017@nixpkgs.nixlore.dev> <130017.patch.ae94a0c644d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vndr: 2018-06-23 -> 2020-07-28
+Date: Tue, 13 Jul 2021 06:05:14 +0000
+Message-ID: <130018.r704776077@nixpkgs.nixlore.dev>
+In-Reply-To: <130018@nixpkgs.nixlore.dev>
+References: <130018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130017#discussion_r668452440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130018#pullrequestreview-704776077
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/agate-sql/default.nix b/pkgs/development/python-modules/agate-sql/default.nix
-> @@ -22,7 +22,10 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs = [ agate sqlalchemy ];
->  
-> -  checkInputs = [ crate nose geojson ];
-> +  # crate is broken with SQLAlchemy > 1.3
-> +  # These tests rely on crate, and make the whole build fail
-> +  #checkInputs = [ crate nose geojson ];
-> +  doCheck = false;
+Approved.
 
-checkInputs are effectful if checkPhase is disabled
-```suggestion
-  # crate is broken with SQLAlchemy > 1.3
-  # These tests rely on crate, and make the whole build fail
-  doCheck = false;
-  checkInputs = [ crate nose geojson ];
- 
+diff LGTM
+
 ```
+https://github.com/NixOS/nixpkgs/pull/130018
+
+1 package built:
+vndr
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
