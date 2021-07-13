@@ -1,46 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jrsonnet: 0.4.1 -> 0.4.2
-Date: Tue, 13 Jul 2021 11:08:55 +0000
-Message-ID: <130088.patch.3e5c6c24d62f@nixpkgs.nixlore.dev>
-In-Reply-To: <130088@nixpkgs.nixlore.dev>
-References: <130088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: 0.18.1 -> 0.18.2
+Date: Tue, 13 Jul 2021 11:12:03 +0000
+Message-ID: <130087.c878997899@nixpkgs.nixlore.dev>
+In-Reply-To: <130087@nixpkgs.nixlore.dev>
+References: <130087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130088/commits/3e5c6c24d62f42fa2f622f5e93b855197d77db91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130087#issuecomment-878997899
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jrsonnet/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 130087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/jrsonnet/default.nix b/pkgs/development/compilers/jrsonnet/default.nix
-index a8b4a76b7dea..512e0aa0247b 100644
---- a/pkgs/development/compilers/jrsonnet/default.nix
-+++ b/pkgs/development/compilers/jrsonnet/default.nix
-@@ -2,20 +2,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jrsonnet";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "CertainLach";
-     repo = "jrsonnet";
--    sha256 = "sha256-vDZpb5Z8XOVc6EJ1Nul07kC8ppqcGzKPb4DEarqq2yg=";
-+    sha256 = "sha256-OX+iJJ3vdCsWWr8x31psV9Vne6xWDZnJc83NbJqMK1A=";
-   };
- 
-   postInstall = ''
-     ln -s $out/bin/jrsonnet $out/bin/jsonnet
-   '';
- 
--  cargoSha256 = "sha256-SR3m2meW8mTaxiYgeY/m7HFPrHGVtium/VRU6vWKxys=";
-+  cargoSha256 = "sha256-eFfAU9Q3nYAJK+kKP1Y6ONjOIfkuYTlelrFrEW9IJ8c=";
- 
-   meta = {
-     description = "Purely-functional configuration language that helps you define JSON data";
+  7 packages built:
+
+- bat
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batwatch
+- bat-extras.prettybat
+- neuron-notes
