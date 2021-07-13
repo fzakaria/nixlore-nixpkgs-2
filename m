@@ -1,25 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wildthyme" <wildthyme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pijul:_1.0.0-alpha.50_=E2=86=92_1.0.0-alpha.52?=
-Date: Tue, 13 Jul 2021 20:58:40 +0000
-Message-ID: <130109.c879397942@nixpkgs.nixlore.dev>
-In-Reply-To: <130109@nixpkgs.nixlore.dev>
-References: <130109@nixpkgs.nixlore.dev>
+Subject: Gollum does not include dependencies for non-default renderers (org-mode etc.)
+Date: Tue, 13 Jul 2021 20:59:09 +0000
+Message-ID: <130131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130109#issuecomment-879397942
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130131
+X-GitHub-Login: wildthyme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+**Describe the bug**
+Gollum [supports a variety of markup languages](https://github.com/gollum/gollum#markups), but the package doesn’t include the relevant gems (notably `org-ruby`).
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-130109-to-release-21.05 origin/release-21.05
-cd .worktree/backport-130109-to-release-21.05
-git checkout -b backport-130109-to-release-21.05
-ancref=$(git merge-base 4036bb94c78329292ef44c233bb42da40b8bd4d2 4a30039b2754b840591f4ea4f3a8f8b5578993f7)
-git cherry-pick -x $ancref..4a30039b2754b840591f4ea4f3a8f8b5578993f7
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `services.gollum.enable = true;`
+2. Make a new page with format set to org-mode
+3. `Failed to render page: cannot load such file -- org-ruby`
+
+**Expected behavior**
+Ought to render the org markup
+
+**Notify maintainers**
+@erictapen 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.43, NixOS, 21.11.20210616.0747387 (Porcupine)`
+ - multi-user?: `yes`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/130131
