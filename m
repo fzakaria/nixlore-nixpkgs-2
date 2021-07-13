@@ -1,27 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clickhouse does not get built by Hydra
-Date: Tue, 13 Jul 2021 23:42:38 +0000
-Message-ID: <130101.c879475427@nixpkgs.nixlore.dev>
-In-Reply-To: <130101@nixpkgs.nixlore.dev>
-References: <130101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylev: 1.3.0 -> 1.4.0
+Date: Tue, 13 Jul 2021 23:53:21 +0000
+Message-ID: <130136.rc669184709@nixpkgs.nixlore.dev>
+In-Reply-To: <130136.rc669163835@nixpkgs.nixlore.dev>
+References: <130136@nixpkgs.nixlore.dev> <130136.rc669163835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130101#issuecomment-879475427
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130136#discussion_r669184709
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to Hydra, the issue is not the build itself, but fetching the source:
+> diff --git a/pkgs/development/python-modules/pylev/default.nix b/pkgs/development/python-modules/pylev/default.nix
+> @@ -1,23 +1,36 @@
+> [...]
+> +  pytestFlagsArray = [ "tests.py" ];
+> +
+> +  disabledTests = [
+> +    # Fixture not present
+> +    "test_fn"
+> +  ];
+> +
+> +  pythonImportsCheck = [ "pylev" ];
 
-![image](https://user-images.githubusercontent.com/76716/125538133-91cd71a2-2cea-48be-9367-04608d2c12d5.png)
-
-I tried building it, and I'm noticing it is fetching _Many_ Git submodules, including grpc, llvm, icu, brotli, and ... well, dozens: https://github.com/ClickHouse/ClickHouse/tree/v21.3.11.5-lts/contrib
-
-This source directory ends up being 2120237434 bytes (2.12024 gigabytes) which is above the [2 gigabyte](https://github.com/NixOS/hydra/blob/2bb1ba22d3717f38a162e632471407f0c09923b0/src/hydra-queue-runner/hydra-queue-runner.cc#L44) maximum. Of this source result, almost all of it (1975922534 bytes) is the `contrib` directory. 
-
-I wonder if there is a way to reduce this somehow?
-
-Also, side note the broken attribute should be moved to meta:
-
-https://github.com/NixOS/nixpkgs/blob/5e9429689a988bac273a98b3f85cb71d1aa15eb0/pkgs/servers/clickhouse/default.nix#L12
+that has checkInputs which could mean something is missing from the normal package.
