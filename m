@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicad-unstable: update; now requires python
-Date: Tue, 13 Jul 2021 18:20:39 +0000
-Message-ID: <130090.merged.1626200439@nixpkgs.nixlore.dev>
-In-Reply-To: <130090@nixpkgs.nixlore.dev>
-References: <130090@nixpkgs.nixlore.dev>
+Subject: Re: clickhouse does not get built by Hydra
+Date: Tue, 13 Jul 2021 18:26:07 +0000
+Message-ID: <130101.c879305855@nixpkgs.nixlore.dev>
+In-Reply-To: <130101@nixpkgs.nixlore.dev>
+References: <130101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130090
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130101#issuecomment-879305855
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43ae777382e24f2791de7af4f07d9695cc342fc9.
+I've restarted it, to check if the error can be reproduced.
