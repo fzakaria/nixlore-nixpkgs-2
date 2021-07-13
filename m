@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Move makeWrapper to nativeBuildInputs for some packages
-Date: Tue, 13 Jul 2021 18:23:25 +0000
-Message-ID: <130044.merged.1626200605@nixpkgs.nixlore.dev>
-In-Reply-To: <130044@nixpkgs.nixlore.dev>
-References: <130044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-vpn: init at 0.2.0
+Date: Tue, 13 Jul 2021 18:36:02 +0000
+Message-ID: <129720.merged.1626201362@nixpkgs.nixlore.dev>
+In-Reply-To: <129720@nixpkgs.nixlore.dev>
+References: <129720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130044
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129720
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c149772546705bdc12aba0a141f27dc3cb11bd4d.
+Merged into master as d91ff7a630be7fdda8f2601360249042afcb710a.
