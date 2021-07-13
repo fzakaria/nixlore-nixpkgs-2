@@ -1,35 +1,74 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.push-receiver: init at 0.1.1
-Date: Tue, 13 Jul 2021 08:38:08 +0000
-Message-ID: <130078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.push_receiver: init at 0.1.1
+Date: Tue, 13 Jul 2021 08:38:09 +0000
+Message-ID: <130078.patch.2da9ae847c1f@nixpkgs.nixlore.dev>
+In-Reply-To: <130078@nixpkgs.nixlore.dev>
+References: <130078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130078/commits/2da9ae847c1f8aea2708ad9eef78a220acd7ae95
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/Francesco149/push_receiver
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130078
-base-commit: df18bce77dd531f96d0572d2dd2812743c5cfca9
+ .../python-modules/push-receiver/default.nix  | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/push-receiver/default.nix
+
+diff --git a/pkgs/development/python-modules/push-receiver/default.nix b/pkgs/development/python-modules/push-receiver/default.nix
+new file mode 100644
+index 000000000000..fe0582f0962e
+--- /dev/null
++++ b/pkgs/development/python-modules/push-receiver/default.nix
+@@ -0,0 +1,35 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
++, appdirs
++, http-ece
++, oscrypto
++, protobuf
++}:
++
++buildPythonPackage rec {
++  pname = "push-receiver";
++  version = "0.1.1";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "push_receiver";
++    sha256 = "sha256-Tknmra39QfA+OgrRxzKDLbkPucW8zgdHqz5FGQnzYOw=";
++  };
++
++  propagatedBuildInputs = [
++    appdirs # required for running the bundled example
++    http-ece # required for listening for new message
++    oscrypto
++    protobuf
++  ];
++
++  pythonImportsCheck = [ "push_receiver" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/Francesco149/push_receiver";
++    description = "Subscribe to GCM/FCM and receive notifications";
++    license = licenses.unlicense;
++    maintainers = with maintainers; [ veehaitch ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 78db6b3db5c9..0cc68b2d3ea4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5645,6 +5645,8 @@ in {
+ 
+   purl = callPackage ../development/python-modules/purl { };
+ 
++  push-receiver = callPackage ../development/python-modules/push-receiver { };
++
+   pushbullet = callPackage ../development/python-modules/pushbullet { };
+ 
+   pushover-complete = callPackage ../development/python-modules/pushover-complete { };
