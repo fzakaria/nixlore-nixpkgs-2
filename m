@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Implement GRUB_SAVEDEFAULT and GRUB_DEFAULT=saved options
-Date: Mon, 12 Jul 2021 23:15:31 +0000
-Message-ID: <108206.c878659251@nixpkgs.nixlore.dev>
-In-Reply-To: <108206@nixpkgs.nixlore.dev>
-References: <108206@nixpkgs.nixlore.dev>
+Subject: Re: Xenia(Xbox 360 emulator)
+Date: Tue, 13 Jul 2021 18:04:14 +0000
+Message-ID: <108212.c879291850@nixpkgs.nixlore.dev>
+In-Reply-To: <108212@nixpkgs.nixlore.dev>
+References: <108212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108206#issuecomment-878659251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108212#issuecomment-879291850
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
