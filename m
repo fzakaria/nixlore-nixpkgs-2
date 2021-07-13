@@ -1,37 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix neo4j java home
-Date: Tue, 13 Jul 2021 16:26:52 +0000
-Message-ID: <130114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] neo4j: Fix JAVA_HOME
+Date: Tue, 13 Jul 2021 16:26:53 +0000
+Message-ID: <130114.patch.63c241d6a7fd@nixpkgs.nixlore.dev>
+In-Reply-To: <130114@nixpkgs.nixlore.dev>
+References: <130114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130114/commits/63c241d6a7fd1dfd9d6951f41a7d6d9e97040608
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #130106
-
-Smaller closure size.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130114
-base-commit: 9ea790e2f024bfaaf891890dea752a9d1ff8f3e3
+ pkgs/servers/nosql/neo4j/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
+index d9c9ddf8752b..0ca16988c874 100644
+--- a/pkgs/servers/nosql/neo4j/default.nix
++++ b/pkgs/servers/nosql/neo4j/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+         makeWrapper "$out/share/neo4j/bin/$NEO4J_SCRIPT" \
+             "$out/bin/$NEO4J_SCRIPT" \
+             --prefix PATH : "${lib.makeBinPath [ jre8 which gawk ]}" \
+-            --set JAVA_HOME "$jre8"
++            --set JAVA_HOME "${jre8}"
+     done
+   '';
+ 
