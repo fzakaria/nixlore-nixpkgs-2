@@ -1,49 +1,35 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apostrophe: fix HTML export by referencing fira fonts from store
-Date: Tue, 13 Jul 2021 12:11:28 +0000
-Message-ID: <130094.patch.93efb493c228@nixpkgs.nixlore.dev>
-In-Reply-To: <130094@nixpkgs.nixlore.dev>
-References: <130094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lowdown: 0.8.4 -> 0.8.5
+Date: Tue, 13 Jul 2021 12:11:49 +0000
+Message-ID: <130095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130094/commits/93efb493c228b807b5494a2b2d471d0c56dbe62a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130095
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pandoc can embed fonts and stylesheets on export which apostrophe uses —
-however it has hardcoded paths for the fonts which only work in the
-flatpak version, so we need to substitute them.
+https://github.com/kristapsdz/lowdown/blob/070002aa67f577a803b0f7a31d4314049f4d75d1/versions.xml#L1098-L1111
 
-(cherry picked from commit 4e1acab880f0c27741810754c237dfd50e9be5f8)
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/editors/apostrophe/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/apostrophe/default.nix b/pkgs/applications/editors/apostrophe/default.nix
-index 851c3ea1c2f0..df0be4ccfbea 100644
---- a/pkgs/applications/editors/apostrophe/default.nix
-+++ b/pkgs/applications/editors/apostrophe/default.nix
-@@ -2,7 +2,7 @@
- , wrapGAppsHook, pkg-config, desktop-file-utils
- , appstream-glib, pythonPackages, glib, gobject-introspection
- , gtk3, webkitgtk, glib-networking, gnome, gspell, texlive
--, shared-mime-info, libhandy
-+, shared-mime-info, libhandy, fira
- }:
- 
- let
-@@ -31,6 +31,12 @@ in stdenv.mkDerivation rec {
-     glib-networking libhandy ];
- 
-   postPatch = ''
-+    substituteInPlace data/media/css/web/base.css                                        \
-+      --replace 'url("/app/share/fonts/FiraSans-Regular.ttf") format("ttf")'             \
-+                'url("${fira}/share/fonts/opentype/FiraSans-Regular.otf") format("otf")' \
-+      --replace 'url("/app/share/fonts/FiraMono-Regular.ttf") format("ttf")'             \
-+                'url("${fira}/share/fonts/opentype/FiraMono-Regular.otf") format("otf")'
-+
-     patchShebangs --build build-aux/meson_post_install.py
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/130095
+base-commit: f082c435dd187f92b8423413dff9d0b11c7195f7
