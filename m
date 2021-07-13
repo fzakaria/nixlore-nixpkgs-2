@@ -1,42 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazelisk: 1.9.0 -> 1.10.0
-Date: Tue, 13 Jul 2021 06:15:01 +0000
-Message-ID: <130068.patch.b324b583bcfd@nixpkgs.nixlore.dev>
-In-Reply-To: <130068@nixpkgs.nixlore.dev>
-References: <130068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] func: init at 3.0.3568
+Date: Tue, 13 Jul 2021 06:17:03 +0000
+Message-ID: <130069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130068/commits/b324b583bcfd28c2396919688e6d1df066a1b78b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130069
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bazelisk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+closes #118708
 
-diff --git a/pkgs/development/tools/bazelisk/default.nix b/pkgs/development/tools/bazelisk/default.nix
-index 5bfe83def088..22636b588b71 100644
---- a/pkgs/development/tools/bazelisk/default.nix
-+++ b/pkgs/development/tools/bazelisk/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "bazelisk";
--  version = "1.9.0";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "bazelbuild";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-APHRNCJNQ4cheY+wBB8q4fcOOL6SFeg5SflvnrxjYhI=";
-+    sha256 = "sha256-G2cHKhgsv1fj7eKbADER3R2uXp9DnKevboE7vnO5pDE=";
-   };
- 
--  vendorSha256 = "sha256-+B+5GQTEiCwLCoGB5uIIJEWJRjylgt9txcsJCXcOAQs=";
-+  vendorSha256 = "sha256-5qpeAD4VFsR8iJlRiNTncOdq39lq3MU6gSLu3G/BcPU=";
- 
-   doCheck = false;
- 
+###### Motivation for this change
+
+Adding azure-functions-core-tools func cli tool.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130069
+base-commit: 8e170dc44a9d782c6991c7f9386187be3d5ffbbc
