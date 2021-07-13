@@ -1,19 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "jaen" <jaen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: avoid double wrapping
-Date: Tue, 13 Jul 2021 07:54:01 +0000
-Message-ID: <130052.r704859739@nixpkgs.nixlore.dev>
-In-Reply-To: <130052@nixpkgs.nixlore.dev>
-References: <130052@nixpkgs.nixlore.dev>
+Subject: Re: Rebar3 not bulding on mac M1 due to failed checks
+Date: Tue, 13 Jul 2021 07:59:34 +0000
+Message-ID: <130012.c878866711@nixpkgs.nixlore.dev>
+In-Reply-To: <130012@nixpkgs.nixlore.dev>
+References: <130012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130052#pullrequestreview-704859739
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130012#issuecomment-878866711
+X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good and works on my machine :+1: thanks for the fix :smile:
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+Ok, so running `./bootstrap && ./rebar3 ct` seems to fail the same way when ran in `nix shell nixpkgs#beam.packages.erlangR23.erlang`. I guess that can be reported to the upstream then?
