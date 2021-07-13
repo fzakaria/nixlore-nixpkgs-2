@@ -1,38 +1,58 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/plausible: Fix shell scripting errors, runtime fixes
-Date: Tue, 13 Jul 2021 02:08:26 +0000
-Message-ID: <130062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/plausible: Fix shell scripting errors.
+Date: Tue, 13 Jul 2021 02:08:27 +0000
+Message-ID: <130062.patch.8613698df067@nixpkgs.nixlore.dev>
+In-Reply-To: <130062@nixpkgs.nixlore.dev>
+References: <130062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130062/commits/8613698df0674935d4b9c385e2c1a41b64447985
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See https://github.com/NixOS/nixpkgs/pull/124055/files#r668271575
-
-Fixes script continuing on fatal errors instead of aborting.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - CI will show if they pass.
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130062
-base-commit: 8a815af4280f3e0d5ff740faa7d489e2b9e36829
+ nixos/modules/services/web-apps/plausible.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
+index caf5ba466dfe..846a770cc14f 100644
+--- a/nixos/modules/services/web-apps/plausible.nix
++++ b/nixos/modules/services/web-apps/plausible.nix
+@@ -7,10 +7,15 @@ let
+ 
+   # FIXME consider using LoadCredential as soon as it actually works.
+   envSecrets = ''
+-    export ADMIN_USER_PWD="$(<${cfg.adminUser.passwordFile})"
+-    export SECRET_KEY_BASE="$(<${cfg.server.secretKeybaseFile})"
++    ADMIN_USER_PWD="$(<${cfg.adminUser.passwordFile})"
++    export ADMIN_USER_PWD # separate export to make `set -e` work
++
++    SECRET_KEY_BASE="$(<${cfg.server.secretKeybaseFile})"
++    export SECRET_KEY_BASE # separate export to make `set -e` work
++
+     ${optionalString (cfg.mail.smtp.passwordFile != null) ''
+-      export SMTP_USER_PWD="$(<${cfg.mail.smtp.passwordFile})"
++      SMTP_USER_PWD="$(<${cfg.mail.smtp.passwordFile})"
++      export SMTP_USER_PWD # separate export to make `set -e` work
+     ''}
+   '';
+ in {
+@@ -228,6 +233,7 @@ in {
+             WorkingDirectory = "/var/lib/plausible";
+             StateDirectory = "plausible";
+             ExecStartPre = "@${pkgs.writeShellScript "plausible-setup" ''
++              set -eu -o pipefail
+               ${envSecrets}
+               ${pkgs.plausible}/createdb.sh
+               ${pkgs.plausible}/migrate.sh
+@@ -238,6 +244,7 @@ in {
+               ''}
+             ''} plausible-setup";
+             ExecStart = "@${pkgs.writeShellScript "plausible" ''
++              set -eu -o pipefail
+               ${envSecrets}
+               plausible start
+             ''} plausible";
