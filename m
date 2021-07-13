@@ -1,15 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: google-chrome-dev (88.0.4300.0): ozone/wayland does not work
-Date: Mon, 12 Jul 2021 09:27:21 +0000
-Message-ID: <103049.c878121176@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jul 2021 15:51:58 +0000
+Message-ID: <103049.c879204401@nixpkgs.nixlore.dev>
 In-Reply-To: <103049@nixpkgs.nixlore.dev>
 References: <103049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103049#issuecomment-878121176
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103049#issuecomment-879204401
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have it working on stable 91.0.4472.114 with just the ozone platform flags, but there's no hardware acceleration at all.
+@wmertens that might be equivalent to the `--disable-gpu` case then (which also works reliably but without hardware acceleration).
+
+For M92+ the situation is currently even worse as the GPU acceleration seems to be broken. I need to use `--use-gl=angle --use-angle=swiftshader` to even launch Chromium or Google Chrome (unfortunately I lack time for a proper investigation but at least there are already some upstream bug reports).
