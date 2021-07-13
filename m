@@ -1,31 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mz-pdm" <mz-pdm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: 2.3.56.5 -> 2.3.56.8
-Date: Tue, 13 Jul 2021 19:00:50 +0000
-Message-ID: <130028.rc669032758@nixpkgs.nixlore.dev>
-In-Reply-To: <130028.rc668449391@nixpkgs.nixlore.dev>
-References: <130028@nixpkgs.nixlore.dev> <130028.rc668449391@nixpkgs.nixlore.dev>
+Subject: Re: virt-manager: Missing toolbar icons
+Date: Tue, 13 Jul 2021 19:05:38 +0000
+Message-ID: <130034.c879329581@nixpkgs.nixlore.dev>
+In-Reply-To: <130034@nixpkgs.nixlore.dev>
+References: <130034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130028#discussion_r669032758
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130034#issuecomment-879329581
+X-GitHub-Login: mz-pdm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-> @@ -10,17 +10,19 @@ let
-> [...]
-> +      sha256 = "sha256-W+0lbwWoaqaKqUWyFdETi6F/5dMfad+aUhNohG7O+Mg=";
->        rev = version;
->        fetchSubmodules = true;
->      };
->  
->      # We don't need PS overrides anymore, and gcode-viewer is embedded in the binary.
->      postInstall = null;
-> +    dontStrip = true;
-
-Well, I guess I should have focused more on the build being of type debug, which usually means without optimizations.
-
-But stripping is usually preferred because it:
-- Reduces binary size
-- Removes potentially unneeded runtime dependencies (which contributes to closure bloat)
+Yes, I have hicolor-icon-theme-0.17 and adwaita-icon-theme-40.1.1. I tried to set `xdg.icons.enable = true` and it didn't help. virt-manager is the only application so far missing (some) toolbar icons.
