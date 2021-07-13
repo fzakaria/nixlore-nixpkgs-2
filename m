@@ -1,17 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.irmin: 2.6.0 -> 2.7.1
-Date: Tue, 13 Jul 2021 09:25:20 +0000
-Message-ID: <129434.c878927782@nixpkgs.nixlore.dev>
-In-Reply-To: <129434@nixpkgs.nixlore.dev>
-References: <129434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avro-cpp: 1.8.2 -> 1.10.2
+Date: Tue, 13 Jul 2021 12:51:51 +0000
+Message-ID: <129416.c879060125@nixpkgs.nixlore.dev>
+In-Reply-To: <129416@nixpkgs.nixlore.dev>
+References: <129416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129434#issuecomment-878927782
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129416#issuecomment-879060125
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Updating `repr` to 0.4.0 seems to be enough.
+> Can you take a look at the irods build failure, too?
 
-Everything seems to work with the update of repr and index I pushed here.
+I tried fixing that and it seems like we need to bump it to 4.2.9 . However,
+that requires `nanodbc`, which is not packaged yet. I can make an issue for
+that.
+
+https://github.com/nanodbc/nanodbc
