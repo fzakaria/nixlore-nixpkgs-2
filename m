@@ -1,19 +1,34 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clickhouse does not get built by Hydra
-Date: Tue, 13 Jul 2021 17:21:05 +0000
-Message-ID: <130101.c879264706@nixpkgs.nixlore.dev>
-In-Reply-To: <130101@nixpkgs.nixlore.dev>
-References: <130101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyperv-daemons: use python3 for kernels that support it
+Date: Tue, 13 Jul 2021 17:36:10 +0000
+Message-ID: <130117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130101#issuecomment-879264706
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130117
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The passing build is [3.6 MB](https://nix-cache.s3.amazonaws.com/log/w03fbpcl4535j4aqwf9wrlkgb0vs5nxx-clickhouse-20.11.4.13.drv) uncompressed, 50 KB gzip-compressed as delivered by Hydra.
+###### Motivation for this change
+Support for python3 was added in https://github.com/torvalds/linux/commit/8a99c920092f444cf9f1d737ae76527102886d8e
+it is therefore supported in every kernel including and after 4.19
 
-The failing build https://hydra.nixos.org/build/147474186 doesn't have any log file, not even a cut-off one.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-If I buld the one from commit 45fc7d4a35c5343e58541a7847f6415654ccbb37 on my own machine, its log output is 3.1 MB uncompressed, so that's actually less than the passing build had.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130117
+base-commit: e223f84cd8c279b892c53f5d779d6e63eb4277eb
