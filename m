@@ -1,36 +1,15 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go_1_16: 1.16.5 -> 1.16.6
-Date: Tue, 13 Jul 2021 15:58:36 +0000
-Message-ID: <130111.patch.4695639fdef6@nixpkgs.nixlore.dev>
-In-Reply-To: <130111@nixpkgs.nixlore.dev>
-References: <130111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jrsonnet: 0.4.1 -> 0.4.2
+Date: Tue, 13 Jul 2021 16:05:09 +0000
+Message-ID: <130088.merged.1626192309@nixpkgs.nixlore.dev>
+In-Reply-To: <130088@nixpkgs.nixlore.dev>
+References: <130088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130111/commits/4695639fdef6095c3b4358d55f5947235159d7e8
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130088
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.16.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.16.nix b/pkgs/development/compilers/go/1.16.nix
-index 26cfb898ecf0..f85d2bba9079 100644
---- a/pkgs/development/compilers/go/1.16.nix
-+++ b/pkgs/development/compilers/go/1.16.nix
-@@ -50,11 +50,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.16.5";
-+  version = "1.16.6";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "sha256-e/p+WQjHzJ512l3fMGbXy88/2fpRlFhRMl7rwX9QuoA=";
-+    sha256 = "sha256-o6XUvEAbUdsGXk+TtSM0ek00OuDAsIplw0I7BaE4A30=";
-   };
- 
-   # perl is used for testing go vet
+Merged into master as 4036bb94c78329292ef44c233bb42da40b8bd4d2.
