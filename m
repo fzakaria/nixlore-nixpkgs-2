@@ -1,27 +1,72 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive: use sha256
-Date: Tue, 13 Jul 2021 13:31:24 +0000
-Message-ID: <130097.patch.362176755027@nixpkgs.nixlore.dev>
-In-Reply-To: <130097@nixpkgs.nixlore.dev>
-References: <130097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icingaweb2: 2.8.2 -> 2.8.3
+Date: Tue, 13 Jul 2021 13:32:55 +0000
+Message-ID: <130086.c879091890@nixpkgs.nixlore.dev>
+In-Reply-To: <130086@nixpkgs.nixlore.dev>
+References: <130086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130097/commits/3621767550271bad15b3f7654b591ff355007bb9
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130086#issuecomment-879091890
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/typesetting/tex/texlive/default.nix |     3 +-
- .../typesetting/tex/texlive/fixHashes.awk     |     2 +-
- .../typesetting/tex/texlive/fixedHashes.nix   | 18186 ++++++++--------
- 3 files changed, 9095 insertions(+), 9096 deletions(-)
+Result of `nixpkgs-review pr 130086` at df3aa47c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[nixlore: this patch is 1221100 bytes, so its hunks are left out. The file headers below are complete.]
+  1 package built successfully:
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-diff --git a/pkgs/tools/typesetting/tex/texlive/fixHashes.awk b/pkgs/tools/typesetting/tex/texlive/fixHashes.awk
-diff --git a/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix b/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
+- icingaweb2
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3621767550271bad15b3f7654b591ff355007bb9.patch
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/icingaweb2/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/icingaweb2/default.nix:31:5:
+```
+   |
+31 |     license = licenses.gpl2;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 130086` at df3aa47c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- icingaweb2
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/icingaweb2/default.nix:31:5:
+```
+   |
+31 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/icingaweb2/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
