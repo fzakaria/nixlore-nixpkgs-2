@@ -1,18 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plausible: Fix shell scripting errors, runtime fixes
-Date: Tue, 13 Jul 2021 07:57:30 +0000
-Message-ID: <130062.c878865442@nixpkgs.nixlore.dev>
-In-Reply-To: <130062@nixpkgs.nixlore.dev>
-References: <130062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] layan-gtk-theme: init at 2021-06-30
+Date: Tue, 13 Jul 2021 08:14:17 +0000
+Message-ID: <130064.c878877023@nixpkgs.nixlore.dev>
+In-Reply-To: <130064@nixpkgs.nixlore.dev>
+References: <130064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130062#issuecomment-878865442
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130064#issuecomment-878877023
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this!
-Should we also add assertions that the necessary variables are set in the config? Just to provide a friendlier error message.
-
-Out of curiosity what was your failure case? Did you not set those conf variables or was it something else?
+@musfay Changes performed, thanks for reviewing!
