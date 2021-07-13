@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.frozendict: 1.2 -> 2.0.3
-Date: Mon, 12 Jul 2021 00:52:14 +0000
-Message-ID: <120737.c877894665@nixpkgs.nixlore.dev>
-In-Reply-To: <120737@nixpkgs.nixlore.dev>
-References: <120737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamPackages.fhs: load vendored steam libraries
+Date: Tue, 13 Jul 2021 14:26:26 +0000
+Message-ID: <120829.c879136261@nixpkgs.nixlore.dev>
+In-Reply-To: <120829@nixpkgs.nixlore.dev>
+References: <120829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120737#issuecomment-877894665
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120829#issuecomment-879136261
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-octoprint is broken now anyways, probably after f6f96866b047740488451f3dc5da33715601731f and reverting that also doesn't fix it, because then flask doesn't build anymore.
+What's holding this up?
