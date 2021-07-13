@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zola: 0.13.0 -> unstable-2021-07-10
-Date: Tue, 13 Jul 2021 23:47:17 +0000
-Message-ID: <129956.merged.1626220037@nixpkgs.nixlore.dev>
-In-Reply-To: <129956@nixpkgs.nixlore.dev>
-References: <129956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] userhosts: init at 1.0.0
+Date: Tue, 13 Jul 2021 23:47:58 +0000
+Message-ID: <130045.rc669182729@nixpkgs.nixlore.dev>
+In-Reply-To: <130045.patch.263f2f666a98@nixpkgs.nixlore.dev>
+References: <130045@nixpkgs.nixlore.dev> <130045.patch.263f2f666a98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130045#discussion_r669182729
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fcc0e972cf40a0704fa7803a9794798acd399fc.
+> diff --git a/pkgs/tools/networking/userhosts/default.nix b/pkgs/tools/networking/userhosts/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "userhosts";
+> +  version = "1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "bobvanderlinden";
+> +    repo = "hosts";
+> +    rev = "a91d2e93e8606073542a24f2dda6b9e62f2ad494";
+
+Can we get git tags?
