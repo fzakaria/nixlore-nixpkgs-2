@@ -1,50 +1,64 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] icingaweb2: 2.8.3 -> 2.9.0
-Date: Tue, 13 Jul 2021 16:23:39 +0000
-Message-ID: <130113.patch.2ff6e037a940@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] icingaweb2-ipl: Init at 0.6.0
+Date: Tue, 13 Jul 2021 16:23:40 +0000
+Message-ID: <130113.patch.aae29c6e10d0@nixpkgs.nixlore.dev>
 In-Reply-To: <130113@nixpkgs.nixlore.dev>
 References: <130113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130113/commits/2ff6e037a94045f63ebd161236f37740d83e911b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130113/commits/aae29c6e10d033894bd1568f3e272b73edf75b2e
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/icingaweb2/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/icingaweb2/ipl.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  1 +
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/servers/icingaweb2/ipl.nix
 
-diff --git a/pkgs/servers/icingaweb2/default.nix b/pkgs/servers/icingaweb2/default.nix
-index 6e8cdd5dca41..7923674a3b76 100644
---- a/pkgs/servers/icingaweb2/default.nix
-+++ b/pkgs/servers/icingaweb2/default.nix
-@@ -1,14 +1,14 @@
--{ stdenv, lib, fetchFromGitHub, makeWrapper, php }:
-+{ stdenvNoCC, lib, fetchFromGitHub, makeWrapper, php }:
- 
--stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/icingaweb2/ipl.nix b/pkgs/servers/icingaweb2/ipl.nix
+new file mode 100644
+index 000000000000..35b9357009c4
+--- /dev/null
++++ b/pkgs/servers/icingaweb2/ipl.nix
+@@ -0,0 +1,26 @@
++{ stdenvNoCC, lib, fetchFromGitHub }:
++
 +stdenvNoCC.mkDerivation rec {
-   pname = "icingaweb2";
--  version = "2.8.3";
-+  version = "2.9.0";
++  pname = "icingaweb2-ipl";
++  version = "0.6.0";
++
++  src = fetchFromGitHub {
++    owner = "Icinga";
++    repo = "icinga-php-library";
++    rev = "v${version}";
++    sha256 = "0nzvd84r9f1mypfhq4p37hsvkrbd5wzgs1m9qhj45ncvf5rq49f1";
++  };
++
++  installPhase = ''
++    mkdir -p "$out"
++    cp -r * "$out"
++  '';
++
++  meta = {
++    description = "PHP library package for Icingaweb 2";
++    homepage = "https://github.com/Icinga/icinga-php-library";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ das_j ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 280283e07619..777680a2e8a2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19491,6 +19491,7 @@ in
  
-   src = fetchFromGitHub {
-     owner = "Icinga";
-     repo = "icingaweb2";
-     rev = "v${version}";
--    sha256 = "sha256-wk6rTEYRS0q0HpQRbFAmfeYVrF/xLP/HchEXNqqNpYg=";
-+    sha256 = "1vp2gdvgvw960178yaqql6iza0rg2h8japsnass3kkrwrmb2liq5";
-   };
+   icecream = callPackage ../servers/icecream { };
  
-   nativeBuildInputs = [ makeWrapper ];
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-       Analyse problems and act on them.
-     '';
-     homepage = "https://www.icinga.com/products/icinga-web-2/";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Only;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ das_j ];
-   };
++  icingaweb2-ipl = callPackage ../servers/icingaweb2/ipl.nix { };
+   icingaweb2 = callPackage ../servers/icingaweb2 { };
+   icingaweb2Modules = {
+     theme-april = callPackage ../servers/icingaweb2/theme-april { };
