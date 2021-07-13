@@ -1,36 +1,34 @@
 From: "kvtb" <76634406+kvtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lit: 0.10.0 -> 12.0.0
-Date: Tue, 13 Jul 2021 20:16:48 +0000
-Message-ID: <130127.patch.02ee7749ed70@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] Update pkgs/development/compilers/spirv-llvm-translator/default.nix
+Date: Tue, 13 Jul 2021 20:16:49 +0000
+Message-ID: <130127.patch.7597d55ad018@nixpkgs.nixlore.dev>
 In-Reply-To: <130127@nixpkgs.nixlore.dev>
 References: <130127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130127/commits/02ee7749ed706c262c7da22f04b5f735fb812666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130127/commits/7597d55ad018d716ccb75dbd9f3e312a0de7c078
 X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/tools/misc/lit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/spirv-llvm-translator/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/lit/default.nix b/pkgs/development/tools/misc/lit/default.nix
-index 7c7549e3844c..aca3915d6bbe 100644
---- a/pkgs/development/tools/misc/lit/default.nix
-+++ b/pkgs/development/tools/misc/lit/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+index 6d9fde1a7acd..ff8ed79455c4 100644
+--- a/pkgs/development/compilers/spirv-llvm-translator/default.nix
++++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+@@ -30,7 +30,9 @@ llvmPackages_12.stdenv.mkDerivation rec {
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "lit";
--  version = "0.10.0";
-+  version = "12.0.0";
+   doCheck = true;
  
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "13s8v9s2f284fnh47xdyc75gq2i9pndl39q8v4wl7v7lwri2hv8r";
-+    sha256 = "1b5l9xjdfz4fccz6cag37lgpxjpw98a5879y3j9szy1k00hx71z1";
-   };
+-  postInstall = "install -Dm755 tools/llvm-spirv/llvm-spirv -t ${placeholder "out"}/bin";
++  postInstall = ''
++    install -Dm755 tools/llvm-spirv/llvm-spirv -t ${placeholder "out"}/bin
++  '';
  
-   passthru = {
+   meta = with lib; {
+     homepage    = "https://github.com/KhronosGroup/SPIRV-LLVM-Translator";
