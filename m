@@ -1,27 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix neo4j java home
-Date: Tue, 13 Jul 2021 20:52:03 +0000
-Message-ID: <130114.rc669101887@nixpkgs.nixlore.dev>
-In-Reply-To: <130114.patch.2ed8c5f4a901@nixpkgs.nixlore.dev>
-References: <130114@nixpkgs.nixlore.dev> <130114.patch.2ed8c5f4a901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_15: 1.15.13 -> 1.15.14, go_1_16: 1.16.5 -> 1.16.6
+Date: Tue, 13 Jul 2021 20:53:58 +0000
+Message-ID: <130111.r705637414@nixpkgs.nixlore.dev>
+In-Reply-To: <130111@nixpkgs.nixlore.dev>
+References: <130111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130114#discussion_r669101887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130111#pullrequestreview-705637414
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19911,7 +19911,7 @@ in
->  
->    check_systemd = callPackage ../servers/monitoring/nagios/plugins/check_systemd.nix { };
->  
-> -  neo4j = callPackage ../servers/nosql/neo4j { };
-> +  neo4j = callPackage ../servers/nosql/neo4j { jre = jre8_headless; };
+Approved.
 
-```suggestion
-  neo4j = callPackage ../servers/nosql/neo4j {
-    jre = jre8_headless;
-  };
-```
+LGTM
+
+waiting for @zowoq
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
