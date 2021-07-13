@@ -1,15 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-maps: 40.2 -> 40.3
-Date: Tue, 13 Jul 2021 01:31:22 +0000
-Message-ID: <129933.merged.1626139882@nixpkgs.nixlore.dev>
-In-Reply-To: <129933@nixpkgs.nixlore.dev>
-References: <129933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-devel-docs: 40.0 -> 40.3
+Date: Tue, 13 Jul 2021 01:42:12 +0000
+Message-ID: <129929.r704673071@nixpkgs.nixlore.dev>
+In-Reply-To: <129929@nixpkgs.nixlore.dev>
+References: <129929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129929#pullrequestreview-704673071
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2123e68bd8b57690b0a31e039e0a3073d64a5b01.
+Approved.
+
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/gnome-devel-docs/40/gnome-devel-docs-40.3.news) look okay:
+
+> 40.3
+> ====
+> * Updated translations:
+>   de    (Tim Sabsch)
+>   es    (Daniel Mustieles)
+>   sv    (Anders Jonsson)
+>
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
