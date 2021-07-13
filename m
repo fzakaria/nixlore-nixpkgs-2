@@ -1,33 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-vendor: 1.2.1 -> 1.2.2
-Date: Tue, 13 Jul 2021 09:29:48 +0000
-Message-ID: <130083.patch.c6f252bf9b20@nixpkgs.nixlore.dev>
-In-Reply-To: <130083@nixpkgs.nixlore.dev>
-References: <130083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorgserver: override build OS name
+Date: Tue, 13 Jul 2021 09:50:01 +0000
+Message-ID: <130080.r704979407@nixpkgs.nixlore.dev>
+In-Reply-To: <130080@nixpkgs.nixlore.dev>
+References: <130080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130083/commits/c6f252bf9b206c869f9b47967f176da75972fbf7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130080#pullrequestreview-704979407
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-vendor/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix b/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix
-index c7884c2b52e7..ec4db1631b0f 100644
---- a/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix
-@@ -2,8 +2,8 @@
- }:
- 
- let
--  version = "1.2.1";
--  sha256 = "sha256-sm5SmckaXVjF3odqzYrbC46E1nPzQ9cuNJnNSAa7RWY=";
-+  version = "1.2.2";
-+  sha256 = "sha256-PhxYiTMXg8qRqwbrZaw9UH7pdvXTEnrd09TiYPepzmk=";
- 
- in stdenv.mkDerivation {
-   pname = "git-vendor";
+The rebuild impact is quite small, so I don't think we need to merge them synchronously.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
