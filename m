@@ -1,33 +1,43 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drone: 2.0.0 -> 2.0.3
-Date: Tue, 13 Jul 2021 07:12:19 +0000
-Message-ID: <130072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drone: 2.0.0 -> 2.0.3
+Date: Tue, 13 Jul 2021 07:12:20 +0000
+Message-ID: <130072.patch.6f0f39400d3a@nixpkgs.nixlore.dev>
+In-Reply-To: <130072@nixpkgs.nixlore.dev>
+References: <130072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130072/commits/6f0f39400d3a5fb80615659a5a9092b1805c9f87
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130072
-base-commit: 781616235bebc2a52c68ea00446abc852f37be4f
+ .../tools/continuous-integration/drone/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/drone/default.nix b/pkgs/development/tools/continuous-integration/drone/default.nix
+index c6d1e47389a6..46ee41d37dff 100644
+--- a/pkgs/development/tools/continuous-integration/drone/default.nix
++++ b/pkgs/development/tools/continuous-integration/drone/default.nix
+@@ -3,9 +3,9 @@
+ 
+ buildGoModule rec {
+   pname = "drone.io${lib.optionalString (!enableUnfree) "-oss"}";
+-  version = "2.0.0";
++  version = "2.0.3";
+ 
+-  vendorSha256 = "sha256-cnbZSnHU+ORm7/dV+U9NfM18Zrzi24vf7qITPJsusU8=";
++  vendorSha256 = "sha256-3qTH/p0l6Ke1F9SUcvK2diqZooOMnlXYO1PHLdJJ8PM=";
+ 
+   doCheck = false;
+ 
+@@ -13,7 +13,7 @@ buildGoModule rec {
+     owner = "drone";
+     repo = "drone";
+     rev = "v${version}";
+-    sha256 = "sha256-BxwCJf3uY34rqegZJ6H/zb63orELhq41trOgzGXQe80=";
++    sha256 = "sha256-MKV5kor+Wm9cuIFFcjSNyCgVKtY+/B9sgBOXMMRvMPI=";
+   };
+ 
+   preBuild = ''
