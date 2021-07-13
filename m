@@ -1,47 +1,42 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libsForQt5.kimageformats: fix CVE-2021-36083
-Date: Tue, 13 Jul 2021 17:10:13 +0000
-Message-ID: <130115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsForQt5.kimageformats: fix CVE-2021-36083
+Date: Tue, 13 Jul 2021 17:10:14 +0000
+Message-ID: <130115.patch.9580ddc2baf7@nixpkgs.nixlore.dev>
+In-Reply-To: <130115@nixpkgs.nixlore.dev>
+References: <130115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130115/commits/9580ddc2baf7e1855fabcc5ed5795cac8ccab748
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix CVE-2021-36083.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- libsForQt512.kimageformats
-
-  3 packages built:
-
-- libsForQt5.kimageformats
-- libsForQt514.kimageformats
-- photoqt
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130115
-base-commit: cea6f61f2e31c56e3fc746231ad797436f6bbe9f
+ .../libraries/kde-frameworks/kimageformats.nix           | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/kde-frameworks/kimageformats.nix b/pkgs/development/libraries/kde-frameworks/kimageformats.nix
+index 4ad3ba741008..e95e57c3ce96 100644
+--- a/pkgs/development/libraries/kde-frameworks/kimageformats.nix
++++ b/pkgs/development/libraries/kde-frameworks/kimageformats.nix
+@@ -15,10 +15,19 @@ mkDerivation {
+       url = "https://invent.kde.org/frameworks/kimageformats/-/commit/bf3f94da766d66a0470ab744dbe1ced4697b572d.diff";
+       sha256 = "18d67l5kj9sv88jdpi061k9rl3adzkx9l51ng7saylrkfddwc3ig";
+     })
++    (fetchpatch { # included in kimageformats >= 5.82
++      name = "CVE-2021-36083.patch";
++      url = "https://invent.kde.org/frameworks/kimageformats/-/commit/297ed9a2fe339bfe36916b9fce628c3242e5be0f.diff";
++      sha256 = "16axaljgaar0j5796x1mjps93y92393x8zywh3nzw7rm9w2qxzml";
++    })
+   ];
+ 
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ karchive openexr libavif qtbase ];
+   outputs = [ "out" ]; # plugins only
+   CXXFLAGS = "-I${getDev ilmbase}/include/OpenEXR";
++
++  meta = with lib; {
++    broken = lib.versionOlder qtbase.version "5.14";
++  };
+ }
