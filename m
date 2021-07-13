@@ -1,25 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.18.1 -> 0.18.2
-Date: Tue, 13 Jul 2021 11:12:03 +0000
-Message-ID: <130087.c878997899@nixpkgs.nixlore.dev>
-In-Reply-To: <130087@nixpkgs.nixlore.dev>
-References: <130087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorgserver: override build OS name
+Date: Tue, 13 Jul 2021 11:16:28 +0000
+Message-ID: <130080.c879000659@nixpkgs.nixlore.dev>
+In-Reply-To: <130080@nixpkgs.nixlore.dev>
+References: <130080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130087#issuecomment-878997899
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130080#issuecomment-879000659
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+It's not many but they're large packages: All the DEs for example.
 
-  7 packages built:
-
-- bat
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batwatch
-- bat-extras.prettybat
-- neuron-notes
+Not something I'd want to force all Nixpkgs users to re-download for next to no end-user gain. I would've targeted staging if there wasn't an xorg update that needs to happen anyways.
