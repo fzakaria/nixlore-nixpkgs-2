@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensorflow: Fix numpy==1.20 support
-Date: Tue, 13 Jul 2021 21:59:57 +0000
-Message-ID: <130022.rc669138877@nixpkgs.nixlore.dev>
-In-Reply-To: <130022.patch.fe76d162e2ab@nixpkgs.nixlore.dev>
-References: <130022@nixpkgs.nixlore.dev> <130022.patch.fe76d162e2ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.6 -> 0.0.7
+Date: Tue, 13 Jul 2021 22:00:28 +0000
+Message-ID: <130039.merged.1626213628@nixpkgs.nixlore.dev>
+In-Reply-To: <130039@nixpkgs.nixlore.dev>
+References: <130039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130022#discussion_r669138877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130039
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -335,7 +337,7 @@ let
->        description = "Computation using data flow graphs for scalable machine learning";
->        homepage = "http://tensorflow.org";
-
-```suggestion
-      homepage = "https://tensorflow.org";
-```
+Merged into master as d79ed281b67bed6a8fb68ad7391c5f37132a8dc3.
