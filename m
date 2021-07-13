@@ -1,39 +1,30 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorgserver: override build OS name
-Date: Tue, 13 Jul 2021 08:51:33 +0000
-Message-ID: <130080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorgserver: override build OS name
+Date: Tue, 13 Jul 2021 08:51:34 +0000
+Message-ID: <130080.patch.4b4c8650a8dc@nixpkgs.nixlore.dev>
+In-Reply-To: <130080@nixpkgs.nixlore.dev>
+References: <130080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130080/commits/4b4c8650a8dcd9aa44cee91a0e6dae2a08897401
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://tomberek.info/r13y.com/diff/d783b1263ccd811dda2077e86babee35530e08caee3b53c194378aa5948e643f-f28608acf72a2aa242cb0f65897fdcb8015d554b27f1edc484bdc5ec6b0e7870.html
-
-https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=976898
-
-Merge this at the same time as https://github.com/NixOS/nixpkgs/pull/129812
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130080
-base-commit: a5705a8efbe30c33d05f0e1cde5b6f6217aa7d03
+ pkgs/servers/x11/xorg/overrides.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 7e8eee77a082..f2f15b3c5302 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -659,6 +659,7 @@ self: super:
+           "--with-xkb-output=$out/share/X11/xkb/compiled"
+           "--with-log-dir=/var/log"
+           "--enable-glamor"
++          "--with-os-name=Nix" # r13y, embeds the build machine's kernel version otherwise
+         ] ++ lib.optionals stdenv.hostPlatform.isMusl [
+           "--disable-tls"
+         ];
