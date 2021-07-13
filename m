@@ -1,12 +1,12 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-bin: 89.0.1 -> 90.0, firefox-esr: 78.11.0esr -> 78.12.0esr
-Date: Tue, 13 Jul 2021 11:44:02 +0000
-Message-ID: <130084.r705079987@nixpkgs.nixlore.dev>
-In-Reply-To: <130084@nixpkgs.nixlore.dev>
-References: <130084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 0.43.2 -> 0.44.0
+Date: Tue, 13 Jul 2021 11:44:40 +0000
+Message-ID: <130091.r705080507@nixpkgs.nixlore.dev>
+In-Reply-To: <130091@nixpkgs.nixlore.dev>
+References: <130091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130084#pullrequestreview-705079987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130091#pullrequestreview-705080507
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
