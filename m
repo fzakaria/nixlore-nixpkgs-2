@@ -1,39 +1,58 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bat: 0.18.1 -> 0.18.2
-Date: Tue, 13 Jul 2021 11:04:19 +0000
-Message-ID: <130087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bat: 0.18.1 -> 0.18.2
+Date: Tue, 13 Jul 2021 11:04:20 +0000
+Message-ID: <130087.patch.ebf9a91123cc@nixpkgs.nixlore.dev>
+In-Reply-To: <130087@nixpkgs.nixlore.dev>
+References: <130087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130087/commits/ebf9a91123ccbfaf42bbc91c5fb897bfbd4d0721
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump bat to `0.18.2`
-
-Also add bash completion
-
-@dywedir @lilyball @zowoq
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130087
-base-commit: 9e18ae4302981e4a3f37ce7c1e677a72b2305561
+ pkgs/tools/misc/bat/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
+index 8bc82547eeb9..81b910117f17 100644
+--- a/pkgs/tools/misc/bat/default.nix
++++ b/pkgs/tools/misc/bat/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , nixosTests
+ , rustPlatform
+ , fetchFromGitHub
+@@ -12,16 +13,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bat";
+-  version = "0.18.1";
++  version = "0.18.2";
+ 
+   src = fetchFromGitHub {
+     owner = "sharkdp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-kyl+clL/4uxVaDH/9zPDGQTir4/JVgtHo9kNQ31gXTo=";
++    sha256 = "sha256-Y8CmVOIDPQ9kpggOlKnxLV0oOyNRow0r/nvxNpCtYNU=";
+   };
+-
+-  cargoSha256 = "sha256-j9HbOXiwN4CWv9wMBrNxY3jehh+KRkXlwmDqChNy1Dk=";
++  cargoSha256 = "sha256-MdfBldImyW8QV0P3zPrYT2Vi9zChvXePI2T8tRsrlcQ=";
+ 
+   nativeBuildInputs = [ pkg-config installShellFiles makeWrapper ];
+ 
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   postInstall = ''
+     installManPage $releaseDir/build/bat-*/out/assets/manual/bat.1
+-    installShellCompletion $releaseDir/build/bat-*/out/assets/completions/bat.{fish,zsh}
++    installShellCompletion $releaseDir/build/bat-*/out/assets/completions/bat.{bash,fish,zsh}
+   '';
+ 
+   # Insert Nix-built `less` into PATH because the system-provided one may be too old to behave as
