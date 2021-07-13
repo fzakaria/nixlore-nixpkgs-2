@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add instructions for creating package tests
-Date: Fri, 09 Jul 2021 12:46:15 +0000
-Message-ID: <120534.c877160838@nixpkgs.nixlore.dev>
-In-Reply-To: <120534@nixpkgs.nixlore.dev>
-References: <120534@nixpkgs.nixlore.dev>
+Subject: Re: Riscv gcc refuses to evaluate for riscv64-embedded
+Date: Tue, 13 Jul 2021 22:28:11 +0000
+Message-ID: <120240.c879447639@nixpkgs.nixlore.dev>
+In-Reply-To: <120240@nixpkgs.nixlore.dev>
+References: <120240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534#issuecomment-877160838
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120240#issuecomment-879447639
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They're run by ofborg, but not by hydra, as far as I know.
-
-This means problems in changed dependencies can go unnoticed until someone/something changes the package with a PR.
+`pkgsCross.riscv64-embedded.stdenv.cc` works for me, what's the difference to  `pkgsCross.riscv64-embedded.gcc`? (Sorry if it's a noob question)
