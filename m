@@ -1,27 +1,89 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] doc: Add support for manpage references
-Date: Tue, 13 Jul 2021 00:36:47 +0000
-Message-ID: <130047.c878688940@nixpkgs.nixlore.dev>
-In-Reply-To: <130047@nixpkgs.nixlore.dev>
-References: <130047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Updates for Home Assistant 2021.7.2
+Date: Tue, 13 Jul 2021 00:42:58 +0000
+Message-ID: <130055.c878690994@nixpkgs.nixlore.dev>
+In-Reply-To: <130055@nixpkgs.nixlore.dev>
+References: <130055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130047#issuecomment-878688940
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130055#issuecomment-878690994
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed on Matrix, I prefer having the man page reference decoupled from the (optional) on-line target. Especially for option documentation, which is the next area I will be focusing at.
+Result of `nixpkgs-review pr 130055` at d4563d96 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I feel like adding explicit links is too much effort for option description authors – they would have to look for online versions of the man pages. Especially for the common ones (e.g. [`systemd.time(7)`](https://www.freedesktop.org/software/systemd/man/systemd.time.html)) we could do that automatically, as long as we know about the reference.
+  3 packages failed to build:
 
-The second reason is that I needed some syntax to use by the docbook-to-markdown conversion script. I felt rST roles, or rather MyST syntax are a good choice since we might switch to MyST in the future anyway: https://github.com/NixOS/nixpkgs/pull/105036
+- home-assistant <https://gist.github.com/b164a72cb0e18572edf3dad0a833c0c5>
+- python38Packages.pywemo <https://gist.github.com/3c1700062d46f2d70b662e3601cb594f>
+- python39Packages.pywemo <https://gist.github.com/b2317fdd313c0c0a1501acbb11ea18e3>
 
-The syntax is quite inobtrusive, renders reasonably on regular CommonMark renderers (GitHub) and if person does not know about it, they can always just omit it.
+  12 packages built successfully:
 
-----
+- python38Packages.aiohomekit
+- python38Packages.pyhaversion
+- python38Packages.pyinsteon
+- python38Packages.pymazda
+- python38Packages.pysonos
+- python38Packages.zwave-js-server-python
+- python39Packages.aiohomekit
+- python39Packages.pyhaversion
+- python39Packages.pyinsteon
+- python39Packages.pymazda
+- python39Packages.pysonos
+- python39Packages.zwave-js-server-python
 
-Rendered: 
+  1 suggestion:
 
-![Documentation for manpage role](https://user-images.githubusercontent.com/705123/125371621-69306e00-e381-11eb-97a5-41de2b6c4d9c.png)
+- warning: unused-argument
+
+Unused argument: `pythonAtLeast`.
+Near pkgs/development/python-modules/aiohomekit/default.nix:9:3:
+```
+  |
+9 | , pythonAtLeast
+  |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 130055` at d4563d96 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- home-assistant <https://gist.github.com/141a1af750c59f5aee43a47b0a83f7d6>
+- python38Packages.pywemo <https://gist.github.com/5fdfced662f890cedef14d9ef0f47831>
+
+  13 packages built successfully:
+
+- python38Packages.aiohomekit
+- python38Packages.pyhaversion
+- python38Packages.pyinsteon
+- python38Packages.pymazda
+- python38Packages.pysonos
+- python38Packages.zwave-js-server-python
+- python39Packages.aiohomekit
+- python39Packages.pyhaversion
+- python39Packages.pyinsteon
+- python39Packages.pymazda
+- python39Packages.pysonos
+- python39Packages.pywemo
+- python39Packages.zwave-js-server-python
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `pythonAtLeast`.
+Near pkgs/development/python-modules/aiohomekit/default.nix:9:3:
+```
+  |
+9 | , pythonAtLeast
+  |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
