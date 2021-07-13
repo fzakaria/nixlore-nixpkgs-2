@@ -1,64 +1,105 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] icingaweb2-thirdparty: Init at 0.10.0
-Date: Tue, 13 Jul 2021 16:23:41 +0000
-Message-ID: <130113.patch.3af5d881e057@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/icingaweb2: Add ipl and thirdparty libraries
+Date: Tue, 13 Jul 2021 16:23:42 +0000
+Message-ID: <130113.patch.6d203a68c624@nixpkgs.nixlore.dev>
 In-Reply-To: <130113@nixpkgs.nixlore.dev>
 References: <130113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130113/commits/3af5d881e0576325c572655a90c7604739804acc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130113/commits/6d203a68c624bbedaa7995f88d2e1e091bdb97f4
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These are required since 2.9.0
 ---
- pkgs/servers/icingaweb2/thirdparty.nix | 26 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  1 +
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/servers/icingaweb2/thirdparty.nix
+ .../from_md/release-notes/rl-2111.section.xml  | 10 +++++++++-
+ .../manual/release-notes/rl-2111.section.md    |  2 ++
+ .../web-apps/icingaweb2/icingaweb2.nix         | 18 ++++++++++++++++++
+ 3 files changed, 29 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/icingaweb2/thirdparty.nix b/pkgs/servers/icingaweb2/thirdparty.nix
-new file mode 100644
-index 000000000000..ae3ce9538c95
---- /dev/null
-+++ b/pkgs/servers/icingaweb2/thirdparty.nix
-@@ -0,0 +1,26 @@
-+{ stdenvNoCC, lib, fetchFromGitHub }:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "icingaweb2-thirdparty";
-+  version = "0.10.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Icinga";
-+    repo = "icinga-php-thirdparty";
-+    rev = "v${version}";
-+    sha256 = "03zq6p2xyjrln8hdfks70hg8mwa51d3pnkswnzavpbxlbk83vzz5";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p "$out"
-+    cp -r * "$out"
-+  '';
-+
-+  meta = {
-+    description = "Third party dependencies for Icingaweb 2";
-+    homepage = "https://github.com/Icinga/icinga-php-thirdparty";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ das_j ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 777680a2e8a2..88fec1492145 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19492,6 +19492,7 @@ in
-   icecream = callPackage ../servers/icecream { };
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 53c1a18a507b..66a3f908129b 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -479,7 +479,7 @@
+         </itemizedlist>
+       </listitem>
+     </itemizedlist>
+-    <itemizedlist spacing="compact">
++    <itemizedlist>
+       <listitem>
+         <para>
+           <literal>yggdrasil</literal> was upgraded to a new major
+@@ -488,6 +488,14 @@
+           changelog</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>icingaweb2</literal> was upgraded to a new release
++          which requires a manual database upgrade, see
++          <link xlink:href="https://github.com/Icinga/icingaweb2/releases/tag/v2.9.0">upstream
++          changelog</link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-notable-changes">
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index ad56b5cd7d72..d270a362079e 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -120,6 +120,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-   icingaweb2-ipl = callPackage ../servers/icingaweb2/ipl.nix { };
-+  icingaweb2-thirdparty = callPackage ../servers/icingaweb2/thirdparty.nix { };
-   icingaweb2 = callPackage ../servers/icingaweb2 { };
-   icingaweb2Modules = {
-     theme-april = callPackage ../servers/icingaweb2/theme-april { };
+ - `yggdrasil` was upgraded to a new major release with breaking changes, see [upstream changelog](https://github.com/yggdrasil-network/yggdrasil-go/releases/tag/v0.4.0).
+ 
++- `icingaweb2` was upgraded to a new release which requires a manual database upgrade, see [upstream changelog](https://github.com/Icinga/icingaweb2/releases/tag/v2.9.0).
++
+ ## Other Notable Changes {#sec-release-21.11-notable-changes}
+ 
+ - The setting [`services.openssh.logLevel`](options.html#opt-services.openssh.logLevel) `"VERBOSE"` `"INFO"`. This brings NixOS in line with upstream and other Linux distributions, and reduces log spam on servers due to bruteforcing botnets.
+diff --git a/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix b/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
+index eea49bda283b..f8f0854f1bcb 100644
+--- a/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
++++ b/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
+@@ -23,6 +23,16 @@ in {
+       '';
+     };
+ 
++    libraryPaths = mkOption {
++      type = attrsOf package;
++      default = { };
++      description = ''
++        Libraries to add to the Icingaweb2 library path.
++        The name of the attribute is the name of the library, the value
++        is the package to add.
++      '';
++    };
++
+     virtualHost = mkOption {
+       type = nullOr str;
+       default = "icingaweb2";
+@@ -167,6 +177,9 @@ in {
+     services.phpfpm.pools = mkIf (cfg.pool == "${poolName}") {
+       ${poolName} = {
+         user = "icingaweb2";
++        phpEnv = {
++          ICINGAWEB_LIBDIR = toString (pkgs.linkFarm "icingaweb2-libdir" (mapAttrsToList (name: path: { inherit name path; }) cfg.libraryPaths));
++        };
+         phpPackage = pkgs.php.withExtensions ({ enabled, all }: [ all.imagick ] ++ enabled);
+         phpOptions = ''
+           date.timezone = "${cfg.timezone}"
+@@ -184,6 +197,11 @@ in {
+       };
+     };
+ 
++    services.icingaweb2.libraryPaths = {
++      ipl = pkgs.icingaweb2-ipl;
++      thirdparty = pkgs.icingaweb2-thirdparty;
++    };
++
+     systemd.services."phpfpm-${poolName}".serviceConfig.ReadWritePaths = [ "/etc/icingaweb2" ];
+ 
+     services.nginx = {
