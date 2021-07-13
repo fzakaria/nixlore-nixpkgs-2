@@ -1,15 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2021.06.01-16.19.44 -> 2021.07.12-12.30.59
-Date: Tue, 13 Jul 2021 23:49:48 +0000
-Message-ID: <130038.merged.1626220188@nixpkgs.nixlore.dev>
-In-Reply-To: <130038@nixpkgs.nixlore.dev>
-References: <130038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fdroidserver: 1.1.9 -> 2.0.3
+Date: Tue, 13 Jul 2021 23:51:14 +0000
+Message-ID: <129931.rc669183947@nixpkgs.nixlore.dev>
+In-Reply-To: <129931.patch.cc79de7c3fbb@nixpkgs.nixlore.dev>
+References: <129931@nixpkgs.nixlore.dev> <129931.patch.cc79de7c3fbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129931#discussion_r669183947
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe88f6415cf542eeeb39b5c12444e78ea60d0831.
+> diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
+> @@ -41,12 +41,12 @@ python.pkgs.buildPythonApplication rec {
+> [...]
+>      pyyaml
+>      qrcode
+>      requests
+>      ruamel_yaml
+> +    yamllint
+>    ];
+>  
+>    # no tests
+
+```suggestion
+  # no tests
+  
+  doCheck = false;
+  
+  pythonImportsCheck = [ "fdroidserver" ];
+```
