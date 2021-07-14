@@ -1,78 +1,63 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.ocaml_http: remove at 0.1.5
-Date: Wed, 14 Jul 2021 15:59:25 +0000
-Message-ID: <130202.patch.321f18fe3992@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.ocaml=5Fpcre:_7.2.3_=E2=86=92_7.4.6?=
+Date: Wed, 14 Jul 2021 15:59:26 +0000
+Message-ID: <130202.patch.df96269c2504@nixpkgs.nixlore.dev>
 In-Reply-To: <130202@nixpkgs.nixlore.dev>
 References: <130202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130202/commits/321f18fe3992e01280698903bf29f7ba8bf6aaf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130202/commits/df96269c2504b753ef473cf764889553bd0e38d4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/http/default.nix            | 39 -------------------
- pkgs/top-level/ocaml-packages.nix             |  2 -
- 2 files changed, 41 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/http/default.nix
+ .../ocaml-modules/pcre/default.nix            | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/http/default.nix b/pkgs/development/ocaml-modules/http/default.nix
-deleted file mode 100644
-index f762e9c7b238..000000000000
---- a/pkgs/development/ocaml-modules/http/default.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{lib, stdenv, fetchurl, ocaml_pcre, ocamlnet, ocaml, findlib, camlp4}:
--
--if lib.versionAtLeast ocaml.version "4.06"
--then throw "ocaml-http is not available for OCaml ${ocaml.version}"
--else
--
--stdenv.mkDerivation {
--  name = "ocaml-http-0.1.5";
--
--  src = fetchurl {
--    url = "https://forge.ocamlcore.org/frs/download.php/545/ocaml-http-0.1.5.tar.gz";
--    sha256 = "09q12b0j01iymflssxigsqggbsp8dqh9pfvkm76dv860544mygws";
--  };
--
--  buildInputs = [ocaml findlib camlp4];
--  propagatedBuildInputs = [ocaml_pcre ocamlnet];
+diff --git a/pkgs/development/ocaml-modules/pcre/default.nix b/pkgs/development/ocaml-modules/pcre/default.nix
+index 210b7d58857c..ea853c4648b1 100644
+--- a/pkgs/development/ocaml-modules/pcre/default.nix
++++ b/pkgs/development/ocaml-modules/pcre/default.nix
+@@ -1,26 +1,26 @@
+-{ lib, stdenv, fetchurl, pcre, ocaml, findlib, ocamlbuild }:
++{ lib, buildDunePackage, fetchurl, pcre, dune-configurator }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "ocaml${ocaml.version}-pcre-${version}";
+-  version = "7.2.3";
++buildDunePackage rec {
++  pname = "pcre";
++  version = "7.4.6";
++
++  useDune2 = true;
++
++  minimalOCamlVersion = "4.08";
+ 
+   src = fetchurl {
+-    url = "https://github.com/mmottl/pcre-ocaml/releases/download/v${version}/pcre-ocaml-${version}.tar.gz";
+-    sha256 = "0rj6dw79px4sj2kq0iss2nzq3rnsn9wivvc0f44wa1mppr6njfb3";
++    url = "https://github.com/mmottl/pcre-ocaml/releases/download/${version}/pcre-${version}.tbz";
++    sha256 = "17ajl0ra5xkxn5pf0m0zalylp44wsfy6mvcq213djh2pwznh4gya";
+   };
+ 
+-  buildInputs = [ ocaml findlib ocamlbuild ];
+-  propagatedBuildInputs = [pcre];
 -
 -  createFindlibDestdir = true;
--
--  prePatch = ''
--    BASH=$(type -tp bash)
--    echo $BASH
--    substituteInPlace Makefile --replace "SHELL=/bin/bash" "SHELL=$BASH"
--  '';
--
++  buildInputs = [ dune-configurator ];
+ 
 -  dontConfigure = true;	# Skip configure phase
--
--  buildPhase = ''
--    make all opt
--  '';
--
--  meta = with lib; {
--    homepage = "http://ocaml-http.forge.ocamlcore.org/";
++  propagatedBuildInputs = [ pcre ];
+ 
+   meta = with lib; {
+-    homepage = "https://bitbucket.org/mmottl/pcre-ocaml";
++    homepage = "https://mmottl.github.io/pcre-ocaml";
+     description = "An efficient C-library for pattern matching with Perl-style regular expressions in OCaml";
+-    license = licenses.lgpl21;
 -    platforms = ocaml.meta.platforms or [];
--    description = "Do it yourself (OCaml) HTTP daemon";
--    license = licenses.lgpl2;
--    maintainers = with maintainers; [ roconnor vbgl ];
--  };
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 31ef92e42048..da34a0cd05f0 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -839,8 +839,6 @@ let
-     ocamlgraph = callPackage ../development/ocaml-modules/ocamlgraph { };
-     ocamlgraph_gtk = callPackage ../development/ocaml-modules/ocamlgraph/gtk.nix { };
- 
--    ocaml_http = callPackage ../development/ocaml-modules/http { };
--
-     ocaml_libvirt = callPackage ../development/ocaml-modules/ocaml-libvirt { };
- 
-     ocamlify = callPackage ../development/tools/ocaml/ocamlify { };
++    license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ maggesi vbmithr ];
+   };
+ }
