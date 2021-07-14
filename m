@@ -1,32 +1,20 @@
-From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_Add_=E2=80=9Cjson2yaml=E2=80=9D_to_top-level?=
-Date: Wed, 14 Jul 2021 13:18:00 +0000
-Message-ID: <130177.patch.9cf9f71b9ea6@nixpkgs.nixlore.dev>
-In-Reply-To: <130177@nixpkgs.nixlore.dev>
-References: <130177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-21.05] open-vm-tools: 11.2.5 -> 11.3.0
+Date: Wed, 14 Jul 2021 13:18:09 +0000
+Message-ID: <130178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130177/commits/9cf9f71b9ea69d1256bb1c4ad62090160767d869
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130178
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a863d6d8b18dde419bbc99b0a1b794c18172fdfb)
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-21.05`, triggered by a label in #129978.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0cfaca0572a5..d26148f9ab4e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15551,6 +15551,8 @@ in
- 
-   json2hcl = callPackage ../development/tools/json2hcl { };
- 
-+  json2yaml = haskell.lib.justStaticExecutables haskellPackages.json2yaml;
-+
-   json-glib = callPackage ../development/libraries/json-glib { };
- 
-   json_c = callPackage ../development/libraries/json-c { };
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130178
+base-commit: 1672da0dfdb2e3146f36ffa923aa05d8a5606134
