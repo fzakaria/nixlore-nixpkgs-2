@@ -1,21 +1,17 @@
-From: "cburstedde" <cburstedde@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] petsc, p4est: strict dependencies
-Date: Wed, 14 Jul 2021 08:16:32 +0000
-Message-ID: <130156.c879693543@nixpkgs.nixlore.dev>
-In-Reply-To: <130156@nixpkgs.nixlore.dev>
-References: <130156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsi686Linux.llvmPackages_12.compiler-rt: fix build
+Date: Wed, 14 Jul 2021 08:26:50 +0000
+Message-ID: <130157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130156#issuecomment-879693543
-X-GitHub-Login: cburstedde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130157
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review pr 130156:
+The patch is from old LLVM, which is applied in wrong place of file
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/130156
-
-6 packages built:
-getdp p4est p4est-dbg p4est-sc p4est-sc-dbg petsc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130157
+base-commit: 9ea790e2f024bfaaf891890dea752a9d1ff8f3e3
