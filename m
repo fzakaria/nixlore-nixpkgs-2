@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] psi-plus: add more build options
-Date: Wed, 14 Jul 2021 00:58:43 +0000
-Message-ID: <129710.rc669205673@nixpkgs.nixlore.dev>
-In-Reply-To: <129710.patch.f8c62c3ac183@nixpkgs.nixlore.dev>
-References: <129710@nixpkgs.nixlore.dev> <129710.patch.f8c62c3ac183@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_reproxy:_0.8.0_=E2=86=92_0.9.0?=
+Date: Wed, 14 Jul 2021 01:02:24 +0000
+Message-ID: <129865.c879502527@nixpkgs.nixlore.dev>
+In-Reply-To: <129865@nixpkgs.nixlore.dev>
+References: <129865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129710#discussion_r669205673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129865#issuecomment-879502527
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-> @@ -21,19 +57,42 @@ mkDerivation rec {
-> [...]
-> -    "-DENABLE_PLUGINS=ON"
-> -  ];
-> +    "-DCHAT_TYPE=${chatType}"
-> +    "-DENABLE_PLUGINS=${if enablePlugins then "ON" else "OFF"}"
-> +    "-DBUILD_PSIMEDIA=${if enablePsiMedia then "ON" else "OFF"}"
-> +  ] ++ (
-> +    assert builtins.all builtins.isString extraCmakeFlags; extraCmakeFlags
-> +  );
-
-```suggestion
-  ];
-```
+Tests are failing https://logs.nix.ci/?key=nixos/nixpkgs.129865&attempt_id=5d643b80-618a-4e2f-b08e-b3cd8a6d9acc
