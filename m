@@ -1,15 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake/lib.nixosSystem: add `_file`-keys for error-location if needed
-Date: Wed, 14 Jul 2021 08:29:04 +0000
-Message-ID: <129924.merged.1626251344@nixpkgs.nixlore.dev>
-In-Reply-To: <129924@nixpkgs.nixlore.dev>
-References: <129924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pidgin: 2.13.0 -> 2.14.6
+Date: Wed, 14 Jul 2021 08:36:03 +0000
+Message-ID: <129962.rc669408384@nixpkgs.nixlore.dev>
+In-Reply-To: <129962.rc669229300@nixpkgs.nixlore.dev>
+References: <129962@nixpkgs.nixlore.dev> <129962.rc669229300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129924
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129962#discussion_r669408384
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4c4784f7e3f220cbb4affaabf402a8be059a21a.
+> diff --git a/pkgs/development/libraries/libgnt/default.nix b/pkgs/development/libraries/libgnt/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    sha256 = "1n2bxg0ignn53c08cp69pj4sdg53kwlqn23rincyjmpr327fdhsy";
+> +  };
+> +
+> +  nativeBuildInputs = [ meson ninja pkg-config ]
+> +    ++ lib.optionals buildDocs [ gtk-doc docbook-xsl-nons ];
+> +
+> +  # python2 is optional but Pidgin does depend on it (and python3 won't be accepted in 2.x)
+> +  buildInputs = [ glib ncurses libxml2 python2 ];
+
+This libgnt release is python2 only, apparently
+```meson
+python_dep = dependency('python2', required : false)
+```
