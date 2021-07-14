@@ -1,33 +1,52 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxd: 4.15 -> 4.16
-Date: Wed, 14 Jul 2021 15:25:02 +0000
-Message-ID: <130180.c879987613@nixpkgs.nixlore.dev>
-In-Reply-To: <130180@nixpkgs.nixlore.dev>
-References: <130180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch-mutt: deprecate phases
+Date: Wed, 14 Jul 2021 15:26:40 +0000
+Message-ID: <130188.c879988913@nixpkgs.nixlore.dev>
+In-Reply-To: <130188@nixpkgs.nixlore.dev>
+References: <130188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130180#issuecomment-879987613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130188#issuecomment-879988913
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130180` at d5ba455a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130188` at 88feff59 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built successfully:
 
-- lxd <https://gist.github.com/3080c957117fa0da2a91a278c6ce1ab8>
+- notmuch-mutt
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  3 suggestions:
 
---------
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-Result of `nixpkgs-review pr 130180` at d5ba455a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-  1 package failed to build:
+Near pkgs/applications/networking/mailreaders/notmuch/mutt.nix:11:3:
+```
+   |
+11 |   buildInputs = [
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-- lxd <https://gist.github.com/6c9e4cd4e95fe63d5b91835b71620ae1>
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Near pkgs/applications/networking/mailreaders/notmuch/mutt.nix:42:5:
+```
+   |
+42 |     license     = with licenses; gpl3;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/mailreaders/notmuch/mutt.nix:30:3:
+```
+   |
+30 |   installPhase = ''
+   |   ^
+```
