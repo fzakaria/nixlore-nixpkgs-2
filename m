@@ -1,24 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyavm: 0.9.4 -> 0.9.5
-Date: Wed, 14 Jul 2021 21:25:57 +0000
-Message-ID: <130230.c880221200@nixpkgs.nixlore.dev>
-In-Reply-To: <130230@nixpkgs.nixlore.dev>
-References: <130230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.simanneal: 0.4.2 -> 0.5.0
+Date: Wed, 14 Jul 2021 21:28:25 +0000
+Message-ID: <130235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130230#issuecomment-880221200
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130235
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  6 packages built:
+Minor release
+https://github.com/perrygeo/simanneal/compare/0.4.2...0.5.0
 
-- python38Packages.aplpy
-- python38Packages.pyavm
-- python38Packages.spectral-cube
-- python39Packages.aplpy
-- python39Packages.pyavm
-- python39Packages.spectral-cube
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130235
+base-commit: 8230082bc3ffb6e5cb80ed5b41f297e7c5c3ca90
