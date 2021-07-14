@@ -1,34 +1,66 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "Mica Semrick" <mica@silentumbrella.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openexr_3: init at 3.0.5
-Date: Wed, 14 Jul 2021 02:58:16 +0000
-Message-ID: <130150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] imath: init at 3.0.5
+Date: Wed, 14 Jul 2021 02:58:17 +0000
+Message-ID: <130150.patch.4449a20ae134@nixpkgs.nixlore.dev>
+In-Reply-To: <130150@nixpkgs.nixlore.dev>
+References: <130150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130150/commits/4449a20ae13422abcf0e9b6160af81150704bdfd
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update openexr to the latest version & package its new dependency, imath.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130150
-base-commit: 70dc433f2eb84cc7ed848a30feaa5aab5890d23c
+ pkgs/development/libraries/imath/default.nix | 27 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/imath/default.nix
+
+diff --git a/pkgs/development/libraries/imath/default.nix b/pkgs/development/libraries/imath/default.nix
+new file mode 100644
+index 000000000000..7950667c190c
+--- /dev/null
++++ b/pkgs/development/libraries/imath/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "imath";
++  version = "3.0.5";
++
++  src = fetchFromGitHub {
++    owner = "AcademySoftwareFoundation";
++    repo = "imath";
++    rev = "v${version}";
++    sha256 = "0nwf8622j01p699nkkbal6xxs1snzzhz4cn6d76yppgvdhgyahsc";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    description = "Imath is a C++ and python library of 2D and 3D vector, matrix, and math operations for computer graphics";
++    homepage = "https://github.com/AcademySoftwareFoundation/Imath";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ paperdigits ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7bcce0f3053d..dbb5b1e2c171 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18004,6 +18004,8 @@ with pkgs;
+ 
+   opencv = opencv4;
+ 
++  imath = callPackage ../development/libraries/imath { };
++
+   openexr = callPackage ../development/libraries/openexr { };
+ 
+   openexrid-unstable = callPackage ../development/libraries/openexrid-unstable { };
