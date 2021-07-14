@@ -1,15 +1,15 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git-cola: cannot invoke rebase editor from within git-cola
-Date: Mon, 12 Jul 2021 20:55:14 +0000
-Message-ID: <126131.closed.1626123314@nixpkgs.nixlore.dev>
-In-Reply-To: <126131@nixpkgs.nixlore.dev>
-References: <126131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build omnisharp-roslyn from source
+Date: Wed, 14 Jul 2021 01:04:54 +0000
+Message-ID: <126487.merged.1626224694@nixpkgs.nixlore.dev>
+In-Reply-To: <126487@nixpkgs.nixlore.dev>
+References: <126487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126131
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126487
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f2c7c4edc9544b47e1a5a55ec5a1281ec7b1b04d.
