@@ -1,21 +1,34 @@
-From: "chreekat" <chreekat@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyhocon: 0.3.53 -> 0.3.58
-Date: Wed, 14 Jul 2021 11:54:02 +0000
-Message-ID: <130158.r706175378@nixpkgs.nixlore.dev>
-In-Reply-To: <130158@nixpkgs.nixlore.dev>
-References: <130158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grepm: deprecate phases
+Date: Wed, 14 Jul 2021 12:10:36 +0000
+Message-ID: <130168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130158#pullrequestreview-706175378
-X-GitHub-Login: chreekat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130168
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+#28910
 
-Thanks! Particularly thank you for enabling tests.
+###### Things done
 
-I have not done many reviews with Github's newer review features. I'm selecting the 'Approve' option although I'd prefer to see the attribution comment restored.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: chreekat <chreekat@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130168
+base-commit: 5a4320c4e6cf262b73b22e32f1e72ae6a405596d
