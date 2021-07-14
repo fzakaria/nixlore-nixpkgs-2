@@ -1,15 +1,19 @@
-From: "mikepurvis" <mikepurvis@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orocos-kdl: 1.5.0 propagation fix
-Date: Wed, 14 Jul 2021 04:02:09 +0000
-Message-ID: <130147.c879567398@nixpkgs.nixlore.dev>
-In-Reply-To: <130147@nixpkgs.nixlore.dev>
-References: <130147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openexr_3: init at 3.0.5
+Date: Wed, 14 Jul 2021 04:06:43 +0000
+Message-ID: <130150.c879569240@nixpkgs.nixlore.dev>
+In-Reply-To: <130150@nixpkgs.nixlore.dev>
+References: <130150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130147#issuecomment-879567398
-X-GitHub-Login: mikepurvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130150#issuecomment-879569240
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks for the quick merge!
+@jtojnar seems like it is has breaking changes: https://github.com/AcademySoftwareFoundation/Imath/blob/master/docs/PortingGuide2-3.md
+
+Is there a way I can try and build everything that depends on openexr? 
+
+I want it updated because darktable needs >v3.0.
