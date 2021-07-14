@@ -1,42 +1,33 @@
-From: "Niklas" <44636701+MayNiklas@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] plex: 1.23.3.4707-ebb5fe9f3 -> 1.23.4.4805-186bae04e
-Date: Wed, 14 Jul 2021 13:49:38 +0000
-Message-ID: <130181.patch.8ef45e7a2520@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] git-vendor: 1.2.1 -> 1.2.2
+Date: Wed, 14 Jul 2021 13:49:39 +0000
+Message-ID: <130181.patch.9e18ae430298@nixpkgs.nixlore.dev>
 In-Reply-To: <130181@nixpkgs.nixlore.dev>
 References: <130181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/8ef45e7a25206f430e3a7048e7cca9c18dc9cd6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/9e18ae4302981e4a3f37ce7c1e677a72b2305561
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/plex/raw.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../version-management/git-and-tools/git-vendor/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index 929abe23ccea..b6618eb429d3 100644
---- a/pkgs/servers/plex/raw.nix
-+++ b/pkgs/servers/plex/raw.nix
-@@ -12,16 +12,16 @@
- # server, and the FHS userenv and corresponding NixOS module should
- # automatically pick up the changes.
- stdenv.mkDerivation rec {
--  version = "1.23.3.4707-ebb5fe9f3";
-+  version = "1.23.4.4805-186bae04e";
-   pname = "plexmediaserver";
+diff --git a/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix b/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix
+index c7884c2b52e7..ec4db1631b0f 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix
+@@ -2,8 +2,8 @@
+ }:
  
-   # Fetch the source
-   src = if stdenv.hostPlatform.system == "aarch64-linux" then fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
--    sha256 = "0b3xsyrpz1098lyqfapnjp7k55d07qg7h9avc7f3zmpkiclxf2ry";
-+    sha256 = "161baz4klwb8wyvc3mnbvvwjcmdfp38rn270jwvmwzp6b70jclyx";
-   } else fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
--    sha256 = "1as83prhlfi4g172k3mgm6p8k58zm4bahjf8bp8pyxcmgiii76m0";
-+    sha256 = "0vj7k81fl8chaxqz287arvn9vva4cd4wcnybc5yvls3589h9x1zq";
-   };
+ let
+-  version = "1.2.1";
+-  sha256 = "sha256-sm5SmckaXVjF3odqzYrbC46E1nPzQ9cuNJnNSAa7RWY=";
++  version = "1.2.2";
++  sha256 = "sha256-PhxYiTMXg8qRqwbrZaw9UH7pdvXTEnrd09TiYPepzmk=";
  
-   outputs = [ "out" "basedb" ];
+ in stdenv.mkDerivation {
+   pname = "git-vendor";
