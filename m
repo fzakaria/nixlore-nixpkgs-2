@@ -1,80 +1,70 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.nampa: init at 1.0
-Date: Wed, 14 Jul 2021 20:58:53 +0000
-Message-ID: <130228.patch.9c1c556dcf56@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.angr: 9.0.8761 -> 9.0.9031
+Date: Wed, 14 Jul 2021 20:58:54 +0000
+Message-ID: <130228.patch.8a80d96506f6@nixpkgs.nixlore.dev>
 In-Reply-To: <130228@nixpkgs.nixlore.dev>
 References: <130228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130228/commits/9c1c556dcf5659185c597b8d726b92eba9823f04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130228/commits/8a80d96506f666575c08d86e41830300f9dff43c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nampa/default.nix          | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/nampa/default.nix
+ pkgs/development/python-modules/angr/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nampa/default.nix b/pkgs/development/python-modules/nampa/default.nix
-new file mode 100644
-index 000000000000..9f572d141c70
---- /dev/null
-+++ b/pkgs/development/python-modules/nampa/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, future
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "nampa";
-+  version = "1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "thebabush";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "14b6xjm497wrfw4kv24zhsvz2l6zknvx36w8i754hfwz3s3fsl6a";
-+  };
-+
-+  propagatedBuildInputs = [
-+    future
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 092d3a53e941..285a125a7257 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -13,6 +13,7 @@
+ , GitPython
+ , itanium_demangler
+ , mulpyplexer
++, nampa
+ , networkx
+ , progressbar2
+ , protobuf
+@@ -42,14 +43,14 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "angr";
+-  version = "9.0.8761";
++  version = "9.0.9031";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-vPqCezHYJP3ue3/J/Pni9jPvSJ+om7nAVgPTU6z5xBE=";
++    sha256 = "sha256-qWAz9SHfQU0cdk4yVekJn5OIDPJPbi63CDdlHDq1Opw=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -65,6 +66,7 @@ buildPythonPackage rec {
+     GitPython
+     itanium_demangler
+     mulpyplexer
++    nampa
+     networkx
+     progressbar2
+     protobuf
+@@ -83,7 +85,13 @@ buildPythonPackage rec {
+   doCheck = false;
+ 
+   # See http://angr.io/api-doc/
+-  pythonImportsCheck = [ "angr" "claripy" "cle" "pyvex" "archinfo" ];
++  pythonImportsCheck = [
++    "angr"
++    "claripy"
++    "cle"
++    "pyvex"
++    "archinfo"
 +  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    # https://github.com/thebabush/nampa/pull/13
-+    substituteInPlace setup.py \
-+      --replace "0.1.1" "${version}"
-+  '';
-+
-+  pythonImportsCheck = [ "nampa" ];
-+
-+  meta = with lib; {
-+    description = "Python implementation of the FLIRT technology";
-+    homepage = "https://github.com/thebabush/nampa";
-+    license = licenses.lgpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78db6b3db5c9..eec04d0e32b2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4674,6 +4674,8 @@ in {
  
-   names = callPackage ../development/python-modules/names { };
- 
-+  nampa = callPackage ../development/python-modules/nampa { };
-+
-   nanoleaf = callPackage ../development/python-modules/nanoleaf { };
- 
-   nanomsg-python = callPackage ../development/python-modules/nanomsg-python {
+   meta = with lib; {
+     description = "Powerful and user-friendly binary analysis platform";
