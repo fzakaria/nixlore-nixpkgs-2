@@ -1,20 +1,35 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang: darwin: apple silicon: linker fails with 'mktemp: illegal option -- p'
-Date: Wed, 14 Jul 2021 13:00:13 +0000
-Message-ID: <130132.c879870170@nixpkgs.nixlore.dev>
-In-Reply-To: <130132@nixpkgs.nixlore.dev>
-References: <130132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svtplay-dl: 4.0 -> 4.1
+Date: Wed, 14 Jul 2021 13:01:59 +0000
+Message-ID: <130174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130132#issuecomment-879870170
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130174
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this is the issue.  It appears as though the error is with `-p` being passed to `mktemp`.  I can pass `-d` to `mktemp` fine:
+###### Motivation for this change
 
-```
-matthew@matthews-air ~> mktemp -d
-/var/folders/np/hdxg_hbs4xq3spsvdl1mx5m80000gn/T/tmp.2sER3xf3
-```
+Bump.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130174
+base-commit: 2bd1e823a96d1f21afae8b352ba70b655f2b8b4a
