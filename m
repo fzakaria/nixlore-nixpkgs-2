@@ -1,22 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert google-fonts update to unstable, fixing Inconsolata
-Date: Wed, 14 Jul 2021 20:20:32 +0000
-Message-ID: <130209.r706684484@nixpkgs.nixlore.dev>
-In-Reply-To: <130209@nixpkgs.nixlore.dev>
-References: <130209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-07-10 -> 2021-07-14
+Date: Wed, 14 Jul 2021 20:23:23 +0000
+Message-ID: <130221.c880183783@nixpkgs.nixlore.dev>
+In-Reply-To: <130221@nixpkgs.nixlore.dev>
+References: <130221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130209#pullrequestreview-706684484
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130221#issuecomment-880183783
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 130221` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm against this for 2 reasons
+  1 package built:
 
-1. It's not just reverting the `src` but also reverting improvements like setting it to `stdenvNoCC` (which `inconsolata/default.nix` should use too)
-2. The `inconsolata/default.nix` can just change it's own `src` to refer to an older working commit of `google/fonts` rather than reverting every other font in the google-fonts repo to **2019**
-
-Edit: also calling the previous dated version stable is not true, `google/fonts` doesn't have any stable releases, every dated release of `google/fonts` is unstable. It's just someone changed the version text to make that clear
+- exploitdb
