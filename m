@@ -1,74 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.charset-normalizer: init at 2.0.1
-Date: Wed, 14 Jul 2021 20:34:42 +0000
-Message-ID: <130224.patch.fe0bbb012720@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.fpyutils: 2.0.0 -> 2.0.1
+Date: Wed, 14 Jul 2021 20:34:43 +0000
+Message-ID: <130224.patch.9c5577eae40d@nixpkgs.nixlore.dev>
 In-Reply-To: <130224@nixpkgs.nixlore.dev>
 References: <130224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130224/commits/fe0bbb012720352e8ca68ceb2d893b7876deb70d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130224/commits/9c5577eae40d54839083c4b4c8be7e758d28fc71
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../charset-normalizer/default.nix            | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/charset-normalizer/default.nix
+ pkgs/development/python-modules/fpyutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
-new file mode 100644
-index 000000000000..dc0f5e1b296a
---- /dev/null
-+++ b/pkgs/development/python-modules/charset-normalizer/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "charset-normalizer";
+diff --git a/pkgs/development/python-modules/fpyutils/default.nix b/pkgs/development/python-modules/fpyutils/default.nix
+index 0120391aee1b..493304428524 100644
+--- a/pkgs/development/python-modules/fpyutils/default.nix
++++ b/pkgs/development/python-modules/fpyutils/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "fpyutils";
+-  version = "2.0.0";
 +  version = "2.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Ousret";
-+    repo = "charset_normalizer";
-+    rev = version;
-+    sha256 = "04rnyrqay11kma9pzagi1mzhc0sq37ggpv39kad2d4ynm35v2hfq";
-+  };
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace " --cov=charset_normalizer --cov-report=term-missing" ""
-+  '';
-+
-+  pythonImportsCheck = [ "charset_normalizer" ];
-+
-+  meta = with lib; {
-+    description = "Python module for encoding and language detection";
-+    homepage = "https://charset-normalizer.readthedocs.io/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index abd21cf5c92d..2bdd1d8f0974 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1417,6 +1417,8 @@ in {
+   disabled = pythonOlder "3.5";
  
-   chardet = callPackage ../development/python-modules/chardet { };
+   src = fetchFromGitHub {
+     owner = "frnmst";
+     repo = pname;
+     rev = version;
+-    sha256 = "1n15fvd6191ixxsza49fdd8j43hs0agagg8k9v6rc7by1ffqnl2b";
++    sha256 = "1dksx5ykm7f1bi16wg8kqqqlnc874k3vg9kfjbbbalv8w0g2g2am";
+   };
  
-+  charset-normalizer = callPackage ../development/python-modules/charset-normalizer { };
-+
-   chart-studio = callPackage ../development/python-modules/chart-studio { };
- 
-   check-manifest = callPackage ../development/python-modules/check-manifest { };
+   propagatedBuildInputs = [
