@@ -1,55 +1,62 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] angelfish: Break build on partial updates
-Date: Wed, 14 Jul 2021 05:29:05 +0000
-Message-ID: <130151.patch.88fe1fe9ec34@nixpkgs.nixlore.dev>
-In-Reply-To: <130151@nixpkgs.nixlore.dev>
-References: <130151@nixpkgs.nixlore.dev>
+Subject: Neovim missing libstdc++.so.6
+Date: Wed, 14 Jul 2021 05:40:25 +0000
+Message-ID: <130152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130151/commits/88fe1fe9ec34a05bc262fb5b30dd1b77dd88ac0b
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130152
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hardcoded cargo hash could have been left unchanged on package
-updates. By breaking the build explicitly we ensure partial updates
-won't accidentally slip past us.
----
- pkgs/applications/plasma-mobile/angelfish.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+**Describe the bug**
+I'm on nixos unstable and I installed neovim 0.5 from the repository
 
-diff --git a/pkgs/applications/plasma-mobile/angelfish.nix b/pkgs/applications/plasma-mobile/angelfish.nix
-index 29d511d85f8b..99df3f55c1d5 100644
---- a/pkgs/applications/plasma-mobile/angelfish.nix
-+++ b/pkgs/applications/plasma-mobile/angelfish.nix
-@@ -17,15 +17,28 @@
- , qtwebengine
- , rustPlatform
- , srcs
-+
-+# These must be updated in tandem with package updates.
-+, cargoShaForVersion ? "21.08"
-+, cargoSha256 ? "1pbvw9hdzn3i97mahdy9y6jnjsmwmjs3lxfz7q6r9r10i8swbkak"
- }:
- 
-+# Guard against incomplete updates.
-+# Values are provided as callPackage inputs to enable easier overrides through overlays.
-+if cargoShaForVersion != srcs.angelfish.version
-+then builtins.throw ''
-+  angelfish package update is incomplete.
-+         Hash for cargo dependencies is declared for version ${cargoShaForVersion}, but we're building ${srcs.angelfish.version}.
-+         Update the cargoSha256 and cargoShaForVersion for angelfish.
-+'' else
-+
- mkDerivation rec {
-   pname = "angelfish";
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     src = srcs.angelfish.src;
-     name = "${pname}-${srcs.angelfish.version}";
--    sha256 = "1pbvw9hdzn3i97mahdy9y6jnjsmwmjs3lxfz7q6r9r10i8swbkak";
-+    sha256 = cargoSha256;
-   };
- 
-   nativeBuildInputs = [
+**To Reproduce**
+1. install neovim 0.5
+2. create a profile with telescope in it
+3. start a telescope function
+
+**Expected behavior**
+No error message
+
+**Additional context**
+```
+Error executing vim.schedule lua callback: Failed to load parser: uv_dlopen: libstdc++.so.6: cannot open shared object f
+ile: No such file or directory
+```
+
+Something similar happens when I edit a file:
+
+```
+Error detected while processing FileType Autocommands for "*":
+E5108: Error executing lua Failed to load parser: uv_dlopen: libstdc++.so.6: cannot open shared object file: No such fil
+e or directory
+```
+
+**Notify maintainers**
+@Ma27 @rvolosatovs @manveru  
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.47, NixOS, 21.11pre301044.87807e64a5e (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(root): `"nixos-21.11pre301044.87807e64a5e, home-manager"`
+ - channels(asdf): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: neovim
+# a list of nixos modules affected by the problem
+module: 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/130152
