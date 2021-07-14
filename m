@@ -1,42 +1,224 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [21.05] firefox: 89.0.2 -> 90.0
-Date: Wed, 14 Jul 2021 14:32:54 +0000
-Message-ID: <130186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nss_latest: init at 3.67
+Date: Wed, 14 Jul 2021 14:32:55 +0000
+Message-ID: <130186.patch.282afa02453a@nixpkgs.nixlore.dev>
+In-Reply-To: <130186@nixpkgs.nixlore.dev>
+References: <130186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130186/commits/282afa02453ad818225d741a61be4790142521d5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-make gtk3Support non-optional, because it hasn't been for a long time
-also make gtk2 conditional on firefox older than 90, because we can get
-rid of it with firefox 90, but it's still needed by the current ESR
-release
-
-###### Motivation for this change
-
-Partial backport of #130019
-
-Introduces nss_latest with version 3.67, a copy/paste from master.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Required for the latest and greatest firefox release
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130186
-base-commit: 1672da0dfdb2e3146f36ffa923aa05d8a5606134
+ pkgs/development/libraries/nss/latest.nix | 183 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |   3 +
+ 2 files changed, 186 insertions(+)
+ create mode 100644 pkgs/development/libraries/nss/latest.nix
+
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+new file mode 100644
+index 000000000000..ced72d33e17d
+--- /dev/null
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -0,0 +1,183 @@
++{ lib, stdenv, fetchurl, nspr, perl, zlib
++, sqlite, ninja
++, darwin, fixDarwinDylibNames, buildPackages
++, useP11kit ? true, p11-kit
++, # allow FIPS mode. Note that this makes the output non-reproducible.
++  # https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Tech_Notes/nss_tech_note6
++  enableFIPS ? false
++}:
++
++let
++  nssPEM = fetchurl {
++    url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
++    sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
++  };
++
++  # NOTE: Whenever you updated this version check if the `cacert` package also
++  #       needs an update. You can run the regular updater script for cacerts.
++  #       It will rebuild itself using the version of this package (NSS) and if
++  #       an update is required do the required changes to the expression.
++  #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
++  version = "3.67";
++  underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
++
++in stdenv.mkDerivation rec {
++  pname = "nss";
++  inherit version;
++
++  src = fetchurl {
++    url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
++    sha256 = "0zyfi27lbdz1bmk9dmsivcya4phx25rzlxqcnjab69yd928rlm7n";
++  };
++
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++
++  nativeBuildInputs = [ perl ninja (buildPackages.python3.withPackages (ps: with ps; [ gyp ])) ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.cctools fixDarwinDylibNames ];
++
++  buildInputs = [ zlib sqlite ];
++
++  propagatedBuildInputs = [ nspr ];
++
++  prePatch = ''
++    # strip the trailing whitespace from the patch line and the renamed CKO_NETSCAPE_ enum to CKO_NSS_
++    xz -d < ${nssPEM} | sed \
++       -e 's/-DIRS = builtins $/-DIRS = . builtins/g' \
++       -e 's/CKO_NETSCAPE_/CKO_NSS_/g' \
++       -e 's/CKT_NETSCAPE_/CKT_NSS_/g' \
++       | patch -p1
++
++    patchShebangs nss
++
++    for f in nss/coreconf/config.gypi nss/build.sh nss/coreconf/config.gypi; do
++      substituteInPlace "$f" --replace "/usr/bin/env" "${buildPackages.coreutils}/bin/env"
++    done
++
++    substituteInPlace nss/coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
++  '';
++
++  patches =
++    [
++      # Based on http://patch-tracker.debian.org/patch/series/dl/nss/2:3.15.4-1/85_security_load.patch
++      ./85_security_load.patch
++      ./ckpem.patch
++      ./fix-cross-compilation.patch
++    ];
++
++  patchFlags = [ "-p0" ];
++
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++     substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
++     substituteInPlace nss/coreconf/config.gypi --replace "'DYLIB_INSTALL_NAME_BASE': '@executable_path'" "'DYLIB_INSTALL_NAME_BASE': '$out/lib'"
++   '';
++
++  outputs = [ "out" "dev" "tools" ];
++
++  preConfigure = "cd nss";
++
++  buildPhase = let
++    getArch = platform: if platform.isx86_64 then "x64"
++          else if platform.isx86_32 then "ia32"
++          else if platform.isAarch32 then "arm"
++          else if platform.isAarch64 then "arm64"
++          else if platform.isPower && platform.is64bit then (
++            if platform.isLittleEndian then "ppc64le" else "ppc64"
++          )
++          else platform.parsed.cpu.name;
++    # yes, this is correct. nixpkgs uses "host" for the platform the binary will run on whereas nss uses "host" for the platform that the build is running on
++    target = getArch stdenv.hostPlatform;
++    host = getArch stdenv.buildPlatform;
++  in ''
++    runHook preBuild
++
++    sed -i 's|nss_dist_dir="$dist_dir"|nss_dist_dir="'$out'"|;s|nss_dist_obj_dir="$obj_dir"|nss_dist_obj_dir="'$out'"|' build.sh
++    ./build.sh -v --opt \
++      --with-nspr=${nspr.dev}/include:${nspr.out}/lib \
++      --system-sqlite \
++      --enable-legacy-db \
++      --target ${target} \
++      -Dhost_arch=${host} \
++      -Duse_system_zlib=1 \
++      --enable-libpkix \
++      ${lib.optionalString enableFIPS "--enable-fips"} \
++      ${lib.optionalString stdenv.isDarwin "--clang"} \
++      ${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "--disable-tests"}
++
++    runHook postBuild
++  '';
++
++  NIX_CFLAGS_COMPILE = "-Wno-error -DNIX_NSS_LIBDIR=\"${placeholder "out"}/lib/\" " + lib.optionalString stdenv.hostPlatform.is64bit "-DNSS_USE_64=1";
++
++  installPhase = ''
++    runHook preInstall
++
++    rm -rf $out/private
++    find $out -name "*.TOC" -delete
++    mv $out/public $out/include
++
++    ln -s lib $out/lib64
++
++    # Upstream issue: https://bugzilla.mozilla.org/show_bug.cgi?id=530672
++    # https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-libs/nss/files/nss-3.32-gentoo-fixups.patch?id=af1acce6c6d2c3adb17689261dfe2c2b6771ab8a
++    NSS_MAJOR_VERSION=`grep "NSS_VMAJOR" lib/nss/nss.h | awk '{print $3}'`
++    NSS_MINOR_VERSION=`grep "NSS_VMINOR" lib/nss/nss.h | awk '{print $3}'`
++    NSS_PATCH_VERSION=`grep "NSS_VPATCH" lib/nss/nss.h | awk '{print $3}'`
++    PREFIX="$out"
++
++    mkdir -p $out/lib/pkgconfig
++    sed -e "s,%prefix%,$PREFIX," \
++        -e "s,%exec_prefix%,$PREFIX," \
++        -e "s,%libdir%,$PREFIX/lib64," \
++        -e "s,%includedir%,$dev/include/nss," \
++        -e "s,%NSS_VERSION%,$NSS_MAJOR_VERSION.$NSS_MINOR_VERSION.$NSS_PATCH_VERSION,g" \
++        -e "s,%NSPR_VERSION%,4.16,g" \
++        pkg/pkg-config/nss.pc.in > $out/lib/pkgconfig/nss.pc
++    chmod 0644 $out/lib/pkgconfig/nss.pc
++
++    sed -e "s,@prefix@,$PREFIX," \
++        -e "s,@MOD_MAJOR_VERSION@,$NSS_MAJOR_VERSION," \
++        -e "s,@MOD_MINOR_VERSION@,$NSS_MINOR_VERSION," \
++        -e "s,@MOD_PATCH_VERSION@,$NSS_PATCH_VERSION," \
++        pkg/pkg-config/nss-config.in > $out/bin/nss-config
++    chmod 0755 $out/bin/nss-config
++  '';
++
++  postInstall = lib.optionalString useP11kit ''
++    # Replace built-in trust with p11-kit connection
++    ln -sf ${p11-kit}/lib/pkcs11/p11-kit-trust.so $out/lib/libnssckbi.so
++  '';
++
++  postFixup = let
++    isCross = stdenv.hostPlatform != stdenv.buildPlatform;
++    nss = if isCross then buildPackages.nss.tools else "$out";
++  in
++  (lib.optionalString enableFIPS (''
++    for libname in freebl3 nssdbm3 softokn3
++    do '' +
++    (if stdenv.isDarwin
++     then ''
++       libfile="$out/lib/lib$libname.dylib"
++       DYLD_LIBRARY_PATH=$out/lib:${nspr.out}/lib \
++     '' else ''
++       libfile="$out/lib/lib$libname.so"
++       LD_LIBRARY_PATH=$out/lib:${nspr.out}/lib \
++     '') + ''
++        ${nss}/bin/shlibsign -v -i "$libfile"
++    done
++  '')) +
++  ''
++    moveToOutput bin "$tools"
++    moveToOutput bin/nss-config "$dev"
++    moveToOutput lib/libcrmf.a "$dev" # needed by firefox, for example
++    rm -f "$out"/lib/*.a
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://developer.mozilla.org/en-US/docs/NSS";
++    description = "A set of libraries for development of security-enabled client and server applications";
++    license = licenses.mpl20;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0cfaca0572a5..4fc77aaba316 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17157,6 +17157,9 @@ in
+   # required for stable thunderbird and firefox-esr-78
+   nss_3_53 = lowPrio (callPackage ../development/libraries/nss/3.53.nix { });
+ 
++  # required for the latest firefox version
++  nss_latest = lowPrio (callPackage ../development/libraries/nss/latest.nix { });
++
+   nss_wrapper = callPackage ../development/libraries/nss_wrapper { };
+ 
+   nsss = skawarePackages.nsss;
