@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: add uutils-coreutils stdenv
-Date: Wed, 14 Jul 2021 01:30:54 +0000
-Message-ID: <116274.c879512254@nixpkgs.nixlore.dev>
-In-Reply-To: <116274@nixpkgs.nixlore.dev>
-References: <116274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dconf: 0.38.0 -> 0.40.0
+Date: Wed, 14 Jul 2021 18:24:29 +0000
+Message-ID: <116249.closed.1626287069@nixpkgs.nixlore.dev>
+In-Reply-To: <116249@nixpkgs.nixlore.dev>
+References: <116249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116274#issuecomment-879512254
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116249
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should add a `runtimeShell` for `pkgsUutils`.
-
-No idea why this fails.
+Closed without merging.
