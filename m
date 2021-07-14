@@ -1,36 +1,38 @@
-From: "Yannick Markus" <ym@ymarkus.dev>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] mullvad-vpn: 2021.3 -> 2021.4
-Date: Wed, 14 Jul 2021 13:49:28 +0000
-Message-ID: <130181.patch.9e7c177aa871@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] chia: 1.2.0 -> 1.2.1
+Date: Wed, 14 Jul 2021 13:49:29 +0000
+Message-ID: <130181.patch.2151e87d56c5@nixpkgs.nixlore.dev>
 In-Reply-To: <130181@nixpkgs.nixlore.dev>
 References: <130181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/9e7c177aa8710db885878bd6cfe68584263d4f98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/2151e87d56c577470817d0b9a2ac1c6648b95344
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mullvad-vpn/default.nix | 4 ++--
+ pkgs/applications/blockchains/chia/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-index 33030e0c7eec..2fa486b83a91 100644
---- a/pkgs/applications/networking/mullvad-vpn/default.nix
-+++ b/pkgs/applications/networking/mullvad-vpn/default.nix
-@@ -42,11 +42,11 @@ in
+diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+index 4b0b8e75748d..2ff82804318f 100644
+--- a/pkgs/applications/blockchains/chia/default.nix
++++ b/pkgs/applications/blockchains/chia/default.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "mullvad-vpn";
--  version = "2021.3";
-+  version = "2021.4";
+ python3Packages.buildPythonApplication rec {
+   pname = "chia";
+-  version = "1.2.0";
++  version = "1.2.1";
  
-   src = fetchurl {
-     url = "https://github.com/mullvad/mullvadvpn-app/releases/download/${version}/MullvadVPN-${version}_amd64.deb";
--    sha256 = "sha256-f7ZCDZ/RN+Z0Szmnx8mbzhKZiRPjqXTsgClfWViFYzo=";
-+    sha256 = "sha256-JnHG4qD6nH2l7RCYHmb7Uszn0mrMsFtMHQ3cKpXcq00=";
+   src = fetchFromGitHub {
+     owner = "Chia-Network";
+     repo = "chia-blockchain";
+     rev = version;
+-    sha256 = "sha256-P5oWOQgyj+/Ia21R4PB6ID/iUPKBnW9/X5EF6RZjzS8=";
++    sha256 = "sha256-ZNSNROWl6RR4GZnoRGAXrdw48wH9OOgrsoKz0RNIIcs=";
    };
  
-   nativeBuildInputs = [
+   patches = [
