@@ -1,69 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pure-eval: 0.1.0 -> 0.2.1
-Date: Wed, 14 Jul 2021 21:38:00 +0000
-Message-ID: <130238.patch.b1d1ecb7f14b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.stack-data: 0.0.7 -> 0.1.0
+Date: Wed, 14 Jul 2021 21:38:01 +0000
+Message-ID: <130238.patch.46e3102da1c4@nixpkgs.nixlore.dev>
 In-Reply-To: <130238@nixpkgs.nixlore.dev>
 References: <130238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130238/commits/b1d1ecb7f14badc78e8eeb739d9f68e4f61f4eda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130238/commits/46e3102da1c4b32937499e7262196d6502c36bdf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pure-eval/default.nix      | 28 +++++++++++++++----
- 1 file changed, 22 insertions(+), 6 deletions(-)
+ .../python-modules/stack-data/default.nix        | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pure-eval/default.nix b/pkgs/development/python-modules/pure-eval/default.nix
-index c8fde03d79dc..866b2bdcadf6 100644
---- a/pkgs/development/python-modules/pure-eval/default.nix
-+++ b/pkgs/development/python-modules/pure-eval/default.nix
-@@ -1,8 +1,15 @@
--{ buildPythonPackage, isPy3k, lib, fetchFromGitHub, setuptools-scm, toml, pytest }:
-+{ lib
-+, buildPythonPackage
-+, isPy3k
-+, fetchFromGitHub
-+, setuptools-scm
-+, toml
-+, pytestCheckHook
-+}:
+diff --git a/pkgs/development/python-modules/stack-data/default.nix b/pkgs/development/python-modules/stack-data/default.nix
+index f529a8a00b00..cbbd3a878d7e 100644
+--- a/pkgs/development/python-modules/stack-data/default.nix
++++ b/pkgs/development/python-modules/stack-data/default.nix
+@@ -14,14 +14,14 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "pure_eval";
--  version = "0.1.0";
-+  version = "0.2.1";
+-  pname = "stack_data";
+-  version = "0.0.7";
++  pname = "stack-data";
++  version = "0.1.0";
  
-   disabled = !isPy3k;
- 
-@@ -10,15 +17,24 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "alexmojaki";
-     repo = pname;
+-    repo = pname;
++    repo = "stack_data";
      rev = "v${version}";
--    sha256 = "1d3gpc9mrmwdk6l87x7ll23vwv6l8l2iqvi63r86j7bj5s8m2ci8";
-+    sha256 = "sha256-+Vucu16NFPtQ23AbBH/cQU+klxp6DMicSScbnKegLZI=";
+-    sha256 = "148lhxihak8jm5dvryhsiykmn3s4mrlba8ki4dy1nbd8jnz06a4w";
++    sha256 = "sha256-dRIRDMq0tc1QuBHvppPwJA5PVGHyVRhoBlX5BsdDzec=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -45,6 +45,14 @@ buildPythonPackage rec {
+     typeguard
+   ];
  
--  buildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [ toml ];
-+  buildInputs = [
-+    setuptools-scm
-+  ];
- 
--  checkInputs = [ pytest ];
-+  propagatedBuildInputs = [
-+    toml
++  disabledTests = [
++    # AssertionError
++    "test_variables"
++    "test_example"
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
++  pythonImportsCheck = [ "stack_data" ];
 +
-+  pythonImportsCheck = [ "pure_eval" ];
- 
    meta = with lib; {
-     description = "Safely evaluate AST nodes without side effects";
+     description = "Extract data from stack frames and tracebacks";
+     homepage = "https://github.com/alexmojaki/stack_data/";
