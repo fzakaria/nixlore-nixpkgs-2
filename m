@@ -1,34 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.angr: 9.0.8761 -> 9.0.9031
-Date: Wed, 14 Jul 2021 21:01:13 +0000
-Message-ID: <130228.c880206672@nixpkgs.nixlore.dev>
-In-Reply-To: <130228@nixpkgs.nixlore.dev>
-References: <130228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] libgcrypt: 1.9.2 -> 1.9.3
+Date: Wed, 14 Jul 2021 21:04:16 +0000
+Message-ID: <130229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130228#issuecomment-880206672
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130229
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130228` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.05`, triggered by a label in #121301.
 
-  16 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python38Packages.ailment
-- python38Packages.angr
-- python38Packages.angrop
-- python38Packages.archinfo
-- python38Packages.claripy
-- python38Packages.cle
-- python38Packages.nampa
-- python38Packages.pyvex
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.angrop
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.nampa
-- python39Packages.pyvex
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130229
+base-commit: 1672da0dfdb2e3146f36ffa923aa05d8a5606134
