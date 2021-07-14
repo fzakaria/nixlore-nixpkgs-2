@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] vscodium: 1.58.0 -> 1.58.1
-Date: Wed, 14 Jul 2021 11:47:57 +0000
-Message-ID: <130148.merged.1626263277@nixpkgs.nixlore.dev>
-In-Reply-To: <130148@nixpkgs.nixlore.dev>
-References: <130148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyhocon: 0.3.53 -> 0.3.58
+Date: Wed, 14 Jul 2021 11:52:16 +0000
+Message-ID: <130158.rc669540814@nixpkgs.nixlore.dev>
+In-Reply-To: <130158.patch.2b99272024a2@nixpkgs.nixlore.dev>
+References: <130158@nixpkgs.nixlore.dev> <130158.patch.2b99272024a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130148
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130158#discussion_r669540814
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 1672da0dfdb2e3146f36ffa923aa05d8a5606134.
+> diff --git a/pkgs/development/python-modules/pyhocon/default.nix b/pkgs/development/python-modules/pyhocon/default.nix
+> @@ -1,38 +1,38 @@
+> [...]
+> +  pythonImportsCheck = [ "pyhocon" ];
+>  
+>    meta = with lib; {
+>      homepage = "https://github.com/chimpler/pyhocon/";
+>      description = "HOCON parser for Python";
+> -    # Long description copied from
+> -    # https://github.com/chimpler/pyhocon/blob/55a9ea3ebeeac5764bdebebfbeacbf099f64db26/setup.py
+> -    # (the tip of master as of 2019-03-24).
+
+Please keep this attribution - it's the least we can do. :)
