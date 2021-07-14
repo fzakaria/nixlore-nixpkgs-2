@@ -1,55 +1,35 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "jasonrm" <jasonrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify-unwrapped: add wrapGAppsHook to fix https://github.com/NixOS/nixpkgs/issues/120070
-Date: Wed, 14 Jul 2021 20:54:07 +0000
-Message-ID: <130226.patch.74af8f2d6b62@nixpkgs.nixlore.dev>
-In-Reply-To: <130226@nixpkgs.nixlore.dev>
-References: <130226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ngrok: fix build on aarch64-darwin
+Date: Wed, 14 Jul 2021 20:56:46 +0000
+Message-ID: <130227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130226/commits/74af8f2d6b62bf4fa504189f68a24b3cb4a361a3
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130227
+X-GitHub-Login: jasonrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/spotify/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index db0f69c80abe..d81ab4b3ac72 100644
---- a/pkgs/applications/audio/spotify/default.nix
-+++ b/pkgs/applications/audio/spotify/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, lib, stdenv, squashfsTools, xorg, alsa-lib, makeWrapper, openssl, freetype
-+{ fetchurl, lib, stdenv, squashfsTools, xorg, alsa-lib, makeWrapper, wrapGAppsHook, openssl, freetype
- , glib, pango, cairo, atk, gdk-pixbuf, gtk3, cups, nspr, nss, libpng, libnotify
- , libgcrypt, systemd, fontconfig, dbus, expat, ffmpeg, curl, zlib, gnome
- , at-spi2-atk, at-spi2-core, libpulseaudio, libdrm, mesa, libxkbcommon
-@@ -82,7 +82,7 @@ stdenv.mkDerivation {
-     sha512 = "dabb55d2ba41f977b6d3f03bfcf147d11785136dd1277efc62011c8371ef25cc04531266bd16608639b9b6a500c1a18a45f44ba7a43e17ab5ac139e36eff7149";
-   };
- 
--  nativeBuildInputs = [ makeWrapper squashfsTools ];
-+  nativeBuildInputs = [ makeWrapper wrapGAppsHook squashfsTools ];
- 
-   dontStrip = true;
-   dontPatchELF = true;
-@@ -109,6 +109,9 @@ stdenv.mkDerivation {
-     runHook postUnpack
-   '';
- 
-+  # Prevent double wrapping
-+  dontWrapGApps = true;
-+
-   installPhase =
-     ''
-       runHook preInstall
-@@ -138,6 +141,7 @@ stdenv.mkDerivation {
- 
-       librarypath="${lib.makeLibraryPath deps}:$libdir"
-       wrapProgram $out/share/spotify/spotify \
-+        ''${gappsWrapperArgs[@]} \
-         --prefix LD_LIBRARY_PATH : "$librarypath" \
-         --prefix PATH : "${gnome.zenity}/bin"
- 
+The aarch64-darwin version was added in a previous commit, but a check prevented it from being used.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130227
+base-commit: b466d6c702867f6a3844db58dd4da6298a1df25c
