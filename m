@@ -1,51 +1,37 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 8.0.5 -> 8.0.6
-Date: Wed, 14 Jul 2021 15:54:20 +0000
-Message-ID: <130201.patch.f0d8e047ddee@nixpkgs.nixlore.dev>
-In-Reply-To: <130201@nixpkgs.nixlore.dev>
-References: <130201@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.ocaml=5Fpcre:_7.2.3_=E2=86=92_7.4.6?=
+Date: Wed, 14 Jul 2021 15:59:24 +0000
+Message-ID: <130202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130201/commits/f0d8e047ddeebd506792e3aa9247c1270a7545d1
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130202
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 4fa003250096..2c8ba20f6d41 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,23 +2,23 @@
- 
- buildGoModule rec {
-   pname = "grafana";
--  version = "8.0.5";
-+  version = "8.0.6";
- 
--  excludedPackages = [ "release_publisher" ];
-+  excludedPackages = "\\(alert_webhook_listener\\|clean-swagger\\|release_publisher\\|slow_proxy\\|slow_proxy_mac\\)";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "sha256-tehqb86Mkg1dD4x34zHwLD9uV/PssslLDIs9bl28ap0=";
-+    sha256 = "sha256-incw/Uv1Jeg/WAkWUgJGvdJ2OpZYfkCAvgLW/qXWXEo=";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "sha256-aVZpTQ4ERrJV3YN4U0v/tJoYkTg7vlQVe6sIIK2NE0k=";
-+    sha256 = "sha256-JSpNAi9NvZpo0HzdDmdi1i+lNGLylHgctT6PPWHNhkk=";
-   };
- 
--  vendorSha256 = "sha256-INvFZ9hNbtpaDXuhBPaSaqBZyi7QJ18tMk+AZjJtYjg=";
-+  vendorSha256 = "sha256-72i2NgulRpdBZ9dwx+0VlKDzzNnBJgEKKizrLPwzUY4=";
- 
-   preBuild = ''
-     # The testcase makes an API call against grafana.com:
+Fix the installation of pcre stublib.
+
+cc maintainers @maggesi @vbmithr 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130202
+base-commit: 0b9a7ed217486cde4d66f147c8e8c7a6db1784a7
