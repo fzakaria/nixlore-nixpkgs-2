@@ -1,27 +1,15 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] psi-plus: add more build options
-Date: Wed, 14 Jul 2021 12:34:30 +0000
-Message-ID: <129710.rc669573030@nixpkgs.nixlore.dev>
-In-Reply-To: <129710.rc669205544@nixpkgs.nixlore.dev>
-References: <129710@nixpkgs.nixlore.dev> <129710.rc669205544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgbackup: 1.1.16 -> 1.1.17
+Date: Wed, 14 Jul 2021 12:35:51 +0000
+Message-ID: <130051.c879853813@nixpkgs.nixlore.dev>
+In-Reply-To: <130051@nixpkgs.nixlore.dev>
+References: <130051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129710#discussion_r669573030
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130051#issuecomment-879853813
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-> @@ -1,14 +1,50 @@
-> [...]
-> +  "webkit" # Legacy one, based on WebKit (see https://wiki.qt.io/Qt_WebKit)
-> +  "webengine" # QtWebEngine (see https://wiki.qt.io/QtWebEngine)
-> +];
-> +
-> +assert builtins.isBool voiceMessagesSupport;
-> +assert builtins.isBool enablePlugins;
-> +assert builtins.isBool enablePsiMedia;
-> +assert enablePsiMedia -> enablePlugins;
-
-@SuperSandro2000 sorry, don’t do what? Validate input arguments types?
+Actually `pyfuse3` is introduced in this pr. We can make it conditional I guess. Can you confirm removing it fixes the eval error?
