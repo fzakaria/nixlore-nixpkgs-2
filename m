@@ -1,31 +1,22 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "jaen" <jaen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fdr: deprecate phases
-Date: Wed, 14 Jul 2021 14:42:45 +0000
-Message-ID: <130194.patch.7ab67cfa4cb8@nixpkgs.nixlore.dev>
-In-Reply-To: <130194@nixpkgs.nixlore.dev>
-References: <130194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebar3: skip failing tests on M1 chip
+Date: Wed, 14 Jul 2021 14:48:40 +0000
+Message-ID: <130074.rc669687287@nixpkgs.nixlore.dev>
+In-Reply-To: <130074.rc669131810@nixpkgs.nixlore.dev>
+References: <130074@nixpkgs.nixlore.dev> <130074.rc669131810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130194/commits/7ab67cfa4cb896761056a6673380fb0c391a79be
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130074#discussion_r669687287
+X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/programming/fdr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
+> @@ -39,6 +39,8 @@ let
+>        HOME=. escript bootstrap
+>      '';
+>  
+> +    patches = if (stdenv.isDarwin && stdenv.isAarch64) then [ ./m1-tests-skip.patch ] else [];
 
-diff --git a/pkgs/applications/science/programming/fdr/default.nix b/pkgs/applications/science/programming/fdr/default.nix
-index 62e4c6876fd7..bc67c30aa61c 100644
---- a/pkgs/applications/science/programming/fdr/default.nix
-+++ b/pkgs/applications/science/programming/fdr/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
-     zlib
-   ];
- 
--  phases = [ "unpackPhase" "installPhase" ];
-+  dontConfigure = true;
-   installPhase = ''
-     mkdir -p "$out"
- 
+Used optionals and added a comment about removing them on next release
