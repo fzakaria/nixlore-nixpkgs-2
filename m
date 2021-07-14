@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poppler: 21.05.0 -> 21.06.01
-Date: Tue, 13 Jul 2021 12:31:42 +0000
-Message-ID: <127832.c879046833@nixpkgs.nixlore.dev>
-In-Reply-To: <127832@nixpkgs.nixlore.dev>
-References: <127832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable LIRC
+Date: Wed, 14 Jul 2021 12:10:30 +0000
+Message-ID: <127918.c879837570@nixpkgs.nixlore.dev>
+In-Reply-To: <127918@nixpkgs.nixlore.dev>
+References: <127918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127832#issuecomment-879046833
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127918#issuecomment-879837570
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance this could be backported? Evince on NixOS 21.05 still regularly crashes.
+@GrahamcOfBorg build linux
