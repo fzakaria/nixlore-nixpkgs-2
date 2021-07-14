@@ -1,297 +1,366 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] go: format with nixpkgs-fmt
-Date: Wed, 14 Jul 2021 15:48:56 +0000
-Message-ID: <130200.patch.46fc5b82ea36@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] go: cleanup
+Date: Wed, 14 Jul 2021 15:48:57 +0000
+Message-ID: <130200.patch.8f3ec9ee43e8@nixpkgs.nixlore.dev>
 In-Reply-To: <130200@nixpkgs.nixlore.dev>
 References: <130200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130200/commits/46fc5b82ea36b8560b2cf8b7992fa28e50d0d1b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130200/commits/8f3ec9ee43e8b53c314a27f70f766bd29fddd211
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a365e0e506068ff30a261b486942a199312dc76)
+(cherry picked from commit 88f1ca731cd772843c05a3395ae4eb283b1ef98d)
 ---
- pkgs/development/compilers/go/1.14.nix  | 32 +++++++++++++++++------
- pkgs/development/compilers/go/1.15.nix  | 32 +++++++++++++++++------
- pkgs/development/compilers/go/1.16.nix  | 33 ++++++++++++++++++------
- pkgs/development/compilers/go/2-dev.nix | 34 +++++++++++++++++++------
- 4 files changed, 99 insertions(+), 32 deletions(-)
+ pkgs/development/compilers/go/1.14.nix  | 25 +++++++++-------------
+ pkgs/development/compilers/go/1.15.nix  | 25 +++++++++-------------
+ pkgs/development/compilers/go/1.16.nix  | 28 ++++++++++---------------
+ pkgs/development/compilers/go/2-dev.nix | 28 ++++++++++---------------
+ 4 files changed, 42 insertions(+), 64 deletions(-)
 
 diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
-index 92c1cbdfc18b..f1b52ff1e596 100644
+index f1b52ff1e596..e8a90ac0b8df 100644
 --- a/pkgs/development/compilers/go/1.14.nix
 +++ b/pkgs/development/compilers/go/1.14.nix
-@@ -1,6 +1,20 @@
--{ lib, stdenv, fetchurl, tzdata, iana-etc, runCommand
--, perl, which, pkg-config, patch, procps, pcre, cacert, Security, Foundation
--, mailcap, runtimeShell
-+{ lib
-+, stdenv
-+, fetchurl
-+, tzdata
-+, iana-etc
-+, runCommand
-+, perl
-+, which
-+, pkg-config
-+, patch
-+, procps
-+, pcre
-+, cacert
-+, Security
-+, Foundation
-+, mailcap
-+, runtimeShell
- , buildPackages
- , pkgsBuildTarget
- , fetchpatch
-@@ -15,7 +29,7 @@ let
+@@ -22,11 +22,6 @@
+ }:
  
+ let
+-
+-  inherit (lib) optionals optionalString;
+-
+-  version = "1.14.15";
+-
    go_bootstrap = buildPackages.callPackage ./bootstrap.nix { };
  
--  goBootstrap = runCommand "go-bootstrap" {} ''
-+  goBootstrap = runCommand "go-bootstrap" { } ''
-     mkdir $out
-     cp -rf ${go_bootstrap}/* $out/
-     chmod -R u+w $out
-@@ -183,16 +197,18 @@ stdenv.mkDerivation rec {
+   goBootstrap = runCommand "go-bootstrap" { } ''
+@@ -55,7 +50,7 @@ in
  
-   # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
-   # to be different from CC/CXX
--  CC_FOR_TARGET = if (stdenv.buildPlatform != stdenv.targetPlatform) then
-+  CC_FOR_TARGET =
-+    if (stdenv.buildPlatform != stdenv.targetPlatform) then
-       "${targetCC}/bin/${targetCC.targetPrefix}cc"
-     else
-       null;
--  CXX_FOR_TARGET = if (stdenv.buildPlatform != stdenv.targetPlatform) then
-+  CXX_FOR_TARGET =
-+    if (stdenv.buildPlatform != stdenv.targetPlatform) then
-       "${targetCC}/bin/${targetCC.targetPrefix}c++"
-     else
-       null;
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  inherit version;
++  version = "1.14.15";
  
--  GOARM = toString (lib.intersectLists [(stdenv.hostPlatform.parsed.cpu.version or "")] ["5" "6" "7"]);
-+  GOARM = toString (lib.intersectLists [ (stdenv.hostPlatform.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
-   GO386 = 387; # from Arch: don't assume sse2 on i686
-   CGO_ENABLED = 1;
-   # Hopefully avoids test timeouts on Hydra
-@@ -202,7 +218,7 @@ stdenv.mkDerivation rec {
-   # Some tests assume things like home directories and users exists
-   GO_BUILDER_NAME = "nix";
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+@@ -65,10 +60,10 @@ stdenv.mkDerivation rec {
+   # perl is used for testing go vet
+   nativeBuildInputs = [ perl which pkg-config patch procps ];
+   buildInputs = [ cacert pcre ]
+-    ++ optionals stdenv.isLinux [ stdenv.cc.libc.out ]
+-    ++ optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
++    ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
++    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
  
--  GOROOT_BOOTSTRAP="${goBootstrap}/share/go";
-+  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+-  depsTargetTargetPropagated = optionals stdenv.isDarwin [ Security Foundation ];
++  depsTargetTargetPropagated = lib.optionals stdenv.isDarwin [ Security Foundation ];
  
-   postConfigure = ''
-     export GOCACHE=$TMPDIR/go-cache
+   hardeningDisable = [ "all" ];
+ 
+@@ -120,14 +115,14 @@ stdenv.mkDerivation rec {
+     # Disable cgo lookup tests not works, they depend on resolver
+     rm src/net/cgo_unix_test.go
+ 
+-  '' + optionalString stdenv.isLinux ''
++  '' + lib.optionalString stdenv.isLinux ''
+     # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
+     # that run outside a nix server
+     sed -i 's,\"/usr/share/zoneinfo/,"${tzdata}/share/zoneinfo/\"\,\n\t&,' src/time/zoneinfo_unix.go
+ 
+-  '' + optionalString stdenv.isAarch32 ''
++  '' + lib.optionalString stdenv.isAarch32 ''
+     echo '#!${runtimeShell}' > misc/cgo/testplugin/test.bash
+-  '' + optionalString stdenv.isDarwin ''
++  '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace src/race.bash --replace \
+       "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
+     sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
+@@ -227,7 +222,7 @@ stdenv.mkDerivation rec {
+ 
+     export PATH=$(pwd)/bin:$PATH
+ 
+-    ${optionalString (stdenv.buildPlatform != stdenv.targetPlatform) ''
++    ${lib.optionalString (stdenv.buildPlatform != stdenv.targetPlatform) ''
+     # Independent from host/target, CC should produce code for the building system.
+     # We only set it when cross-compiling.
+     export CC=${buildPackages.stdenv.cc}/bin/cc
+@@ -255,12 +250,12 @@ stdenv.mkDerivation rec {
+   '' + (if (stdenv.buildPlatform != stdenv.hostPlatform) then ''
+     mv bin/*_*/* bin
+     rmdir bin/*_*
+-    ${optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
++    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOHOSTOS}_${GOHOSTARCH} pkg/tool/${GOHOSTOS}_${GOHOSTARCH}
+     ''}
+   '' else if (stdenv.hostPlatform != stdenv.targetPlatform) then ''
+     rm -rf bin/*_*
+-    ${optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
++    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOOS}_${GOARCH} pkg/tool/${GOOS}_${GOARCH}
+     ''}
+   '' else "");
 diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
-index 61285cd1b4ec..34aea01192e8 100644
+index 34aea01192e8..4d63f7b971de 100644
 --- a/pkgs/development/compilers/go/1.15.nix
 +++ b/pkgs/development/compilers/go/1.15.nix
-@@ -1,6 +1,20 @@
--{ lib, stdenv, fetchurl, tzdata, iana-etc, runCommand
--, perl, which, pkg-config, patch, procps, pcre, cacert, Security, Foundation
--, mailcap, runtimeShell
-+{ lib
-+, stdenv
-+, fetchurl
-+, tzdata
-+, iana-etc
-+, runCommand
-+, perl
-+, which
-+, pkg-config
-+, patch
-+, procps
-+, pcre
-+, cacert
-+, Security
-+, Foundation
-+, mailcap
-+, runtimeShell
- , buildPackages
- , pkgsBuildTarget
- , fetchpatch
-@@ -15,7 +29,7 @@ let
+@@ -22,11 +22,6 @@
+ }:
  
+ let
+-
+-  inherit (lib) optionals optionalString;
+-
+-  version = "1.15.13";
+-
    go_bootstrap = buildPackages.callPackage ./bootstrap.nix { };
  
--  goBootstrap = runCommand "go-bootstrap" {} ''
-+  goBootstrap = runCommand "go-bootstrap" { } ''
-     mkdir $out
-     cp -rf ${go_bootstrap}/* $out/
-     chmod -R u+w $out
-@@ -186,16 +200,18 @@ stdenv.mkDerivation rec {
+   goBootstrap = runCommand "go-bootstrap" { } ''
+@@ -55,7 +50,7 @@ in
  
-   # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
-   # to be different from CC/CXX
--  CC_FOR_TARGET = if (stdenv.buildPlatform != stdenv.targetPlatform) then
-+  CC_FOR_TARGET =
-+    if (stdenv.buildPlatform != stdenv.targetPlatform) then
-       "${targetCC}/bin/${targetCC.targetPrefix}cc"
-     else
-       null;
--  CXX_FOR_TARGET = if (stdenv.buildPlatform != stdenv.targetPlatform) then
-+  CXX_FOR_TARGET =
-+    if (stdenv.buildPlatform != stdenv.targetPlatform) then
-       "${targetCC}/bin/${targetCC.targetPrefix}c++"
-     else
-       null;
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  inherit version;
++  version = "1.15.13";
  
--  GOARM = toString (lib.intersectLists [(stdenv.hostPlatform.parsed.cpu.version or "")] ["5" "6" "7"]);
-+  GOARM = toString (lib.intersectLists [ (stdenv.hostPlatform.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
-   GO386 = 387; # from Arch: don't assume sse2 on i686
-   CGO_ENABLED = 1;
-   # Hopefully avoids test timeouts on Hydra
-@@ -205,7 +221,7 @@ stdenv.mkDerivation rec {
-   # Some tests assume things like home directories and users exists
-   GO_BUILDER_NAME = "nix";
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+@@ -65,10 +60,10 @@ stdenv.mkDerivation rec {
+   # perl is used for testing go vet
+   nativeBuildInputs = [ perl which pkg-config patch procps ];
+   buildInputs = [ cacert pcre ]
+-    ++ optionals stdenv.isLinux [ stdenv.cc.libc.out ]
+-    ++ optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
++    ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
++    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
  
--  GOROOT_BOOTSTRAP="${goBootstrap}/share/go";
-+  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+-  depsTargetTargetPropagated = optionals stdenv.isDarwin [ Security Foundation ];
++  depsTargetTargetPropagated = lib.optionals stdenv.isDarwin [ Security Foundation ];
  
-   postConfigure = ''
-     export GOCACHE=$TMPDIR/go-cache
+   hardeningDisable = [ "all" ];
+ 
+@@ -128,14 +123,14 @@ stdenv.mkDerivation rec {
+     # Disable cgo lookup tests not works, they depend on resolver
+     rm src/net/cgo_unix_test.go
+ 
+-  '' + optionalString stdenv.isLinux ''
++  '' + lib.optionalString stdenv.isLinux ''
+     # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
+     # that run outside a nix server
+     sed -i 's,\"/usr/share/zoneinfo/,"${tzdata}/share/zoneinfo/\"\,\n\t&,' src/time/zoneinfo_unix.go
+ 
+-  '' + optionalString stdenv.isAarch32 ''
++  '' + lib.optionalString stdenv.isAarch32 ''
+     echo '#!${runtimeShell}' > misc/cgo/testplugin/test.bash
+-  '' + optionalString stdenv.isDarwin ''
++  '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace src/race.bash --replace \
+       "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
+     sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
+@@ -230,7 +225,7 @@ stdenv.mkDerivation rec {
+ 
+     export PATH=$(pwd)/bin:$PATH
+ 
+-    ${optionalString (stdenv.buildPlatform != stdenv.targetPlatform) ''
++    ${lib.optionalString (stdenv.buildPlatform != stdenv.targetPlatform) ''
+     # Independent from host/target, CC should produce code for the building system.
+     # We only set it when cross-compiling.
+     export CC=${buildPackages.stdenv.cc}/bin/cc
+@@ -258,12 +253,12 @@ stdenv.mkDerivation rec {
+   '' + (if (stdenv.buildPlatform != stdenv.hostPlatform) then ''
+     mv bin/*_*/* bin
+     rmdir bin/*_*
+-    ${optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
++    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOHOSTOS}_${GOHOSTARCH} pkg/tool/${GOHOSTOS}_${GOHOSTARCH}
+     ''}
+   '' else if (stdenv.hostPlatform != stdenv.targetPlatform) then ''
+     rm -rf bin/*_*
+-    ${optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
++    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOOS}_${GOARCH} pkg/tool/${GOOS}_${GOARCH}
+     ''}
+   '' else "");
 diff --git a/pkgs/development/compilers/go/1.16.nix b/pkgs/development/compilers/go/1.16.nix
-index 93c9fa5c7788..0b8341d816b8 100644
+index 0b8341d816b8..26cfb898ecf0 100644
 --- a/pkgs/development/compilers/go/1.16.nix
 +++ b/pkgs/development/compilers/go/1.16.nix
-@@ -1,6 +1,21 @@
--{ lib, stdenv, fetchurl, tzdata, iana-etc, runCommand
--, perl, which, pkg-config, patch, procps, pcre, cacert, Security, Foundation, xcbuild
--, mailcap, runtimeShell
-+{ lib
-+, stdenv
-+, fetchurl
-+, tzdata
-+, iana-etc
-+, runCommand
-+, perl
-+, which
-+, pkg-config
-+, patch
-+, procps
-+, pcre
-+, cacert
-+, Security
-+, Foundation
-+, xcbuild
-+, mailcap
-+, runtimeShell
+@@ -18,16 +18,10 @@
+ , runtimeShell
  , buildPackages
  , pkgsBuildTarget
- , fetchpatch
-@@ -15,7 +30,7 @@ let
+-, fetchpatch
+ , callPackage
+ }:
  
+ let
+-
+-  inherit (lib) optionals optionalString;
+-
+-  version = "1.16.5";
+-
    go_bootstrap = buildPackages.callPackage ./bootstrap.nix { };
  
--  goBootstrap = runCommand "go-bootstrap" {} ''
-+  goBootstrap = runCommand "go-bootstrap" { } ''
-     mkdir $out
-     cp -rf ${go_bootstrap}/* $out/
-     chmod -R u+w $out
-@@ -181,16 +196,18 @@ stdenv.mkDerivation rec {
+   goBootstrap = runCommand "go-bootstrap" { } ''
+@@ -56,7 +50,7 @@ in
  
-   # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
-   # to be different from CC/CXX
--  CC_FOR_TARGET = if (stdenv.buildPlatform != stdenv.targetPlatform) then
-+  CC_FOR_TARGET =
-+    if (stdenv.buildPlatform != stdenv.targetPlatform) then
-       "${targetCC}/bin/${targetCC.targetPrefix}cc"
-     else
-       null;
--  CXX_FOR_TARGET = if (stdenv.buildPlatform != stdenv.targetPlatform) then
-+  CXX_FOR_TARGET =
-+    if (stdenv.buildPlatform != stdenv.targetPlatform) then
-       "${targetCC}/bin/${targetCC.targetPrefix}c++"
-     else
-       null;
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  inherit version;
++  version = "1.16.5";
  
--  GOARM = toString (lib.intersectLists [(stdenv.hostPlatform.parsed.cpu.version or "")] ["5" "6" "7"]);
-+  GOARM = toString (lib.intersectLists [ (stdenv.hostPlatform.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
-   GO386 = "softfloat"; # from Arch: don't assume sse2 on i686
-   CGO_ENABLED = 1;
-   # Hopefully avoids test timeouts on Hydra
-@@ -200,7 +217,7 @@ stdenv.mkDerivation rec {
-   # Some tests assume things like home directories and users exists
-   GO_BUILDER_NAME = "nix";
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+@@ -66,12 +60,12 @@ stdenv.mkDerivation rec {
+   # perl is used for testing go vet
+   nativeBuildInputs = [ perl which pkg-config patch procps ];
+   buildInputs = [ cacert pcre ]
+-    ++ optionals stdenv.isLinux [ stdenv.cc.libc.out ]
+-    ++ optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
++    ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
++    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
  
--  GOROOT_BOOTSTRAP="${goBootstrap}/share/go";
-+  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+-  propagatedBuildInputs = optionals stdenv.isDarwin [ xcbuild ];
++  propagatedBuildInputs = lib.optionals stdenv.isDarwin [ xcbuild ];
  
-   postConfigure = ''
-     export GOCACHE=$TMPDIR/go-cache
+-  depsTargetTargetPropagated = optionals stdenv.isDarwin [ Security Foundation ];
++  depsTargetTargetPropagated = lib.optionals stdenv.isDarwin [ Security Foundation ];
+ 
+   hardeningDisable = [ "all" ];
+ 
+@@ -131,14 +125,14 @@ stdenv.mkDerivation rec {
+     # Disable cgo lookup tests not works, they depend on resolver
+     rm src/net/cgo_unix_test.go
+ 
+-  '' + optionalString stdenv.isLinux ''
++  '' + lib.optionalString stdenv.isLinux ''
+     # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
+     # that run outside a nix server
+     sed -i 's,\"/usr/share/zoneinfo/,"${tzdata}/share/zoneinfo/\"\,\n\t&,' src/time/zoneinfo_unix.go
+ 
+-  '' + optionalString stdenv.isAarch32 ''
++  '' + lib.optionalString stdenv.isAarch32 ''
+     echo '#!${runtimeShell}' > misc/cgo/testplugin/test.bash
+-  '' + optionalString stdenv.isDarwin ''
++  '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace src/race.bash --replace \
+       "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
+     sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
+@@ -226,7 +220,7 @@ stdenv.mkDerivation rec {
+ 
+     export PATH=$(pwd)/bin:$PATH
+ 
+-    ${optionalString (stdenv.buildPlatform != stdenv.targetPlatform) ''
++    ${lib.optionalString (stdenv.buildPlatform != stdenv.targetPlatform) ''
+     # Independent from host/target, CC should produce code for the building system.
+     # We only set it when cross-compiling.
+     export CC=${buildPackages.stdenv.cc}/bin/cc
+@@ -254,12 +248,12 @@ stdenv.mkDerivation rec {
+   '' + (if (stdenv.buildPlatform != stdenv.hostPlatform) then ''
+     mv bin/*_*/* bin
+     rmdir bin/*_*
+-    ${optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
++    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOHOSTOS}_${GOHOSTARCH} pkg/tool/${GOHOSTOS}_${GOHOSTARCH}
+     ''}
+   '' else if (stdenv.hostPlatform != stdenv.targetPlatform) then ''
+     rm -rf bin/*_*
+-    ${optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
++    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOOS}_${GOARCH} pkg/tool/${GOOS}_${GOARCH}
+     ''}
+   '' else "");
 diff --git a/pkgs/development/compilers/go/2-dev.nix b/pkgs/development/compilers/go/2-dev.nix
-index 4b541e8990e2..ec4ac1037490 100644
+index ec4ac1037490..8fd0e2e6630c 100644
 --- a/pkgs/development/compilers/go/2-dev.nix
 +++ b/pkgs/development/compilers/go/2-dev.nix
-@@ -1,6 +1,22 @@
--{ pkgs, lib, stdenv, fetchurl, fetchgit, tzdata, iana-etc, runCommand
--, perl, which, pkg-config, patch, procps, pcre, cacert, Security, Foundation
--, mailcap, runtimeShell
-+{ pkgs
-+, lib
-+, stdenv
-+, fetchurl
-+, fetchgit
-+, tzdata
-+, iana-etc
-+, runCommand
-+, perl
-+, which
-+, pkg-config
-+, patch
-+, procps
-+, pcre
-+, cacert
-+, Security
-+, Foundation
-+, mailcap
-+, runtimeShell
+@@ -1,7 +1,5 @@
+-{ pkgs
+-, lib
++{ lib
+ , stdenv
+-, fetchurl
+ , fetchgit
+ , tzdata
+ , iana-etc
+@@ -19,14 +17,10 @@
+ , runtimeShell
  , buildPackages
  , pkgsBuildTarget
- , fetchpatch
-@@ -13,7 +29,7 @@ let
+-, fetchpatch
+ , callPackage
+ }:
  
+ let
+-
+-  inherit (lib) optionals optionalString;
+-
    go_bootstrap = buildPackages.callPackage ./bootstrap.nix { };
  
--  goBootstrap = runCommand "go-bootstrap" {} ''
-+  goBootstrap = runCommand "go-bootstrap" { } ''
-     mkdir $out
-     cp -rf ${go_bootstrap}/* $out/
-     chmod -R u+w $out
-@@ -178,16 +194,18 @@ stdenv.mkDerivation rec {
+   goBootstrap = runCommand "go-bootstrap" { } ''
+@@ -58,7 +52,7 @@ stdenv.mkDerivation rec {
+   version = "2021-04-13";
  
-   # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
-   # to be different from CC/CXX
--  CC_FOR_TARGET = if (stdenv.buildPlatform != stdenv.targetPlatform) then
-+  CC_FOR_TARGET =
-+    if (stdenv.buildPlatform != stdenv.targetPlatform) then
-       "${targetCC}/bin/${targetCC.targetPrefix}cc"
-     else
-       null;
--  CXX_FOR_TARGET = if (stdenv.buildPlatform != stdenv.targetPlatform) then
-+  CXX_FOR_TARGET =
-+    if (stdenv.buildPlatform != stdenv.targetPlatform) then
-       "${targetCC}/bin/${targetCC.targetPrefix}c++"
-     else
-       null;
+   src = fetchgit {
+-    url = https://go.googlesource.com/go;
++    url = "https://go.googlesource.com/go";
+     rev = "9cd52cf2a93a958e8e001aea36886e7846c91f2f";
+     sha256 = "sha256:0hybm93y4i4j7bs86y7h73nc1wqnspkq75if7n1032zf9bs8sm96";
+   };
+@@ -66,10 +60,10 @@ stdenv.mkDerivation rec {
+   # perl is used for testing go vet
+   nativeBuildInputs = [ perl which pkg-config patch procps ];
+   buildInputs = [ cacert pcre ]
+-    ++ optionals stdenv.isLinux [ stdenv.cc.libc.out ]
+-    ++ optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
++    ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
++    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
  
--  GOARM = toString (lib.intersectLists [(stdenv.hostPlatform.parsed.cpu.version or "")] ["5" "6" "7"]);
-+  GOARM = toString (lib.intersectLists [ (stdenv.hostPlatform.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
-   GO386 = "softfloat"; # from Arch: don't assume sse2 on i686
-   CGO_ENABLED = 1;
-   # Hopefully avoids test timeouts on Hydra
-@@ -197,7 +215,7 @@ stdenv.mkDerivation rec {
-   # Some tests assume things like home directories and users exists
-   GO_BUILDER_NAME = "nix";
+-  depsTargetTargetPropagated = optionals stdenv.isDarwin [ Security Foundation ];
++  depsTargetTargetPropagated = lib.optionals stdenv.isDarwin [ Security Foundation ];
  
--  GOROOT_BOOTSTRAP="${goBootstrap}/share/go";
-+  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+   hardeningDisable = [ "all" ];
  
-   postConfigure = ''
-     export GOCACHE=$TMPDIR/go-cache
+@@ -130,14 +124,14 @@ stdenv.mkDerivation rec {
+     # Disable cgo lookup tests not works, they depend on resolver
+     rm src/net/cgo_unix_test.go
+ 
+-  '' + optionalString stdenv.isLinux ''
++  '' + lib.optionalString stdenv.isLinux ''
+     # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
+     # that run outside a nix server
+     sed -i 's,\"/usr/share/zoneinfo/,"${tzdata}/share/zoneinfo/\"\,\n\t&,' src/time/zoneinfo_unix.go
+ 
+-  '' + optionalString stdenv.isAarch32 ''
++  '' + lib.optionalString stdenv.isAarch32 ''
+     echo '#!${runtimeShell}' > misc/cgo/testplugin/test.bash
+-  '' + optionalString stdenv.isDarwin ''
++  '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace src/race.bash --replace \
+       "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
+     sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
+@@ -224,7 +218,7 @@ stdenv.mkDerivation rec {
+ 
+     export PATH=$(pwd)/bin:$PATH
+ 
+-    ${optionalString (stdenv.buildPlatform != stdenv.targetPlatform) ''
++    ${lib.optionalString (stdenv.buildPlatform != stdenv.targetPlatform) ''
+     # Independent from host/target, CC should produce code for the building system.
+     # We only set it when cross-compiling.
+     export CC=${buildPackages.stdenv.cc}/bin/cc
+@@ -252,12 +246,12 @@ stdenv.mkDerivation rec {
+   '' + (if (stdenv.buildPlatform != stdenv.hostPlatform) then ''
+     mv bin/*_*/* bin
+     rmdir bin/*_*
+-    ${optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
++    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOHOSTOS}_${GOHOSTARCH} pkg/tool/${GOHOSTOS}_${GOHOSTARCH}
+     ''}
+   '' else if (stdenv.hostPlatform != stdenv.targetPlatform) then ''
+     rm -rf bin/*_*
+-    ${optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
++    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOOS}_${GOARCH} pkg/tool/${GOOS}_${GOARCH}
+     ''}
+   '' else "");
