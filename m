@@ -1,40 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.requests-cache: 0.7.0 -> 0.7.1
-Date: Wed, 14 Jul 2021 10:02:58 +0000
-Message-ID: <130161.patch.14c93bdd2fae@nixpkgs.nixlore.dev>
-In-Reply-To: <130161@nixpkgs.nixlore.dev>
-References: <130161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btcpayserver: optional altcoin support
+Date: Wed, 14 Jul 2021 10:05:06 +0000
+Message-ID: <130162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130161/commits/14c93bdd2faee0eb32034e25d4e752a2924d5adf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130162
+X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/requests-cache/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/requests-cache/default.nix b/pkgs/development/python-modules/requests-cache/default.nix
-index e2ed5367df5e..64dafa7bca29 100644
---- a/pkgs/development/python-modules/requests-cache/default.nix
-+++ b/pkgs/development/python-modules/requests-cache/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "requests-cache";
--  version = "0.7.0";
-+  version = "0.7.1";
-   disabled = pythonOlder "3.6";
-   format = "pyproject";
- 
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "reclosedev";
-     repo = "requests-cache";
-     rev = "v${version}";
--    sha256 = "sha256-P7JzImidUXOD4DUMdfy3sgM5RISti23wNnLwDHPoiTA=";
-+    sha256 = "sha256-Ai/8l2p3S/NE+uyz3eQ+rJSD/xYCsXf89aYijINQ18I=";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+In use on https://github.com/fort-nix/nix-bitcoin/pull/369
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130162
+base-commit: aaaa05c78e3ad679335acedafda0a10c62798183
