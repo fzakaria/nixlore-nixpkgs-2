@@ -1,44 +1,34 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_treewide:_convert_all_links_git.archlinux.org_t?= =?utf-8?q?o_github.com/archlinux=E2=80=A6?=
-Date: Wed, 14 Jul 2021 02:34:34 +0000
-Message-ID: <130146.c879538735@nixpkgs.nixlore.dev>
-In-Reply-To: <130146@nixpkgs.nixlore.dev>
-References: <130146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openexr_3: init at 3.0.5
+Date: Wed, 14 Jul 2021 02:58:16 +0000
+Message-ID: <130150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130146#issuecomment-879538735
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130150
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130146` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update openexr to the latest version & package its new dependency, imath.
 
-  26 packages built:
+###### Things done
 
-- abiword
-- cinelerra
-- cuneiform
-- darkice
-- digikam
-- faac
-- hugin
-- kid3
-- lxqt.obconf-qt
-- mediatomb
-- mixxx
-- mp4v2
-- obconf
-- openbox
-- paperless
-- paperwork
-- python38Packages.paperwork-backend
-- python38Packages.paperwork-shell
-- python38Packages.pyocr
-- python39Packages.paperwork-backend
-- python39Packages.paperwork-shell
-- python39Packages.pyocr
-- selinux-sandbox
-- split2flac
-- tageditor
-- zoneminder
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130150
+base-commit: 70dc433f2eb84cc7ed848a30feaa5aab5890d23c
