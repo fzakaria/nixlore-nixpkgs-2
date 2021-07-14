@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plausible: Fix shell scripting errors, runtime fixes
-Date: Wed, 14 Jul 2021 15:49:21 +0000
-Message-ID: <130062.c880006832@nixpkgs.nixlore.dev>
-In-Reply-To: <130062@nixpkgs.nixlore.dev>
-References: <130062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperspace-cli: init at 1.5.1
+Date: Wed, 14 Jul 2021 16:50:55 +0000
+Message-ID: <130063.rc669788340@nixpkgs.nixlore.dev>
+In-Reply-To: <130063.rc669109483@nixpkgs.nixlore.dev>
+References: <130063@nixpkgs.nixlore.dev> <130063.rc669109483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130062#issuecomment-880006832
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130063#discussion_r669788340
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 I have to admit that I somehow lost track of what your issues are specifically after reading something in multiple threads/conversations. Are the fixes here plus #130101 sufficient?
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -35,6 +35,25 @@ let
+> [...]
+>  
+> +    hyperspace-cli = super."@hyperspace/cli".override {
+> +      nativeBuildInputs = [
+> +          pkgs.makeWrapper
+> +          pkgs.libtool
+> +          pkgs.autoconf
+> +          pkgs.automake
+> +      ];
 
-Also regarding 1656e8e: can you elaborate what exactly went wrong there? I mean, the createdb.sh somehow succeeded still. I mean, I believe you, but I'd really like to fully understand what went wrong there :D
+Is it not arguable that avoiding the use of `with` here is beneficial as it won't have to be evaluated, or something like that?
