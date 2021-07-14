@@ -1,15 +1,38 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 78.11.0 -> 78.12.0 [High security fixes]
-Date: Wed, 14 Jul 2021 19:31:18 +0000
-Message-ID: <130165.merged.1626291078@nixpkgs.nixlore.dev>
-In-Reply-To: <130165@nixpkgs.nixlore.dev>
-References: <130165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] haskellPackages.hackage-db: 2.1.0 -> 2.1.2
+Date: Wed, 14 Jul 2021 19:33:35 +0000
+Message-ID: <130214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130165
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130214
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd4d1621cd0e9cb591c81479d38b960431675ce0.
+###### Motivation for this change
+
+Bug fix release for <https://github.com/NixOS/cabal2nix/issues/501>
+
+We don't have 2.1.2 in unstable, master or even haskell-updates yet, so we may want to wait with merging this.
+Also a bit unfortunate is that we can't put this in the same location as the other backport(s) if we want to use `overrideCabal`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130214
+base-commit: 1672da0dfdb2e3146f36ffa923aa05d8a5606134
