@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] gnomeExtensions: Some more cleanup
-Date: Wed, 14 Jul 2021 00:21:47 +0000
-Message-ID: <124315.rc669193985@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jul 2021 00:24:28 +0000
+Message-ID: <124315.rc669194810@nixpkgs.nixlore.dev>
 In-Reply-To: <124315.rc669170447@nixpkgs.nixlore.dev>
 References: <124315@nixpkgs.nixlore.dev> <124315.rc669170447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r669193985
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r669194810
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    extensionUuid = "no-title-bar@jonaspoehler.de";
 > +    extensionPortalSlug = "no-title-bar";
 
-If we add this to all extensions, it either should match the actual slug (mostly useless IMO and could confuse people expecting it to match the attribute name) or it should be the corrected version but then the discrepancy should be noted in a comment.
+But should we? (Also, I'm starting to think of simply renaming `extensionPortalSlug` to something like `attributeName` to make sure it should only be used for attribute name calculation.)
