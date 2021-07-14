@@ -1,32 +1,22 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qt5base: apple silicon: fails to build
-Date: Wed, 14 Jul 2021 21:54:46 +0000
-Message-ID: <130240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pure-eval: 0.1.0 -> 0.2.1
+Date: Wed, 14 Jul 2021 21:55:31 +0000
+Message-ID: <130238.c880235854@nixpkgs.nixlore.dev>
+In-Reply-To: <130238@nixpkgs.nixlore.dev>
+References: <130238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130240
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130238#issuecomment-880235854
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Bulding `qt5.qtbase` fails on apple silicon.  [See the hydra log](https://nix-cache.s3.amazonaws.com/log/jcbh3gkvm043q9xjvdz6rj57nwz53mrr-qtbase-5.12.10.drv). It looks as though the `x86_64` linker is being invoked, see the bottom of the log.  Specifically `clang` is being passed `-triple x86_64-apple-macosx11.0.0`.
+Result of `nixpkgs-review pr 130238` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-Build `qt5.qtbase` on apple silicon.
+  4 packages built:
 
-**Expected behavior**
-it builds.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: qt5.qtbase
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/130240
+- python38Packages.pure-eval
+- python38Packages.stack-data
+- python39Packages.pure-eval
+- python39Packages.stack-data
