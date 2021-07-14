@@ -1,36 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pure-eval: 0.1.0 -> 0.2.1
-Date: Wed, 14 Jul 2021 21:37:59 +0000
-Message-ID: <130238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pure-eval: 0.1.0 -> 0.2.1
+Date: Wed, 14 Jul 2021 21:38:00 +0000
+Message-ID: <130238.patch.b1d1ecb7f14b@nixpkgs.nixlore.dev>
+In-Reply-To: <130238@nixpkgs.nixlore.dev>
+References: <130238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130238/commits/b1d1ecb7f14badc78e8eeb739d9f68e4f61f4eda
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.2.1
-
-Fix build of `stack-data`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130238
-base-commit: 8230082bc3ffb6e5cb80ed5b41f297e7c5c3ca90
+ .../python-modules/pure-eval/default.nix      | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pure-eval/default.nix b/pkgs/development/python-modules/pure-eval/default.nix
+index c8fde03d79dc..866b2bdcadf6 100644
+--- a/pkgs/development/python-modules/pure-eval/default.nix
++++ b/pkgs/development/python-modules/pure-eval/default.nix
+@@ -1,8 +1,15 @@
+-{ buildPythonPackage, isPy3k, lib, fetchFromGitHub, setuptools-scm, toml, pytest }:
++{ lib
++, buildPythonPackage
++, isPy3k
++, fetchFromGitHub
++, setuptools-scm
++, toml
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "pure_eval";
+-  version = "0.1.0";
++  version = "0.2.1";
+ 
+   disabled = !isPy3k;
+ 
+@@ -10,15 +17,24 @@ buildPythonPackage rec {
+     owner = "alexmojaki";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1d3gpc9mrmwdk6l87x7ll23vwv6l8l2iqvi63r86j7bj5s8m2ci8";
++    sha256 = "sha256-+Vucu16NFPtQ23AbBH/cQU+klxp6DMicSScbnKegLZI=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+-  buildInputs = [ setuptools-scm ];
+-  propagatedBuildInputs = [ toml ];
++  buildInputs = [
++    setuptools-scm
++  ];
+ 
+-  checkInputs = [ pytest ];
++  propagatedBuildInputs = [
++    toml
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pure_eval" ];
+ 
+   meta = with lib; {
+     description = "Safely evaluate AST nodes without side effects";
