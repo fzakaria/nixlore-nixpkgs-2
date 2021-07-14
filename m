@@ -1,16 +1,22 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swap: allow luks discards if swap discards are enabled
-Date: Wed, 14 Jul 2021 08:04:52 +0000
-Message-ID: <129408.c879685265@nixpkgs.nixlore.dev>
-In-Reply-To: <129408@nixpkgs.nixlore.dev>
-References: <129408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] discourse: Updates and fixes
+Date: Wed, 14 Jul 2021 09:38:17 +0000
+Message-ID: <129464.rc669454318@nixpkgs.nixlore.dev>
+In-Reply-To: <129464.patch.a2dbc3af1d50@nixpkgs.nixlore.dev>
+References: <129464@nixpkgs.nixlore.dev> <129464.patch.a2dbc3af1d50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129408#issuecomment-879685265
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129464#discussion_r669454318
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose this PR is needed for "encrypted secondary swap partition" situation. For the boot drive
-`boot.initrd.luks.devices.<name>.allowDiscards` seems suffice as `root` and `swap` should be mounted during `initrd`.
+> diff --git a/pkgs/servers/web-apps/discourse/update.py b/pkgs/servers/web-apps/discourse/update.py
+> @@ -8,17 +8,22 @@
+>  import re
+>  import logging
+>  import subprocess
+> -import pathlib
+
+This breaks `update`, line 169 also needs `pathlib.Path` -> `Path`
