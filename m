@@ -1,36 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.requests: 2.25.1 -> 2.26.0
-Date: Wed, 14 Jul 2021 20:34:41 +0000
-Message-ID: <130224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.charset-normalizer: init at 2.0.1
+Date: Wed, 14 Jul 2021 20:34:42 +0000
+Message-ID: <130224.patch.fe0bbb012720@nixpkgs.nixlore.dev>
+In-Reply-To: <130224@nixpkgs.nixlore.dev>
+References: <130224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130224/commits/fe0bbb012720352e8ca68ceb2d893b7876deb70d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.26.0
-
-Change log: https://github.com/psf/requests/blob/master/HISTORY.md#2260-2021-07-13
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130224
-base-commit: d4160b560312b2bd2da9da8524293f9e60b85918
+ .../charset-normalizer/default.nix            | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/charset-normalizer/default.nix
+
+diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
+new file mode 100644
+index 000000000000..dc0f5e1b296a
+--- /dev/null
++++ b/pkgs/development/python-modules/charset-normalizer/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "charset-normalizer";
++  version = "2.0.1";
++
++  src = fetchFromGitHub {
++    owner = "Ousret";
++    repo = "charset_normalizer";
++    rev = version;
++    sha256 = "04rnyrqay11kma9pzagi1mzhc0sq37ggpv39kad2d4ynm35v2hfq";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace " --cov=charset_normalizer --cov-report=term-missing" ""
++  '';
++
++  pythonImportsCheck = [ "charset_normalizer" ];
++
++  meta = with lib; {
++    description = "Python module for encoding and language detection";
++    homepage = "https://charset-normalizer.readthedocs.io/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index abd21cf5c92d..2bdd1d8f0974 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1417,6 +1417,8 @@ in {
+ 
+   chardet = callPackage ../development/python-modules/chardet { };
+ 
++  charset-normalizer = callPackage ../development/python-modules/charset-normalizer { };
++
+   chart-studio = callPackage ../development/python-modules/chart-studio { };
+ 
+   check-manifest = callPackage ../development/python-modules/check-manifest { };
