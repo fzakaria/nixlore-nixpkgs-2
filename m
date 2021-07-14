@@ -1,32 +1,43 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linode-cli: 5.4.3 -> 5.5.1
-Date: Wed, 14 Jul 2021 12:42:56 +0000
-Message-ID: <130172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linode-cli: 5.4.3 -> 5.5.1
+Date: Wed, 14 Jul 2021 12:42:57 +0000
+Message-ID: <130172.patch.d90172f50de0@nixpkgs.nixlore.dev>
+In-Reply-To: <130172@nixpkgs.nixlore.dev>
+References: <130172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130172/commits/d90172f50de0bcc2f732881a90369dba109a2d39
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-linode-cli: 5.4.3 -> 5.5.1
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130172
-base-commit: 2bd1e823a96d1f21afae8b352ba70b655f2b8b4a
+ pkgs/tools/virtualization/linode-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
+index b30c4b88651c..f05c4a43b9c8 100644
+--- a/pkgs/tools/virtualization/linode-cli/default.nix
++++ b/pkgs/tools/virtualization/linode-cli/default.nix
+@@ -11,17 +11,17 @@
+ }:
+ 
+ let
+-  specVersion = "4.96.0"; # Version taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
++  specVersion = "4.98.0"; # Version taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
+   spec = fetchurl {
+     url = "https://raw.githubusercontent.com/linode/linode-api-docs/v${specVersion}/openapi.yaml";
+-    sha256 = "sha256-4+j5BBTOFLLiA+n0YEUH/ICK4Iuxr6nNB7ZRrYACW2I=";
++    sha256 = "sha256-3SweDMfgq2+QQIdeb6EjL7A2Grd/7KQzsbMNZKPtXts=";
+   };
+ 
+ in
+ 
+ buildPythonApplication rec {
+   pname = "linode-cli";
+-  version = "5.4.3";
++  version = "5.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "linode";
