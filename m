@@ -1,70 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] prometheus-v2ray-exporter: init at 0.6.0
-Date: Wed, 14 Jul 2021 03:47:58 +0000
-Message-ID: <130149.c879563182@nixpkgs.nixlore.dev>
-In-Reply-To: <130149@nixpkgs.nixlore.dev>
-References: <130149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openexr_3: init at 3.0.5
+Date: Wed, 14 Jul 2021 03:57:08 +0000
+Message-ID: <130150.c879565856@nixpkgs.nixlore.dev>
+In-Reply-To: <130150@nixpkgs.nixlore.dev>
+References: <130150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130149#issuecomment-879563182
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130150#issuecomment-879565856
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130149` at 29d37c52 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Do you know how backwards compatible it is? If it breaks something, we will need to keep the old one as `openexr2` attribute. If it is compatible, we should remove `ilmbase` package.
 
-  2 packages built successfully:
-
-- nixos-install-tools
-- prometheus-v2ray-exporter
-
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `stdenv`.
-Near pkgs/servers/monitoring/prometheus/v2ray-exporter.nix:1:8:
-```
-  |
-1 | { lib, stdenv, buildGoModule, fetchFromGitHub, nixosTests }:
-  |        ^
-```
-- warning: unused-argument
-
-Unused argument: `nixosTests`.
-Near pkgs/servers/monitoring/prometheus/v2ray-exporter.nix:1:48:
-```
-  |
-1 | { lib, stdenv, buildGoModule, fetchFromGitHub, nixosTests }:
-  |                                                ^
-```
---------
-
-Result of `nixpkgs-review pr 130149` at 29d37c52 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nixos-install-tools
-- prometheus-v2ray-exporter
-
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `nixosTests`.
-Near pkgs/servers/monitoring/prometheus/v2ray-exporter.nix:1:48:
-```
-  |
-1 | { lib, stdenv, buildGoModule, fetchFromGitHub, nixosTests }:
-  |                                                ^
-```
-- warning: unused-argument
-
-Unused argument: `stdenv`.
-Near pkgs/servers/monitoring/prometheus/v2ray-exporter.nix:1:8:
-```
-  |
-1 | { lib, stdenv, buildGoModule, fetchFromGitHub, nixosTests }:
-  |        ^
-```
+Also this should target staging since it is a mass rebuild.
