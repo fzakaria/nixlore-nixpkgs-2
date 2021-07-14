@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kf5grd" <kf5grd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylev: 1.3.0 -> 1.4.0
-Date: Tue, 13 Jul 2021 23:53:21 +0000
-Message-ID: <130136.rc669184709@nixpkgs.nixlore.dev>
-In-Reply-To: <130136.rc669163835@nixpkgs.nixlore.dev>
-References: <130136@nixpkgs.nixlore.dev> <130136.rc669163835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keybase-gui: 5.6.1 -> 5.7.1
+Date: Wed, 14 Jul 2021 00:24:11 +0000
+Message-ID: <130142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130136#discussion_r669184709
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130142
+X-GitHub-Login: kf5grd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylev/default.nix b/pkgs/development/python-modules/pylev/default.nix
-> @@ -1,23 +1,36 @@
-> [...]
-> +  pytestFlagsArray = [ "tests.py" ];
-> +
-> +  disabledTests = [
-> +    # Fixture not present
-> +    "test_fn"
-> +  ];
-> +
-> +  pythonImportsCheck = [ "pylev" ];
+###### Motivation for this change
+Update keybase-gui to latest version
 
-that has checkInputs which could mean something is missing from the normal package.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130142
+base-commit: a22d0fb4cf1dbee4ccf2fdc10e9f53aaafdb1128
