@@ -1,15 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_ck: init at 5.12.0
-Date: Wed, 14 Jul 2021 03:01:36 +0000
-Message-ID: <128897.closed.1626231696@nixpkgs.nixlore.dev>
-In-Reply-To: <128897@nixpkgs.nixlore.dev>
-References: <128897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] kubernetes: make tests pass by fixing a conntrack-tools dep and a missing dir
+Date: Wed, 14 Jul 2021 09:06:55 +0000
+Message-ID: <128818.c879726739@nixpkgs.nixlore.dev>
+In-Reply-To: <128818@nixpkgs.nixlore.dev>
+References: <128818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128897
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128818#issuecomment-879726739
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@SuperSandro2000 Could you merge this, please?  The changes just fix the kubernetes tests, so I think they're backportable.
