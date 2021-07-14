@@ -1,27 +1,29 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "maxhille" <maxhille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {re3,reVC,reLCS}: init at unstable-2021-09-03
-Date: Wed, 14 Jul 2021 08:49:12 +0000
-Message-ID: <130089.rc669418161@nixpkgs.nixlore.dev>
-In-Reply-To: <130089.rc669134985@nixpkgs.nixlore.dev>
-References: <130089@nixpkgs.nixlore.dev> <130089.rc669134985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aether: init at 2.0.0-dev.15
+Date: Wed, 14 Jul 2021 08:50:39 +0000
+Message-ID: <130105.rc669419286@nixpkgs.nixlore.dev>
+In-Reply-To: <130105.rc669116432@nixpkgs.nixlore.dev>
+References: <130105@nixpkgs.nixlore.dev> <130105.rc669116432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130089#discussion_r669418161
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130105#discussion_r669419286
+X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/re3/default.nix b/pkgs/games/re3/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/applications/networking/aether/default.nix b/pkgs/applications/networking/aether/default.nix
+> @@ -0,0 +1,89 @@
 > [...]
-> +  lcs = callPackage ./base.nix rec {
-> +    pname = "reLCS";
-> +    version = "unstable-2021-07-12";
+> +    ln -s $out/opt/${binaryName}/aether.png $out/share/pixmaps/${pname}.png
 > +
-> +    src = fetchFromGitHub {
-> +      repo = "re3";
-> +      owner = "GTAmodding";
-> +      rev = "6f0f9d7d695056575120ff49cc01297419c0d0e4";
+> +    ln -s "${desktopItem}/share/applications" $out/share/
+> +  '';
+> +
+> +  desktopItem = makeDesktopItem {
+> +    name = pname;
+> +    exec = binaryName;
 
-Now I think this is clearer with the real branch names
+Why do you suggest that?
+
+BTW, your suggestion would not work as the executable is called `AetherP2P` but I guess that was just by mistake.
