@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pidgin: 2.13.0 -> 2.14.6
-Date: Wed, 14 Jul 2021 08:48:06 +0000
-Message-ID: <129962.rc669417328@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jul 2021 09:16:56 +0000
+Message-ID: <129962.rc669439260@nixpkgs.nixlore.dev>
 In-Reply-To: <129962.rc669229300@nixpkgs.nixlore.dev>
 References: <129962@nixpkgs.nixlore.dev> <129962.rc669229300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129962#discussion_r669417328
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129962#discussion_r669439260
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # python2 is optional but Pidgin does depend on it (and python3 won't be accepted in 2.x)
 > +  buildInputs = [ glib ncurses libxml2 python2 ];
 
-Would replacing it for `python3` in `meson.build` fix it?
+It would build with python 3.7, but our default is 3.8 (and 3.9 in `staging-next` branch) and there it fails to link.
