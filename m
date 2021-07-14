@@ -1,41 +1,30 @@
 From: "Scott Little" <swlittle7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins: update
-Date: Wed, 14 Jul 2021 20:07:56 +0000
-Message-ID: <130219.patch.610827bbaea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.twilight-nvim: init at 2021-07-14
+Date: Wed, 14 Jul 2021 20:07:57 +0000
+Message-ID: <130219.patch.902ee0f3307d@nixpkgs.nixlore.dev>
 In-Reply-To: <130219@nixpkgs.nixlore.dev>
 References: <130219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130219/commits/610827bbaea29d249709cbaca03811e7e790c6e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130219/commits/902ee0f3307dd3f5f9cc09641cf38f62676f903d
 X-GitHub-Login: CodeLongAndProsper90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/misc/vim-plugins/vim-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 71bd74932186..a6fcc2fcde06 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5272,6 +5272,18 @@ final: prev:
-     meta.homepage = "https://github.com/Quramy/tsuquyomi/";
-   };
- 
-+  twilight-nvim = buildVimPluginFrom2Nix {
-+    pname = "twilight-nvim";
-+    version = "2021-07-13";
-+    src = fetchFromGitHub {
-+      owner = "folke";
-+      repo = "twilight.nvim";
-+      rev = "f5718ddbd9bba3184493a4fc11cd38342966904f";
-+      sha256 = "1j532h0imw782rvhg75ryqmy5lm0clg32fs3a1cm84srx97l05fp";
-+    };
-+    meta.homepage = "https://github.com/folke/twilight.nvim/";
-+  };
-+
-   typescript-vim = buildVimPluginFrom2Nix {
-     pname = "typescript-vim";
-     version = "2020-12-08";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 8dc6f9aa9938..3ed642d76e8d 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -152,6 +152,7 @@ folke/lsp-colors.nvim@main
+ folke/todo-comments.nvim@main
+ folke/tokyonight.nvim@main
+ folke/trouble.nvim@main
++folke/twilight.nvim@main
+ folke/which-key.nvim@main
+ freitass/todo.txt-vim
+ frigoeu/psc-ide-vim
