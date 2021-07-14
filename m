@@ -1,31 +1,38 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swingsane: deprecate phases
-Date: Wed, 14 Jul 2021 14:36:01 +0000
-Message-ID: <130189.patch.acdd581a7a56@nixpkgs.nixlore.dev>
-In-Reply-To: <130189@nixpkgs.nixlore.dev>
-References: <130189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] qogir-icon-theme: 2020-11-22 -> 2021-07-14
+Date: Wed, 14 Jul 2021 14:37:52 +0000
+Message-ID: <130190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130189/commits/acdd581a7a56d91614b54484136ba368e477b375
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130190
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/swingsane/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/swingsane/default.nix b/pkgs/applications/graphics/swingsane/default.nix
-index e9507129a2c0..c9d119a7d605 100644
---- a/pkgs/applications/graphics/swingsane/default.nix
-+++ b/pkgs/applications/graphics/swingsane/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ unzip ];
- 
--  phases = [ "unpackPhase" "installPhase" ];
-+  dontConfigure = true;
- 
-   installPhase = let
- 
+- qogir-icon-theme: 2020-11-22 -> [2021-07-14](https://github.com/vinceliuice/Qogir-icon-theme/releases/tag/2021-07-14)
+- qogir-icon-theme: run `installPhase` hooks
+- qogir-icon-theme: fix license
+- qogir-icon-theme: make relative symlinks for duplicates …
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130190
+base-commit: b141a58ff28c1b14fea9292dbcfe2a5af2da923c
