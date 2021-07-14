@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hasura-graphql-engine: broken
-Date: Tue, 13 Jul 2021 18:04:18 +0000
-Message-ID: <109343.c879291914@nixpkgs.nixlore.dev>
-In-Reply-To: <109343@nixpkgs.nixlore.dev>
-References: <109343@nixpkgs.nixlore.dev>
+Subject: Re: Offer way to limit python modules exposed by a package
+Date: Wed, 14 Jul 2021 18:02:47 +0000
+Message-ID: <109460.c880099075@nixpkgs.nixlore.dev>
+In-Reply-To: <109460@nixpkgs.nixlore.dev>
+References: <109460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109343#issuecomment-879291914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109460#issuecomment-880099075
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
