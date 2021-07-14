@@ -1,34 +1,43 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tfk8s: 0.1.4 -> 0.1.5
-Date: Wed, 14 Jul 2021 10:56:27 +0000
-Message-ID: <130164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tfk8s: 0.1.4 -> 0.1.5
+Date: Wed, 14 Jul 2021 10:56:28 +0000
+Message-ID: <130164.patch.0bac0bfd7269@nixpkgs.nixlore.dev>
+In-Reply-To: <130164@nixpkgs.nixlore.dev>
+References: <130164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130164/commits/0bac0bfd7269cd2390b0cdde1ba264944bab911a
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* tfk8s: 0.1.4 -> 0.1.5
-* tfk8s: add passthru.tests.sample1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130164
-base-commit: c4bfe87fc37fb3d63ec21e30d8aa9226e7517242
+ pkgs/tools/misc/tfk8s/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/tfk8s/default.nix b/pkgs/tools/misc/tfk8s/default.nix
+index e6fc7bf3f7fe..536b8f1386d6 100644
+--- a/pkgs/tools/misc/tfk8s/default.nix
++++ b/pkgs/tools/misc/tfk8s/default.nix
+@@ -2,17 +2,17 @@
+ 
+ buildGoModule rec {
+   pname = "tfk8s";
+-  version = "0.1.4";
++  version = "0.1.5";
+   tag = "v${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "jrhouston";
+     repo = "tfk8s";
+     rev = tag;
+-    sha256 = "sha256-Ha/F8rCGZqFYqJzfemmKRyEBI5khaSIerJxvf2Pf2ao=";
++    sha256 = "sha256-T0zM2JOmzk8YyS3+De6yGwiwLgyb6Rwy6hT9b44wNxQ=";
+   };
+ 
+-  vendorSha256 = "sha256-wS5diDQFkt8IAp13d8Yeh8ihLvKWdR0Mbw0fMZpqqKE=";
++  vendorSha256 = "sha256-eLPmghs05pMMtys97Ja7YGdVMZmMmiaFeMwzaWNxW0I=";
+   runVend = true;
+ 
+   buildFlagsArray = [
