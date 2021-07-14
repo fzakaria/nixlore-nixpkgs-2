@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swayr: init at 0.6.1
-Date: Wed, 14 Jul 2021 22:19:26 +0000
-Message-ID: <129902.rc669992328@nixpkgs.nixlore.dev>
-In-Reply-To: <129902.patch.51dbc48b3bae@nixpkgs.nixlore.dev>
-References: <129902@nixpkgs.nixlore.dev> <129902.patch.51dbc48b3bae@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jul 2021 22:40:02 +0000
+Message-ID: <129902.rc670000793@nixpkgs.nixlore.dev>
+In-Reply-To: <129902.rc669992328@nixpkgs.nixlore.dev>
+References: <129902@nixpkgs.nixlore.dev> <129902.rc669992328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129902#discussion_r669992328
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129902#discussion_r670000793
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > ++                "/run/current-system/sw/share/pixmaps".to_string(),
 > ++                "/home/YOURUSER/.nix-profile/share/icons/hicolor/scalable/apps".to_string(),
 
-how does `/home/YOURUSER/` work? Does swayr substitute `YOURUSER`?
+users were supposed to replace it by themselves. i asked for the ability to use env vars but seems like we can use ~ https://todo.sr.ht/~tsdh/swayr/3#event-90358
+edit: ~ does not work
