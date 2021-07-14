@@ -1,17 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSUserEnv: document `profile` parameter
-Date: Wed, 14 Jul 2021 23:06:50 +0000
-Message-ID: <129953.r706790826@nixpkgs.nixlore.dev>
-In-Reply-To: <129953@nixpkgs.nixlore.dev>
-References: <129953@nixpkgs.nixlore.dev>
+Subject: Re: Can't override Wayland package via programs.xwayland.package
+Date: Wed, 14 Jul 2021 23:36:57 +0000
+Message-ID: <129922.c880278861@nixpkgs.nixlore.dev>
+In-Reply-To: <129922@nixpkgs.nixlore.dev>
+References: <129922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129953#pullrequestreview-706790826
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129922#issuecomment-880278861
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Thanks! The workaround did the trick.
