@@ -1,47 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pure-python-adb-homeassistant: 0.1.6.dev0 -> 0.1.7.dev0
-Date: Wed, 14 Jul 2021 21:30:47 +0000
-Message-ID: <130236.patch.36f416cc3bfc@nixpkgs.nixlore.dev>
-In-Reply-To: <130236@nixpkgs.nixlore.dev>
-References: <130236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.sqlalchemy: 1.4.20 -> 1.4.22
+Date: Wed, 14 Jul 2021 21:37:01 +0000
+Message-ID: <130237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130236/commits/36f416cc3bfc7f579c6cb7412811fce85455a588
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130237
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pure-python-adb-homeassistant/default.nix             | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_21
 
-diff --git a/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix b/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
-index acb9b73403b3..919ab61c60c1 100644
---- a/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
-+++ b/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
-@@ -4,19 +4,21 @@
- }:
- buildPythonPackage rec {
-   pname = "pure-python-adb-homeassistant";
--  version = "0.1.6.dev0";
-+  version = "0.1.7.dev0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fe6d90220a6880649f6d6df4e707ce5034676710ee6146145ef995f7b769a482";
-+    sha256 = "sha256-xXXEp8oYGcJLTfoBDUSZrIHSgDvB2EHbVMHoG4Hk+t8=";
-   };
- 
-   # Disable tests as they require docker, docker-compose and a dedicated
-   # android emulator
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "adb_messenger" ];
-+
-   meta = with lib; {
--    description = "Pure python implementation of the adb client";
-+    description = "Python implementation of the ADB client";
-     homepage = "https://github.com/JeffLIrion/pure-python-adb";
-     license = licenses.mit;
-     maintainers = [ maintainers.makefu ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130237
+base-commit: 9d4a4d7c622a774dd1b80ca0bd69fb3e50c397ce
