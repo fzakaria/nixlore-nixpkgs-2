@@ -1,37 +1,39 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] go_1_16: 1.16.5 -> 1.16.6
-Date: Wed, 14 Jul 2021 15:48:59 +0000
-Message-ID: <130200.patch.3034d322a922@nixpkgs.nixlore.dev>
-In-Reply-To: <130200@nixpkgs.nixlore.dev>
-References: <130200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 8.0.5 -> 8.0.6
+Date: Wed, 14 Jul 2021 15:54:19 +0000
+Message-ID: <130201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130200/commits/3034d322a922c92137ddc7373dd608c56a96f29e
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130201
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4695639fdef6095c3b4358d55f5947235159d7e8)
----
- pkgs/development/compilers/go/1.16.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/go/1.16.nix b/pkgs/development/compilers/go/1.16.nix
-index 26cfb898ecf0..f85d2bba9079 100644
---- a/pkgs/development/compilers/go/1.16.nix
-+++ b/pkgs/development/compilers/go/1.16.nix
-@@ -50,11 +50,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.16.5";
-+  version = "1.16.6";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "sha256-e/p+WQjHzJ512l3fMGbXy88/2fpRlFhRMl7rwX9QuoA=";
-+    sha256 = "sha256-o6XUvEAbUdsGXk+TtSM0ek00OuDAsIplw0I7BaE4A30=";
-   };
- 
-   # perl is used for testing go vet
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- grafana
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130201
+base-commit: ea9673e4749dd03ead6cc5041bdfdcb9eec7f1a3
