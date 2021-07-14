@@ -1,46 +1,42 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xscreensaver warning
-Date: Wed, 14 Jul 2021 20:01:45 +0000
-Message-ID: <130218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swingsane: deprecate phases
+Date: Wed, 14 Jul 2021 20:03:49 +0000
+Message-ID: <130189.c880172214@nixpkgs.nixlore.dev>
+In-Reply-To: <130189@nixpkgs.nixlore.dev>
+References: <130189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130218
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130189#issuecomment-880172214
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When xscreensaver is launched it prints the following warning:
+Result of `nixpkgs-review pr 130189` at acdd581a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- swingsane
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/graphics/swingsane/default.nix:46:3:
 ```
-xscreensaver-auth: 22:54:53: OOM: /proc/1919/oom_score_adj: Permission denied
-xscreensaver-auth: 22:54:53:   To prevent the kernel from randomly unlocking
-xscreensaver-auth: 22:54:53:   your screen via the out-of-memory killer,
-xscreensaver-auth: 22:54:53:   "xscreensaver-auth" must be setuid root.
+   |
+46 |   meta = with lib; {
+   |   ^
 ```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-**Expected behavior**
-xscreensaver-auth is wrapped to suid and this wrapper is used by xscreensaver so that it can set oom score.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-**Notify maintainers**
-@7c6f434c 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.12.14-zen1, NixOS, 21.05.20210713.2a96414 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
- - channels(root): `"nixos-21.05.1486.2a96414d7e3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+Near pkgs/applications/graphics/swingsane/default.nix:16:3:
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/130218
+   |
+16 |   installPhase = let
+   |   ^
+```
