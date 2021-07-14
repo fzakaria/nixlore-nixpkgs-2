@@ -1,26 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdiff-backup: 1.3.3 -> 2.0.5
-Date: Wed, 14 Jul 2021 01:55:17 +0000
-Message-ID: <129992.c879524319@nixpkgs.nixlore.dev>
-In-Reply-To: <129992@nixpkgs.nixlore.dev>
-References: <129992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pidgin: 2.13.0 -> 2.14.6
+Date: Wed, 14 Jul 2021 02:12:54 +0000
+Message-ID: <129962.rc669229300@nixpkgs.nixlore.dev>
+In-Reply-To: <129962.patch.7997c258db3f@nixpkgs.nixlore.dev>
+References: <129962@nixpkgs.nixlore.dev> <129962.patch.7997c258db3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129992#issuecomment-879524319
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129962#discussion_r669229300
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/development/libraries/libgnt/default.nix b/pkgs/development/libraries/libgnt/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    sha256 = "1n2bxg0ignn53c08cp69pj4sdg53kwlqn23rincyjmpr327fdhsy";
+> +  };
+> +
+> +  nativeBuildInputs = [ meson ninja pkg-config ]
+> +    ++ lib.optionals buildDocs [ gtk-doc docbook-xsl-nons ];
+> +
+> +  # python2 is optional but Pidgin does depend on it (and python3 won't be accepted in 2.x)
+> +  buildInputs = [ glib ncurses libxml2 python2 ];
 
-> Do you know if the license is gpl2Only or gpl2Plus?
-
-Fixed, thanks.
-
-> deprecated alias
-
-Fixed, thanks.
-
-> If you add with python3.pkgs; to the callPackages function in all-packages.nix we can just use buildPythonApplication, fetchPypi, etc. as inputs.
-
-Pulling all of python3.pkgs into scope is an anti-pattern in my opinion (just like pulling in all of lib is). At the cost of having to be a bit more specific, it becomes clear where things are coming from.
+How does that work when you are using python3 in Pidgin?
