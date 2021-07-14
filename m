@@ -1,15 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/51] haskellPackages: update stackage and hackage
-Date: Wed, 14 Jul 2021 11:12:49 +0000
-Message-ID: <129606.c879804573@nixpkgs.nixlore.dev>
-In-Reply-To: <129606@nixpkgs.nixlore.dev>
-References: <129606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.crate: mark broken
+Date: Wed, 14 Jul 2021 11:25:07 +0000
+Message-ID: <130017.rc669523426@nixpkgs.nixlore.dev>
+In-Reply-To: <130017.rc668452440@nixpkgs.nixlore.dev>
+References: <130017@nixpkgs.nixlore.dev> <130017.rc668452440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-879804573
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130017#discussion_r669523426
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the cedille failure may have been caused by the Agda update from 2.6.1.3 to 2.6.2, so cc @turion who I know works on agda. Likely another patch is required. I wonder if any other agda packages may be affected?
+> diff --git a/pkgs/development/python-modules/agate-sql/default.nix b/pkgs/development/python-modules/agate-sql/default.nix
+> @@ -22,7 +22,10 @@ buildPythonPackage rec {
+>  
+>    propagatedBuildInputs = [ agate sqlalchemy ];
+>  
+> -  checkInputs = [ crate nose geojson ];
+> +  # crate is broken with SQLAlchemy > 1.3
+> +  # These tests rely on crate, and make the whole build fail
+> +  #checkInputs = [ crate nose geojson ];
+> +  doCheck = false;
+
+Indeed, fixed. Thanks :)
