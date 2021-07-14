@@ -1,46 +1,38 @@
-From: "upkeep-bot" <foo@bar.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] vscodium: 1.57.1 -> 1.58.0
-Date: Wed, 14 Jul 2021 13:48:34 +0000
-Message-ID: <130181.patch.2201e7d8ce73@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] fishPlugins.done: 1.16.1 -> 1.16.3
+Date: Wed, 14 Jul 2021 13:48:35 +0000
+Message-ID: <130181.patch.b24129f9c9cb@nixpkgs.nixlore.dev>
 In-Reply-To: <130181@nixpkgs.nixlore.dev>
 References: <130181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/2201e7d8ce73625b65b481feeea7b62cac7f970b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/b24129f9c9cb5643234b9ac6d1237aafe6b29ed5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/vscodium.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/shells/fish/plugins/done.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 849f435eb368..62ce4aed9ea2 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -13,10 +13,10 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+diff --git a/pkgs/shells/fish/plugins/done.nix b/pkgs/shells/fish/plugins/done.nix
+index 25065b21fb14..8d1a14e19f23 100644
+--- a/pkgs/shells/fish/plugins/done.nix
++++ b/pkgs/shells/fish/plugins/done.nix
+@@ -2,13 +2,13 @@
  
-   sha256 = {
--    x86_64-linux = "16s3hznyrz9w0cns8fk3pzk9ai5dj9y5p4n1rf3hrpg5hi9yxi5j";
--    x86_64-darwin = "133p032c8gv3hx4x7kxdfhz4xvkpjmjnvy02sf05dxqv5nly4xx4";
--    aarch64-linux = "183f674qyrlz0wqx6x48z6jhl8z30zmwsj8021hqi8px5ny99l1f";
--    armv7l-linux = "0rf3ybha861r5pfp6rvh21abfagaiwqlsbxm7fhphrc5382lmxbs";
-+    x86_64-linux = "12pghdkkaz4rc174b7hxkq801hjb3l0cimpm7rzbwxxpi3dkdmbl";
-+    x86_64-darwin = "00gs6r3qgf313fml02953dw96in4rcjddsrxrzk17i3ik1rb1ipn";
-+    aarch64-linux = "0pbm474630j4l4rsh3v7i535xawb2xgiyg995f55mhgza9cs7lvl";
-+    armv7l-linux = "1cgda38drpb35q036vqsidbvhwbmqchvyxj6qzvl2ibn5s5bdwpm";
-   }.${system};
+ buildFishPlugin rec {
+   pname = "done";
+-  version = "1.16.1";
++  version = "1.16.3";
  
-   sourceRoot = {
-@@ -31,7 +31,7 @@ in
+   src = fetchFromGitHub {
+     owner = "franciscolourenco";
+     repo = "done";
+     rev = version;
+-    sha256 = "NFysKzRZgDXXZW/sUlZNu7ZpMCKwbjAhIfspSK3UqCY=";
++    sha256 = "Xld66z9vVp3kxikndZ9k/zlNvP0YSoSCNTBkJ8rT3uo=";
+   };
  
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.57.1";
-+    version = "1.58.0";
-     pname = "vscodium";
- 
-     executableName = "codium";
+   checkPlugins = [ fishtape ];
