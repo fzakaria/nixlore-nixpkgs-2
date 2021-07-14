@@ -1,13 +1,13 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] gnomeExtensions: Some more cleanup
-Date: Wed, 14 Jul 2021 00:00:32 +0000
-Message-ID: <124315.rc669187076@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jul 2021 00:04:43 +0000
+Message-ID: <124315.rc669188441@nixpkgs.nixlore.dev>
 In-Reply-To: <124315.rc669163844@nixpkgs.nixlore.dev>
 References: <124315@nixpkgs.nixlore.dev> <124315.rc669163844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r669187076
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r669188441
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  "EasyScreenCast@iacopodeenosee.gmail.com" = "easyScreenCast";
 > +  "gnome-fuzzy-app-search@gnome-shell-extensions.Czarlie.gitlab.com" = "fuzzy-app-search";
 
-I'm sorry, but I don't think I understand. Isn't this what we're already doing?
+Then I am not sure what you mean by “we can't easily override that actually” :smile_cat:
