@@ -1,17 +1,17 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neochat: 1.1.1 -> 1.2
-Date: Wed, 14 Jul 2021 16:49:40 +0000
-Message-ID: <130199.r706504365@nixpkgs.nixlore.dev>
-In-Reply-To: <130199@nixpkgs.nixlore.dev>
-References: <130199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.postcss-cli: add passthru.tests
+Date: Wed, 14 Jul 2021 16:55:19 +0000
+Message-ID: <130204.c880054426@nixpkgs.nixlore.dev>
+In-Reply-To: <130204@nixpkgs.nixlore.dev>
+References: <130204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130199#pullrequestreview-706504365
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130204#issuecomment-880054426
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This could be run as installCheckPhase instead.
 
-Reviewed-by: mjlbach <mjlbach@users.noreply.github.com>
+`installCheckPhase` doesn't have a clean environment. The lack of `node_modules` or related environment variables in the extra derivation is an important feature.
