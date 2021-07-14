@@ -1,78 +1,80 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] kweathercore: init at v0.4
-Date: Wed, 14 Jul 2021 05:28:55 +0000
-Message-ID: <130151.patch.847b2cec0dd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] kweather: init at 21.06
+Date: Wed, 14 Jul 2021 05:28:56 +0000
+Message-ID: <130151.patch.f50a6b50a59a@nixpkgs.nixlore.dev>
 In-Reply-To: <130151@nixpkgs.nixlore.dev>
 References: <130151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130151/commits/847b2cec0dd40f07dde8ad9fb12a1cca90aceca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130151/commits/f50a6b50a59a8ef66483b6cf41b0a0a8a5502c0f
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why 0.4 when 0.5 is tagged? Because current kweather depends on 0.4 and
-won't build with 0.5...
-
-¯\_(ツ)_/¯
 ---
- .../libraries/kweathercore/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/qt5-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/libraries/kweathercore/default.nix
+ pkgs/applications/plasma-mobile/default.nix  |  1 +
+ pkgs/applications/plasma-mobile/kweather.nix | 42 ++++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/plasma-mobile/kweather.nix
 
-diff --git a/pkgs/development/libraries/kweathercore/default.nix b/pkgs/development/libraries/kweathercore/default.nix
+diff --git a/pkgs/applications/plasma-mobile/default.nix b/pkgs/applications/plasma-mobile/default.nix
+index d02bf4b9f396..04532ea18e14 100644
+--- a/pkgs/applications/plasma-mobile/default.nix
++++ b/pkgs/applications/plasma-mobile/default.nix
+@@ -70,6 +70,7 @@ let
+       koko = callPackage ./koko.nix {};
+       krecorder = callPackage ./krecorder.nix {};
+       ktrip = callPackage ./ktrip.nix {};
++      kweather = callPackage ./kweather.nix {};
+       plasma-dialer = callPackage ./plasma-dialer.nix {};
+       plasma-phonebook = callPackage ./plasma-phonebook.nix {};
+       spacebar = callPackage ./spacebar.nix {};
+diff --git a/pkgs/applications/plasma-mobile/kweather.nix b/pkgs/applications/plasma-mobile/kweather.nix
 new file mode 100644
-index 000000000000..8ab5d358e5c9
+index 000000000000..8d12c76646b5
 --- /dev/null
-+++ b/pkgs/development/libraries/kweathercore/default.nix
-@@ -0,0 +1,35 @@
-+{ mkDerivation
-+, lib
-+, fetchFromGitLab
++++ b/pkgs/applications/plasma-mobile/kweather.nix
+@@ -0,0 +1,42 @@
++{ lib
++, mkDerivation
++
++, cmake
 +, extra-cmake-modules
++
++, kconfig
 +, ki18n
-+, qtlocation
++, kirigami2
++, knotifications
++, kquickcharts
++, kweathercore
++, plasma-framework
++, qtquickcontrols2
 +}:
 +
 +mkDerivation rec {
-+  pname = "kweathercore";
-+  version = "0.4";
++  pname = "kweather";
 +
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "libraries";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0mwmkr1xg0mcgbjgzp04chf55xyrgf0gndg3hs4c21bfjpy1gp3k";
-+  };
-+
-+  buildInputs = [
-+    ki18n
-+    qtlocation
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
 +  ];
 +
-+  nativeBuildInputs = [ extra-cmake-modules ];
++  buildInputs = [
++    kconfig
++    ki18n
++    kirigami2
++    knotifications
++    kquickcharts
++    kweathercore
++    plasma-framework
++    qtquickcontrols2
++  ];
 +
 +  meta = with lib; {
-+    license = [ licenses.cc0 ];
-+    maintainers = [ maintainers.samueldr ];
-+    description = ''
-+      Library to facilitate retrieval of weather information including forecasts and alerts
-+    '';
++    description = "Weather application for Plasma Mobile";
++    homepage = "https://invent.kde.org/plasma-mobile/kweather";
++    license = with licenses; [ gpl2Plus cc-by-40 ];
++    maintainers = with maintainers; [ samueldr ];
 +  };
 +}
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index a5adec5d78f6..6a9450125b8e 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -108,6 +108,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
- 
-   kquickimageedit = callPackage ../development/libraries/kquickimageedit { };
- 
-+  kweathercore = libsForQt5.callPackage ../development/libraries/kweathercore { };
-+
-   ldutils = callPackage ../development/libraries/ldutils { };
- 
-   libcommuni = callPackage ../development/libraries/libcommuni { };
