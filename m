@@ -1,29 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ko: init at 0.8.3
-Date: Wed, 14 Jul 2021 01:06:30 +0000
-Message-ID: <130145.rc669207956@nixpkgs.nixlore.dev>
-In-Reply-To: <130145.rc669198533@nixpkgs.nixlore.dev>
-References: <130145@nixpkgs.nixlore.dev> <130145.rc669198533@nixpkgs.nixlore.dev>
+Subject: Re: clickhouse does not get built by Hydra
+Date: Wed, 14 Jul 2021 01:11:28 +0000
+Message-ID: <130101.c879506170@nixpkgs.nixlore.dev>
+In-Reply-To: <130101@nixpkgs.nixlore.dev>
+References: <130101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130145#discussion_r669207956
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130101#issuecomment-879506170
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ko/default.nix b/pkgs/development/tools/ko/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  pname = "ko";
-> +  version = "0.8.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "google";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    leaveDotGit = true;
+> I wonder if there is a way to reduce this somehow?
 
-> This is required for running tests.
+A big submodule of clickhouse is `llvm`, which according to [their docs](https://github.com/ClickHouse-Extras/llvm/tree/8f24d507c1cfeec66d27f48fe74518fd278e2d25):
 
-Can we patch the tests instead or just skip the ones relying on it?
+> Allows to bundle LLVM inside ClickHouse repository. This is intended for reproducible builds, that continue to work regardless to changes of compile options and ABI changes.
+
+> The usage of this repository is not necessarily.
+
+Not compiling `llvm` as part of clickhouse would also save a lot of build time.
