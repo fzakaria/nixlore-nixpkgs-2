@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: add password_file option to scrapeConfig's basic_auth
-Date: Sat, 10 Jul 2021 19:18:38 +0000
-Message-ID: <123252.merged.1625944718@nixpkgs.nixlore.dev>
-In-Reply-To: <123252@nixpkgs.nixlore.dev>
-References: <123252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdhomerun-config-gui: install path correction and warning about libhdhomerun version added
+Date: Wed, 14 Jul 2021 00:50:31 +0000
+Message-ID: <123390.c879498715@nixpkgs.nixlore.dev>
+In-Reply-To: <123390@nixpkgs.nixlore.dev>
+References: <123390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123252
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123390#issuecomment-879498715
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 336494e19f4110a9024f994a5628743f77fbade2.
+> @SuperSandro2000 There's still a merge conflict which seems to be the placement of the new comment: [#123390 (conflicts)](https://github.com/NixOS/nixpkgs/pull/123390/conflicts)
+> 
+> Where you I put the comment to resolve it?
+
+rebase the PR and resolve the merge conflict.
