@@ -1,35 +1,74 @@
-From: "D Anzorge" <d.anzorge@gmail.com>
+From: "Matthew Leach" <dev@mattleach.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] git-cola: avoid double wrapping
-Date: Wed, 14 Jul 2021 13:48:59 +0000
-Message-ID: <130181.patch.e3e3baf498c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] portaudio: 190600-20161030 -> 190700_20210406
+Date: Wed, 14 Jul 2021 13:49:00 +0000
+Message-ID: <130181.patch.9d1ef5706ad5@nixpkgs.nixlore.dev>
 In-Reply-To: <130181@nixpkgs.nixlore.dev>
 References: <130181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/e3e3baf498c8ad25fc20eb8b636821afd2ff5f16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/9d1ef5706ad5fc0e4231f98f3c23eb31a476c614
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Build the latest port audio.  Also fix the build on apple silicon.
 ---
- .../version-management/git-and-tools/git-cola/default.nix   | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../libraries/portaudio/default.nix           | 36 +++++++++----------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-cola/default.nix b/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
-index ba51824fe842..f0ff57b2cb0a 100644
---- a/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
-@@ -20,10 +20,8 @@ in buildPythonApplication rec {
- 
-   doCheck = false;
- 
--  postFixup = ''
--    wrapQtApp $out/bin/git-cola
--    wrapQtApp $out/bin/git-dag
+diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
+index efa68146e8d8..7f5818ae1bbb 100644
+--- a/pkgs/development/libraries/portaudio/default.nix
++++ b/pkgs/development/libraries/portaudio/default.nix
+@@ -1,32 +1,32 @@
+-{ lib, stdenv, fetchurl, alsa-lib, pkg-config, libjack2
+-, AudioUnit, AudioToolbox, CoreAudio, CoreServices, Carbon }:
 -
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-   '';
+-stdenv.mkDerivation {
+-  name = "portaudio-190600-20161030";
++{ lib
++, stdenv
++, fetchurl
++, alsa-lib
++, pkg-config
++, AudioUnit
++, AudioToolbox
++, CoreAudio
++, CoreServices
++, Carbon }:
++
++stdenv.mkDerivation rec {
++  pname = "portaudio";
++  version =  "190700_20210406";
  
-   meta = with lib; {
+   src = fetchurl {
+-    url = "http://www.portaudio.com/archives/pa_stable_v190600_20161030.tgz";
+-    sha256 = "04qmin6nj144b8qb9kkd9a52xfvm0qdgm8bg8jbl7s3frmyiv8pm";
++    url = "http://files.portaudio.com/archives/pa_stable_v${version}.tgz";
++    sha256 = "1vrdrd42jsnffh6rq8ap2c6fr4g9fcld89z649fs06bwqx1bzvs7";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ libjack2 ]
+-    ++ lib.optional (!stdenv.isDarwin) alsa-lib;
++  buildInputs = lib.optional (!stdenv.isDarwin) alsa-lib;
+ 
+   configureFlags = [ "--disable-mac-universal" "--enable-cxx" ];
+ 
+-  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=nullability-inferred-on-nested-type -Wno-error=nullability-completeness-on-arrays";
++  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-const-int-float-conversion -Wno-error=nullability-completeness-on-arrays";
+ 
+   propagatedBuildInputs = lib.optionals stdenv.isDarwin [ AudioUnit AudioToolbox CoreAudio CoreServices Carbon ];
+ 
+-  patchPhase = lib.optionalString stdenv.isDarwin ''
+-    sed -i '50 i\
+-      #include <CoreAudio/AudioHardware.h>\
+-      #include <CoreAudio/AudioHardwareBase.h>\
+-      #include <CoreAudio/AudioHardwareDeprecated.h>' \
+-      include/pa_mac_core.h
+-  '';
+-
+   # not sure why, but all the headers seem to be installed by the make install
+   installPhase = ''
+     make install
