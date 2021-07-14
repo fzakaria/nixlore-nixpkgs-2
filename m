@@ -1,39 +1,48 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dqlite: 1.7.0 -> 1.8.0
-Date: Wed, 14 Jul 2021 13:46:06 +0000
-Message-ID: <130180.patch.39682c11090a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lxd: 4.15 -> 4.16
+Date: Wed, 14 Jul 2021 13:46:07 +0000
+Message-ID: <130180.patch.77898696a852@nixpkgs.nixlore.dev>
 In-Reply-To: <130180@nixpkgs.nixlore.dev>
 References: <130180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130180/commits/39682c11090ada5128322dec615e9cb5818550cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130180/commits/77898696a8522fe342d5936ba5c8d83642572da9
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/canonical/dqlite/releases/tag/v1.8.0
 ---
- pkgs/development/libraries/dqlite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/lxd/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/dqlite/default.nix b/pkgs/development/libraries/dqlite/default.nix
-index 83e63abb3c6b..15785d25fe2f 100644
---- a/pkgs/development/libraries/dqlite/default.nix
-+++ b/pkgs/development/libraries/dqlite/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
+index fde3e829cc1e..ac831c9da482 100644
+--- a/pkgs/tools/admin/lxd/default.nix
++++ b/pkgs/tools/admin/lxd/default.nix
+@@ -19,13 +19,13 @@ let
+ in
+ buildGoPackage rec {
+   pname = "lxd";
+-  version = "4.15";
++  version = "4.16";
  
- stdenv.mkDerivation rec {
-   pname = "dqlite";
--  version = "1.7.0";
-+  version = "1.8.0";
+   goPackagePath = "github.com/lxc/lxd";
  
-   src = fetchFromGitHub {
-     owner = "canonical";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-lCMTmKnDv/fb5fP/Ch8AwpuNfmR+gecxeIweO6hHj5U=";
-+    sha256 = "0ghvwlgj5574kpgc53bfhqp4437xxvr05061wwxplpjxn37hy26d";
+   src = fetchurl {
+     url = "https://linuxcontainers.org/downloads/lxd/lxd-${version}.tar.gz";
+-    sha256 = "sha256-UXipGNWclBKgr0r0wav85Gnhp2SXkTvDFr9gKJWismU=";
++    sha256 = "1da9avmxs8sy92d9nrdgry2x685ral58zgf89yr88qxc0llbzq7r";
    };
  
-   nativeBuildInputs = [ autoreconfHook file pkg-config ];
+   postPatch = ''
+@@ -40,6 +40,9 @@ buildGoPackage rec {
+     cp -r _dist/src/* ../../..
+     popd
+ 
++    # required for go-dqlite. See: https://github.com/lxc/lxd/pull/8939
++    export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
++
+     makeFlagsArray+=("-tags libsqlite3")
+   '';
+ 
