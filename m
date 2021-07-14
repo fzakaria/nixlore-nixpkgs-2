@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang: darwin: apple silicon: linker fails with 'mktemp: illegal option -- p'
-Date: Wed, 14 Jul 2021 07:11:01 +0000
-Message-ID: <130132.c879651240@nixpkgs.nixlore.dev>
-In-Reply-To: <130132@nixpkgs.nixlore.dev>
-References: <130132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhythmbox: add support for more features (depend on more libraries)
+Date: Wed, 14 Jul 2021 07:17:03 +0000
+Message-ID: <130118.r705932417@nixpkgs.nixlore.dev>
+In-Reply-To: <130118@nixpkgs.nixlore.dev>
+References: <130118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130132#issuecomment-879651240
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130118#pullrequestreview-705932417
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @toonn @thefloweringash
+Approved.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
