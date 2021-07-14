@@ -1,39 +1,121 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 78.11.0 -> 78.12.0
-Date: Wed, 14 Jul 2021 19:34:56 +0000
-Message-ID: <130215.patch.edb21b3dbce7@nixpkgs.nixlore.dev>
-In-Reply-To: <130215@nixpkgs.nixlore.dev>
-References: <130215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: compile nvidia-uvm.ko with HMM support
+Date: Wed, 14 Jul 2021 19:36:24 +0000
+Message-ID: <130153.c880156305@nixpkgs.nixlore.dev>
+In-Reply-To: <130153@nixpkgs.nixlore.dev>
+References: <130153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130215/commits/edb21b3dbce791b09822a14d2de17401cf494ebe
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130153#issuecomment-880156305
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db3297a081c0af1c2f1203ad927654184fe133b0)
----
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 130153` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 026f8d41b4a1..4e17cbe6b444 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -73,13 +73,13 @@ assert waylandSupport -> gtk3Support == true;
- 
- stdenv.mkDerivation rec {
-   pname = "thunderbird";
--  version = "78.11.0";
-+  version = "78.12.0";
- 
-   src = fetchurl {
-     url =
-       "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
-     sha512 =
--      "1m12kx830pfzvby8j9i5nb9c5v71vlg4wr0qrjgg3pw5ml9j5x7myrqyfd49l2qppm3xjn08srvmf45avnwq0lrys4sb83iwsd46sf6";
-+      "8a9275f6a454b16215e9440d8b68926e56221dbb416f77ea0cd0a42853bdd26f35514e792564879c387271bd43d8ee966577f133f8ae7781f43e8bec9ab78696";
-   };
- 
-   nativeBuildInputs = [
+  20 packages marked as broken and skipped:
+
+- linuxPackages-libre.nvidia_x11
+- linuxPackages-libre.nvidia_x11_beta
+- linuxPackages-libre.nvidia_x11_legacy340
+- linuxPackages-libre.nvidia_x11_legacy390
+- linuxPackages-libre.nvidia_x11_vulkan_beta
+- linuxPackages_hardkernel_4_14.nvidia_x11
+- linuxPackages_hardkernel_4_14.nvidia_x11_beta
+- linuxPackages_hardkernel_4_14.nvidia_x11_legacy340
+- linuxPackages_hardkernel_4_14.nvidia_x11_legacy390
+- linuxPackages_hardkernel_4_14.nvidia_x11_vulkan_beta
+- linuxPackages_hardkernel_latest.nvidia_x11
+- linuxPackages_hardkernel_latest.nvidia_x11_beta
+- linuxPackages_hardkernel_latest.nvidia_x11_legacy340
+- linuxPackages_hardkernel_latest.nvidia_x11_legacy390
+- linuxPackages_hardkernel_latest.nvidia_x11_vulkan_beta
+- linuxPackages_latest-libre.nvidia_x11
+- linuxPackages_latest-libre.nvidia_x11_beta
+- linuxPackages_latest-libre.nvidia_x11_legacy340
+- linuxPackages_latest-libre.nvidia_x11_legacy390
+- linuxPackages_latest-libre.nvidia_x11_vulkan_beta
+
+  22 packages failed to build:
+
+- linuxPackages.nvidia_x11_legacy340 (linuxPackages_5_10.nvidia_x11_legacy340)
+- linuxPackages_5_12.nvidia_x11_legacy340
+- linuxPackages_5_12.nvidia_x11_vulkan_beta
+- linuxPackages_5_13.nvidia_x11 (linuxPackages_latest.nvidia_x11)
+- linuxPackages_5_13.nvidia_x11_legacy340 (linuxPackages_latest.nvidia_x11_legacy340)
+- linuxPackages_5_13.nvidia_x11_legacy390 (linuxPackages_latest.nvidia_x11_legacy390)
+- linuxPackages_5_13.nvidia_x11_vulkan_beta (linuxPackages_latest.nvidia_x11_vulkan_beta)
+- linuxPackages_hardened.nvidia_x11_legacy340
+- linuxPackages_latest_hardened.nvidia_x11_legacy340
+- linuxPackages_latest_hardened.nvidia_x11_vulkan_beta
+- linuxPackages_lqx.nvidia_x11_legacy340
+- linuxPackages_lqx.nvidia_x11_vulkan_beta
+- linuxPackages_testing_bcachefs.nvidia_x11
+- linuxPackages_testing_bcachefs.nvidia_x11_legacy340
+- linuxPackages_testing_bcachefs.nvidia_x11_legacy390
+- linuxPackages_testing_bcachefs.nvidia_x11_vulkan_beta
+- linuxPackages_xanmod.nvidia_x11
+- linuxPackages_xanmod.nvidia_x11_legacy340
+- linuxPackages_xanmod.nvidia_x11_legacy390
+- linuxPackages_xanmod.nvidia_x11_vulkan_beta
+- linuxPackages_zen.nvidia_x11_legacy340
+- linuxPackages_zen.nvidia_x11_vulkan_beta
+
+  55 packages built:
+
+- bumblebee
+- geekbench
+- gwe
+- linuxPackages.nvidia_x11 (linuxPackages_5_10.nvidia_x11)
+- linuxPackages.nvidia_x11_beta (linuxPackages_5_10.nvidia_x11_beta)
+- linuxPackages.nvidia_x11_legacy390 (linuxPackages_5_10.nvidia_x11_legacy390)
+- linuxPackages.nvidia_x11_vulkan_beta (linuxPackages_5_10.nvidia_x11_vulkan_beta)
+- linuxPackages_4_14.nvidia_x11
+- linuxPackages_4_14.nvidia_x11_beta
+- linuxPackages_4_14.nvidia_x11_legacy340
+- linuxPackages_4_14.nvidia_x11_legacy390
+- linuxPackages_4_14.nvidia_x11_vulkan_beta
+- linuxPackages_4_19.nvidia_x11
+- linuxPackages_4_19.nvidia_x11_beta
+- linuxPackages_4_19.nvidia_x11_legacy340
+- linuxPackages_4_19.nvidia_x11_legacy390
+- linuxPackages_4_19.nvidia_x11_vulkan_beta
+- linuxPackages_4_4.nvidia_x11
+- linuxPackages_4_4.nvidia_x11_beta
+- linuxPackages_4_4.nvidia_x11_legacy340
+- linuxPackages_4_4.nvidia_x11_legacy390
+- linuxPackages_4_4.nvidia_x11_vulkan_beta
+- linuxPackages_4_9.nvidia_x11
+- linuxPackages_4_9.nvidia_x11_beta
+- linuxPackages_4_9.nvidia_x11_legacy340
+- linuxPackages_4_9.nvidia_x11_legacy390
+- linuxPackages_4_9.nvidia_x11_vulkan_beta
+- linuxPackages_5_12.nvidia_x11
+- linuxPackages_5_12.nvidia_x11_beta
+- linuxPackages_5_12.nvidia_x11_legacy390
+- linuxPackages_5_13.nvidia_x11_beta (linuxPackages_latest.nvidia_x11_beta)
+- linuxPackages_5_4.nvidia_x11
+- linuxPackages_5_4.nvidia_x11_beta
+- linuxPackages_5_4.nvidia_x11_legacy340
+- linuxPackages_5_4.nvidia_x11_legacy390
+- linuxPackages_5_4.nvidia_x11_vulkan_beta
+- linuxPackages_hardened.nvidia_x11
+- linuxPackages_hardened.nvidia_x11_beta
+- linuxPackages_hardened.nvidia_x11_legacy390
+- linuxPackages_hardened.nvidia_x11_vulkan_beta
+- linuxPackages_latest_hardened.nvidia_x11
+- linuxPackages_latest_hardened.nvidia_x11_beta
+- linuxPackages_latest_hardened.nvidia_x11_legacy390
+- linuxPackages_lqx.nvidia_x11
+- linuxPackages_lqx.nvidia_x11_beta
+- linuxPackages_lqx.nvidia_x11_legacy390
+- linuxPackages_testing_bcachefs.nvidia_x11_beta
+- linuxPackages_xanmod.nvidia_x11_beta
+- linuxPackages_zen.nvidia_x11
+- linuxPackages_zen.nvidia_x11_beta
+- linuxPackages_zen.nvidia_x11_legacy390
+- primus
+- python38Packages.TheanoWithCuda
+- python39Packages.TheanoWithCuda
+- xpraWithNvenc
