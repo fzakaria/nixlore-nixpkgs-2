@@ -1,121 +1,36 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: compile nvidia-uvm.ko with HMM support
-Date: Wed, 14 Jul 2021 19:36:24 +0000
-Message-ID: <130153.c880156305@nixpkgs.nixlore.dev>
-In-Reply-To: <130153@nixpkgs.nixlore.dev>
-References: <130153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pypck: 0.7.9 -> 0.7.10
+Date: Wed, 14 Jul 2021 19:37:05 +0000
+Message-ID: <130216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130153#issuecomment-880156305
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130216
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130153` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.7.10
 
-  20 packages marked as broken and skipped:
+Change log: https://github.com/alengwenus/pypck/releases/tag/0.7.10
 
-- linuxPackages-libre.nvidia_x11
-- linuxPackages-libre.nvidia_x11_beta
-- linuxPackages-libre.nvidia_x11_legacy340
-- linuxPackages-libre.nvidia_x11_legacy390
-- linuxPackages-libre.nvidia_x11_vulkan_beta
-- linuxPackages_hardkernel_4_14.nvidia_x11
-- linuxPackages_hardkernel_4_14.nvidia_x11_beta
-- linuxPackages_hardkernel_4_14.nvidia_x11_legacy340
-- linuxPackages_hardkernel_4_14.nvidia_x11_legacy390
-- linuxPackages_hardkernel_4_14.nvidia_x11_vulkan_beta
-- linuxPackages_hardkernel_latest.nvidia_x11
-- linuxPackages_hardkernel_latest.nvidia_x11_beta
-- linuxPackages_hardkernel_latest.nvidia_x11_legacy340
-- linuxPackages_hardkernel_latest.nvidia_x11_legacy390
-- linuxPackages_hardkernel_latest.nvidia_x11_vulkan_beta
-- linuxPackages_latest-libre.nvidia_x11
-- linuxPackages_latest-libre.nvidia_x11_beta
-- linuxPackages_latest-libre.nvidia_x11_legacy340
-- linuxPackages_latest-libre.nvidia_x11_legacy390
-- linuxPackages_latest-libre.nvidia_x11_vulkan_beta
+###### Things done
 
-  22 packages failed to build:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- linuxPackages.nvidia_x11_legacy340 (linuxPackages_5_10.nvidia_x11_legacy340)
-- linuxPackages_5_12.nvidia_x11_legacy340
-- linuxPackages_5_12.nvidia_x11_vulkan_beta
-- linuxPackages_5_13.nvidia_x11 (linuxPackages_latest.nvidia_x11)
-- linuxPackages_5_13.nvidia_x11_legacy340 (linuxPackages_latest.nvidia_x11_legacy340)
-- linuxPackages_5_13.nvidia_x11_legacy390 (linuxPackages_latest.nvidia_x11_legacy390)
-- linuxPackages_5_13.nvidia_x11_vulkan_beta (linuxPackages_latest.nvidia_x11_vulkan_beta)
-- linuxPackages_hardened.nvidia_x11_legacy340
-- linuxPackages_latest_hardened.nvidia_x11_legacy340
-- linuxPackages_latest_hardened.nvidia_x11_vulkan_beta
-- linuxPackages_lqx.nvidia_x11_legacy340
-- linuxPackages_lqx.nvidia_x11_vulkan_beta
-- linuxPackages_testing_bcachefs.nvidia_x11
-- linuxPackages_testing_bcachefs.nvidia_x11_legacy340
-- linuxPackages_testing_bcachefs.nvidia_x11_legacy390
-- linuxPackages_testing_bcachefs.nvidia_x11_vulkan_beta
-- linuxPackages_xanmod.nvidia_x11
-- linuxPackages_xanmod.nvidia_x11_legacy340
-- linuxPackages_xanmod.nvidia_x11_legacy390
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta
-- linuxPackages_zen.nvidia_x11_legacy340
-- linuxPackages_zen.nvidia_x11_vulkan_beta
-
-  55 packages built:
-
-- bumblebee
-- geekbench
-- gwe
-- linuxPackages.nvidia_x11 (linuxPackages_5_10.nvidia_x11)
-- linuxPackages.nvidia_x11_beta (linuxPackages_5_10.nvidia_x11_beta)
-- linuxPackages.nvidia_x11_legacy390 (linuxPackages_5_10.nvidia_x11_legacy390)
-- linuxPackages.nvidia_x11_vulkan_beta (linuxPackages_5_10.nvidia_x11_vulkan_beta)
-- linuxPackages_4_14.nvidia_x11
-- linuxPackages_4_14.nvidia_x11_beta
-- linuxPackages_4_14.nvidia_x11_legacy340
-- linuxPackages_4_14.nvidia_x11_legacy390
-- linuxPackages_4_14.nvidia_x11_vulkan_beta
-- linuxPackages_4_19.nvidia_x11
-- linuxPackages_4_19.nvidia_x11_beta
-- linuxPackages_4_19.nvidia_x11_legacy340
-- linuxPackages_4_19.nvidia_x11_legacy390
-- linuxPackages_4_19.nvidia_x11_vulkan_beta
-- linuxPackages_4_4.nvidia_x11
-- linuxPackages_4_4.nvidia_x11_beta
-- linuxPackages_4_4.nvidia_x11_legacy340
-- linuxPackages_4_4.nvidia_x11_legacy390
-- linuxPackages_4_4.nvidia_x11_vulkan_beta
-- linuxPackages_4_9.nvidia_x11
-- linuxPackages_4_9.nvidia_x11_beta
-- linuxPackages_4_9.nvidia_x11_legacy340
-- linuxPackages_4_9.nvidia_x11_legacy390
-- linuxPackages_4_9.nvidia_x11_vulkan_beta
-- linuxPackages_5_12.nvidia_x11
-- linuxPackages_5_12.nvidia_x11_beta
-- linuxPackages_5_12.nvidia_x11_legacy390
-- linuxPackages_5_13.nvidia_x11_beta (linuxPackages_latest.nvidia_x11_beta)
-- linuxPackages_5_4.nvidia_x11
-- linuxPackages_5_4.nvidia_x11_beta
-- linuxPackages_5_4.nvidia_x11_legacy340
-- linuxPackages_5_4.nvidia_x11_legacy390
-- linuxPackages_5_4.nvidia_x11_vulkan_beta
-- linuxPackages_hardened.nvidia_x11
-- linuxPackages_hardened.nvidia_x11_beta
-- linuxPackages_hardened.nvidia_x11_legacy390
-- linuxPackages_hardened.nvidia_x11_vulkan_beta
-- linuxPackages_latest_hardened.nvidia_x11
-- linuxPackages_latest_hardened.nvidia_x11_beta
-- linuxPackages_latest_hardened.nvidia_x11_legacy390
-- linuxPackages_lqx.nvidia_x11
-- linuxPackages_lqx.nvidia_x11_beta
-- linuxPackages_lqx.nvidia_x11_legacy390
-- linuxPackages_testing_bcachefs.nvidia_x11_beta
-- linuxPackages_xanmod.nvidia_x11_beta
-- linuxPackages_zen.nvidia_x11
-- linuxPackages_zen.nvidia_x11_beta
-- linuxPackages_zen.nvidia_x11_legacy390
-- primus
-- python38Packages.TheanoWithCuda
-- python39Packages.TheanoWithCuda
-- xpraWithNvenc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130216
+base-commit: cd4d1621cd0e9cb591c81479d38b960431675ce0
