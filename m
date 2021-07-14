@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: groundwork to enable LLVM/LTO builds
-Date: Wed, 14 Jul 2021 08:14:10 +0000
-Message-ID: <129806.c879691764@nixpkgs.nixlore.dev>
-In-Reply-To: <129806@nixpkgs.nixlore.dev>
-References: <129806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake/lib.nixosSystem: add `_file`-keys for error-location if needed
+Date: Wed, 14 Jul 2021 08:15:09 +0000
+Message-ID: <129924.c879692423@nixpkgs.nixlore.dev>
+In-Reply-To: <129924@nixpkgs.nixlore.dev>
+References: <129924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129806#issuecomment-879691764
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129924#issuecomment-879692423
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does linux_4_19 and linux_5_12 build on your machine? I am re-running the build to get better logs.
-
-**Update** ignore this report somehow the reported broken builds are unreliable.
+Squashed this together to have a nicer commit-message and re-checked this. Would merge in a minute as several folks are fine with this in the current state :)
