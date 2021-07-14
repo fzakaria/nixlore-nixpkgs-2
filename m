@@ -1,27 +1,19 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-colors: init at 3.0.1
-Date: Wed, 14 Jul 2021 11:55:15 +0000
-Message-ID: <129972.rc669542923@nixpkgs.nixlore.dev>
-In-Reply-To: <129972.rc669209836@nixpkgs.nixlore.dev>
-References: <129972@nixpkgs.nixlore.dev> <129972.rc669209836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgbackup: 1.1.16 -> 1.1.17
+Date: Wed, 14 Jul 2021 11:55:48 +0000
+Message-ID: <130051.c879828444@nixpkgs.nixlore.dev>
+In-Reply-To: <130051@nixpkgs.nixlore.dev>
+References: <130051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129972#discussion_r669542923
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130051#issuecomment-879828444
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/terminal-colors/default.nix b/pkgs/applications/misc/terminal-colors/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    ''
-> +      sed -r -i "3s/([0-9.]+)/$pname - \1\\n/" ./$pname
-> +    ''
-> +    # Upstream shebang uses /usr/bin/env, which is not present in Nix
-> +    # sandbox, so we need to patch it before running help2man, otherwise
-> +    # it would fail with "no such file or directory".
-> +    + ''
-> +      patchShebangs .
+I'm guessing it was a dependency issue. I'm a little bit concerned since at present I definetly have and use borgbackup on darwin. When this is release, I'll have a look at why this breaks. I'll mention in the PR when I have a look (if you don't mind of course)
 
-Fixed.
+Don't worry about the formatting thing. It really is a tiny thing, just if you have time next time.
+
+Thank you for doing the PR!
