@@ -1,71 +1,88 @@
-From: "Malte Voos" <malte@malvo.org>
+From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] n2n: init at 2.8
-Date: Wed, 14 Jul 2021 13:48:07 +0000
-Message-ID: <130181.patch.2e090199f602@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] golden-cheetah: 3.5 -> 3.6-DEV2107
+Date: Wed, 14 Jul 2021 13:48:08 +0000
+Message-ID: <130181.patch.b1fdeba5408f@nixpkgs.nixlore.dev>
 In-Reply-To: <130181@nixpkgs.nixlore.dev>
 References: <130181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/2e090199f60254009a5206e684f6b0aac5c43800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/b1fdeba5408f65d5779af4423114f18b13022901
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/n2n/default.nix | 32 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/networking/n2n/default.nix
+The licence has been modified upstream ([1]).
 
-diff --git a/pkgs/tools/networking/n2n/default.nix b/pkgs/tools/networking/n2n/default.nix
-new file mode 100644
-index 000000000000..aec4a1c5f530
---- /dev/null
-+++ b/pkgs/tools/networking/n2n/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "n2n";
-+  version = "2.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "ntop";
-+    repo = "n2n";
-+    rev = version;
-+    hash = "sha256-2xJ8gYVZJZoKs6PZ/9GacgxQ+/3tmnRntT1AbPe1At4=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+
-+  postPatch = ''
-+    patchShebangs autogen.sh
-+  '';
-+
-+  preAutoreconf = ''
-+    ./autogen.sh
-+  '';
-+
-+  PREFIX = placeholder "out";
-+
-+  meta = with lib; {
-+    description = "Peer-to-peer VPN";
-+    homepage = "https://www.ntop.org/products/n2n/";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ malvo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3ca6d840318f..f53f08e1da94 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3067,6 +3067,8 @@ in
+[1]
+https://github.com/GoldenCheetah/GoldenCheetah/commit/d2a8951c93191dd665c76ec28014f3cdc4212713
+---
+ .../misc/golden-cheetah/default.nix           | 20 ++++++++-----------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/misc/golden-cheetah/default.nix b/pkgs/applications/misc/golden-cheetah/default.nix
+index c3b9a3226a3c..53c0a96060e7 100644
+--- a/pkgs/applications/misc/golden-cheetah/default.nix
++++ b/pkgs/applications/misc/golden-cheetah/default.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchFromGitHub, fetchpatch, mkDerivation
+ , qtbase, qtsvg, qtserialport, qtwebengine, qtmultimedia, qttools
+-, qtconnectivity, qtcharts, libusb-compat-0_1
++, qtconnectivity, qtcharts, libusb-compat-0_1, gsl, blas
+ , bison, flex, zlib, qmake, makeDesktopItem, makeWrapper
+ }:
  
-   mq-cli = callPackage ../tools/system/mq-cli { };
+@@ -16,18 +16,18 @@ let
+   };
+ in mkDerivation rec {
+   pname = "golden-cheetah";
+-  version = "3.5";
++  version = "3.6-DEV2107";
  
-+  n2n = callPackage ../tools/networking/n2n { };
-+
-   nextdns = callPackage ../applications/networking/nextdns { };
+   src = fetchFromGitHub {
+     owner = "GoldenCheetah";
+     repo = "GoldenCheetah";
+-    rev = "V${version}";
+-    sha256 = "1lyd0b2s3s9c2ppj7l4hf3s4gfzscaaam2pbiaby714bi9nr0ka7";
++    rev = "v${version}";
++    sha256 = "1d54x3pv27w1ys2f5l7gnfhyijhgcgdjnq1c1mj7hvg35dmh054d";
+   };
  
-   ngadmin = callPackage ../applications/networking/ngadmin { };
+   buildInputs = [
+     qtbase qtsvg qtserialport qtwebengine qtmultimedia qttools zlib
+-    qtconnectivity qtcharts libusb-compat-0_1
++    qtconnectivity qtcharts libusb-compat-0_1 gsl blas
+   ];
+   nativeBuildInputs = [ flex makeWrapper qmake bison ];
+ 
+@@ -40,9 +40,9 @@ in mkDerivation rec {
+     })
+   ];
+ 
+-  NIX_LDFLAGS = "-lz";
++  NIX_LDFLAGS = "-lz -lgsl -lblas";
+ 
+-  qtWrapperArgs = [ "--set LD_LIBRARY_PATH ${zlib.out}/lib" ];
++  qtWrapperArgs = [ "--prefix" "LD_LIBRARY_PATH" ":" "${zlib.out}/lib" ];
+ 
+   preConfigure = ''
+     cp src/gcconfig.pri.in src/gcconfig.pri
+@@ -52,10 +52,6 @@ in mkDerivation rec {
+     echo 'LIBUSB_INCLUDE = ${libusb-compat-0_1.dev}/include' >> src/gcconfig.pri
+     echo 'LIBUSB_LIBS = -L${libusb-compat-0_1}/lib -lusb' >> src/gcconfig.pri
+     sed -i -e '21,23d' qwt/qwtconfig.pri # Removed forced installation to /usr/local
+-
+-    # Use qtwebengine instead of qtwebkit
+-    substituteInPlace src/gcconfig.pri \
+-      --replace "#DEFINES += NOWEBKIT" "DEFINES += NOWEBKIT"
+   '';
+ 
+   installPhase = ''
+@@ -73,6 +69,6 @@ in mkDerivation rec {
+     description = "Performance software for cyclists, runners and triathletes";
+     platforms = platforms.linux;
+     maintainers = [ ];
+-    license = licenses.gpl3;
++    license = licenses.gpl2Plus;
+   };
+ }
