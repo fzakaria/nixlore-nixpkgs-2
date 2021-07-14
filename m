@@ -1,34 +1,42 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] linkerd: set default channel release to stable + minor refactor
-Date: Wed, 14 Jul 2021 13:48:25 +0000
-Message-ID: <130181.patch.cfd92fd38c3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] trivy: 0.18.3 -> 0.19.0
+Date: Wed, 14 Jul 2021 13:48:26 +0000
+Message-ID: <130181.patch.88cf2e54db0b@nixpkgs.nixlore.dev>
 In-Reply-To: <130181@nixpkgs.nixlore.dev>
 References: <130181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/cfd92fd38c3ee66c08242ec0b57d4f9737cd1ef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/88cf2e54db0b7cc4be1e3e77c9e0c7c079479f8c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/trivy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1615b6344033..5cf6a61950e9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25151,9 +25151,9 @@ in
+diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
+index 9507096335a9..0c4dd2cb7188 100644
+--- a/pkgs/tools/admin/trivy/default.nix
++++ b/pkgs/tools/admin/trivy/default.nix
+@@ -2,16 +2,16 @@
  
-   fluxcd = callPackage ../applications/networking/cluster/fluxcd { };
+ buildGoModule rec {
+   pname = "trivy";
+-  version = "0.18.3";
++  version = "0.19.0";
  
--  linkerd_stable = (callPackage ../applications/networking/cluster/linkerd { }).stable;
-   linkerd_edge = (callPackage ../applications/networking/cluster/linkerd { }).edge;
--  linkerd = linkerd_edge;
-+  linkerd_stable = (callPackage ../applications/networking/cluster/linkerd { }).stable;
-+  linkerd = linkerd_stable;
+   src = fetchFromGitHub {
+     owner = "aquasecurity";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-YQYDDg4rgLygswGl/IYb+USSsuXQ8kXh4NhQYvnaCko=";
++    sha256 = "sha256-jZwdSX24nipj5IijDxCwxj79f0vndsGbjmRsH2N/Qxk=";
+   };
  
-   kile-wl = callPackage ../applications/misc/kile-wl { };
+-  vendorSha256 = "sha256-f1un8jWhx7VfbbYV0/t3SLFXp496Wt5aEHkcuj/U4KQ=";
++  vendorSha256 = "sha256-bIQSZ+QQ0CnyOQ692Wpy4nXIPDSkD3LmnjwHZRG6soY=";
+ 
+   excludedPackages = "misc";
  
