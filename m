@@ -1,26 +1,34 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] afetch: init at 2.2.0
-Date: Wed, 14 Jul 2021 22:30:31 +0000
-Message-ID: <130197.r706773883@nixpkgs.nixlore.dev>
-In-Reply-To: <130197@nixpkgs.nixlore.dev>
-References: <130197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nwg-wrapper: init at 0.0.1
+Date: Wed, 14 Jul 2021 22:40:47 +0000
+Message-ID: <130242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130197#pullrequestreview-706773883
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130242
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+https://github.com/nwg-piotr/nwg-wrapper
 
-LGTM
+###### Things done
 
-Might be worth adding a patches arg like dmenu though https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/dmenu/default.nix
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-If you want help maintaining feel free to add me (`with maintainers; [ dan4ik605743 jk ];`) or dont, up to you
-
-
-I've opened an issue just to clarify if afetch is gpl3Plus or gpl3Only
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130242
+base-commit: 23cd13167a1432550e48734079c2ffeeb441fb96
