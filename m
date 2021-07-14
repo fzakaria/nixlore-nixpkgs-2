@@ -1,22 +1,27 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.postcss-cli: fix execution of binary
-Date: Wed, 14 Jul 2021 12:46:14 +0000
-Message-ID: <130027.c879860383@nixpkgs.nixlore.dev>
-In-Reply-To: <130027@nixpkgs.nixlore.dev>
-References: <130027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] psi-plus: add more build options
+Date: Wed, 14 Jul 2021 12:53:37 +0000
+Message-ID: <129710.rc669587138@nixpkgs.nixlore.dev>
+In-Reply-To: <129710.rc669205673@nixpkgs.nixlore.dev>
+References: <129710@nixpkgs.nixlore.dev> <129710.rc669205673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130027#issuecomment-879860383
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129710#discussion_r669587138
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw that section. I could probably successfully write a test for a "normal" package.
-However this is a Node package, where the list of packages is in `pkgs/development/node-packages/node-packages.json`, the automatically generated package definitions are in `pkgs/development/node-packages/node-packages.nix` and my override is in `pkgs/development/node-packages/default.nix`. I could probably add
-```nix
-passthru.tests = {
-  simple-execution = callPackage ./tests.nix { };
-};
-```
-to the override but where would I put `test.nix`? Putting it in `pkgs/development/node-packages/` seems very wrong as there are no other tests there. I could probably inline the tests but I don't think it's done like that anywhere else, is it?
+> diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+> @@ -21,19 +57,42 @@ mkDerivation rec {
+> [...]
+> -    "-DENABLE_PLUGINS=ON"
+> -  ];
+> +    "-DCHAT_TYPE=${chatType}"
+> +    "-DENABLE_PLUGINS=${if enablePlugins then "ON" else "OFF"}"
+> +    "-DBUILD_PSIMEDIA=${if enablePsiMedia then "ON" else "OFF"}"
+> +  ] ++ (
+> +    assert builtins.all builtins.isString extraCmakeFlags; extraCmakeFlags
+> +  );
+
+I also removed the argument itself.
