@@ -1,104 +1,70 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neochat: 1.1.1 -> 1.2
-Date: Wed, 14 Jul 2021 15:36:45 +0000
-Message-ID: <130199.patch.c70dfa0b7b38@nixpkgs.nixlore.dev>
-In-Reply-To: <130199@nixpkgs.nixlore.dev>
-References: <130199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Init bsnes hd
+Date: Wed, 14 Jul 2021 15:39:29 +0000
+Message-ID: <130166.c879999095@nixpkgs.nixlore.dev>
+In-Reply-To: <130166@nixpkgs.nixlore.dev>
+References: <130166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130199/commits/c70dfa0b7b38a968b0e5588c3976413934e4c611
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130166#issuecomment-879999095
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/neochat/default.nix    | 48 ++++++++++---------
- 1 file changed, 25 insertions(+), 23 deletions(-)
+Result of `nixpkgs-review pr 130166` at c002f3c8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/neochat/default.nix b/pkgs/applications/networking/instant-messengers/neochat/default.nix
-index c0e0c80b4595..b6706d647868 100644
---- a/pkgs/applications/networking/instant-messengers/neochat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/neochat/default.nix
-@@ -3,56 +3,58 @@
- , fetchFromGitLab
- , pkg-config
- , cmake
--, qtquickcontrols2
--, qtmultimedia
--, qtgraphicaleffects
--, qtkeychain
--, libpulseaudio
--, olm
--, libsecret
- , cmark
- , extra-cmake-modules
-+, kconfig
-+, kdbusaddons
-+, ki18n
- , kirigami2
- , kitemmodels
--, ki18n
- , knotifications
--, kdbusaddons
--, kconfig
--, libquotient
- , kquickimageedit
-+, libpulseaudio
-+, libquotient
-+, libsecret
-+, olm
-+, qqc2-desktop-style
-+, qtgraphicaleffects
-+, qtkeychain
-+, qtmultimedia
-+, qtquickcontrols2
- }:
- 
- mkDerivation rec {
-   pname = "neochat";
--  version = "1.1.1";
-+  version = "1.2";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "network";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-HvLPsU+fxlyPDP7i9OSnZ/C1RjouOQCp+4WCl6FlFJo=";
-+    sha256 = "sha256-Kpv7BY/qS0A3xFlYFhz1RRNwQVsyhOTHHGDbWRTTv1I=";
-   };
- 
-   nativeBuildInputs = [ cmake extra-cmake-modules pkg-config ];
- 
-   buildInputs = [
--    qtkeychain
--    qtquickcontrols2
--    qtmultimedia
--    qtgraphicaleffects
--    olm
--    libsecret
-     cmark
-+    kconfig
-+    kdbusaddons
-+    ki18n
-     kirigami2
-     kitemmodels
--    ki18n
-     knotifications
--    kdbusaddons
--    kconfig
--    libquotient
-     kquickimageedit
-     libpulseaudio
-+    libquotient
-+    libsecret
-+    olm
-+    qtgraphicaleffects
-+    qtkeychain
-+    qtmultimedia
-+    qtquickcontrols2
-+    qqc2-desktop-style
-   ];
- 
-   meta = with lib; {
+  1 package built successfully:
+
+- bsnes-hd
+
+  5 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/misc/emulators/bsnes-hd/default.nix:43:3:
+```
+   |
+43 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/misc/emulators/bsnes-hd/default.nix:50:5:
+```
+   |
+50 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/misc/emulators/bsnes-hd/default.nix:26:34:
+```
+   |
+26 |   ++ optionals stdenv.isDarwin [ ./macos-replace-sips-with-png2icns.patch
+   |                                  ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/misc/emulators/bsnes-hd/default.nix:27:34:
+```
+   |
+27 |                                  ./macos-copy-app-to-prefix.patch ];
+   |                                  ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/emulators/bsnes-hd/default.nix:39:3:
+```
+   |
+39 |   buildPhase = ''
+   |   ^
+```
