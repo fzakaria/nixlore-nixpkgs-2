@@ -1,38 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] qogir-icon-theme: 2020-11-22 -> 2021-07-14
-Date: Wed, 14 Jul 2021 14:37:52 +0000
-Message-ID: <130190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] qogir-icon-theme: 2020-11-22 -> 2021-07-14
+Date: Wed, 14 Jul 2021 14:37:53 +0000
+Message-ID: <130190.patch.ac5d822f3917@nixpkgs.nixlore.dev>
+In-Reply-To: <130190@nixpkgs.nixlore.dev>
+References: <130190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130190/commits/ac5d822f3917729e4a829e27087c7098e1227fce
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- qogir-icon-theme: 2020-11-22 -> [2021-07-14](https://github.com/vinceliuice/Qogir-icon-theme/releases/tag/2021-07-14)
-- qogir-icon-theme: run `installPhase` hooks
-- qogir-icon-theme: fix license
-- qogir-icon-theme: make relative symlinks for duplicates …
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130190
-base-commit: b141a58ff28c1b14fea9292dbcfe2a5af2da923c
+ pkgs/data/icons/qogir-icon-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/icons/qogir-icon-theme/default.nix b/pkgs/data/icons/qogir-icon-theme/default.nix
+index e647b02f0109..266fd561bd48 100644
+--- a/pkgs/data/icons/qogir-icon-theme/default.nix
++++ b/pkgs/data/icons/qogir-icon-theme/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qogir-icon-theme";
+-  version = "2020-11-22";
++  version = "2021-07-14";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    sha256 = "04rkpsiz8jg9i55mslsh7a6wgyp30ja3xss7qacqimdab236300d";
++    sha256 = "0anma2ss3yqr9njx4ay2nyxjkgnj7ky17c93ipwgrvgsv8jk5nn2";
+   };
+ 
+   nativeBuildInputs = [ gtk3 ];
