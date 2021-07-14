@@ -1,32 +1,34 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spectacle: add dependencies required to annotate screenshots
-Date: Wed, 14 Jul 2021 00:12:23 +0000
-Message-ID: <130007.rc669191024@nixpkgs.nixlore.dev>
-In-Reply-To: <130007.patch.6f4921289310@nixpkgs.nixlore.dev>
-References: <130007@nixpkgs.nixlore.dev> <130007.patch.6f4921289310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] open-vm-tools: 11.2.5 -> 11.3.0
+Date: Wed, 14 Jul 2021 00:14:32 +0000
+Message-ID: <129978.rc669191691@nixpkgs.nixlore.dev>
+In-Reply-To: <129978.patch.c619e1187952@nixpkgs.nixlore.dev>
+References: <129978@nixpkgs.nixlore.dev> <129978.patch.c619e1187952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130007#discussion_r669191024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129978#discussion_r669191691
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/spectacle.nix b/pkgs/applications/kde/spectacle.nix
-> @@ -14,7 +14,7 @@ mkDerivation {
->    buildInputs = [
->      kconfig kcoreaddons kdbusaddons kdeclarative ki18n kio knotifications
->      kscreen kwidgetsaddons kwindowsystem kxmlgui libkipi qtx11extras xcb-util-cursor
-> -    knewstuff kwayland
-> +    knewstuff kwayland kcolorpicker kimageannotator
->    ];
->    postPatch = ''
->      substituteInPlace desktop/org.kde.spectacle.desktop.cmake \
+> diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
+> @@ -1,51 +1,35 @@
+> -{ stdenv, lib, fetchFromGitHub, makeWrapper, autoreconfHook, fetchpatch,
+> -  fuse, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto,
+> +{ stdenv, lib, fetchFromGitHub, makeWrapper, autoreconfHook,
+> +  bash, fuse, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto,
+>    libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst,
+>    pkg-config, glib, gdk-pixbuf-xlib, gtk3, gtkmm3, iproute2, dbus, systemd, which,
+> +  libdrm, udev,
+>    withX ? true }:
 
-Please set meta
-
-```nix
-  meta = with lib; {
-    broken = versionOlder qtbase.version "5.15";
-  };
+```suggestion
+{ stdenv, lib, fetchFromGitHub, makeWrapper, autoreconfHook
+, bash, fuse, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto
+, libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst
+, pkg-config, glib, gdk-pixbuf-xlib, gtk3, gtkmm3, iproute2, dbus, systemd, which
+, libdrm, udev
+, withX ? true
+}:
 ```
