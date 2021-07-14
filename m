@@ -1,88 +1,105 @@
-From: "David Guibert" <david.guibert@gmail.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] golden-cheetah: 3.5 -> 3.6-DEV2107
-Date: Wed, 14 Jul 2021 13:48:08 +0000
-Message-ID: <130181.patch.b1fdeba5408f@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] ocz-ssd-guru: remove source broken and no new source available
+Date: Wed, 14 Jul 2021 13:48:09 +0000
+Message-ID: <130181.patch.930a460dc407@nixpkgs.nixlore.dev>
 In-Reply-To: <130181@nixpkgs.nixlore.dev>
 References: <130181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/b1fdeba5408f65d5779af4423114f18b13022901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/930a460dc40724c6b3bea511f323522453bb927e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The licence has been modified upstream ([1]).
-
-[1]
-https://github.com/GoldenCheetah/GoldenCheetah/commit/d2a8951c93191dd665c76ec28014f3cdc4212713
 ---
- .../misc/golden-cheetah/default.nix           | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ pkgs/tools/misc/ocz-ssd-guru/default.nix | 53 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 1 insertion(+), 55 deletions(-)
+ delete mode 100644 pkgs/tools/misc/ocz-ssd-guru/default.nix
 
-diff --git a/pkgs/applications/misc/golden-cheetah/default.nix b/pkgs/applications/misc/golden-cheetah/default.nix
-index c3b9a3226a3c..53c0a96060e7 100644
---- a/pkgs/applications/misc/golden-cheetah/default.nix
-+++ b/pkgs/applications/misc/golden-cheetah/default.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub, fetchpatch, mkDerivation
- , qtbase, qtsvg, qtserialport, qtwebengine, qtmultimedia, qttools
--, qtconnectivity, qtcharts, libusb-compat-0_1
-+, qtconnectivity, qtcharts, libusb-compat-0_1, gsl, blas
- , bison, flex, zlib, qmake, makeDesktopItem, makeWrapper
- }:
- 
-@@ -16,18 +16,18 @@ let
-   };
- in mkDerivation rec {
-   pname = "golden-cheetah";
--  version = "3.5";
-+  version = "3.6-DEV2107";
- 
-   src = fetchFromGitHub {
-     owner = "GoldenCheetah";
-     repo = "GoldenCheetah";
--    rev = "V${version}";
--    sha256 = "1lyd0b2s3s9c2ppj7l4hf3s4gfzscaaam2pbiaby714bi9nr0ka7";
-+    rev = "v${version}";
-+    sha256 = "1d54x3pv27w1ys2f5l7gnfhyijhgcgdjnq1c1mj7hvg35dmh054d";
-   };
- 
-   buildInputs = [
-     qtbase qtsvg qtserialport qtwebengine qtmultimedia qttools zlib
--    qtconnectivity qtcharts libusb-compat-0_1
-+    qtconnectivity qtcharts libusb-compat-0_1 gsl blas
-   ];
-   nativeBuildInputs = [ flex makeWrapper qmake bison ];
- 
-@@ -40,9 +40,9 @@ in mkDerivation rec {
-     })
-   ];
- 
--  NIX_LDFLAGS = "-lz";
-+  NIX_LDFLAGS = "-lz -lgsl -lblas";
- 
--  qtWrapperArgs = [ "--set LD_LIBRARY_PATH ${zlib.out}/lib" ];
-+  qtWrapperArgs = [ "--prefix" "LD_LIBRARY_PATH" ":" "${zlib.out}/lib" ];
- 
-   preConfigure = ''
-     cp src/gcconfig.pri.in src/gcconfig.pri
-@@ -52,10 +52,6 @@ in mkDerivation rec {
-     echo 'LIBUSB_INCLUDE = ${libusb-compat-0_1.dev}/include' >> src/gcconfig.pri
-     echo 'LIBUSB_LIBS = -L${libusb-compat-0_1}/lib -lusb' >> src/gcconfig.pri
-     sed -i -e '21,23d' qwt/qwtconfig.pri # Removed forced installation to /usr/local
+diff --git a/pkgs/tools/misc/ocz-ssd-guru/default.nix b/pkgs/tools/misc/ocz-ssd-guru/default.nix
+deleted file mode 100644
+index 0c021591e5e5..000000000000
+--- a/pkgs/tools/misc/ocz-ssd-guru/default.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{ fetchurl, lib, stdenv, xorg, freetype, fontconfig, libGLU, libGL, glibc, makeWrapper }:
 -
--    # Use qtwebengine instead of qtwebkit
--    substituteInPlace src/gcconfig.pri \
--      --replace "#DEFINES += NOWEBKIT" "DEFINES += NOWEBKIT"
-   '';
+-let
+-  system = if stdenv.hostPlatform.system == "x86_64-linux" then "linux64" else "linux32";
+-in
+-stdenv.mkDerivation rec {
+-  pname = "ocz-ssd-guru";
+-  version = "1.0.1170";
+-
+-  src = fetchurl {
+-    url = "http://ocz.com/consumer/download/ssd-guru/SSDGuru_${version}.tar.gz";
+-    sha256 = "0ri7qmpc1xpy12lpzl6k298c641wcibcwrzz8jn75wdg4rr176r5";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  libPath = lib.makeLibraryPath [
+-      xorg.libX11
+-      xorg.libxcb
+-      freetype
+-      fontconfig
+-      xorg.libXext
+-      xorg.libXi
+-      xorg.libXrender
+-      stdenv.cc.cc
+-      glibc
+-      libGLU libGL
+-  ];
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp ${system}/SSDGuru $out/bin/
+-    rm -rf linux{32,64}
+-    patchelf \
+-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --set-rpath $libPath:$out \
+-      $out/bin/SSDGuru
+-
+-    wrapProgram $out/bin/SSDGuru --prefix LD_LIBRARY_PATH : $libPath
+-  '';
+-
+-  dontStrip = true;
+-  dontPatchELF = true;
+-
+-  meta = {
+-    homepage = "http://ocz.com/ssd-guru";
+-    description = "SSD Management Tool for OCZ disks";
+-    license = lib.licenses.unfree;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ jagajaga ];
+-  };
+-
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 0df082ff35cb..0f171e577499 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -540,6 +540,7 @@ mapAliases ({
+   osxfuse = macfuse-stubs; # added 2021-03-20
+   otter-browser = throw "otter-browser has been removed from nixpkgs, as it was unmaintained"; # added 2020-02-02
+   owncloudclient = owncloud-client;  # added 2016-08
++  ocz-ssd-guru = throw "ocz-ssd-guru has been removed due to there being no source available"; # added 2021-07-12
+   p11_kit = p11-kit; # added 2018-02-25
+   parity = openethereum; # added 2020-08-01
+   parquet-cpp = arrow-cpp; # added 2018-09-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d6b95e8f4a3..61aa93f41313 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8216,8 +8216,6 @@ in
  
-   installPhase = ''
-@@ -73,6 +69,6 @@ in mkDerivation rec {
-     description = "Performance software for cyclists, runners and triathletes";
-     platforms = platforms.linux;
-     maintainers = [ ];
--    license = licenses.gpl3;
-+    license = licenses.gpl2Plus;
-   };
- }
+   quickbms = pkgsi686Linux.callPackage ../tools/archivers/quickbms { };
+ 
+-  ocz-ssd-guru = callPackage ../tools/misc/ocz-ssd-guru { };
+-
+   q-text-as-data = callPackage ../tools/misc/q-text-as-data { };
+ 
+   qalculate-gtk = callPackage ../applications/science/math/qalculate-gtk { };
