@@ -1,36 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.sqlalchemy: 1.4.21 -> 1.4.22
-Date: Wed, 14 Jul 2021 21:37:03 +0000
-Message-ID: <130237.patch.3f694b0ac82d@nixpkgs.nixlore.dev>
-In-Reply-To: <130237@nixpkgs.nixlore.dev>
-References: <130237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pwntools: 4.5.1 -> 4.6.0
+Date: Wed, 14 Jul 2021 21:37:29 +0000
+Message-ID: <130233.c880227154@nixpkgs.nixlore.dev>
+In-Reply-To: <130233@nixpkgs.nixlore.dev>
+References: <130233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130237/commits/3f694b0ac82d4b272989b5d746db1906fb942326
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130233#issuecomment-880227154
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 130233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 51ecf9f37c48..c8cb10fc5655 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -14,11 +14,11 @@
- 
- buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "1.4.21";
-+  version = "1.4.22";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1iwggnq2n7wd6vqqvym1fjnzrgs648saba1cs6nvw4pn9m7hbs87";
-+    sha256 = "sha256-7BvibNzNYNGANZpSfVmA2VmiYmmix7GzJ6HuoMqzftg=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built:
+
+- pwntools (python38Packages.pwntools)
+- python39Packages.pwntools
