@@ -1,15 +1,15 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docker: 20.10.6 -> 20.10.7
-Date: Mon, 12 Jul 2021 16:37:16 +0000
-Message-ID: <125946.c878426074@nixpkgs.nixlore.dev>
-In-Reply-To: <125946@nixpkgs.nixlore.dev>
-References: <125946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.material-shell: 12 -> 40.a
+Date: Wed, 14 Jul 2021 11:49:59 +0000
+Message-ID: <125975.c879825297@nixpkgs.nixlore.dev>
+In-Reply-To: <125975@nixpkgs.nixlore.dev>
+References: <125975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125946#issuecomment-878426074
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125975#issuecomment-879825297
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@periklis since you don't seem to have interest in reviewing this, would you like me to remove you from the maintainers list?
+Thanks for your work. The manual packaging has been removed now and a version supporting Gnome 40 has been released, making this obsolete. The next update cycle is currently tracked in #126412.
