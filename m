@@ -1,39 +1,31 @@
-From: "mikepurvis" <mikepurvis@users.noreply.github.com>
+From: "Mike Purvis" <mpurvis@clearpath.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] orocos-kdl: 1.5.0 propagation fix
-Date: Wed, 14 Jul 2021 01:20:53 +0000
-Message-ID: <130147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] orocos-kdl: 1.5.0 propagation fix
+Date: Wed, 14 Jul 2021 01:20:54 +0000
+Message-ID: <130147.patch.b312fdc62668@nixpkgs.nixlore.dev>
+In-Reply-To: <130147@nixpkgs.nixlore.dev>
+References: <130147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130147/commits/b312fdc6266801f8bc5d1d6504794a15ccfbf54c
 X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without this change, downstream dependencies outside of nixpkgs (eg, ROS packages) are unable to use the orocos-kdl find module, see discussion and example build output here:
-
-https://github.com/NixOS/nixpkgs/pull/126794#issuecomment-879501848
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Limited testing should be needed, since this is strictly additive. FYI @lopsided98
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130147
-base-commit: 088c406cd762b9d4428ab09110b3963ca837d7c9
+ pkgs/development/libraries/orocos-kdl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/orocos-kdl/default.nix b/pkgs/development/libraries/orocos-kdl/default.nix
+index 032b67e683dc..4eb18c347c09 100644
+--- a/pkgs/development/libraries/orocos-kdl/default.nix
++++ b/pkgs/development/libraries/orocos-kdl/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   sourceRoot = "source/orocos_kdl";
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ eigen ];
++  propagatedBuildInputs = [ eigen ];
+ 
+   meta = with lib; {
+     description = "Kinematics and Dynamics Library";
