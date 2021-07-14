@@ -1,71 +1,38 @@
-From: "figsoda" <figsoda@pm.me>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] sx: init at 2.1.7
-Date: Wed, 14 Jul 2021 13:48:04 +0000
-Message-ID: <130181.patch.6c3c1e46a2a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] eksctl: 0.55.0 -> 0.56.0
+Date: Wed, 14 Jul 2021 13:48:05 +0000
+Message-ID: <130181.patch.ea01f1499ad0@nixpkgs.nixlore.dev>
 In-Reply-To: <130181@nixpkgs.nixlore.dev>
 References: <130181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/6c3c1e46a2a90c891920c9487598770a24d71922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/ea01f1499ad052ab782a690962ee15faacb7efdd
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/sx/default.nix   | 30 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  4 ++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/X11/sx/default.nix
+ pkgs/tools/admin/eksctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/X11/sx/default.nix b/pkgs/tools/X11/sx/default.nix
-new file mode 100644
-index 000000000000..c03d4443fcf0
---- /dev/null
-+++ b/pkgs/tools/X11/sx/default.nix
-@@ -0,0 +1,30 @@
-+{ coreutils, fetchFromGitHub, lib, makeWrapper, stdenv, util-linux, xauth, xorgserver }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "sx";
-+  version = "2.1.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "earnestly";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0xv15m30nhcknasqiybj5wwf7l91q4a4jf6xind8x5x00c6br6nl";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/sx \
-+      --prefix PATH : ${lib.makeBinPath [ coreutils util-linux xorgserver xauth ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Simple alternative to both xinit and startx for starting a Xorg server";
-+    homepage = "https://github.com/earnestly/sx";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 786dd4e0dc21..22e7ba0bfc65 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9114,6 +9114,10 @@ in
+diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
+index 9af721f02e56..0bfedc2f0362 100644
+--- a/pkgs/tools/admin/eksctl/default.nix
++++ b/pkgs/tools/admin/eksctl/default.nix
+@@ -2,13 +2,13 @@
  
-   squeekboard = callPackage ../applications/accessibility/squeekboard { };
+ buildGoModule rec {
+   pname = "eksctl";
+-  version = "0.55.0";
++  version = "0.56.0";
  
-+  sx = callPackage ../tools/X11/sx {
-+    inherit (xorg) xauth xorgserver;
-+  };
-+
-   t = callPackage ../tools/misc/t { };
+   src = fetchFromGitHub {
+     owner = "weaveworks";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-5PrwOR70pSmNPHFSDHRvXNn0pksIQun5jJkcCFsYhCE=";
++    sha256 = "sha256-Wa6uvoAsPuswcrPgkLb8qTDEbUyeSeRSIO5t9z5/dqY=";
+   };
  
-   tabnine = callPackage ../development/tools/tabnine { };
+   vendorSha256 = "sha256-N2jdaz0lb4Ut8P+FgNNjgyUeJ731fTQ5XSQgOF8KCQs=";
