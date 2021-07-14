@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "maxhille" <maxhille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] prometheus-v2ray-exporter: init at 0.6.0
-Date: Wed, 14 Jul 2021 08:52:40 +0000
-Message-ID: <130149.r706019185@nixpkgs.nixlore.dev>
-In-Reply-To: <130149@nixpkgs.nixlore.dev>
-References: <130149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aether: init at 2.0.0-dev.15
+Date: Wed, 14 Jul 2021 08:54:44 +0000
+Message-ID: <130105.rc669422580@nixpkgs.nixlore.dev>
+In-Reply-To: <130105.rc668898609@nixpkgs.nixlore.dev>
+References: <130105@nixpkgs.nixlore.dev> <130105.rc668898609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130149#pullrequestreview-706019185
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130105#discussion_r669422580
+X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change itself looks fine to me, but a VM-test would be appreciated :)
+> diff --git a/pkgs/applications/networking/aether/default.nix b/pkgs/applications/networking/aether/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    libxcb
+> +    libxshmfence
+> +    mesa
+> +    nss
+> +    wrapGAppsHook
+> +  ];
+> +
+> +  libPath = lib.makeLibraryPath [
+
+I addressed this, please resolve if you are fine with it.
