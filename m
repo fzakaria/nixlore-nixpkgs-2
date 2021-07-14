@@ -1,42 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] krapslog: 0.2.0 -> 0.3.0
-Date: Wed, 14 Jul 2021 13:49:10 +0000
-Message-ID: <130181.patch.5e5930ef1640@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] midori|vimb: fix tarball job
+Date: Wed, 14 Jul 2021 13:49:11 +0000
+Message-ID: <130181.patch.ed22cfb19579@nixpkgs.nixlore.dev>
 In-Reply-To: <130181@nixpkgs.nixlore.dev>
 References: <130181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/5e5930ef164094445545db7e960b8a6d0d575f3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130181/commits/ed22cfb195798dd11a44df5aa13b9b753b7a8a1a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this is needed after c6e51d03695efa90a8d09b41fe6441953e21d52a
 ---
- pkgs/tools/misc/krapslog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/midori/default.nix | 4 ++++
+ pkgs/applications/networking/browsers/vimb/default.nix   | 4 ++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/pkgs/tools/misc/krapslog/default.nix b/pkgs/tools/misc/krapslog/default.nix
-index c6f1cf8f8169..a499c3eb46b4 100644
---- a/pkgs/tools/misc/krapslog/default.nix
-+++ b/pkgs/tools/misc/krapslog/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/networking/browsers/midori/default.nix b/pkgs/applications/networking/browsers/midori/default.nix
+index 3362948e98ab..187914740f25 100644
+--- a/pkgs/applications/networking/browsers/midori/default.nix
++++ b/pkgs/applications/networking/browsers/midori/default.nix
+@@ -49,6 +49,10 @@ stdenv.mkDerivation rec {
+     libarchive
+   ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "krapslog";
--  version = "0.2.0";
-+  version = "0.3.0";
++  passthru = {
++    inherit gtk3;
++  };
++
+   meta = with lib; {
+     description = "Lightweight WebKitGTK web browser";
+     homepage = "https://www.midori-browser.org/";
+diff --git a/pkgs/applications/networking/browsers/vimb/default.nix b/pkgs/applications/networking/browsers/vimb/default.nix
+index 816b986f8835..240d9a972fbb 100644
+--- a/pkgs/applications/networking/browsers/vimb/default.nix
++++ b/pkgs/applications/networking/browsers/vimb/default.nix
+@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ wrapGAppsHook pkg-config ];
+   buildInputs = [ gtk3 libsoup webkitgtk glib-networking gsettings-desktop-schemas ];
  
-   src = fetchFromGitHub {
-     owner = "acj";
-     repo = "krapslog-rs";
-     rev = version;
--    sha256 = "sha256-Ab5bY5r0tYx3JxYRRq7i9O7WFvdi6cRMSuru/pK50y8=";
-+    sha256 = "sha256-IXbOmeWLhGOijO1xLItw1wzbHxl0Zyd0dHvfcaPWE8U=";
-   };
++  passthru = {
++    inherit gtk3;
++  };
++
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
  
--  cargoSha256 = "sha256-k7jsWMFU/8XogREic4GB+qYocFtiTvSzvBAcORUFe0o=";
-+  cargoSha256 = "sha256-2XCtjMV8ko6jnvXYtJhLlNvB1uc0QLO/aYsQX40deBk=";
- 
-   buildInputs = lib.optional stdenv.isDarwin libiconv;
- 
+   meta = {
