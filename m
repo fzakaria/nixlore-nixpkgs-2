@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spectacle: add dependencies required to annotate screenshots
-Date: Thu, 15 Jul 2021 19:15:31 +0000
-Message-ID: <130007.merged.1626376531@nixpkgs.nixlore.dev>
-In-Reply-To: <130007@nixpkgs.nixlore.dev>
-References: <130007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-template: 0.1.0 -> 0.1.1
+Date: Thu, 15 Jul 2021 19:23:37 +0000
+Message-ID: <129976.merged.1626377017@nixpkgs.nixlore.dev>
+In-Reply-To: <129976@nixpkgs.nixlore.dev>
+References: <129976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129976
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae04cbf6b41ab637904c98c9185607543de3ae1d.
+Merged into master as 92884dff2ba692ef15dcb30ddad611ae9c9495fd.
