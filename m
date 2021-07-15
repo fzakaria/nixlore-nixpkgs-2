@@ -1,24 +1,37 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "isti115" <isti115@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcpayserver: optional altcoin support
-Date: Thu, 15 Jul 2021 10:33:05 +0000
-Message-ID: <130162.rc670341898@nixpkgs.nixlore.dev>
-In-Reply-To: <130162.rc669640140@nixpkgs.nixlore.dev>
-References: <130162@nixpkgs.nixlore.dev> <130162.rc669640140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bitwig-studio4: add version 4
+Date: Thu, 15 Jul 2021 10:35:38 +0000
+Message-ID: <130262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130162#discussion_r670341898
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130262
+X-GitHub-Login: isti115
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
-> @@ -34,8 +36,8 @@ stdenv.mkDerivation rec {
->      nuget sources Add -Name tmpsrc -Source $TMP/nuget
->      nuget init ${linkFarmFromDrvs "deps" deps} $TMP/nuget
->  
-> -    dotnet restore --source $TMP/nuget BTCPayServer/BTCPayServer.csproj
-> -    dotnet publish --no-restore --output $out/share/$pname -c Release BTCPayServer/BTCPayServer.csproj
-> +    dotnet restore --source $TMP/nuget ${optionalString altcoinSupport ''/p:Configuration="Altcoins-Release" /p:RazorCompileOnBuild=false''} BTCPayServer/BTCPayServer.csproj
+###### Motivation for this change
 
-Actually not needed
+A new major version of Bitwig Studio was released.
+
+###### Things done
+
+I've updated the version number and the SHA hash as well as the name of the `.desktop` file which has changed and was preventing the build from completing.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130262
+base-commit: 7c9470a0612d0e8f4988206794d1e66f1c6bf680
