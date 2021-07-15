@@ -1,27 +1,33 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "whonore" <whonore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: document plugins
-Date: Thu, 15 Jul 2021 19:33:52 +0000
-Message-ID: <130206.rc670751566@nixpkgs.nixlore.dev>
-In-Reply-To: <130206.rc670749150@nixpkgs.nixlore.dev>
-References: <130206@nixpkgs.nixlore.dev> <130206.rc670749150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bitwise: init at 0.42
+Date: Thu, 15 Jul 2021 19:35:01 +0000
+Message-ID: <130299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130206#discussion_r670751566
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130299
+X-GitHub-Login: whonore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -154,6 +154,43 @@ in
-> [...]
-> +              )
-> +            ];
-> +          };
-> +        };
-> +      }
-> +    )
-> +  ];
-> +}
+###### Motivation for this change
 
-I formatted that with nixpkgs-fmt so I refuse bike-shedding.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130299
+base-commit: 91367071919c3972cadaf71f6842b00f97cde989
