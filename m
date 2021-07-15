@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pure-python-adb-homeassistant: 0.1.6.dev0 -> 0.1.7.dev0
-Date: Thu, 15 Jul 2021 19:45:04 +0000
-Message-ID: <130236.merged.1626378304@nixpkgs.nixlore.dev>
-In-Reply-To: <130236@nixpkgs.nixlore.dev>
-References: <130236@nixpkgs.nixlore.dev>
+Subject: Re: xscreensaver warning
+Date: Thu, 15 Jul 2021 19:45:29 +0000
+Message-ID: <130218.c880965870@nixpkgs.nixlore.dev>
+In-Reply-To: <130218@nixpkgs.nixlore.dev>
+References: <130218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130236
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130218#issuecomment-880965870
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44671cac1c9b68f7a66c2f20ba8c8828b0c68278.
+I'm fairly new to nixos and not sure how it should work, but the problem is that even if I create suid wrapper myself (in `/run/wrappers/bin`, available in PATH) `xscreensaver` doesn't use it. It stops complaining if I call this wrapper myself before starting `xscreensaver`, but not sure if it's correct way to do it and it really takes effect.
