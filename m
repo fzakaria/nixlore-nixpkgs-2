@@ -1,34 +1,29 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] 1password-gui: 8.0.34 - 8.1.1
-Date: Thu, 15 Jul 2021 17:16:33 +0000
-Message-ID: <130270.rc670663578@nixpkgs.nixlore.dev>
-In-Reply-To: <130270.rc670658182@nixpkgs.nixlore.dev>
-References: <130270@nixpkgs.nixlore.dev> <130270.rc670658182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ev3dev2: init at 2.1.0
+Date: Thu, 15 Jul 2021 17:16:54 +0000
+Message-ID: <130274.rc670663789@nixpkgs.nixlore.dev>
+In-Reply-To: <130274.patch.8fea01070300@nixpkgs.nixlore.dev>
+References: <130274@nixpkgs.nixlore.dev> <130274.patch.8fea01070300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130270#discussion_r670663578
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130274#discussion_r670663789
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
-> @@ -28,15 +28,19 @@
->  , nss
->  , pango
->  , systemd
-> +, udev
->  , xdg-utils
-> +, ver ? "8.1.1"
-> +, hash ? "0y39sfhj9xrgprh01i9apzfkqzm6pdhjc8x59x5p5djjjvxbcwmy"
-> +, channel ? "stable"
+> diff --git a/pkgs/development/python-modules/ev3dev2/default.nix b/pkgs/development/python-modules/ev3dev2/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    owner = "ev3dev";
+> +    repo = "ev3dev-lang-python";
+> +    rev = version;
+> +    sha256 = "XxsiQs3k5xKb+3RewARbvBbxaztdvdq3w5ZMgTq+kRc=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  prePatch = ''
 
-By contrast, if I make `ver`, `hash` and `channel` into parameters, I can override the derivation like this:
-
-```
-  _1password-gui = local._1password-gui.override {
-    ver = "8.1.2-10.BETA";
-    hash = "0241kxvwyq2j273msqqcf45lc2d2r6njjng5aq554vxsfrw569b7";
-    channel = "beta";
-  };
+```suggestion
+  postPatch = ''
 ```
