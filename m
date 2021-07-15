@@ -1,33 +1,61 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] monero: cleanup
-Date: Thu, 15 Jul 2021 22:13:32 +0000
-Message-ID: <130317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] monero: cleanup
+Date: Thu, 15 Jul 2021 22:13:33 +0000
+Message-ID: <130317.patch.6d1dd6af0420@nixpkgs.nixlore.dev>
+In-Reply-To: <130317@nixpkgs.nixlore.dev>
+References: <130317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130317/commits/6d1dd6af0420953ab628df75fa8cefb471af7a2b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130317
-base-commit: f641b66ceb34664f4b92d688916472f843921fd3
+ pkgs/applications/blockchains/monero/default.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/monero/default.nix b/pkgs/applications/blockchains/monero/default.nix
+index 2a12bfe872b6..7dd2e569021a 100644
+--- a/pkgs/applications/blockchains/monero/default.nix
++++ b/pkgs/applications/blockchains/monero/default.nix
+@@ -4,17 +4,9 @@
+ , zeromq, pcsclite, readline, libsodium, hidapi
+ , randomx, rapidjson
+ , CoreData, IOKit, PCSC
+-, trezorSupport ? true
+-,   libusb1  ? null
+-,   protobuf ? null
+-,   python3  ? null
++, trezorSupport ? true, libusb1, protobuf, python3
+ }:
+ 
+-with lib;
+-
+-assert stdenv.isDarwin -> IOKit != null;
+-assert trezorSupport -> all (x: x!=null) [ libusb1 protobuf python3 ];
+-
+ stdenv.mkDerivation rec {
+   pname = "monero";
+   version = "0.17.2.0";
+@@ -45,8 +37,8 @@ stdenv.mkDerivation rec {
+     zeromq pcsclite readline
+     libsodium hidapi randomx rapidjson
+     protobuf
+-  ] ++ optionals stdenv.isDarwin [ IOKit CoreData PCSC ]
+-    ++ optionals trezorSupport [ libusb1 protobuf python3 ];
++  ] ++ lib.optionals stdenv.isDarwin [ IOKit CoreData PCSC ]
++    ++ lib.optionals trezorSupport [ libusb1 protobuf python3 ];
+ 
+   cmakeFlags = [
+     "-DCMAKE_BUILD_TYPE=Release"
+@@ -54,7 +46,7 @@ stdenv.mkDerivation rec {
+     "-DBUILD_GUI_DEPS=ON"
+     "-DReadline_ROOT_DIR=${readline.dev}"
+     "-DRandomX_ROOT_DIR=${randomx}"
+-  ] ++ optional stdenv.isDarwin "-DBoost_USE_MULTITHREADED=OFF";
++  ] ++ lib.optional stdenv.isDarwin "-DBoost_USE_MULTITHREADED=OFF";
+ 
+   outputs = [ "out" "source" ];
+ 
