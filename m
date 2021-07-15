@@ -1,27 +1,16 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systembus-notify: introduce module
-Date: Thu, 15 Jul 2021 11:09:24 +0000
-Message-ID: <130003.c880607417@nixpkgs.nixlore.dev>
-In-Reply-To: <130003@nixpkgs.nixlore.dev>
-References: <130003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pip: 21.0.1 -> 21.1.3; setuptools: 54.2.0 -> 56.2.0; wheel: update hompage
+Date: Thu, 15 Jul 2021 11:20:40 +0000
+Message-ID: <129810.c880614077@nixpkgs.nixlore.dev>
+In-Reply-To: <129810@nixpkgs.nixlore.dev>
+References: <129810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130003#issuecomment-880607417
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129810#issuecomment-880614077
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  1 package failed to build:
-
-- nixos-install-tools
-
-  1 package built:
-
-- systembus-notify
+a3e5f70  can still be pushed
