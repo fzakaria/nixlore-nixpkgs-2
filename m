@@ -1,34 +1,35 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "Zack A" <zack-nx@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sublime4: 4107 -> 4113, sublime4-dev: 4106 -> 4112
-Date: Thu, 15 Jul 2021 21:28:31 +0000
-Message-ID: <130308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sublime4: 4107 -> 4113
+Date: Thu, 15 Jul 2021 21:28:32 +0000
+Message-ID: <130308.patch.6682e539e192@nixpkgs.nixlore.dev>
+In-Reply-To: <130308@nixpkgs.nixlore.dev>
+References: <130308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130308/commits/6682e539e192c1bd4f9566a0f69ff93d11bcef4a
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump versions
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130308
-base-commit: 3693431b71f85da5b7237feec1d4389cd2483495
+ pkgs/applications/editors/sublime/4/packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/sublime/4/packages.nix b/pkgs/applications/editors/sublime/4/packages.nix
+index b7c3887cc084..f2f31620d0bf 100644
+--- a/pkgs/applications/editors/sublime/4/packages.nix
++++ b/pkgs/applications/editors/sublime/4/packages.nix
+@@ -5,9 +5,9 @@ let
+ in
+   {
+     sublime4 = common {
+-      buildVersion = "4107";
+-      x64sha256 = "05ar7qd1d880442bx4w32mapsib7j27g9l96q2v2s7591r9fgnf7";
+-      aarch64sha256 = "4MzwhZ17c6cYtlwPA+SBiey6GiVruADXOLJAeJlMrgM=";
++      buildVersion = "4113";
++      x64sha256 = "13679mnmigy1sgj355zs4si6gnx42rgjl4rn5d6gqgj5qq7zj3lh";
++      aarch64sha256 = "0hg6g3cichma1x82963m7xwazmpdvv5zmz8rpwxs337zq7j3dmb3";
+     } {};
+ 
+     sublime4-dev = common {
