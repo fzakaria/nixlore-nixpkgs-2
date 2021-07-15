@@ -1,49 +1,72 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wofi-emoji: init at unstable-2021-05-24
-Date: Thu, 15 Jul 2021 10:52:14 +0000
-Message-ID: <130260.c880596646@nixpkgs.nixlore.dev>
-In-Reply-To: <130260@nixpkgs.nixlore.dev>
-References: <130260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.graphqlclient: init at 0.2.4
+Date: Thu, 15 Jul 2021 10:52:41 +0000
+Message-ID: <130261.c880596918@nixpkgs.nixlore.dev>
+In-Reply-To: <130261@nixpkgs.nixlore.dev>
+References: <130261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130260#issuecomment-880596646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130261#issuecomment-880596918
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130260` at 884a6dcf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130261` at 087972fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- wofi-emoji
+- python38Packages.graphqlclient
+- python39Packages.graphqlclient
 
   2 suggestions:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/applications/misc/wofi-emoji/default.nix:39:3:
+Near pkgs/development/python-modules/graphqlclient/default.nix:19:3:
 ```
    |
-39 |   installPhase = ''
+19 |   meta = with lib; {
    |   ^
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/misc/wofi-emoji/default.nix:35:3:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/graphqlclient/default.nix:20:0:
 ```
    |
-35 |   buildPhase = ''
-   |   ^
+20 |     description = "Simple GraphQL client for Python 2.7+";
+   | ^
 ```
 --------
 
-Result of `nixpkgs-review pr 130260` at 89b9f509 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130261` at 087972fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- wofi-emoji
+- python38Packages.graphqlclient
+- python39Packages.graphqlclient
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/graphqlclient/default.nix:19:3:
+```
+   |
+19 |   meta = with lib; {
+   |   ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/graphqlclient/default.nix:20:0:
+```
+   |
+20 |     description = "Simple GraphQL client for Python 2.7+";
+   | ^
+```
