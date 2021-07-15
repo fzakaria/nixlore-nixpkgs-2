@@ -1,33 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pure-eval: 0.1.0 -> 0.2.1
-Date: Thu, 15 Jul 2021 01:00:19 +0000
-Message-ID: <130238.c880308163@nixpkgs.nixlore.dev>
-In-Reply-To: <130238@nixpkgs.nixlore.dev>
-References: <130238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord-canary: 0.0.125 -> 0.0.126
+Date: Thu, 15 Jul 2021 01:01:38 +0000
+Message-ID: <130243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130238#issuecomment-880308163
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130243
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130238` at 46e3102d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+discord-canary needs to be updated to `0.0.125` to `0.0.126` in order to function correctly
 
-  4 packages built successfully:
+###### Things done
 
-- python38Packages.pure-eval
-- python38Packages.stack-data
-- python39Packages.pure-eval
-- python39Packages.stack-data
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 130238` at 46e3102d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- python38Packages.pure-eval
-- python38Packages.stack-data
-- python39Packages.pure-eval
-- python39Packages.stack-data
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130243
+base-commit: 23cd13167a1432550e48734079c2ffeeb441fb96
