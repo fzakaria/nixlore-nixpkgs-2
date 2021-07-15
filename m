@@ -1,51 +1,36 @@
-From: "Mike Purvis" <mpurvis@clearpath.ai>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtest: 1.10.0 -> 1.11.0
-Date: Thu, 15 Jul 2021 12:59:03 +0000
-Message-ID: <130272.patch.2a933f403268@nixpkgs.nixlore.dev>
-In-Reply-To: <130272@nixpkgs.nixlore.dev>
-References: <130272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: 10.0.18 -> 10.5.2
+Date: Thu, 15 Jul 2021 13:00:32 +0000
+Message-ID: <130273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130272/commits/2a933f403268a559f01eed62e769c4564691de65
-X-GitHub-Login: mikepurvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130273
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtest/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+Closes #130085
 
-diff --git a/pkgs/development/libraries/gtest/default.nix b/pkgs/development/libraries/gtest/default.nix
-index d15ce77213ca..ffe85538684d 100644
---- a/pkgs/development/libraries/gtest/default.nix
-+++ b/pkgs/development/libraries/gtest/default.nix
-@@ -1,8 +1,8 @@
--{ lib, stdenv, cmake, ninja, fetchFromGitHub, fetchpatch }:
-+{ lib, stdenv, cmake, ninja, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
-   pname = "gtest";
--  version = "1.10.0";
-+  version = "1.11.0";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -10,16 +10,11 @@ stdenv.mkDerivation rec {
-     owner = "google";
-     repo = "googletest";
-     rev = "release-${version}";
--    sha256 = "1zbmab9295scgg4z2vclgfgjchfjailjnvzc6f5x9jvlsdi3dpwz";
-+    hash = "sha256-SjlJxushfry13RGA7BCjYC9oZqV4z6x8dOiHfl/wpF0=";
-   };
- 
-   patches = [
-     ./fix-cmake-config-includedir.patch
--    (fetchpatch {
--      name = "fix-pkgconfig-paths.patch";
--      url = "https://github.com/google/googletest/commit/5126ff48d9ac54828d1947d1423a5ef2a8efee3b.patch";
--      sha256 = "sha256-TBvECU/9nuvwjsCjWJP2b6DNy+FYnHIFZeuVW7g++JE=";
--    })
-   ];
- 
-   nativeBuildInputs = [ cmake ninja ];
+###### Motivation for this change
+https://blog.torproject.org/new-release-tor-browser-105
+https://blog.torproject.org/new-release-tor-browser-1052
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files: connecting to the Tor network works as expected (see https://github.com/NixOS/nixpkgs/pull/130085#issuecomment-880668176)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130273
+base-commit: f47e3311b31cf394d8835574ae928ba1230920d0
