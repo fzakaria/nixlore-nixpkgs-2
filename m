@@ -1,16 +1,20 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discord: fix updater script
-Date: Thu, 15 Jul 2021 10:10:58 +0000
-Message-ID: <128633.c880572214@nixpkgs.nixlore.dev>
-In-Reply-To: <128633@nixpkgs.nixlore.dev>
-References: <128633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phosh: 0.11.0 -> 0.12.0, phoc: 0.7.0 -> 0.7.1
+Date: Thu, 15 Jul 2021 11:08:50 +0000
+Message-ID: <128852.c880607021@nixpkgs.nixlore.dev>
+In-Reply-To: <128852@nixpkgs.nixlore.dev>
+References: <128852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128633#issuecomment-880572214
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128852#issuecomment-880607021
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Artturin for your efforts.
-As discord canary doesn't even seem to start any more (https://github.com/NixOS/nixpkgs/pull/130243) maybe merge soon?
+Result of `nixpkgs-review pr 128852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- phoc
+- phosh
