@@ -1,37 +1,76 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] asciidoc: support cross-compilation
-Date: Thu, 15 Jul 2021 20:38:04 +0000
-Message-ID: <130305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] asciidoc: support cross-compilation
+Date: Thu, 15 Jul 2021 20:38:05 +0000
+Message-ID: <130305.patch.2e36e8ad73cf@nixpkgs.nixlore.dev>
+In-Reply-To: <130305@nixpkgs.nixlore.dev>
+References: <130305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130305/commits/2e36e8ad73cfcdbb759e52190f52fc02eff6af0d
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-After working on this for way too long, I figured out how to get asciidoc cross-compiling.
-
-We need to build asciidoc for the build platform first, unfortunately. But this seems like the easiest / best way to get this working, unless someone else has a better idea. I'm always open for ideas to make this nicer.
-
-I checked the output and there are no build system paths left, so that's good.
-
-I just thought about the fact that it's probably defined as buildInput where it shouldn't be, causing the cross-compilation. Anyhow, anyone willing to 'cross-compile' it can do it with this patch :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Be explicit in patchShebangs by suggestion of SuperSandro2000.
+Enable strictDeps to enforce better support in the future.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130305
-base-commit: f5074933b7280ce32e1a756e6468a5321cb885de
+ pkgs/tools/typesetting/asciidoc/default.nix | 23 ++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
+index ce3b142fbc57..cc45455eeaf9 100644
+--- a/pkgs/tools/typesetting/asciidoc/default.nix
++++ b/pkgs/tools/typesetting/asciidoc/default.nix
+@@ -40,6 +40,8 @@
+ 
+ # java is problematic on some platforms, where it is unfree
+ , enableJava ? true
++
++, buildPackages
+ }:
+ 
+ assert enableStandardFeatures ->
+@@ -157,7 +159,9 @@ stdenv.mkDerivation rec {
+     sha256 = "1clf1axkns23wfmh48xfspzsnw04pjh4mq1pshpzvj0cwxhz0yaq";
+   };
+ 
++  strictDeps = true;
+   nativeBuildInputs = [ python3 unzip autoreconfHook ];
++  buildInputs = [ python3 ];
+ 
+   # install filters early, so their shebangs are patched too
+   postPatch = with lib; ''
+@@ -262,7 +266,20 @@ stdenv.mkDerivation rec {
+         -e "s|^XMLLINT =.*|XMLLINT = '${libxml2.bin}/bin/xmllint'|" \
+         -i a2x.py
+   '') + ''
+-    patchShebangs .
++    patchShebangs --host \
++      asciidoc.py \
++      a2x.py \
++      tests/testasciidoc.py \
++      filters/code/code-filter.py \
++      filters/latex/latex2img.py \
++      filters/music/music2png.py \
++      filters/unwraplatex.py \
++      filters/graphviz/graphviz2png.py
++
++    # Hardcode the path to its own asciidoc.
++    # This helps with cross-compilation.
++    substituteInPlace a2x.py \
++      --replace "find_executable(ASCIIDOC)" "'${placeholder "out"}/bin/asciidoc'"
+ 
+     # Note: this substitution will not work in the planned 10.0.0 release:
+     #
+@@ -273,6 +290,10 @@ stdenv.mkDerivation rec {
+     # --replace "python3 -m asciidoc.a2x" "python3 -m asciidoc.a2x -a revdate=01/01/1980"
+     substituteInPlace Makefile.in \
+       --replace "python3 a2x.py" "python3 a2x.py -a revdate=01/01/1980"
++  '' + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
++    # We want to use asciidoc from the build platform to build the documentation.
++    substituteInPlace Makefile.in \
++      --replace "python3 a2x.py" "python3 ${buildPackages.asciidoc}/bin/a2x.py"
+   '';
+ 
+   preInstall = "mkdir -p $out/etc/vim";
