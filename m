@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "arjix" <arjix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gappa:_1.3.5_=E2=86=92_1.4.0?=
-Date: Thu, 15 Jul 2021 05:55:53 +0000
-Message-ID: <129964.merged.1626328553@nixpkgs.nixlore.dev>
-In-Reply-To: <129964@nixpkgs.nixlore.dev>
-References: <129964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nengo-gui: init at 0.4.8
+Date: Thu, 15 Jul 2021 06:10:21 +0000
+Message-ID: <130015.rc670162111@nixpkgs.nixlore.dev>
+In-Reply-To: <130015.rc669129573@nixpkgs.nixlore.dev>
+References: <130015@nixpkgs.nixlore.dev> <130015.rc669129573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129964
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130015#discussion_r670162111
+X-GitHub-Login: arjix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e57571bdb6ff5e4938555994aa98f2373083e5f0.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4726,6 +4726,8 @@ in {
+>  
+>    ndtypes = callPackage ../development/python-modules/ndtypes { };
+>  
+> +  nengo-gui = callPackage ../development/python-modules/nengo-gui { };
+
+moved where to ?
