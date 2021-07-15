@@ -1,22 +1,15 @@
-From: "winston0410" <winston0410@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add various lsp and formatter packages in Node.js
-Date: Thu, 15 Jul 2021 05:42:55 +0000
-Message-ID: <129320.c880412421@nixpkgs.nixlore.dev>
-In-Reply-To: <129320@nixpkgs.nixlore.dev>
-References: <129320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ocamlPackages.bls12-381
+Date: Thu, 15 Jul 2021 06:37:58 +0000
+Message-ID: <129509.merged.1626331078@nixpkgs.nixlore.dev>
+In-Reply-To: <129509@nixpkgs.nixlore.dev>
+References: <129509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129320#issuecomment-880412421
-X-GitHub-Login: winston0410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129509
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I should be running that from the root directory? But I still got the same error. Is `node-env.nix` generated?
-
-```
-~/Desktop/nixpkgs master
-❯ (cd pkgs/development/node-packages && ./generate.sh)
-error: getting status of '/Users/hugosum/Desktop/nixpkgs/pkgs/development/node-packages/node-env.nix': No such file or directory
-(use '--show-trace' to show detailed location information)
-```
+Merged into master as aee00346d85676cebd22484547d3795c0ca0ac0f.
