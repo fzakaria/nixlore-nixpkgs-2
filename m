@@ -1,32 +1,36 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: idris2 REPL is broken
-Date: Thu, 15 Jul 2021 21:57:36 +0000
-Message-ID: <130310.c881038327@nixpkgs.nixlore.dev>
-In-Reply-To: <130310@nixpkgs.nixlore.dev>
-References: <130310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] consul: 1.10.0 -> 1.10.1
+Date: Thu, 15 Jul 2021 21:57:54 +0000
+Message-ID: <130312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130310#issuecomment-881038327
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130312
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-~/.nix-profile/bin/idris2                                                                  3177ms  Thu 15 Jul 2021 04:54:56 PM CDT
-     ____    __     _         ___                                           
-    /  _/___/ /____(_)____   |__ \                                          
-    / // __  / ___/ / ___/   __/ /     Version 0.4.0
-  _/ // /_/ / /  / (__  )   / __/      https://www.idris-lang.org           
- /___/\__,_/_/  /_/____/   /____/      Type :? for help                     
+###### Motivation for this change
+https://github.com/hashicorp/consul/releases/tag/v1.10.1
 
-Welcome to Idris 2.  Enjoy yourself!
-Main> 10 + 20
-30
-Main> 
-Bye for now!
-```
+Fixes 2 CVEs.
 
-Could you try setting `IDRIS2_{PATH,DATA,LIBS}`?
+###### Things done
 
-In particular, they should be set here: https://github.com/NixOS/nixpkgs/blob/dbb371403bf3b555d16df01108a8deb0f7c10650/pkgs/development/compilers/idris2/default.nix#L78-L80
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130312
+base-commit: dbb371403bf3b555d16df01108a8deb0f7c10650
