@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2021.6.0 -> 2021.7.0
-Date: Thu, 15 Jul 2021 15:50:09 +0000
-Message-ID: <130073.c880808366@nixpkgs.nixlore.dev>
-In-Reply-To: <130073@nixpkgs.nixlore.dev>
-References: <130073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 8.0.5 -> 8.0.6
+Date: Thu, 15 Jul 2021 16:05:35 +0000
+Message-ID: <130201.c880821092@nixpkgs.nixlore.dev>
+In-Reply-To: <130201@nixpkgs.nixlore.dev>
+References: <130201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130073#issuecomment-880808366
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130201#issuecomment-880821092
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/389
+It cannot. The tag 8.0.6 was published yesterday and it seems it has been moved today :neutral_face:
