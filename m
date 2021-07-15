@@ -1,27 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thunderbird: 78.13.0 -> 91.0 and use firefox expression
-Date: Thu, 15 Jul 2021 22:01:28 +0000
-Message-ID: <130116.rc670833694@nixpkgs.nixlore.dev>
-In-Reply-To: <130116.patch.fb9860709c25@nixpkgs.nixlore.dev>
-References: <130116@nixpkgs.nixlore.dev> <130116.patch.fb9860709c25@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] consul: 1.9.7 -> 1.9.8
+Date: Thu, 15 Jul 2021 22:01:38 +0000
+Message-ID: <130313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#discussion_r670833694
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130313
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27290,17 +27290,23 @@ in
-> [...]
->    thonny = callPackage ../applications/editors/thonny { };
->  
-> -  thunderbird = thunderbird-78;
-> +  thunderbirdPackages = recurseIntoAttrs (callPackage ../applications/networking/mailreaders/thunderbird/packages.nix {
-> +    callPackage = pkgs.newScope {
-> +      inherit (rustPackages) cargo rustc;
-> +      libpng = libpng_apng;
-> +      gnused = gnused_422;
+###### Motivation for this change
+https://github.com/hashicorp/consul/releases/tag/v1.9.8
 
-Is this still needed?
+Fixes CVE-2021-32574 and CVE-2021-36213.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130313
+base-commit: b106a26a4d75dabd51189fd9f4e9c7b96677429c
