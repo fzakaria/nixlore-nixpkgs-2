@@ -1,37 +1,33 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update vspacecode vscode-extensions
-Date: Thu, 15 Jul 2021 14:53:08 +0000
-Message-ID: <130282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.vspacecode.vspacecode: 0.9.1 -> 0.10.1
+Date: Thu, 15 Jul 2021 14:53:09 +0000
+Message-ID: <130282.patch.adaa18d64e69@nixpkgs.nixlore.dev>
+In-Reply-To: <130282@nixpkgs.nixlore.dev>
+References: <130282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130282/commits/adaa18d64e6955c0b0fa272d6ec3110df5515433
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-two simple vscode-extensions update
-
-leaving this one day open in case anybody wants to take a look
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130282
-base-commit: 67ccd996cef53bc9a766944c51521398bec7c5be
+ pkgs/misc/vscode-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 19b816fbc77e..0db089dfa05f 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -1335,8 +1335,8 @@ let
+         mktplcRef = {
+           name = "vspacecode";
+           publisher = "VSpaceCode";
+-          version = "0.9.1";
+-          sha256 = "sha256-/qJKYXR0DznqwF7XuJsz+OghIBzdWjm6dAlaRX4wdRU=";
++          version = "0.10.1";
++          sha256 = "sha256-H7SCC/ZhDswMQjLX+qpQa6A1N83MobJRPC4pyIbZ1kA=";
+         };
+         meta = {
+           license = lib.licenses.mit;
