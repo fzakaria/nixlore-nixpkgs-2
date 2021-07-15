@@ -1,19 +1,43 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XEmbed tray icons on MATE became broken
-Date: Wed, 14 Jul 2021 21:30:03 +0000
-Message-ID: <122053.c880223419@nixpkgs.nixlore.dev>
-In-Reply-To: <122053@nixpkgs.nixlore.dev>
-References: <122053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optparse-bash: Init at 2021-06-13
+Date: Thu, 15 Jul 2021 23:58:51 +0000
+Message-ID: <121937.rc670877058@nixpkgs.nixlore.dev>
+In-Reply-To: <121937.rc654944167@nixpkgs.nixlore.dev>
+References: <121937@nixpkgs.nixlore.dev> <121937.rc654944167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122053#issuecomment-880223419
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121937#discussion_r670877058
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But you said cimg is the culprit 
+> diff --git a/pkgs/development/libraries/optparse-bash/default.nix b/pkgs/development/libraries/optparse-bash/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    bash ./sample_head.sh -v --file README.md
+> +    runHook postCheck
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/bin
+> +    mv optparse.bash $out/bin/
 
-At first I thought it was `cimg` because it has been changed between those two revisions I have mentioned. But now I am not sure. There were too much changes in the repository almost at the same time. And it seems that some of the changes were done without a PR, and because of that I cannot be sure that `cimg` update was the culprit. I have tested only revisions between PRs. I have tried to git bissect, but it would take too much time to finish and I have aborted. And again my git knowledge is not that great.
+@superherointj 
 
-The help of someone more knowledgeable on git with a more powerful machine to test the revisions would be welcome, I think.
+`optparse.bash` is meant to be sourced (as a "header file" of BASH functions) instead of being executed.
+
+I put it inside `$out/bin` so that users can source it like
+
+```BASH
+source optparse.bash
+```
+
+instead of
+
+```
+source /nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-optparse-bash-0000-00-00/libexec/optparse.bash
+```
+
+Is there a cleaner approach of doing so?
