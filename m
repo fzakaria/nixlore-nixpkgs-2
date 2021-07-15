@@ -1,10 +1,12 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sanoid: fix submodule aliases
-Date: Thu, 15 Jul 2021 16:29:07 +0000
-Message-ID: <130288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sanoid: fix submodule aliases
+Date: Thu, 15 Jul 2021 16:29:08 +0000
+Message-ID: <130288.patch.6c72f80b4161@nixpkgs.nixlore.dev>
+In-Reply-To: <130288@nixpkgs.nixlore.dev>
+References: <130288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130288/commits/6c72f80b4161b6505d2093a5c4b777f5018b2102
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Use `mkDefault` into `mkAliasDefitinions`.
 This avoids conflicting definitions when using `process_children_only`.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130288
-base-commit: 53ca0b16646ae358e37c396f6c5f8955977002c1
+ nixos/modules/services/backup/sanoid.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
+index be44a43b6d3f..abc4def1c61f 100644
+--- a/nixos/modules/services/backup/sanoid.nix
++++ b/nixos/modules/services/backup/sanoid.nix
+@@ -108,8 +108,8 @@ in {
+         type = types.attrsOf (types.submodule ({config, options, ...}: {
+           freeformType = datasetSettingsType;
+           options = commonOptions // datasetOptions;
+-          config.use_template = mkAliasDefinitions (options.useTemplate or {});
+-          config.process_children_only = mkAliasDefinitions (options.processChildrenOnly or {});
++          config.use_template = mkAliasDefinitions (mkDefault options.useTemplate or {});
++          config.process_children_only = mkAliasDefinitions (mkDefault options.processChildrenOnly or {});
+         }));
+         default = {};
+         description = "Datasets to snapshot.";
