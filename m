@@ -1,91 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-21.05] docker: 20.10.2 -> 20.10.6
-Date: Thu, 15 Jul 2021 18:34:10 +0000
-Message-ID: <130289.c880923784@nixpkgs.nixlore.dev>
-In-Reply-To: <130289@nixpkgs.nixlore.dev>
-References: <130289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer: 2021.703.0 -> 2021.707.0
+Date: Thu, 15 Jul 2021 18:36:43 +0000
+Message-ID: <130283.rc670715647@nixpkgs.nixlore.dev>
+In-Reply-To: <130283.patch.af72bf007b1d@nixpkgs.nixlore.dev>
+References: <130283@nixpkgs.nixlore.dev> <130283.patch.af72bf007b1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130289#issuecomment-880923784
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130283#discussion_r670715647
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130289` at ee02d8d8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+> @@ -16,13 +16,13 @@ let
+>  
+>  in stdenv.mkDerivation rec {
+>    pname = "osu-lazer";
+> -  version = "2021.703.0";
+> +  version = "2021.707.0-lazer";
 
-  11 packages built successfully:
-
-- charliecloud
-- docker (docker-edge ,docker_20_10)
-- docker-client
-- docker-gc
-- grype
-- nixos-install-tools
-- nvidia-docker
-- out-of-tree
-- pipework
-- python38Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild`.
-
-Near pkgs/development/go-packages/generic/default.nix:138:5:
+```suggestion
+  version = "2021.707.0";
 ```
-    |
-138 |     buildPhase = args.buildPhase or ''
-    |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-packages/generic/default.nix:216:5:
-```
-    |
-216 |     installPhase = args.installPhase or ''
-    |     ^
-```
---------
-
-Result of `nixpkgs-review pr 130289` at ee02d8d8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built successfully:
-
-- charliecloud
-- docker (docker-edge ,docker_20_10)
-- docker-client
-- docker-gc
-- grype
-- nixos-install-tools
-- out-of-tree
-- pipework
-- python38Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild`.
-
-Near pkgs/development/go-packages/generic/default.nix:138:5:
-```
-    |
-138 |     buildPhase = args.buildPhase or ''
-    |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-packages/generic/default.nix:216:5:
-```
-    |
-216 |     installPhase = args.installPhase or ''
-    |     ^
-```
+It tagged both `2021.707.0` and `2021.707.0-lazer` to the same commit. I'm not sure why there are two but we should not include this suffix in `version`.
