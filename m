@@ -1,38 +1,42 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oath-toolkit 2.6.7 fails to build on Darwin due to lack of pam_modutil.h
-Date: Thu, 15 Jul 2021 04:27:28 +0000
-Message-ID: <130246.c880381904@nixpkgs.nixlore.dev>
-In-Reply-To: <130246@nixpkgs.nixlore.dev>
-References: <130246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: 1.16.5r771 -> 1.17.1r97
+Date: Thu, 15 Jul 2021 04:36:58 +0000
+Message-ID: <130245.c880384685@nixpkgs.nixlore.dev>
+In-Reply-To: <130245@nixpkgs.nixlore.dev>
+References: <130245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130246#issuecomment-880381904
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130245#issuecomment-880384685
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test this
-```patch
-diff --git a/pkgs/tools/security/oath-toolkit/default.nix b/pkgs/tools/security/oath-toolkit/default.nix
-index a925d07cb7c..fd6a938b2f2 100644
---- a/pkgs/tools/security/oath-toolkit/default.nix
-+++ b/pkgs/tools/security/oath-toolkit/default.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv, fetchurl, pam, xmlsec }:
- 
- let
-+  #TODO Switch to OpenPAM once https://gitlab.com/oath-toolkit/oath-toolkit/-/issues/26 is addressed
-   securityDependency =
-     if stdenv.isDarwin then xmlsec
-     else pam;
-@@ -16,6 +17,8 @@ in stdenv.mkDerivation rec {
- 
-   buildInputs = [ securityDependency ];
- 
-+  configureFlags = lib.optional stdenv.isDarwin [ "--disable-pam" ];
-+
-   passthru.updateScript = ./update.sh;
- 
-   meta = with lib; {
+Result of `nixpkgs-review pr 130245` at 0d3a4133 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- papermc
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/games/papermc/default.nix:18:3:
+```
+   |
+18 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/games/papermc/default.nix:24:3:
+```
+   |
+24 |   installPhase = ''
+   |   ^
 ```
