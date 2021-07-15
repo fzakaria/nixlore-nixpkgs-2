@@ -1,78 +1,37 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] func: init at 3.0.3568
-Date: Thu, 15 Jul 2021 20:33:04 +0000
-Message-ID: <130069.rc670786066@nixpkgs.nixlore.dev>
-In-Reply-To: <130069.rc669130575@nixpkgs.nixlore.dev>
-References: <130069@nixpkgs.nixlore.dev> <130069.rc669130575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] asciidoc: support cross-compilation
+Date: Thu, 15 Jul 2021 20:38:04 +0000
+Message-ID: <130305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130069#discussion_r670786066
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130305
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/azure-functions-core-tools/default.nix b/pkgs/development/tools/azure-functions-core-tools/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> +      --set-rpath "${libPath}" "$out/bin/func"
-> +    chmod +x $out/bin/func
-> +    chmod +x $out/bin/gozip
-> +    find $out/bin -type f -name "*.so" -exec patchelf --set-rpath "${libPath}" {} \;
-> +    wrapProgram "$out/bin/func" --prefix LD_LIBRARY_PATH : ${libPath}
-> +  '';
-> +  dontStrip = true;
+###### Motivation for this change
 
-Fails to build properly - causes patching for the rpath to break
+After working on this for way too long, I figured out how to get asciidoc cross-compiling.
 
-Here is the result from calling the binary without it:
-```git/nixpkgs [jc/azure-functions-core-tools●] result/bin/./func | xc
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: result/bin/./func: no version information available (required by result/bin/./func)
-result/bin/./func: symbol lookup error: result/bin/./func: undefined symbol: , version
-```
-And here is the expected result:
-```
-git/nixpkgs [jc/azure-functions-core-tools●] result/bin/./func
+We need to build asciidoc for the build platform first, unfortunately. But this seems like the easiest / best way to get this working, unless someone else has a better idea. I'm always open for ideas to make this nicer.
 
-                  %%%%%%
-                 %%%%%%
-            @   %%%%%%    @
-          @@   %%%%%%      @@
-       @@@    %%%%%%%%%%%    @@@
-     @@      %%%%%%%%%%        @@
-       @@         %%%%       @@
-         @@      %%%       @@
-           @@    %%      @@
-                %%
-                %
+I checked the output and there are no build system paths left, so that's good.
 
+I just thought about the fact that it's probably defined as buildInput where it shouldn't be, causing the cross-compilation. Anyhow, anyone willing to 'cross-compile' it can do it with this patch :).
 
-Azure Functions Core Tools
-Core Tools Version:       3.0.3568 Commit hash: e30a0ede85fd498199c28ad699ab2548593f759b  (64-bit)
-Function Runtime Version: 3.0.15828.0
+###### Things done
 
-Usage: func [context] [context] <action> [-/--options]
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Contexts:
-azure       Commands to log in to Azure and manage resources
-durable     Commands for working with Durable Functions
-extensions  Commands for installing extensions
-function    Commands for creating and running functions locally
-host        Commands for running the Functions host locally
-kubernetes  Commands for working with Kubernetes and Azure Functions
-settings    Commands for managing environment settings for the local Functions host
-templates   Commands for listing available function templates
-...```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130305
+base-commit: f5074933b7280ce32e1a756e6468a5321cb885de
