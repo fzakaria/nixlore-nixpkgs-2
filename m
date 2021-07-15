@@ -1,41 +1,20 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gruut: 1.2.0 -> 1.2.3
-Date: Thu, 15 Jul 2021 21:39:52 +0000
-Message-ID: <130307.c881030473@nixpkgs.nixlore.dev>
-In-Reply-To: <130307@nixpkgs.nixlore.dev>
-References: <130307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adds Rubik font v2.200
+Date: Thu, 15 Jul 2021 21:39:53 +0000
+Message-ID: <130217.r707840973@nixpkgs.nixlore.dev>
+In-Reply-To: <130217@nixpkgs.nixlore.dev>
+References: <130217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130307#issuecomment-881030473
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130217#pullrequestreview-707840973
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130307` at 153eff12 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package skipped due to time constraints:
-
-- tts
-
-  4 packages built successfully:
-
-- gruut (python38Packages.gruut)
-- gruut-ipa (python38Packages.gruut-ipa)
-- python39Packages.gruut
-- python39Packages.gruut-ipa
-
---------
-
-Result of `nixpkgs-review pr 130307` at 153eff12 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- tts
-
-  4 packages built successfully:
-
-- gruut (python38Packages.gruut)
-- gruut-ipa (python38Packages.gruut-ipa)
-- python39Packages.gruut
-- python39Packages.gruut-ipa
+Please follow the contributing guide:
+- name the commit ``rubik-font: init at 2.200``
+- add an entry to top-level.nix
+- do not reference the nixpkgs channel but instead add the inputs separately
