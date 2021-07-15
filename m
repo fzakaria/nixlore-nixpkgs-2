@@ -1,36 +1,32 @@
-From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_discord-canary:_0.0.125_=E2=86=92_0.0.126?=
-Date: Thu, 15 Jul 2021 20:18:20 +0000
-Message-ID: <130303.patch.bef3886537b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/applications/networking/instant-messengers/discord/base.nix
+Date: Thu, 15 Jul 2021 20:18:21 +0000
+Message-ID: <130303.patch.cdbfb44f4876@nixpkgs.nixlore.dev>
 In-Reply-To: <130303@nixpkgs.nixlore.dev>
 References: <130303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130303/commits/bef3886537b8d206af4e1e33483c65025068eb7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130303/commits/cdbfb44f4876b21a8290cb389c7a30843e6217ee
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 06d387bfb2efd319db7cf4d7af048da9bba3a766)
+(cherry picked from commit 1f62e37efbf92dffe80a759dfb54281c7e4834a7)
 ---
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications/networking/instant-messengers/discord/base.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index f7435aa3ae3b..d2d8c9a3ec5d 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -27,10 +27,10 @@ in {
-     pname = "discord-canary";
-     binaryName = "DiscordCanary";
-     desktopName = "Discord Canary";
--    version = "0.0.125";
-+    version = "0.0.126";
-     src = fetchurl {
-       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--      sha256 = "0ly5a6l7rvl54mc39xma14jrcrf11q3ndnkkr16by5hy3palmz9g";
-+      sha256 = "EraTDRKd6t0c9U68tSRdGkeB1hfqNS4KUewEXwkL8io=";
-     };
-   };
- }.${branch}
+diff --git a/pkgs/applications/networking/instant-messengers/discord/base.nix b/pkgs/applications/networking/instant-messengers/discord/base.nix
+index 9614d52742e3..173f59ff4192 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/base.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/base.nix
+@@ -77,7 +77,7 @@ in stdenv.mkDerivation rec {
+     url=$(curl -sI "https://discordapp.com/api/download/${builtins.replaceStrings ["discord-" "discord"] ["" "stable"] pname}?platform=linux&format=tar.gz" | grep -oP 'location: \K\S+')
+     version=''${url##https://dl*.discordapp.net/apps/linux/}
+     version=''${version%%/*.tar.gz}
+-    ${common-updater-scripts}/bin/update-source-version ${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix
++    update-source-version ${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix
+   '';
+ 
+   meta = with lib; {
