@@ -1,30 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/networking/ookla-speedtest/default.nix
-Date: Thu, 15 Jul 2021 19:40:11 +0000
-Message-ID: <130300.patch.d1b373ba78ca@nixpkgs.nixlore.dev>
-In-Reply-To: <130300@nixpkgs.nixlore.dev>
-References: <130300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-unwrapped: add wrapGAppsHook to fix #120070
+Date: Thu, 15 Jul 2021 19:41:28 +0000
+Message-ID: <130226.merged.1626378088@nixpkgs.nixlore.dev>
+In-Reply-To: <130226@nixpkgs.nixlore.dev>
+References: <130226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130300/commits/d1b373ba78ca66f4f3773873335dd2bffc32be0d
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130226
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ookla-speedtest/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/ookla-speedtest/default.nix b/pkgs/tools/networking/ookla-speedtest/default.nix
-index 6a8d6db8f5ce..200b488cf714 100644
---- a/pkgs/tools/networking/ookla-speedtest/default.nix
-+++ b/pkgs/tools/networking/ookla-speedtest/default.nix
-@@ -38,6 +38,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.speedtest.net/apps/cli";
-     license = licenses.unfree;
-     maintainers = with maintainers; [ kranzes ];
--    platforms = builtins.attrNames srcs;
-+    platforms = lib.attrNames srcs;
-   };
- }
+Merged into master as 14804e2ff46e80561e5036ec5fd50f24442d6090.
