@@ -1,12 +1,12 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "Savanni D'Gerinel" <savanni@luminescent-dreams.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Update pkgs/games/cgoban/default.nix
-Date: Thu, 15 Jul 2021 15:08:27 +0000
-Message-ID: <130285.patch.86f28dc9fc50@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Remove a stray double-quote
+Date: Thu, 15 Jul 2021 15:08:28 +0000
+Message-ID: <130285.patch.ab4b1f87fd7e@nixpkgs.nixlore.dev>
 In-Reply-To: <130285@nixpkgs.nixlore.dev>
 References: <130285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130285/commits/86f28dc9fc50d1b16e43be678567a0a0ac850afe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130285/commits/ab4b1f87fd7edfb96141601c44dd2c32d2761b3b
 X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/games/cgoban/default.nix b/pkgs/games/cgoban/default.nix
-index d08d71890eda..7ecbe687a551 100644
+index 7ecbe687a551..162de112fb55 100644
 --- a/pkgs/games/cgoban/default.nix
 +++ b/pkgs/games/cgoban/default.nix
 @@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [ adoptopenjdk-jre-bin makeWrapper ];
  
    src = fetchurl {
--    url = "http://web.archive.org/web/20210717230228/https://files.gokgs.com/javaBin/cgoban.jar";
-+    url = "https://web.archive.org/web/20210116034119/https://files.gokgs.com/javaBin/cgoban.jar"";
+-    url = "https://web.archive.org/web/20210116034119/https://files.gokgs.com/javaBin/cgoban.jar"";
++    url = "https://web.archive.org/web/20210116034119/https://files.gokgs.com/javaBin/cgoban.jar";
      sha256 = "0srw1hqr9prgr9dagfbh2j6p9ivaj40kdpyhs6zjkg7lhnnrrrcv";
    };
  
