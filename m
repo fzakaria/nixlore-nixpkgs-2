@@ -1,33 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] top-level/release-haskell.nix: add agda packages and test to jobset
-Date: Thu, 15 Jul 2021 10:39:06 +0000
-Message-ID: <130263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] top-level/release-haskell.nix: add agda packages and test to jobset
+Date: Thu, 15 Jul 2021 10:39:07 +0000
+Message-ID: <130263.patch.7d20323b117e@nixpkgs.nixlore.dev>
+In-Reply-To: <130263@nixpkgs.nixlore.dev>
+References: <130263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130263/commits/7d20323b117efe1821baaa12c2e2bc641c580568
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since the agda compiler is updated via haskellPackages.Agda, we are
+quite likely to cause regressions in agdaPackages when the language is
+changed via compiler updates. Thus we should build agdaPackages (which
+is very small) as part of the haskell-updates jobset and track if
+basic agda functionality (compiler and standard library) is working.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130263
-base-commit: 10f72185930b44a3f1ec299a0c56586e6d69794a
+ pkgs/top-level/release-haskell.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 5ca21134275d..151a415f4768 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -91,6 +91,9 @@ let
+ 
+       tests.haskell = packagePlatforms pkgs.tests.haskell;
+ 
++      nixosTests.agda = (packagePlatforms pkgs.nixosTests).agda;
++      agdaPackages = packagePlatforms pkgs.agdaPackages;
++
+       pkgsMusl.haskell.compiler = packagePlatforms pkgs.pkgsMusl.haskell.compiler // {
+         # remove musl ghc865Binary since it is known to be broken and
+         # causes an evaluation error on darwin.
