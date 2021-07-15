@@ -1,77 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 1.5.2 -> 1.5.3
-Date: Thu, 15 Jul 2021 22:57:24 +0000
-Message-ID: <130311.c881061641@nixpkgs.nixlore.dev>
-In-Reply-To: <130311@nixpkgs.nixlore.dev>
-References: <130311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firecracker: 0.24.3 -> 0.24.4
+Date: Thu, 15 Jul 2021 22:58:25 +0000
+Message-ID: <130320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130311#issuecomment-881061641
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130320
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130311` at 78932034 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+Updated firecracker to v0.24.4. This required updating the buildPhase to
+point to new compilation result paths.
 
-- ignite <https://gist.github.com/b023123d024331d8a365bbcfa09025ce>
+Formatting changes were performed by `nix-update --format`
 
-  10 packages built successfully:
+###### Things done
 
-- charliecloud
-- containerd
-- docker (docker-edge ,docker_20_10)
-- docker-gc
-- fn-cli
-- grype
-- out-of-tree
-- pipework
-- python38Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 130311` at 78932034 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built successfully:
-
-- charliecloud
-- containerd
-- docker (docker-edge ,docker_20_10)
-- docker-gc
-- fn-cli
-- grype
-- ignite
-- nvidia-docker
-- out-of-tree
-- pipework
-- python38Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild`.
-
-Near pkgs/development/go-modules/generic/default.nix:148:5:
-```
-    |
-148 |     buildPhase = args.buildPhase or ''
-    |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-modules/generic/default.nix:223:5:
-```
-    |
-223 |     installPhase = args.installPhase or ''
-    |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130320
+base-commit: aaaa05c78e3ad679335acedafda0a10c62798183
