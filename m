@@ -1,20 +1,17 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wmctrl: support cross-compilation
-Date: Thu, 15 Jul 2021 06:32:26 +0000
-Message-ID: <130231.r706973539@nixpkgs.nixlore.dev>
-In-Reply-To: <130231@nixpkgs.nixlore.dev>
-References: <130231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] afetch: init at 2.2.0
+Date: Thu, 15 Jul 2021 06:53:08 +0000
+Message-ID: <130197.c880444590@nixpkgs.nixlore.dev>
+In-Reply-To: <130197@nixpkgs.nixlore.dev>
+References: <130197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130231#pullrequestreview-706973539
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130197#issuecomment-880444590
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> So I add you to Maintainers Package?
 
-_Thank you._
-:heavy_check_mark: _lgtm_
-
-Reviewed-by: Anton-Latukha <Anton-Latukha@users.noreply.github.com>
+only if you want to :slightly_smiling_face:
