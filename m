@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: document plugins
-Date: Thu, 15 Jul 2021 21:56:47 +0000
-Message-ID: <130206.rc670831494@nixpkgs.nixlore.dev>
-In-Reply-To: <130206.rc670749150@nixpkgs.nixlore.dev>
-References: <130206@nixpkgs.nixlore.dev> <130206.rc670749150@nixpkgs.nixlore.dev>
+Subject: Re: idris2 REPL is broken
+Date: Thu, 15 Jul 2021 21:57:36 +0000
+Message-ID: <130310.c881038327@nixpkgs.nixlore.dev>
+In-Reply-To: <130310@nixpkgs.nixlore.dev>
+References: <130310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130206#discussion_r670831494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130310#issuecomment-881038327
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -154,6 +154,43 @@ in
-> [...]
-> +              )
-> +            ];
-> +          };
-> +        };
-> +      }
-> +    )
-> +  ];
-> +}
+```
+~/.nix-profile/bin/idris2                                                                  3177ms  Thu 15 Jul 2021 04:54:56 PM CDT
+     ____    __     _         ___                                           
+    /  _/___/ /____(_)____   |__ \                                          
+    / // __  / ___/ / ___/   __/ /     Version 0.4.0
+  _/ // /_/ / /  / (__  )   / __/      https://www.idris-lang.org           
+ /___/\__,_/_/  /_/____/   /____/      Type :? for help                     
 
-nixpkgs-fmt does not format everything the same if you give it different inputs. I just condensed the lines so that the example is shorter.
+Welcome to Idris 2.  Enjoy yourself!
+Main> 10 + 20
+30
+Main> 
+Bye for now!
+```
+
+Could you try setting `IDRIS2_{PATH,DATA,LIBS}`?
+
+In particular, they should be set here: https://github.com/NixOS/nixpkgs/blob/dbb371403bf3b555d16df01108a8deb0f7c10650/pkgs/development/compilers/idris2/default.nix#L78-L80
