@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xorg.xorgserver: 1.20.11 -> 1.20.12
-Date: Thu, 15 Jul 2021 16:20:30 +0000
-Message-ID: <129812.merged.1626366030@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jul 2021 16:24:37 +0000
+Message-ID: <129812.c880839198@nixpkgs.nixlore.dev>
 In-Reply-To: <129812@nixpkgs.nixlore.dev>
 References: <129812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129812
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129812#issuecomment-880839198
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0fe575c2ccd9d24421c10f4880f22c91e030ec0.
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-129812-to-release-21.05 origin/release-21.05
+cd .worktree/backport-129812-to-release-21.05
+git checkout -b backport-129812-to-release-21.05
+ancref=$(git merge-base 70fda407f14bb8fdd75fcd1a2a75b85d7cc403b3 a888c7fb80b460e573abdd83fe462ca3fc6bc988)
+git cherry-pick -x $ancref..a888c7fb80b460e573abdd83fe462ca3fc6bc988
+```
