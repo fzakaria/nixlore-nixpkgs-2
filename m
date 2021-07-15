@@ -1,17 +1,22 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "winston0410" <winston0410@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use lua 5.1 (again) with neovim on aarch64
-Date: Wed, 14 Jul 2021 21:43:00 +0000
-Message-ID: <129543.c880229951@nixpkgs.nixlore.dev>
-In-Reply-To: <129543@nixpkgs.nixlore.dev>
-References: <129543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add various lsp and formatter packages in Node.js
+Date: Thu, 15 Jul 2021 05:42:55 +0000
+Message-ID: <129320.c880412421@nixpkgs.nixlore.dev>
+In-Reply-To: <129320@nixpkgs.nixlore.dev>
+References: <129320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129543#issuecomment-880229951
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129320#issuecomment-880412421
+X-GitHub-Login: winston0410
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am confused, this diff seems to do the exact _opposite_ of what the PR states it does?
+I guess I should be running that from the root directory? But I still got the same error. Is `node-env.nix` generated?
 
-You're right, my bad! Changed the title.
+```
+~/Desktop/nixpkgs master
+❯ (cd pkgs/development/node-packages && ./generate.sh)
+error: getting status of '/Users/hugosum/Desktop/nixpkgs/pkgs/development/node-packages/node-env.nix': No such file or directory
+(use '--show-trace' to show detailed location information)
+```
