@@ -1,39 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gruut: 1.2.0 -> 1.2.3
-Date: Thu, 15 Jul 2021 20:58:05 +0000
-Message-ID: <130307.patch.153eff12fb6c@nixpkgs.nixlore.dev>
-In-Reply-To: <130307@nixpkgs.nixlore.dev>
-References: <130307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer: 2021.703.0 -> 2021.707.0
+Date: Thu, 15 Jul 2021 21:07:01 +0000
+Message-ID: <130283.rc670805671@nixpkgs.nixlore.dev>
+In-Reply-To: <130283.rc670715647@nixpkgs.nixlore.dev>
+References: <130283@nixpkgs.nixlore.dev> <130283.rc670715647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130307/commits/153eff12fb6c719d45bc83d6364a4c591c9a9339
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130283#discussion_r670805671
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gruut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+> @@ -16,13 +16,13 @@ let
+>  
+>  in stdenv.mkDerivation rec {
+>    pname = "osu-lazer";
+> -  version = "2021.703.0";
+> +  version = "2021.707.0-lazer";
 
-diff --git a/pkgs/development/python-modules/gruut/default.nix b/pkgs/development/python-modules/gruut/default.nix
-index c922d0b52d49..75d0c365e610 100644
---- a/pkgs/development/python-modules/gruut/default.nix
-+++ b/pkgs/development/python-modules/gruut/default.nix
-@@ -28,14 +28,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "gruut";
--  version = "1.2.0";
-+  version = "1.2.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "rhasspy";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1763qmcd1gxap27jppqaywx03k5cagcl62z2p2qdiqigdksplm2g";
-+    sha256 = "sha256-qY4xsoVk1hyY9dYmVXaqDRjcShUQmp8VZOzAQNiC6EM=";
-   };
- 
-   postPatch = ''
+Yeah, I was confused by that too. Since they're same commit, I think we should do that.
