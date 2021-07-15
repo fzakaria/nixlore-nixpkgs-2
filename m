@@ -1,53 +1,45 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.ringo-lwt: init at 0.5
-Date: Thu, 15 Jul 2021 09:27:59 +0000
-Message-ID: <130256.patch.8fd75767dec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Fix minimalOcamlVersion
+Date: Thu, 15 Jul 2021 09:28:00 +0000
+Message-ID: <130256.patch.77654cb53ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <130256@nixpkgs.nixlore.dev>
 References: <130256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130256/commits/8fd75767dec0203b4e25293e1eb0ba81d557342e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130256/commits/77654cb53ae2fa2715e108bde87f898e5394a107
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ringo/lwt.nix | 15 +++++++++++++++
- pkgs/top-level/ocaml-packages.nix            |  1 +
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ringo/lwt.nix
+ pkgs/development/ocaml-modules/ringo/default.nix | 2 ++
+ pkgs/development/ocaml-modules/ringo/lwt.nix     | 2 ++
+ 2 files changed, 4 insertions(+)
 
+diff --git a/pkgs/development/ocaml-modules/ringo/default.nix b/pkgs/development/ocaml-modules/ringo/default.nix
+index db4e54dc777c..7bfd38b869da 100644
+--- a/pkgs/development/ocaml-modules/ringo/default.nix
++++ b/pkgs/development/ocaml-modules/ringo/default.nix
+@@ -11,6 +11,8 @@ buildDunePackage rec {
+     sha256 = "1zwha0ycv3rm3qnw7nkg2m08ibx39yxnx5fan4lnn82b0pdasjag";
+   };
+ 
++  minimalOCamlVersion = "4.05";
++
+   useDune2 = true;
+ 
+   doCheck = true;
 diff --git a/pkgs/development/ocaml-modules/ringo/lwt.nix b/pkgs/development/ocaml-modules/ringo/lwt.nix
-new file mode 100644
-index 000000000000..e1113f077250
---- /dev/null
+index e1113f077250..be9f5bbf2b22 100644
+--- a/pkgs/development/ocaml-modules/ringo/lwt.nix
 +++ b/pkgs/development/ocaml-modules/ringo/lwt.nix
-@@ -0,0 +1,15 @@
-+{ lib, buildDunePackage, ringo, lwt }:
-+
-+buildDunePackage {
-+  pname = "ringo-lwt";
-+  inherit (ringo) version src doCheck useDune2;
-+
-+  propagatedBuildInputs = [
-+    ringo
-+    lwt
-+  ];
-+
-+  meta = ringo.meta // {
-+    description = "Lwt-wrappers for Ringo caches";
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 4bb266cceba8..8fb8f9cbf4c8 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1176,6 +1176,7 @@ let
-     resto-json = callPackage ../development/ocaml-modules/resto/json.nix { };
+@@ -4,6 +4,8 @@ buildDunePackage {
+   pname = "ringo-lwt";
+   inherit (ringo) version src doCheck useDune2;
  
-     ringo = callPackage ../development/ocaml-modules/ringo { };
-+    ringo-lwt = callPackage ../development/ocaml-modules/ringo/lwt.nix { };
- 
-     rope = callPackage ../development/ocaml-modules/rope { };
- 
++  minimalOCamlVersion = "4.08";
++
+   propagatedBuildInputs = [
+     ringo
+     lwt
