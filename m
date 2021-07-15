@@ -1,15 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fig2dev: apply patch for CVE-2021-3561
-Date: Thu, 15 Jul 2021 17:28:19 +0000
-Message-ID: <130290.c880881817@nixpkgs.nixlore.dev>
-In-Reply-To: <130290@nixpkgs.nixlore.dev>
-References: <130290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] 1password-gui: 8.0.34 - 8.1.1
+Date: Thu, 15 Jul 2021 17:29:24 +0000
+Message-ID: <130270.rc670672328@nixpkgs.nixlore.dev>
+In-Reply-To: <130270.rc670658182@nixpkgs.nixlore.dev>
+References: <130270@nixpkgs.nixlore.dev> <130270.rc670658182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130290#issuecomment-880881817
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130270#discussion_r670672328
+X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #130293 for `release-21.05`.
+> diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+> @@ -28,15 +28,19 @@
+>  , nss
+>  , pango
+>  , systemd
+> +, udev
+>  , xdg-utils
+> +, ver ? "8.1.1"
+> +, hash ? "0y39sfhj9xrgprh01i9apzfkqzm6pdhjc8x59x5p5djjjvxbcwmy"
+> +, channel ? "stable"
+
+I guess, why is this not an okay feature for a derivation?
