@@ -1,17 +1,18 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Sun, 11 Jul 2021 11:12:52 +0000
-Message-ID: <119110.c877781442@nixpkgs.nixlore.dev>
-In-Reply-To: <119110@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak can't access system fonts and icons
+Date: Thu, 15 Jul 2021 17:17:26 +0000
+Message-ID: <119433.c880875264@nixpkgs.nixlore.dev>
+In-Reply-To: <119433@nixpkgs.nixlore.dev>
+References: <119433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-877781442
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119433#issuecomment-880875264
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Package does not evaluate because of import-from-derivation (yarn2nix)... https://gist.github.com/GrahamcOfBorg/fb43e8eead9bf76a69c341ea6416045e
+Looks like I found a solution for myself that won't double occupied space... I copied the fontconfig module and modified it in a way so that it copies contents of all the font packages to one package and doesn't reference these original packages, so they're removed right after nix-collect-gabage. I also created a bind mount to avoid flatpak rebuild for myself.
+https://github.com/ilya-fedin/nur-repository/commit/e5bba93c30e018bc4f05ce8f8bf32f466fbf6655
 
-Oh no - I was wondering all the time why the output listing didn't work but locally everything is fine but as far as I know this basically means we have to repackage peertube or find out if we can somehow use yarn without import-from-derivation...
+I think I will do something like this for icons as well.
