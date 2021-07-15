@@ -1,31 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 10.0.18 -> 10.5.2
-Date: Thu, 15 Jul 2021 16:44:30 +0000
-Message-ID: <130273.rc670641289@nixpkgs.nixlore.dev>
-In-Reply-To: <130273.patch.42e69ba13fc6@nixpkgs.nixlore.dev>
-References: <130273@nixpkgs.nixlore.dev> <130273.patch.42e69ba13fc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-21.05] docker: 20.10.2 -> 20.10.6
+Date: Thu, 15 Jul 2021 16:51:16 +0000
+Message-ID: <130289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130273#discussion_r670641289
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130289
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-> @@ -311,6 +311,11 @@ stdenv.mkDerivation rec {
->      # chance that TBB would continue using old font files.
->      rm -rf "\$HOME/.cache/fontconfig"
->  
-> +    # Manually specify data paths (by default TB attempts to create these in the store)
-> +    echo "user_pref(\"extensions.torlauncher.toronionauthdir_path\", \"\$HOME/TorBrowser/Data/Tor/onion-auth\");" >> "\$HOME/TorBrowser/Data/Browser/profile.default/prefs.js"
-> +    echo "user_pref(\"extensions.torlauncher.torrc_path\", \"\$HOME/TorBrowser/Data/Tor/torrc\");" >> "\$HOME/TorBrowser/Data/Browser/profile.default/prefs.js"
-> +    echo "user_pref(\"extensions.torlauncher.tordatadir_path\", \"\$HOME/TorBrowser/Data/Tor\");" >> "\$HOME/TorBrowser/Data/Browser/profile.default/prefs.js"
+Bot-based backport to `release-21.05`, triggered by a label in #123291.
 
-```suggestion
-    {
-      echo "user_pref(\"extensions.torlauncher.toronionauthdir_path\", \"\$HOME/TorBrowser/Data/Tor/onion-auth\");"
-      echo "user_pref(\"extensions.torlauncher.torrc_path\", \"\$HOME/TorBrowser/Data/Tor/torrc\");"
-      echo "user_pref(\"extensions.torlauncher.tordatadir_path\", \"\$HOME/TorBrowser/Data/Tor\");"
-    } >> "\$HOME/TorBrowser/Data/Browser/profile.default/prefs.js"
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130289
+base-commit: b106a26a4d75dabd51189fd9f4e9c7b96677429c
