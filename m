@@ -1,19 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] afetch: init at 2.2.0
-Date: Thu, 15 Jul 2021 07:06:12 +0000
-Message-ID: <130197.c880451788@nixpkgs.nixlore.dev>
-In-Reply-To: <130197@nixpkgs.nixlore.dev>
-References: <130197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.30.0 -> 0.30.2
+Date: Thu, 15 Jul 2021 07:15:46 +0000
+Message-ID: <130234.merged.1626333346@nixpkgs.nixlore.dev>
+In-Reply-To: <130234@nixpkgs.nixlore.dev>
+References: <130234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130197#issuecomment-880451788
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130234
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So I add you to Maintainers Package?
-> 
-> only if you want to
-
-Well, now I will do.
+Merged into master as f314e2c1414185abaa58f4fcacf54a290379462c.
