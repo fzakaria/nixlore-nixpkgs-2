@@ -1,27 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 56.0.0 -> 59.0.0
-Date: Thu, 15 Jul 2021 19:39:07 +0000
-Message-ID: <130248.rc670754654@nixpkgs.nixlore.dev>
-In-Reply-To: <130248.patch.bf2f800d2ada@nixpkgs.nixlore.dev>
-References: <130248@nixpkgs.nixlore.dev> <130248.patch.bf2f800d2ada@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ookla-speedtest: init at 1.0.0
+Date: Thu, 15 Jul 2021 19:40:09 +0000
+Message-ID: <130300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130248#discussion_r670754654
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130300
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-> @@ -1,69 +1,138 @@
-> [...]
-> -    homepage    = "http://www.bunkus.org/videotools/mkvtoolnix/";
-> -    license     = licenses.gpl2Only;
-> +    homepage = "https://mkvtoolnix.download/";
-> +    license = licenses.gpl2Only;
->      maintainers = with maintainers; [ codyopel rnhmjoj ];
-> -    platforms   = platforms.linux
-> +    platforms = platforms.linux
->        ++ optionals (!withGUI) platforms.darwin;
+###### Motivation for this change
+Added Ookla's internet speedtest tool.
 
-Is this still true?
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130300
+base-commit: a952160eb806ec6c430851aabd209f87c4a0f671
