@@ -1,35 +1,33 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mathematica: 12.3.0 -> 12.3.1
-Date: Thu, 15 Jul 2021 13:35:07 +0000
-Message-ID: <130275.patch.5a1b72a6b183@nixpkgs.nixlore.dev>
-In-Reply-To: <130275@nixpkgs.nixlore.dev>
-References: <130275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.opensimplex: init at 0.3
+Date: Thu, 15 Jul 2021 13:38:33 +0000
+Message-ID: <130276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130275/commits/5a1b72a6b183c4968ce61762929f8997b470b956
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130276
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/mathematica/l10ns.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/mathematica/l10ns.nix b/pkgs/applications/science/math/mathematica/l10ns.nix
-index d9f6a0c74e82..7de63c287eaa 100644
---- a/pkgs/applications/science/math/mathematica/l10ns.nix
-+++ b/pkgs/applications/science/math/mathematica/l10ns.nix
-@@ -8,10 +8,10 @@ let allVersions = with lib; flip map
-   # N.B. Versions in this list should be ordered from newest to oldest.
-   [
-     {
--      version = "12.3.0";
-+      version = "12.3.1";
-       lang = "en";
-       language = "English";
--      sha256 = "045df045f6e796ded59f64eb2e0f1949ac88dcba1d5b6e05fb53ea0a4aed7215";
-+      sha256 = "51b9cab12fd91b009ea7ad4968a2c8a59e94dc55d2e6cc1d712acd5ba2c4d509";
-     }
-     {
-       version = "11.3.0";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130276
+base-commit: 0c98c6bbc43daa8af7554a3efe1983c0c096d979
