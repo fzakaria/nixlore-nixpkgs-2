@@ -1,17 +1,34 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Kernels 2021-07-15
-Date: Thu, 15 Jul 2021 17:15:02 +0000
-Message-ID: <130281.r707631753@nixpkgs.nixlore.dev>
-In-Reply-To: <130281@nixpkgs.nixlore.dev>
-References: <130281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] 1password-gui: 8.0.34 - 8.1.1
+Date: Thu, 15 Jul 2021 17:16:33 +0000
+Message-ID: <130270.rc670663578@nixpkgs.nixlore.dev>
+In-Reply-To: <130270.rc670658182@nixpkgs.nixlore.dev>
+References: <130270@nixpkgs.nixlore.dev> <130270.rc670658182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130281#pullrequestreview-707631753
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130270#discussion_r670663578
+X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+> @@ -28,15 +28,19 @@
+>  , nss
+>  , pango
+>  , systemd
+> +, udev
+>  , xdg-utils
+> +, ver ? "8.1.1"
+> +, hash ? "0y39sfhj9xrgprh01i9apzfkqzm6pdhjc8x59x5p5djjjvxbcwmy"
+> +, channel ? "stable"
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+By contrast, if I make `ver`, `hash` and `channel` into parameters, I can override the derivation like this:
+
+```
+  _1password-gui = local._1password-gui.override {
+    ver = "8.1.2-10.BETA";
+    hash = "0241kxvwyq2j273msqqcf45lc2d2r6njjng5aq554vxsfrw569b7";
+    channel = "beta";
+  };
+```
