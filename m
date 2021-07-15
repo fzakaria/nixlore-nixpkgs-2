@@ -1,34 +1,72 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "Zack A" <zack-nx@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] osu-lazer: 2021.703.0 -> 2021.707.0
-Date: Thu, 15 Jul 2021 15:03:38 +0000
-Message-ID: <130283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] osu-lazer: 2021.703.0 -> 2021.707.0-lazer
+Date: Thu, 15 Jul 2021 15:03:39 +0000
+Message-ID: <130283.patch.8a707c19e1c5@nixpkgs.nixlore.dev>
+In-Reply-To: <130283@nixpkgs.nixlore.dev>
+References: <130283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130283/commits/8a707c19e1c5d80d42d4f99b8dc22d8f4267cfe4
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump versions
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130283
-base-commit: 67ccd996cef53bc9a766944c51521398bec7c5be
+ pkgs/games/osu-lazer/default.nix |  4 ++--
+ pkgs/games/osu-lazer/deps.nix    | 12 ++++++------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+index 4209311154de..ac2058d40933 100644
+--- a/pkgs/games/osu-lazer/default.nix
++++ b/pkgs/games/osu-lazer/default.nix
+@@ -16,13 +16,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "osu-lazer";
+-  version = "2021.703.0";
++  version = "2021.707.0-lazer";
+ 
+   src = fetchFromGitHub {
+     owner = "ppy";
+     repo = "osu";
+     rev = version;
+-    sha256 = "52wGjNVCh1dyPgDfKnsfPcCI1Jh1R70zRUs/jNyaBI8=";
++    sha256 = "UdsN/kvpqZrOiigxGttwrExlOkEFa2xWqDQS/d7y/0k=";
+   };
+ 
+   patches = [ ./bypass-tamper-detection.patch ];
+diff --git a/pkgs/games/osu-lazer/deps.nix b/pkgs/games/osu-lazer/deps.nix
+index f6da6d5c140c..4684d79d95c5 100644
+--- a/pkgs/games/osu-lazer/deps.nix
++++ b/pkgs/games/osu-lazer/deps.nix
+@@ -781,13 +781,13 @@
+   })
+   (fetchNuGet {
+     name = "ppy.LocalisationAnalyser";
+-    version = "2021.614.0";
+-    sha256 = "0b3b72lvjz8lfh0n5rilmf91j0phgmy1jjnw0v6l7qral72lhd4y";
++    version = "2021.706.0";
++    sha256 = "087x61vi1rv1slzr8hhcslngdd41p2d5r8yhpqm1kmls24csv556";
+   })
+   (fetchNuGet {
+     name = "ppy.osu.Framework";
+-    version = "2021.702.0";
+-    sha256 = "16lx73gikjl2bmndqh3vizfn1whjvvq2iwy8sll3yqwb20bg7kaa";
++    version = "2021.707.0";
++    sha256 = "1ai8yam6v67y9z8yipqjn578bk2qzqm05ncyqfgig3in6baxwpna";
+   })
+   (fetchNuGet {
+     name = "ppy.osu.Framework.NativeLibs";
+@@ -796,8 +796,8 @@
+   })
+   (fetchNuGet {
+     name = "ppy.osu.Game.Resources";
+-    version = "2021.701.0";
+-    sha256 = "0ii5ki983vxjq0iq28nzb9xqkmg8iscwj77hcnpf14cj7xiyg454";
++    version = "2021.706.0";
++    sha256 = "1yacqy8h93vph3faf4y0iwhlnlmbny3zj57cm2bh04z2gk0l17am";
+   })
+   (fetchNuGet {
+     name = "ppy.osuTK.NS20";
