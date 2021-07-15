@@ -1,27 +1,25 @@
 From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coqPackages: etc
-Date: Thu, 15 Jul 2021 15:10:28 +0000
-Message-ID: <116690.rc670554199@nixpkgs.nixlore.dev>
-In-Reply-To: <116690.patch.08e1d7ba076a@nixpkgs.nixlore.dev>
-References: <116690@nixpkgs.nixlore.dev> <116690.patch.08e1d7ba076a@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jul 2021 15:15:33 +0000
+Message-ID: <116690.rc670558562@nixpkgs.nixlore.dev>
+In-Reply-To: <116690.patch.8487cdff99ed@nixpkgs.nixlore.dev>
+References: <116690@nixpkgs.nixlore.dev> <116690.patch.8487cdff99ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116690#discussion_r670554199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116690#discussion_r670558562
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/autosubst/default.nix b/pkgs/development/coq-modules/autosubst/default.nix
-> @@ -1,15 +1,18 @@
-> [...]
->    release."1.7".rev    = "v1.7";
->    release."1.7".sha256 = "sha256-qoyteQ5W2Noxf12uACOVeHhPLvgmTzrvEo6Ts+FKTGI=";
->  
-> -  inherit version;
->    defaultVersion = with versions; switch coq.coq-version [
-> -    { case = isGe "8.10"; out = "1.7"; }
-> +    { case = isGe "8.10";       out = "1.7"; }
-> +    { case = range "8.5" "8.7"; out = "5b40a32e"; }
+> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+> @@ -97,8 +97,8 @@ let
+>                else v))
+>        ) (lib.attrNames set)
+>      );
+> -  mkCoq = version: callPackage ../applications/science/logic/coq {
+> -    inherit version ocamlPackages_4_05 ocamlPackages_4_09 ocamlPackages_4_10;
+> +  mkCoq = origin: callPackage ../applications/science/logic/coq {
+> +    inherit origin ocamlPackages_4_05 ocamlPackages_4_09 ocamlPackages_4_10;
 
-This is a commit outside the main repository. Are you sure about this?
+This is a case where `version` would be just as fine, wouldn't it?
