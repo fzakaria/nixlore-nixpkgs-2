@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcpayserver: optional altcoin support
-Date: Thu, 15 Jul 2021 19:54:19 +0000
-Message-ID: <130162.rc670763710@nixpkgs.nixlore.dev>
-In-Reply-To: <130162.patch.bf6cac3e7a94@nixpkgs.nixlore.dev>
-References: <130162@nixpkgs.nixlore.dev> <130162.patch.bf6cac3e7a94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyhocon: 0.3.53 -> 0.3.58
+Date: Thu, 15 Jul 2021 19:57:09 +0000
+Message-ID: <130158.rc670765499@nixpkgs.nixlore.dev>
+In-Reply-To: <130158.rc669540814@nixpkgs.nixlore.dev>
+References: <130158@nixpkgs.nixlore.dev> <130158.rc669540814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130162#discussion_r670763710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130158#discussion_r670765499
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
-> @@ -34,8 +36,9 @@ stdenv.mkDerivation rec {
->      nuget sources Add -Name tmpsrc -Source $TMP/nuget
->      nuget init ${linkFarmFromDrvs "deps" deps} $TMP/nuget
+> diff --git a/pkgs/development/python-modules/pyhocon/default.nix b/pkgs/development/python-modules/pyhocon/default.nix
+> @@ -1,38 +1,38 @@
+> [...]
+> +  pythonImportsCheck = [ "pyhocon" ];
 >  
-> -    dotnet restore --source $TMP/nuget BTCPayServer/BTCPayServer.csproj
-> -    dotnet publish --no-restore --output $out/share/$pname -c Release BTCPayServer/BTCPayServer.csproj
-> +    # RazorCompileOnBuild needed for altcoin support
-> +    dotnet restore --source $TMP/nuget ${optionalString altcoinSupport ''/p:Configuration="Altcoins-Release" /p:RazorCompileOnBuild=false''} BTCPayServer/BTCPayServer.csproj
-> +    dotnet publish --no-restore --output $out/share/$pname ${optionalString altcoinSupport "-c Altcoins-Release"} BTCPayServer/BTCPayServer.csproj
+>    meta = with lib; {
+>      homepage = "https://github.com/chimpler/pyhocon/";
+>      description = "HOCON parser for Python";
+> -    # Long description copied from
+> -    # https://github.com/chimpler/pyhocon/blob/55a9ea3ebeeac5764bdebebfbeacbf099f64db26/setup.py
+> -    # (the tip of master as of 2019-03-24).
 
-```suggestion
-    dotnet restore --source $TMP/nuget ${lib.optionalString altcoinSupport ''/p:Configuration="Altcoins-Release" /p:RazorCompileOnBuild=false''} BTCPayServer/BTCPayServer.csproj
-    dotnet publish --no-restore --output $out/share/$pname ${lib.optionalString altcoinSupport "-c Altcoins-Release"} BTCPayServer/BTCPayServer.csproj
-```
+That is literally the description on https://pypi.org/project/pyhocon/
+
+We normally don't quote those things. The description might be adapted over time or changed to follow NixOS standards. Having a 3 line comment about this is unnecessary and just noise.
