@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkvtoolnix: 56.0.0 -> 59.0.0
-Date: Thu, 15 Jul 2021 19:38:51 +0000
-Message-ID: <130248.rc670754507@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jul 2021 19:39:07 +0000
+Message-ID: <130248.rc670754654@nixpkgs.nixlore.dev>
 In-Reply-To: <130248.patch.bf2f800d2ada@nixpkgs.nixlore.dev>
 References: <130248@nixpkgs.nixlore.dev> <130248.patch.bf2f800d2ada@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130248#discussion_r670754507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130248#discussion_r670754654
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
 > @@ -1,69 +1,138 @@
 > [...]
-> +    ''
-> +      runHook pre${name}
->  
-> -stdenv.mkDerivation rec {
-> +      rake ${args}
-> +
-> +      runHook post${name}
-> +    '';
+> -    homepage    = "http://www.bunkus.org/videotools/mkvtoolnix/";
+> -    license     = licenses.gpl2Only;
+> +    homepage = "https://mkvtoolnix.download/";
+> +    license = licenses.gpl2Only;
+>      maintainers = with maintainers; [ codyopel rnhmjoj ];
+> -    platforms   = platforms.linux
+> +    platforms = platforms.linux
+>        ++ optionals (!withGUI) platforms.darwin;
 
-I am not sure if we want to do it like this.
+Is this still true?
