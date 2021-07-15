@@ -1,31 +1,52 @@
-From: "Savanni D'Gerinel" <savanni@luminescent-dreams.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Remove a stray double-quote
-Date: Thu, 15 Jul 2021 15:08:28 +0000
-Message-ID: <130285.patch.ab4b1f87fd7e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cgoban: init at 3.5.23
+Date: Thu, 15 Jul 2021 15:39:30 +0000
+Message-ID: <130285.c880800752@nixpkgs.nixlore.dev>
 In-Reply-To: <130285@nixpkgs.nixlore.dev>
 References: <130285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130285/commits/ab4b1f87fd7edfb96141601c44dd2c32d2761b3b
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130285#issuecomment-880800752
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cgoban/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 130285` at 868e9c40 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/cgoban/default.nix b/pkgs/games/cgoban/default.nix
-index 7ecbe687a551..162de112fb55 100644
---- a/pkgs/games/cgoban/default.nix
-+++ b/pkgs/games/cgoban/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ adoptopenjdk-jre-bin makeWrapper ];
- 
-   src = fetchurl {
--    url = "https://web.archive.org/web/20210116034119/https://files.gokgs.com/javaBin/cgoban.jar"";
-+    url = "https://web.archive.org/web/20210116034119/https://files.gokgs.com/javaBin/cgoban.jar";
-     sha256 = "0srw1hqr9prgr9dagfbh2j6p9ivaj40kdpyhs6zjkg7lhnnrrrcv";
-   };
- 
+  1 package built successfully:
+
+- cgoban
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/games/cgoban/default.nix:36:3:
+```
+   |
+36 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 130285` at 868e9c40 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- cgoban
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/games/cgoban/default.nix:36:3:
+```
+   |
+36 |   installPhase = ''
+   |   ^
+```
