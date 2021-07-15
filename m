@@ -1,48 +1,37 @@
-From: "embr" <git@liclac.eu>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-compute-image: Make GZIP compression level configurable
-Date: Thu, 15 Jul 2021 11:51:33 +0000
-Message-ID: <130265.patch.91646d62b9cd@nixpkgs.nixlore.dev>
-In-Reply-To: <130265@nixpkgs.nixlore.dev>
-References: <130265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] infracost: 0.9.3 -> 0.9.4
+Date: Thu, 15 Jul 2021 11:55:46 +0000
+Message-ID: <130266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130265/commits/91646d62b9cd513820a4b82371da341fa9ec1218
-X-GitHub-Login: liclac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130266
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change-Id: I1bde130f0a951fa40b1a16bad09497c796bca473
----
- nixos/modules/virtualisation/google-compute-image.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
-index 79c3921669ed..0c72696f802b 100644
---- a/nixos/modules/virtualisation/google-compute-image.nix
-+++ b/nixos/modules/virtualisation/google-compute-image.nix
-@@ -36,6 +36,14 @@ in
-         `<nixpkgs/nixos/modules/virtualisation/google-compute-image.nix>`.
-       '';
-     };
-+
-+    virtualisation.googleComputeImage.compressionLevel = mkOption {
-+      type = types.int;
-+      default = 6;
-+      description = ''
-+        GZIP compression level of the resulting disk image (1-9).
-+      '';
-+    };
-   };
- 
-   #### implementation
-@@ -47,7 +55,8 @@ in
-         PATH=$PATH:${with pkgs; lib.makeBinPath [ gnutar gzip ]}
-         pushd $out
-         mv $diskImage disk.raw
--        tar -Szcf nixos-image-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.raw.tar.gz disk.raw
-+        tar -Sc disk.raw | gzip -${toString cfg.compressionLevel} > \
-+          nixos-image-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.raw.tar.gz
-         rm $out/disk.raw
-         popd
-       '';
+Bump infracost to `0.9.4`
+
+@davegallant
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130266
+base-commit: 4b815c43897bd4d4619862d82babde813e495141
