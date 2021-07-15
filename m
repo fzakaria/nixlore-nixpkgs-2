@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 8.0.5 -> 8.0.6
-Date: Thu, 15 Jul 2021 16:08:58 +0000
-Message-ID: <130201.c880825269@nixpkgs.nixlore.dev>
-In-Reply-To: <130201@nixpkgs.nixlore.dev>
-References: <130201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanit-font: init at 2020-06-16
+Date: Thu, 15 Jul 2021 16:11:31 +0000
+Message-ID: <130213.c880827894@nixpkgs.nixlore.dev>
+In-Reply-To: <130213@nixpkgs.nixlore.dev>
+References: <130213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130201#issuecomment-880825269
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130213#issuecomment-880827894
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update to the tag which was release a few hours ago then.
+Okay, I think I'm done with modifications.
