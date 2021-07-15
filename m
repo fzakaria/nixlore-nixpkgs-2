@@ -1,60 +1,57 @@
-From: "jbg" <jbg@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: oath-toolkit 2.6.7 fails to build on Darwin due to lack of pam_modutil.h
-Date: Thu, 15 Jul 2021 03:16:22 +0000
-Message-ID: <130246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pwntools: 4.5.1 -> 4.6.0
+Date: Thu, 15 Jul 2021 03:20:40 +0000
+Message-ID: <130233.c880361267@nixpkgs.nixlore.dev>
+In-Reply-To: <130233@nixpkgs.nixlore.dev>
+References: <130233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130246
-X-GitHub-Login: jbg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130233#issuecomment-880361267
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `oath-toolkit` package doesn't build on Darwin due to a dependency on `pam_modutil.h` which doesn't exist in OpenPAM:
+Result of `nixpkgs-review pr 130233` at f969bf1e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  2 packages failed to build:
+
+- pwntools <https://gist.github.com/bcce40c7f313c798bced568cf6714701> (python38Packages.pwntools)
+- python39Packages.pwntools <https://gist.github.com/e26f928249644bf1d84a018e68d7858a>
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/pwntools/default.nix:87:0:
 ```
-checking security/pam_modutil.h usability... no
-checking security/pam_modutil.h presence... no
-checking for security/pam_modutil.h... no
-configure: error: PAM header files not found, install libpam-dev.
-configure: error: ./configure failed for pam_oath
-builder for '/nix/store/vh071q2g59dqc97mshxh104kmjdjqf65-oath-toolkit-2.6.7.drv' failed with exit code 1
+   |
+87 |     description = "CTF framework and exploit development library";
+   | ^
 ```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
-There is an [upstream issue](https://gitlab.com/oath-toolkit/oath-toolkit/-/issues/26) to potentially replace the use of functions from `pam_modutil.h` with something else on platforms where it doesn't exist.
+--------
 
-Based on [this](https://github.com/NixOS/nixpkgs/blob/3b6c3bee9174dfe56fd0e586449457467abe7116/pkgs/tools/security/oath-toolkit/default.nix#L3), I think the intention is not to use PAM on Darwin anyway:
+Result of `nixpkgs-review pr 130233` at f969bf1e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-let
-  securityDependency =
-    if stdenv.isDarwin then xmlsec
-    else pam;
+  2 packages built successfully:
+
+- pwntools (python38Packages.pwntools)
+- python39Packages.pwntools
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/pwntools/default.nix:87:0:
 ```
-
-So a reasonable fix could be simply to pass `--disable-pam` when building on Darwin, which solves the build failure.
-
-**Notify maintainers**
-@schnusch 
-
-**Metadata**
+   |
+87 |     description = "CTF framework and exploit development library";
+   | ^
 ```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 20.5.0, macOS 11.4`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.14`
- - channels: `"nixpkgs-21.11pre301805.dac74fead87"`
- - nixpkgs: `~/.nix-defexpr/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/130246
