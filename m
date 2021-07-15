@@ -1,39 +1,33 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fancy-motd: unstable-2021-07-04 -> unstable-2021-07-15
-Date: Thu, 15 Jul 2021 22:07:57 +0000
-Message-ID: <130315.patch.8c504460fcb0@nixpkgs.nixlore.dev>
-In-Reply-To: <130315@nixpkgs.nixlore.dev>
-References: <130315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] node-packages: remove libusb usage
+Date: Thu, 15 Jul 2021 22:12:13 +0000
+Message-ID: <130316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130315/commits/8c504460fcb088e69b67c45a34076367086ae682
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130316
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/fancy-motd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/fancy-motd/default.nix b/pkgs/tools/system/fancy-motd/default.nix
-index 2c30e7e93485..e8f21c6fbd31 100644
---- a/pkgs/tools/system/fancy-motd/default.nix
-+++ b/pkgs/tools/system/fancy-motd/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fancy-motd";
--  version = "unstable-2021-07-04";
-+  version = "unstable-2021-07-15";
- 
-   src = fetchFromGitHub {
-     owner = "bcyran";
-     repo = pname;
--    rev = "2cc3c3c164ef695c9dd465beca61716a364db32c";
--    sha256 = "003p5rsyl216xwldrk8slpnzw6wdrcm8hpfdgy9a0mja5g1xdqzr";
-+    rev = "e8d2d2602d9b9fbc132ddc4f9fbf22428d715721";
-+    sha256 = "10fxr1grsiwvdc5m2wd4n51lvz0zd4sldg9rzviaim18nw68gdq3";
-   };
- 
-   buildInputs = [ bc curl figlet fortune gawk iproute2 ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130316
+base-commit: 0c98c6bbc43daa8af7554a3efe1983c0c096d979
