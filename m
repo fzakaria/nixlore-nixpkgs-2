@@ -1,33 +1,48 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] archivy: 1.3.1 -> 1.4.0
-Date: Thu, 15 Jul 2021 17:55:00 +0000
-Message-ID: <130295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archivy: 1.3.1 -> 1.4.0
+Date: Thu, 15 Jul 2021 17:55:01 +0000
+Message-ID: <130295.patch.35aac5ed6652@nixpkgs.nixlore.dev>
+In-Reply-To: <130295@nixpkgs.nixlore.dev>
+References: <130295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130295/commits/35aac5ed6652d7d7a1df6c4d72d84a41025e74b6
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130295
-base-commit: 301e023293ff1ece7005a26c0b39409e1e13baa2
+ pkgs/applications/misc/archivy/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/archivy/default.nix b/pkgs/applications/misc/archivy/default.nix
+index 08d5524fc3a5..0a89e4f47658 100644
+--- a/pkgs/applications/misc/archivy/default.nix
++++ b/pkgs/applications/misc/archivy/default.nix
+@@ -21,11 +21,11 @@
+ 
+ buildPythonApplication rec {
+   pname = "archivy";
+-  version = "1.3.1";
++  version = "1.4.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-g7H22zJOQuxSmoJ3373eRcbderC67vkuiLN1CgaytFM=";
++    sha256 = "sha256-wQuR7cltDLr2u8BQ851MSjKmeLW8mQ/3bdEF5c9nxL0=";
+   };
+ 
+   # Relax some dependencies
+@@ -38,7 +38,10 @@ buildPythonApplication rec {
+       --replace 'python_frontmatter == 0.5.0' 'python_frontmatter' \
+       --replace 'requests ==' 'requests >=' \
+       --replace 'validators ==' 'validators >=' \
+-      --replace 'tinydb ==' 'tinydb >='
++      --replace 'tinydb ==' 'tinydb >=' \
++      --replace 'Flask_WTF == 0.14.3' 'Flask_WTF' \
++      --replace 'Werkzeug ==' 'Werkzeug >=' \
++      --replace 'Flask ==' 'Flask >='
+   '';
+ 
+   propagatedBuildInputs = [
