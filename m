@@ -1,24 +1,38 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 8.0.5 -> 8.0.6
-Date: Thu, 15 Jul 2021 22:24:01 +0000
-Message-ID: <130201.c881049505@nixpkgs.nixlore.dev>
-In-Reply-To: <130201@nixpkgs.nixlore.dev>
-References: <130201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idris2: fix packagePaths issue
+Date: Thu, 15 Jul 2021 22:35:14 +0000
+Message-ID: <130319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130201#issuecomment-881049505
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130319
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hum there is something strange happening here.
-The SHA-256 sets for `srcStatic` is the same that the one currently displayed on the Grafana download page `252a4d022f4dbd9a68d07cdd0e6762d62fa53462f294781cb53e8f3d61cd8649`
+packagePaths changed between idris2 `v0.3.0` and `v0.4.0` and now
+includes a version number in the path.
 
-![Screenshot Grafana download page](https://user-images.githubusercontent.com/737767/125860116-a6f9aa38-b44a-4924-a584-78e7fa1af864.png)
+Fixes nixos/nixpkgs#130310
 
-If I attempt to get the archive from another endpoint I get another archive with the SHA-256 `827656b523e9eed3e51cba2b8e547eaa79f7656ca8a8bf735591d1210b35627a`. And that does not match what's retrieved by OfBorg (`04b70a13d8e4f608bac5d59f8596646f2c764abb75b8b857914db81f67cd9cb2`).
+###### Motivation for this change
 
-I suspect something wrong happened with the release and there are some caches at play. I will try again in a few hours.
+###### Things done
 
-For reference I have a diffoscope HTML report of the two archives I have retrieved can be found here: https://gist.github.com/LeSuisse/4d0f7e4a0866b42499276ed1ae2f5c20
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130319
+base-commit: d3ebf3bfa10b4e18385f3792c69f76f5be7e1b04
