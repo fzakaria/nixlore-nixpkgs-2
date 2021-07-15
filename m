@@ -1,59 +1,17 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "mikepurvis" <mikepurvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 10.0.18 -> 10.5.2
-Date: Thu, 15 Jul 2021 13:00:33 +0000
-Message-ID: <130273.patch.42e69ba13fc6@nixpkgs.nixlore.dev>
-In-Reply-To: <130273@nixpkgs.nixlore.dev>
-References: <130273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtest: 1.10.0 -> 1.11.0
+Date: Thu, 15 Jul 2021 13:09:51 +0000
+Message-ID: <130272.c880681220@nixpkgs.nixlore.dev>
+In-Reply-To: <130272@nixpkgs.nixlore.dev>
+References: <130272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130273/commits/42e69ba13fc6628e147a0060468ec35daada5edd
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130272#issuecomment-880681220
+X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../browsers/tor-browser-bundle-bin/default.nix     | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Ugh, sorry for the mess here, just rebasing now.
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index d1830f1c52f8..ca57c27ba50d 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -88,19 +88,19 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "10.0.18";
-+  version = "10.5.2";
- 
-   lang = "en-US";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
--      sha256 = "15ni33mkg3awfmk3ynr0vi4max1h2k0s10xw3dpmdx6chzv4ll14";
-+      sha256 = "16zk7d0sxm2j00vb002mjj38wxcxxlahnfdb9lmkmkfms9p9xfkb";
-     };
- 
-     i686-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
--      sha256 = "16lx8wkxli1fzq5f6gcw3im4p8k3xdmnmf6w0p7n8hd8681b1w5s";
-+      sha256 = "0xc3ac2y9xf7ff3pqrp5n6l9j8i5hk3y2y3zwykwhnycnfi6dfv4";
-     };
-   };
- in
-@@ -311,6 +311,13 @@ stdenv.mkDerivation rec {
-     # chance that TBB would continue using old font files.
-     rm -rf "\$HOME/.cache/fontconfig"
- 
-+    # Manually specify data paths (by default TB attempts to create these in the store)
-+    {
-+      echo "user_pref(\"extensions.torlauncher.toronionauthdir_path\", \"\$HOME/TorBrowser/Data/Tor/onion-auth\");"
-+      echo "user_pref(\"extensions.torlauncher.torrc_path\", \"\$HOME/TorBrowser/Data/Tor/torrc\");"
-+      echo "user_pref(\"extensions.torlauncher.tordatadir_path\", \"\$HOME/TorBrowser/Data/Tor\");"
-+    } >> "\$HOME/TorBrowser/Data/Browser/profile.default/prefs.js"
-+
-     # Lift-off
-     #
-     # XAUTHORITY and DISPLAY are required for TBB to work at all.
+EDIT: Okay, fixed. Definitely did not mean to ping the entire world with this. 😬
