@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Connect uses ipv6 only
-Date: Thu, 15 Jul 2021 14:01:19 +0000
-Message-ID: <130176.c880719630@nixpkgs.nixlore.dev>
-In-Reply-To: <130176@nixpkgs.nixlore.dev>
-References: <130176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 10.0.18 -> 10.5.2
+Date: Thu, 15 Jul 2021 14:05:30 +0000
+Message-ID: <130273.c880723131@nixpkgs.nixlore.dev>
+In-Reply-To: <130273@nixpkgs.nixlore.dev>
+References: <130273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130176#issuecomment-880719630
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130273#issuecomment-880723131
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related. I have not read the thread.
-https://bugs.kde.org/show_bug.cgi?id=371539
+Does this replace #130085?
