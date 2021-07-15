@@ -1,24 +1,27 @@
-From: "stefanDeveloper" <stefanDeveloper@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AX200 WiFi not recognized on NixOS
-Date: Thu, 15 Jul 2021 21:58:23 +0000
-Message-ID: <130280.c881038651@nixpkgs.nixlore.dev>
-In-Reply-To: <130280@nixpkgs.nixlore.dev>
-References: <130280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird: 78.13.0 -> 91.0 and use firefox expression
+Date: Thu, 15 Jul 2021 21:58:35 +0000
+Message-ID: <130116.rc670832267@nixpkgs.nixlore.dev>
+In-Reply-To: <130116.patch.711d674e1322@nixpkgs.nixlore.dev>
+References: <130116@nixpkgs.nixlore.dev> <130116.patch.711d674e1322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130280#issuecomment-881038651
-X-GitHub-Login: stefanDeveloper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#discussion_r670832267
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oke, I found out what my actual problem was:
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -357,19 +359,19 @@ buildStdenv.mkDerivation ({
+> [...]
+>      inherit nspr;
+>      inherit ffmpegSupport;
+>      inherit gssSupport;
+>      inherit execdir;
+> -    inherit browserName;
+> +    inherit applicationName;
+>      inherit tests;
+>      inherit gtk3;
 
-After checking my network controller, it turned out that I have an `Realtek Semiconductor Co. Ltd Device 8852`. By the help of [this](https://askubuntu.com/questions/1336379/network-driver-for-realtek-8852-20-10) I had to include `rtw89` as following in my configuration:
-
-```yaml
-boot.extraModulePackages = [config.boot.kernelPackages.rtw89];
-```
-
-However, this nixospkgs is still unstable, and therefore you have to update your channel to unstable.
-Regarding the issue, I'll close it.
+I think we can condense those into one inherit.
