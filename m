@@ -1,40 +1,24 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] containerd: 1.5.2 -> 1.5.3
-Date: Thu, 15 Jul 2021 21:54:25 +0000
-Message-ID: <130311.patch.789320346fca@nixpkgs.nixlore.dev>
-In-Reply-To: <130311@nixpkgs.nixlore.dev>
-References: <130311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oath-toolkit: fix darwin build by disabling pam
+Date: Thu, 15 Jul 2021 21:55:09 +0000
+Message-ID: <130301.rc670830685@nixpkgs.nixlore.dev>
+In-Reply-To: <130301.patch.8f92483bf6c7@nixpkgs.nixlore.dev>
+References: <130301@nixpkgs.nixlore.dev> <130301.patch.8f92483bf6c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130311/commits/789320346fcaaa9eedd13ec709c95c9ae4c6eb62
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130301#discussion_r670830685
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/containerd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/oath-toolkit/default.nix b/pkgs/tools/security/oath-toolkit/default.nix
+> @@ -16,6 +17,8 @@ in stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ securityDependency ];
+>  
+> +  configureFlags = lib.optional stdenv.isDarwin [ "--disable-pam" ];
 
-diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
-index ca9ae20f3468..2b169dbadc40 100644
---- a/pkgs/applications/virtualization/containerd/default.nix
-+++ b/pkgs/applications/virtualization/containerd/default.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule rec {
-   pname = "containerd";
--  version = "1.5.2";
-+  version = "1.5.3";
- 
-   outputs = [ "out" "man" ];
- 
-@@ -18,7 +18,7 @@ buildGoModule rec {
-     owner = "containerd";
-     repo = "containerd";
-     rev = "v${version}";
--    sha256 = "sha256-RDLAmPBjDHCx9al+gstUTrvKc/L0vAm8IEd/mvX5Als=";
-+    sha256 = "sha256-9ruvpH9jWScHDvTB8UKvPVy2lSIxYKODJfZFIK2hpiU=";
-   };
- 
-   vendorSha256 = null;
+```suggestion
+  configureFlags = lib.optionals stdenv.isDarwin [ "--disable-pam" ];
+```
