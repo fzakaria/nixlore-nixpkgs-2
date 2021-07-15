@@ -1,44 +1,46 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fig2dev: apply patch for CVE-2021-3561
-Date: Thu, 15 Jul 2021 16:55:57 +0000
-Message-ID: <130290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fig2dev: apply patch for CVE-2021-3561
+Date: Thu, 15 Jul 2021 16:55:58 +0000
+Message-ID: <130290.patch.57aff6b0ae29@nixpkgs.nixlore.dev>
+In-Reply-To: <130290@nixpkgs.nixlore.dev>
+References: <130290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130290/commits/57aff6b0ae29df302511c60d979dfe8349bd8a92
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes CVE-2021-3561.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- chemtool
-- fig2dev
-- fped
-- xfig
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130290
-base-commit: 1b7097639bf9334bc41c4e2eed3cc8bf880d8406
+ pkgs/applications/graphics/fig2dev/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/applications/graphics/fig2dev/default.nix b/pkgs/applications/graphics/fig2dev/default.nix
+index c7484f4cbfe7..31d14185dcd9 100644
+--- a/pkgs/applications/graphics/fig2dev/default.nix
++++ b/pkgs/applications/graphics/fig2dev/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , ghostscript
+ , libpng
+ , makeWrapper
+@@ -20,6 +21,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1bm75lf9j54qpbjx8hzp6ixaayp1x9w4v3yxl6vxyw8g5m4sqdk3";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-3561.patch";
++      # Using Debian patch since it is not possible to download it directly from Sourceforge
++      url = "https://sources.debian.org/data/main/f/fig2dev/1:3.2.8-3/debian/patches/33_sanitize-color.patch";
++      sha256 = "1bppr3li03nj4qjibnddr2f38mpk55pcn5z6k98pf00gabq33fgs";
++    })
++  ];
++
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ libpng ];
+ 
