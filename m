@@ -1,34 +1,20 @@
-From: "Mike Purvis" <mpurvis@clearpath.ai>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Also propagate eigen.
-Date: Thu, 15 Jul 2021 12:32:32 +0000
-Message-ID: <130268.patch.f6ae1a07602d@nixpkgs.nixlore.dev>
-In-Reply-To: <130268@nixpkgs.nixlore.dev>
-References: <130268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] k3s: token file
+Date: Thu, 15 Jul 2021 12:40:51 +0000
+Message-ID: <130269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130268/commits/f6ae1a07602d5fae6481cad75a6944c16efb0d7c
-X-GitHub-Login: mikepurvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130269
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ceres-solver/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.05`, triggered by a label in #125205.
 
-diff --git a/pkgs/development/libraries/ceres-solver/default.nix b/pkgs/development/libraries/ceres-solver/default.nix
-index 3ca2c91e78dd..794a09749c55 100644
---- a/pkgs/development/libraries/ceres-solver/default.nix
-+++ b/pkgs/development/libraries/ceres-solver/default.nix
-@@ -20,9 +20,8 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ eigen ]
--    ++ lib.optional runTests gflags;
--  propagatedBuildInputs = [ glog ];
-+  buildInputs = lib.optional runTests gflags;
-+  propagatedBuildInputs = [ eigen glog ];
- 
-   # The Basel BUILD file conflicts with the cmake build directory on
-   # case-insensitive filesystems, eg. darwin.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130269
+base-commit: 330acb7fb79dbda47b40baa4281b67b7030bef2d
