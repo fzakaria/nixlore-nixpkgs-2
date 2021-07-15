@@ -1,33 +1,35 @@
-From: "whonore" <whonore@users.noreply.github.com>
+From: "whonore" <wolfhonore@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bitwise: init at 0.42
-Date: Thu, 15 Jul 2021 19:35:01 +0000
-Message-ID: <130299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add whonore
+Date: Thu, 15 Jul 2021 19:35:02 +0000
+Message-ID: <130299.patch.8b01f2c01759@nixpkgs.nixlore.dev>
+In-Reply-To: <130299@nixpkgs.nixlore.dev>
+References: <130299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130299/commits/8b01f2c017591289dc4abc13021a41cb6b21c992
 X-GitHub-Login: whonore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130299
-base-commit: 91367071919c3972cadaf71f6842b00f97cde989
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7e4e02c5a7f0..6cd9e0ead279 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11314,6 +11314,12 @@
+     githubId = 19174984;
+     name = "Alex Whitt";
+   };
++  whonore = {
++    email = "wolfhonore@gmail.com";
++    github = "whonore";
++    githubId = 7121530;
++    name = "Wolf Honoré";
++  };
+   wildsebastian = {
+     name = "Sebastian Wild";
+     email = "sebastian@wild-siena.com";
