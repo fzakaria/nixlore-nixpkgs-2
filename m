@@ -1,47 +1,33 @@
-From: =?utf-8?q?Istv=C3=A1n_Donk=C3=B3?= <istvan.donko@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Thu, 15 Jul 2021 10:35:40 +0000
-Message-ID: <130262.patch.25e3ba2787c0@nixpkgs.nixlore.dev>
-In-Reply-To: <130262@nixpkgs.nixlore.dev>
-References: <130262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] top-level/release-haskell.nix: add agda packages and test to jobset
+Date: Thu, 15 Jul 2021 10:39:06 +0000
+Message-ID: <130263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130262/commits/25e3ba2787c0f968f52a9f179152e626824e00c6
-X-GitHub-Login: isti115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130263
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- .../audio/bitwig-studio/bitwig-studio4.nix             | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-index 0e787ddedf41..b6dea53012d8 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-@@ -27,12 +27,6 @@ stdenv.mkDerivation rec {
-     alsa-lib cairo freetype gdk-pixbuf glib gtk3 libxcb xcbutil xcbutilwm zlib libXtst libxkbcommon pulseaudio libjack2 libX11 libglvnd libXcursor stdenv.cc.cc.lib
-   ];
- 
--  binPath = lib.makeBinPath [
--    xdg-utils ffmpeg
--  ];
--
--  ldLibraryPath = lib.strings.makeLibraryPath buildInputs;
--
-   installPhase = ''
-     runHook preInstall
- 
-@@ -60,8 +54,8 @@ stdenv.mkDerivation rec {
-       patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $f
-       wrapProgram $f \
-         "''${gappsWrapperArgs[@]}" \
--        --prefix PATH : "${binPath}" \
--        --suffix LD_LIBRARY_PATH : "${ldLibraryPath}"
-+        --prefix PATH : "${lib.makeBinPath [ xdg-utils ffmpeg ]}" \
-+        --suffix LD_LIBRARY_PATH : "${lib.strings.makeLibraryPath buildInputs}"
-     done
- 
-   '';
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130263
+base-commit: 10f72185930b44a3f1ec299a0c56586e6d69794a
