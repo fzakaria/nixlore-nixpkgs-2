@@ -1,36 +1,76 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "Savanni D'Gerinel" <savanni@luminescent-dreams.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] 1password-gui: 8.0.34 - 8.1.1
-Date: Thu, 15 Jul 2021 12:42:13 +0000
-Message-ID: <130270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] 1password-gui: 8.0.34 - 8.1.1 + refactor
+Date: Thu, 15 Jul 2021 12:42:14 +0000
+Message-ID: <130270.patch.770320d1899f@nixpkgs.nixlore.dev>
+In-Reply-To: <130270@nixpkgs.nixlore.dev>
+References: <130270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130270/commits/770320d1899ff2be8e49a009adfd3adf74ce2fd2
 X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 8.1.1 has been out for a few weeks. In addition to updating, I am also setting up attributes to make the version, hash, and channel overridable so folks (including myself) can easily switch to beta versions.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130270
-base-commit: d93c1c8150f625d05b82ef076cb6b979e17f2805
+ .../misc/1password-gui/default.nix            | 29 +++++++++++--------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+index b4b55fa264dd..fbd11b1c9a6a 100644
+--- a/pkgs/applications/misc/1password-gui/default.nix
++++ b/pkgs/applications/misc/1password-gui/default.nix
+@@ -28,15 +28,16 @@
+ , nss
+ , pango
+ , systemd
++, udev
+ , xdg-utils
+ }:
+ stdenv.mkDerivation rec {
+   pname = "1password";
+-  version = "8.0.34";
++  version = "8.1.1";
+ 
+   src = fetchurl {
+     url = "https://downloads.1password.com/linux/tar/stable/x86_64/1password-${version}.x64.tar.gz";
+-    sha256 = "0mp119v5vgsva7pnxpsbq4xhh4vbhwv7ga9b5b7f6slx3biy1wmh";
++    sha256 = "0y39sfhj9xrgprh01i9apzfkqzm6pdhjc8x59x5p5djjjvxbcwmy";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -95,19 +96,23 @@ stdenv.mkDerivation rec {
+         patchelf --set-rpath ${rpath}:$out/share/1password $file
+       done
+ 
++      # I'm adding udev to the LD_LIBRARY_PATH. Electron is trying to open it
++      # via dlopen(), and for some reason that doesn't seem to be impacted from the
++      # rpath.
+       makeWrapper $out/share/1password/1password $out/bin/1password \
+-        --prefix PATH : ${xdg-utils}/bin
++        --prefix PATH : ${lib.makeBinPath [ xdg-utils ]} \
++        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ udev ]}
+ 
+       runHook postInstall
+     '';
+ 
+-  passthru.updateScript = ./update.sh;
++    passthru.updateScript = ./update.sh;
+ 
+-  meta = with lib; {
+-    description = "Multi-platform password manager";
+-    homepage = "https://1password.com/";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ timstott savannidgerinel ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
++    meta = with lib; {
++      description = "Multi-platform password manager";
++      homepage = "https://1password.com/";
++      license = licenses.unfree;
++      maintainers = with maintainers; [ timstott savannidgerinel ];
++      platforms = [ "x86_64-linux" ];
++    };
++  }
