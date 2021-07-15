@@ -1,16 +1,16 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] plausible, nixos/plausible: Default to listen on localhost.
-Date: Thu, 15 Jul 2021 18:21:49 +0000
-Message-ID: <130297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] plausible, nixos/plausible: Default to listen on localhost.
+Date: Thu, 15 Jul 2021 18:21:50 +0000
+Message-ID: <130297.patch.0a29fb320445@nixpkgs.nixlore.dev>
+In-Reply-To: <130297@nixpkgs.nixlore.dev>
+References: <130297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130297/commits/0a29fb32044555f0da0ad65f4c7a58237c021051
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This is a safer default configuration, changing:
 
@@ -23,31 +23,130 @@ to be listening on localhost only.
 This makes Plausible have a safe default configuration, like all other
 networked services in NixOS
 
-For background discussion, see: #130244
-
-## TODO
-
-* [x] Based on #130062, merge that first.
-* [ ] Potentially wait for added patch to be upstreamed
-  * Patch was merged upstream in https://github.com/plausible/analytics/pull/1190 / https://github.com/plausible/analytics/commit/1337b46e5225db3fc47700f67137c5c8a50699c5, but as of writing there is no release yet that contains it.
-* [ ] Write release notes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+For background discussion, see: https://github.com/NixOS/nixpkgs/issues/130244
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130297
-base-commit: 531b1a1353fc1c56466045ed151429a1ef07c2cf
+ nixos/modules/services/web-apps/plausible.nix | 77 +++++++++++++++++++
+ pkgs/servers/web-apps/plausible/default.nix   |  8 ++
+ 2 files changed, 85 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
+index b56848b79d21..cf8fdb82d91d 100644
+--- a/nixos/modules/services/web-apps/plausible.nix
++++ b/nixos/modules/services/web-apps/plausible.nix
+@@ -96,6 +96,17 @@ in {
+           framework docs</link>.
+         '';
+       };
++      listenAddress = mkOption {
++        default = "127.0.0.1";
++        type = types.str;
++        description = ''
++          The IP address on which the server is listening.
++
++          When changing listen IPs, also consider
++          <xref linkend="opt-services.plausible.erlang.vmListenAddress" /> and
++          <xref linkend="opt-services.plausible.erlang.epmdListenAddress" />.
++        '';
++      };
+       port = mkOption {
+         default = 8000;
+         type = types.port;
+@@ -116,6 +127,34 @@ in {
+       };
+     };
+ 
++    erlang = {
++      vmListenAddress = mkOption {
++        default = "127.0.0.1";
++        type = types.str;
++        description = ''
++          The IP address on which Beam (Erlang VM) is listening for
++          inter-node communication. See
++          <link xlink:href="https://erlang.org/doc/man/kernel_app.html#configuration">
++            <literal>inet_dist_use_interface</literal>
++          </link>.
++
++          The value given here is a normal IP address; it is translated
++          to an Erlang IP address tuple by this module.
++        '';
++      };
++      epmdListenAddress = mkOption {
++        default = "127.0.0.1";
++        type = types.str;
++        description = ''
++          The IP address on which the Erlang Port Mapper Daemon
++          spawned by Plausible is listening on. See
++          <link xlink:href="https://erlang.org/doc/man/epmd.html#environment-variables">
++            <literal>ERL_EPMD_ADDRESS</literal>
++          </link>.
++        '';
++      };
++    };
++
+     mail = {
+       email = mkOption {
+         default = "hello@plausible.local";
+@@ -205,6 +244,44 @@ in {
+             # Configuration options from
+             # https://plausible.io/docs/self-hosting-configuration
+             PORT = toString cfg.server.port;
++            LISTEN_IP = cfg.server.listenAddress;
++            # Elixir spwans the Erlang VM, which will listen by default on all
++            # interfaces for messages between Erlang nodes (capable of)
++            # remote code execution; it can be protected by a cookie; see
++            # https://erlang.org/doc/reference_manual/distributed.html#security).
++            # To restrict this to an interface of our choice (e.g. localhost
++            # or a VPN IP) we need to set `inet_dist_use_interface`,
++            # which accepts the IP address as an Erlang tuple.
++            RELEASE_VM_ARGS =
++              let
++                ip = cfg.erlang.vmListenAddress;
++                # Elixir script that turns an IP address into an Erlang address tuple,
++                # printing it to stdout, and failing on invalid parse.
++                # Also works on IPv6.
++                # Example: `127.0.0.1` -> `{127,0,0,1}`.
++                erlangAddressTupleCommand = pkgs.writeTextFile {
++                  executable = true;
++                  name = "ip-to-erlang-address-tuple.exs";
++                  text = ''
++                    #! ${pkgs.elixir}/bin/elixir
++                    case :inet.parse_address('${ip}') do
++                      {:ok, ip_addr} ->
++                        IO.write(inspect(ip_addr))
++
++                      {:error, reason} ->
++                        IO.puts(:stderr, "Invalid IP address '#{'${ip}'}'; error: #{inspect(reason)}")
++                        System.halt(1) # `halt()` terminates ~1 second faster than `stop()`
++                    end
++                  '';
++                };
++              in
++                pkgs.runCommand "plausible-vm-args" {} ''
++                  set -eu -o pipefail
++                  IP=$(${erlangAddressTupleCommand})
++                  echo "-kernel inet_dist_use_interface \"$IP\"" > "$out"
++                '';
++            # Elixir also spawns EPMD; set its listen address.
++            ERL_EPMD_ADDRESS = cfg.erlang.epmdListenAddress;
+             DISABLE_REGISTRATION = boolToString cfg.server.disableRegistration;
+ 
+             RELEASE_TMP = "/var/lib/plausible/tmp";
+diff --git a/pkgs/servers/web-apps/plausible/default.nix b/pkgs/servers/web-apps/plausible/default.nix
+index 2cdd33a245e5..9cc922f687cb 100644
+--- a/pkgs/servers/web-apps/plausible/default.nix
++++ b/pkgs/servers/web-apps/plausible/default.nix
+@@ -69,6 +69,14 @@ beamPackages.mixRelease {
+     # Ensure that `tzdata` doesn't write into its store-path
+     # https://github.com/plausible/analytics/pull/1096, but rebased onto 1.3.0
+     ./tzdata-rebased.patch
++
++    # Allow user to specify listen interface via LISTEN_IP.
++    # https://github.com/plausible/analytics/pull/1190, but rebased onto 1.3.0
++    (fetchpatch {
++      name = "plausible-Allow-user-to-specify-listen-interface-via-LISTEN_IP.patch";
++      url = "https://github.com/nh2/analytics/commit/63aa7f5206ba2459ff7d04a842fe3ed6663975bc.patch";
++      sha256 = "1lhlhipnsisb9cz5m28i120c0ffwcfjjrypvmjxivlh32lx8mhbx";
++    })
+   ];
+ 
+   passthru = {
