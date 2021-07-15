@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dill: 0.3.1.1 -> 0.3.4
-Date: Thu, 15 Jul 2021 23:09:21 +0000
-Message-ID: <129023.merged.1626390561@nixpkgs.nixlore.dev>
-In-Reply-To: <129023@nixpkgs.nixlore.dev>
-References: <129023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nss: 3.67 -> 3.68, nspr: 4.31 -> 4.32
+Date: Thu, 15 Jul 2021 23:53:04 +0000
+Message-ID: <128830.c881080442@nixpkgs.nixlore.dev>
+In-Reply-To: <128830@nixpkgs.nixlore.dev>
+References: <128830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129023
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128830#issuecomment-881080442
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f641b66ceb34664f4b92d688916472f843921fd3.
+@GrahamcOfBorg test firefox
