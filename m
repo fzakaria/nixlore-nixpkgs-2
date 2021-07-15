@@ -1,34 +1,36 @@
-From: "dcbaker" <dcbaker@users.noreply.github.com>
+From: "Dylan Baker" <dylan@pnwbakers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdrm: 2.4.106 -> 2.4.107
-Date: Thu, 15 Jul 2021 18:14:01 +0000
-Message-ID: <130296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdrm: 2.4.106 -> 2.4.107
+Date: Thu, 15 Jul 2021 18:14:02 +0000
+Message-ID: <130296.patch.fa76e3139de1@nixpkgs.nixlore.dev>
+In-Reply-To: <130296@nixpkgs.nixlore.dev>
+References: <130296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130296/commits/fa76e3139de131e2e7ae342d581b0fd1a853cd6e
 X-GitHub-Login: dcbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130296
-base-commit: 2165de17580e16c20a12a70de6c075ed0e89f0a4
+ pkgs/development/libraries/libdrm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
+index ca90750b8c24..0841c36b795f 100644
+--- a/pkgs/development/libraries/libdrm/default.nix
++++ b/pkgs/development/libraries/libdrm/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libdrm";
+-  version = "2.4.106";
++  version = "2.4.107";
+ 
+   src = fetchurl {
+     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "1m3vwpabjg3az84vmyxi96jyd7rrqm6qkhk1gq41w5wv89aarn4j";
++    sha256 = "c554cef03b033636a975543eab363cc19081cb464595d3da1ec129f87370f888";
+   };
+ 
+   outputs = [ "out" "dev" "bin" ];
