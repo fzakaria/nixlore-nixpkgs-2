@@ -1,15 +1,15 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Pslab python lib
-Date: Thu, 15 Jul 2021 21:45:47 +0000
-Message-ID: <129578.c881033144@nixpkgs.nixlore.dev>
-In-Reply-To: <129578@nixpkgs.nixlore.dev>
-References: <129578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: groundwork to enable LLVM/LTO builds
+Date: Thu, 15 Jul 2021 21:50:53 +0000
+Message-ID: <129806.c881035341@nixpkgs.nixlore.dev>
+In-Reply-To: <129806@nixpkgs.nixlore.dev>
+References: <129806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129578#issuecomment-881033144
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129806#issuecomment-881035341
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I addressed the comments. I don't know much how it works; I guess I don't have to click "resolve conversation", but the reviewer has to.
+I'll be merging this tonight assuming no one requests changes.
