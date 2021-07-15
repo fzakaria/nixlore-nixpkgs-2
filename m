@@ -1,33 +1,60 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] the-powder-toy: 95.0 -> 96.0.348
-Date: Thu, 15 Jul 2021 11:00:43 +0000
-Message-ID: <130264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] the-powder-toy: 95.0 -> 96.0.348
+Date: Thu, 15 Jul 2021 11:00:44 +0000
+Message-ID: <130264.patch.0e06fbbfa08f@nixpkgs.nixlore.dev>
+In-Reply-To: <130264@nixpkgs.nixlore.dev>
+References: <130264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130264/commits/0e06fbbfa08f6ffc1ad3496ee18f90e76565bbc9
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130264
-base-commit: 7c9470a0612d0e8f4988206794d1e66f1c6bf680
+ pkgs/games/the-powder-toy/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/games/the-powder-toy/default.nix b/pkgs/games/the-powder-toy/default.nix
+index 703578c2d4e8..1dec8da537a7 100644
+--- a/pkgs/games/the-powder-toy/default.nix
++++ b/pkgs/games/the-powder-toy/default.nix
+@@ -1,28 +1,27 @@
+-{ lib, stdenv, fetchFromGitHub, scons, pkg-config, SDL2, lua, fftwFloat,
+-  zlib, bzip2, curl, darwin }:
++{ lib, stdenv, fetchFromGitHub, meson, luajit, ninja, pkg-config
++, python3, SDL2, lua, fftwFloat, zlib, bzip2, curl, darwin }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "the-powder-toy";
+-  version = "95.0";
++  version = "96.0.348";
+ 
+   src = fetchFromGitHub {
+     owner = "The-Powder-Toy";
+     repo = "The-Powder-Toy";
+     rev = "v${version}";
+-    sha256 = "18rp2g1mj0gklra06wm9dm57h73hmm301npndh0y8ap192i5s8sa";
++    sha256 = "sha256-PAnjNeqGJPW7TeoIsaOnuOb1loyKs8pjBseKoD0CvQU=";
+   };
+ 
+-  nativeBuildInputs = [ scons pkg-config ];
++  nativeBuildInputs = [ meson ninja pkg-config python3 ];
+ 
+-  propagatedBuildInputs = lib.optionals stdenv.isDarwin
+-    [ darwin.apple_sdk.frameworks.Cocoa ];
+-
+-  buildInputs = [ SDL2 lua fftwFloat zlib bzip2 curl ];
++  buildInputs = [ luajit SDL2 lua fftwFloat zlib bzip2 curl ];
+ 
+   installPhase = ''
+-    install -Dm 755 build/powder* "$out/bin/powder"
++    install -Dm 755 powder $out/bin/powder
+   '';
+ 
++  propagatedBuildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
++
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
