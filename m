@@ -1,15 +1,15 @@
-From: "mikepurvis" <mikepurvis@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3Packages.sip: 5.5.0 -> 6.1.1, pythonPackages.pyqt5: 5.15.2 -> 5.15.4, python3Packages.pyqt-builder: 1.6.0 -> 1.10.1
-Date: Thu, 15 Jul 2021 03:10:26 +0000
-Message-ID: <123378.c880357745@nixpkgs.nixlore.dev>
-In-Reply-To: <123378@nixpkgs.nixlore.dev>
-References: <123378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] docker: 20.10.2 -> 20.10.6
+Date: Thu, 15 Jul 2021 16:51:18 +0000
+Message-ID: <123291.c880858660@nixpkgs.nixlore.dev>
+In-Reply-To: <123291@nixpkgs.nixlore.dev>
+References: <123291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378#issuecomment-880357745
-X-GitHub-Login: mikepurvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123291#issuecomment-880858660
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this change have retained a `sip_5`?
+Successfully created backport PR #130289 for `release-21.05`.
