@@ -1,13 +1,13 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyperspace-cli: init at 1.5.1
-Date: Thu, 15 Jul 2021 16:55:46 +0000
-Message-ID: <130063.rc670649350@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jul 2021 17:28:04 +0000
+Message-ID: <130063.rc670671397@nixpkgs.nixlore.dev>
 In-Reply-To: <130063.rc669109483@nixpkgs.nixlore.dev>
 References: <130063@nixpkgs.nixlore.dev> <130063.rc669109483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130063#discussion_r670649350
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130063#discussion_r670671397
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +          pkgs.automake
 > +      ];
 
-@SuperSandro2000 
-> Static analysis can’t reason about the code, because it would have to actually evaluate this file to see what variables are in scope.
+Is there even a static analyzer for nix? Also I am pretty sure that we are doing enough things which need evaluation anyway.
 
-This is the only reason I have not to use `with` here, is this somehow not a valid criticism of `with` in this context? If everything in nixpkgs stopped using `with` in this way that you're proposing, wouldn't it be better on a technical level?
+> If everything in nixpkgs stopped using with in this way that you're proposing, wouldn't it be better on a technical level?
+
+No because we would need to repeat a long of things everywhere and that is not the goal.
