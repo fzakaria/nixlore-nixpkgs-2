@@ -1,15 +1,28 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lwt-watcher: init at 0.1
-Date: Thu, 15 Jul 2021 19:31:38 +0000
-Message-ID: <130279.merged.1626377498@nixpkgs.nixlore.dev>
-In-Reply-To: <130279@nixpkgs.nixlore.dev>
-References: <130279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: cleanup of "inherit version;"
+Date: Thu, 15 Jul 2021 19:32:40 +0000
+Message-ID: <130196.rc670750857@nixpkgs.nixlore.dev>
+In-Reply-To: <130196.patch.1e9baed56b85@nixpkgs.nixlore.dev>
+References: <130196@nixpkgs.nixlore.dev> <130196.patch.1e9baed56b85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130279
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130196#discussion_r670750857
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56b1922df698508d0a001a3d4e123cfd49c9919d.
+> diff --git a/pkgs/tools/misc/hdaps-gl/default.nix b/pkgs/tools/misc/hdaps-gl/default.nix
+> @@ -1,24 +1,24 @@
+> [...]
+> -      pname = "hdaps-gl";
+> -      inherit version;
+> -      src = fetchFromGitHub {
+> -            owner = "linux-thinkpad";
+> -            repo = "hdaps-gl";
+> -            rev = version;
+> -            sha256 = "0jywsrcr1wzkjig5cvz014c3r026sbwscbkv7zh1014lkjm0kyyh";
+> -      };
+
+```suggestion
+```
