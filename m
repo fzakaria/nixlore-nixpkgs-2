@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: document plugins
-Date: Thu, 15 Jul 2021 18:52:29 +0000
-Message-ID: <130206.rc670725386@nixpkgs.nixlore.dev>
-In-Reply-To: <130206.patch.f620722174e7@nixpkgs.nixlore.dev>
-References: <130206@nixpkgs.nixlore.dev> <130206.patch.f620722174e7@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jul 2021 18:55:30 +0000
+Message-ID: <130206.rc670728041@nixpkgs.nixlore.dev>
+In-Reply-To: <130206.rc670725386@nixpkgs.nixlore.dev>
+References: <130206@nixpkgs.nixlore.dev> <130206.rc670725386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130206#discussion_r670725386
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130206#discussion_r670728041
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +{
 > +  environment.systemPackages = [
 
-I would just write `(pkgs.neovim.override { ... })` here, instead of the full configuration: all those closing parenthesis make this looks more complicated than it really is.
+well it's mimicked on the previous example, so that it looks like all those example use the same mechanisms instead of looking radically different.
