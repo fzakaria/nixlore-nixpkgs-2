@@ -1,35 +1,37 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "Sage Raflik" <neonfuz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] papermc: 1.16.5r771 -> 1.17.1r97
-Date: Thu, 15 Jul 2021 02:52:40 +0000
-Message-ID: <130245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] papermc: 1.16.5r771 -> 1.17.1r97
+Date: Thu, 15 Jul 2021 02:52:41 +0000
+Message-ID: <130245.patch.0d3a4133028b@nixpkgs.nixlore.dev>
+In-Reply-To: <130245@nixpkgs.nixlore.dev>
+References: <130245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130245/commits/0d3a4133028be795aa569b708346428fa2c321e8
 X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Backporting version bump. Bot failed automatic backport so this is manual. Previous discussion on original PR here: https://github.com/NixOS/nixpkgs/pull/129870#
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130245
-base-commit: 1f4e50f03c549addf78d4dde77e897ccbdd21947
+ pkgs/games/papermc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
+index f5bf9573e6be..6740b51cfd92 100644
+--- a/pkgs/games/papermc/default.nix
++++ b/pkgs/games/papermc/default.nix
+@@ -1,10 +1,10 @@
+ { lib, stdenv, fetchurl, bash, jre }:
+ let
+-  mcVersion = "1.16.5";
+-  buildNum = "488";
++  mcVersion = "1.17.1";
++  buildNum = "97";
+   jar = fetchurl {
+-     url = "https://papermc.io/api/v1/paper/${mcVersion}/${buildNum}/download";
+-     sha256 = "07zgq6pfgwd9a9daqv1dab0q8cwgidsn6sszn7bpr37y457a4ka8";
++    url = "https://papermc.io/api/v1/paper/${mcVersion}/${buildNum}/download";
++    sha256 = "sha256:0d7q6v5w872phcgkha7j5sxniqq9wqbh1jxdvyvy6d2jl74g1gzw";
+   };
+ in stdenv.mkDerivation {
+   pname = "papermc";
