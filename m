@@ -1,37 +1,60 @@
-From: "Sage Raflik" <neonfuz@gmail.com>
+From: "jbg" <jbg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papermc: 1.16.5r771 -> 1.17.1r97
-Date: Thu, 15 Jul 2021 02:52:41 +0000
-Message-ID: <130245.patch.0d3a4133028b@nixpkgs.nixlore.dev>
-In-Reply-To: <130245@nixpkgs.nixlore.dev>
-References: <130245@nixpkgs.nixlore.dev>
+Subject: oath-toolkit 2.6.7 fails to build on Darwin due to lack of pam_modutil.h
+Date: Thu, 15 Jul 2021 03:16:22 +0000
+Message-ID: <130246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130245/commits/0d3a4133028be795aa569b708346428fa2c321e8
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130246
+X-GitHub-Login: jbg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/papermc/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The `oath-toolkit` package doesn't build on Darwin due to a dependency on `pam_modutil.h` which doesn't exist in OpenPAM:
 
-diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
-index f5bf9573e6be..6740b51cfd92 100644
---- a/pkgs/games/papermc/default.nix
-+++ b/pkgs/games/papermc/default.nix
-@@ -1,10 +1,10 @@
- { lib, stdenv, fetchurl, bash, jre }:
- let
--  mcVersion = "1.16.5";
--  buildNum = "488";
-+  mcVersion = "1.17.1";
-+  buildNum = "97";
-   jar = fetchurl {
--     url = "https://papermc.io/api/v1/paper/${mcVersion}/${buildNum}/download";
--     sha256 = "07zgq6pfgwd9a9daqv1dab0q8cwgidsn6sszn7bpr37y457a4ka8";
-+    url = "https://papermc.io/api/v1/paper/${mcVersion}/${buildNum}/download";
-+    sha256 = "sha256:0d7q6v5w872phcgkha7j5sxniqq9wqbh1jxdvyvy6d2jl74g1gzw";
-   };
- in stdenv.mkDerivation {
-   pname = "papermc";
+```
+checking security/pam_modutil.h usability... no
+checking security/pam_modutil.h presence... no
+checking for security/pam_modutil.h... no
+configure: error: PAM header files not found, install libpam-dev.
+configure: error: ./configure failed for pam_oath
+builder for '/nix/store/vh071q2g59dqc97mshxh104kmjdjqf65-oath-toolkit-2.6.7.drv' failed with exit code 1
+```
+
+There is an [upstream issue](https://gitlab.com/oath-toolkit/oath-toolkit/-/issues/26) to potentially replace the use of functions from `pam_modutil.h` with something else on platforms where it doesn't exist.
+
+Based on [this](https://github.com/NixOS/nixpkgs/blob/3b6c3bee9174dfe56fd0e586449457467abe7116/pkgs/tools/security/oath-toolkit/default.nix#L3), I think the intention is not to use PAM on Darwin anyway:
+
+```nix
+let
+  securityDependency =
+    if stdenv.isDarwin then xmlsec
+    else pam;
+```
+
+So a reasonable fix could be simply to pass `--disable-pam` when building on Darwin, which solves the build failure.
+
+**Notify maintainers**
+@schnusch 
+
+**Metadata**
+```
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 20.5.0, macOS 11.4`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.14`
+ - channels: `"nixpkgs-21.11pre301805.dac74fead87"`
+ - nixpkgs: `~/.nix-defexpr/channels/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/130246
