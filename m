@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opensimplex: init at 0.3
-Date: Thu, 15 Jul 2021 17:18:09 +0000
-Message-ID: <130276.rc670664803@nixpkgs.nixlore.dev>
-In-Reply-To: <130276.patch.82557a7f9445@nixpkgs.nixlore.dev>
-References: <130276@nixpkgs.nixlore.dev> <130276.patch.82557a7f9445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildkite-agent-metrics: init at 5.2.1, nixos/prometheus-buildkite-agent-exporter: init
+Date: Thu, 15 Jul 2021 17:21:14 +0000
+Message-ID: <130291.r707637132@nixpkgs.nixlore.dev>
+In-Reply-To: <130291@nixpkgs.nixlore.dev>
+References: <130291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130276#discussion_r670664803
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130291#pullrequestreview-707637132
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opensimplex/default.nix b/pkgs/development/python-modules/opensimplex/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "lmas";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "idF5JQGnAye6z3c3YU9rsHaebB3rlHJfA8vSpjDnFeM=";
-> +  };
-> +
-> +  checkInputs = [ autopep8 coverage nose pycodestyle twine ];
-
-```suggestion
-  checkInputs = [ autopep8 nose pycodestyle twine ];
-```
+Looks good from here, but let's deploy and verify it internally.
