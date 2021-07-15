@@ -1,15 +1,29 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: compile nvidia-uvm.ko with HMM support
-Date: Thu, 15 Jul 2021 17:04:59 +0000
-Message-ID: <130153.merged.1626368699@nixpkgs.nixlore.dev>
-In-Reply-To: <130153@nixpkgs.nixlore.dev>
-References: <130153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cgoban: init at 3.5.23
+Date: Thu, 15 Jul 2021 17:05:10 +0000
+Message-ID: <130285.rc670655848@nixpkgs.nixlore.dev>
+In-Reply-To: <130285.patch.ab4b1f87fd7e@nixpkgs.nixlore.dev>
+References: <130285@nixpkgs.nixlore.dev> <130285.patch.ab4b1f87fd7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130153
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130285#discussion_r670655848
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc31ece9c9a8ff1d35de9decdfdfe49ba22bf284.
+> diff --git a/pkgs/games/cgoban/default.nix b/pkgs/games/cgoban/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib
+> +, stdenv
+> +, writers
+> +, fetchurl
+> +, adoptopenjdk-jre-bin
+> +, ver ? "3.5.23"
+> +, hash ? "0srw1hqr9prgr9dagfbh2j6p9ivaj40kdpyhs6zjkg7lhnnrrrcv" }:
+> +let
+
+```suggestion
+}:
+let
+```
