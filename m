@@ -1,17 +1,15 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "mikepurvis" <mikepurvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdhomerun-config-gui: install path correction and warning about libhdhomerun version added
-Date: Wed, 14 Jul 2021 20:48:55 +0000
-Message-ID: <123390.c880198657@nixpkgs.nixlore.dev>
-In-Reply-To: <123390@nixpkgs.nixlore.dev>
-References: <123390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3Packages.sip: 5.5.0 -> 6.1.1, pythonPackages.pyqt5: 5.15.2 -> 5.15.4, python3Packages.pyqt-builder: 1.6.0 -> 1.10.1
+Date: Thu, 15 Jul 2021 03:10:26 +0000
+Message-ID: <123378.c880357745@nixpkgs.nixlore.dev>
+In-Reply-To: <123378@nixpkgs.nixlore.dev>
+References: <123378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123390#issuecomment-880198657
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378#issuecomment-880357745
+X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rycee 
-
-I find it strange that adding a single comment can result in a merge  conflict. Can you see why?
+Should this change have retained a `sip_5`?
