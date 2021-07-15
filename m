@@ -1,35 +1,39 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oath-toolkit: fix darwin build by disabling pam
-Date: Thu, 15 Jul 2021 19:41:56 +0000
-Message-ID: <130301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oath-toolkit: fix darwin build by disabling pam
+Date: Thu, 15 Jul 2021 19:41:57 +0000
+Message-ID: <130301.patch.8f92483bf6c7@nixpkgs.nixlore.dev>
+In-Reply-To: <130301@nixpkgs.nixlore.dev>
+References: <130301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130301/commits/8f92483bf6c7672e53c7b1343074ddf07dd45b3a
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #130246
-@jbg tested it on darwin
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130301
-base-commit: dbb371403bf3b555d16df01108a8deb0f7c10650
+ pkgs/tools/security/oath-toolkit/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/security/oath-toolkit/default.nix b/pkgs/tools/security/oath-toolkit/default.nix
+index a925d07cb7c8..e542a2ae7140 100644
+--- a/pkgs/tools/security/oath-toolkit/default.nix
++++ b/pkgs/tools/security/oath-toolkit/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, fetchurl, pam, xmlsec }:
+ 
+ let
++  # TODO: Switch to OpenPAM once https://gitlab.com/oath-toolkit/oath-toolkit/-/issues/26 is addressed upstream
+   securityDependency =
+     if stdenv.isDarwin then xmlsec
+     else pam;
+@@ -16,6 +17,8 @@ in stdenv.mkDerivation rec {
+ 
+   buildInputs = [ securityDependency ];
+ 
++  configureFlags = lib.optionals stdenv.isDarwin [ "--disable-pam" ];
++
+   passthru.updateScript = ./update.sh;
+ 
+   meta = with lib; {
