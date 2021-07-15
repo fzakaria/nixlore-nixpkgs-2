@@ -1,24 +1,29 @@
-From: "mz-pdm" <mz-pdm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager: Missing toolbar icons
-Date: Thu, 15 Jul 2021 20:57:17 +0000
-Message-ID: <130034.c881008281@nixpkgs.nixlore.dev>
-In-Reply-To: <130034@nixpkgs.nixlore.dev>
-References: <130034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxen: init at 9.1.3
+Date: Thu, 15 Jul 2021 21:24:50 +0000
+Message-ID: <129573.rc670815298@nixpkgs.nixlore.dev>
+In-Reply-To: <129573.patch.e88e934dbbdd@nixpkgs.nixlore.dev>
+References: <129573@nixpkgs.nixlore.dev> <129573.patch.e88e934dbbdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130034#issuecomment-881008281
-X-GitHub-Login: mz-pdm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129573#discussion_r670815298
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. After adding 
+> diff --git a/pkgs/applications/blockchains/oxen/default.nix b/pkgs/applications/blockchains/oxen/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  postPatch = ''
+> +    # remove vendored libraries
+> +    rm -r external/rapidjson
+> +    sed -i s,/lib/,/lib64/, external/loki-mq/cmake/local-libzmq//LocalLibzmq.cmake
+> +  '';
+> +
+> +  postInstall = ''
+> +    rm -R $out/lib $out/include
 
+```suggestion
+    rm -r $out/lib $out/include
 ```
-services.cinnamon.apps.enable = true;
-services.xserver.desktopManager.cinnamon.enable = true;
-```
-
-to my configuration, virt-manager got its icons. I could see that the options above installed some additional icon themes. It seems humanity-icon-theme is the right one that contains all the icons needed by virt-manager.
-
-So is some dependency missing in virt-manager?
