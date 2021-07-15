@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3Packages.sip: 5.5.0 -> 6.1.1, pythonPackages.pyqt5: 5.15.2 -> 5.15.4, python3Packages.pyqt-builder: 1.6.0 -> 1.10.1
-Date: Thu, 15 Jul 2021 20:25:43 +0000
-Message-ID: <123378.c880990298@nixpkgs.nixlore.dev>
-In-Reply-To: <123378@nixpkgs.nixlore.dev>
-References: <123378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdhomerun-config-gui: install path correction and warning about libhdhomerun version added
+Date: Thu, 15 Jul 2021 21:33:35 +0000
+Message-ID: <123390.rc670819912@nixpkgs.nixlore.dev>
+In-Reply-To: <123390.rc643090133@nixpkgs.nixlore.dev>
+References: <123390@nixpkgs.nixlore.dev> <123390.rc643090133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378#issuecomment-880990298
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123390#discussion_r670819912
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should this change have retained a `sip_5`?
+> diff --git a/pkgs/applications/video/hdhomerun-config-gui/default.nix b/pkgs/applications/video/hdhomerun-config-gui/default.nix
+> @@ -1,12 +1,15 @@
+> [...]
+>  
+>  stdenv.mkDerivation rec {
+> +
+> +# Version of libhdhomerun need to match the version of this package for successful build
+> +
+>    pname = "hdhomerun-config-gui";
+> -  version = "20200907";
+> +  version = "20210224";
 
-No, versioned attributes withing `pythonPackages` are not allowed.
+There is no reason the build should fail. Adding a comment is a noop.
