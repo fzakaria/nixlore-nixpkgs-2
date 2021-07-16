@@ -1,15 +1,17 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mudlet: 4.9.1 -> 4.12.0
-Date: Thu, 15 Jul 2021 16:26:47 +0000
-Message-ID: <126121.c880840604@nixpkgs.nixlore.dev>
-In-Reply-To: <126121@nixpkgs.nixlore.dev>
-References: <126121@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
+Date: Fri, 16 Jul 2021 05:07:01 +0000
+Message-ID: <126141.c881180306@nixpkgs.nixlore.dev>
+In-Reply-To: <126141@nixpkgs.nixlore.dev>
+References: <126141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126121#issuecomment-880840604
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-881180306
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000 ! :tada:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/1-dependencies-couldnt-be-built-how-do-you-debug/14075/3
