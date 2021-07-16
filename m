@@ -1,23 +1,30 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plausible, nixos/plausible: Default to listen on localhost.
-Date: Fri, 16 Jul 2021 00:29:14 +0000
-Message-ID: <130297.c881092578@nixpkgs.nixlore.dev>
-In-Reply-To: <130297@nixpkgs.nixlore.dev>
-References: <130297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sumneko-lua-language-server: 1.20.2 -> 2.2.3
+Date: Fri, 16 Jul 2021 00:29:25 +0000
+Message-ID: <130326.c881092643@nixpkgs.nixlore.dev>
+In-Reply-To: <130326@nixpkgs.nixlore.dev>
+References: <130326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130297#issuecomment-881092578
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130326#issuecomment-881092643
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tangential:
+Result of `nixpkgs-review pr 130326` at 01fa1637 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> bash/shell is just a lost cause. Even the most trivial two-liners are wrong, and nobody spots it, after we've been debugging and reviewing exactly that type of issue for days.
+  1 package failed to build:
 
-This is what it would like if we had a `runPython3Command` to use instead of `runCommand`:
+- sumneko-lua-language-server <https://gist.github.com/729e2296c03df23674dc8ebd04231087>
 
-https://github.com/NixOS/nixpkgs/commit/30e746b46c483f836e75f885e5b23d1b05ff05fb#diff-77a3dd66631fe818ad92b50d7abcaa3812f98c6f0b738cdcd64b1c3520b32becR296
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
-I personally would like to have something like that in the future.
+--------
+
+Result of `nixpkgs-review pr 130326` at 01fa1637 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- sumneko-lua-language-server
