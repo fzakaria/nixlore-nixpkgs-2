@@ -1,29 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymunk: init at 6.0.0
-Date: Fri, 16 Jul 2021 00:38:17 +0000
-Message-ID: <130329.c881095439@nixpkgs.nixlore.dev>
-In-Reply-To: <130329@nixpkgs.nixlore.dev>
-References: <130329@nixpkgs.nixlore.dev>
+Subject: Re: Unfirewalled Elixir services potentially vulnerable to RCE due to surprising shell scripts
+Date: Fri, 16 Jul 2021 00:51:48 +0000
+Message-ID: <130244.c881099767@nixpkgs.nixlore.dev>
+In-Reply-To: <130244@nixpkgs.nixlore.dev>
+References: <130244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130329#issuecomment-881095439
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130244#issuecomment-881099767
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130329` at ab1c2f30 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> It seems to me a good solution would be to enable upstream applications to read the release cookie from a file.
 
-  2 packages built successfully:
+This capability already exists for all Elixir Mix apps, in the code I quoted:
 
-- python38Packages.pymunk
-- python39Packages.pymunk
+```sh
+RELEASE_COOKIE="${RELEASE_COOKIE:-"$(cat "$RELEASE_ROOT/releases/COOKIE")"}"
+```
 
---------
+This allows passing in the cookie as an environment variable `RELEASE_COOKIE`, which you could set based on a the contents of a file, e.g. using systemd's `EnvironmentFile` functionality.
 
-Result of `nixpkgs-review pr 130329` at ab1c2f30 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I don't think that is (or should be) Plausible-specifiic.
 
-  2 packages built successfully:
+> We could potentially force people to set a `RELEASE_COOKIE`
 
-- python38Packages.pymunk
-- python39Packages.pymunk
+I wouldn't do that universally, because as described in the other issue https://github.com/NixOS/nixpkgs/pull/130297#issuecomment-881066229:
+
+Most people will just want to run Elixir apps single-machine, instead of on a multi-node Erlang cluster, so I think making it listen to localhost, and not bothering them with Erlang cluster cookies, is likely the better default in any case.
+
+It would be good however to force people to set their own `RELEASE_COOKIE` if the NixOS modules notice that Erlang is _not_ configured to listen to `127.0.0.1` only, that is, when multi-node Erlang is actually used.
+
+> Regarding configuring the listening address, I'm not sure how easy that will be.
+
+It turned out to not be so difficult, see comment https://github.com/NixOS/nixpkgs/issues/130244#issuecomment-880916306 above (I only read your comment after I posted that).
