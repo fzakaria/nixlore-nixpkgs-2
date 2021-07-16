@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-terminal: 5.5.2 -> 6.0.0
-Date: Fri, 16 Jul 2021 18:24:55 +0000
-Message-ID: <130374.c881635736@nixpkgs.nixlore.dev>
-In-Reply-To: <130374@nixpkgs.nixlore.dev>
-References: <130374@nixpkgs.nixlore.dev>
+Subject: Re: git-svn
+Date: Fri, 16 Jul 2021 18:31:50 +0000
+Message-ID: <130381.c881639435@nixpkgs.nixlore.dev>
+In-Reply-To: <130381@nixpkgs.nixlore.dev>
+References: <130381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130374#issuecomment-881635736
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130381#issuecomment-881639435
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/rebase master
+I suppose (haven't tested it):
+```
+nix-env --install --from-expression 'git.override { svnSupport = true; }'
+```
+https://nixos.org/manual/nix/unstable/command-ref/nix-env.html
