@@ -1,50 +1,37 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Inkcut does not start CUPS print jobs
-Date: Fri, 16 Jul 2021 07:46:58 +0000
-Message-ID: <130351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-icon-theme: 5.3.1 -> 6.0.0
+Date: Fri, 16 Jul 2021 07:47:57 +0000
+Message-ID: <130352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130351
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130352
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Inkcut is unable to print to a cups printer.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add `services.printing.enable = true;` to your config
-2. Navigate to `127.0.0.1:631` and add a printer that points to a local vinyl cutter or printer device via its USB device name, for example `usb://Roland/GX-300?serial=0001`
-3. Set the printer driver for this device to `Raw > Raw Print Queue`
-4. Open Inkcut, go to `Setup` and make a profile for your printer that points to this new printer
-5. Attempt to "Send to device" (Ctrl + P) in Inkcut
-6. Observe that nothing happens, no new print job is started
+See #121847 and https://github.com/elementary/icons/releases/tag/6.0.0
 
-**Expected behavior**
-Inkcut would start a print job in cups
+Tested on a physical machine with [this profile](https://github.com/bobby285271/nixpkgs/) and thing looks fine.
 
-**Notify maintainers**
-@raboof
+###### Things done
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.0, NixOS, 21.11.20210704.20887e4 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
- - channels(root): `"2009-20.09.4393.068984c00e0, nixos-21.11pre301985.23cd13167a1, nixpkgs-21.11pre302045.90cbe95037f"`
- - channels(matthew): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/130351
+GitHub: https://github.com/NixOS/nixpkgs/pull/130352
+base-commit: d874ac6bef46b60e6b560573d0ac049c7e4965ff
