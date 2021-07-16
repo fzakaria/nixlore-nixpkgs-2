@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.subarulink: 0.3.13 -> 0.3.14
-Date: Fri, 16 Jul 2021 07:41:06 +0000
-Message-ID: <130346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.subarulink: 0.3.13 -> 0.3.14
+Date: Fri, 16 Jul 2021 07:41:07 +0000
+Message-ID: <130346.patch.339f2ece59c0@nixpkgs.nixlore.dev>
+In-Reply-To: <130346@nixpkgs.nixlore.dev>
+References: <130346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130346/commits/339f2ece59c0793992d1f5c6d84b454e5095e4c1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.3.14
-
-Change log: https://github.com/G-Two/subarulink/releases/tag/v0.3.14
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130346
-base-commit: 92b32275116b25d08aadc81d5cb5cefb0d455c4a
+ pkgs/development/python-modules/subarulink/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/subarulink/default.nix b/pkgs/development/python-modules/subarulink/default.nix
+index 6ed265f65615..56dbc588c780 100644
+--- a/pkgs/development/python-modules/subarulink/default.nix
++++ b/pkgs/development/python-modules/subarulink/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "subarulink";
+-  version = "0.3.13";
++  version = "0.3.14";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "G-Two";
+     repo = pname;
+-    rev = "subaru-v${version}";
+-    sha256 = "0dqbb1iiil1vn97zxnpphn63bl8z0ibgyca90ynx958cy78kys0g";
++    rev = "v${version}";
++    sha256 = "0xwiw50xc0k8r00k33crsl5wb01n2dz5rzhy96y7vr3zj4kfypsp";
+   };
+ 
+   propagatedBuildInputs = [
