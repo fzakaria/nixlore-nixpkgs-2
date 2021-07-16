@@ -1,15 +1,20 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 91.0.4472.114 -> 91.0.4472.164
-Date: Fri, 16 Jul 2021 10:20:42 +0000
-Message-ID: <130360.merged.1626430842@nixpkgs.nixlore.dev>
-In-Reply-To: <130360@nixpkgs.nixlore.dev>
-References: <130360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] chromium: 91.0.4472.114 -> 91.0.4472.164
+Date: Fri, 16 Jul 2021 10:24:47 +0000
+Message-ID: <130363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130360
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130363
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d38d4e060b01ff330197a29149b230364599d646.
+Bot-based backport to `release-21.05`, triggered by a label in #130360.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130363
+base-commit: a165aeceda9f9741d15bc2488425daeb06c0707e
