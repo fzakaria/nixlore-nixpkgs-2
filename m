@@ -1,71 +1,123 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/79] pantheon.elementary-camera: 1.0.6 -> 6.0.0
-Date: Fri, 16 Jul 2021 15:56:20 +0000
-Message-ID: <130380.patch.9a630f47d8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/79] pantheon.elementary-tasks: init at 6.0.3
+Date: Fri, 16 Jul 2021 15:56:21 +0000
+Message-ID: <130380.patch.3da8bb4e3a88@nixpkgs.nixlore.dev>
 In-Reply-To: <130380@nixpkgs.nixlore.dev>
 References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/9a630f47d8dcb543a11f273e5a37c2861497ff33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/3da8bb4e3a8836ca53396f52ac92998992a476e2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/elementary-camera/default.nix        | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../apps/elementary-tasks/default.nix         | 84 +++++++++++++++++++
+ pkgs/desktops/pantheon/default.nix            |  2 +
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-index 9a48d38ad8cb..838bd5ae862e 100644
---- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-@@ -13,6 +13,7 @@
- , gtk3
- , granite
- , libgee
+diff --git a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+new file mode 100644
+index 000000000000..20e6b576483f
+--- /dev/null
++++ b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+@@ -0,0 +1,84 @@
++{ lib, stdenv
++, fetchFromGitHub
++, nix-update-script
++, pantheon
++, appstream
++, desktop-file-utils
++, meson
++, ninja
++, pkg-config
++, python3
++, vala
++, wrapGAppsHook
++, clutter-gtk
++, elementary-icon-theme
++, evolution-data-server
++, granite
++, geoclue2
++, geocode-glib
++, gtk3
++, libchamplain
++, libgdata
++, libgee
 +, libhandy
- , gst_all_1
- , libcanberra
- , clutter-gtk
-@@ -24,7 +25,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-camera";
--  version = "1.0.6";
-+  version = "6.0.0";
- 
-   repoName = "camera";
- 
-@@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = repoName;
-     rev = version;
--    sha256 = "sha256-asl5NdSuLItXebxvqGlSEjwWhdButmka12YQAYkQT44=";
-+    sha256 = "1z5c6pkc7psglxwzby5idsdxvplpi28ckjxrwdngnr22knfdcgag";
-   };
- 
-   passthru = {
-@@ -61,11 +62,12 @@ stdenv.mkDerivation rec {
-     granite
-     gst_all_1.gst-plugins-bad
-     gst_all_1.gst-plugins-base
--    gst_all_1.gst-plugins-good
-+    (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
-     gst_all_1.gstreamer
-     gtk3
-     libcanberra
-     libgee
++, libical
++}:
++
++stdenv.mkDerivation rec {
++  pname = "elementary-tasks";
++  version = "6.0.3";
++
++  repoName = "tasks";
++
++  src = fetchFromGitHub {
++    owner = "elementary";
++    repo = repoName;
++    rev = version;
++    sha256 = "0a6zgf7di4jyl764pn78wbanm0i5vrkk5ks3cfsvi3baprf3j9d5";
++  };
++
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = "pantheon.${pname}";
++    };
++  };
++
++  nativeBuildInputs = [
++    appstream
++    desktop-file-utils
++    meson
++    ninja
++    pkg-config
++    python3
++    vala
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    clutter-gtk
++    elementary-icon-theme
++    evolution-data-server
++    granite
++    geoclue2
++    geocode-glib
++    gtk3
++    libchamplain
++    libgdata
++    libgee
 +    libhandy
-   ];
- 
-   postPatch = ''
-@@ -76,7 +78,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Camera app designed for elementary OS";
-     homepage = "https://github.com/elementary/camera";
--    license = licenses.gpl2Plus;
++    libical
++  ];
++
++  postPatch = ''
++    chmod +x meson/post_install.py
++    patchShebangs meson/post_install.py
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/elementary/tasks";
++    description = "Synced tasks and reminders on elementary OS";
 +    license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-     maintainers = pantheon.maintainers;
-   };
++    platforms = platforms.linux;
++    maintainers = pantheon.maintainers;
++  };
++}
+diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
+index 6bbedfd9c152..db740468ea70 100644
+--- a/pkgs/desktops/pantheon/default.nix
++++ b/pkgs/desktops/pantheon/default.nix
+@@ -61,6 +61,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+   elementary-screenshot-tool = callPackage ./apps/elementary-screenshot-tool { };
+ 
++  elementary-tasks = callPackage ./apps/elementary-tasks { };
++
+   elementary-terminal = callPackage ./apps/elementary-terminal { };
+ 
+   elementary-videos = callPackage ./apps/elementary-videos { };
