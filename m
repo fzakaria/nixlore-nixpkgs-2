@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.7.0 -> 3.8.0
-Date: Fri, 16 Jul 2021 08:00:36 +0000
-Message-ID: <130345.c881255450@nixpkgs.nixlore.dev>
-In-Reply-To: <130345@nixpkgs.nixlore.dev>
-References: <130345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-lsp-server: add missing setuptools dependency
+Date: Fri, 16 Jul 2021 08:02:34 +0000
+Message-ID: <130343.merged.1626422554@nixpkgs.nixlore.dev>
+In-Reply-To: <130343@nixpkgs.nixlore.dev>
+References: <130343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130345#issuecomment-881255450
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130343
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130345` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.slack-sdk
-- python39Packages.slack-sdk
+Merged into master as 3a1ed5fb8dc8a496492cc50d044bfc00fb515778.
