@@ -1,35 +1,51 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nar-serve: 0.3.0 -> 0.4.0
-Date: Fri, 16 Jul 2021 12:32:07 +0000
-Message-ID: <130371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nar-serve: 0.3.0 -> 0.4.0
+Date: Fri, 16 Jul 2021 12:32:08 +0000
+Message-ID: <130371.patch.22b642f457b1@nixpkgs.nixlore.dev>
+In-Reply-To: <130371@nixpkgs.nixlore.dev>
+References: <130371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130371/commits/22b642f457b12c5b5b58169d62b290bc824b8fe4
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-new release
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130371
-base-commit: c6b1021ee0eda81fdab3f3e868313c457f30fc9f
+ pkgs/tools/nix/nar-serve/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/nix/nar-serve/default.nix b/pkgs/tools/nix/nar-serve/default.nix
+index 146165d880de..1d7fd6beb4a7 100644
+--- a/pkgs/tools/nix/nar-serve/default.nix
++++ b/pkgs/tools/nix/nar-serve/default.nix
+@@ -1,24 +1,19 @@
+ { buildGoModule
+ , fetchFromGitHub
+ , lib
+-
+ }:
+-let
+-  pname = "nar-serve";
+-  version = "0.3.0";
+-
+-in
+ buildGoModule rec {
+-  inherit pname version;
++  pname = "nar-serve";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "numtide";
+     repo = "nar-serve";
+     rev = "v${version}";
+-    sha256 = "000xxrar5ngrqqfi7ynx84i6wi27mirgm26brhyg0y4pygc9ykhz";
++    hash = "sha256-h/pzKRXgcGTpr1YUKppDa+iTLKak/PGhbYa8ZczWj1U=";
+   };
+ 
+-  vendorSha256 = "0qkzbr85wkx3r7qgnzg9pdl7vsli10bzcdbj2gqd1kdzwb8khszs";
++  vendorSha256 = "sha256-eW+cul/5qJocpKV/6azxj7HTmkezDw6dNubPtAOP5HU=";
+ 
+   doCheck = false;
+ 
