@@ -1,32 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] steamPackages.steam-fhsenv: fix Proton
-Date: Fri, 16 Jul 2021 22:34:42 +0000
-Message-ID: <130408.r708784505@nixpkgs.nixlore.dev>
-In-Reply-To: <130408@nixpkgs.nixlore.dev>
-References: <130408@nixpkgs.nixlore.dev>
+Subject: Re: apache: php segfault on 20.09
+Date: Fri, 16 Jul 2021 22:37:08 +0000
+Message-ID: <130394.c881754380@nixpkgs.nixlore.dev>
+In-Reply-To: <130394@nixpkgs.nixlore.dev>
+References: <130394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130408#pullrequestreview-708784505
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130394#issuecomment-881754380
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @mohe2015 is it? https://status.nixos.org/ doesn't seem to say it is yet.
 
-LGTM
+https://nixos.org/manual/nixos/stable/release-notes just says "Support is planned until the end of June 2021, handing over to 21.05. (Plans have shifted by two months since release of 20.09.)"
 
-Result of nixpkgs-review pr 130408 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  10 packages built:
-
-- bottles
-- kodiPackages.steam-launcher
-- lutris
-- playonlinux
-- protontricks
-- steam
-- steam-run
-- steam-run-native
-- steam-tui
-- steamcmd
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+and I also remember that we stopped backporting. But maybe wait for someone else to confirm.
