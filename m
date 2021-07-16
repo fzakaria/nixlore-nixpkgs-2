@@ -1,43 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-lsp-server: add missing setuptools dependency
-Date: Fri, 16 Jul 2021 07:46:06 +0000
-Message-ID: <130343.c881247199@nixpkgs.nixlore.dev>
-In-Reply-To: <130343@nixpkgs.nixlore.dev>
-References: <130343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove gdk_pixbuf alias
+Date: Fri, 16 Jul 2021 07:46:12 +0000
+Message-ID: <130350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130343#issuecomment-881247199
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130350
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130343` at 253e20fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package skipped due to time constraints:
+###### Things done
 
-- cq-editor
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  5 packages built successfully:
-
-- python38Packages.pyls-spyder
-- python38Packages.python-lsp-server
-- spyder (python38Packages.spyder)
-- python39Packages.pyls-spyder
-- python39Packages.python-lsp-server
-
---------
-
-Result of `nixpkgs-review pr 130343` at 253e20fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- cq-editor
-
-  5 packages built successfully:
-
-- python38Packages.pyls-spyder
-- python38Packages.python-lsp-server
-- spyder (python38Packages.spyder)
-- python39Packages.pyls-spyder
-- python39Packages.python-lsp-server
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130350
+base-commit: d874ac6bef46b60e6b560573d0ac049c7e4965ff
