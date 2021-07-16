@@ -1,25 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Fri, 16 Jul 2021 09:03:17 +0000
-Message-ID: <128749.c881293498@nixpkgs.nixlore.dev>
-In-Reply-To: <128749@nixpkgs.nixlore.dev>
-References: <128749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nss: 3.67 -> 3.68, nspr: 4.31 -> 4.32
+Date: Fri, 16 Jul 2021 10:50:12 +0000
+Message-ID: <128830.r708245346@nixpkgs.nixlore.dev>
+In-Reply-To: <128830@nixpkgs.nixlore.dev>
+References: <128830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-881293498
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128830#pullrequestreview-708245346
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > takes a fetchurled lock file as an input
-> 
-> That wont work for everything because upstream does not always provide an (up to date) lock file.
+Approved.
 
-While true, I do not think it's relevant to my comment. It is a more general problem but the solution is easy enough: make a PR to update the lock file, and fetch from the PR. Preferably tag it in the fork as well to avoid loss on rebase, but that's yet another topic.
+Upstream stopped posting [release notes for NSS](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Releases) :-(
 
-> > fetches the modules using fetchurl during the build
-> 
-> npm can take anything as a downloaded file and we already fetching random git repos in nodePackages right now.
+Anyway, I also checked some builds and found no issues.
 
-I intended `fetchurl` as an example. Any derivation can be used, including those of `fetchgit`.
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
