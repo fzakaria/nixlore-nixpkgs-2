@@ -1,33 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] arcan: small fixups
-Date: Fri, 16 Jul 2021 13:22:19 +0000
-Message-ID: <130375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] arcan: fix wrapper
+Date: Fri, 16 Jul 2021 13:22:20 +0000
+Message-ID: <130375.patch.48676d0ad60b@nixpkgs.nixlore.dev>
+In-Reply-To: <130375@nixpkgs.nixlore.dev>
+References: <130375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130375/commits/48676d0ad60b7fd279605c397f2c58b41decc836
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The wrapper should read the user's HOME directory, but it reads the
+'homeless-shelter'.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130375
-base-commit: 6d049fcad132f1f05336fcf373ec009d0d9a62cc
+ pkgs/desktops/arcan/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/arcan/wrapper.nix b/pkgs/desktops/arcan/wrapper.nix
+index a8b93ca1deac..4368b0ad3a59 100644
+--- a/pkgs/desktops/arcan/wrapper.nix
++++ b/pkgs/desktops/arcan/wrapper.nix
+@@ -21,7 +21,7 @@ symlinkJoin rec {
+         --set ARCAN_LIBPATH "${placeholder "out"}/lib/" \
+         --set ARCAN_RESOURCEPATH "${placeholder "out"}/share/arcan/resources/" \
+         --set ARCAN_SCRIPTPATH "${placeholder "out"}/share/arcan/scripts/" \
+-        --set ARCAN_STATEBASEPATH "$HOME/.arcan/resources/savestates/"
++        --set ARCAN_STATEBASEPATH "\$HOME/.arcan/resources/savestates/"
+     done
+   '';
+ }
