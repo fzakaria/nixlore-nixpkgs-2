@@ -1,75 +1,16 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoin: move util-linux from buildInputs to nativeBuildInputs
-Date: Fri, 16 Jul 2021 10:01:43 +0000
-Message-ID: <130361.patch.a2179251caa2@nixpkgs.nixlore.dev>
-In-Reply-To: <130361@nixpkgs.nixlore.dev>
-References: <130361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.docker: 4.4.4 -> 5.0.0, docker-compose: 1.28.6 -> 1.29.2
+Date: Fri, 16 Jul 2021 10:06:29 +0000
+Message-ID: <130322.c881333056@nixpkgs.nixlore.dev>
+In-Reply-To: <130322@nixpkgs.nixlore.dev>
+References: <130322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130361/commits/a2179251caa22acca9f359849f21e34a5ccc7a4a
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130322#issuecomment-881333056
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/bitcoin.nix | 32 ++++++++++++-----------
- 1 file changed, 17 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/applications/blockchains/bitcoin.nix b/pkgs/applications/blockchains/bitcoin.nix
-index 162a5ddee1a3..00727d294df2 100644
---- a/pkgs/applications/blockchains/bitcoin.nix
-+++ b/pkgs/applications/blockchains/bitcoin.nix
-@@ -1,21 +1,22 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchurl
--, pkg-config
- , autoreconfHook
--, db48
--, sqlite
-+, pkg-config
-+, util-linux
-+, hexdump
-+, wrapQtAppsHook ? null
- , boost
-+, libevent
-+, miniupnpc
- , zeromq
--, hexdump
- , zlib
--, miniupnpc
-+, db48
-+, sqlite
-+, qrencode
- , qtbase ? null
- , qttools ? null
--, wrapQtAppsHook ? null
--, util-linux
- , python3
--, qrencode
--, libevent
- , nixosTests
- , withGui
- , withWallet ? true
-@@ -43,13 +44,14 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs =
--    [ pkg-config autoreconfHook ]
--    ++ optional stdenv.isDarwin hexdump
--    ++ optional withGui wrapQtAppsHook;
--  buildInputs = [ boost zlib zeromq miniupnpc libevent ]
-+    [ autoreconfHook pkg-config ]
-     ++ optionals stdenv.isLinux [ util-linux ]
-+    ++ optionals stdenv.isDarwin [ hexdump ]
-+    ++ optionals withGui [ wrapQtAppsHook ];
-+
-+  buildInputs = [ boost libevent miniupnpc zeromq zlib ]
-     ++ optionals withWallet [ db48 sqlite ]
--    ++ optionals withGui [ qtbase qttools qrencode ];
-+    ++ optionals withGui [ qrencode qtbase qttools ];
- 
-   postInstall = optional withGui ''
-     install -Dm644 ${desktop} $out/share/applications/bitcoin-qt.desktop
+- Looks like buildbot is broken on current master, because nix SQLAlchemy is too new, so not relevant to this PR
+- dockerspawner might be flaky? - It built successfully when trying again by hand with `nix-build`, and upstream doesn't specify any version requirements for it, so I'm gonna say this can be ignored.
