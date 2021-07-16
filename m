@@ -1,33 +1,34 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRubyGem: by default use Ruby's platforms
-Date: Fri, 16 Jul 2021 23:36:45 +0000
-Message-ID: <130410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRubyGem: by default use Ruby's platforms
+Date: Fri, 16 Jul 2021 23:36:46 +0000
+Message-ID: <130410.patch.159d08464208@nixpkgs.nixlore.dev>
+In-Reply-To: <130410@nixpkgs.nixlore.dev>
+References: <130410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130410/commits/159d084642089c02ae561229404f9f4051537fc6
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130410
-base-commit: 8d3b6e10f19d75cdc8b4367b3321370e76641145
+ pkgs/development/ruby-modules/gem/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+index c8dba5142082..7ba8c70a9805 100644
+--- a/pkgs/development/ruby-modules/gem/default.nix
++++ b/pkgs/development/ruby-modules/gem/default.nix
+@@ -242,7 +242,10 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
+   propagatedUserEnvPkgs = gemPath ++ propagatedUserEnvPkgs;
+ 
+   passthru = passthru // { isRubyGem = true; };
+-  inherit meta;
++  meta = {
++    # default to Ruby's platforms
++    platforms = ruby.meta.platforms;
++  } // meta;
+ })
+ 
+ )
