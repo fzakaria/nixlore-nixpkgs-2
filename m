@@ -1,43 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optparse-bash: Init at 2021-06-13
-Date: Thu, 15 Jul 2021 23:58:51 +0000
-Message-ID: <121937.rc670877058@nixpkgs.nixlore.dev>
-In-Reply-To: <121937.rc654944167@nixpkgs.nixlore.dev>
-References: <121937@nixpkgs.nixlore.dev> <121937.rc654944167@nixpkgs.nixlore.dev>
+Subject: Re: Update Pantheon to version 6
+Date: Fri, 16 Jul 2021 14:26:39 +0000
+Message-ID: <121847.c881490914@nixpkgs.nixlore.dev>
+In-Reply-To: <121847@nixpkgs.nixlore.dev>
+References: <121847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121937#discussion_r670877058
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121847#issuecomment-881490914
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/optparse-bash/default.nix b/pkgs/development/libraries/optparse-bash/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    bash ./sample_head.sh -v --file README.md
-> +    runHook postCheck
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +    mv optparse.bash $out/bin/
+Will be glad if I can help :-)
 
-@superherointj 
+I am trying to do some upgrades, shall I target these PR to `master` or another branch?
 
-`optparse.bash` is meant to be sourced (as a "header file" of BASH functions) instead of being executed.
+---
 
-I put it inside `$out/bin` so that users can source it like
-
-```BASH
-source optparse.bash
-```
-
-instead of
-
-```
-source /nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-optparse-bash-0000-00-00/libexec/optparse.bash
-```
-
-Is there a cleaner approach of doing so?
+A screenshot of the new `switchboard-plug-about` //  hooray!
+https://user-images.githubusercontent.com/20080233/126266165-48c275f0-284b-46a5-9b58-f43810ef94a7.png
