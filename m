@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixUnstable: 2.4pre20210601_5985b8b -> 2.4pre20210707_02dd6bb
-Date: Fri, 16 Jul 2021 20:48:13 +0000
-Message-ID: <129574.c881709619@nixpkgs.nixlore.dev>
-In-Reply-To: <129574@nixpkgs.nixlore.dev>
-References: <129574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamPackages.steam-fhsenv: fix Proton
+Date: Fri, 16 Jul 2021 21:35:27 +0000
+Message-ID: <129805.c881731485@nixpkgs.nixlore.dev>
+In-Reply-To: <129805@nixpkgs.nixlore.dev>
+References: <129805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129574#issuecomment-881709619
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129805#issuecomment-881731485
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-testing...
+I would like to remind the maintainers that steam currently doesn't work for a dozen of people, and this PR seems to fix it...
+
+Could we get this merged?
