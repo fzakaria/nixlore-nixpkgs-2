@@ -1,15 +1,15 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging requests: `lossless-cut`
-Date: Thu, 08 Jul 2021 02:21:27 +0000
-Message-ID: <91685.closed.1625710887@nixpkgs.nixlore.dev>
-In-Reply-To: <91685@nixpkgs.nixlore.dev>
-References: <91685@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin: Input method integradion does not work
+Date: Fri, 16 Jul 2021 12:22:46 +0000
+Message-ID: <91925.c881407449@nixpkgs.nixlore.dev>
+In-Reply-To: <91925@nixpkgs.nixlore.dev>
+References: <91925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91685
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91925#issuecomment-881407449
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
