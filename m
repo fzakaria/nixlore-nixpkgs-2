@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: get-commit-message.py: Improve the parsing
-Date: Fri, 16 Jul 2021 19:40:57 +0000
-Message-ID: <130364.merged.1626464457@nixpkgs.nixlore.dev>
-In-Reply-To: <130364@nixpkgs.nixlore.dev>
-References: <130364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Kernels 2021-07-15
+Date: Fri, 16 Jul 2021 19:42:18 +0000
+Message-ID: <130281.c881676681@nixpkgs.nixlore.dev>
+In-Reply-To: <130281@nixpkgs.nixlore.dev>
+References: <130281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130364
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130281#issuecomment-881676681
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6c4a3d45ab200f17805d2d86a1ff1cc7ca2b186.
+https://github.com/NixOS/nixpkgs/pull/128538#issuecomment-871520957
+https://github.com/NixOS/nixpkgs/pull/128538#issuecomment-871561090
+https://github.com/anthraxx/linux-hardened/releases
