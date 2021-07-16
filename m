@@ -1,39 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-music: 5.0.5 -> 5.1.0
-Date: Fri, 16 Jul 2021 07:01:25 +0000
-Message-ID: <130338.c881224633@nixpkgs.nixlore.dev>
-In-Reply-To: <130338@nixpkgs.nixlore.dev>
-References: <130338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.52 -> 6.0.53
+Date: Fri, 16 Jul 2021 07:04:40 +0000
+Message-ID: <130340.c881226222@nixpkgs.nixlore.dev>
+In-Reply-To: <130340@nixpkgs.nixlore.dev>
+References: <130340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130338#issuecomment-881224633
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130340#issuecomment-881226222
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130338` at d0e07c38 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130340` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  1 package built:
 
-- pantheon.elementary-music
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/desktops/pantheon/apps/elementary-music/default.nix:100:5:
-```
-    |
-100 |     maintainers = pantheon.maintainers;
-    |     ^
-```
---------
-
-Result of `nixpkgs-review pr 130338` at d0e07c38 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- pantheon.elementary-music
+- msf (metasploit)
