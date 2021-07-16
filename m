@@ -1,39 +1,39 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] arcan.arcan: 0.6.1pre1+unstable=2021-07-07 -> 0.6.1pre1+unstable=2021-07-10
-Date: Fri, 16 Jul 2021 13:22:22 +0000
-Message-ID: <130375.patch.cca4ad5b5249@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] arcan.durden: 0.6.1+unstable=2021-06-25 -> 0.6.1+unstable=2021-07-11
+Date: Fri, 16 Jul 2021 13:22:23 +0000
+Message-ID: <130375.patch.a6ae85a34643@nixpkgs.nixlore.dev>
 In-Reply-To: <130375@nixpkgs.nixlore.dev>
 References: <130375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130375/commits/cca4ad5b524984977c4da3216ee62e0999b0d7cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130375/commits/a6ae85a346431e966e266467bd195cc16649f13f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/arcan/arcan.nix | 6 +++---
+ pkgs/desktops/arcan/durden.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/arcan/arcan.nix b/pkgs/desktops/arcan/arcan.nix
-index 8a30da9e81f2..c6a57ecc3bda 100644
---- a/pkgs/desktops/arcan/arcan.nix
-+++ b/pkgs/desktops/arcan/arcan.nix
-@@ -52,13 +52,13 @@ let
- in
+diff --git a/pkgs/desktops/arcan/durden.nix b/pkgs/desktops/arcan/durden.nix
+index cfe41cb6ec22..f6837f96fb6b 100644
+--- a/pkgs/desktops/arcan/durden.nix
++++ b/pkgs/desktops/arcan/durden.nix
+@@ -5,13 +5,13 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "arcan";
--  version = "0.6.1pre1+unstable=2021-07-07";
-+  version = "0.6.1pre1+unstable=2021-07-10";
+   pname = "durden";
+-  version = "0.6.1+unstable=2021-06-25";
++  version = "0.6.1+unstable=2021-07-11";
  
    src = fetchFromGitHub {
      owner = "letoram";
-     repo = "arcan";
--    rev = "f3341ab94b32d02f3d15c3b91a512b2614e950a5";
--    hash = "sha256-YBtRA5uCk4tjX3Bsu5vMkaNaCLRlM6HVQ53sna3gDsY=";
-+    rev = "25da999e6e03688c71c7df3852314c01ed610e0d";
-+    hash = "sha256-+ZF6mD/Z0N/5QCjXe80z4L6JOE33+Yv4ZlwKvlG/c44=";
+     repo = pname;
+-    rev = "fb618fccc57a68b6ce933b4df5822acd1965d591";
+-    hash = "sha256-PovI837Xca4wV0g0s4tYUMFGVUDf+f8HcdvM1+0aDxk=";
++    rev = "8e0a5c07cade9ad9f606781615c9ebae7b28b6d5";
++    hash = "sha256-4cGuCAeYmmr4ACWt2akVQu2cPqqyE6p+XFaKWcFf3t0=";
    };
  
-   postUnpack = ''
+   installPhase = ''
