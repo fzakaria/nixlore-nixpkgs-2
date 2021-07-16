@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quill: init at 0.2.1
-Date: Fri, 16 Jul 2021 08:58:25 +0000
-Message-ID: <129881.rc671084588@nixpkgs.nixlore.dev>
-In-Reply-To: <129881.rc667532937@nixpkgs.nixlore.dev>
-References: <129881@nixpkgs.nixlore.dev> <129881.rc667532937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] userhosts: init at 1.0.0
+Date: Fri, 16 Jul 2021 09:01:39 +0000
+Message-ID: <130045.rc671086823@nixpkgs.nixlore.dev>
+In-Reply-To: <130045.patch.263f2f666a98@nixpkgs.nixlore.dev>
+References: <130045@nixpkgs.nixlore.dev> <130045.patch.263f2f666a98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129881#discussion_r671084588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130045#discussion_r671086823
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/quill/default.nix b/pkgs/tools/security/quill/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/tools/networking/userhosts/default.nix b/pkgs/tools/networking/userhosts/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +  preBuild = ''
-> +    export REGISTRY_TRANSPORT_PROTO_INCLUDES=${ic}/rs/registry/transport/proto
-> +    export IC_BASE_TYPES_PROTO_INCLUDES=${ic}/rs/types/base_types/proto
-> +    export IC_PROTOBUF_PROTO_INCLUDES=${ic}/rs/protobuf/def
-> +    export IC_NNS_COMMON_PROTO_INCLUDES=${ic}/rs/nns/common/proto
-> +    export PROTOC=$(which protoc)
-> +    export OPENSSL_DIR=${openssl.dev}
-> +    export OPENSSL_LIB_DIR=${openssl.out}/lib
+> +stdenv.mkDerivation rec {
+> +  pname = "userhosts";
+> +  version = "1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "bobvanderlinden";
+> +    repo = "hosts";
+> +    rev = "a91d2e93e8606073542a24f2dda6b9e62f2ad494";
 
-You are right.
+```suggestion
+    rev = "v${version}";
+```
