@@ -1,27 +1,37 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "liclac" <liclac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plausible, nixos/plausible: Default to listen on localhost.
-Date: Fri, 16 Jul 2021 11:07:50 +0000
-Message-ID: <130297.c881367666@nixpkgs.nixlore.dev>
-In-Reply-To: <130297@nixpkgs.nixlore.dev>
-References: <130297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/cri-o: Add RFC42 'settings' option
+Date: Fri, 16 Jul 2021 11:08:27 +0000
+Message-ID: <130367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130297#issuecomment-881367666
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130367
+X-GitHub-Login: liclac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Did you have a look at oil shell?
+###### Motivation for this change
 
-I've looked at various shell replacements in the past, and I like some of them, but I think that for general scripting in nixpkgs, Python would be a better fit over those, because there are probaly 100x-1000x more users that already understand Python well vs. these new shell language variants, it is at least as safe, and it's the same language used as in NixOS VM tests (so contributors have to learn less languages).
+This migrates the `virtualisation.cri-o` module to use an [RFC42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md)-compliant `settings` option.
 
-> Here you are using the RELEASE_VM_ARGS variable to supply the vm settings to starting erlang. In the plausible repo, they also have a `rel/vm.args.eex` file for that purpose. So essentially you are overriding their usage of it. At the moment it's fine because they don't seem to use that file, however if they decide to in the future, we might run into conflicts.
+Previously, the only way to set CRI-O settings was to add a drop-in using `environment.etc`.
 
-@happysalada Ah, I see. For reference, that's this line:
+###### Things done
 
-https://github.com/elixir-lang/elixir/blob/799b4ceb8b674da91ff5b51699450aa295fb720b/lib/mix/lib/mix/tasks/release.init.ex#L103
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Yes, Elixir doesn't seem to provide an easy way to merge the package's `vm.args` file with your own VM config options.
-
-I've a pushed a commit that adds and assertion that will fail if they start putting something into `vm.args`, so that we'll notice.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130367
+base-commit: 7e2e486bbf84f6ec694bb30085f8faa5ce2a805f
