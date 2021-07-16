@@ -1,37 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.adafruit-platformdetect: 3.14.2 -> 3.15.1
-Date: Fri, 16 Jul 2021 07:00:39 +0000
-Message-ID: <130341.patch.942f992362b1@nixpkgs.nixlore.dev>
-In-Reply-To: <130341@nixpkgs.nixlore.dev>
-References: <130341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-music: 5.0.5 -> 5.1.0
+Date: Fri, 16 Jul 2021 07:01:25 +0000
+Message-ID: <130338.c881224633@nixpkgs.nixlore.dev>
+In-Reply-To: <130338@nixpkgs.nixlore.dev>
+References: <130338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130341/commits/942f992362b159c3dd8fd235a1f9527319652334
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130338#issuecomment-881224633
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 130338` at d0e07c38 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index 114130595339..c3a9224410db 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.14.2";
-+  version = "3.15.1";
- 
-   src = fetchPypi {
-     pname = "Adafruit-PlatformDetect";
-     inherit version;
--    sha256 = "sha256-SFqSTNKZMETRf9RxSD6skzAVpxepmW+JG/gqZgFX06A=";
-+    sha256 = "sha256-aUYerhg5iqKsZ5SW3dI6EpFnaB7dRGjXpIDVsjwS7vY=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+  1 package built successfully:
+
+- pantheon.elementary-music
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/desktops/pantheon/apps/elementary-music/default.nix:100:5:
+```
+    |
+100 |     maintainers = pantheon.maintainers;
+    |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 130338` at d0e07c38 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- pantheon.elementary-music
