@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: webkitgtk fails to build on both hydra (out of disk) and locally (OOM)
-Date: Fri, 16 Jul 2021 16:53:13 +0000
-Message-ID: <123800.c881585225@nixpkgs.nixlore.dev>
-In-Reply-To: <123800@nixpkgs.nixlore.dev>
-References: <123800@nixpkgs.nixlore.dev>
+Subject: Re: Kubenetes containerd does not build
+Date: Fri, 16 Jul 2021 19:23:50 +0000
+Message-ID: <123739.c881666610@nixpkgs.nixlore.dev>
+In-Reply-To: <123739@nixpkgs.nixlore.dev>
+References: <123739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123800#issuecomment-881585225
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123739#issuecomment-881666610
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know, I can't see anything actionable here, really.
+This is still a problem on NixOS 21.05.
