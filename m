@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Strongswan
-Date: Mon, 28 Jun 2021 23:03:21 +0000
-Message-ID: <93713.c870101965@nixpkgs.nixlore.dev>
-In-Reply-To: <93713@nixpkgs.nixlore.dev>
-References: <93713@nixpkgs.nixlore.dev>
+Subject: Re: git: sysconfdir is "$out/etc" on Darwin, but "/etc" on all other platforms
+Date: Fri, 16 Jul 2021 12:22:50 +0000
+Message-ID: <93784.c881407489@nixpkgs.nixlore.dev>
+In-Reply-To: <93784@nixpkgs.nixlore.dev>
+References: <93784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93713#issuecomment-870101965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93784#issuecomment-881407489
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
