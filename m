@@ -1,15 +1,23 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] userhosts: init at 1.0.0
-Date: Fri, 16 Jul 2021 07:45:56 +0000
-Message-ID: <130045.c881247105@nixpkgs.nixlore.dev>
-In-Reply-To: <130045@nixpkgs.nixlore.dev>
-References: <130045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsrecon: 0.9.1 -> 0.10.1
+Date: Fri, 16 Jul 2021 07:51:49 +0000
+Message-ID: <129889.rc671041184@nixpkgs.nixlore.dev>
+In-Reply-To: <129889.rc667574676@nixpkgs.nixlore.dev>
+References: <129889@nixpkgs.nixlore.dev> <129889.rc667574676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130045#issuecomment-881247105
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129889#discussion_r671041184
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 The package is now using a tag :+1:
+> diff --git a/pkgs/tools/security/dnsrecon/default.nix b/pkgs/tools/security/dnsrecon/default.nix
+> @@ -20,7 +23,7 @@ python3.pkgs.buildPythonApplication rec {
+>    postPatch = ''
+>      substituteInPlace dnsrecon.py \
+>        --replace "namelist.txt" "../share/namelist.txt" \
+> -      --replace "0.9.0" "${version}"
+> +      --replace "1.0.0" "${version}"
+
+Thanks
