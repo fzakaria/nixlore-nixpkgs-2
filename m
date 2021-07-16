@@ -1,42 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 91.0.4472.114 -> 91.0.4472.164
-Date: Fri, 16 Jul 2021 10:00:59 +0000
-Message-ID: <130360.patch.27523cad1edb@nixpkgs.nixlore.dev>
-In-Reply-To: <130360@nixpkgs.nixlore.dev>
-References: <130360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: move util-linux from buildInputs to nativeBuildInputs
+Date: Fri, 16 Jul 2021 10:01:42 +0000
+Message-ID: <130361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130360/commits/27523cad1edbfc0afd1a562e3408b2fa913f9483
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130361
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/07/stable-channel-update-for-desktop.html
+###### Motivation for this change
 
-This update includes 8 security fixes. Google is aware of reports that
-an exploit for CVE-2021-30563 exists in the wild.
+- small cleanup
 
-CVEs:
-CVE-2021-30559 CVE-2021-30541 CVE-2021-30560 CVE-2021-30561
-CVE-2021-30562 CVE-2021-30563 CVE-2021-30564
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 3270024d7641..6860612b888d 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "91.0.4472.114",
--    "sha256": "0wbyiwbdazgjjgj9vs56x26q3g9r80a57gfl0f2rfl1j7xwgxiy1",
--    "sha256bin64": "00ac1dyqxpxy1j11jvc5j35bgc629n2f2pll3912gzih4ir0vrys",
-+    "version": "91.0.4472.164",
-+    "sha256": "1g96hk72ds2b0aymgw7yjr0akgx7mkp17i99nk511ncnmni6zrc4",
-+    "sha256bin64": "1j6p2gqlikaibcwa40k46dsm9jlrpbj21lv1snnjw8apjnjfd2wr",
-     "deps": {
-       "gn": {
-         "version": "2021-04-06",
+GitHub: https://github.com/NixOS/nixpkgs/pull/130361
+base-commit: aaaa05c78e3ad679335acedafda0a10c62798183
