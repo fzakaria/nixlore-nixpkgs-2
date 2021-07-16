@@ -1,44 +1,41 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 91.0.4472.114 -> 91.0.4472.164
-Date: Fri, 16 Jul 2021 10:24:48 +0000
-Message-ID: <130363.patch.76430622b798@nixpkgs.nixlore.dev>
-In-Reply-To: <130363@nixpkgs.nixlore.dev>
-References: <130363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: get-commit-message.py: Improve the parsing
+Date: Fri, 16 Jul 2021 10:25:21 +0000
+Message-ID: <130364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130363/commits/76430622b798b5aead1b24efb0bd2674c95db4bc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130364
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/07/stable-channel-update-for-desktop.html
+The current stable release announcement [0] uses more HTML tags which
+broke the detection of "fixes" and "zero_days". Proper HTML parsing
+could be done using html.parser [1] but for our purposes the naive regex
+trick works well enough.
 
-This update includes 8 security fixes. Google is aware of reports that
-an exploit for CVE-2021-30563 exists in the wild.
+[0]: https://chromereleases.googleblog.com/2021/07/stable-channel-update-for-desktop.html
+[1]: https://docs.python.org/3/library/html.parser.html
 
-CVEs:
-CVE-2021-30559 CVE-2021-30541 CVE-2021-30560 CVE-2021-30561
-CVE-2021-30562 CVE-2021-30563 CVE-2021-30564
+###### Motivation for this change
 
-(cherry picked from commit 27523cad1edbfc0afd1a562e3408b2fa913f9483)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index baee58dfad2c..b25cbfa87a20 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "91.0.4472.114",
--    "sha256": "0wbyiwbdazgjjgj9vs56x26q3g9r80a57gfl0f2rfl1j7xwgxiy1",
--    "sha256bin64": "00ac1dyqxpxy1j11jvc5j35bgc629n2f2pll3912gzih4ir0vrys",
-+    "version": "91.0.4472.164",
-+    "sha256": "1g96hk72ds2b0aymgw7yjr0akgx7mkp17i99nk511ncnmni6zrc4",
-+    "sha256bin64": "1j6p2gqlikaibcwa40k46dsm9jlrpbj21lv1snnjw8apjnjfd2wr",
-     "deps": {
-       "gn": {
-         "version": "2021-04-06",
+GitHub: https://github.com/NixOS/nixpkgs/pull/130364
+base-commit: d38d4e060b01ff330197a29149b230364599d646
