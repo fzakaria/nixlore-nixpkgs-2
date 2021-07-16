@@ -1,33 +1,53 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] coreterminal: init at 4.2.0
-Date: Fri, 16 Jul 2021 04:07:05 +0000
-Message-ID: <130334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] uwsgi: fix cross-compilation
+Date: Fri, 16 Jul 2021 04:07:06 +0000
+Message-ID: <130334.patch.25747530ac91@nixpkgs.nixlore.dev>
+In-Reply-To: <130334@nixpkgs.nixlore.dev>
+References: <130334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130334/commits/25747530ac91f7260aedf3646246a3e670ff3092
 X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130334
-base-commit: 6fbd8272fe64528deae4a220278628c486b30392
+ pkgs/servers/uwsgi/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
+index ddfa6faf2438..c6c65d58e356 100644
+--- a/pkgs/servers/uwsgi/default.nix
++++ b/pkgs/servers/uwsgi/default.nix
+@@ -14,13 +14,13 @@ let php-embed = php.override {
+     };
+ 
+     pythonPlugin = pkg : lib.nameValuePair "python${if pkg.isPy2 then "2" else "3"}" {
+-                           interpreter = pkg.interpreter;
++                           interpreter = pkg.pythonForBuild.interpreter;
+                            path = "plugins/python";
+                            inputs = [ pkg ncurses ];
+                            install = ''
+                              install -Dm644 uwsgidecorators.py $out/${pkg.sitePackages}/uwsgidecorators.py
+-                             ${pkg.executable} -m compileall $out/${pkg.sitePackages}/
+-                             ${pkg.executable} -O -m compileall $out/${pkg.sitePackages}/
++                             ${pkg.pythonForBuild.executable} -m compileall $out/${pkg.sitePackages}/
++                             ${pkg.pythonForBuild.executable} -O -m compileall $out/${pkg.sitePackages}/
+                            '';
+                          };
+ 
+@@ -91,6 +91,13 @@ stdenv.mkDerivation rec {
+     inherit python2 python3;
+   };
+ 
++  postPatch = ''
++    for f in uwsgiconfig.py plugins/*/uwsgiplugin.py; do
++      substituteInPlace "$f" \
++        --replace pkg-config "$PKG_CONFIG"
++    done
++  '';
++
+   configurePhase = ''
+     export pluginDir=$out/lib/uwsgi
+     substituteAll ${./nixos.ini} buildconf/nixos.ini
