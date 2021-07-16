@@ -1,31 +1,33 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] vscode-extensions: update script consider codium
-Date: Fri, 16 Jul 2021 08:50:39 +0000
-Message-ID: <130355.patch.24f2ac2cf1ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] vscode-extensions.bradlc.vscode-tailwindcss: 0.6.6 -> 0.6.13
+Date: Fri, 16 Jul 2021 08:50:40 +0000
+Message-ID: <130355.patch.8dd0627136ae@nixpkgs.nixlore.dev>
 In-Reply-To: <130355@nixpkgs.nixlore.dev>
 References: <130355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130355/commits/24f2ac2cf1ed37a24339700f5541fcec46f4d221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130355/commits/8dd0627136aea0c1605f0129ab4912810947c730
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/update_installed_exts.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/misc/vscode-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
-index 659ed8da791e..8e0af182cec5 100755
---- a/pkgs/misc/vscode-extensions/update_installed_exts.sh
-+++ b/pkgs/misc/vscode-extensions/update_installed_exts.sh
-@@ -48,7 +48,7 @@ EOF
- if [ $# -ne 0 ]; then
-     CODE=$1
- else
--    CODE=$(command -v code)
-+    CODE=$(command -v code || command -v codium)
- fi
- 
- if [ -z "$CODE" ]; then
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 19b816fbc77e..c77ef68a31ab 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -205,8 +205,8 @@ let
+         mktplcRef = {
+           name = "vscode-tailwindcss";
+           publisher = "bradlc";
+-          version = "0.6.6";
+-          sha256 = "sha256-CRd+caKHFOXBnePr/LqNkzw0kRGYvNSkf4ecNgedpdA=";
++          version = "0.6.13";
++          sha256 = "098vrm28b7jpzk0c2d0cgxvdw4jsswzf18cx1m9jwsm1j40fp5f4";
+         };
+         meta = with lib; {
+           license = licenses.mpl20;
