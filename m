@@ -1,167 +1,19 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node2nix: Remove `node_` prefix in buildNodePackage
-Date: Thu, 15 Jul 2021 23:23:42 +0000
-Message-ID: <129697.c881071000@nixpkgs.nixlore.dev>
-In-Reply-To: <129697@nixpkgs.nixlore.dev>
-References: <129697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/51] haskellPackages: update stackage and hackage
+Date: Fri, 16 Jul 2021 01:16:02 +0000
+Message-ID: <129606.c881107449@nixpkgs.nixlore.dev>
+In-Reply-To: <129606@nixpkgs.nixlore.dev>
+References: <129606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129697#issuecomment-881071000
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-881107449
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 129697` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Now that the Agda stuff is fixed, I'd like to merge this in the next day or so.  Here's what I'm planning on marking broken (unless they get fixed in the next 24 hours, or someone absolutely needs me to hold off):
 
-  2 packages marked as broken and skipped:
-
-- remarkjs
-- vimPlugins.coc-imselect
-
-  2 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- tests.writers
-
-  1 package failed to build:
-
-- nixos-install-tools
-
-  135 packages built:
-
-- airfield
-- antora
-- balanceofsatoshis
-- base16-builder
-- bat-extras.prettybat
-- bitwarden-cli
-- castnow
-- create-cycle-app
-- cryptpad
-- discourse
-- elmPackages.create-elm-app
-- elmPackages.elm-analyse
-- elmPackages.elm-coverage
-- elmPackages.elm-doc-preview
-- elmPackages.elm-language-server
-- elmPackages.elm-live
-- elmPackages.elm-optimize-level-2
-- elmPackages.elm-review
-- elmPackages.elm-test
-- elmPackages.elm-upgrade
-- elmPackages.elm-verify-examples
-- elmPackages.elm-xref
-- emojione
-- epgstation
-- fast-cli
-- flood
-- fx
-- google-clasp
-- gtop
-- hueadm
-- image_optim
-- imapnotify
-- imgbrd-grabber
-- iosevka
-- joplin
-- ldgallery
-- lessc
-- lumo
-- mastodon-bot
-- matrix-appservice-irc
-- matrix-appservice-slack
-- mirakurun
-- mx-puppet-discord
-- n8n
-- netlify-cli
-- nixui
-- parity-ui
-- pm2
-- postcss-cli
-- pscid
-- pulp
-- purescript-psa
-- pyright
-- python38Packages.batchspawner
-- python38Packages.dockerspawner
-- python38Packages.jupyterhub
-- python38Packages.jupyterhub-ldapauthenticator
-- python38Packages.jupyterhub-systemdspawner
-- python38Packages.jupyterhub-tmpauthenticator
-- python38Packages.oauthenticator
-- python39Packages.batchspawner
-- python39Packages.dockerspawner
-- python39Packages.jupyterhub
-- python39Packages.jupyterhub-ldapauthenticator
-- python39Packages.jupyterhub-systemdspawner
-- python39Packages.jupyterhub-tmpauthenticator
-- python39Packages.oauthenticator
-- redoc-cli
-- sage
-- sageWithDoc
-- shout
-- slack
-- sloc
-- spacegun
-- styx
-- teams
-- teck-programmer
-- teleprompter
-- thelounge
-- timedoctor
-- triton
-- uchiwa
-- vimPlugins.YouCompleteMe
-- vimPlugins.coc-clangd
-- vimPlugins.coc-cmake
-- vimPlugins.coc-css
-- vimPlugins.coc-diagnostic
-- vimPlugins.coc-emmet
-- vimPlugins.coc-eslint
-- vimPlugins.coc-explorer
-- vimPlugins.coc-git
-- vimPlugins.coc-go
-- vimPlugins.coc-highlight
-- vimPlugins.coc-html
-- vimPlugins.coc-java
-- vimPlugins.coc-jest
-- vimPlugins.coc-json
-- vimPlugins.coc-lists
-- vimPlugins.coc-markdownlint
-- vimPlugins.coc-metals
-- vimPlugins.coc-pairs
-- vimPlugins.coc-prettier
-- vimPlugins.coc-pyright
-- vimPlugins.coc-python
-- vimPlugins.coc-r-lsp
-- vimPlugins.coc-rls
-- vimPlugins.coc-rust-analyzer
-- vimPlugins.coc-smartf
-- vimPlugins.coc-snippets
-- vimPlugins.coc-solargraph
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-tabnine
-- vimPlugins.coc-texlab
-- vimPlugins.coc-tslint
-- vimPlugins.coc-tslint-plugin
-- vimPlugins.coc-tsserver
-- vimPlugins.coc-vetur
-- vimPlugins.coc-vimlsp
-- vimPlugins.coc-vimtex
-- vimPlugins.coc-wxml
-- vimPlugins.coc-yaml
-- vimPlugins.coc-yank
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.ms-python.vscode-pylance
-- vscode-extensions.vadimcn.vscode-lldb
-- wasm-strip
-- wasm-text-gen
-- wast-refmt
-- webassemblyjs-cli
-- webassemblyjs-repl
-- whitebophir
-- wring
-- yaml-language-server
-- ycmd
-- zerobin
+- [[:iphone::x:]](https://hydra.nixos.org/build/147726098) [[:apple::x:]](https://hydra.nixos.org/build/147727249) [[:penguin::x:]](https://hydra.nixos.org/build/147723498) [cedille](https://hydra.nixos.org/eval/1685837?filter=cedille) @marsam @mpickering (_edit:_ disabled in ff0c051 and 2990826)
+- [[:penguin::x:]](https://hydra.nixos.org/build/147728188) [pkgsMusl.haskell.compiler.integer-simple](https://hydra.nixos.org/eval/1685837?filter=pkgsMusl.haskell.compiler.integer-simple.ghc8104) @nh2 @sternenseemann 
+- the `haskell-writers` test on darwin: https://hydra.nixos.org/build/147768475 @sternenseemann.  The logs are basically empty for this, so I'm not sure what could be going on here.  This is causing mergeable https://hydra.nixos.org/build/147768479 to fail. (Maybe for this it is more appropriate just removing it from our `haskell-updates` jobset.) (_edit_: disabled in 9fdec6876eb)
