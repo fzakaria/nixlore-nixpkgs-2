@@ -1,21 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.subarulink: 0.3.13 -> 0.3.14
-Date: Fri, 16 Jul 2021 11:15:51 +0000
-Message-ID: <130346.c881371820@nixpkgs.nixlore.dev>
-In-Reply-To: <130346@nixpkgs.nixlore.dev>
-References: <130346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plausible, nixos/plausible: Default to listen on localhost.
+Date: Fri, 16 Jul 2021 11:15:52 +0000
+Message-ID: <130297.c881371832@nixpkgs.nixlore.dev>
+In-Reply-To: <130297@nixpkgs.nixlore.dev>
+References: <130297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130346#issuecomment-881371820
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130297#issuecomment-881371832
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant
-- python38Packages.subarulink
-- python39Packages.subarulink
+I just have one last comment before we merge.
+How do you feel about updating to a more recent 'unstable' version of plausible vs the patch?
+It seems to me that doing the update now, will make things easier later and we don't need to remember to delete a patch.
+I don't have very strong feelings on this, just want to make sure we at least discuss.
