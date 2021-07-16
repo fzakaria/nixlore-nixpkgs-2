@@ -1,77 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.slack-sdk: 3.7.0 -> 3.8.0
-Date: Fri, 16 Jul 2021 07:38:16 +0000
-Message-ID: <130345.patch.032bd9e92db7@nixpkgs.nixlore.dev>
-In-Reply-To: <130345@nixpkgs.nixlore.dev>
-References: <130345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.mypy: 0.812 -> 0.910
+Date: Fri, 16 Jul 2021 07:40:46 +0000
+Message-ID: <130173.c881244378@nixpkgs.nixlore.dev>
+In-Reply-To: <130173@nixpkgs.nixlore.dev>
+References: <130173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130345/commits/032bd9e92db705ec95f233732dcdba712c17ee02
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130173#issuecomment-881244378
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/slack-sdk/default.nix        | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
-index 862789ce569b..a52d3144aadf 100644
---- a/pkgs/development/python-modules/slack-sdk/default.nix
-+++ b/pkgs/development/python-modules/slack-sdk/default.nix
-@@ -11,9 +11,7 @@
- , isPy3k
- , psutil
- , pytest-asyncio
--, pytest-cov
- , pytestCheckHook
--, pytestrunner
- , sqlalchemy
- , websocket-client
- , websockets
-@@ -21,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "slack-sdk";
--  version = "3.7.0";
-+  version = "3.8.0";
-   disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-     owner = "slackapi";
-     repo = "python-slack-sdk";
-     rev = "v${version}";
--    sha256 = "0bc52v5n8r3b2fy1c90w253r1abl752kaqdk6bgzkwsvbhgcxf2s";
-+    sha256 = "sha256-r3GgcU4K2jj+4aIytpY2HiVqHzChynn2BCn1VNTL2t0=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -47,20 +45,23 @@ buildPythonPackage rec {
-     flask-sockets
-     psutil
-     pytest-asyncio
--    pytest-cov
-     pytestCheckHook
--    pytestrunner
-   ];
- 
-   preCheck = ''
-     export HOME=$(mktemp -d)
-   '';
- 
--  # Exclude tests that requires network features
--  pytestFlagsArray = [ "--ignore=integration_tests" ];
-+  disabledTestPaths = [
-+    # Exclude tests that requires network features
-+    "integration_tests"
-+  ];
-+
-   disabledTests = [
-+    # Requires network features
-     "test_start_raises_an_error_if_rtm_ws_url_is_not_returned"
-     "test_org_installation"
-+    "test_interactions"
-   ];
- 
-   pythonImportsCheck = [ "slack_sdk" ];
+Ref. https://github.com/nix-community/poetry2nix/issues/323.
