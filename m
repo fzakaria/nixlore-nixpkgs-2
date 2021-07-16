@@ -1,56 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nix-prefetch-github: 4.0.3 -> 4.0.4
-Date: Fri, 16 Jul 2021 11:01:39 +0000
-Message-ID: <130356.c881363745@nixpkgs.nixlore.dev>
-In-Reply-To: <130356@nixpkgs.nixlore.dev>
-References: <130356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plausible, nixos/plausible: Default to listen on localhost.
+Date: Fri, 16 Jul 2021 11:07:50 +0000
+Message-ID: <130297.c881367666@nixpkgs.nixlore.dev>
+In-Reply-To: <130297@nixpkgs.nixlore.dev>
+References: <130297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130356#issuecomment-881363745
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130297#issuecomment-881367666
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130356` at 9e756e74 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+>  Did you have a look at oil shell?
 
-  3 packages built successfully:
+I've looked at various shell replacements in the past, and I like some of them, but I think that for general scripting in nixpkgs, Python would be a better fit over those, because there are probaly 100x-1000x more users that already understand Python well vs. these new shell language variants, it is at least as safe, and it's the same language used as in NixOS VM tests (so contributors have to learn less languages).
 
-- nix-prefetch-github (python38Packages.nix-prefetch-github)
-- pypi2nix
-- python39Packages.nix-prefetch-github
+> Here you are using the RELEASE_VM_ARGS variable to supply the vm settings to starting erlang. In the plausible repo, they also have a `rel/vm.args.eex` file for that purpose. So essentially you are overriding their usage of it. At the moment it's fine because they don't seem to use that file, however if they decide to in the future, we might run into conflicts.
 
-  1 suggestion:
+@happysalada Ah, I see. For reference, that's this line:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+https://github.com/elixir-lang/elixir/blob/799b4ceb8b674da91ff5b51699450aa295fb720b/lib/mix/lib/mix/tasks/release.init.ex#L103
 
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+Yes, Elixir doesn't seem to provide an easy way to merge the package's `vm.args` file with your own VM config options.
 
-Near pkgs/development/python-modules/nix-prefetch-github/default.nix:40:5:
-```
-   |
-40 |     license = licenses.gpl3;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 130356` at 9e756e74 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- nix-prefetch-github (python38Packages.nix-prefetch-github)
-- pypi2nix
-- python39Packages.nix-prefetch-github
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/nix-prefetch-github/default.nix:40:5:
-```
-   |
-40 |     license = licenses.gpl3;
-   |     ^
-```
+I've a pushed a commit that adds and assertion that will fail if they start putting something into `vm.args`, so that we'll notice.
