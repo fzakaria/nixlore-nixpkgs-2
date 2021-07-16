@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.granite: 6.0.0 -> 6.1.0
-Date: Fri, 16 Jul 2021 18:03:15 +0000
-Message-ID: <130357.merged.1626458595@nixpkgs.nixlore.dev>
-In-Reply-To: <130357@nixpkgs.nixlore.dev>
-References: <130357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmenu-wayland: support cross-compilation
+Date: Fri, 16 Jul 2021 18:04:21 +0000
+Message-ID: <130302.rc671437212@nixpkgs.nixlore.dev>
+In-Reply-To: <130302.rc670827843@nixpkgs.nixlore.dev>
+References: <130302@nixpkgs.nixlore.dev> <130302.rc670827843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130357
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130302#discussion_r671437212
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 951dcfe665edd94b371989055308d2b85aaf9fa4.
+> diff --git a/pkgs/applications/misc/dmenu/wayland.nix b/pkgs/applications/misc/dmenu/wayland.nix
+> @@ -15,9 +16,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +  nativeBuildInputs = [ meson ninja pkg-config makeWrapper wayland-scanner ];
+>    buildInputs = [ cairo pango wayland-protocols glib wayland libxkbcommon ];
+>  
+> +  # Patch to support cross-compilation, see https://github.com/nyyManni/dmenu-wayland/pull/23/
+> +  patches = [(fetchpatch {
+> +    url = "https://github.com/nyyManni/dmenu-wayland/commit/3434410de5dcb007539495395f7dc5421923dd3a.patch";
+> +    sha256 = "sha256-im16kU8RWrCY0btYOYjDp8XtfGEivemIPlhwPX0C77o=";
+> +  })];
+
+That's better, thanks.
