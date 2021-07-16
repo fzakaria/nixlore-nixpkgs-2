@@ -1,37 +1,43 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.hcloud: 1.12.0 -> 1.13.0
-Date: Fri, 16 Jul 2021 11:46:42 +0000
-Message-ID: <130369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.hcloud: 1.12.0 -> 1.13.0
+Date: Fri, 16 Jul 2021 11:46:43 +0000
+Message-ID: <130369.patch.530be5f4593a@nixpkgs.nixlore.dev>
+In-Reply-To: <130369@nixpkgs.nixlore.dev>
+References: <130369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130369/commits/530be5f4593a293c339b4175e7a0d30c7ecee101
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Release [1.13.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.13.0).
-
 This release drops support for Python 2.7.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130369
-base-commit: 3affb77ae2c0ec3de7bac1f671f2605cb40db8c7
+ pkgs/development/python-modules/hcloud/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hcloud/default.nix b/pkgs/development/python-modules/hcloud/default.nix
+index 1bae0d633e32..8f359d39e2d8 100644
+--- a/pkgs/development/python-modules/hcloud/default.nix
++++ b/pkgs/development/python-modules/hcloud/default.nix
+@@ -8,15 +8,17 @@
+ , isort
+ , mock
+ , pytest
++, isPy27
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hcloud";
+-  version = "1.12.0";
++  version = "1.13.0";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1fka4m3kbz52pksrjw3v42k611x5kl06dxrc7p5rb64jg6gayjfl";
++    sha256 = "0f84nwr3ddzivlnswwmhvm3lgq9fy3n7nryy93xqpk5nxcd1ybpn";
+   };
+ 
+   propagatedBuildInputs = [ future requests python-dateutil ];
