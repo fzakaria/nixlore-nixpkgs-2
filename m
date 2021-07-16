@@ -1,31 +1,35 @@
-From: "ajs124" <git@ajs124.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libgcrypt: add meta.changelog
-Date: Fri, 16 Jul 2021 06:00:46 +0000
-Message-ID: <130337.patch.68c82062cf89@nixpkgs.nixlore.dev>
-In-Reply-To: <130337@nixpkgs.nixlore.dev>
-References: <130337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-music: 5.0.5 -> 5.1.0
+Date: Fri, 16 Jul 2021 06:01:15 +0000
+Message-ID: <130338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130337/commits/68c82062cf899956dfab1f168262c9d9f8af61b7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130338
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7bb9050610491bbe46959dbf9b52faef02e7ffdc)
----
- pkgs/development/libraries/libgcrypt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
-index d829329a12f3..506b1a5b25fb 100644
---- a/pkgs/development/libraries/libgcrypt/default.nix
-+++ b/pkgs/development/libraries/libgcrypt/default.nix
-@@ -58,6 +58,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     homepage = "https://www.gnu.org/software/libgcrypt/";
-+    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgcrypt.git;a=blob;f=NEWS;hb=refs/tags/${pname}-${version}";
-     description = "General-purpose cryptographic library";
-     license = licenses.lgpl2Plus;
-     platforms = platforms.all;
+See #121847 and https://github.com/elementary/music/releases/tag/5.1.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130338
+base-commit: 91ffffd90404331e0af54fa3fb8063f2f849a321
