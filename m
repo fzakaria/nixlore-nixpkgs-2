@@ -1,25 +1,27 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/79] pantheon.switchboard-plug-bluetooth: 2.3.2 -> 2.3.6
-Date: Fri, 16 Jul 2021 15:55:32 +0000
-Message-ID: <130380.patch.b7a302ef48dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/79] pantheon.switchboard-plug-datetime: 2.1.9 -> 2.2.0
+Date: Fri, 16 Jul 2021 15:55:33 +0000
+Message-ID: <130380.patch.0c60031997d9@nixpkgs.nixlore.dev>
 In-Reply-To: <130380@nixpkgs.nixlore.dev>
 References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/b7a302ef48dc56cb5ca1d3fae1797c378dd4a960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/0c60031997d953f6c69b2b01849510ad938b010d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apps/switchboard-plugs/bluetooth/default.nix   | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ .../switchboard-plugs/datetime/default.nix     | 18 ++++++++++++++++--
+ .../switchboard-plugs/datetime/fix-paths.patch | 15 +++++++++++++++
+ 2 files changed, 31 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/fix-paths.patch
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
-index dea3c0306a32..2ddd6ab696ea 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
+index 2337ef241198..cfd3402edc1c 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
 @@ -1,5 +1,6 @@
  { lib, stdenv
  , fetchFromGitHub
@@ -27,30 +29,60 @@ index dea3c0306a32..2ddd6ab696ea 100644
  , nix-update-script
  , pantheon
  , meson
-@@ -15,15 +16,24 @@
+@@ -17,13 +18,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-bluetooth";
--  version = "2.3.2";
-+  version = "2.3.6";
+   pname = "switchboard-plug-datetime";
+-  version = "2.1.9";
++  version = "2.2.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "sha256-avu9Hya3C9g8kGl3D9bLwuZBkNPdwyvLspuBWgvpXU8=";
-+    sha256 = "0n9fhi9g0ww341bjk6lpc5ppnl7qj9b3d63j9a7iqnap57bgks9y";
+-    sha256 = "sha256-qgsU3NXqH7ryUah7rEnUrsbecV4AsOo4QfgTcWc5bc4=";
++    sha256 = "10rqhxsqbl1xnz5n84d7m39c3vb71k153989xvyc55djia1wjx96";
+   };
+ 
+   passthru = {
+@@ -32,6 +33,19 @@ stdenv.mkDerivation rec {
+     };
    };
  
 +  patches = [
++    (substituteAll {
++      src = ./fix-paths.patch;
++      tzdata = tzdata;
++    })
 +    # Upstream code not respecting our localedir
-+    # https://github.com/elementary/switchboard-plug-bluetooth/pull/182
++    # https://github.com/elementary/switchboard-plug-datetime/pull/100
 +    (fetchpatch {
-+      url = "https://github.com/elementary/switchboard-plug-bluetooth/commit/031dd5660b4bcb0bb4e82ebe6d8bcdaa1791c385.patch";
-+      sha256 = "1g01ad6md7pqp1fx00avbra8yfnr8ipg8y6zhfg35fgjakj4aags";
++      url = "https://github.com/elementary/switchboard-plug-datetime/commit/a90639ed4f185f50d4ae448cd9503203dc24b3f4.patch";
++      sha256 = "0dz0s02ccnds62dqil44k652pc5icka2rfhcx0a5bj1wi5sifnp7";
 +    })
 +  ];
 +
-   passthru = {
-     updateScript = nix-update-script {
-       attrPath = "pantheon.${pname}";
+   nativeBuildInputs = [
+     libxml2
+     meson
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/fix-paths.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/fix-paths.patch
+new file mode 100644
+index 000000000000..784ea9daa0b7
+--- /dev/null
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/fix-paths.patch
+@@ -0,0 +1,15 @@
++diff --git a/src/Parser.vala b/src/Parser.vala
++index 7c7b82d..2c3a061 100644
++--- a/src/Parser.vala
+++++ b/src/Parser.vala
++@@ -28,9 +28,9 @@ public class DateTime.Parser : GLib.Object {
++         return parser;
++     }
++     private Parser () {
++-        var file = File.new_for_path ("/usr/share/zoneinfo/zone.tab");
+++        var file = File.new_for_path ("@tzdata@/share/zoneinfo/zone.tab");
++         if (!file.query_exists ()) {
++-            critical ("/usr/share/zoneinfo/zone.tab doesn't exist !");
+++            critical ("@tzdata@/share/zoneinfo/zone.tab doesn't exist !");
++             return;
++         }
