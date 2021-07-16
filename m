@@ -1,35 +1,66 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] sage: 9.3 -> 9.4
-Date: Fri, 16 Jul 2021 20:43:11 +0000
-Message-ID: <130396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.memory-allocator: init at 0.1.0
+Date: Fri, 16 Jul 2021 20:43:12 +0000
+Message-ID: <130396.patch.0e94271c4b83@nixpkgs.nixlore.dev>
+In-Reply-To: <130396@nixpkgs.nixlore.dev>
+References: <130396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130396/commits/0e94271c4b8358cf51c20d597f78c58eb1d44a1c
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tracking upstream changes so we are ready when 9.4 gets released. As of July 31st, tests for 9.4.rc0 pass.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130396
-base-commit: a6a68eeb2dc9b02b0cfc1b3e6bb879b1096cc544
+ .../memory-allocator/default.nix              | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/memory-allocator/default.nix
+
+diff --git a/pkgs/development/python-modules/memory-allocator/default.nix b/pkgs/development/python-modules/memory-allocator/default.nix
+new file mode 100644
+index 000000000000..dba1d5677d37
+--- /dev/null
++++ b/pkgs/development/python-modules/memory-allocator/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, cython
++}:
++
++buildPythonPackage rec {
++  pname = "memory-allocator";
++  version = "0.1.0";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "memory_allocator";
++    sha256 = "sha256-UUcR71e3eAQIQpmWM+AVQxVtgHvrNjaIlHo5pURUln0=";
++  };
++
++  propagatedBuildInputs = [
++    cython
++  ];
++
++  meta = with lib; {
++    description = "An extension class to allocate memory easily with cython";
++    homepage = "https://github.com/sagemath/memory_allocator/";
++    maintainers = teams.sage.members;
++    license = licenses.lgpl3Plus;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 431d4a9959e3..f115bc55e8aa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4469,6 +4469,8 @@ in {
+ 
+   memcached = callPackage ../development/python-modules/memcached { };
+ 
++  memory-allocator = callPackage ../development/python-modules/memory-allocator { };
++
+   memory_profiler = callPackage ../development/python-modules/memory_profiler { };
+ 
+   mercantile = callPackage ../development/python-modules/mercantile { };
