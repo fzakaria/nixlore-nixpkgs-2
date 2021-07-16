@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pidgin: 2.13.0 -> 2.14.6
-Date: Fri, 16 Jul 2021 19:29:57 +0000
-Message-ID: <129962.merged.1626463797@nixpkgs.nixlore.dev>
-In-Reply-To: <129962@nixpkgs.nixlore.dev>
-References: <129962@nixpkgs.nixlore.dev>
+Subject: Re: package mod_tls for apache httpd
+Date: Fri, 16 Jul 2021 20:42:54 +0000
+Message-ID: <129787.c881706990@nixpkgs.nixlore.dev>
+In-Reply-To: <129787@nixpkgs.nixlore.dev>
+References: <129787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129962
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129787#issuecomment-881706990
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e92f6aa350ee710a17b5673ecaca9edd8f388052.
+I believe we need to package https://github.com/ctz/rustls first because `mod_tls` requires it.
+I'm new to nix packaging but what I understand is that if your package depends on another source it would be best to add that to nixpkgs so you can easily consume it via `buildInputs`.
