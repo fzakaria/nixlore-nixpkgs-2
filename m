@@ -1,37 +1,40 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-icon-theme: 5.3.1 -> 6.0.0
-Date: Fri, 16 Jul 2021 07:47:57 +0000
-Message-ID: <130352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-icon-theme: 5.3.1 -> 6.0.0
+Date: Fri, 16 Jul 2021 07:47:58 +0000
+Message-ID: <130352.patch.1553200aac53@nixpkgs.nixlore.dev>
+In-Reply-To: <130352@nixpkgs.nixlore.dev>
+References: <130352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130352/commits/1553200aac534a45a22df24d9f96b3b22898796d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See #121847 and https://github.com/elementary/icons/releases/tag/6.0.0
-
-Tested on a physical machine with [this profile](https://github.com/bobby285271/nixpkgs/) and thing looks fine.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130352
-base-commit: d874ac6bef46b60e6b560573d0ac049c7e4965ff
+ .../pantheon/artwork/elementary-icon-theme/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+index 55935b2ee0e0..bd4845172c52 100644
+--- a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
++++ b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+@@ -13,7 +13,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-icon-theme";
+-  version = "5.3.1";
++  version = "6.0.0";
+ 
+   repoName = "icons";
+ 
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     owner = "elementary";
+     repo = repoName;
+     rev = version;
+-    sha256 = "sha256-6XFzjpuHpGIZ+azkPuFcSF7p66sDonwLwjvlNBZDRmc=";
++    sha256 = "0k94zi8fzi0nf5q471fmrlz8jjkv8m6vav1spzv7ynkg2hik8d9b";
+   };
+ 
+   passthru = {
