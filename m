@@ -1,47 +1,49 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/79] pantheon.switchboard-plug-network: 2.3.2 -> 2.4.1
-Date: Fri, 16 Jul 2021 15:55:37 +0000
-Message-ID: <130380.patch.49bdb6149c0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/79] pantheon.switchboard-plug-notifications: 2.1.7 -> 2.2.0
+Date: Fri, 16 Jul 2021 15:55:38 +0000
+Message-ID: <130380.patch.c3e3e5c0a0c1@nixpkgs.nixlore.dev>
 In-Reply-To: <130380@nixpkgs.nixlore.dev>
 References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/49bdb6149c0b70eca25645af40018dd824b33a13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/c3e3e5c0a0c19be415fe2684f4218ddd50b7c50b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/switchboard-plugs/network/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../switchboard-plugs/notifications/default.nix     | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-index fce9402e131f..5337d39fe0e7 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
+index 8c750710aed9..7c2583105cf9 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
+@@ -16,15 +16,24 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-network";
--  version = "2.3.2";
-+  version = "2.4.1";
+   pname = "switchboard-plug-notifications";
+-  version = "2.1.7";
++  version = "2.2.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "sha256-PYgewxBblhOfOJQSeRaq8xD7qZ3083EvgUjpi92FqyI=";
-+    sha256 = "0nqihsbrpjw4nx1c50g854bqybniw38adi78vzg8nyl6ikj2r0z4";
+-    sha256 = "sha256-MBCSQ+4l0mpS2OTDRJ7+91qo0SWm5nJNYO7SZaSoVQk=";
++    sha256 = "0zzhgs8m1y7ab31hbn7v8g8k7rx51gqajl243zmysn86lfqk8iay";
    };
  
++  patches = [
++    # Upstream code not respecting our localedir
++    # https://github.com/elementary/switchboard-plug-notifications/pull/83
++    (fetchpatch {
++      url = "https://github.com/elementary/switchboard-plug-notifications/commit/2e0320aab62b6932e8ef5f941d02e244de381957.patch";
++      sha256 = "0rcamasq837grck0i2yx6psggzrhv7p7m3mra5l0k9zsjxgar92v";
++    })
++  ];
++
    passthru = {
-@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Switchboard Networking Plug";
-     homepage = "https://github.com/elementary/switchboard-plug-network";
--    license = licenses.lgpl21Plus;
-+    license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-     maintainers = pantheon.maintainers;
-   };
+     updateScript = nix-update-script {
+       attrPath = "pantheon.${pname}";
