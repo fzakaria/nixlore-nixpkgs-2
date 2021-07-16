@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "arademaker" <arademaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] firefox-bin: 89.0.1 -> 90.0, firefox-esr: 78.11.0esr -> 78.12.0esr
-Date: Fri, 16 Jul 2021 17:45:37 +0000
-Message-ID: <130344.merged.1626457537@nixpkgs.nixlore.dev>
-In-Reply-To: <130344@nixpkgs.nixlore.dev>
-References: <130344@nixpkgs.nixlore.dev>
+Subject: Re: git-svn
+Date: Fri, 16 Jul 2021 17:47:04 +0000
+Message-ID: <130381.c881614896@nixpkgs.nixlore.dev>
+In-Reply-To: <130381@nixpkgs.nixlore.dev>
+References: <130381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130344
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130381#issuecomment-881614896
+X-GitHub-Login: arademaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as d6df83eafd6ab02fcebd879bba9b7362f034f5fa.
+Ops! Sorry, can you point me any documentation about it? I am here with a perspective of a user just trying to install git as a package, using nix as a replacement of home-brew
+
+```
+nix-env --intall git
+```
+
+where can I add such configuration?
