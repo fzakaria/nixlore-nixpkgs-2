@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.14.4 -> 1.14.5
-Date: Fri, 16 Jul 2021 10:14:50 +0000
-Message-ID: <130358.c881338219@nixpkgs.nixlore.dev>
-In-Reply-To: <130358@nixpkgs.nixlore.dev>
-References: <130358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.10.1 -> 1.10.2
+Date: Fri, 16 Jul 2021 10:15:47 +0000
+Message-ID: <130336.merged.1626430547@nixpkgs.nixlore.dev>
+In-Reply-To: <130336@nixpkgs.nixlore.dev>
+References: <130336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130358#issuecomment-881338219
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130336
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #130362 for `release-21.05`.
+Merged into master as 7642d0b427398efad58490cd1e7d29b7f7ce1678.
