@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tribler: 7.4.4 -> 7.10.0
-Date: Thu, 15 Jul 2021 22:07:30 +0000
-Message-ID: <128145.rc670836279@nixpkgs.nixlore.dev>
-In-Reply-To: <128145.rc659191365@nixpkgs.nixlore.dev>
-References: <128145@nixpkgs.nixlore.dev> <128145.rc659191365@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jul 2021 06:45:06 +0000
+Message-ID: <128145.c881217455@nixpkgs.nixlore.dev>
+In-Reply-To: <128145@nixpkgs.nixlore.dev>
+References: <128145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#discussion_r670836279
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#issuecomment-881217455
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/webargs/5.nix b/pkgs/development/python-modules/webargs/5.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "16pjzc265yx579ijz5scffyfd1vsmi87fdcgnzaj2by6w2i445l7";
-> +  };
-> +
-> +  buildInputs = [ pytest webtest ];
-> +  propagatedBuildInputs = [ marshmallow ];
-> +
-> +  doCheck = false;
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
 
-It is pretty standard to fetch from GitHub instead.
+ `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
+ 
+ In short, there should be a commit per package change. Fix up commits should be squashed
