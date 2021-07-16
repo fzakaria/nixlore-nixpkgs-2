@@ -1,123 +1,118 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/79] pantheon.gala: 3.3.2 -> 6.0.1
-Date: Fri, 16 Jul 2021 15:56:01 +0000
-Message-ID: <130380.patch.ceedbf92c095@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/79] pantheon.elementary-dpms-helper: drop package
+Date: Fri, 16 Jul 2021 15:56:02 +0000
+Message-ID: <130380.patch.7973714304f0@nixpkgs.nixlore.dev>
 In-Reply-To: <130380@nixpkgs.nixlore.dev>
 References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/ceedbf92c095f2d1943b966f0816a5e85bd82b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/7973714304f012f5ad3a991c2cdec0a8a9d6e7ac
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/pantheon/desktop/gala/default.nix | 18 ++++++++++--------
- .../pantheon/desktop/gala/plugins-dir.patch    | 11 ++++++-----
- .../gala/use-new-notifications-default.patch   | 13 -------------
- 3 files changed, 16 insertions(+), 26 deletions(-)
- delete mode 100644 pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch
+ .../x11/desktop-managers/pantheon.nix         |  1 -
+ pkgs/desktops/pantheon/default.nix            |  2 -
+ .../elementary-dpms-helper/default.nix        | 66 -------------------
+ 3 files changed, 69 deletions(-)
+ delete mode 100644 pkgs/desktops/pantheon/services/elementary-dpms-helper/default.nix
 
-diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
-index c4467c53a2bf..9e0229be5b23 100644
---- a/pkgs/desktops/pantheon/desktop/gala/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
-@@ -23,18 +23,20 @@
- , elementary-dock
- , elementary-icon-theme
- , elementary-settings-daemon
-+, gnome-settings-daemon
- , wrapGAppsHook
-+, gexiv2
- }:
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index 18f1883932dd..805f38007f01 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -207,7 +207,6 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "gala";
--  version = "3.3.2";
-+  version = "6.0.1";
+         # Services
+         elementary-capnet-assist
+-        elementary-dpms-helper
+         elementary-notifications
+         elementary-settings-daemon
+         pantheon-agent-geoclue2
+diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
+index 290d6320e11a..b81d3e42773c 100644
+--- a/pkgs/desktops/pantheon/default.nix
++++ b/pkgs/desktops/pantheon/default.nix
+@@ -107,8 +107,6 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-BOarHUEgWqQM6jmVMauJi0JnsM+jE45MnPNnAqz1qOE=";
-+    sha256 = "0xp9vviamzdwlcnx4836sxaz2pyfkxswgvjm73ppn7fkdm0zjpzx";
-   };
+   elementary-capnet-assist = callPackage ./services/elementary-capnet-assist { };
  
-   passthru = {
-@@ -61,6 +63,8 @@ stdenv.mkDerivation rec {
-     elementary-dock
-     elementary-icon-theme
-     elementary-settings-daemon
-+    gnome-settings-daemon
-+    gexiv2
-     gnome-desktop
-     granite
-     gtk3
-@@ -71,15 +75,13 @@ stdenv.mkDerivation rec {
-   ];
- 
-   patches = [
--    # https://github.com/elementary/gala/pull/869
--    # build failure in vala 0.48.7
--    # https://github.com/elementary/gala/pull/869#issuecomment-657147695
-+    # Upstream code not respecting our localedir
-+    # https://github.com/elementary/gala/pull/1205
-     (fetchpatch {
--      url = "https://github.com/elementary/gala/commit/85d290c75eaa147b704ad34e6c67498071707ee8.patch";
--      sha256 = "19jkvmxidf453qfrxkvi35igxzfz2cm8srwkabvyn9wyd1yhiw0l";
-+      url = "https://github.com/elementary/gala/commit/605aa10ea2a78650e001b2a247c5f7afce478b05.patch";
-+      sha256 = "0bg67wzrnmx8nlw93i35vhyfx8al0bj0lacgci98vwlp2m1jgbd2";
-     })
-     ./plugins-dir.patch
--    ./use-new-notifications-default.patch
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/desktops/pantheon/desktop/gala/plugins-dir.patch b/pkgs/desktops/pantheon/desktop/gala/plugins-dir.patch
-index f08652e9f630..b0e72bbe1ab7 100644
---- a/pkgs/desktops/pantheon/desktop/gala/plugins-dir.patch
-+++ b/pkgs/desktops/pantheon/desktop/gala/plugins-dir.patch
-@@ -1,16 +1,17 @@
- diff --git a/meson.build b/meson.build
--index 78113d6..926596c 100644
-+index d0f00e5..977d2e2 100644
- --- a/meson.build
- +++ b/meson.build
--@@ -24,13 +24,14 @@ vapi_dir = meson.current_source_dir() / 'vapi'
+-  elementary-dpms-helper = callPackage ./services/elementary-dpms-helper { };
 -
-+@@ -25,6 +25,7 @@ vapi_dir = meson.current_source_dir() / 'vapi'
-+ locale_dir = join_paths(get_option('prefix'), get_option('localedir'))
-  data_dir = join_paths(get_option('prefix'), get_option('datadir'))
-  plugins_dir = join_paths(get_option('prefix'), get_option('libdir'), meson.project_name(), 'plugins')
- +plugins_dir_for_build = join_paths('/run/current-system/sw/lib/', meson.project_name(), 'plugins')
-  pkgdata_dir = join_paths(get_option('prefix'), get_option('datadir'), meson.project_name())
-  pkglib_dir = join_paths(get_option('prefix'), get_option('libdir'), meson.project_name())
--
-- conf = configuration_data()
-+ 
-+@@ -33,7 +34,7 @@ conf.set_quoted('GETTEXT_PACKAGE', meson.project_name())
-+ conf.set_quoted('LOCALEDIR', locale_dir)
-  conf.set_quoted('DATADIR', data_dir)
-  conf.set_quoted('PKGDATADIR', pkgdata_dir)
- -conf.set_quoted('PLUGINDIR', plugins_dir)
-diff --git a/pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch b/pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch
+   elementary-notifications = callPackage ./services/elementary-notifications { };
+ 
+   # We're using ubuntu and elementary's patchset due to reasons
+diff --git a/pkgs/desktops/pantheon/services/elementary-dpms-helper/default.nix b/pkgs/desktops/pantheon/services/elementary-dpms-helper/default.nix
 deleted file mode 100644
-index dc256bcff3aa..000000000000
---- a/pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch
+index 65995c456599..000000000000
+--- a/pkgs/desktops/pantheon/services/elementary-dpms-helper/default.nix
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/data/gala.gschema.xml b/data/gala.gschema.xml
--index 8032583..7f4f03c 100644
----- a/data/gala.gschema.xml
--+++ b/data/gala.gschema.xml
--@@ -58,7 +58,7 @@
-- 			<description>If enabled, dropping windows on vertical screen edges maximizes them vertically and resizes them horizontally to cover half of the available area. Dropping windows on the top screen edge maximizes them completely.</description>
-- 		</key>
-- 		<key type="b" name="use-new-notifications">
---			<default>false</default>
--+			<default>true</default>
-- 			<summary>If new notifications should be used</summary>
-- 			<description>If new notifications UI should be used, requires io.elemenetary.notifications to be present and running</description>
-- 		</key>
+@@ -1,66 +0,0 @@
+-{ lib, stdenv
+-, fetchFromGitHub
+-, nix-update-script
+-, pantheon
+-, meson
+-, ninja
+-, desktop-file-utils
+-, glib
+-, coreutils
+-, elementary-settings-daemon
+-, wrapGAppsHook
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "elementary-dpms-helper";
+-  version = "1.0";
+-
+-  repoName = "dpms-helper";
+-
+-  src = fetchFromGitHub {
+-    owner = "elementary";
+-    repo = repoName;
+-    rev = version;
+-    sha256 = "sha256-0KbfAxvZ+aFjq+XEK4uoRHSyKlaky0FlJd2a5TG4bms=";
+-  };
+-
+-  passthru = {
+-    updateScript = nix-update-script {
+-      attrPath = "pantheon.${pname}";
+-    };
+-  };
+-
+-  nativeBuildInputs = [
+-    desktop-file-utils
+-    meson
+-    ninja
+-    wrapGAppsHook
+-  ];
+-
+-  buildInputs = [
+-    elementary-settings-daemon
+-    glib
+-  ];
+-
+-  preFixup = ''
+-    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ glib.dev coreutils ]}")
+-  '';
+-
+-  postFixup = ''
+-    substituteInPlace $out/etc/xdg/autostart/io.elementary.dpms-helper.desktop \
+-      --replace "Exec=io.elementary.dpms-helper" "Exec=$out/bin/io.elementary.dpms-helper"
+-  '';
+-
+-  # See: https://github.com/elementary/dpms-helper/pull/10
+-  postInstall = ''
+-    ${glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas
+-  '';
+-
+-  meta = with lib; {
+-    description = "Sets DPMS settings found in org.pantheon.dpms";
+-    homepage = "https://github.com/elementary/dpms-helper";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = pantheon.maintainers;
+-  };
+-}
