@@ -1,35 +1,65 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.ocaml-monadic:_0.4.1_=E2=86=92_0.5.0?=
-Date: Fri, 16 Jul 2021 07:18:45 +0000
-Message-ID: <130342@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ocaml-monadic:_0.4.1_=E2=86=92_0.5.0?=
+Date: Fri, 16 Jul 2021 07:18:46 +0000
+Message-ID: <130342.patch.74f9558426ca@nixpkgs.nixlore.dev>
+In-Reply-To: <130342@nixpkgs.nixlore.dev>
+References: <130342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130342/commits/74f9558426ca37a70c71e53cbc5fde132f5ac1e7
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use `ppxlib`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130342
-base-commit: ce301c6b3040a0abd030669239e40af7da7196cc
+ pkgs/development/ocaml-modules/ocaml-monadic/default.nix | 9 ++++-----
+ pkgs/top-level/ocaml-packages.nix                        | 4 +---
+ 2 files changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocaml-monadic/default.nix b/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
+index 69fa4cba8511..9a6dd1f7cb66 100644
+--- a/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
++++ b/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
+@@ -1,10 +1,10 @@
+ { lib, fetchFromGitHub, buildDunePackage
+-, ocaml-migrate-parsetree, ppx_tools_versioned
++, ppxlib
+ }:
+ 
+ buildDunePackage rec {
+   pname = "ocaml-monadic";
+-  version = "0.4.1";
++  version = "0.5.0";
+ 
+   useDune2 = true;
+ 
+@@ -12,11 +12,10 @@ buildDunePackage rec {
+     owner = "zepalmer";
+     repo = pname;
+     rev = version;
+-    sha256 = "1zcwydypk5vwfn1g7srnl5076scwwq5a5y8xwcjl70pc4cpzszll";
++    sha256 = "1ynv3yhdqmkhkgnz6c5kv6ryjcc934sdvw9rhh8rjg2dlzlffgbw";
+   };
+ 
+-  buildInputs = [ ppx_tools_versioned ];
+-  propagatedBuildInputs = [ ocaml-migrate-parsetree ];
++  buildInputs = [ ppxlib ];
+ 
+   meta = {
+     inherit (src.meta) homepage;
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ebe7465fae57..4f48b1ad068a 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -863,9 +863,7 @@ let
+ 
+     ocamlmod = callPackage ../development/tools/ocaml/ocamlmod { };
+ 
+-    ocaml-monadic = callPackage ../development/ocaml-modules/ocaml-monadic {
+-      ocaml-migrate-parsetree = ocaml-migrate-parsetree-2;
+-    };
++    ocaml-monadic = callPackage ../development/ocaml-modules/ocaml-monadic { };
+ 
+     ocaml_mysql = callPackage ../development/ocaml-modules/mysql { };
+ 
