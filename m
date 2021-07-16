@@ -1,15 +1,29 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elements: init at 0.18.1.12
-Date: Fri, 16 Jul 2021 12:57:12 +0000
-Message-ID: <130324.merged.1626440232@nixpkgs.nixlore.dev>
-In-Reply-To: <130324@nixpkgs.nixlore.dev>
-References: <130324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 56.0.0 -> 59.0.0
+Date: Fri, 16 Jul 2021 13:19:45 +0000
+Message-ID: <130248.rc671248473@nixpkgs.nixlore.dev>
+In-Reply-To: <130248.patch.bf2f800d2ada@nixpkgs.nixlore.dev>
+References: <130248@nixpkgs.nixlore.dev> <130248.patch.bf2f800d2ada@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130324
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130248#discussion_r671248473
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d049fcad132f1f05336fcf373ec009d0d9a62cc.
+> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+> @@ -1,69 +1,138 @@
+> [...]
+> -stdenv.mkDerivation rec {
+> +      rake ${args}
+> +
+> +      runHook post${name}
+> +    '';
+> +
+> +in
+> +mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation rec {
+```
