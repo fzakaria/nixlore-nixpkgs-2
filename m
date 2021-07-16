@@ -1,80 +1,26 @@
-From: "Phillip Seeber" <phillip.seeber@googlemail.com>
+From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] avogadro2: init at 1.94.0
-Date: Fri, 16 Jul 2021 09:42:51 +0000
-Message-ID: <130359.patch.9504a98c3266@nixpkgs.nixlore.dev>
-In-Reply-To: <130359@nixpkgs.nixlore.dev>
-References: <130359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btcpayserver: optional altcoin support
+Date: Fri, 16 Jul 2021 09:47:45 +0000
+Message-ID: <130162.rc671116078@nixpkgs.nixlore.dev>
+In-Reply-To: <130162.rc670763710@nixpkgs.nixlore.dev>
+References: <130162@nixpkgs.nixlore.dev> <130162.rc670763710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130359/commits/9504a98c3266c247d47c0f56ee2c239863b2319b
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130162#discussion_r671116078
+X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-avogadro2: code-review suggestions
+> diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
+> @@ -34,8 +36,9 @@ stdenv.mkDerivation rec {
+>      nuget sources Add -Name tmpsrc -Source $TMP/nuget
+>      nuget init ${linkFarmFromDrvs "deps" deps} $TMP/nuget
+>  
+> -    dotnet restore --source $TMP/nuget BTCPayServer/BTCPayServer.csproj
+> -    dotnet publish --no-restore --output $out/share/$pname -c Release BTCPayServer/BTCPayServer.csproj
+> +    # RazorCompileOnBuild needed for altcoin support
+> +    dotnet restore --source $TMP/nuget ${optionalString altcoinSupport ''/p:Configuration="Altcoins-Release" /p:RazorCompileOnBuild=false''} BTCPayServer/BTCPayServer.csproj
+> +    dotnet publish --no-restore --output $out/share/$pname ${optionalString altcoinSupport "-c Altcoins-Release"} BTCPayServer/BTCPayServer.csproj
 
-
-avogadro2: review comments
----
- .../science/chemistry/avogadro2/default.nix   | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/applications/science/chemistry/avogadro2/default.nix
-
-diff --git a/pkgs/applications/science/chemistry/avogadro2/default.nix b/pkgs/applications/science/chemistry/avogadro2/default.nix
-new file mode 100644
-index 000000000000..437123faafd8
---- /dev/null
-+++ b/pkgs/applications/science/chemistry/avogadro2/default.nix
-@@ -0,0 +1,37 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, eigen, avogadrolibs, molequeue, hdf5
-+, openbabel, qttools, wrapQtAppsHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "avogadro2";
-+  version = "1.94.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "OpenChemistry";
-+    repo = "avogadroapp";
-+    rev = version;
-+    sha256 = "6RaiX23YUMfTYAuSighcLGGlJtqeydNgi3PWGF77Jp8=";
-+  };
-+
-+  nativeBuildInputs = [ cmake wrapQtAppsHook ];
-+
-+  buildInputs = [
-+    avogadrolibs
-+    molequeue
-+    eigen
-+    hdf5
-+    qttools
-+  ];
-+
-+  propagatedBuildInputs = [ openbabel ];
-+
-+  qtWrapperArgs = [ "--prefix PATH : ${openbabel}/bin" ];
-+
-+  meta = with lib; {
-+    description = "Molecule editor and visualizer";
-+    maintainers = with maintainers; [ sheepforce ];
-+    homepage = "https://github.com/OpenChemistry/avogadroapp";
-+    platforms = platforms.mesaPlatforms;
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 527e2cc22984..0c3cb6e783b9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29854,6 +29854,8 @@ in
- 
-   molequeue = libsForQt5.callPackage ../development/libraries/science/chemistry/molequeue { };
- 
-+  avogadro2 = libsForQt5.callPackage ../applications/science/chemistry/avogadro2 { };
-+
-   chemtool = callPackage ../applications/science/chemistry/chemtool { };
- 
-   d-seams = callPackage ../applications/science/chemistry/d-seams {};
+Fixed in bf6cac3e7a94de1a5dc0da81899ec489780210a7
