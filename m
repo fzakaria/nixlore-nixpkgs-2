@@ -1,35 +1,67 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "D Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rq: drop v8 input
-Date: Fri, 16 Jul 2021 16:13:41 +0000
-Message-ID: <130382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rq: drop obsolete inputs
+Date: Fri, 16 Jul 2021 16:13:42 +0000
+Message-ID: <130382.patch.f299d8b494dc@nixpkgs.nixlore.dev>
+In-Reply-To: <130382@nixpkgs.nixlore.dev>
+References: <130382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130382/commits/f299d8b494dc60eb3e810a4aab057b3c28c45018
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-As pointed out in [its README](https://github.com/dflemstr/rq/blob/1427ea8d93fa4d97e88458288f05e2b7d0b24149/README.md), current versions of rq no longer ship with or require v8 (the jq-like query functionality is no longer present)
-
-It also seems to build without `LIBCLANG_PATH` set; I assume that was related to v8 as well. 
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Current releases of rq no longer use v8
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130382
-base-commit: 6fb85f6a03626f946076050d918e4b47eb668c58
+ pkgs/development/tools/rq/default.nix | 10 +---------
+ pkgs/top-level/all-packages.nix       |  4 +---
+ 2 files changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/rq/default.nix b/pkgs/development/tools/rq/default.nix
+index 7d222e03bc97..68669e88516b 100644
+--- a/pkgs/development/tools/rq/default.nix
++++ b/pkgs/development/tools/rq/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, rustPlatform, libiconv, llvmPackages, v8 }:
++{ stdenv, lib, fetchFromGitHub, rustPlatform }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rq";
+@@ -13,9 +13,6 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "0071q08f75qrxdkbx1b9phqpbj15r79jbh391y32acifi7hr35hj";
+ 
+-  buildInputs = [ llvmPackages.libclang v8 ]
+-  ++ lib.optionals stdenv.isDarwin [ libiconv ];
+-
+   postPatch = ''
+     # Remove #[deny(warnings)] which is equivalent to -Werror in C.
+     # Prevents build failures when upgrading rustc, which may give more warnings.
+@@ -23,11 +20,6 @@ rustPlatform.buildRustPackage rec {
+       --replace "#![deny(warnings)]" ""
+   '';
+ 
+-  configurePhase = ''
+-    export LIBCLANG_PATH="${llvmPackages.libclang.lib}/lib"
+-    export V8_SOURCE="${v8}"
+-  '';
+-
+   meta = with lib; {
+     description = "A tool for doing record analysis and transformation";
+     homepage = "https://github.com/dflemstr/rq";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 01284f66ba49..3a37d176d407 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8489,9 +8489,7 @@ in
+ 
+   routino = callPackage ../tools/misc/routino { };
+ 
+-  rq = callPackage ../development/tools/rq {
+-    inherit (darwin) libiconv;
+-  };
++  rq = callPackage ../development/tools/rq { };
+ 
+   rs-git-fsmonitor = callPackage ../applications/version-management/git-and-tools/rs-git-fsmonitor { };
+ 
