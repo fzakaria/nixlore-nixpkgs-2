@@ -1,32 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] unbound: remove references to compile-time dependencies in outputs
-Date: Thu, 15 Jul 2021 21:14:54 +0000
-Message-ID: <125304.rc670810019@nixpkgs.nixlore.dev>
-In-Reply-To: <125304.patch.6edbb14e811f@nixpkgs.nixlore.dev>
-References: <125304@nixpkgs.nixlore.dev> <125304.patch.6edbb14e811f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] parsedmarc: Add package and NixOS module
+Date: Fri, 16 Jul 2021 15:33:21 +0000
+Message-ID: <125404.rc671346805@nixpkgs.nixlore.dev>
+In-Reply-To: <125404.rc646027974@nixpkgs.nixlore.dev>
+References: <125404@nixpkgs.nixlore.dev> <125404.rc646027974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125304#discussion_r670810019
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125404#discussion_r671346805
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-> @@ -59,6 +59,13 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/mailsuite/default.nix b/pkgs/development/python-modules/mailsuite/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
->    ];
->  
-> +  # Remove references to compile-time dependencies that are included in the configure flags
-> +  postConfigure = let
-> +    inherit (builtins) storeDir;
-> +  in ''
-> +    sed -E '/CONFCMDLINE/ s;${storeDir}/[a-z0-9]{32}-;${storeDir}/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-;g' -i config.h
-> +  '';
+> +
+> +  propagatedBuildInputs = with pythonPackages; [
+> +    dnspython
+> +    html2text
+> +    mail-parser
+> +    IMAPClient
+> +  ];
+> +
 
-```suggestion
-  # Remove references to compile-time dependencies that are included in the configure flags
-  postConfigure = ''
-    sed -E '/CONFCMDLINE/ s|${builtins.storeDir}/[a-z0-9]{32}-|${builtins.storeDir}/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g' -i config.h
-  '';
-```
+Oh, you're talking about mailsuite. It doesn't have any unit tests at all, so an import check would be good. I won't be able to fix this for a few days.
