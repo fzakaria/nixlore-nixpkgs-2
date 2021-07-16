@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.0.7 -> 3.0.8
-Date: Fri, 16 Jul 2021 11:29:45 +0000
-Message-ID: <130365.c881379470@nixpkgs.nixlore.dev>
-In-Reply-To: <130365@nixpkgs.nixlore.dev>
-References: <130365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquidctl: 1.7.0 -> 1.7.1
+Date: Fri, 16 Jul 2021 11:37:08 +0000
+Message-ID: <130366.c881383269@nixpkgs.nixlore.dev>
+In-Reply-To: <130366@nixpkgs.nixlore.dev>
+References: <130366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130365#issuecomment-881379470
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130366#issuecomment-881383269
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This version primarily fixes one bug in KSK rollover when the old key is removed early if automatic KSK submission is enabled and DNSKEY TTL is lower than the corresponding DS TTL in the parent zone.  Affected versions are 3.0.6 and 3.0.7.
+Result of `nixpkgs-review pr 130366` at 2c5f7fc7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- liquidctl (python38Packages.liquidctl)
+- python39Packages.liquidctl
+
+--------
+
+Result of `nixpkgs-review pr 130366` at 2c5f7fc7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- liquidctl (python38Packages.liquidctl)
+- python39Packages.liquidctl
