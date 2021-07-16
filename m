@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.secp256k1-internal: init at 0.2.0
-Date: Fri, 16 Jul 2021 06:36:05 +0000
-Message-ID: <130278.merged.1626417365@nixpkgs.nixlore.dev>
-In-Reply-To: <130278@nixpkgs.nixlore.dev>
-References: <130278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wofi-emoji: init at unstable-2021-05-24
+Date: Fri, 16 Jul 2021 06:37:08 +0000
+Message-ID: <130260.c881214248@nixpkgs.nixlore.dev>
+In-Reply-To: <130260@nixpkgs.nixlore.dev>
+References: <130260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130278
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130260#issuecomment-881214248
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77b1d5ef0e2b047b15a55737e91b75b7cdd63cba.
+Danke für's prüfen, @SuperSandro2000. I've changed the stuff you mentioned.
