@@ -1,65 +1,34 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: apache: php segfault on 20.09
-Date: Fri, 16 Jul 2021 20:32:30 +0000
-Message-ID: <130394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugin.nterm-nvim: init at 2021-07-16
+Date: Fri, 16 Jul 2021 20:34:51 +0000
+Message-ID: <130395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130394
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130395
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Add [nterm.nvim](https://github.com/jlesquembre/nterm.nvim)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. use `services.httpd` to host a wordpress site
-2. not sure how to trigger the crash.
+###### Things done
 
-**Expected behavior**
-
-**Screenshots**
-
-**Additional context**
-```
-(gdb) bt full
-#0  0x00007f778ecf748b in zend_signal_handler_defer () from /nix/store/s996ghlq3fwnkliym1d0f2ws7cc00jzk-php-with-extensions-7.4.16/modules/libphp7.so
-No symbol table info available.
-#1  <signal handler called>
-No symbol table info available.
-#2  0x00007f778f50dfcf in epoll_wait () from /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6
-No symbol table info available.
-#3  0x00007f778f6860aa in impl_pollset_poll () from /nix/store/j1bhd2zmhrhcg0651l2n8bspi4ha6gvw-apr-1.7.0/lib/libapr-1.so.0
-No symbol table info available.
-#4  0x00007f778f36b23b in listener_thread () from /nix/store/aahlay78x1yh7z8z3qvisapjnqziyra0-apache-httpd-2.4.48/modules/mod_mpm_event.so
-No symbol table info available.
-#5  0x00007f778f5fbead in start_thread () from /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libpthread.so.0
-No symbol table info available.
-#6  0x00007f778f50dcaf in clone () from /nix/store/0c7c96gikmzv87i7lv3vq5s1cmfjd6zf-glibc-2.31-74/lib/libc.so.6
-No symbol table info available.
-```
-**Notify maintainers**
-
-cc @lovek323 @peti
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.122, NixOS, 20.09.4393.068984c00e0 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - channels(root): `"nixos-20.09.4393.068984c00e0"`
- - channels(bbigras): `"home-manager-20.09"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/130394
+GitHub: https://github.com/NixOS/nixpkgs/pull/130395
+base-commit: c6c4a3d45ab200f17805d2d86a1ff1cc7ca2b186
