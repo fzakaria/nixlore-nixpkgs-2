@@ -1,23 +1,34 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] top-level/release-haskell.nix: add agda packages and test to jobset
-Date: Fri, 16 Jul 2021 15:13:26 +0000
-Message-ID: <130263.rc671332926@nixpkgs.nixlore.dev>
-In-Reply-To: <130263.rc670399334@nixpkgs.nixlore.dev>
-References: <130263@nixpkgs.nixlore.dev> <130263.rc670399334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] runc: 1.0.0 -> 1.0.1
+Date: Fri, 16 Jul 2021 15:15:42 +0000
+Message-ID: <130379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130263#discussion_r671332926
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130379
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-> @@ -275,6 +278,8 @@ let
->            jobs.haskellPackages.hopenssl
->            jobs.haskellPackages.hsemail
->            jobs.haskellPackages.hsyslog
-> +          # simple regression test for agda which is updated via haskellPackages
-> +          jobs.nixosTests.agda
+###### Motivation for this change
+https://github.com/opencontainers/runc/releases/tag/v1.0.1
 
-I'm willing to have a look when it breaks.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130379
+base-commit: 6fb85f6a03626f946076050d918e4b47eb668c58
