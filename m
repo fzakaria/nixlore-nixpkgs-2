@@ -1,51 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugin.nterm-nvim: init at 2021-07-16
-Date: Fri, 16 Jul 2021 20:57:10 +0000
-Message-ID: <130395.c881713878@nixpkgs.nixlore.dev>
-In-Reply-To: <130395@nixpkgs.nixlore.dev>
-References: <130395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: cleanup of "inherit version;"
+Date: Fri, 16 Jul 2021 21:01:24 +0000
+Message-ID: <130196.rc671523008@nixpkgs.nixlore.dev>
+In-Reply-To: <130196.rc670202403@nixpkgs.nixlore.dev>
+References: <130196@nixpkgs.nixlore.dev> <130196.rc670202403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130395#issuecomment-881713878
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130196#discussion_r671523008
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130395` at 047b0c5f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+> @@ -1,23 +1,19 @@
+> [...]
+> +  version = "5.8";
+>  
+>    src = fetchurl {
+>      url = "mirror://sourceforge/zsh/zsh-${version}.tar.xz";
+>      sha256 = "09yyaadq738zlrnlh1hd3ycj1mv3q5hh4xl1ank70mjnqm6bbi6w";
+>    };
+>  
+> +  documentation = fetchurl {
 
-  3 packages built successfully:
-
-- spacevim
-- tests.vim.test_vim_with_vim_nix
-- vimPlugins.nterm-nvim
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
---------
-
-Result of `nixpkgs-review pr 130395` at 047b0c5f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- spacevim
+Line 35 uses the Nix variable, so it doesn't have to be added to bash via `mkDerivation { documentation = x; }`. Please put it back in its `let` binding.
