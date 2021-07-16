@@ -1,22 +1,20 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciidoc: support cross-compilation
-Date: Fri, 16 Jul 2021 06:00:34 +0000
-Message-ID: <130305.rc670986604@nixpkgs.nixlore.dev>
-In-Reply-To: <130305.rc670827012@nixpkgs.nixlore.dev>
-References: <130305@nixpkgs.nixlore.dev> <130305.rc670827012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-21.05] libgcrypt: 1.9.2 -> 1.9.3
+Date: Fri, 16 Jul 2021 06:00:44 +0000
+Message-ID: <130337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130305#discussion_r670986604
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130337
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
-> @@ -158,6 +160,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    nativeBuildInputs = [ python3 unzip autoreconfHook ];
-> +  buildInputs = [ python3 ];
+Bot-based backport to `staging-21.05`, triggered by a label in #121301.
 
-I've now enabled strictDeps, and it's needed in both nativeBuildInputs and buildInputs. So let's leave it like it is.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130337
+base-commit: 151e0680aabc01a08ac9fc82a6279bbdc1a54c3f
