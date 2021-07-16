@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coqPackages.hierarchy-builder: 1.0.0 -> 1.1.0
-Date: Fri, 16 Jul 2021 14:21:48 +0000
-Message-ID: <130023.rc671294206@nixpkgs.nixlore.dev>
-In-Reply-To: <130023.patch.7ded69f4c413@nixpkgs.nixlore.dev>
-References: <130023@nixpkgs.nixlore.dev> <130023.patch.7ded69f4c413@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jul 2021 14:27:10 +0000
+Message-ID: <130023.rc671298214@nixpkgs.nixlore.dev>
+In-Reply-To: <130023.rc671294206@nixpkgs.nixlore.dev>
+References: <130023@nixpkgs.nixlore.dev> <130023.rc671294206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130023#discussion_r671294206
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130023#discussion_r671298214
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  propagatedBuildInputs = [ coq-elpi ];
 > +  propagatedBuildInputs = [ coq-elpi coq.ocaml ];
 
-Why does OCaml need to be propagated?
+You are right, I do not think it does need to.
