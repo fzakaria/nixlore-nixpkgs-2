@@ -1,36 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iso8601: 0.1.14 -> 0.1.16
-Date: Fri, 16 Jul 2021 19:06:55 +0000
-Message-ID: <130390.patch.88b7d15f99d0@nixpkgs.nixlore.dev>
-In-Reply-To: <130390@nixpkgs.nixlore.dev>
-References: <130390@nixpkgs.nixlore.dev>
+Subject: Re: relative path console.font no longer applied
+Date: Fri, 16 Jul 2021 19:09:41 +0000
+Message-ID: <130377.c881658958@nixpkgs.nixlore.dev>
+In-Reply-To: <130377@nixpkgs.nixlore.dev>
+References: <130377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130390/commits/88b7d15f99d028d5860fd7c49162d28366b4b828
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130377#issuecomment-881658958
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/iso8601/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/iso8601/default.nix b/pkgs/development/python-modules/iso8601/default.nix
-index d0a74f400bba..3a255ac047e5 100644
---- a/pkgs/development/python-modules/iso8601/default.nix
-+++ b/pkgs/development/python-modules/iso8601/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "iso8601";
--  version = "0.1.14";
-+  version = "0.1.16";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8aafd56fa0290496c5edbb13c311f78fa3a241f0853540da09d9363eae3ebd79";
-+    sha256 = "sha256-NlMvd8yABZTo8WZB7a5/G695MvBdjlCFRblfxTxtyFs=";
-   };
- 
-   checkInputs = [
+Looks like you're right: consoleEnv is only used in the initrd. When `earlySetup` is true, the font is getting set, but the change is lost later when udev starts `systemd-vconsole-setup`. What's strange is that on my machines (with `earlySetup`) I never had this issue.
