@@ -1,19 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using ZFS in combination with suspend to disk may cause filesystem corruption
-Date: Thu, 15 Jul 2021 18:23:32 +0000
-Message-ID: <106093.c880917129@nixpkgs.nixlore.dev>
-In-Reply-To: <106093@nixpkgs.nixlore.dev>
-References: <106093@nixpkgs.nixlore.dev>
+Subject: Re: License of package versus license of source/project and propagation of licenses
+Date: Fri, 16 Jul 2021 17:39:01 +0000
+Message-ID: <106471.c881610497@nixpkgs.nixlore.dev>
+In-Reply-To: <106471@nixpkgs.nixlore.dev>
+References: <106471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106093#issuecomment-880917129
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106471#issuecomment-881610497
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it make sense to automatically add `boot.kernelParams = [ "nohibernate" ];` in cases where zfs is in use?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This. A note in wiki or manual will be good too.
-
-EDIT: Done (https://nixos.wiki/wiki/NixOS_on_ZFS).
+https://discourse.nixos.org/t/generating-software-bill-of-materials-from-derivation/14089/2
