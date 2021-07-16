@@ -1,36 +1,51 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archivy: 1.3.1 -> 1.4.0
-Date: Fri, 16 Jul 2021 20:47:49 +0000
-Message-ID: <130295.c881709424@nixpkgs.nixlore.dev>
-In-Reply-To: <130295@nixpkgs.nixlore.dev>
-References: <130295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugin.nterm-nvim: init at 2021-07-16
+Date: Fri, 16 Jul 2021 20:57:10 +0000
+Message-ID: <130395.c881713878@nixpkgs.nixlore.dev>
+In-Reply-To: <130395@nixpkgs.nixlore.dev>
+References: <130395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130295#issuecomment-881709424
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130395#issuecomment-881713878
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[milan@nixos-t14s:~]$ nix-shell -p archivy
+Result of `nixpkgs-review pr 130395` at 047b0c5f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[nix-shell:~]$ archivy init
-Traceback (most recent call last):
-  File "/nix/store/h12d4jkr5igry869a1pn0awck2wxcji3-archivy-1.4.0/bin/.archivy-wrapped", line 6, in <module>
-    from archivy.cli import cli
-  File "/nix/store/h12d4jkr5igry869a1pn0awck2wxcji3-archivy-1.4.0/lib/python3.8/site-packages/archivy/__init__.py", line 11, in <module>
-    from archivy.api import api_bp
-  File "/nix/store/h12d4jkr5igry869a1pn0awck2wxcji3-archivy-1.4.0/lib/python3.8/site-packages/archivy/api.py", line 8, in <module>
-    from archivy.models import DataObj, User
-  File "/nix/store/h12d4jkr5igry869a1pn0awck2wxcji3-archivy-1.4.0/lib/python3.8/site-packages/archivy/models.py", line 2, in <module>
-    from pkg_resources import require
-ModuleNotFoundError: No module named 'pkg_resources'
+  3 packages built successfully:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.nterm-nvim
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
 ```
-Could be fixed with
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
 ```
-     archivy.overridePythonAttrs (attrs: {
-        propagatedBuildInputs = (attrs.propagatedBuildInputs ++ [ python3Packages.setuptools ]);
-      })
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
 ```
-missing setuptools?
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+--------
+
+Result of `nixpkgs-review pr 130395` at 047b0c5f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- spacevim
