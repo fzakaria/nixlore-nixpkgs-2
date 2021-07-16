@@ -1,72 +1,76 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/79] pantheon.elementary-dock: unstable-2020-06-11 -> unstable-2021-07-16
-Date: Fri, 16 Jul 2021 15:56:16 +0000
-Message-ID: <130380.patch.a13fd37777bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/79] pantheon.elementary-music: 5.1.0 -> 5.1.1
+Date: Fri, 16 Jul 2021 15:56:17 +0000
+Message-ID: <130380.patch.e9facd8a4617@nixpkgs.nixlore.dev>
 In-Reply-To: <130380@nixpkgs.nixlore.dev>
 References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/a13fd37777bc051dd71944e04d8de7b7649dc02b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/e9facd8a4617897f4dc772b01459aed5d8610e9a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/elementary-dock/default.nix   | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ .../pantheon/apps/elementary-music/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
-index 797f62cf8e2f..e0347e509c68 100644
---- a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
-@@ -1,6 +1,5 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-music/default.nix b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
+index fe6c3f187fe3..3a865967ac3d 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-music/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
+@@ -1,5 +1,6 @@
  { lib, stdenv
  , fetchFromGitHub
--, fetchpatch
- , vala
- , atk
- , cairo
-@@ -24,11 +23,12 @@
++, fetchpatch
+ , nix-update-script
  , pantheon
- , meson
- , ninja
-+, granite
- }:
+ , pkg-config
+@@ -31,7 +32,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-dock";
--  version = "unstable-2020-06-11";
-+  version = "unstable-2021-07-16";
+   pname = "elementary-music";
+-  version = "5.1.0";
++  version = "5.1.1";
  
-   outputs = [ "out" "dev" ];
+   repoName = "music";
  
-@@ -37,18 +37,10 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
+@@ -39,9 +40,18 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = repoName;
--    rev = "0a389ee58939d8c91c340df4e5340fc4b23d0b80";
--    sha256 = "01vinik73s0vmk56samgf49zr2bl4wjv44x15sz2cmh744llckja";
-+    rev = "05fd6fccdf1a769f6737a0d7e57e092825348660";
-+    sha256 = "0lqqq5cx0kk8y7qyjx7z2k3v1kw2xxzns968ianarcji19wzcns4";
+     rev = version;
+-    sha256 = "13v7rii9ardyd661s6d4hvvs4ig44v7s3qd1bx7imaigr72gg58b";
++    sha256 = "1wqsn4ss9acg0scaqpg514ll2dj3bl71wly4mm79qkinhy30yv9n";
    };
  
--  patches = [
--    # Fix double includedir path in plank.pc
--    (fetchpatch {
--      url = "https://github.com/elementary/dock/commit/3bc368e2c4fafcd5b8baca2711c773b0e2441c7c.patch";
--      sha256 = "0gg35phi1cg7ixljc388i0h70w323r1gqzjhanccnsbjpqsgvs3k";
--    })
--  ];
--
-   nativeBuildInputs = [
-     gettext
-     meson
-@@ -67,6 +59,7 @@ stdenv.mkDerivation rec {
-     glib
-     gnome-menus
-     dconf
-+    granite
-     gtk3
-     libX11
-     libXfixes
++  patches = [
++    # Upstream code not respecting our localedir
++    # https://github.com/elementary/music/pull/648
++    (fetchpatch {
++      url = "https://github.com/elementary/music/commit/aea97103d59afd213467403a48788e476e47c4c3.patch";
++      sha256 = "1ayj8l6lb19hhl9bhsdfbq7jgchfmpjx0qkljnld90czcksn95yx";
++    })
++  ];
++
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = "pantheon.${pname}";
+@@ -84,7 +94,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   mesonFlags = [
+-    "-Dplugins=lastfm,audioplayer,cdrom,ipod"
++    "-Dplugins=audioplayer,cdrom,ipod"
+   ];
+ 
+   postPatch = ''
+@@ -95,7 +105,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Music player and library designed for elementary OS";
+     homepage = "https://github.com/elementary/music";
+-    license = licenses.lgpl2Plus;
++    license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = pantheon.maintainers;
+   };
