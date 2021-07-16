@@ -1,27 +1,15 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pidgin: 2.13.0 -> 2.14.6
-Date: Fri, 16 Jul 2021 06:29:03 +0000
-Message-ID: <129962.rc670998331@nixpkgs.nixlore.dev>
-In-Reply-To: <129962.rc669229300@nixpkgs.nixlore.dev>
-References: <129962@nixpkgs.nixlore.dev> <129962.rc669229300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayr: init at 0.6.1
+Date: Fri, 16 Jul 2021 07:17:07 +0000
+Message-ID: <129902.c881232461@nixpkgs.nixlore.dev>
+In-Reply-To: <129902@nixpkgs.nixlore.dev>
+References: <129902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129962#discussion_r670998331
-X-GitHub-Login: ony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129902#issuecomment-881232461
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgnt/default.nix b/pkgs/development/libraries/libgnt/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    sha256 = "1n2bxg0ignn53c08cp69pj4sdg53kwlqn23rincyjmpr327fdhsy";
-> +  };
-> +
-> +  nativeBuildInputs = [ meson ninja pkg-config ]
-> +    ++ lib.optionals buildDocs [ gtk-doc docbook-xsl-nons ];
-> +
-> +  # python2 is optional but Pidgin does depend on it (and python3 won't be accepted in 2.x)
-> +  buildInputs = [ glib ncurses libxml2 python2 ];
-
-After removing completely and building (`nix-build -A pidgin`) `finch` still works (`./result/bin/finch`) and shows accounts.
+Looks good, just need to update the PR name
