@@ -1,44 +1,38 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trezor-suite: 21.6.1 -> 21.7.1
-Date: Fri, 16 Jul 2021 22:10:51 +0000
-Message-ID: <130407.patch.6bc106b60447@nixpkgs.nixlore.dev>
-In-Reply-To: <130407@nixpkgs.nixlore.dev>
-References: <130407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pync: enable for python3 and update checkInputs
+Date: Fri, 16 Jul 2021 22:12:13 +0000
+Message-ID: <130402.rc671549055@nixpkgs.nixlore.dev>
+In-Reply-To: <130402.patch.d5285e245f1c@nixpkgs.nixlore.dev>
+References: <130402@nixpkgs.nixlore.dev> <130402.patch.d5285e245f1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130407/commits/6bc106b60447af44217ea6e112d3736cac00636f
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130402#discussion_r671549055
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/trezor/trezor-suite/releases/tag/v21.6.2
-https://github.com/trezor/trezor-suite/releases/tag/v21.7.1
----
- pkgs/applications/blockchains/trezor-suite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pync/default.nix b/pkgs/development/python-modules/pync/default.nix
+> @@ -9,14 +9,14 @@
+> [...]
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+>      sha256 = "38b9e61735a3161f9211a5773c5f5ea698f36af4ff7f77fa03e8d1ff0caa117f";
+>    };
+>  
+>    buildInputs = [ pkgs.coreutils ];
+> +  checkInputs = [ pkgs.which ];
 
-diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
-index 4bb5f1f7a6b4..8d2da4c36650 100644
---- a/pkgs/applications/blockchains/trezor-suite/default.nix
-+++ b/pkgs/applications/blockchains/trezor-suite/default.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "trezor-suite";
--  version = "21.6.1";
-+  version = "21.7.1";
-   name = "${pname}-${version}";
- 
-   suffix = {
-@@ -20,8 +20,8 @@ let
-     url = "https://github.com/trezor/${pname}/releases/download/v${version}/Trezor-Suite-${version}-${suffix}.AppImage";
-     # sha512 hashes are obtained from latest-linux-arm64.yml and latest-linux.yml
-     sha512 = {
--      aarch64-linux = "sha512-IxWiOJEk2PHdKf4QPHH9Y5rdyhKF3aQCHJe1crS4sYrE+4BLj3rFwRPIIGhJLqzqPyW24Hw/A4lnRnDd/UpsNA==";
--      x86_64-linux  = "sha512-pSJ+4y9v1ltXun3F4UyQoSTJdaFSelIHx49DBbd180MSbpETecVa7OFadKjlSUKD1sknNXG9MDb2hv7SRNdDYw==";
-+      aarch64-linux = "sha512-GEu1Zx3IQws8wsVsZUaIKvC0kTe8l/BBPSdu5q44tDpszmPugz8G/8FDAO/Ra50dzyiHhRheybZPuf2BBGGb7A==";
-+      x86_64-linux  = "sha512-ghPbQa/MstzfUOWve1KNwB1t9dxK0+eYunBSoShWKpb85hgK69+ncTmhY8HejT28OkjFnGk6h4PWbrnQetj8MA==";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
- 
+referencing pkgs is highly discourage, as it makes overriding very difficult, do you mind doing:
+```suggestion
+  nativeBuildInputs = [ coreutils ];
+  checkInputs = [ which ];
+```
+
+and in `python-packages.nix`
+```
+pync = callPackage ../development/python-modules/pync {
+  inherit (pkgs) coreutils which;
+};
+```
