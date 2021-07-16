@@ -1,27 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: 1.0.0 -> 1.0.1
-Date: Fri, 16 Jul 2021 15:22:36 +0000
-Message-ID: <130379.c881528899@nixpkgs.nixlore.dev>
-In-Reply-To: <130379@nixpkgs.nixlore.dev>
-References: <130379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildkite-agent-metrics: init at 5.2.1, nixos/prometheus-buildkite-agent-exporter: init
+Date: Fri, 16 Jul 2021 15:39:20 +0000
+Message-ID: <130291.c881539641@nixpkgs.nixlore.dev>
+In-Reply-To: <130291@nixpkgs.nixlore.dev>
+References: <130291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130379#issuecomment-881528899
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130291#issuecomment-881539641
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built:
-
-- buildah
-- cri-o
-- hci
-- hercules-ci-agent
-- ignite
-- k3s
-- nvidia-podman
-- podman
-- runc
+Upstream was incredibly speedy in merging my patch fixing the `BUILDKITE_AGENT_TOKEN` issue -- I've added a patch in the latest few fixups in order to incorporate that.
