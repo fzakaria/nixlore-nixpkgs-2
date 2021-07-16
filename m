@@ -1,27 +1,20 @@
-From: "arademaker" <arademaker@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: git-svn
-Date: Fri, 16 Jul 2021 16:05:21 +0000
-Message-ID: <130381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildkite-agent-metrics: init at 5.2.1, nixos/prometheus-buildkite-agent-exporter: init
+Date: Fri, 16 Jul 2021 16:06:22 +0000
+Message-ID: <130291.c881557307@nixpkgs.nixlore.dev>
+In-Reply-To: <130291@nixpkgs.nixlore.dev>
+References: <130291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130381
-X-GitHub-Login: arademaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130291#issuecomment-881557307
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-The svn support for git. Is it already supported? How to install git whit this support?  Currently I have:
-
+@grahamc deployed this to one of his machines and it worked great:
 ```
-% nix-env -q --installed
-git-2.32.0
-nix-2.3.12
-subversion-client-1.14.1
+buildkite_queues_scheduled_jobs_count{queue="default"} 0
+buildkite_queues_waiting_jobs_count{queue="default"} 0
+buildkite_total_busy_agent_count 1
 ```
-
-I am running on MacOS Big Sur
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/130381
