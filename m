@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nufraw: segmentation fault
-Date: Thu, 15 Jul 2021 11:18:39 +0000
-Message-ID: <109444.c880612916@nixpkgs.nixlore.dev>
-In-Reply-To: <109444@nixpkgs.nixlore.dev>
-References: <109444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lepton-eda: init at 1.9.13-20201211
+Date: Fri, 16 Jul 2021 12:22:34 +0000
+Message-ID: <109552.c881407342@nixpkgs.nixlore.dev>
+In-Reply-To: <109552@nixpkgs.nixlore.dev>
+References: <109552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109444#issuecomment-880612916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109552#issuecomment-881407342
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
