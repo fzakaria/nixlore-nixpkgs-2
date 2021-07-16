@@ -1,15 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "arjix" <arjix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayr: init at 0.6.1
-Date: Fri, 16 Jul 2021 07:17:07 +0000
-Message-ID: <129902.c881232461@nixpkgs.nixlore.dev>
-In-Reply-To: <129902@nixpkgs.nixlore.dev>
-References: <129902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nengo-gui: init at 0.4.8
+Date: Fri, 16 Jul 2021 07:29:32 +0000
+Message-ID: <130015.rc671028655@nixpkgs.nixlore.dev>
+In-Reply-To: <130015.rc669129573@nixpkgs.nixlore.dev>
+References: <130015@nixpkgs.nixlore.dev> <130015.rc669129573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129902#issuecomment-881232461
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130015#discussion_r671028655
+X-GitHub-Login: arjix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, just need to update the PR name
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4726,6 +4726,8 @@ in {
+>  
+>    ndtypes = callPackage ../development/python-modules/ndtypes { };
+>  
+> +  nengo-gui = callPackage ../development/python-modules/nengo-gui { };
+
+it's a front end to a python library with a built-in editor, would applications/science/machine-learning or applications/editors be better suited for that ?
