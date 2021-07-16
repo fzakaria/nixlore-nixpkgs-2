@@ -1,15 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.0.52 -> 6.0.53
-Date: Fri, 16 Jul 2021 08:53:40 +0000
-Message-ID: <130340.merged.1626425620@nixpkgs.nixlore.dev>
-In-Reply-To: <130340@nixpkgs.nixlore.dev>
-References: <130340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-lsp-black: init at 1.0.0
+Date: Fri, 16 Jul 2021 08:55:41 +0000
+Message-ID: <130327.rc671082728@nixpkgs.nixlore.dev>
+In-Reply-To: <130327.patch.13d52dda4b18@nixpkgs.nixlore.dev>
+References: <130327@nixpkgs.nixlore.dev> <130327.patch.13d52dda4b18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130327#discussion_r671082728
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b290eb513431fbd02c825651f90370d36c0f177.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -12058,6 +12058,10 @@
+>        fingerprint = "FD0A C425 9EF5 4084 F99F 9B47 2ACC 9749 7C68 FAD4";
+>      }];
+>    };
+> +  yourfavouriteuncle = {
+> +    name = "yourfavouriteuncle";
+> +    email = "facata@cock.li";
+
+```suggestion
+    email = "facata@cock.li";
+    github = "yourfavouriteuncle";
+    githubId = 75366929;
+```
