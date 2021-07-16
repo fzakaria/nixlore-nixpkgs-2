@@ -1,37 +1,32 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Check and create /etc/NIXOS during activation
-Date: Fri, 16 Jul 2021 18:00:22 +0000
-Message-ID: <130388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Check and create /etc/NIXOS during activation
+Date: Fri, 16 Jul 2021 18:00:23 +0000
+Message-ID: <130388.patch.cba8b52942c5@nixpkgs.nixlore.dev>
+In-Reply-To: <130388@nixpkgs.nixlore.dev>
+References: <130388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130388/commits/cba8b52942c5ab38c90b7d7425e4c8acc360656e
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When using tmpfs root, the tag `/etc/NIXOS` is wiped on every reboot while some programs and packages depend on it. We should check and make it present in activation script.
-
-Related: https://github.com/rust-lang/rust/pull/87187
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130388
-base-commit: af357107ca34906b8c6cb69076ed8c8a13646dc6
+ nixos/modules/system/etc/setup-etc.pl | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
+index eed20065087f..be6b2d9ae71e 100644
+--- a/nixos/modules/system/etc/setup-etc.pl
++++ b/nixos/modules/system/etc/setup-etc.pl
+@@ -138,3 +138,9 @@ foreach my $fn (@oldCopied) {
+ # Rewrite /etc/.clean.
+ close CLEAN;
+ write_file("/etc/.clean", map { "$_\n" } @copied);
++
++# Create /etc/NIXOS tag if not exists.
++# When /etc is not on a persistent filesystem, it will be wiped after reboot,
++# so we need to check and re-create it during activation.
++open TAG, ">>/etc/NIXOS";
++close TAG;
