@@ -1,20 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.hierarchy-builder: 1.0.0 -> 1.1.0
-Date: Fri, 16 Jul 2021 15:29:07 +0000
-Message-ID: <130023.c881533202@nixpkgs.nixlore.dev>
-In-Reply-To: <130023@nixpkgs.nixlore.dev>
-References: <130023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/darwin: update bootstrap tools for x86_64-darwin
+Date: Fri, 16 Jul 2021 15:41:47 +0000
+Message-ID: <129854.merged.1626450107@nixpkgs.nixlore.dev>
+In-Reply-To: <129854@nixpkgs.nixlore.dev>
+References: <129854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130023#issuecomment-881533202
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129854
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130023` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- coqPackages.hierarchy-builder
-- coqPackages.mathcomp-analysis
+Merged into staging-next as 88a6ee04bff2749353ad251ad395fd474e0768c7.
