@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thunderbird: 78.13.0 -> 91.0 and use firefox expression
-Date: Fri, 16 Jul 2021 05:32:23 +0000
-Message-ID: <130116.c881188845@nixpkgs.nixlore.dev>
-In-Reply-To: <130116@nixpkgs.nixlore.dev>
-References: <130116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] libgcrypt: 1.9.2 -> 1.9.3
+Date: Fri, 16 Jul 2021 05:57:24 +0000
+Message-ID: <130229.r708030359@nixpkgs.nixlore.dev>
+In-Reply-To: <130229@nixpkgs.nixlore.dev>
+References: <130229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#issuecomment-881188845
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130229#pullrequestreview-708030359
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sandro, thanks for the review. I don't think the other review comments are relevant to the changes made in this PR.
+Changes requested.
+
+this is a mass rebuild, should target staging-21.05
