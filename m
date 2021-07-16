@@ -1,12 +1,12 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkvtoolnix: 56.0.0 -> 59.0.0
-Date: Fri, 16 Jul 2021 00:26:20 +0000
-Message-ID: <130248.rc670885539@nixpkgs.nixlore.dev>
-In-Reply-To: <130248.rc670753747@nixpkgs.nixlore.dev>
-References: <130248@nixpkgs.nixlore.dev> <130248.rc670753747@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jul 2021 00:26:49 +0000
+Message-ID: <130248.rc670885660@nixpkgs.nixlore.dev>
+In-Reply-To: <130248.rc670754507@nixpkgs.nixlore.dev>
+References: <130248@nixpkgs.nixlore.dev> <130248.rc670754507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130248#discussion_r670885539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130248#discussion_r670885660
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
 > @@ -1,69 +1,138 @@
 > [...]
-> +    nlohmann_json
-> +    pugixml
-> +    qtbase
-> +    qtmultimedia
-> +    xdg-utils
-> +    zlib
-> +  ]
-> +  ++ optional withGUI cmark
+> +    ''
+> +      runHook pre${name}
+>  
+> -stdenv.mkDerivation rec {
+> +      rake ${args}
+> +
+> +      runHook post${name}
+> +    '';
 
-Same
+It's a bit ugly, I agree. Any specific arguments against it though?
