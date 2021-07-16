@@ -1,55 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svgbob: 0.4.2 -> 0.5.3
-Date: Fri, 16 Jul 2021 05:01:19 +0000
-Message-ID: <130335.patch.8bd9288cc596@nixpkgs.nixlore.dev>
-In-Reply-To: <130335@nixpkgs.nixlore.dev>
-References: <130335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.10.1 -> 1.10.2
+Date: Fri, 16 Jul 2021 05:12:58 +0000
+Message-ID: <130336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130335/commits/8bd9288cc596f60feecde7f2857915dc51982d6e
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130336
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/svgbob/default.nix | 23 +++++++----------------
- 1 file changed, 7 insertions(+), 16 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
-index b9784a85b2da..1f72243293e8 100644
---- a/pkgs/tools/graphics/svgbob/default.nix
-+++ b/pkgs/tools/graphics/svgbob/default.nix
-@@ -1,25 +1,16 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{ lib, rustPlatform, fetchCrate }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svgbob";
--  version = "0.4.2";
-+  version = "0.5.3";
- 
--  src = fetchFromGitHub {
--    owner = "ivanceras";
--    repo = pname;
--    rev = "0febc4377134a2ea3b3cd43ebdf5ea688a0e7432";
--    sha256 = "1n0w5b3fjgbczy1iw52172x1p3y1bvw1qpz77fkaxkhrkgfd7vwr";
-+  src = fetchCrate {
-+    inherit version;
-+    crateName = "svgbob_cli";
-+    sha256 = "1gi8h4wzpi477y1gwi4708pn2kr65934a4dmphbhwppxbw447qiw";
-   };
--  sourceRoot = "source/svgbob_cli";
--  postPatch = ''
--    substituteInPlace ../svgbob/src/lib.rs \
--      --replace '#![deny(warnings)]' ""
--  '';
- 
--  cargoSha256 = "1jyycr95gjginx6bzmay9b5dbpnbwdqbv13w1qy58znicsmh3v8a";
--
--  # Test tries to build outdated examples
--  doCheck = false;
-+  cargoSha256 = "1x8phpllwm12igaachghwq6wgxl7nl8bhh7xybfrmn447viwxhq2";
- 
-   meta = with lib; {
-     description = "Convert your ascii diagram scribbles into happy little SVG";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130336
+base-commit: 10b82fbfbcfede921d93e6330ca8e8d68e146860
