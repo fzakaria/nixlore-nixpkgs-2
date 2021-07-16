@@ -1,63 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/79] pantheon.elementary-calculator: 1.6.2 -> 1.7.0
-Date: Fri, 16 Jul 2021 15:56:32 +0000
-Message-ID: <130380.patch.1258bfcc496b@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/79] pantheon.granite: 6.1.0 -> 6.1.1
+Date: Fri, 16 Jul 2021 15:56:33 +0000
+Message-ID: <130380.patch.5bab454300db@nixpkgs.nixlore.dev>
 In-Reply-To: <130380@nixpkgs.nixlore.dev>
 References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/1258bfcc496b138e638e71d624d8ed036d4f9049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380/commits/5bab454300db3b4f495b986587179835aad70d2a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/elementary-calculator/default.nix        | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/granite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
-index 8b02af57d42d..b2f0bc906ca5 100644
---- a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchFromGitHub
-+, fetchpatch
- , nix-update-script
- , pantheon
- , pkg-config
-@@ -12,6 +13,7 @@
- , python3
- , granite
- , libgee
-+, libhandy
- , elementary-icon-theme
- , appstream
- , wrapGAppsHook
-@@ -19,7 +21,7 @@
+diff --git a/pkgs/desktops/pantheon/granite/default.nix b/pkgs/desktops/pantheon/granite/default.nix
+index 7f3a6dc0983e..c7c5351bb28b 100644
+--- a/pkgs/desktops/pantheon/granite/default.nix
++++ b/pkgs/desktops/pantheon/granite/default.nix
+@@ -18,7 +18,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-calculator";
--  version = "1.6.2";
-+  version = "1.7.0";
+   pname = "granite";
+-  version = "6.1.0";
++  version = "6.1.1";
  
-   repoName = "calculator";
+   outputs = [ "out" "dev" ];
  
-@@ -27,7 +29,7 @@ stdenv.mkDerivation rec {
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = repoName;
+     repo = pname;
      rev = version;
--    sha256 = "sha256-kOQr94PAfLPv4LjY2WDdTtlbf3/tYf+NUESZ94+L41M=";
-+    sha256 = "1kl2iximcmbk8inklb2xav7dp08lp5pn9xxa59327zw13gdy8fkf";
+-    sha256 = "02hn4abnsn6fm2m33pjmlnkj8dljsm292z62vn8ccvy7l8f9my6l";
++    sha256 = "13c6xk014psvmll9qybdqviskllw4g150m2k4ikjbv59g0rfp7xq";
    };
  
    passthru = {
-@@ -53,6 +55,7 @@ stdenv.mkDerivation rec {
-     granite
-     gtk3
-     libgee
-+    libhandy
-   ];
- 
-   postPatch = ''
