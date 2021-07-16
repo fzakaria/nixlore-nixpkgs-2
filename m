@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tribler: 7.4.4 -> 7.10.0
-Date: Fri, 16 Jul 2021 06:45:06 +0000
-Message-ID: <128145.c881217455@nixpkgs.nixlore.dev>
-In-Reply-To: <128145@nixpkgs.nixlore.dev>
-References: <128145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.poppler-qt5: reduce the amount of patching done to `pyproject.toml`
+Date: Fri, 16 Jul 2021 09:17:52 +0000
+Message-ID: <128293.c881302751@nixpkgs.nixlore.dev>
+In-Reply-To: <128293@nixpkgs.nixlore.dev>
+References: <128293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#issuecomment-881217455
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128293#issuecomment-881302751
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
- `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
- 
- In short, there should be a commit per package change. Fix up commits should be squashed
+https://discourse.nixos.org/t/prs-ready-for-review/1016/6
