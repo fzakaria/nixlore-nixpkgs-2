@@ -1,37 +1,45 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-annex: 8.20210630 -> 8.20210714
-Date: Fri, 16 Jul 2021 21:50:22 +0000
-Message-ID: <130403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-annex: 8.20210630 -> 8.20210714
+Date: Fri, 16 Jul 2021 21:50:23 +0000
+Message-ID: <130403.patch.803ce4789b3c@nixpkgs.nixlore.dev>
+In-Reply-To: <130403@nixpkgs.nixlore.dev>
+References: <130403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130403/commits/803ce4789b3c30def0989a9066421c66f9cdbce6
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://git-annex.branchable.com/news/version_8.20210714/ fixes a few critical issues.
-
-It will be a while until the update would make it through the usual haskellPackages set update cycle and this is a purely user-facing leaf package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130403
-base-commit: eb7b4bafc5ccbdfae02d733afcabafc874179d90
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ pkgs/development/haskell-modules/hackage-packages.nix     | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4e22f86a0093..4046de538e5b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -64,7 +64,7 @@ self: super: {
+       name = "git-annex-${super.git-annex.version}-src";
+       url = "git://git-annex.branchable.com/";
+       rev = "refs/tags/" + super.git-annex.version;
+-      sha256 = "0nvaaba06dgkl2kfq6ldmj0v6mm2dh7wfky6lsxxy5kskbncyqjr";
++      sha256 = "0jnxh12vkrssz0lj4fpkqw7nxwyc1kisvvpm85cd4zf525m5sgg3";
+       # delete android and Android directories which cause issues on
+       # darwin (case insensitive directory). Since we don't need them
+       # during the build process, we can delete it to prevent a hash
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 807d8a9bf0e4..ba2607a490e9 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -104662,7 +104662,7 @@ self: {
+      }:
+      mkDerivation {
+        pname = "git-annex";
+-       version = "8.20210630";
++       version = "8.20210714";
+        sha256 = "0mxzddaf7ra807aazx9gd4rl5565xzky0hwiyby0a06yqnf02266";
+        configureFlags = [
+          "-fassistant" "-f-benchmark" "-fdbus" "-f-debuglocks" "-fmagicmime"
