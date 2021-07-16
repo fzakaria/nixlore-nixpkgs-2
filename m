@@ -1,49 +1,69 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygame-gui: init at 0.5.7
-Date: Fri, 16 Jul 2021 00:30:12 +0000
-Message-ID: <130328.c881092882@nixpkgs.nixlore.dev>
-In-Reply-To: <130328@nixpkgs.nixlore.dev>
-References: <130328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.docker: 4.4.4 -> 5.0.0, docker-compose: 1.28.6 -> 1.29.2
+Date: Fri, 16 Jul 2021 00:34:16 +0000
+Message-ID: <130322.c881094103@nixpkgs.nixlore.dev>
+In-Reply-To: <130322@nixpkgs.nixlore.dev>
+References: <130322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130328#issuecomment-881092882
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130322#issuecomment-881094103
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130328` at 62335614 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  5 packages marked as broken and skipped:
 
-- python38Packages.pygame-gui
-- python39Packages.pygame-gui
+- mlflow-server
+- python38Packages.flower
+- python38Packages.mlflow
+- python39Packages.flower
+- python39Packages.mlflow
 
-  2 suggestions:
+  7 packages failed to build:
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- buildbot (python38Packages.buildbot)
+- buildbot-full (python38Packages.buildbot-full)
+- buildbot-ui (python38Packages.buildbot-ui)
+- python38Packages.dockerspawner
+- python39Packages.buildbot
+- python39Packages.buildbot-full
+- python39Packages.buildbot-ui
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/python-modules/pygame-gui/default.nix:24:5:
-```
-   |
-24 |     (substituteAll {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+  33 packages built:
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/python-modules/pygame-gui/default.nix:28:5:
-```
-   |
-28 |     ./skip-clipboard-tests.patch
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 130328` at 41274604 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pygame-gui
-- python39Packages.pygame-gui
+- arion
+- aws-sam-cli
+- docker-compose (docker_compose)
+- fdroidserver
+- python38Packages.celery
+- python38Packages.django-raster
+- python38Packages.djmail
+- python38Packages.docker
+- python38Packages.jupyter-repo2docker
+- python38Packages.moto
+- python38Packages.tensorboardx
+- python38Packages.tern
+- python39Packages.celery
+- python39Packages.django-raster
+- python39Packages.djmail
+- python39Packages.docker
+- python39Packages.dockerspawner
+- python39Packages.jupyter-repo2docker
+- python39Packages.moto
+- python39Packages.tensorboardx
+- python39Packages.tern
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- tts
