@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsrecon: 0.9.1 -> 0.10.1
-Date: Fri, 16 Jul 2021 07:51:49 +0000
-Message-ID: <129889.rc671041184@nixpkgs.nixlore.dev>
-In-Reply-To: <129889.rc667574676@nixpkgs.nixlore.dev>
-References: <129889@nixpkgs.nixlore.dev> <129889.rc667574676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/darwin: update bootstrap tools for x86_64-darwin
+Date: Fri, 16 Jul 2021 08:15:56 +0000
+Message-ID: <129854.c881265092@nixpkgs.nixlore.dev>
+In-Reply-To: <129854@nixpkgs.nixlore.dev>
+References: <129854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129889#discussion_r671041184
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129854#issuecomment-881265092
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/dnsrecon/default.nix b/pkgs/tools/security/dnsrecon/default.nix
-> @@ -20,7 +23,7 @@ python3.pkgs.buildPythonApplication rec {
->    postPatch = ''
->      substituteInPlace dnsrecon.py \
->        --replace "namelist.txt" "../share/namelist.txt" \
-> -      --replace "0.9.0" "${version}"
-> +      --replace "1.0.0" "${version}"
-
-Thanks
+@OfBorg build python3
