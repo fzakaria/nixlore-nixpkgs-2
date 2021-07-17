@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "iliakonnov" <iliakonnov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sat, 17 Jul 2021 09:45:21 +0000
-Message-ID: <129506.c881869041@nixpkgs.nixlore.dev>
-In-Reply-To: <129506@nixpkgs.nixlore.dev>
-References: <129506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pillow-simd: revert update to 8.1.2
+Date: Sat, 17 Jul 2021 09:49:13 +0000
+Message-ID: <129194.c881869465@nixpkgs.nixlore.dev>
+In-Reply-To: <129194@nixpkgs.nixlore.dev>
+References: <129194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506#issuecomment-881869041
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129194#issuecomment-881869465
+X-GitHub-Login: iliakonnov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat: I don't think we should be doing these fixes/workarounds (depends on perspective) around the stdenv changes at all, because after all #127736 **should** have been a fully *backwards-compatible* change. If this is breaking *anything* I'd revert #127736 altogether and give it more time/people to review the changes (and maybe adding a dedicated Hydra jobset to make absolutely sure *nothing* breaks), since they're pretty fundamental.
+Why update was reverted? Now I can't build `pillow-simd` because of the same test failure that was mentioned in https://github.com/NixOS/nixpkgs/pull/122238
