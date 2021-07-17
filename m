@@ -1,15 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/99] Merge pull request #130324 from prusnak/elements
-Date: Sat, 17 Jul 2021 05:40:30 +0000
-Message-ID: <130425.patch.6d049fcad132@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/99] arcan: fix wrapper
+Date: Sat, 17 Jul 2021 05:40:31 +0000
+Message-ID: <130425.patch.48676d0ad60b@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/6d049fcad132f1f05336fcf373ec009d0d9a62cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/48676d0ad60b7fd279605c397f2c58b41decc836
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6d049fcad132f1f05336fcf373ec009d0d9a62cc is a merge and has no patch of its own.]
+The wrapper should read the user's HOME directory, but it reads the
+'homeless-shelter'.
+---
+ pkgs/desktops/arcan/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/arcan/wrapper.nix b/pkgs/desktops/arcan/wrapper.nix
+index a8b93ca1deac..4368b0ad3a59 100644
+--- a/pkgs/desktops/arcan/wrapper.nix
++++ b/pkgs/desktops/arcan/wrapper.nix
+@@ -21,7 +21,7 @@ symlinkJoin rec {
+         --set ARCAN_LIBPATH "${placeholder "out"}/lib/" \
+         --set ARCAN_RESOURCEPATH "${placeholder "out"}/share/arcan/resources/" \
+         --set ARCAN_SCRIPTPATH "${placeholder "out"}/share/arcan/scripts/" \
+-        --set ARCAN_STATEBASEPATH "$HOME/.arcan/resources/savestates/"
++        --set ARCAN_STATEBASEPATH "\$HOME/.arcan/resources/savestates/"
+     done
+   '';
+ }
