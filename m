@@ -1,35 +1,80 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.appcenter: 3.5.1 -> 3.6.0
-Date: Sat, 17 Jul 2021 03:35:52 +0000
-Message-ID: <130423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.appcenter: 3.5.1 -> 3.6.0
+Date: Sat, 17 Jul 2021 03:35:53 +0000
+Message-ID: <130423.patch.f08f87587912@nixpkgs.nixlore.dev>
+In-Reply-To: <130423@nixpkgs.nixlore.dev>
+References: <130423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130423/commits/f08f8758791270218e8805eb663fe9b20d0e4e91
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See #121847 and https://github.com/elementary/appcenter/releases/tag/3.6.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130423
-base-commit: 6e5f2d2b0105aea7aa925dd9eaa61d59317fcefe
+ .../pantheon/apps/appcenter/default.nix        | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+index a3e75d231f19..556b67aeafe8 100644
+--- a/pkgs/desktops/pantheon/apps/appcenter/default.nix
++++ b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+@@ -7,7 +7,6 @@
+ , elementary-gtk-theme
+ , elementary-icon-theme
+ , fetchFromGitHub
+-, fetchpatch
+ , flatpak
+ , gettext
+ , glib
+@@ -15,6 +14,7 @@
+ , gtk3
+ , json-glib
+ , libgee
++, libhandy
+ , libsoup
+ , libxml2
+ , meson
+@@ -25,30 +25,20 @@
+ , python3
+ , vala
+ , polkit
+-, libhandy_0
+ , wrapGAppsHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "appcenter";
+-  version = "3.5.1";
++  version = "3.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "MsaXdmL+M+NYAJrrwluleeNxqQg0soFbO/G/FqibBFI=";
++    sha256 = "0kwqgilhyrj2nbvw5y34nzch5h9jnrg1a1n333qdsx4ax6yrxh4j";
+   };
+ 
+-  patches = [
+-    # Allow build with appstream 0.14.x
+-    # https://github.com/elementary/appcenter/pull/1493
+-    (fetchpatch {
+-      url = "https://github.com/elementary/appcenter/commit/5807dd13fe3c715f26225aed8d7a0abdea0c2a64.patch";
+-      sha256 = "BvEahG9lU9ZdgooFDFhm5evRvnKVcmcHLdmZPb85gbo=";
+-    })
+-  ];
+-
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = "pantheon.${pname}";
+@@ -78,7 +68,7 @@ stdenv.mkDerivation rec {
+     gtk3
+     json-glib
+     libgee
+-    libhandy_0 # doesn't support libhandy-1 yet
++    libhandy
+     libsoup
+     libxml2
+     packagekit
