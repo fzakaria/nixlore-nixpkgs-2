@@ -1,56 +1,64 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] release-haskell: stop building musl integer-simple GHCs
-Date: Sat, 17 Jul 2021 09:31:40 +0000
-Message-ID: <130441.patch.b0a42925f191@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] release-haskell: build a few haskell packages with musl
+Date: Sat, 17 Jul 2021 09:31:41 +0000
+Message-ID: <130441.patch.5b6f2ae03d2e@nixpkgs.nixlore.dev>
 In-Reply-To: <130441@nixpkgs.nixlore.dev>
 References: <130441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441/commits/b0a42925f191a3900932e47565f960893b11012d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441/commits/5b6f2ae03d2eef42a8ac00a3e567fc20d2c310c3
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-integer-simple GHCs appear to be broken when linking against musl and
-non-static-linking.
+This is helpful to get a small cache going for people
+who want musl-enabled packages.
 ---
- pkgs/top-level/release-haskell.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ pkgs/top-level/release-haskell.nix | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index c2e81ddbb428..55824ff10001 100644
+index 55824ff10001..233da8ee1b6d 100644
 --- a/pkgs/top-level/release-haskell.nix
 +++ b/pkgs/top-level/release-haskell.nix
-@@ -94,13 +94,6 @@ let
-       nixosTests.agda = (packagePlatforms pkgs.nixosTests).agda;
-       agdaPackages = packagePlatforms pkgs.agdaPackages;
+@@ -81,8 +81,16 @@ let
  
--      pkgsMusl.haskell.compiler = packagePlatforms pkgs.pkgsMusl.haskell.compiler // {
--        # remove musl ghc865Binary since it is known to be broken and
--        # causes an evaluation error on darwin.
--        # TODO: remove ghc865Binary altogether and use ghc8102Binary
--        ghc865Binary = {};
--      };
--
-       # top-level packages that depend on haskellPackages
-       inherit (pkgsPlatforms)
-         agda
-@@ -208,6 +201,18 @@ let
+   recursiveUpdateMany = builtins.foldl' lib.recursiveUpdate {};
  
-       elmPackages.elm = pkgsPlatforms.elmPackages.elm;
- 
-+      # GHCs linked to musl.
-+      pkgsMusl.haskell.compiler = packagePlatforms pkgs.pkgsMusl.haskell.compiler // {
-+        # remove musl ghc865Binary since it is known to be broken and
-+        # causes an evaluation error on darwin.
-+        # TODO: remove ghc865Binary altogether and use ghc8102Binary
-+        ghc865Binary = {};
+-  staticHaskellPackagesPlatforms =
+-    packagePlatforms pkgs.pkgsStatic.haskell.packages.integer-simple.ghc8104;
++  removeMany = itemsToRemove: list: lib.foldr lib.remove list itemsToRemove;
 +
-+        # remove integer-simple because it appears to be broken with
-+        # musl and non-static-linking.
-+        integer-simple = {};
-+      };
++  removePlatforms = platformsToRemove: packageSet:
++    lib.mapAttrsRecursive
++      (_: val:
++        if lib.isList val
++          then removeMany platformsToRemove val
++          else val
++      )
++      packageSet;
+ 
+   jobs = recursiveUpdateMany [
+     (mapTestOn {
+@@ -213,6 +221,21 @@ let
+         integer-simple = {};
+       };
+ 
++      # Get some cache going for MUSL-enabled GHC.
++      pkgsMusl.haskellPackages =
++        removePlatforms
++          [
++            "aarch64-linux" # aarch64 does not appear to be supported
++            "x86_64-darwin" # musl only supports linux
++          ]
++          {
++            inherit (packagePlatforms pkgs.pkgsMusl.haskellPackages)
++              hello
++              lens
++              random
++              ;
++          };
 +
        # Test some statically linked packages to catch regressions
        # and get some cache going for static compilation with GHC.
