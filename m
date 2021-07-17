@@ -1,45 +1,34 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdcat: fix wezterm detection through TERM
-Date: Sat, 17 Jul 2021 20:16:52 +0000
-Message-ID: <130484.patch.983daf98f7ba@nixpkgs.nixlore.dev>
-In-Reply-To: <130484@nixpkgs.nixlore.dev>
-References: <130484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] facedetect: deprecate phases
+Date: Sat, 17 Jul 2021 20:17:52 +0000
+Message-ID: <130485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130484/commits/983daf98f7bad12cadeb4253747329669fe13ea7
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130485
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdcat/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
+#28910
 
-diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-index beedabe34ae8..93f65f45d375 100644
---- a/pkgs/tools/text/mdcat/default.nix
-+++ b/pkgs/tools/text/mdcat/default.nix
-@@ -8,6 +8,7 @@
- , Security
- , ansi2html
- , installShellFiles
-+, fetchpatch
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -21,6 +22,14 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-aJ7rL+EKa5zWmCmekVuRmdeOwTmVo0IQ+GJ8Ga4iTI0=";
-   };
- 
-+  patches = [
-+    # detect wezterm through TERM again which was removed in 0.23.1
-+    (fetchpatch {
-+      url = "https://github.com/lunaryorn/mdcat/commit/a897b223904748a47c277f7c9a07d59e7d5c916b.patch";
-+      sha256 = "sha256-tSeNyrlqoGvlfQ3xMRkvqZ7HajMvPCIk7kyt/sVjmTo=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkg-config asciidoctor installShellFiles ];
-   buildInputs = [ openssl ]
-     ++ lib.optional stdenv.isDarwin Security;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130485
+base-commit: 99c4a492043dbf1ad93146b7bd4ee40ba62368bd
