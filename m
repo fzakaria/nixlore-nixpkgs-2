@@ -1,27 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: document plugins
-Date: Sat, 17 Jul 2021 19:40:45 +0000
-Message-ID: <130206.rc671735812@nixpkgs.nixlore.dev>
-In-Reply-To: <130206.rc670725386@nixpkgs.nixlore.dev>
-References: <130206@nixpkgs.nixlore.dev> <130206.rc670725386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] totem-pl-parser: support cross-compilation
+Date: Sat, 17 Jul 2021 19:41:09 +0000
+Message-ID: <130479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130206#discussion_r671735812
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130479
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -154,6 +154,43 @@ in
-> [...]
-> +the required tree-sitter grammars at run time with `:TSInstall`. This works
-> +poorly on NixOS.  Instead, to install the `nvim-treesitter` plugins with a set
-> +of precompiled grammars, you can use `nvim-treesitter.withPlugins` function:
-> +
-> +```nix
-> +{ pkgs, ... }:
-> +{
-> +  environment.systemPackages = [
+###### Motivation for this change
 
-The first 5 snippets in the "Vim" sections show just the package override...
+Support cross-compilation. Disables introspection.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130479
+base-commit: 0839cf1d45bc216bd83eef75296aa3b8835c8135
