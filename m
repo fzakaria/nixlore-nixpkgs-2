@@ -1,23 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: use sha256
-Date: Sat, 17 Jul 2021 15:08:13 +0000
-Message-ID: <130097.rc671708048@nixpkgs.nixlore.dev>
-In-Reply-To: <130097.rc668900162@nixpkgs.nixlore.dev>
-References: <130097@nixpkgs.nixlore.dev> <130097.rc668900162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debugedit-unstable: init at e04296ddf / 2021-07-05
+Date: Sat, 17 Jul 2021 15:10:26 +0000
+Message-ID: <130419.rc671708337@nixpkgs.nixlore.dev>
+In-Reply-To: <130419.rc671700443@nixpkgs.nixlore.dev>
+References: <130419@nixpkgs.nixlore.dev> <130419.rc671700443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130097#discussion_r671708048
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130419#discussion_r671708337
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/fixHashes.awk b/pkgs/tools/typesetting/tex/texlive/fixHashes.awk
-> @@ -10,7 +10,7 @@ BEGIN {
->      print "No match for \""$0"\"" > "/dev/stderr"
->      exit 1
->    }
-> -  cmd="nix-hash --type sha1 --base32 "$0
-> +  cmd="nix-hash --type sha256 --base32 "$0
+> diff --git a/pkgs/development/tools/misc/debugedit/default.nix b/pkgs/development/tools/misc/debugedit/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  preBuild = ''
+> +    patchShebangs scripts/find-debuginfo.in
+> +  '';
+> +
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
+> +    description = "debugedit provides programs and scripts for creating debuginfo and source file distributions, collect build-ids and rewrite source paths in DWARF data for debugging, tracing and profiling.";
 
-I'm not sure what the best way to handle this is.
+Please do.
