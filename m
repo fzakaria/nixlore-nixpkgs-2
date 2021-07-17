@@ -1,33 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pypy: 7.3.3 -> 7.3.5, provide python 3.7
-Date: Sat, 17 Jul 2021 03:26:23 +0000
-Message-ID: <130422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pypy: fix for sandboxed darwin
+Date: Sat, 17 Jul 2021 03:26:24 +0000
+Message-ID: <130422.patch.b43959a817c1@nixpkgs.nixlore.dev>
+In-Reply-To: <130422@nixpkgs.nixlore.dev>
+References: <130422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130422/commits/b43959a817c115d92d5adcf7c6db80e58aa22e92
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The implementation of multiprocessing.cpu_count() tries to call the
+impure sysctl binary. In the sandbox that fails, so cffi bindings are
+not generated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130422
-base-commit: 6e5f2d2b0105aea7aa925dd9eaa61d59317fcefe
+ pkgs/development/interpreters/python/pypy/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index a5ba4983e43c..1f229c7d34e2 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -84,6 +84,9 @@ in with passthru; stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
++    substituteInPlace lib_pypy/pypy_tools/build_cffi_imports.py \
++      --replace "multiprocessing.cpu_count()" "$NIX_BUILD_CORES"
++
+     substituteInPlace "lib-python/${if isPy3k then "3/tkinter/tix.py" else "2.7/lib-tk/Tix.py"}" --replace "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tix}/lib'"
+ 
+     sed -i "s@libraries=\['sqlite3'\]\$@libraries=['sqlite3'], include_dirs=['${sqlite.dev}/include'], library_dirs=['${sqlite.out}/lib']@" lib_pypy/_sqlite3_build.py
