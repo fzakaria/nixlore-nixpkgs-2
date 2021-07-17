@@ -1,34 +1,31 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runningx: deprecate phases
-Date: Sat, 17 Jul 2021 19:27:26 +0000
-Message-ID: <130478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runningx: deprecate phases
+Date: Sat, 17 Jul 2021 19:27:27 +0000
+Message-ID: <130478.patch.a80435dac232@nixpkgs.nixlore.dev>
+In-Reply-To: <130478@nixpkgs.nixlore.dev>
+References: <130478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130478/commits/a80435dac232370e96bc41ae05790ae7ce5deb13
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130478
-base-commit: 99c4a492043dbf1ad93146b7bd4ee40ba62368bd
+ pkgs/tools/X11/runningx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/X11/runningx/default.nix b/pkgs/tools/X11/runningx/default.nix
+index ae0e5b89a619..b3b5233564af 100644
+--- a/pkgs/tools/X11/runningx/default.nix
++++ b/pkgs/tools/X11/runningx/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ libX11 ];
+ 
+-  phases = [ "buildPhase" "installPhase" ];
++  dontUnpack = true;
+ 
+   buildPhase = ''
+     cc -O2 -o RunningX $(pkg-config --cflags --libs x11) $src
