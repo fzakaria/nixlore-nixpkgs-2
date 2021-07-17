@@ -2,11 +2,11 @@ From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] various: cleanup of "inherit version;"
 Date: Sat, 17 Jul 2021 20:13:19 +0000
-Message-ID: <130469.c881954278@nixpkgs.nixlore.dev>
+Message-ID: <130469.c881954280@nixpkgs.nixlore.dev>
 In-Reply-To: <130469@nixpkgs.nixlore.dev>
 References: <130469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130469#issuecomment-881954278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130469#issuecomment-881954280
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
