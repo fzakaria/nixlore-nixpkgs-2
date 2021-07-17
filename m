@@ -1,35 +1,36 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Christian Kauhaus" <christian@kauhaus.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vulnix: 1.9.6 -> 1.10.0
-Date: Sat, 17 Jul 2021 11:38:41 +0000
-Message-ID: <130446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vulnix: 1.9.6 -> 1.10.0
+Date: Sat, 17 Jul 2021 11:38:42 +0000
+Message-ID: <130446.patch.eaabfecab3f9@nixpkgs.nixlore.dev>
+In-Reply-To: <130446@nixpkgs.nixlore.dev>
+References: <130446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130446/commits/eaabfecab3f9fb9bc5c2bfebf54b993e221be6b2
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update vulnix to the current version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (Ubuntu)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130446
-base-commit: 1ae6c6e92104ae774c5d7fb763001ea3d470748e
+ pkgs/tools/security/vulnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/vulnix/default.nix b/pkgs/tools/security/vulnix/default.nix
+index a7ce0fb4b6e4..d49c1e925dc1 100644
+--- a/pkgs/tools/security/vulnix/default.nix
++++ b/pkgs/tools/security/vulnix/default.nix
+@@ -6,11 +6,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "vulnix";
+-  version = "1.9.6";
++  version = "1.10.0";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0anyxmqgn4kx102l3qjhh1f2b0cg7mnlapfhriyjw0zyy5gyqvng";
++    sha256 = "1d5mqpc4g1wkqcwxp8m9k130i3ii3q7n1n4b1fyb5wijidmyn3xv";
+   };
+ 
+   outputs = [ "out" "doc" "man" ];
