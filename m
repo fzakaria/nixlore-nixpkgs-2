@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: 2.33-45 -> 2.33-47
-Date: Sat, 17 Jul 2021 20:19:26 +0000
-Message-ID: <130412.closed.1626553166@nixpkgs.nixlore.dev>
-In-Reply-To: <130412@nixpkgs.nixlore.dev>
-References: <130412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cgoban: init at 3.5.23
+Date: Sat, 17 Jul 2021 20:20:03 +0000
+Message-ID: <130285.rc671739441@nixpkgs.nixlore.dev>
+In-Reply-To: <130285.rc670656672@nixpkgs.nixlore.dev>
+References: <130285@nixpkgs.nixlore.dev> <130285.rc670656672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130412
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130285#discussion_r671739441
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/games/cgoban/default.nix b/pkgs/games/cgoban/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +, stdenv
+> +, writers
+> +, fetchurl
+> +, adoptopenjdk-jre-bin
+> +, ver ? "3.5.23"
+> +, hash ? "0srw1hqr9prgr9dagfbh2j6p9ivaj40kdpyhs6zjkg7lhnnrrrcv" }:
+> +let
+> +  cgoban_jar = stdenv.mkDerivation rec {
+
+You can get the value of out with ``placeholder "out"``.
