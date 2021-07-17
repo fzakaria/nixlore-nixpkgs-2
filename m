@@ -1,30 +1,46 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: archivy fails to run
-Date: Sat, 17 Jul 2021 15:16:11 +0000
-Message-ID: <130460.c881913460@nixpkgs.nixlore.dev>
-In-Reply-To: <130460@nixpkgs.nixlore.dev>
-References: <130460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustPlatform.importCargoLock: add an assert for old Cargo.locks
+Date: Sat, 17 Jul 2021 15:21:08 +0000
+Message-ID: <130462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130460#issuecomment-881913460
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130462
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[milan@nixos-t14s:~]$ nix-info
-system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.3.12, channels(root): "nixos-21.11pre302265.c6c4a3d45ab, nixos-hardware", nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixos
+near the end of 2019, the default Cargo.lock format was changed to
+[[package]]
+checksum = ...
 
-[milan@nixos-t14s:~]$ archivy
-Traceback (most recent call last):
-  File "/nix/store/h12d4jkr5igry869a1pn0awck2wxcji3-archivy-1.4.0/bin/.archivy-wrapped", line 6, in <module>
-    from archivy.cli import cli
-  File "/nix/store/h12d4jkr5igry869a1pn0awck2wxcji3-archivy-1.4.0/lib/python3.8/site-packages/archivy/__init__.py", line 11, in <module>
-    from archivy.api import api_bp
-  File "/nix/store/h12d4jkr5igry869a1pn0awck2wxcji3-archivy-1.4.0/lib/python3.8/site-packages/archivy/api.py", line 8, in <module>
-    from archivy.models import DataObj, User
-  File "/nix/store/h12d4jkr5igry869a1pn0awck2wxcji3-archivy-1.4.0/lib/python3.8/site-packages/archivy/models.py", line 2, in <module>
-    from pkg_resources import require
-ModuleNotFoundError: No module named 'pkg_resources'
-```
+This is what importCargoLock assumes. If the crate had not been `cargo
+update`'d with a more recent toolchain than the one with the new
+format as default, importCargoLock would fail when trying to access
+pkg.checksum.
+
+I ran into such a case (shamefully, in my own crate) and it took me a
+while to figure out what was going on, so here is an assert with a
+more user friendly message and a hint.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130462
+base-commit: 20117e607d3dd91bef0136220e0056c0827e2854
