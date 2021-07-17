@@ -1,40 +1,83 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Ilan Joselevich" <56614642+Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/99] pantheon.elementary-icon-theme: 5.3.1 -> 6.0.0
-Date: Sat, 17 Jul 2021 05:39:56 +0000
-Message-ID: <130425.patch.1553200aac53@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/99] ookla-speedtest: init at 1.0.0 (#130300)
+Date: Sat, 17 Jul 2021 05:39:57 +0000
+Message-ID: <130425.patch.d874ac6bef46@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/1553200aac534a45a22df24d9f96b3b22898796d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/d874ac6bef46b60e6b560573d0ac049c7e4965ff
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../pantheon/artwork/elementary-icon-theme/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/ookla-speedtest/default.nix    | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/tools/networking/ookla-speedtest/default.nix
 
-diff --git a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
-index 55935b2ee0e0..bd4845172c52 100644
---- a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
-+++ b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/tools/networking/ookla-speedtest/default.nix b/pkgs/tools/networking/ookla-speedtest/default.nix
+new file mode 100644
+index 000000000000..200b488cf714
+--- /dev/null
++++ b/pkgs/tools/networking/ookla-speedtest/default.nix
+@@ -0,0 +1,43 @@
++{ lib, stdenv, fetchurl }:
++
++let
++  pname = "ookla-speedtest";
++  version = "1.0.0";
++
++  srcs = {
++    x86_64-linux = fetchurl {
++      url = "https://install.speedtest.net/app/cli/${pname}-${version}-x86_64-linux.tgz";
++      sha256 = "sha256-X+ICjw1EJ+T0Ix2fnPcOZpG7iQpwY211Iy/k2XBjMWg=";
++    };
++    aarch64-linux = fetchurl {
++      url = "https://install.speedtest.net/app/cli/${pname}-${version}-aarch64-linux.tgz";
++      sha256 = "sha256-BzaE3DSQUIygGwTFhV4Ez9eX/tM/bqam7cJt+8b2qp4=";
++    };
++  };
++in
++
++stdenv.mkDerivation rec {
++  inherit pname version;
++
++  src = srcs.${stdenv.hostPlatform.system};
++
++  setSourceRoot = ''
++    sourceRoot=$PWD
++  '';
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  installPhase = ''
++    install -D speedtest $out/bin/speedtest
++    install -D speedtest.5 $out/share/man/man5/speedtest.5
++  '';
++
++  meta = with lib; {
++    description = "Command line internet speedtest tool by Ookla";
++    homepage = "https://www.speedtest.net/apps/cli";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ kranzes ];
++    platforms = lib.attrNames srcs;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 134d26935606..24c563cf7760 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17682,6 +17682,8 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "elementary-icon-theme";
--  version = "5.3.1";
-+  version = "6.0.0";
+   oobicpl = callPackage ../development/libraries/science/biology/oobicpl { };
  
-   repoName = "icons";
- 
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = repoName;
-     rev = version;
--    sha256 = "sha256-6XFzjpuHpGIZ+azkPuFcSF7p66sDonwLwjvlNBZDRmc=";
-+    sha256 = "0k94zi8fzi0nf5q471fmrlz8jjkv8m6vav1spzv7ynkg2hik8d9b";
++  ookla-speedtest = callPackage ../tools/networking/ookla-speedtest { };
++
+   openalSoft = callPackage ../development/libraries/openal-soft {
+     inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit AudioToolbox;
    };
- 
-   passthru = {
