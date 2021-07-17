@@ -1,29 +1,33 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] spirv-llvm-translator: 8.0.1 -> 12.0.0
-Date: Sat, 17 Jul 2021 15:33:03 +0000
-Message-ID: <130127.c881915765@nixpkgs.nixlore.dev>
-In-Reply-To: <130127@nixpkgs.nixlore.dev>
-References: <130127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.editables: init at 0.2
+Date: Sat, 17 Jul 2021 15:38:38 +0000
+Message-ID: <130463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130127#issuecomment-881915765
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130463
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fails on macos 10.15:
+###### Motivation for this change
 
-```
-builder for '/nix/store/qypy7p9w5jvgpjf9yg1rack9b4hmrfws-spirv-llvm-translator-12.0.0.drv' failed with exit code 1; last 10 log lines:
-  --------------------------
-  |diff --git a/test/transcoding/enqueue_kernel.ll b/test/transcoding/enqueue_kernel.ll
-  |index 1f0b360..761043e 100644
-  |--- a/test/transcoding/enqueue_kernel.ll
-  |+++ b/test/transcoding/enqueue_kernel.ll
-  --------------------------
-  File to patch:
-  Skip this patch? [y]
-  Skipping patch.
-  9 out of 9 hunks ignored
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130463
+base-commit: fb7a4364eed25089dab218c811e26bda7ad91b00
