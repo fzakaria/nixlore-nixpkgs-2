@@ -1,55 +1,72 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Partially revert "various: cleanup of 'inherit version;'"
-Date: Sat, 17 Jul 2021 21:08:46 +0000
-Message-ID: <130492.c881960162@nixpkgs.nixlore.dev>
-In-Reply-To: <130492@nixpkgs.nixlore.dev>
-References: <130492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-command-time: deprecate phases
+Date: Sat, 17 Jul 2021 21:09:05 +0000
+Message-ID: <130488.c881960191@nixpkgs.nixlore.dev>
+In-Reply-To: <130488@nixpkgs.nixlore.dev>
+References: <130488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130492#issuecomment-881960162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130488#issuecomment-881960191
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130492` at 0e5cfdb8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130488` at 84abd5c2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  10 packages built successfully:
+  1 package built successfully:
 
-- direnv
-- edid-generator
-- grml-zsh-config
-- passExtensions.pass-tomb
-- tomb
-- zsh
-- zsh-autosuggestions
-- zsh-powerlevel10k
-- zsh-syntax-highlighting
-- zthrottle
+- zsh-command-time
 
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/shells/zsh/zsh-command-time/default.nix:28:3:
+```
+   |
+28 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/shells/zsh/zsh-command-time/default.nix:24:3:
+```
+   |
+24 |   installPhase = ''
+   |   ^
+```
 --------
 
-Result of `nixpkgs-review pr 130492` at 0e5cfdb8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130488` at 84abd5c2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built successfully:
 
-- aliceml <https://gist.github.com/818c9faff7f5ef651abdfd288030dc79>
+- zsh-command-time
 
-  13 packages built successfully:
+  2 suggestions:
 
-- direnv
-- edid-generator
-- gitstatus
-- grml-zsh-config
-- passExtensions.pass-tomb
-- timedoctor
-- tomb
-- vimPlugins.direnv-vim
-- zsh
-- zsh-autosuggestions
-- zsh-powerlevel10k
-- zsh-syntax-highlighting
-- zthrottle
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/shells/zsh/zsh-command-time/default.nix:28:3:
+```
+   |
+28 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/shells/zsh/zsh-command-time/default.nix:24:3:
+```
+   |
+24 |   installPhase = ''
+   |   ^
+```
