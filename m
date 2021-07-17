@@ -1,55 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/99] svgbob: 0.4.2 -> 0.5.3
-Date: Sat, 17 Jul 2021 05:39:36 +0000
-Message-ID: <130425.patch.8bd9288cc596@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/99] libconfig: fix static build
+Date: Sat, 17 Jul 2021 05:39:37 +0000
+Message-ID: <130425.patch.9ad40cc7a3dd@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/8bd9288cc596f60feecde7f2857915dc51982d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/9ad40cc7a3dda553bfda59f37897cb6ebdcf2026
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+the examples are linked dynamically which (obviously) fails if the lib
+has been built statically
 ---
- pkgs/tools/graphics/svgbob/default.nix | 23 +++++++----------------
- 1 file changed, 7 insertions(+), 16 deletions(-)
+ pkgs/development/libraries/libconfig/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
-index b9784a85b2da..1f72243293e8 100644
---- a/pkgs/tools/graphics/svgbob/default.nix
-+++ b/pkgs/tools/graphics/svgbob/default.nix
-@@ -1,25 +1,16 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{ lib, rustPlatform, fetchCrate }:
+diff --git a/pkgs/development/libraries/libconfig/default.nix b/pkgs/development/libraries/libconfig/default.nix
+index 10d688d89b6c..eeec5d0bc8f8 100644
+--- a/pkgs/development/libraries/libconfig/default.nix
++++ b/pkgs/development/libraries/libconfig/default.nix
+@@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
  
- rustPlatform.buildRustPackage rec {
-   pname = "svgbob";
--  version = "0.4.2";
-+  version = "0.5.3";
+   doCheck = true;
  
--  src = fetchFromGitHub {
--    owner = "ivanceras";
--    repo = pname;
--    rev = "0febc4377134a2ea3b3cd43ebdf5ea688a0e7432";
--    sha256 = "1n0w5b3fjgbczy1iw52172x1p3y1bvw1qpz77fkaxkhrkgfd7vwr";
-+  src = fetchCrate {
-+    inherit version;
-+    crateName = "svgbob_cli";
-+    sha256 = "1gi8h4wzpi477y1gwi4708pn2kr65934a4dmphbhwppxbw447qiw";
-   };
--  sourceRoot = "source/svgbob_cli";
--  postPatch = ''
--    substituteInPlace ../svgbob/src/lib.rs \
--      --replace '#![deny(warnings)]' ""
--  '';
- 
--  cargoSha256 = "1jyycr95gjginx6bzmay9b5dbpnbwdqbv13w1qy58znicsmh3v8a";
--
--  # Test tries to build outdated examples
--  doCheck = false;
-+  cargoSha256 = "1x8phpllwm12igaachghwq6wgxl7nl8bhh7xybfrmn447viwxhq2";
+-  configureFlags = lib.optional stdenv.targetPlatform.isWindows "--disable-examples";
++  configureFlags = lib.optional
++    (stdenv.targetPlatform.isWindows || stdenv.hostPlatform.isStatic)
++    "--disable-examples";
  
    meta = with lib; {
-     description = "Convert your ascii diagram scribbles into happy little SVG";
+     homepage = "http://www.hyperrealm.com/libconfig";
