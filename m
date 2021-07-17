@@ -1,17 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsi686Linux.llvmPackages_12.compiler-rt: fix build
-Date: Sat, 17 Jul 2021 21:02:38 +0000
-Message-ID: <130157.c881959536@nixpkgs.nixlore.dev>
-In-Reply-To: <130157@nixpkgs.nixlore.dev>
-References: <130157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sshuttle: format, cleanup, remove extra test dependencies
+Date: Sat, 17 Jul 2021 21:03:25 +0000
+Message-ID: <130496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130157#issuecomment-881959536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130496
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can confirm this fixes build on i686. Is this patch even needed on non-i686? If not, it's annoying that this results in a rebuild for all archs.
+###### Motivation for this change
 
-We should not apply it unconditional even if it causes extra rebuilds because it would cause bitrot.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130496
+base-commit: ee252b7812427900a290074538555b33b6f5bb2a
