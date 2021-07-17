@@ -1,45 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ahldr" <ahldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: cleanup of "inherit version;"
-Date: Sat, 17 Jul 2021 20:13:19 +0000
-Message-ID: <130469.c881954280@nixpkgs.nixlore.dev>
-In-Reply-To: <130469@nixpkgs.nixlore.dev>
-References: <130469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scli: 0.6.3 -> 0.6.4
+Date: Sat, 17 Jul 2021 20:14:52 +0000
+Message-ID: <130483.c881954490@nixpkgs.nixlore.dev>
+In-Reply-To: <130483@nixpkgs.nixlore.dev>
+References: <130483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130469#issuecomment-881954280
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130483#issuecomment-881954490
+X-GitHub-Login: ahldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages marked as broken and skipped:
-
-- gnuradio3_7Packages.ais
-- gnuradio3_7Packages.gsm
-- gnuradio3_7Packages.osmosdr
-
-  1 package failed to build:
-
-- pothos
-
-  17 packages built:
-
-- cubicsdr
-- dump1090
-- gnss-sdr
-- gnuradio3_8Packages.ais
-- gnuradio3_8Packages.osmosdr
-- gqrx
-- libbladeRF
-- maude
-- python38Packages.soapysdr-with-plugins
-- python39Packages.soapysdr-with-plugins
-- qradiolink
-- rtl_433
-- sdrangel
-- soapybladerf
-- soapysdr-with-plugins
-- welle-io
-- wishbone-tool
+I can't run `nixpkgs-review` atm because I have an M1 macbook and it has a small fit when running on an `aarch64-darwin` system, I apologize for leaving that out.
