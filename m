@@ -1,40 +1,36 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "Ninlives" <Ninlives@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python2Packages.convertdate: fix hash
-Date: Sat, 17 Jul 2021 07:06:27 +0000
-Message-ID: <130428.patch.61ed04ae69ce@nixpkgs.nixlore.dev>
-In-Reply-To: <130428@nixpkgs.nixlore.dev>
-References: <130428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pam: allow users to set the path to store yubikey challenge file
+Date: Sat, 17 Jul 2021 07:09:41 +0000
+Message-ID: <130429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130428/commits/61ed04ae69cef94e2932666d7388060b3d879dfc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130429
+X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This derivation was introduced in commit
-e1d60a05af55daadaeaf85d14869459b9b8c9635 with version 2.2.2 but the
-sha256 hash in that commit actually corresponded to version 2.2.1,
-as you can see below:
 
-$ nix-prefetch-github --rev "v2.2.1" fitnr convertdate | jq '.sha256'
-"1xgi7x9b9kxm0q51bqnmwdm5lp8vwhx5yk4d1b23r37spz9dbhw5"
+###### Motivation for this change
 
-(cherry picked from commit 3e84c7ea0d3872e660ba0f3a8c2a0971e7df5dd6)
+According to the [official document](https://developers.yubico.com/yubico-pam/Authentication_Using_Challenge-Response.html), users may wish to move the yubikey challenge file to another system-wide path
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/convertdate/2.2.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/convertdate/2.2.x.nix b/pkgs/development/python-modules/convertdate/2.2.x.nix
-index d67f4c5a3449..1145a61ca4f0 100644
---- a/pkgs/development/python-modules/convertdate/2.2.x.nix
-+++ b/pkgs/development/python-modules/convertdate/2.2.x.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = "fitnr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1xgi7x9b9kxm0q51bqnmwdm5lp8vwhx5yk4d1b23r37spz9dbhw5";
-+    sha256 = "07x1j6jgkmrzdpv2lhpp4n16621mpmlylvwdwsggdjivhzvc3x9q";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/130429
+base-commit: 0bcd68b1ef2eda0cbf960f2f5cbfc5bea1fc74b9
