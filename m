@@ -1,60 +1,81 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/61] release-haskell: add docs for removeMany and removePlatforms
-Date: Sat, 17 Jul 2021 05:30:21 +0000
-Message-ID: <130424.patch.f8592f6ba511@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/61] release-haskell: move back to using accumulateDerivations for staticHaskellPackages
+Date: Sat, 17 Jul 2021 05:30:22 +0000
+Message-ID: <130424.patch.aca8a4e36d48@nixpkgs.nixlore.dev>
 In-Reply-To: <130424@nixpkgs.nixlore.dev>
 References: <130424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130424/commits/f8592f6ba511ecc75c8b51ea84c41d4d2f688591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130424/commits/aca8a4e36d48d6fb2e1af8718930721002de7f27
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-haskell.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ pkgs/top-level/release-haskell.nix | 39 +++++++++++-------------------
+ 1 file changed, 14 insertions(+), 25 deletions(-)
 
 diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 233da8ee1b6d..9ae66ab44149 100644
+index 9ae66ab44149..636f0f2b15ec 100644
 --- a/pkgs/top-level/release-haskell.nix
 +++ b/pkgs/top-level/release-haskell.nix
-@@ -81,8 +81,37 @@ let
+@@ -18,18 +18,22 @@ let
+   };
  
-   recursiveUpdateMany = builtins.foldl' lib.recursiveUpdate {};
+   inherit (releaseLib)
+-    pkgs
+-    packagePlatforms
++    lib
+     mapTestOn
+-    aggregate
++    packagePlatforms
++    pkgs
+     ;
  
-+  # Remove multiple elements from a list at once.
+-  inherit (pkgs) lib;
+-
+-  # helper function which traverses a (nested) set
++  # Helper function which traverses a (nested) set
+   # of derivations produced by mapTestOn and flattens
+   # it to a list of derivations suitable to be passed
+   # to `releaseTools.aggregate` as constituents.
++  # Removes all non derivations from the input jobList.
 +  #
-+  # removeMany
-+  #   :: [a]  -- list of elements to remove
-+  #   -> [a]  -- list of elements from which to remove
-+  #   -> [a]
++  # accumulateDerivations :: [ Either Derivation AttrSet ] -> [ Derivation ]
 +  #
-+  # > removeMany ["aarch64-linux" "x86_64-darwin"] ["aarch64-linux" "x86_64-darwin" "x86_64-linux"]
-+  # ["x86_64-linux"]
-   removeMany = itemsToRemove: list: lib.foldr lib.remove list itemsToRemove;
- 
-+  # Recursively remove platforms from the values in an attribute set.
-+  #
-+  # removePlatforms
-+  #   :: [String]
-+  #   -> AttrSet
-+  #   -> AttrSet
-+  #
-+  # > attrSet = {
-+  #     foo = ["aarch64-linux" "x86_64-darwin" "x86_64-linux"];
-+  #     bar.baz = ["aarch64-linux" "x86_64-linux"];
-+  #     bar.quux = ["aarch64-linux" "x86_64-darwin"];
-+  #   }
-+  # > removePlatforms ["aarch64-linux" "x86_64-darwin"] attrSet
-+  # {
-+  #   foo = ["x86_64-linux"];
-+  #   bar = {
-+  #     baz = ["x86_64-linux"];
-+  #     quux = [];
-+  #   };
-+  # }
-   removePlatforms = platformsToRemove: packageSet:
-     lib.mapAttrsRecursive
-       (_: val:
++  # > accumulateDerivations [ drv1 "string" { foo = drv2; bar = { baz = drv3; }; } ]
++  # [ drv1 drv2 drv3 ]
+   accumulateDerivations = jobList:
+     lib.concatMap (
+       attrs:
+@@ -383,25 +387,10 @@ let
+             lib.maintainers.rnhmjoj
+           ];
+         };
+-        constituents = [
+-          # aarch64-linux
+-          #
+-          # TODO: Times out on Hydra
+-          # jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.hello.aarch64-linux
+-          # jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.lens.aarch64-linux
+-          # jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.random.aarch64-linux
+-
+-          # x86_64-darwin
+-          #
+-          # TODO: reenable darwin builds if static libiconv works
+-          # jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.hello.x86_64-darwin
+-          # jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.lens.x86_64-darwin
+-          # jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.random.x86_64-darwin
+-
+-          # x86_64-linux
+-          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.hello.x86_64-linux
+-          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.lens.x86_64-linux
+-          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.random.x86_64-linux
++        constituents = accumulateDerivations [
++          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.hello
++          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.lens
++          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.random
+         ];
+       };
+     }
