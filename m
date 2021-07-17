@@ -1,15 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: update 2021-07-14 -> 2021-07-15
-Date: Sat, 17 Jul 2021 07:19:51 +0000
-Message-ID: <130325.c881848004@nixpkgs.nixlore.dev>
-In-Reply-To: <130325@nixpkgs.nixlore.dev>
-References: <130325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] wireshark: 3.4.6 -> 3.4.7
+Date: Sat, 17 Jul 2021 07:20:13 +0000
+Message-ID: <130430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130325#issuecomment-881848004
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130430
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Bot-based backport to `release-21.05`, triggered by a label in #130401.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130430
+base-commit: 1ad8c705fae1838d8e8a41dc6e65e32c6482c8ac
