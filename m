@@ -1,36 +1,48 @@
-From: "Ninlives" <Ninlives@users.noreply.github.com>
+From: "mlatus" <wqseleven@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam: allow users to set the path to store yubikey challenge file
-Date: Sat, 17 Jul 2021 07:09:41 +0000
-Message-ID: <130429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam: allow users to set the path to store challenge and expected responsed used by yubico_pam
+Date: Sat, 17 Jul 2021 07:09:42 +0000
+Message-ID: <130429.patch.43ca464e37b6@nixpkgs.nixlore.dev>
+In-Reply-To: <130429@nixpkgs.nixlore.dev>
+References: <130429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130429/commits/43ca464e37b6262516e1064408c280f9f141ab97
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-According to the [official document](https://developers.yubico.com/yubico-pam/Authentication_Using_Challenge-Response.html), users may wish to move the yubikey challenge file to another system-wide path
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130429
-base-commit: 0bcd68b1ef2eda0cbf960f2f5cbfc5bea1fc74b9
+ nixos/modules/security/pam.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 5699025601f5..9a6c7d178257 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -406,7 +406,7 @@ let
+           ${let oath = config.security.pam.oath; in optionalString cfg.oathAuth
+               "auth requisite ${pkgs.oathToolkit}/lib/security/pam_oath.so window=${toString oath.window} usersfile=${toString oath.usersFile} digits=${toString oath.digits}"}
+           ${let yubi = config.security.pam.yubico; in optionalString cfg.yubicoAuth
+-              "auth ${yubi.control} ${pkgs.yubico-pam}/lib/security/pam_yubico.so mode=${toString yubi.mode} ${optionalString (yubi.mode == "client") "id=${toString yubi.id}"} ${optionalString yubi.debug "debug"}"}
++              "auth ${yubi.control} ${pkgs.yubico-pam}/lib/security/pam_yubico.so mode=${toString yubi.mode} ${optionalString (yubi.challengeResponsePath != null) "chalresp_path=${yubi.challengeResponsePath}"} ${optionalString (yubi.mode == "client") "id=${toString yubi.id}"} ${optionalString yubi.debug "debug"}"}
+           ${optionalString cfg.fprintAuth
+               "auth sufficient ${pkgs.fprintd}/lib/security/pam_fprintd.so"}
+         '' +
+@@ -822,6 +822,16 @@ in
+           Challenge-Response configurations. See the man-page ykpamcfg(1) for further
+           details on how to configure offline Challenge-Response validation.
+ 
++          More information can be found <link
++          xlink:href="https://developers.yubico.com/yubico-pam/Authentication_Using_Challenge-Response.html">here</link>.
++        '';
++      };
++      challengeResponsePath = mkOption {
++        default = null;
++        type = types.path;
++        description = ''
++          If not null, set the path used by yubico pam module where the challenge expected response is stored.
++
+           More information can be found <link
+           xlink:href="https://developers.yubico.com/yubico-pam/Authentication_Using_Challenge-Response.html">here</link>.
+         '';
