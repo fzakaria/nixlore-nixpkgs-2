@@ -1,42 +1,38 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/99] chromium: 91.0.4472.114 -> 91.0.4472.164
-Date: Sat, 17 Jul 2021 05:40:18 +0000
-Message-ID: <130425.patch.27523cad1edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/99] gitea: 1.14.4 -> 1.14.5
+Date: Sat, 17 Jul 2021 05:40:19 +0000
+Message-ID: <130425.patch.4b060bc61f27@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/27523cad1edbfc0afd1a562e3408b2fa913f9483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/4b060bc61f27275c2c6583f6db1c1638944bffc5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/07/stable-channel-update-for-desktop.html
-
-This update includes 8 security fixes. Google is aware of reports that
-an exploit for CVE-2021-30563 exists in the wild.
-
-CVEs:
-CVE-2021-30559 CVE-2021-30541 CVE-2021-30560 CVE-2021-30561
-CVE-2021-30562 CVE-2021-30563 CVE-2021-30564
+ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.14.5
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/version-management/gitea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 3270024d7641..6860612b888d 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "91.0.4472.114",
--    "sha256": "0wbyiwbdazgjjgj9vs56x26q3g9r80a57gfl0f2rfl1j7xwgxiy1",
--    "sha256bin64": "00ac1dyqxpxy1j11jvc5j35bgc629n2f2pll3912gzih4ir0vrys",
-+    "version": "91.0.4472.164",
-+    "sha256": "1g96hk72ds2b0aymgw7yjr0akgx7mkp17i99nk511ncnmni6zrc4",
-+    "sha256bin64": "1j6p2gqlikaibcwa40k46dsm9jlrpbj21lv1snnjw8apjnjfd2wr",
-     "deps": {
-       "gn": {
-         "version": "2021-04-06",
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index 258e81acedfc..bd61d984c620 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -16,12 +16,12 @@ with lib;
+ 
+ buildGoPackage rec {
+   pname = "gitea";
+-  version = "1.14.4";
++  version = "1.14.5";
+ 
+   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
+   src = fetchurl {
+     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
+-    sha256 = "sha256-sl/Vml8QmwZEAd2PIYWQcP7s6NYeomGJQGKhRiddtoo=";
++    sha256 = "sha256-8nwLVpe/5IjXJqO179lN80B/3WGUL3LKM8OWdh/bYOE=";
+   };
+ 
+   unpackPhase = ''
