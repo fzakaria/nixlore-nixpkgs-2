@@ -1,33 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnumake: remove ? null from inputs
-Date: Sat, 17 Jul 2021 19:20:40 +0000
-Message-ID: <130477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnumake: remove ? null from inputs
+Date: Sat, 17 Jul 2021 19:20:41 +0000
+Message-ID: <130477.patch.ad1e9c3a275d@nixpkgs.nixlore.dev>
+In-Reply-To: <130477@nixpkgs.nixlore.dev>
+References: <130477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130477/commits/ad1e9c3a275dc30435aebfd05260b78bf02d9d7f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130477
-base-commit: 0ea3c6b06f7344f2f0359280d723b5206a05e2d3
+ pkgs/development/tools/build-managers/gnumake/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/gnumake/default.nix b/pkgs/development/tools/build-managers/gnumake/default.nix
+index fb9dab54049a..8e0095bb819e 100644
+--- a/pkgs/development/tools/build-managers/gnumake/default.nix
++++ b/pkgs/development/tools/build-managers/gnumake/default.nix
+@@ -1,6 +1,4 @@
+-{ lib, stdenv, fetchurl, guileSupport ? false, pkg-config ? null , guile ? null }:
+-
+-assert guileSupport -> ( pkg-config != null && guile != null );
++{ lib, stdenv, fetchurl, guileSupport ? false, pkg-config, guile }:
+ 
+ let
+   version = "4.3";
