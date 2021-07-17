@@ -1,38 +1,44 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 91/99] runc: 1.0.0 -> 1.0.1
-Date: Sat, 17 Jul 2021 05:40:58 +0000
-Message-ID: <130425.patch.eb7b4bafc5cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 92/99] trezor-suite: 21.6.1 -> 21.7.1
+Date: Sat, 17 Jul 2021 05:40:59 +0000
+Message-ID: <130425.patch.6bc106b60447@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/eb7b4bafc5ccbdfae02d733afcabafc874179d90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/6bc106b60447af44217ea6e112d3736cac00636f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/trezor/trezor-suite/releases/tag/v21.6.2
+https://github.com/trezor/trezor-suite/releases/tag/v21.7.1
 ---
- pkgs/applications/virtualization/runc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/trezor-suite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
-index 8f7a88a21827..2e024c20f41c 100644
---- a/pkgs/applications/virtualization/runc/default.nix
-+++ b/pkgs/applications/virtualization/runc/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
+index 4bb5f1f7a6b4..8d2da4c36650 100644
+--- a/pkgs/applications/blockchains/trezor-suite/default.nix
++++ b/pkgs/applications/blockchains/trezor-suite/default.nix
+@@ -8,7 +8,7 @@
  
- buildGoModule rec {
-   pname = "runc";
--  version = "1.0.0";
-+  version = "1.0.1";
+ let
+   pname = "trezor-suite";
+-  version = "21.6.1";
++  version = "21.7.1";
+   name = "${pname}-${version}";
  
-   src = fetchFromGitHub {
-     owner = "opencontainers";
-     repo = "runc";
-     rev = "v${version}";
--    sha256 = "sha256-slNVSlyJLaqIFF4uJP/7u4M0AkJLQjqkHO5TeKFYgSA=";
-+    sha256 = "sha256-xd46HlZenTNCzmnCGN3x7Ah8pPLwbG9LSMGmiPIPyv0=";
+   suffix = {
+@@ -20,8 +20,8 @@ let
+     url = "https://github.com/trezor/${pname}/releases/download/v${version}/Trezor-Suite-${version}-${suffix}.AppImage";
+     # sha512 hashes are obtained from latest-linux-arm64.yml and latest-linux.yml
+     sha512 = {
+-      aarch64-linux = "sha512-IxWiOJEk2PHdKf4QPHH9Y5rdyhKF3aQCHJe1crS4sYrE+4BLj3rFwRPIIGhJLqzqPyW24Hw/A4lnRnDd/UpsNA==";
+-      x86_64-linux  = "sha512-pSJ+4y9v1ltXun3F4UyQoSTJdaFSelIHx49DBbd180MSbpETecVa7OFadKjlSUKD1sknNXG9MDb2hv7SRNdDYw==";
++      aarch64-linux = "sha512-GEu1Zx3IQws8wsVsZUaIKvC0kTe8l/BBPSdu5q44tDpszmPugz8G/8FDAO/Ra50dzyiHhRheybZPuf2BBGGb7A==";
++      x86_64-linux  = "sha512-ghPbQa/MstzfUOWve1KNwB1t9dxK0+eYunBSoShWKpb85hgK69+ncTmhY8HejT28OkjFnGk6h4PWbrnQetj8MA==";
+     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
    };
  
-   vendorSha256 = null;
