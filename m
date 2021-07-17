@@ -1,38 +1,44 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_1[12].llvm: Disable LBR checks for x64_64
-Date: Sat, 17 Jul 2021 20:48:16 +0000
-Message-ID: <130495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_1[12].llvm: Disable LBR checks for x64_64
+Date: Sat, 17 Jul 2021 20:48:17 +0000
+Message-ID: <130495.patch.4eaec5a0cee4@nixpkgs.nixlore.dev>
+In-Reply-To: <130495@nixpkgs.nixlore.dev>
+References: <130495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130495/commits/4eaec5a0cee450946f88f0f2b8dcd63826c4cd1d
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-LLVM version >=11.0.0 and <=12.0.0 can not be build on an AMD Zen2 architecture.
-The bug is documented upstream in https://bugs.llvm.org/show_bug.cgi?id=48918 and will be fixed with version 12.0.1 .
-
-Since I did not find a way to override the LLVM Nix expression for the Rust build environment, I propose to deactivate the performance related regression tests, by disabling enablePFM.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Package can not compiled on AMD Zen2 architecture.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130495
-base-commit: c2d4ce2808616d558b6cef8a6d270c4930b06c18
+ pkgs/development/compilers/llvm/11/llvm/default.nix | 1 +
+ pkgs/development/compilers/llvm/12/llvm/default.nix | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/11/llvm/default.nix b/pkgs/development/compilers/llvm/11/llvm/default.nix
+index 192cacd6510c..ce50e4c765f9 100644
+--- a/pkgs/development/compilers/llvm/11/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/11/llvm/default.nix
+@@ -19,6 +19,7 @@
+ , enablePFM ? !(stdenv.isDarwin
+   || stdenv.isAarch64 # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
+   || stdenv.isAarch32 # broken for the armv7l builder
++  || stdenv.isx86_64 # broken for AMD Zen2: https://bugs.llvm.org/show_bug.cgi?id=48918
+ )
+ , enablePolly ? false # TODO should be on by default
+ }:
+diff --git a/pkgs/development/compilers/llvm/12/llvm/default.nix b/pkgs/development/compilers/llvm/12/llvm/default.nix
+index 361c6798385d..67fda3fc89b0 100644
+--- a/pkgs/development/compilers/llvm/12/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/12/llvm/default.nix
+@@ -19,6 +19,7 @@
+ , enablePFM ? !(stdenv.isDarwin
+   || stdenv.isAarch64 # broken for Ampere eMAG 8180 (c2.large.arm on Packet) #56245
+   || stdenv.isAarch32 # broken for the armv7l builder
++  || stdenv.isx86_64 # broken for AMD Zen2: https://bugs.llvm.org/show_bug.cgi?id=48918
+ )
+ , enablePolly ? false
+ }:
