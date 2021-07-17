@@ -1,33 +1,52 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mesonpep517: 0.1.9999994 -> 0.2
-Date: Sat, 17 Jul 2021 15:06:42 +0000
-Message-ID: <130461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mesonpep517: 0.1.9999994 -> 0.2
+Date: Sat, 17 Jul 2021 15:06:43 +0000
+Message-ID: <130461.patch.6bbed93e0249@nixpkgs.nixlore.dev>
+In-Reply-To: <130461@nixpkgs.nixlore.dev>
+References: <130461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130461/commits/6bbed93e0249612745c788e81a34659e58ceb08b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130461
-base-commit: ab9a0ee8646b5df4d4e8fa17255ed01c96a34da4
+ .../development/python-modules/mesonpep517/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mesonpep517/default.nix b/pkgs/development/python-modules/mesonpep517/default.nix
+index fd44f3e4480e..8805c2039034 100644
+--- a/pkgs/development/python-modules/mesonpep517/default.nix
++++ b/pkgs/development/python-modules/mesonpep517/default.nix
+@@ -4,7 +4,7 @@
+ , meson
+ , ninja
+ , intreehooks
+-, pytoml
++, toml
+ , pythonOlder
+ }:
+ 
+@@ -12,17 +12,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "mesonpep517";
+-  version = "0.1.9999994";
++  version = "0.2";
+   format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b5bcca61024164c4a51d29e6921ea1f756d54197c8f052e4c66a2b8399aa9349";
++    sha256 = "sha256-Fyo7JfLqHJqbahEjVDt/0xJxOfVLqLn3xNJ4lSB7KIw=";
+   };
+ 
+-  nativeBuildInputs = [ intreehooks  ];
+-
+-  propagatedBuildInputs = [ pytoml ];
++  propagatedBuildInputs = [ toml ];
+ 
+   # postPatch = ''
+   #   # Meson tries to detect ninja as well, so we should patch meson as well.
