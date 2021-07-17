@@ -1,47 +1,46 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/99] Revert "zig: add upstream patch to allow glibc 2.33 builds"
-Date: Sat, 17 Jul 2021 05:40:38 +0000
-Message-ID: <130425.patch.b8130cbd64a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/99] setools: fix build
+Date: Sat, 17 Jul 2021 05:40:39 +0000
+Message-ID: <130425.patch.bf051e91d601@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/b8130cbd64a3c1107a4bc9a5499564a13a644885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/bf051e91d6018e3620e368d4401470694bebd831
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c1d014a975d58112ca678745eb3af5e1206fe1ea.
-The patch was included in 0.8.0 and now was failing to apply.
+I assume it broke with python 3.8 -> 3.9.
+Updating would be another way, but that would require also updating some
+dependencies, and I'm not a selinux person so I chose a simple patch.
 ---
- pkgs/development/compilers/zig/default.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/os-specific/linux/setools/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
-index 9a01373cf2b2..60ca574f1ccb 100644
---- a/pkgs/development/compilers/zig/default.nix
-+++ b/pkgs/development/compilers/zig/default.nix
-@@ -4,7 +4,6 @@
- , llvmPackages
- , libxml2
- , zlib
--, fetchpatch
+diff --git a/pkgs/os-specific/linux/setools/default.nix b/pkgs/os-specific/linux/setools/default.nix
+index 0da84ab1cefd..842a525353d4 100644
+--- a/pkgs/os-specific/linux/setools/default.nix
++++ b/pkgs/os-specific/linux/setools/default.nix
+@@ -1,5 +1,6 @@
+ { lib, fetchFromGitHub, python3
+ , libsepol, libselinux, checkpolicy
++, fetchpatch
+ , withGraphics ? false
  }:
  
- let
-@@ -21,14 +20,6 @@ stdenv.mkDerivation rec {
-     hash = "sha256-bILjcKX8jPl2n1HRYvYRb7jJkobwqmSJ+hHXSn9n2ag=";
+@@ -17,6 +18,13 @@ buildPythonApplication rec {
+     sha256 = "0vr20bi8w147z5lclqz1l0j1b34137zg2r04pkafkgqqk7qbyjk6";
    };
  
--  patches = [
--    # glibc 2.33 support
--    (fetchpatch {
--      url = "https://github.com/ziglang/zig/commit/0fee4b55a8c58791238efe6bf2da5ce3435a5cc1.patch";
--      sha256 = "sha256-waVtolUlmGrfiRk4tWsSOij5MfUc+g57DatC6GtSx6c=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     llvmPackages.llvm.dev
++  patches = [
++    (fetchpatch { # included in 4.4.0
++      url = "https://github.com/SELinuxProject/setools/commit/f1b4a5d375be05fbccedb258c940d771bff8e524.diff";
++      sha256 = "1r38s6i4i6bdr2zdp5wcg1yifpf3pd018c73a511mgynyg7d11xy";
++    })
++  ];
++
+   nativeBuildInputs = [ cython ];
+   buildInputs = [ libsepol ];
+   propagatedBuildInputs = [ enum34 libselinux networkx ]
