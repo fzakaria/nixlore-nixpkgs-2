@@ -1,27 +1,27 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debugedit-unstable: init at e04296ddf / 2021-07-05
-Date: Sat, 17 Jul 2021 18:33:44 +0000
-Message-ID: <130419.rc671729298@nixpkgs.nixlore.dev>
-In-Reply-To: <130419.rc671700957@nixpkgs.nixlore.dev>
-References: <130419@nixpkgs.nixlore.dev> <130419.rc671700957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] coreterminal: init at 4.2.0
+Date: Sat, 17 Jul 2021 18:34:59 +0000
+Message-ID: <130334.rc671729436@nixpkgs.nixlore.dev>
+In-Reply-To: <130334.r708961743@nixpkgs.nixlore.dev>
+References: <130334@nixpkgs.nixlore.dev> <130334.r708961743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130419#discussion_r671729298
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130334#discussion_r671729436
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/debugedit/default.nix b/pkgs/development/tools/misc/debugedit/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/applications/terminal-emulators/coreterminal/qtermwidget/default.nix b/pkgs/applications/terminal-emulators/coreterminal/qtermwidget/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +  '';
+> +  ];
 > +
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    description = "debugedit provides programs and scripts for creating debuginfo and source file distributions, collect build-ids and rewrite source paths in DWARF data for debugging, tracing and profiling.";
-> +    homepage = "https://sourceware.org/debugedit/";
-> +    license = licenses.gpl2Plus;
+> +  buildInputs = [
+> +    qt5.full
+> +    lxqt.lxqt-build-tools
+> +    python3Packages.pyqt5
+> +    python3Packages.sip
+> +    python3Packages.sip_4
 
-Yes, but I was insufficiently observant to notice that on the home page. :)
+Why do we need both versions?
