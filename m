@@ -1,54 +1,54 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 93/99] steamPackages.steam-fhsenv: fix Proton
-Date: Sat, 17 Jul 2021 05:41:00 +0000
-Message-ID: <130425.patch.79a459049531@nixpkgs.nixlore.dev>
+Subject: [PATCH 94/99] vimPlugin.nterm-nvim: init at 2021-07-16
+Date: Sat, 17 Jul 2021 05:41:01 +0000
+Message-ID: <130425.patch.79225c623d2f@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/79a4590495310379f5e55f89296bf213da441427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/79225c623d2f07f095251d3e509cc6a4cee6119e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM must match version required by Mesa.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/127068
 ---
- pkgs/development/libraries/mesa/default.nix | 1 +
- pkgs/games/steam/fhsenv.nix                 | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index aaa78de47f75..725451da9435 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -220,6 +220,7 @@ self = stdenv.mkDerivation {
-   passthru = {
-     inherit libdrm;
-     inherit (libglvnd) driverLink;
-+    inherit llvmPackages;
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index dfc5f19de1d2..9eb3b04dd7fd 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -3406,6 +3406,18 @@ final: prev:
+     meta.homepage = "https://github.com/chrisbra/NrrwRgn/";
+   };
  
-     tests.devDoesNotDependOnLLVM = stdenv.mkDerivation {
-       name = "mesa-dev-does-not-depend-on-llvm";
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index a0557eed9b12..b2c303caa54f 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -150,6 +150,7 @@ in buildFHSUserEnv rec {
- 
-     # dependencies for mesa drivers, needed inside pressure-vessel
-     mesa.drivers
-+    mesa.llvmPackages.llvm.lib
-     vulkan-loader
-     expat
-     wayland
-@@ -157,7 +158,6 @@ in buildFHSUserEnv rec {
-     xorg.libXdamage
-     xorg.libxshmfence
-     xorg.libXxf86vm
--    llvm_11.lib
-     libelf
-   ] ++ (if (!nativeOnly) then [
-     (steamPackages.steam-runtime-wrapped.override {
++  nterm-nvim = buildVimPluginFrom2Nix {
++    pname = "nterm-nvim";
++    version = "2021-07-16";
++    src = fetchFromGitHub {
++      owner = "jlesquembre";
++      repo = "nterm.nvim";
++      rev = "8076f2960512d50a93ffd3d9b04499f9d4fbe793";
++      sha256 = "0z2d9jvw7yf415mpvqlx5vc8k9n02vc28v4p1fimvz7axcv67361";
++    };
++    meta.homepage = "https://github.com/jlesquembre/nterm.nvim/";
++  };
++
+   numb-nvim = buildVimPluginFrom2Nix {
+     pname = "numb-nvim";
+     version = "2021-07-12";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 3ed642d76e8d..022809367402 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -251,6 +251,7 @@ jiangmiao/auto-pairs
+ jistr/vim-nerdtree-tabs
+ jjo/vim-cue
+ jlanzarotta/bufexplorer
++jlesquembre/nterm.nvim
+ jnurmine/zenburn
+ jonbri/vim-colorstepper
+ jonsmithers/vim-html-template-literals
