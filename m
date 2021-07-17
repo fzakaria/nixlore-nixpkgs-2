@@ -1,31 +1,31 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clooj: deprecate phases
-Date: Sat, 17 Jul 2021 19:50:34 +0000
-Message-ID: <130481.patch.5a6496b41fab@nixpkgs.nixlore.dev>
-In-Reply-To: <130481@nixpkgs.nixlore.dev>
-References: <130481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtmpdump: support cross-compilation
+Date: Sat, 17 Jul 2021 19:51:06 +0000
+Message-ID: <130482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130481/commits/5a6496b41fab1dbc83f3cef41415cfa1dacfceee
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130482
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/clooj.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/clojure/clooj.nix b/pkgs/development/interpreters/clojure/clooj.nix
-index 1809f9fd2dc0..810d783d4fb5 100644
---- a/pkgs/development/interpreters/clojure/clooj.nix
-+++ b/pkgs/development/interpreters/clojure/clooj.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  phases = "installPhase";
-+  dontUnpack = true;
- 
-   installPhase = ''
-     mkdir -p $out/share/java
+Support cross-compilation. Set the correct make flags to do so.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130482
+base-commit: 11332e9137fbbab82b10312da9dad67e3607f553
