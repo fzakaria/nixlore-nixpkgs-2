@@ -1,21 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `stdenv.hostPlatform != stdenv.buildPlatform` ----> `stdenv.isCrossCompiling`
-Date: Sat, 17 Jul 2021 16:16:20 +0000
-Message-ID: <130349.c881921393@nixpkgs.nixlore.dev>
-In-Reply-To: <130349@nixpkgs.nixlore.dev>
-References: <130349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pythran: 0.9.8post3 -> 0.9.12
+Date: Sat, 17 Jul 2021 16:22:34 +0000
+Message-ID: <130464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130349#issuecomment-881921393
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130464
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't want this. I think people have many preconceived notions of cross compiling, it is better to be explicit. For example, for compilers we also do `target != host` checks, and then people will want a short-hand for that too, etc. etc.
+###### Motivation for this change
 
-For the second part, we have [`isCompatible`](https://github.com/NixOS/nixpkgs/blob/1c586291425a2e2c5683db88a829dbc419f23e45/lib/systems/parse.nix#L132-L215) to take those situations into account. But again, that is *not always* the notion one wants. For example, you can run 32-bit code on many 64-bit arches, but you cannot mix SOs between the two.
+###### Things done
 
-An `isCrossCompiling` that does or doesn't do the `isCompatible` thing will also create confusion in the case when it's choice is no appropriate.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Basically, `foo != bar` is short enough that clarity >>> brevity.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130464
+base-commit: 1c586291425a2e2c5683db88a829dbc419f23e45
