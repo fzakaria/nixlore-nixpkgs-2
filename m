@@ -1,22 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Android Studio
-Date: Sat, 17 Jul 2021 14:57:23 +0000
-Message-ID: <130457.c881910987@nixpkgs.nixlore.dev>
-In-Reply-To: <130457@nixpkgs.nixlore.dev>
-References: <130457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debugedit-unstable: init at e04296ddf / 2021-07-05
+Date: Sat, 17 Jul 2021 15:00:04 +0000
+Message-ID: <130419.rc671707192@nixpkgs.nixlore.dev>
+In-Reply-To: <130419.rc671701051@nixpkgs.nixlore.dev>
+References: <130419@nixpkgs.nixlore.dev> <130419.rc671701051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130457#issuecomment-881910987
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130419#discussion_r671707192
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130457` at 51d2b901 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/misc/debugedit/default.nix b/pkgs/development/tools/misc/debugedit/default.nix
+> @@ -0,0 +1,30 @@
+> +#TODO@deliciouslytyped The tool seems to unnecessarily force mutable access for the debugedit `-l` feature
+> +{fetchgit, lib, stdenv, autoreconfHook, pkg-config, elfutils, help2man, util-linux}:
+> +stdenv.mkDerivation {
+> +  name = "debugedit";
+> +  version = "unstable-2021-07-05";
 
-  4 packages built successfully:
-
-- android-studio (androidStudioPackages.stable)
-- androidStudioPackages.beta
-- androidStudioPackages.canary
-- androidStudioPackages.dev
+I intend to contact upstream about some usability fixes that I would expect to get in relatively quickly.
