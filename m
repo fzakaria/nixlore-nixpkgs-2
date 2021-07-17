@@ -1,45 +1,33 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gsettings-desktop-schemas: support cross-compilation
-Date: Sat, 17 Jul 2021 20:30:05 +0000
-Message-ID: <130489.patch.0f2eefd0bdd8@nixpkgs.nixlore.dev>
-In-Reply-To: <130489@nixpkgs.nixlore.dev>
-References: <130489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vimPlugins: add aerial-nvim, telescope-fzf-native-nvim
+Date: Sat, 17 Jul 2021 20:32:33 +0000
+Message-ID: <130490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130489/commits/0f2eefd0bdd85779b7b4fce1fe4e203a58334b8b
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130490
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/gsettings-desktop-schemas/default.nix       | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-index e9814a43b244..b4dc200f980a 100644
---- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-+++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-@@ -19,17 +19,19 @@ stdenv.mkDerivation rec {
-     sha256 = "11an29br55dp0b26kfqlrfxj19glfrmhcdpds2n1w9n04gq3pf7i";
-   };
- 
-+  strictDeps = true;
-+  depsBuildBuild = [ pkg-config ];
-   nativeBuildInputs = [
-     glib
-     meson
-     ninja
-     pkg-config
-     python3
-+    gobject-introspection
-   ];
- 
--  buildInputs = [
--    glib
--    gobject-introspection
-+  mesonFlags = [
-+    "-Dintrospection=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
-   ];
- 
-   postPatch = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130490
+base-commit: d092bf08fe8a09868ab0a331b7ae72cbfab9b92f
