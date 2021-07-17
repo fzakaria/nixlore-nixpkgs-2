@@ -1,31 +1,45 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gsettings-desktop-schemas: support cross-compilation
-Date: Sat, 17 Jul 2021 20:30:04 +0000
-Message-ID: <130489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gsettings-desktop-schemas: support cross-compilation
+Date: Sat, 17 Jul 2021 20:30:05 +0000
+Message-ID: <130489.patch.0f2eefd0bdd8@nixpkgs.nixlore.dev>
+In-Reply-To: <130489@nixpkgs.nixlore.dev>
+References: <130489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130489/commits/0f2eefd0bdd85779b7b4fce1fe4e203a58334b8b
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation. Disable introspection.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130489
-base-commit: 6ab169b9caa28c451badebd20235fade4f50ef1e
+ .../libraries/gsettings-desktop-schemas/default.nix       | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
+index e9814a43b244..b4dc200f980a 100644
+--- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
++++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
+@@ -19,17 +19,19 @@ stdenv.mkDerivation rec {
+     sha256 = "11an29br55dp0b26kfqlrfxj19glfrmhcdpds2n1w9n04gq3pf7i";
+   };
+ 
++  strictDeps = true;
++  depsBuildBuild = [ pkg-config ];
+   nativeBuildInputs = [
+     glib
+     meson
+     ninja
+     pkg-config
+     python3
++    gobject-introspection
+   ];
+ 
+-  buildInputs = [
+-    glib
+-    gobject-introspection
++  mesonFlags = [
++    "-Dintrospection=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
+   ];
+ 
+   postPatch = ''
