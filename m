@@ -1,23 +1,36 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlive: generate fmtutil.cnf
-Date: Sat, 17 Jul 2021 12:23:02 +0000
-Message-ID: <130041.rc671690835@nixpkgs.nixlore.dev>
-In-Reply-To: <130041.rc671686873@nixpkgs.nixlore.dev>
-References: <130041@nixpkgs.nixlore.dev> <130041.rc671686873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: don't fetch everything when given a hash
+Date: Sat, 17 Jul 2021 13:26:34 +0000
+Message-ID: <130040.c881898937@nixpkgs.nixlore.dev>
+In-Reply-To: <130040@nixpkgs.nixlore.dev>
+References: <130040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130041#discussion_r671690835
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130040#issuecomment-881898937
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -212,7 +224,7 @@ in (buildEnv {
->  
->      perl `type -P mktexlsr.pl` ./share/texmf
->      ${bin.texlinks} "$out/bin" && wrapBin
-> -    (perl `type -P fmtutil.pl` --sys --all || true) | grep '^fmtutil' # too verbose
-> +    perl `type -P fmtutil.pl` --sys --all | grep '^fmtutil' # too verbose
+Result of `nixpkgs-review pr 130040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Uhm, the intention is for the build to fail if `fmtutil` fails. At the moment, the build does fail if e.g. `fmtutil.cnf` contains formats for which the binaries are not available.
+  2 packages failed to build:
+
+- haskellPackages.update-nix-fetchgit
+- update-nix-fetchgit
+
+  13 packages built:
+
+- bundix
+- cabal2nix
+- crate2nix
+- crystal2nix
+- dep2nix
+- go2nix
+- haskellPackages.cabal2nix-unstable
+- haskellPackages.nvfetcher
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update-source
+- nvfetcher
+- vgo2nix
