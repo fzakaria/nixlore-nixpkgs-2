@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update math classes
-Date: Sat, 17 Jul 2021 14:25:34 +0000
-Message-ID: <129766.merged.1626531934@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jul 2021 14:53:57 +0000
+Message-ID: <129766.c881910547@nixpkgs.nixlore.dev>
 In-Reply-To: <129766@nixpkgs.nixlore.dev>
 References: <129766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129766
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129766#issuecomment-881910547
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfbc940137c1b90a2978cba6f4d660516deaf20d.
+Thanks!
