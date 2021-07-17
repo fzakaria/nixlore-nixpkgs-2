@@ -1,46 +1,64 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/99] mdcat: 0.23.0 -> 0.23.1
-Date: Sat, 17 Jul 2021 05:39:40 +0000
-Message-ID: <130425.patch.3a3324a626b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/99] pantheon.elementary-feedback: 1.0 -> 6.0.0
+Date: Sat, 17 Jul 2021 05:39:41 +0000
+Message-ID: <130425.patch.f11b21f79cfa@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/3a3324a626b942c05c6333f794b5a932355aaa71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/f11b21f79cfad9887cf07622069974ec05793784
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/mdcat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../pantheon/apps/elementary-feedback/default.nix         | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-index e298a56c58c2..beedabe34ae8 100644
---- a/pkgs/tools/text/mdcat/default.nix
-+++ b/pkgs/tools/text/mdcat/default.nix
-@@ -12,20 +12,20 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix b/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
+index 21aeb38530fd..2e20314d480a 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
+@@ -11,15 +11,17 @@
+ , glib
+ , granite
+ , libgee
++, libhandy
+ , elementary-icon-theme
+ , elementary-gtk-theme
+ , gettext
+ , wrapGAppsHook
++, appstream
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "mdcat";
--  version = "0.23.0";
-+  version = "0.23.1";
+ stdenv.mkDerivation rec {
+   pname = "elementary-feedback";
+-  version = "1.0";
++  version = "6.0.0";
  
-   src = fetchFromGitHub {
-     owner = "lunaryorn";
-     repo = pname;
-     rev = "mdcat-${version}";
--    hash = "sha256-bGXuYGQyrXa9gUEQfB7BF9K04z88r1UoM8R5gpL2nRM=";
-+    sha256 = "sha256-aJ7rL+EKa5zWmCmekVuRmdeOwTmVo0IQ+GJ8Ga4iTI0=";
+   repoName = "feedback";
+ 
+@@ -27,7 +29,7 @@ stdenv.mkDerivation rec {
+     owner = "elementary";
+     repo = repoName;
+     rev = version;
+-    sha256 = "sha256-GkVnowqGXwnEgplT34Po/BKzC2F/IQE2kIw0SLSLhGU=";
++    sha256 = "1fh9a0nfvbrxamki9avm9by760csj2nqy4ya7wzbnqbrrvjwd3fv";
    };
  
-   nativeBuildInputs = [ pkg-config asciidoctor installShellFiles ];
-   buildInputs = [ openssl ]
-     ++ lib.optional stdenv.isDarwin Security;
+   passthru = {
+@@ -47,11 +49,13 @@ stdenv.mkDerivation rec {
+   ];
  
--  cargoSha256 = "sha256-hmv4LNk7NEYjT/5XXUpMd+xGS19KHOW+HIgsiFEWeig=";
-+  cargoSha256 = "sha256-r0dJ/lDOfRzEdwySR/eEvsrO8qn4g7ZIfpekiirUp3Q=";
+   buildInputs = [
++    appstream
+     elementary-icon-theme
+     granite
+     gtk3
+     elementary-gtk-theme
+     libgee
++    libhandy
+     glib
+   ];
  
-   checkInputs = [ ansi2html ];
-   # Skip tests that use the network and that include files.
