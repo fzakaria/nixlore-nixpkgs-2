@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nengo-gui: init at 0.4.8
-Date: Sat, 17 Jul 2021 19:23:53 +0000
-Message-ID: <130015.rc671734267@nixpkgs.nixlore.dev>
-In-Reply-To: <130015.rc669129573@nixpkgs.nixlore.dev>
-References: <130015@nixpkgs.nixlore.dev> <130015.rc669129573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/kea: init
+Date: Sat, 17 Jul 2021 19:53:01 +0000
+Message-ID: <129980.rc671736913@nixpkgs.nixlore.dev>
+In-Reply-To: <129980.patch.2a93d57ebb8e@nixpkgs.nixlore.dev>
+References: <129980@nixpkgs.nixlore.dev> <129980.patch.2a93d57ebb8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130015#discussion_r671734267
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129980#discussion_r671736913
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4726,6 +4726,8 @@ in {
->  
->    ndtypes = callPackage ../development/python-modules/ndtypes { };
->  
-> +  nengo-gui = callPackage ../development/python-modules/nengo-gui { };
+> diff --git a/nixos/tests/kea.nix b/nixos/tests/kea.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +          } ];
+> +        };
+> +      };
+> +    };
+> +
+> +    client = { config, pkgs, ... }: {
+> +      virtualisation.vlans = [ 1 ];
+> +      systemd.services.systemd-networkd.environment.SYSTEMD_LOG_LEVEL = "debug";
 
-> applications/science/machine-learning
-
-that would work for me.
+Why is this set?
