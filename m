@@ -1,33 +1,36 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "Hunter Jones" <hjones2199@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wcslib: 7.6 -> 7.7
-Date: Sat, 17 Jul 2021 14:54:41 +0000
-Message-ID: <130459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wcslib: 7.6 -> 7.7
+Date: Sat, 17 Jul 2021 14:54:42 +0000
+Message-ID: <130459.patch.c6bd32b06a80@nixpkgs.nixlore.dev>
+In-Reply-To: <130459@nixpkgs.nixlore.dev>
+References: <130459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130459/commits/c6bd32b06a8053159dd9c0d474a37ebbf7f44af5
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130459
-base-commit: ab9a0ee8646b5df4d4e8fa17255ed01c96a34da4
+ .../libraries/science/astronomy/wcslib/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/astronomy/wcslib/default.nix b/pkgs/development/libraries/science/astronomy/wcslib/default.nix
+index 58c2744605a2..6adf52514710 100644
+--- a/pkgs/development/libraries/science/astronomy/wcslib/default.nix
++++ b/pkgs/development/libraries/science/astronomy/wcslib/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wcslib";
+-  version = "7.6";
++  version = "7.7";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.atnf.csiro.au/pub/software/wcslib/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-VLuMkhZ6fxP4qnP8S4oJeFJW0smCE0Z968eigqQxMYs=";
++    sha256 = "sha256-pwjmtOkOLNZCdDRxW1kbucPUAFyZcl7ElLjgvtLeU1U=";
+   };
+ 
+   nativeBuildInputs = [ flex ];
