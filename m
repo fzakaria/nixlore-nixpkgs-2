@@ -1,68 +1,57 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] release-haskell: stop building aarch64 and darwin static haskell packages
-Date: Sat, 17 Jul 2021 09:31:39 +0000
-Message-ID: <130441.patch.e8bdec3e3234@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] release-haskell: stop building musl integer-simple GHCs
+Date: Sat, 17 Jul 2021 09:31:40 +0000
+Message-ID: <130441.patch.b0a42925f191@nixpkgs.nixlore.dev>
 In-Reply-To: <130441@nixpkgs.nixlore.dev>
 References: <130441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441/commits/e8bdec3e3234afe6b4e8dc73aa4ec7eccf6d70c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441/commits/b0a42925f191a3900932e47565f960893b11012d
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The statically-linked Haskell packages on Darwin are not currently
-working because libiconv is not building statically on Darwin.
-
-The statically-linked Haskell packages on aarch64 are timing out on Hydra.
+integer-simple GHCs appear to be broken when linking against musl and
+non-static-linking.
 ---
- pkgs/top-level/release-haskell.nix | 28 +++++++++++++++++-----------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+ pkgs/top-level/release-haskell.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 4d048b315358..c2e81ddbb428 100644
+index c2e81ddbb428..55824ff10001 100644
 --- a/pkgs/top-level/release-haskell.nix
 +++ b/pkgs/top-level/release-haskell.nix
-@@ -101,17 +101,6 @@ let
-         ghc865Binary = {};
-       };
+@@ -94,13 +94,6 @@ let
+       nixosTests.agda = (packagePlatforms pkgs.nixosTests).agda;
+       agdaPackages = packagePlatforms pkgs.agdaPackages;
  
--      # test some statically linked packages to catch regressions
--      # and get some cache going for static compilation with GHC
--      # Use integer-simple to avoid GMP linking problems (LGPL)
--      pkgsStatic.haskell.packages.integer-simple.ghc8104 = {
--        inherit (staticHaskellPackagesPlatforms)
--          hello
--          random
--          lens
--          ;
+-      pkgsMusl.haskell.compiler = packagePlatforms pkgs.pkgsMusl.haskell.compiler // {
+-        # remove musl ghc865Binary since it is known to be broken and
+-        # causes an evaluation error on darwin.
+-        # TODO: remove ghc865Binary altogether and use ghc8102Binary
+-        ghc865Binary = {};
 -      };
 -
        # top-level packages that depend on haskellPackages
        inherit (pkgsPlatforms)
          agda
-@@ -218,6 +207,23 @@ let
-         ;
+@@ -208,6 +201,18 @@ let
  
        elmPackages.elm = pkgsPlatforms.elmPackages.elm;
+ 
++      # GHCs linked to musl.
++      pkgsMusl.haskell.compiler = packagePlatforms pkgs.pkgsMusl.haskell.compiler // {
++        # remove musl ghc865Binary since it is known to be broken and
++        # causes an evaluation error on darwin.
++        # TODO: remove ghc865Binary altogether and use ghc8102Binary
++        ghc865Binary = {};
 +
-+      # Test some statically linked packages to catch regressions
-+      # and get some cache going for static compilation with GHC.
-+      # Use integer-simple to avoid GMP linking problems (LGPL)
-+      pkgsStatic.haskell.packages.integer-simple.ghc8104 =
-+        removePlatforms
-+          [
-+            "aarch64-linux" # times out on Hydra
-+            "x86_64-darwin" # TODO: reenable when static libiconv works on darwin
-+          ]
-+          {
-+            inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.integer-simple.ghc8104)
-+              hello
-+              lens
-+              random
-+              ;
-+          };
-     })
-     (versionedCompilerJobs {
-       # Packages which should be checked on more than the
++        # remove integer-simple because it appears to be broken with
++        # musl and non-static-linking.
++        integer-simple = {};
++      };
++
+       # Test some statically linked packages to catch regressions
+       # and get some cache going for static compilation with GHC.
+       # Use integer-simple to avoid GMP linking problems (LGPL)
