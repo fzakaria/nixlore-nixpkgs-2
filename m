@@ -1,35 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysdig: enable aarch64
-Date: Sat, 17 Jul 2021 10:06:31 +0000
-Message-ID: <130443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysdig: enable aarch64
+Date: Sat, 17 Jul 2021 10:06:32 +0000
+Message-ID: <130443.patch.00c3011b9404@nixpkgs.nixlore.dev>
+In-Reply-To: <130443@nixpkgs.nixlore.dev>
+References: <130443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130443/commits/00c3011b9404272621c9ef572d1233f74b088c87
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I had this change in my fork for ages. Let's test if it still works.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130443
-base-commit: d41882c7b984520b80956a55987a30badae17050
+ pkgs/os-specific/linux/sysdig/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+index 23e78dd848ed..e7a9c7ccf356 100644
+--- a/pkgs/os-specific/linux/sysdig/default.nix
++++ b/pkgs/os-specific/linux/sysdig/default.nix
+@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
+     description = "A tracepoint-based system tracing tool for Linux (with clients for other OSes)";
+     license = with licenses; [ asl20 gpl2 mit ];
+     maintainers = [maintainers.raskin];
+-    platforms = ["x86_64-linux"] ++ platforms.darwin;
++    platforms = [ "x86_64-linux" "aarch64-linux" ] ++ platforms.darwin;
+     broken = kernel != null && versionOlder kernel.version "4.14";
+     homepage = "https://sysdig.com/opensource/";
+     downloadPage = "https://github.com/draios/sysdig/releases";
