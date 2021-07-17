@@ -1,48 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openresty: 1.19.3.1 -> 1.19.3.2
-Date: Sat, 17 Jul 2021 08:34:33 +0000
-Message-ID: <130435.patch.2dbdca1aa4ce@nixpkgs.nixlore.dev>
-In-Reply-To: <130435@nixpkgs.nixlore.dev>
-References: <130435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] wireshark: 3.4.6 -> 3.4.7
+Date: Sat, 17 Jul 2021 08:36:04 +0000
+Message-ID: <130430.r708869830@nixpkgs.nixlore.dev>
+In-Reply-To: <130430@nixpkgs.nixlore.dev>
+References: <130430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130435/commits/2dbdca1aa4ce10d3de8e40dcdeed6df6bde4175c
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130430#pullrequestreview-708869830
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-23017.
+Approved.
 
-https://openresty.org/en/ann-1019003002.html
----
- pkgs/servers/http/openresty/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
-index 964517649900..71490b342805 100644
---- a/pkgs/servers/http/openresty/default.nix
-+++ b/pkgs/servers/http/openresty/default.nix
-@@ -9,11 +9,11 @@
- callPackage ../nginx/generic.nix args rec {
-   pname = "openresty";
-   nginxVersion = "1.19.3";
--  version = "${nginxVersion}.1";
-+  version = "${nginxVersion}.2";
- 
-   src = fetchurl {
-     url = "https://openresty.org/download/openresty-${version}.tar.gz";
--    sha256 = "0p9xn0xgbk6nmjfb25a3d6bwxm8q23igkixqma5fpygla6fcsvzk";
-+    sha256 = "1fav3qykckqcyw9ksi8s61prpwab44zbcvj95rwfpfqgk5jffh6f";
-   };
- 
-   # generic.nix applies fixPatch on top of every patch defined there.  This
-@@ -44,7 +44,7 @@ callPackage ../nginx/generic.nix args rec {
- 
-   meta = {
-     description = "A fast web application server built on Nginx";
--    homepage = "http://openresty.org";
-+    homepage = "https://openresty.org";
-     license = lib.licenses.bsd2;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ thoughtpolice lblasc emily ];
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
