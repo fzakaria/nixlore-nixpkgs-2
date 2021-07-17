@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_reproxy:_0.8.0_=E2=86=92_0.9.0?=
-Date: Sat, 17 Jul 2021 17:43:05 +0000
-Message-ID: <129865.c881933390@nixpkgs.nixlore.dev>
-In-Reply-To: <129865@nixpkgs.nixlore.dev>
-References: <129865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.hierarchy-builder: 1.0.0 -> 1.1.0
+Date: Sat, 17 Jul 2021 17:57:39 +0000
+Message-ID: <130023.merged.1626544659@nixpkgs.nixlore.dev>
+In-Reply-To: <130023@nixpkgs.nixlore.dev>
+References: <130023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129865#issuecomment-881933390
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130023
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are flakey for me too. Approx 50/50 on nixos x86_64.
-
-Passes every time on macos 10.15 though.
+Merged into master as a22cd1991064d383f96a786d915507d237e042a0.
