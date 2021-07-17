@@ -1,35 +1,43 @@
-From: "Mykola Orliuk" <virkony@gmail.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/99] maintainers: add ony
-Date: Sat, 17 Jul 2021 05:39:34 +0000
-Message-ID: <130425.patch.8b0b6e43c616@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/99] linode-cli: 5.4.3 -> 5.5.1
+Date: Sat, 17 Jul 2021 05:39:35 +0000
+Message-ID: <130425.patch.d90172f50de0@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/8b0b6e43c6162e80eef5d5874d1a4c48402cc1c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/d90172f50de0bcc2f732881a90369dba109a2d39
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/virtualization/linode-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ef102e3a7a3d..23dbe8e5cd2a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7882,6 +7882,12 @@
-     githubId = 757752;
-     name = "Jonas Heinrich";
+diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
+index b30c4b88651c..f05c4a43b9c8 100644
+--- a/pkgs/tools/virtualization/linode-cli/default.nix
++++ b/pkgs/tools/virtualization/linode-cli/default.nix
+@@ -11,17 +11,17 @@
+ }:
+ 
+ let
+-  specVersion = "4.96.0"; # Version taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
++  specVersion = "4.98.0"; # Version taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
+   spec = fetchurl {
+     url = "https://raw.githubusercontent.com/linode/linode-api-docs/v${specVersion}/openapi.yaml";
+-    sha256 = "sha256-4+j5BBTOFLLiA+n0YEUH/ICK4Iuxr6nNB7ZRrYACW2I=";
++    sha256 = "sha256-3SweDMfgq2+QQIdeb6EjL7A2Grd/7KQzsbMNZKPtXts=";
    };
-+  ony = {
-+    name = "Mykola Orliuk";
-+    email = "virkony@gmail.com";
-+    github = "ony";
-+    githubId = 11265;
-+  };
-   OPNA2608 = {
-     email = "christoph.neidahl@gmail.com";
-     github = "OPNA2608";
+ 
+ in
+ 
+ buildPythonApplication rec {
+   pname = "linode-cli";
+-  version = "5.4.3";
++  version = "5.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "linode";
