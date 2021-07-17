@@ -1,23 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] totem-pl-parser: support cross-compilation
-Date: Sat, 17 Jul 2021 20:40:08 +0000
-Message-ID: <130479.rc671741324@nixpkgs.nixlore.dev>
-In-Reply-To: <130479.patch.befc0c04c2b6@nixpkgs.nixlore.dev>
-References: <130479@nixpkgs.nixlore.dev> <130479.patch.befc0c04c2b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Partially revert "various: cleanup of 'inherit version;'"
+Date: Sat, 17 Jul 2021 20:42:05 +0000
+Message-ID: <130492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130479#discussion_r671741324
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130492
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/totem-pl-parser/default.nix b/pkgs/development/libraries/totem-pl-parser/default.nix
-> @@ -17,7 +17,11 @@ stdenv.mkDerivation rec {
->    };
->  
->    nativeBuildInputs = [ meson ninja pkg-config gettext gobject-introspection ];
-> -  buildInputs = [ libxml2 ];
-> +  buildInputs = [ libxml2 glib ];
+I forgot to unresolve a conversation, causing the PR to be merged
+prematurely by someone else. https://github.com/NixOS/nixpkgs/pull/130196/files#r671523008
 
-Is this only required for cross? Can we set strictDeps?
+This partially reverts commit 1e9baed56b85263104f21170a1d2be315876a101.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130492
+base-commit: 1131b5a0e75871ec5ee16d56486eb891a81e4858
