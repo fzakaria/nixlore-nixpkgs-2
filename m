@@ -1,15 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/99] Merge pull request #130348 from fabaff/bump-pytenable
-Date: Sat, 17 Jul 2021 05:40:13 +0000
-Message-ID: <130425.patch.4566e1fbab01@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/99] pantheon.granite: 6.0.0 -> 6.1.0
+Date: Sat, 17 Jul 2021 05:40:14 +0000
+Message-ID: <130425.patch.0592d2e3f327@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/4566e1fbab01d0aee0831e77228b7b7437099a1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/0592d2e3f32745ffd3cc6f3666a559533c6b1eee
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4566e1fbab01d0aee0831e77228b7b7437099a1d is a merge and has no patch of its own.]
+---
+ pkgs/desktops/pantheon/granite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/granite/default.nix b/pkgs/desktops/pantheon/granite/default.nix
+index 3d4dc6bd84ab..2397dd8ffcf5 100644
+--- a/pkgs/desktops/pantheon/granite/default.nix
++++ b/pkgs/desktops/pantheon/granite/default.nix
+@@ -18,7 +18,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "granite";
+-  version = "6.0.0";
++  version = "6.1.0";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-RGukXeFmtnyCfK8pKdvTHL0t8yhEYwAiiPelTy1Xcf0=";
++    sha256 = "02hn4abnsn6fm2m33pjmlnkj8dljsm292z62vn8ccvy7l8f9my6l";
+   };
+ 
+   passthru = {
