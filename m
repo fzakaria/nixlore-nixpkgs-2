@@ -1,31 +1,45 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] totem-pl-parser: support cross-compilation
-Date: Sat, 17 Jul 2021 19:41:09 +0000
-Message-ID: <130479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] totem-pl-parser: support cross-compilation
+Date: Sat, 17 Jul 2021 19:41:10 +0000
+Message-ID: <130479.patch.befc0c04c2b6@nixpkgs.nixlore.dev>
+In-Reply-To: <130479@nixpkgs.nixlore.dev>
+References: <130479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130479/commits/befc0c04c2b69e403a1cfbc46ca9b6f203c3bd32
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation. Disables introspection.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130479
-base-commit: 0839cf1d45bc216bd83eef75296aa3b8835c8135
+ .../libraries/totem-pl-parser/default.nix            | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/totem-pl-parser/default.nix b/pkgs/development/libraries/totem-pl-parser/default.nix
+index 08c989b799b6..335f2ac2e0a0 100644
+--- a/pkgs/development/libraries/totem-pl-parser/default.nix
++++ b/pkgs/development/libraries/totem-pl-parser/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, meson, ninja, pkg-config, gettext, libxml2, gobject-introspection, gnome }:
++{ lib, stdenv, fetchurl, meson, ninja, pkg-config, gettext, libxml2, gobject-introspection, gnome, glib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "totem-pl-parser";
+@@ -16,8 +16,14 @@ stdenv.mkDerivation rec {
+     };
+   };
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config gettext gobject-introspection ];
+-  buildInputs = [ libxml2 ];
++  strictDeps = true;
++  depsBuildBuild = [ pkg-config ];
++  nativeBuildInputs = [ meson ninja pkg-config gettext glib gobject-introspection ];
++  buildInputs = [ libxml2 glib ];
++
++  mesonFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "-Dintrospection=false"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://wiki.gnome.org/Apps/Videos";
