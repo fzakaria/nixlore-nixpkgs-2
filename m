@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hamlib: 3.3 -> 4.2
-Date: Sat, 17 Jul 2021 16:57:52 +0000
-Message-ID: <129950.c881926892@nixpkgs.nixlore.dev>
-In-Reply-To: <129950@nixpkgs.nixlore.dev>
-References: <129950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixUnstable: 2.4pre20210601_5985b8b -> 2.4pre20210707_02dd6bb
+Date: Sat, 17 Jul 2021 17:17:01 +0000
+Message-ID: <129574.c881929716@nixpkgs.nixlore.dev>
+In-Reply-To: <129574@nixpkgs.nixlore.dev>
+References: <129574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129950#issuecomment-881926892
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129574#issuecomment-881929716
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version of `hamlib` does at least build successfully on darwin (macos 10.15).
-
-Though yes, many reverse dependencies broken on linux.
+I was able to run a few reviews using my server as a remote, and it worked fine....
