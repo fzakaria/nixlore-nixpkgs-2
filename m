@@ -1,36 +1,74 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "Sage Raflik" <neonfuz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eureka-editor: 1.21 -> 1.27b
-Date: Sat, 17 Jul 2021 17:41:41 +0000
-Message-ID: <130468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eureka-editor: 1.21 -> 1.27b
+Date: Sat, 17 Jul 2021 17:41:42 +0000
+Message-ID: <130468.patch.af3b5f456f8c@nixpkgs.nixlore.dev>
+In-Reply-To: <130468@nixpkgs.nixlore.dev>
+References: <130468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130468/commits/af3b5f456f8c8e527e73639a5666df028dd18c8b
 X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump, several new features and improvements.
+- package now uses libGLU, dropped libGL
+- there is a new main developer since previous release
+- fixed suggestions from bot:
+  - specified exact license
+  - removed a stale substitute
 
-There is a new main developer since previous release. There has been improvements to openGL rendering. The project seems to use libGLU now instead of libGL so I swapped in that library.
+License fix
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Removed unmatching substitut
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130468
-base-commit: d93c1c8150f625d05b82ef076cb6b979e17f2805
+ .../misc/eureka-editor/default.nix            | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/misc/eureka-editor/default.nix b/pkgs/applications/misc/eureka-editor/default.nix
+index 2e70beb6173c..1fa5d84a4bad 100644
+--- a/pkgs/applications/misc/eureka-editor/default.nix
++++ b/pkgs/applications/misc/eureka-editor/default.nix
+@@ -1,25 +1,22 @@
+-{ lib, stdenv, fetchzip, fltk, zlib, xdg-utils, xorg, libjpeg, libGL }:
++{ lib, stdenv, fetchzip, fltk, zlib, xdg-utils, xorg, libjpeg, libGLU }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "eureka-editor";
+-  version = "1.21";
+-  shortver = "121";
++  version = "1.27b";
++  majorVersion = "1.27";
+ 
+   src = fetchzip {
+-    url = "mirror://sourceforge/eureka-editor/Eureka/${version}/eureka-${shortver}-source.tar.gz";
+-    sha256 = "0fpj13aq4wh3f7473cdc5jkf1c71jiiqmjc0ihqa0nm3hic1d4yv";
++    url = "mirror://sourceforge/eureka-editor/Eureka/${majorVersion}/eureka-${version}-source.tar.gz";
++    sha256 = "075w7xxsgbgh6dhndc1pfxb2h1s5fhsw28yl1c025gmx9bb4v3bf";
+   };
+ 
+-  buildInputs = [ fltk zlib xdg-utils libjpeg xorg.libXinerama libGL ];
++  buildInputs = [ fltk zlib xdg-utils libjpeg xorg.libXinerama libGLU ];
+ 
+   enableParallelBuilding = true;
+ 
+   preBuild = ''
+-    substituteInPlace src/main.cc \
+-      --replace /usr/local $out
+-    substituteInPlace Makefile \
+-      --replace /usr/local $out \
+-      --replace "-o root " ""
++    substituteInPlace src/main.cc --replace /usr/local $out
++    substituteInPlace Makefile    --replace /usr/local $out
+   '';
+ 
+   preInstall = ''
+@@ -32,7 +29,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "http://eureka-editor.sourceforge.net";
+     description = "A map editor for the classic DOOM games, and a few related games such as Heretic and Hexen";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     platforms = platforms.all;
+     broken = stdenv.isDarwin;
+     maintainers = with maintainers; [ neonfuz ];
