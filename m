@@ -1,41 +1,33 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-mail: unstable-2021-06-21 -> 6.0.0
-Date: Sat, 17 Jul 2021 03:12:14 +0000
-Message-ID: <130421.patch.3f1237940911@nixpkgs.nixlore.dev>
-In-Reply-To: <130421@nixpkgs.nixlore.dev>
-References: <130421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pypy: 7.3.3 -> 7.3.5, provide python 3.7
+Date: Sat, 17 Jul 2021 03:26:23 +0000
+Message-ID: <130422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130421/commits/3f12379409112b9d8c13ade268e639c0de66123c
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130422
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/pantheon/apps/elementary-mail/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-index b909f2472ad0..c990ecb24d6b 100644
---- a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-@@ -25,15 +25,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-mail";
--  version = "unstable-2021-06-21";
-+  version = "6.0.0";
- 
-   repoName = "mail";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = repoName;
--    rev = "c64c87fabb31dea8dc388152d5a835401993acf4";
--    sha256 = "yEUg1IbYbzOJiklnqR23X+aGVE9j4F9iH8FkmlB15x4=";
-+    rev = version;
-+    sha256 = "07iiipl0nsp63g5bn1y2hg6bmgj6i9cxqcfpd7q3vmldnkijvaxs";
-   };
- 
-   passthru = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130422
+base-commit: 6e5f2d2b0105aea7aa925dd9eaa61d59317fcefe
