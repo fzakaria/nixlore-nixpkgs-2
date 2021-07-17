@@ -1,38 +1,15 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/99] python3Packages.python-lsp-server: add missing setuptools dependency
-Date: Sat, 17 Jul 2021 05:40:00 +0000
-Message-ID: <130425.patch.3a1ed5fb8dc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/99] Merge pull request #130350 from SuperSandro2000/gdk_pixbuf
+Date: Sat, 17 Jul 2021 05:40:01 +0000
+Message-ID: <130425.patch.f086c4788db3@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/3a1ed5fb8dc8a496492cc50d044bfc00fb515778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/f086c4788db3f31b6af011a764edec1d7c37fa67
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-lsp-server/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
-index 6a2c396ecf89..90ab506d651f 100644
---- a/pkgs/development/python-modules/python-lsp-server/default.nix
-+++ b/pkgs/development/python-modules/python-lsp-server/default.nix
-@@ -19,6 +19,7 @@
- , python-lsp-jsonrpc
- , pythonOlder
- , rope
-+, setuptools
- , ujson
- , yapf
- }:
-@@ -47,6 +48,7 @@ buildPythonPackage rec {
-     pylint
-     python-lsp-jsonrpc
-     rope
-+    setuptools
-     ujson
-     yapf
-   ];
+[nixlore: commit f086c4788db3f31b6af011a764edec1d7c37fa67 is a merge and has no patch of its own.]
