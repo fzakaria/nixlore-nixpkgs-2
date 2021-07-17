@@ -1,54 +1,65 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pypy: don't try to fetch vendored dependencies for cffi bindings
-Date: Sat, 17 Jul 2021 03:26:25 +0000
-Message-ID: <130422.patch.d5577087616b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pypy3: change pythonVersion to 3.7
+Date: Sat, 17 Jul 2021 03:26:26 +0000
+Message-ID: <130422.patch.c168edeeb93f@nixpkgs.nixlore.dev>
 In-Reply-To: <130422@nixpkgs.nixlore.dev>
 References: <130422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130422/commits/d5577087616bc7e9e1933e865984b479cfe26864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130422/commits/c168edeeb93fd551e8d0eb50387cc44addce7aef
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically, this affects _ssl and lzma.
-
-This should be useful on Hydra/macOS where sandboxing is disabled.
 ---
- .../development/interpreters/python/pypy/default.nix |  2 ++
- .../python/pypy/dont_fetch_vendored_deps.patch       | 12 ++++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/development/interpreters/python/pypy/dont_fetch_vendored_deps.patch
+ pkgs/development/interpreters/python/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                  | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
-index 1f229c7d34e2..e4e95ad4c57d 100644
---- a/pkgs/development/interpreters/python/pypy/default.nix
-+++ b/pkgs/development/interpreters/python/pypy/default.nix
-@@ -73,6 +73,8 @@ in with passthru; stdenv.mkDerivation rec {
-   LD_LIBRARY_PATH = makeLibraryPath (filter (x : x.outPath != stdenv.cc.libc.outPath or "") buildInputs);
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 30134a056284..2c89fdd42196 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -247,15 +247,15 @@ in {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
  
-   patches = [
-+    ./dont_fetch_vendored_deps.patch
-+
-     (substituteAll {
-       src = ./tk_tcl_paths.patch;
-       inherit tk tcl;
-diff --git a/pkgs/development/interpreters/python/pypy/dont_fetch_vendored_deps.patch b/pkgs/development/interpreters/python/pypy/dont_fetch_vendored_deps.patch
-new file mode 100644
-index 000000000000..bc959e15d1af
---- /dev/null
-+++ b/pkgs/development/interpreters/python/pypy/dont_fetch_vendored_deps.patch
-@@ -0,0 +1,12 @@
-+diff -ur a/lib_pypy/pypy_tools/build_cffi_imports.py b/lib_pypy/pypy_tools/build_cffi_imports.py
-+--- a/lib_pypy/pypy_tools/build_cffi_imports.py	2021-04-12 01:11:48.000000000 -0400
-++++ b/lib_pypy/pypy_tools/build_cffi_imports.py	2021-07-16 06:37:03.000000000 -0400
-+@@ -225,6 +225,8 @@
-+ 
-+         print('*', ' '.join(args), file=sys.stderr)
-+         if embed_dependencies and key in cffi_dependencies:
-++            print("Nixpkgs: skipping fetching/building dependency", key)
-++        elif False:
-+             status, stdout, stderr = _build_dependency(key)
-+             if status != 0:
-+                 failures.append((key, module))
+-  pypy36 = callPackage ./pypy {
+-    self = pypy36;
++  pypy37 = callPackage ./pypy {
++    self = pypy37;
+     sourceVersion = {
+       major = "7";
+       minor = "3";
+       patch = "3";
+     };
+-    sha256 = "1bq5i2mqgjjfc4rhxgxm6ihwa76vn2qapd7l59ri7xp01p522gd2";
+-    pythonVersion = "3.6";
++    sha256 = "sha256-9slkAfdjMeR0zKLRRDfrOy9ooPJyIKbcvFN0Rf6dW3g=";
++    pythonVersion = "3.7";
+     db = db.override { dbmSupport = !stdenv.isDarwin; };
+     python = python27;
+     inherit passthruFun;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b9f95610228..bb960c3e0ae9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12569,7 +12569,7 @@ in
+   python3 = python38;
+   pypy = pypy2;
+   pypy2 = pypy27;
+-  pypy3 = pypy36;
++  pypy3 = pypy37;
+ 
+   # Python interpreter that is build with all modules, including tkinter.
+   # These are for compatibility and should not be used inside Nixpkgs.
+@@ -12625,7 +12625,7 @@ in
+   python3Packages = python3.pkgs;
+ 
+   pythonInterpreters = callPackage ./../development/interpreters/python { };
+-  inherit (pythonInterpreters) python27 python36 python37 python38 python39 python310 python3Minimal pypy27 pypy36;
++  inherit (pythonInterpreters) python27 python36 python37 python38 python39 python310 python3Minimal pypy27 pypy37;
+ 
+   # Python package sets.
+   python27Packages = python27.pkgs;
