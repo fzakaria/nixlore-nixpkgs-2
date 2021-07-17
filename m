@@ -1,39 +1,56 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sshuttle: 1.0.3 -> 1.0.5
-Date: Sat, 17 Jul 2021 18:55:59 +0000
-Message-ID: <130474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sshuttle: 1.0.3 -> 1.0.5
+Date: Sat, 17 Jul 2021 18:56:00 +0000
+Message-ID: <130474.patch.f1af4c1d18e1@nixpkgs.nixlore.dev>
+In-Reply-To: <130474@nixpkgs.nixlore.dev>
+References: <130474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130474/commits/f1af4c1d18e1db293ff6fd68e9912b7c1f45aadd
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Get the latest version.
-
-From commit message:
-
 New dependency: psutil
 Changed license: LGPL-2.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130474
-base-commit: 6cc55fd6380dd892f1d41ba7d07efa2a813d38fe
+ pkgs/tools/security/sshuttle/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/sshuttle/default.nix b/pkgs/tools/security/sshuttle/default.nix
+index eec82712c8c7..959712488a20 100644
+--- a/pkgs/tools/security/sshuttle/default.nix
++++ b/pkgs/tools/security/sshuttle/default.nix
+@@ -11,11 +11,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "sshuttle";
+-  version = "1.0.3";
++  version = "1.0.5";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0fff1c88669a20bb6a4e7331960673a3a02a2e04ff163e4c9299496646edcf61";
++    sha256 = "fd8c691aac2cb80933aae7f94d9d9e271a820efc5c48e73408f1a90da426a1bd";
+   };
+ 
+   patches = [ ./sudo.patch ];
+@@ -27,6 +27,8 @@ python3Packages.buildPythonApplication rec {
+ 
+   nativeBuildInputs = [ makeWrapper python3Packages.setuptools-scm ];
+ 
++  propagatedBuildInputs = [ python3Packages.psutil ];
++
+   checkInputs = with python3Packages; [ mock pytestCheckHook flake8 ];
+ 
+   postInstall = ''
+@@ -42,7 +44,7 @@ python3Packages.buildPythonApplication rec {
+       target network (though it does require Python 2.7, Python 3.5 or later at both ends).
+       Works with Linux and Mac OS and supports DNS tunneling.
+     '';
+-    license = licenses.gpl2;
++    license = licenses.lgpl21;
+     maintainers = with maintainers; [ domenkozar carlosdagos ];
+   };
+ }
