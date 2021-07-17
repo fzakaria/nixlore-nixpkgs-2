@@ -1,38 +1,67 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "D Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/99] tfsec: 0.48.2 -> 0.48.7
-Date: Sat, 17 Jul 2021 05:40:42 +0000
-Message-ID: <130425.patch.8e99c94af35a@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/99] rq: drop obsolete inputs
+Date: Sat, 17 Jul 2021 05:40:43 +0000
+Message-ID: <130425.patch.f299d8b494dc@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/8e99c94af35ada92876f2fb4da6cc964d7c3e654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/f299d8b494dc60eb3e810a4aab057b3c28c45018
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Current releases of rq no longer use v8
 ---
- pkgs/development/tools/analysis/tfsec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rq/default.nix | 10 +---------
+ pkgs/top-level/all-packages.nix       |  4 +---
+ 2 files changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index 7b028e28ed5b..af47f65d298d 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/tools/rq/default.nix b/pkgs/development/tools/rq/default.nix
+index 7d222e03bc97..68669e88516b 100644
+--- a/pkgs/development/tools/rq/default.nix
++++ b/pkgs/development/tools/rq/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, rustPlatform, libiconv, llvmPackages, v8 }:
++{ stdenv, lib, fetchFromGitHub, rustPlatform }:
  
- buildGoPackage rec {
-   pname = "tfsec";
--  version = "0.48.2";
-+  version = "0.48.7";
+ rustPlatform.buildRustPackage rec {
+   pname = "rq";
+@@ -13,9 +13,6 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZJHm+shCbyM2cyLW5ZgrqLMwnnvp7IOHI5+Ta2gdaNQ=";
-+    sha256 = "sha256-8OOi2YWxn50iXdH5rqxZ2/qIlS6JX/7P3HMaPpnBH6I=";
-   };
+   cargoSha256 = "0071q08f75qrxdkbx1b9phqpbj15r79jbh391y32acifi7hr35hj";
  
-   goPackagePath = "github.com/aquasecurity/tfsec";
+-  buildInputs = [ llvmPackages.libclang v8 ]
+-  ++ lib.optionals stdenv.isDarwin [ libiconv ];
+-
+   postPatch = ''
+     # Remove #[deny(warnings)] which is equivalent to -Werror in C.
+     # Prevents build failures when upgrading rustc, which may give more warnings.
+@@ -23,11 +20,6 @@ rustPlatform.buildRustPackage rec {
+       --replace "#![deny(warnings)]" ""
+   '';
+ 
+-  configurePhase = ''
+-    export LIBCLANG_PATH="${llvmPackages.libclang.lib}/lib"
+-    export V8_SOURCE="${v8}"
+-  '';
+-
+   meta = with lib; {
+     description = "A tool for doing record analysis and transformation";
+     homepage = "https://github.com/dflemstr/rq";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 01284f66ba49..3a37d176d407 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8489,9 +8489,7 @@ in
+ 
+   routino = callPackage ../tools/misc/routino { };
+ 
+-  rq = callPackage ../development/tools/rq {
+-    inherit (darwin) libiconv;
+-  };
++  rq = callPackage ../development/tools/rq { };
+ 
+   rs-git-fsmonitor = callPackage ../applications/version-management/git-and-tools/rs-git-fsmonitor { };
+ 
