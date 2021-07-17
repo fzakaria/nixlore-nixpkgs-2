@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: cleanup of "inherit version;"
-Date: Sat, 17 Jul 2021 22:38:39 +0000
-Message-ID: <130472.merged.1626561519@nixpkgs.nixlore.dev>
-In-Reply-To: <130472@nixpkgs.nixlore.dev>
-References: <130472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skk-dicts: deprecate phases
+Date: Sat, 17 Jul 2021 22:39:30 +0000
+Message-ID: <130491.merged.1626561570@nixpkgs.nixlore.dev>
+In-Reply-To: <130491@nixpkgs.nixlore.dev>
+References: <130491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130491
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4176ae90a31385e438e382cbfb7eb0312fddf36.
+Merged into master as 6555da04a72b33e6ca080ae45b541349b0fe87ac.
