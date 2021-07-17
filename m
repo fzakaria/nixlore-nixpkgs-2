@@ -1,35 +1,58 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/99] firefox-esr: 78.11.0esr -> 78.12.0esr
-Date: Sat, 17 Jul 2021 05:39:32 +0000
-Message-ID: <130425.patch.8cef5c9fea74@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/99] hyperv-daemons: use python3 for kernels that support it
+Date: Sat, 17 Jul 2021 05:39:33 +0000
+Message-ID: <130425.patch.698bf970e11e@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/8cef5c9fea74b5f1aae79fff154126af5925c912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/698bf970e11e11ff2b2dc087c87e1c9ce17f9d5e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Support for python3 was added in https://github.com/torvalds/linux/commit/8a99c920092f444cf9f1d737ae76527102886d8e
+it is therefore supported in every kernel including and after 4.19
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/hyperv-daemons/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 01611fd41dda..07da76c7e541 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -32,10 +32,10 @@ rec {
+diff --git a/pkgs/os-specific/linux/hyperv-daemons/default.nix b/pkgs/os-specific/linux/hyperv-daemons/default.nix
+index 2b6bf6fc63ad..a659908a7a09 100644
+--- a/pkgs/os-specific/linux/hyperv-daemons/default.nix
++++ b/pkgs/os-specific/linux/hyperv-daemons/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, python, kernel, makeWrapper, writeText
++{ stdenv, lib, python2, python3, kernel, makeWrapper, writeText
+ , gawk, iproute2 }:
  
-   firefox-esr-78 = common rec {
-     pname = "firefox-esr";
--    ffversion = "78.11.0esr";
-+    ffversion = "78.12.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "d02fc2eda587155b1c54ca12a6c5cde220a29f41f154f1c9b71ae8f966d8cc9439201a5b241e03fc0795b74e2479f7aa5d6b69f70b7639432e5382f321f7a6f4";
-+      sha512 = "646eb803e0d0e541773e3111708c7eaa85e784e4bae6e4a77dcecdc617ee29e2e349c9ef16ae7e663311734dd7491aebd904359124dda62672dbc18bfb608f0a";
-     };
+ let
+@@ -9,6 +9,7 @@ let
+     inherit (kernel) src version;
  
-     meta = {
+     nativeBuildInputs = [ makeWrapper ];
++    buildInputs = [ (if lib.versionOlder version "4.19" then python2 else python3) ];
+ 
+     # as of 4.9 compilation will fail due to -Werror=format-security
+     hardeningDisable = [ "format" ];
+@@ -33,10 +34,6 @@ let
+       install -Dm755 hv_get_dhcp_info.sh $out/${libexec}/hv_get_dhcp_info
+       install -Dm755 hv_get_dns_info.sh  $out/${libexec}/hv_get_dns_info
+ 
+-      # I don't know why this isn't being handled automatically by fixupPhase
+-      substituteInPlace $out/bin/lsvmbus \
+-        --replace '/usr/bin/env python' ${python.interpreter}
+-
+       runHook postInstall
+     '';
+ 
+@@ -86,7 +83,7 @@ in stdenv.mkDerivation {
+     Wants=hv-fcopy.service hv-kvp.service hv-vss.service
+     EOF
+ 
+-    for f in $lib/lib/systemd/system/* ; do
++    for f in $lib/lib/systemd/system/*.service ; do
+       substituteInPlace $f --replace @out@ ${daemons}/bin
+     done
+ 
