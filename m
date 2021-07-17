@@ -1,10 +1,12 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "Romanos Skiadas" <rom.skiad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.importCargoLock: add an assert for old Cargo.locks
-Date: Sat, 17 Jul 2021 15:21:08 +0000
-Message-ID: <130462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.importCargoLock: add an assert for old Cargo.locks
+Date: Sat, 17 Jul 2021 15:21:09 +0000
+Message-ID: <130462.patch.23dd37dd5ed2@nixpkgs.nixlore.dev>
+In-Reply-To: <130462@nixpkgs.nixlore.dev>
+References: <130462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130462/commits/23dd37dd5ed22cc0ad296698330a9ecd1e26c16c
 X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,36 @@ pkg.checksum.
 I ran into such a case (shamefully, in my own crate) and it took me a
 while to figure out what was going on, so here is an assert with a
 more user friendly message and a hint.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130462
-base-commit: 20117e607d3dd91bef0136220e0056c0827e2854
+ pkgs/build-support/rust/import-cargo-lock.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index 244572f79e80..83f4e0df4f2d 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -63,11 +63,19 @@ let
+ 
+   # We can't use the existing fetchCrate function, since it uses a
+   # recursive hash of the unpacked crate.
+-  fetchCrate = pkg: fetchurl {
+-    name = "crate-${pkg.name}-${pkg.version}.tar.gz";
+-    url = "https://crates.io/api/v1/crates/${pkg.name}/${pkg.version}/download";
+-    sha256 = pkg.checksum;
+-  };
++  fetchCrate = pkg:
++    assert lib.assertMsg (pkg ? checksum) ''
++      Package ${pkg.name} does not have a checksum.
++      Please note that the Cargo.lock format where checksums used to be listed
++      under [metadata] is not supported.
++      If that is the case, running `cargo update` with a recent toolchain will
++      automatically update the format along with the crate's depenendencies.
++    '';
++    fetchurl {
++      name = "crate-${pkg.name}-${pkg.version}.tar.gz";
++      url = "https://crates.io/api/v1/crates/${pkg.name}/${pkg.version}/download";
++      sha256 = pkg.checksum;
++    };
+ 
+   # Fetch and unpack a crate.
+   mkCrate = pkg:
