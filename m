@@ -1,50 +1,27 @@
-From: "Aumy" <46275902+AumyF@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: use --features=extra by default
-Date: Sat, 17 Jul 2021 16:25:55 +0000
-Message-ID: <130465.patch.efc838b196c7@nixpkgs.nixlore.dev>
-In-Reply-To: <130465@nixpkgs.nixlore.dev>
-References: <130465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pythran: 0.9.8post3 -> 0.9.12
+Date: Sat, 17 Jul 2021 16:44:54 +0000
+Message-ID: <130464.rc671718344@nixpkgs.nixlore.dev>
+In-Reply-To: <130464.patch.1d505e490625@nixpkgs.nixlore.dev>
+References: <130464@nixpkgs.nixlore.dev> <130464.patch.1d505e490625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130465/commits/efc838b196c7bc7222d2a1046827947638f28d72
-X-GitHub-Login: AumyF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130464#discussion_r671718344
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/python-modules/pythran/default.nix b/pkgs/development/python-modules/pythran/default.nix
+> @@ -12,19 +13,31 @@
+> [...]
+> -    sha256 = "sha256-GCWjJlf7zpFzELR6wTF8FoJzJ3F/WdT1hHjY5A5h/+4=";
+> +    sha256 = "sha256-lQbVq4K/Q8RzlFhE+l3HPCmUGmauXawcKe31kfbUHsI=";
+>    };
+>  
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./0001-hardcode-path-to-libgomp.patch;
+> +      gomp = "${stdenv.cc.cc.lib}/lib/libgomp${stdenv.hostPlatform.extensions.sharedLibrary}";
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 65ed6d5000c2..b7fa5453d87a 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -12,7 +12,7 @@
- , Security
- , nghttp2
- , libgit2
--, withStableFeatures ? true
-+, withExtraFeatures ? true
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -29,14 +29,14 @@ rustPlatform.buildRustPackage rec {
-   cargoSha256 = "sha256-Ly59mdUzSI2pIPbckWn1WBz/o2zVzpAzaCDROLdjG7Y=";
- 
-   nativeBuildInputs = [ pkg-config ]
--    ++ lib.optionals (withStableFeatures && stdenv.isLinux) [ python3 ];
-+    ++ lib.optionals (withExtraFeatures && stdenv.isLinux) [ python3 ];
- 
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ zlib libiconv Security ]
--    ++ lib.optionals (withStableFeatures && stdenv.isLinux) [ xorg.libX11 ]
--    ++ lib.optionals (withStableFeatures && stdenv.isDarwin) [ AppKit nghttp2 libgit2 ];
-+    ++ lib.optionals (withExtraFeatures && stdenv.isLinux) [ xorg.libX11 ]
-+    ++ lib.optionals (withExtraFeatures && stdenv.isDarwin) [ AppKit nghttp2 libgit2 ];
- 
--  cargoBuildFlags = lib.optional withStableFeatures "--features stable";
-+  cargoBuildFlags = lib.optional withExtraFeatures "--features=extra";
- 
-   # TODO investigate why tests are broken on darwin
-   # failures show that tests try to write to paths
+maybe not correct for cross?
