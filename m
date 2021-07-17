@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nix-prefetch-github: 4.0.3 -> 4.0.4
-Date: Sat, 17 Jul 2021 06:45:44 +0000
-Message-ID: <130356.merged.1626504344@nixpkgs.nixlore.dev>
-In-Reply-To: <130356@nixpkgs.nixlore.dev>
-References: <130356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquidctl: 1.7.0 -> 1.7.1
+Date: Sat, 17 Jul 2021 06:49:21 +0000
+Message-ID: <130366.merged.1626504561@nixpkgs.nixlore.dev>
+In-Reply-To: <130366@nixpkgs.nixlore.dev>
+References: <130366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130366
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bf5cb07cfaf092470886c1af7b4bd0f189562e1.
+Merged into master as 025a67bf6ce5af89187e3d65fb42d9b7edf549ac.
