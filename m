@@ -1,64 +1,73 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/99] pantheon.elementary-feedback: 1.0 -> 6.0.0
-Date: Sat, 17 Jul 2021 05:39:41 +0000
-Message-ID: <130425.patch.f11b21f79cfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/99] pantheon.elementary-music: 5.0.5 -> 5.1.0
+Date: Sat, 17 Jul 2021 05:39:42 +0000
+Message-ID: <130425.patch.d0e07c3891a4@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/f11b21f79cfad9887cf07622069974ec05793784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/d0e07c3891a4212ff815681d7528f66a62141969
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/elementary-feedback/default.nix         | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../pantheon/apps/elementary-music/default.nix    | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix b/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
-index 21aeb38530fd..2e20314d480a 100644
---- a/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
-@@ -11,15 +11,17 @@
- , glib
- , granite
- , libgee
+diff --git a/pkgs/desktops/pantheon/apps/elementary-music/default.nix b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
+index 5a5c314b3e9b..fe6c3f187fe3 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-music/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , nix-update-script
+ , pantheon
+ , pkg-config
+@@ -16,6 +15,7 @@
+ , json-glib
+ , libgda
+ , libgpod
 +, libhandy
- , elementary-icon-theme
- , elementary-gtk-theme
- , gettext
- , wrapGAppsHook
-+, appstream
- }:
+ , libnotify
+ , libpeas
+ , libsoup
+@@ -31,7 +31,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-feedback";
--  version = "1.0";
-+  version = "6.0.0";
+   pname = "elementary-music";
+-  version = "5.0.5";
++  version = "5.1.0";
  
-   repoName = "feedback";
+   repoName = "music";
  
-@@ -27,7 +29,7 @@ stdenv.mkDerivation rec {
+@@ -39,17 +39,9 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = repoName;
      rev = version;
--    sha256 = "sha256-GkVnowqGXwnEgplT34Po/BKzC2F/IQE2kIw0SLSLhGU=";
-+    sha256 = "1fh9a0nfvbrxamki9avm9by760csj2nqy4ya7wzbnqbrrvjwd3fv";
+-    sha256 = "sha256-3GZoBCu9rF+BnNk9APBzKWO1JYg1XYWwrEvwcjWvYDE=";
++    sha256 = "13v7rii9ardyd661s6d4hvvs4ig44v7s3qd1bx7imaigr72gg58b";
    };
  
+-  patches = [
+-    # Fix build with latest Vala.
+-    (fetchpatch {
+-      url = "https://github.com/elementary/music/commit/9ed3bbb3a0d68e289a772b4603f58e52a4973316.patch";
+-      sha256 = "fFO97SQzTc2fYFJFGfFPSUCdkCgZxfX1fjDQ7GH4BUs=";
+-    })
+-  ];
+-
    passthru = {
-@@ -47,11 +49,13 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    appstream
-     elementary-icon-theme
-     granite
-     gtk3
-     elementary-gtk-theme
+     updateScript = nix-update-script {
+       attrPath = "pantheon.${pname}";
+@@ -82,6 +74,7 @@ stdenv.mkDerivation rec {
+     libgda
      libgee
+     libgpod
 +    libhandy
-     glib
-   ];
- 
+     libnotify
+     libpeas
+     libsignon-glib
