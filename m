@@ -1,27 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-code: 3.4.1 -> 6.0.0
-Date: Sat, 17 Jul 2021 00:49:17 +0000
-Message-ID: <130332.rc671582910@nixpkgs.nixlore.dev>
-In-Reply-To: <130332.rc671432143@nixpkgs.nixlore.dev>
-References: <130332@nixpkgs.nixlore.dev> <130332.rc671432143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.58.1 -> 1.58.2
+Date: Sat, 17 Jul 2021 01:24:38 +0000
+Message-ID: <130414.c881792850@nixpkgs.nixlore.dev>
+In-Reply-To: <130414@nixpkgs.nixlore.dev>
+References: <130414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130332#discussion_r671582910
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130414#issuecomment-881792850
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/pantheon/apps/elementary-code/default.nix b/pkgs/desktops/pantheon/apps/elementary-code/default.nix
-> @@ -71,12 +64,14 @@ stdenv.mkDerivation rec {
-> [...]
-> +    gtksourceview4
->      gtkspell3
->      libgee
->      libgit2-glib
-> +    libhandy
->      libpeas
->      libsoup
-> +    polkit
+Result of `nixpkgs-review pr 130414` at ff76c0c0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  2 packages built successfully:
+
+- vscodium
+- vscodium-fhs
