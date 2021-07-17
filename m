@@ -1,87 +1,77 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/99] ocamlPackages.secp256k1-internal: init at 0.2.0
-Date: Sat, 17 Jul 2021 05:39:45 +0000
-Message-ID: <130425.patch.77b1d5ef0e2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/99] python3Packages.opensimplex: init at 0.3
+Date: Sat, 17 Jul 2021 05:39:46 +0000
+Message-ID: <130425.patch.694f513cd171@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/77b1d5ef0e2b047b15a55737e91b75b7cdd63cba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/694f513cd1711bc0feedf81acf423cf10c736fda
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../secp256k1-internal/default.nix            | 48 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/secp256k1-internal/default.nix
+ .../python-modules/opensimplex/default.nix    | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opensimplex/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/secp256k1-internal/default.nix b/pkgs/development/ocaml-modules/secp256k1-internal/default.nix
+diff --git a/pkgs/development/python-modules/opensimplex/default.nix b/pkgs/development/python-modules/opensimplex/default.nix
 new file mode 100644
-index 000000000000..f7d3c1e41c56
+index 000000000000..d95aa846965d
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/secp256k1-internal/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/opensimplex/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
-+, fetchFromGitLab
-+, buildDunePackage
-+, gmp
-+, dune-configurator
-+, cstruct
-+, bigstring
-+, alcotest
-+, hex
++, buildPythonPackage
++, fetchFromGitHub
++, autopep8
++, nose
++, pycodestyle
++, twine
 +}:
 +
-+buildDunePackage rec {
-+  pname = "secp256k1-internal";
-+  version = "0.2";
-+  src = fetchFromGitLab {
-+    owner = "nomadic-labs";
-+    repo = "ocaml-secp256k1-internal";
++buildPythonPackage rec {
++  pname = "opensimplex";
++  version = "0.3";
++
++  src = fetchFromGitHub {
++    owner = "lmas";
++    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "1g9fyi78nmmm19l2cggwj14m4n80rz7gmnh1gq376zids71s6qxv";
++    sha256 = "idF5JQGnAye6z3c3YU9rsHaebB3rlHJfA8vSpjDnFeM=";
 +  };
 +
-+  useDune2 = true;
++  checkInputs = [ autopep8 nose pycodestyle twine ];
++  checkPhase = ''
++    nosetests tests/
++  '';
 +
-+  minimalOCamlVersion = "4.08";
-+
-+  propagatedBuildInputs = [
-+    gmp
-+    cstruct
-+    bigstring
-+  ];
-+
-+  buildInputs = [
-+    dune-configurator
-+  ];
-+
-+  checkInputs = [
-+    alcotest
-+    hex
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "Bindings to secp256k1 internal functions (generic operations on the curve)";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.ulrikstrid ];
++  meta = with lib; {
++    description = "OpenSimplex Noise functions for 2D, 3D and 4D";
++    longDescription = ''
++      OpenSimplex noise is an n-dimensional gradient noise function that was
++      developed in order to overcome the patent-related issues surrounding
++      Simplex noise, while continuing to also avoid the visually-significant
++      directional artifacts characteristic of Perlin noise.
++    '';
++    homepage = "https://github.com/lmas/opensimplex";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ angustrau ];
 +  };
 +}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index e5a792caf0f1..ebe7465fae57 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1031,6 +1031,8 @@ let
-       inherit (pkgs) secp256k1;
-     };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index abf8dc2ee804..0ea1e6a456b0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4989,6 +4989,8 @@ in {
  
-+    secp256k1-internal = callPackage ../development/ocaml-modules/secp256k1-internal { };
+   openshift = callPackage ../development/python-modules/openshift { };
+ 
++  opensimplex = callPackage ../development/python-modules/opensimplex { };
 +
-     seq = callPackage ../development/ocaml-modules/seq { };
+   opentimestamps = callPackage ../development/python-modules/opentimestamps { };
  
-     sosa = callPackage ../development/ocaml-modules/sosa { };
+   opentracing = callPackage ../development/python-modules/opentracing { };
