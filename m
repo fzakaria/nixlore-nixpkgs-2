@@ -1,38 +1,15 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/99] tailscale: 1.10.1 -> 1.10.2
-Date: Sat, 17 Jul 2021 05:40:20 +0000
-Message-ID: <130425.patch.7642d0b42739@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/99] Merge pull request #130360 from primeos/chromium
+Date: Sat, 17 Jul 2021 05:40:21 +0000
+Message-ID: <130425.patch.d38d4e060b01@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/7642d0b427398efad58490cd1e7d29b7f7ce1678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/d38d4e060b01ff330197a29149b230364599d646
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index ff2c8f9af375..e09def926e18 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.10.1";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    sha256 = "1s4qpz4jwar3lcqyzkgyvgm4bghzass974lq1pw4fziqlsblh0vm";
-+    sha256 = "sha256-bAWQTdpqDF7ERQzNY1k0NtxdA9M9bIyfHtvX0nKfIQY=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+[nixlore: commit d38d4e060b01ff330197a29149b230364599d646 is a merge and has no patch of its own.]
