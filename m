@@ -1,114 +1,73 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/99] pidgin: bring back text-mode UI
-Date: Sat, 17 Jul 2021 05:39:43 +0000
-Message-ID: <130425.patch.7997c258db3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/99] pantheon.elementary-photos: 2.7.0 -> 2.7.1
+Date: Sat, 17 Jul 2021 05:39:44 +0000
+Message-ID: <130425.patch.bca3740562f3@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/7997c258db3f904c368890b0a40119cf7699a990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/bca3740562f3215f886aabf31bff11823b0eadcc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It disappeared in the parent commit.
 ---
- .../instant-messengers/pidgin/default.nix     |  8 ++--
- pkgs/development/libraries/libgnt/default.nix | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 43 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/libraries/libgnt/default.nix
+ .../pantheon/apps/elementary-photos/default.nix   | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-index 4a0ef5ad771d..b5bdef03db73 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-@@ -2,8 +2,9 @@
- , gtkspell2, aspell
- , gst_all_1, startupnotification, gettext
- , perlPackages, libxml2, nss, nspr, farstream
--, libXScrnSaver, ncurses, avahi, dbus, dbus-glib, intltool, libidn
-+, libXScrnSaver, avahi, dbus, dbus-glib, intltool, libidn
- , lib, python3, libICE, libXext, libSM
-+, libgnt, ncurses
- , cyrus_sasl ? null
- , openssl ? null
- , gnutls ? null
-@@ -23,8 +24,6 @@ let unwrapped = stdenv.mkDerivation rec {
-     sha256 = "bb45f7c032f9efd6922a5dbf2840995775e5584771b23992d04f6eff7dff5336";
+diff --git a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
+index 7280051361a9..bced420dbc0a 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , nix-update-script
+ , pantheon
+ , meson
+@@ -12,6 +11,7 @@
+ , libaccounts-glib
+ , libexif
+ , libgee
++, libhandy
+ , geocode-glib
+ , gexiv2
+ , libgphoto2
+@@ -35,7 +35,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-photos";
+-  version = "2.7.0";
++  version = "2.7.1";
+ 
+   repoName = "photos";
+ 
+@@ -43,17 +43,9 @@ stdenv.mkDerivation rec {
+     owner = "elementary";
+     repo = repoName;
+     rev = version;
+-    sha256 = "sha256-bTk4shryAWWMrKX3mza6xQ05qpBPf80Ey7fmYgKLUiY=";
++    sha256 = "1dql14k43rv3in451amiwv4z71hz3ailx67hd8gw1ka3yw12128p";
    };
  
--  inherit nss ncurses;
+-  patches = [
+-    # Fix build with latest Vala.
+-    (fetchpatch {
+-      url = "https://github.com/elementary/photos/commit/27e529fc96da828982563e2e19a6f0cef883a29e.patch";
+-      sha256 = "w39wh45VHggCs62TN6wpUEyz/hJ1y7qL1Ox+sp0Pt2s=";
+-    })
+-  ];
 -
-   nativeBuildInputs = [ makeWrapper ];
- 
-   NIX_CFLAGS_COMPILE = "-I${gst_all_1.gst-plugins-base.dev}/include/gstreamer-1.0";
-@@ -35,9 +34,10 @@ let unwrapped = stdenv.mkDerivation rec {
-     aspell startupnotification
-     gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
-     libxml2 nss nspr
--    libXScrnSaver ncurses python-with-dbus
-+    libXScrnSaver python-with-dbus
-     avahi dbus dbus-glib intltool libidn
-     libICE libXext libSM cyrus_sasl
-+    libgnt ncurses # optional: build finch - the console UI
-   ]
-   ++ (lib.optional (openssl != null) openssl)
-   ++ (lib.optional (gnutls != null) gnutls)
-diff --git a/pkgs/development/libraries/libgnt/default.nix b/pkgs/development/libraries/libgnt/default.nix
-new file mode 100644
-index 000000000000..33ce7fbaa113
---- /dev/null
-+++ b/pkgs/development/libraries/libgnt/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, lib, fetchurl, meson, ninja, pkg-config
-+, gtk-doc, docbook-xsl-nons
-+, glib, ncurses, libxml2
-+, buildDocs ? true
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "libgnt";
-+  version = "2.14.1";
-+
-+  outputs = [ "out" "dev" ] ++ lib.optional buildDocs "devdoc";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/pidgin/${pname}-${version}.tar.xz";
-+    sha256 = "1n2bxg0ignn53c08cp69pj4sdg53kwlqn23rincyjmpr327fdhsy";
-+  };
-+
-+  nativeBuildInputs = [ meson ninja pkg-config ]
-+    ++ lib.optionals buildDocs [ gtk-doc docbook-xsl-nons ];
-+
-+  buildInputs = [ glib ncurses libxml2 ];
-+
-+  postPatch = ''
-+    substituteInPlace meson.build --replace \
-+      "ncurses_sys_prefix = '/usr'" \
-+      "ncurses_sys_prefix = '${lib.getDev ncurses}'"
-+  '' + lib.optionalString (!buildDocs) ''
-+    sed "/^subdir('doc')$/d" -i meson.build
-+  '';
-+
-+  meta = with lib; {
-+    description = "An ncurses toolkit for creating text-mode graphical user interfaces";
-+    homepage = "https://keep.imfreedom.org/libgnt/libgnt/";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
-+    maintainers = with lib.maintainers; [ ony ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3ca6d840318f..855d6e57fc73 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16474,6 +16474,8 @@ in
- 
-   libgksu = callPackage ../development/libraries/libgksu { };
- 
-+  libgnt = callPackage ../development/libraries/libgnt { };
-+
-   libgpgerror = callPackage ../development/libraries/libgpg-error { };
- 
-   # https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgpg-error.git;a=blob;f=README;h=fd6e1a83f55696c1f7a08f6dfca08b2d6b7617ec;hb=70058cd9f944d620764e57c838209afae8a58c78#l118
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = "pantheon.${pname}";
+@@ -88,6 +80,7 @@ stdenv.mkDerivation rec {
+     libgee
+     libgphoto2
+     libgudev
++    libhandy
+     libraw
+     librest
+     libsoup
