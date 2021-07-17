@@ -1,35 +1,37 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "Herman Fries" <baracoder@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] steamPackages.steam-runtime: 20210527.0 -> 20210630.0
-Date: Sat, 17 Jul 2021 13:51:46 +0000
-Message-ID: <130456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steamPackages.steam-runtime: 20210527.0 -> 20210630.0
+Date: Sat, 17 Jul 2021 13:51:47 +0000
+Message-ID: <130456.patch.f8a3b92fb289@nixpkgs.nixlore.dev>
+In-Reply-To: <130456@nixpkgs.nixlore.dev>
+References: <130456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130456/commits/f8a3b92fb28906e3beb26590bf5d6c5de13e689e
 X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #130195.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 7cae0551597ab2129c59fb2c93ca42e51aaf0f72)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130456
-base-commit: 0a96dbc8b6bd4874ef0f55ce30ec7bdf1cb09452
+ pkgs/games/steam/runtime.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/steam/runtime.nix b/pkgs/games/steam/runtime.nix
+index ab2c19249aa2..a986e1baa2c3 100644
+--- a/pkgs/games/steam/runtime.nix
++++ b/pkgs/games/steam/runtime.nix
+@@ -8,11 +8,11 @@ stdenv.mkDerivation rec {
+ 
+   pname = "steam-runtime";
+   # from https://repo.steampowered.com/steamrt-images-scout/snapshots/
+-  version = "0.20210527.0";
++  version = "0.20210630.0";
+ 
+   src = fetchurl {
+     url = "https://repo.steampowered.com/steamrt-images-scout/snapshots/${version}/steam-runtime.tar.xz";
+-    sha256 = "1880d1byn265w0vy5p98d8w8virnbywj707ydybj7rixhid2gzdc";
++    sha256 = "sha256-vwSgk3hEaI/RO9uvehAx3+ZBynpqjwGDzuyeyGCnu18=";
+     name = "scout-runtime-${version}.tar.gz";
+   };
+ 
