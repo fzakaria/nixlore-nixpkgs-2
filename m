@@ -1,35 +1,54 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.lwt: remove unnecessary dependency on OMP
-Date: Sat, 17 Jul 2021 11:57:59 +0000
-Message-ID: <130448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.lwt: remove unnecessary dependency on OMP
+Date: Sat, 17 Jul 2021 11:58:00 +0000
+Message-ID: <130448.patch.4dfbc4ad7f1b@nixpkgs.nixlore.dev>
+In-Reply-To: <130448@nixpkgs.nixlore.dev>
+References: <130448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130448/commits/4dfbc4ad7f1b5ead9fb92bea3907d51072278305
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cleaning.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130448
-base-commit: 1ae6c6e92104ae774c5d7fb763001ea3d470748e
+ pkgs/development/ocaml-modules/lwt/default.nix | 4 ++--
+ pkgs/top-level/ocaml-packages.nix              | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
+index b0f73546eed9..7d6424564d2f 100644
+--- a/pkgs/development/ocaml-modules/lwt/default.nix
++++ b/pkgs/development/ocaml-modules/lwt/default.nix
+@@ -1,5 +1,5 @@
+ { lib, fetchzip, pkg-config, ncurses, libev, buildDunePackage, ocaml
+-, cppo, dune-configurator, ocaml-migrate-parsetree, ocplib-endian, result
++, cppo, dune-configurator, ocplib-endian, result
+ , mmap, seq
+ , ocaml-syntax-shims
+ }:
+@@ -18,7 +18,7 @@ buildDunePackage rec {
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ cppo dune-configurator ocaml-migrate-parsetree ]
++  buildInputs = [ cppo dune-configurator ]
+    ++ optional (!versionAtLeast ocaml.version "4.08") ocaml-syntax-shims
+    ++ optional (!versionAtLeast ocaml.version "4.07") ncurses;
+   propagatedBuildInputs = [ libev mmap ocplib-endian seq result ];
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ebe7465fae57..3595b099e408 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -618,9 +618,7 @@ let
+       inherit (pkgs) file;
+     };
+ 
+-    lwt = callPackage ../development/ocaml-modules/lwt {
+-      ocaml-migrate-parsetree = ocaml-migrate-parsetree-2;
+-    };
++    lwt = callPackage ../development/ocaml-modules/lwt { };
+ 
+     lwt-canceler = callPackage ../development/ocaml-modules/lwt-canceler { };
+ 
