@@ -1,65 +1,60 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] ghc: mark integer-simple builds as broken when hostplatform is musl
-Date: Sat, 17 Jul 2021 09:31:42 +0000
-Message-ID: <130441.patch.be8d8a9efba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] release-haskell: add docs for removeMany and removePlatforms
+Date: Sat, 17 Jul 2021 09:31:43 +0000
+Message-ID: <130441.patch.f8592f6ba511@nixpkgs.nixlore.dev>
 In-Reply-To: <130441@nixpkgs.nixlore.dev>
 References: <130441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441/commits/be8d8a9efba330011c848a0f86b7b4a815d34ec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441/commits/f8592f6ba511ecc75c8b51ea84c41d4d2f688591
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.10.4.nix | 4 ++++
- pkgs/development/compilers/ghc/8.8.4.nix  | 4 ++++
- pkgs/development/compilers/ghc/9.0.1.nix  | 4 ++++
- 3 files changed, 12 insertions(+)
+ pkgs/top-level/release-haskell.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
-index 10ca2f6662c2..07784c426479 100644
---- a/pkgs/development/compilers/ghc/8.10.4.nix
-+++ b/pkgs/development/compilers/ghc/8.10.4.nix
-@@ -309,6 +309,10 @@ stdenv.mkDerivation (rec {
-     maintainers = with lib.maintainers; [ marcweber andres peti ];
-     timeout = 24 * 3600;
-     inherit (ghc.meta) license platforms;
-+
-+    # integer-simple builds are broken when GHC links against musl.
-+    # See https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-881323743.
-+    broken = enableIntegerSimple && hostPlatform.isMusl;
-   };
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 233da8ee1b6d..9ae66ab44149 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -81,8 +81,37 @@ let
  
- } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
-diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
-index 238266147167..bb2267c930de 100644
---- a/pkgs/development/compilers/ghc/8.8.4.nix
-+++ b/pkgs/development/compilers/ghc/8.8.4.nix
-@@ -319,6 +319,10 @@ stdenv.mkDerivation (rec {
-     maintainers = with lib.maintainers; [ marcweber andres peti ];
-     timeout = 24 * 3600;
-     inherit (ghc.meta) license platforms;
-+
-+    # integer-simple builds are broken when GHC links against musl.
-+    # See https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-881323743.
-+    broken = enableIntegerSimple && hostPlatform.isMusl;
-   };
+   recursiveUpdateMany = builtins.foldl' lib.recursiveUpdate {};
  
-   dontStrip = (targetPlatform.useAndroidPrebuilt || targetPlatform.isWasm);
-diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
-index d2ae51c66dee..30a7f7a4f40a 100644
---- a/pkgs/development/compilers/ghc/9.0.1.nix
-+++ b/pkgs/development/compilers/ghc/9.0.1.nix
-@@ -296,6 +296,10 @@ stdenv.mkDerivation (rec {
-     maintainers = with lib.maintainers; [ marcweber andres peti ];
-     timeout = 24 * 3600;
-     inherit (ghc.meta) license platforms;
-+
-+    # integer-simple builds are broken when GHC links against musl.
-+    # See https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-881323743.
-+    broken = enableIntegerSimple && hostPlatform.isMusl;
-   };
++  # Remove multiple elements from a list at once.
++  #
++  # removeMany
++  #   :: [a]  -- list of elements to remove
++  #   -> [a]  -- list of elements from which to remove
++  #   -> [a]
++  #
++  # > removeMany ["aarch64-linux" "x86_64-darwin"] ["aarch64-linux" "x86_64-darwin" "x86_64-linux"]
++  # ["x86_64-linux"]
+   removeMany = itemsToRemove: list: lib.foldr lib.remove list itemsToRemove;
  
- } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
++  # Recursively remove platforms from the values in an attribute set.
++  #
++  # removePlatforms
++  #   :: [String]
++  #   -> AttrSet
++  #   -> AttrSet
++  #
++  # > attrSet = {
++  #     foo = ["aarch64-linux" "x86_64-darwin" "x86_64-linux"];
++  #     bar.baz = ["aarch64-linux" "x86_64-linux"];
++  #     bar.quux = ["aarch64-linux" "x86_64-darwin"];
++  #   }
++  # > removePlatforms ["aarch64-linux" "x86_64-darwin"] attrSet
++  # {
++  #   foo = ["x86_64-linux"];
++  #   bar = {
++  #     baz = ["x86_64-linux"];
++  #     quux = [];
++  #   };
++  # }
+   removePlatforms = platformsToRemove: packageSet:
+     lib.mapAttrsRecursive
+       (_: val:
