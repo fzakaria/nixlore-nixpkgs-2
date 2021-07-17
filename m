@@ -1,38 +1,38 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/99] gitea: 1.14.4 -> 1.14.5
-Date: Sat, 17 Jul 2021 05:40:19 +0000
-Message-ID: <130425.patch.4b060bc61f27@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/99] tailscale: 1.10.1 -> 1.10.2
+Date: Sat, 17 Jul 2021 05:40:20 +0000
+Message-ID: <130425.patch.7642d0b42739@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/4b060bc61f27275c2c6583f6db1c1638944bffc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/7642d0b427398efad58490cd1e7d29b7f7ce1678
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.14.5
 ---
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
+ pkgs/servers/tailscale/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 258e81acedfc..bd61d984c620 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -16,12 +16,12 @@ with lib;
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index ff2c8f9af375..e09def926e18 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.14.4";
-+  version = "1.14.5";
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.10.1";
++  version = "1.10.2";
  
-   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
-   src = fetchurl {
-     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
--    sha256 = "sha256-sl/Vml8QmwZEAd2PIYWQcP7s6NYeomGJQGKhRiddtoo=";
-+    sha256 = "sha256-8nwLVpe/5IjXJqO179lN80B/3WGUL3LKM8OWdh/bYOE=";
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    sha256 = "1s4qpz4jwar3lcqyzkgyvgm4bghzass974lq1pw4fziqlsblh0vm";
++    sha256 = "sha256-bAWQTdpqDF7ERQzNY1k0NtxdA9M9bIyfHtvX0nKfIQY=";
    };
  
-   unpackPhase = ''
+   nativeBuildInputs = [ makeWrapper ];
