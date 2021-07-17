@@ -1,68 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] blocksat-cli: init at 0.3.2
-Date: Sat, 17 Jul 2021 13:49:30 +0000
-Message-ID: <130454.c881902382@nixpkgs.nixlore.dev>
-In-Reply-To: <130454@nixpkgs.nixlore.dev>
-References: <130454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] steamPackages.steam-runtime: 20210527.0 -> 20210630.0
+Date: Sat, 17 Jul 2021 13:51:46 +0000
+Message-ID: <130456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130454#issuecomment-881902382
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130456
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130454` at e76b936d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Backport of #130195.
 
-  6 packages built successfully:
+###### Motivation for this change
 
-- blocksat-cli (python38Packages.blocksat-cli)
-- python38Packages.pyutil
-- python38Packages.zfec
-- python39Packages.blocksat-cli
-- python39Packages.pyutil
-- python39Packages.zfec
+###### Things done
 
-  3 suggestions:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/pyutil/default.nix:27:3:
-```
-   |
-27 |   meta = with lib; {
-   |   ^
-```
-- warning: unused-argument
-
-Unused argument: `tox`.
-Near pkgs/development/python-modules/blocksat-cli/default.nix:11:3:
-```
-   |
-11 | , tox
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/zfec/default.nix:27:3:
-```
-   |
-27 |   meta = with lib; {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 130454` at 9ffff041 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- blocksat-cli (python38Packages.blocksat-cli)
-- python38Packages.pyutil
-- python38Packages.zfec
-- python39Packages.blocksat-cli
-- python39Packages.pyutil
-- python39Packages.zfec
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130456
+base-commit: 0a96dbc8b6bd4874ef0f55ce30ec7bdf1cb09452
