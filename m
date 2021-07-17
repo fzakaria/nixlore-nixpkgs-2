@@ -1,39 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.appcenter: 3.5.1 -> 3.6.0
-Date: Sat, 17 Jul 2021 04:40:51 +0000
-Message-ID: <130423.c881826478@nixpkgs.nixlore.dev>
-In-Reply-To: <130423@nixpkgs.nixlore.dev>
-References: <130423@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/61] haskellPackages: update stackage and hackage
+Date: Sat, 17 Jul 2021 05:29:33 +0000
+Message-ID: <130424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130423#issuecomment-881826478
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130424
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130423` at f08f8758 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### This Merge
 
-  1 package built successfully:
+This PR is the regular merge of the `haskell-updates` branch into `master`.
 
-- pantheon.appcenter
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
 
-  1 suggestion:
+I will aim to merge this PR **by 2021-07-25**. If I can merge it earlier, there might be successor PRs in that time window. As part of our rotation @sternenseemann will continue these merges from 2021-07-26 to 2021-08-08.
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+### haskellPackages Workflow Summary
 
-Package does not have a maintainer. Consider adding yourself?
+Our workflow is currently described in
+[`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
 
-Near pkgs/desktops/pantheon/apps/appcenter/default.nix:94:5:
-```
-   |
-94 |     maintainers = pantheon.maintainers;
-   |     ^
-```
---------
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
 
-Result of `nixpkgs-review pr 130423` at f08f8758 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
 
-  1 package built successfully:
+This is the follow-up to https://github.com/NixOS/nixpkgs/pull/129606.
 
-- pantheon.appcenter
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130424
+base-commit: 1f615944e7c6b87dd188fb72d4766f0d58fb145f
