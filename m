@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumake: remove ? null from inputs
-Date: Sat, 17 Jul 2021 20:23:32 +0000
-Message-ID: <130477.merged.1626553412@nixpkgs.nixlore.dev>
-In-Reply-To: <130477@nixpkgs.nixlore.dev>
-References: <130477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: cleanup of "inherit version;"
+Date: Sat, 17 Jul 2021 20:24:20 +0000
+Message-ID: <130472.rc671739841@nixpkgs.nixlore.dev>
+In-Reply-To: <130472.rc671739733@nixpkgs.nixlore.dev>
+References: <130472@nixpkgs.nixlore.dev> <130472.rc671739733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130477
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130472#discussion_r671739841
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3628c49bae5d588f79eff9c6fc0344ceebdd4d40.
+> diff --git a/pkgs/development/libraries/nss/3.53.nix b/pkgs/development/libraries/nss/3.53.nix
+> @@ -4,23 +4,20 @@
+> [...]
+>  
+>    src = fetchurl {
+> -    url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
+> +    url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings ["."] ["_"] version}_RTM/src/${pname}-${version}.tar.gz";
+>      sha256 = "05jk65x3zy6q8lx2djj8ik7kg741n88iy4n3bblw89cv0xkxxk1d";
+>    };
+>  
+> +  nssPEM = fetchurl {
+
+yes this a good idea
