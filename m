@@ -1,15 +1,51 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/99] Merge pull request #130357 from bobby285271/granite
-Date: Sat, 17 Jul 2021 05:40:49 +0000
-Message-ID: <130425.patch.951dcfe665ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/99] dmenu-wayland: support cross-compilation
+Date: Sat, 17 Jul 2021 05:40:50 +0000
+Message-ID: <130425.patch.f3c271e79742@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/951dcfe665edd94b371989055308d2b85aaf9fa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/f3c271e797426a018d463cc487f48a9ca20f40e0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 951dcfe665edd94b371989055308d2b85aaf9fa4 is a merge and has no patch of its own.]
+---
+ pkgs/applications/misc/dmenu/wayland.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/dmenu/wayland.nix b/pkgs/applications/misc/dmenu/wayland.nix
+index 8d77588ce8f1..6b8f92ddb1c2 100644
+--- a/pkgs/applications/misc/dmenu/wayland.nix
++++ b/pkgs/applications/misc/dmenu/wayland.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, meson, ninja, cairo, pango, pkg-config, wayland-protocols
+-, glib, wayland, libxkbcommon, makeWrapper
++, glib, wayland, libxkbcommon, makeWrapper, wayland-scanner
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -15,9 +16,19 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "man" ];
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config makeWrapper ];
++  depsBuildBuild = [ pkg-config ];
++  nativeBuildInputs = [ meson ninja pkg-config makeWrapper wayland-scanner ];
+   buildInputs = [ cairo pango wayland-protocols glib wayland libxkbcommon ];
+ 
++  # Patch to support cross-compilation, see https://github.com/nyyManni/dmenu-wayland/pull/23/
++  patches = [
++    # can be removed when https://github.com/nyyManni/dmenu-wayland/pull/23 is included
++    (fetchpatch {
++      url = "https://github.com/nyyManni/dmenu-wayland/commit/3434410de5dcb007539495395f7dc5421923dd3a.patch";
++      sha256 = "sha256-im16kU8RWrCY0btYOYjDp8XtfGEivemIPlhwPX0C77o=";
++    })
++  ];
++
+   postInstall = ''
+     wrapProgram $out/bin/dmenu-wl_run \
+       --prefix PATH : $out/bin
