@@ -1,31 +1,31 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgxps: support cross-compilation
-Date: Sat, 17 Jul 2021 19:43:47 +0000
-Message-ID: <130480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgxps: support cross-compilation
+Date: Sat, 17 Jul 2021 19:43:48 +0000
+Message-ID: <130480.patch.0aad66e2a269@nixpkgs.nixlore.dev>
+In-Reply-To: <130480@nixpkgs.nixlore.dev>
+References: <130480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130480/commits/0aad66e2a269563e5d7426c37119417d4271425b
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation. Disables introspection.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130480
-base-commit: 99c4a492043dbf1ad93146b7bd4ee40ba62368bd
+ pkgs/development/libraries/libgxps/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/libgxps/default.nix b/pkgs/development/libraries/libgxps/default.nix
+index fc871f174eb5..df05754da589 100644
+--- a/pkgs/development/libraries/libgxps/default.nix
++++ b/pkgs/development/libraries/libgxps/default.nix
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = [
+     "-Denable-test=false"
++  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "-Ddisable-introspection=true"
+   ];
+ 
+   passthru = {
