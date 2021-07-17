@@ -1,44 +1,54 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 92/99] trezor-suite: 21.6.1 -> 21.7.1
-Date: Sat, 17 Jul 2021 05:40:59 +0000
-Message-ID: <130425.patch.6bc106b60447@nixpkgs.nixlore.dev>
+Subject: [PATCH 93/99] steamPackages.steam-fhsenv: fix Proton
+Date: Sat, 17 Jul 2021 05:41:00 +0000
+Message-ID: <130425.patch.79a459049531@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/6bc106b60447af44217ea6e112d3736cac00636f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/79a4590495310379f5e55f89296bf213da441427
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/trezor/trezor-suite/releases/tag/v21.6.2
-https://github.com/trezor/trezor-suite/releases/tag/v21.7.1
----
- pkgs/applications/blockchains/trezor-suite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+LLVM must match version required by Mesa.
 
-diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
-index 4bb5f1f7a6b4..8d2da4c36650 100644
---- a/pkgs/applications/blockchains/trezor-suite/default.nix
-+++ b/pkgs/applications/blockchains/trezor-suite/default.nix
-@@ -8,7 +8,7 @@
+Fixes https://github.com/NixOS/nixpkgs/issues/127068
+---
+ pkgs/development/libraries/mesa/default.nix | 1 +
+ pkgs/games/steam/fhsenv.nix                 | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index aaa78de47f75..725451da9435 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -220,6 +220,7 @@ self = stdenv.mkDerivation {
+   passthru = {
+     inherit libdrm;
+     inherit (libglvnd) driverLink;
++    inherit llvmPackages;
  
- let
-   pname = "trezor-suite";
--  version = "21.6.1";
-+  version = "21.7.1";
-   name = "${pname}-${version}";
+     tests.devDoesNotDependOnLLVM = stdenv.mkDerivation {
+       name = "mesa-dev-does-not-depend-on-llvm";
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index a0557eed9b12..b2c303caa54f 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -150,6 +150,7 @@ in buildFHSUserEnv rec {
  
-   suffix = {
-@@ -20,8 +20,8 @@ let
-     url = "https://github.com/trezor/${pname}/releases/download/v${version}/Trezor-Suite-${version}-${suffix}.AppImage";
-     # sha512 hashes are obtained from latest-linux-arm64.yml and latest-linux.yml
-     sha512 = {
--      aarch64-linux = "sha512-IxWiOJEk2PHdKf4QPHH9Y5rdyhKF3aQCHJe1crS4sYrE+4BLj3rFwRPIIGhJLqzqPyW24Hw/A4lnRnDd/UpsNA==";
--      x86_64-linux  = "sha512-pSJ+4y9v1ltXun3F4UyQoSTJdaFSelIHx49DBbd180MSbpETecVa7OFadKjlSUKD1sknNXG9MDb2hv7SRNdDYw==";
-+      aarch64-linux = "sha512-GEu1Zx3IQws8wsVsZUaIKvC0kTe8l/BBPSdu5q44tDpszmPugz8G/8FDAO/Ra50dzyiHhRheybZPuf2BBGGb7A==";
-+      x86_64-linux  = "sha512-ghPbQa/MstzfUOWve1KNwB1t9dxK0+eYunBSoShWKpb85hgK69+ncTmhY8HejT28OkjFnGk6h4PWbrnQetj8MA==";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
- 
+     # dependencies for mesa drivers, needed inside pressure-vessel
+     mesa.drivers
++    mesa.llvmPackages.llvm.lib
+     vulkan-loader
+     expat
+     wayland
+@@ -157,7 +158,6 @@ in buildFHSUserEnv rec {
+     xorg.libXdamage
+     xorg.libxshmfence
+     xorg.libXxf86vm
+-    llvm_11.lib
+     libelf
+   ] ++ (if (!nativeOnly) then [
+     (steamPackages.steam-runtime-wrapped.override {
