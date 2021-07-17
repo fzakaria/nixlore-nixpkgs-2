@@ -1,49 +1,60 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ghc: mark broken for musl + integer-simple builds
-Date: Sat, 17 Jul 2021 10:00:53 +0000
-Message-ID: <130441.rc671666390@nixpkgs.nixlore.dev>
-In-Reply-To: <130441.patch.be8d8a9efba3@nixpkgs.nixlore.dev>
-References: <130441@nixpkgs.nixlore.dev> <130441.patch.be8d8a9efba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] networkmanager: 1.30.4 -> 1.30.6
+Date: Sat, 17 Jul 2021 10:01:08 +0000
+Message-ID: <130442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441#discussion_r671666390
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130442
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
-> @@ -309,6 +309,14 @@ stdenv.mkDerivation (rec {
-> [...]
-> +
-> +    # integer-simple builds broken when compiling with musl.
-> +    # See https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-881323743.
-> +    broken = enableIntegerSimple && targetPlatform.isMusl;
-> +    hydraPlatforms =
-> +      if enableIntegerSimple && targetPlatform.isMusl
-> +      then lib.platforms.none
-> +      else ghc.meta.platforms;
+###### Motivation for this change
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/1.30.6/NEWS
+```
+===============================================
+NetworkManager-1.30.6
+Overview of changes since NetworkManager-1.30.4
+===============================================
 
-This is almost certainly incorrect and should not be merged as-is.
+* By default, don't touch existing traffic control (TC) configuration
+  on devices.
+* Send ARP announcements only when the interface gets carrier.
+* Support the 'peer_notif_delay' bond option.
+* Always start DHCPv6 on the default interface when an IPv6 prefix
+  delegation is needed.
+* Prefer the IPv4 address to determine the system hostname via address
+  lookup.
+* Support DHCP option 249 (Microsoft classless static route) with the
+  internal nettools client.
+* Force a restart of hostname resolution via DNS on signal SIGUSR1
+  when resolv.conf is not managed by NetworkManager.
+* Fix adding duplicate iptables rules for shared mode.
+* Fix parsing of Wi-Fi Information Element (IE) for Microsoft Network
+  Cost.
+* Fix parsing of empty DHCP option 40 (NIS domain name) in the
+  internal nettools client.
+* Other various bugfixes.
+```
+I'm opening this directly against 21.05 as there's #127461 for unstable already (update to 1.32.x). If a backport is preferred though, I can close this and reopen 1.30.6 against unstable, and rebase that PR to be a version bump from 1.30.6 instead. But that seemed unnecessary with the other PR already open.
 
-Two problems with this:
+###### Things done
 
-1. For `broken`, I couldn't figure out what the logic should be.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-    I think that GHC is broken when:
-    - you're using `integer-simple`
-    - you're compiling with `musl`
-    - you're _not_ linking libraries statically
-
-    On Hydra, jobs like `pkgsMusl.haskell.compiler.integer-simple.{ghc884,ghc8104,ghc901}.x86_64-linux` are failing to compile, which should match this configuration.
-    
-    However, I think GHC is building correctly when:
-    - you're using `integer-simple`
-    - you're compiling with `musl`
-    - you _are_ linking libraries statically
-    
-    On Hydra, jobs like `pkgsStatic.haskell.packages.integer-simple.ghc8104.{hello,lens,random}.x86_64-linux` are build successfully (which should be using a GHC that matches this configuration).
-    
-    Is there some easy way to check whether or not libraries are being linked statically?
-
-2.  I imagine `hydraPlatforms` is just incorrect here.  It'd probably be better just remove the things we know not to be working in `release-haskell.nix`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130442
+base-commit: ee9c8badba2c241620fa684e6d004c13cb764df8
