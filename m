@@ -1,26 +1,69 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: cleanup of "inherit version;"
-Date: Sat, 17 Jul 2021 20:53:41 +0000
-Message-ID: <130469.rc671742571@nixpkgs.nixlore.dev>
-In-Reply-To: <130469.rc671742079@nixpkgs.nixlore.dev>
-References: <130469@nixpkgs.nixlore.dev> <130469.rc671742079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.docker: 4.4.4 -> 5.0.0, docker-compose: 1.28.6 -> 1.29.2
+Date: Sat, 17 Jul 2021 20:56:34 +0000
+Message-ID: <130322.c881958957@nixpkgs.nixlore.dev>
+In-Reply-To: <130322@nixpkgs.nixlore.dev>
+References: <130322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130469#discussion_r671742571
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130322#issuecomment-881958957
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/wishbone-tool/default.nix b/pkgs/development/tools/misc/wishbone-tool/default.nix
-> @@ -1,19 +1,16 @@
->  { lib, fetchFromGitHub, rustPlatform, libusb-compat-0_1 }:
->  
-> -let
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "wishbone-tool";
->    version = "0.6.9";
-> -  src = fetchFromGitHub {
-> +  github = fetchFromGitHub {
+Result of `nixpkgs-review pr 130322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-i will revert the changes made to this file.
+  5 packages marked as broken and skipped:
+
+- mlflow-server
+- python38Packages.flower
+- python38Packages.mlflow
+- python39Packages.flower
+- python39Packages.mlflow
+
+  6 packages failed to build:
+
+- buildbot (python38Packages.buildbot)
+- buildbot-full (python38Packages.buildbot-full)
+- buildbot-ui (python38Packages.buildbot-ui)
+- python39Packages.buildbot
+- python39Packages.buildbot-full
+- python39Packages.buildbot-ui
+
+  34 packages built:
+
+- arion
+- aws-sam-cli
+- docker-compose
+- fdroidserver
+- python38Packages.celery
+- python38Packages.django-raster
+- python38Packages.djmail
+- python38Packages.docker
+- python38Packages.dockerspawner
+- python38Packages.jupyter-repo2docker
+- python38Packages.moto
+- python38Packages.tensorboardx
+- python38Packages.tern
+- python39Packages.celery
+- python39Packages.django-raster
+- python39Packages.djmail
+- python39Packages.docker
+- python39Packages.dockerspawner
+- python39Packages.jupyter-repo2docker
+- python39Packages.moto
+- python39Packages.tensorboardx
+- python39Packages.tern
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- tts
