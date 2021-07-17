@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsrecon: 0.9.1 -> 0.10.1
-Date: Sat, 17 Jul 2021 09:58:20 +0000
-Message-ID: <129889.merged.1626515900@nixpkgs.nixlore.dev>
-In-Reply-To: <129889@nixpkgs.nixlore.dev>
-References: <129889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update math classes
+Date: Sat, 17 Jul 2021 10:06:50 +0000
+Message-ID: <129766.c881871363@nixpkgs.nixlore.dev>
+In-Reply-To: <129766@nixpkgs.nixlore.dev>
+References: <129766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129889
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129766#issuecomment-881871363
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d41882c7b984520b80956a55987a30badae17050.
+@vbgl Would you merge this PR?
