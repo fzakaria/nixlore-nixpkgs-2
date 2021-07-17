@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.editables: cleanup
-Date: Sat, 17 Jul 2021 19:29:20 +0000
-Message-ID: <130476.rc671734787@nixpkgs.nixlore.dev>
-In-Reply-To: <130476.patch.e1f4c57ac0ae@nixpkgs.nixlore.dev>
-References: <130476@nixpkgs.nixlore.dev> <130476.patch.e1f4c57ac0ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: document plugins
+Date: Sat, 17 Jul 2021 19:40:45 +0000
+Message-ID: <130206.rc671735812@nixpkgs.nixlore.dev>
+In-Reply-To: <130206.rc670725386@nixpkgs.nixlore.dev>
+References: <130206@nixpkgs.nixlore.dev> <130206.rc670725386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130476#discussion_r671734787
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130206#discussion_r671735812
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/editables/default.nix b/pkgs/development/python-modules/editables/default.nix
-> @@ -20,9 +20,12 @@ buildPythonPackage rec {
+> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+> @@ -154,6 +154,43 @@ in
 > [...]
-> +  pythonImportsCheck = [ "editables" ];
+> +the required tree-sitter grammars at run time with `:TSInstall`. This works
+> +poorly on NixOS.  Instead, to install the `nvim-treesitter` plugins with a set
+> +of precompiled grammars, you can use `nvim-treesitter.withPlugins` function:
 > +
->    meta = {
->      description = "Editable installations";
-> -    homepage = https://github.com/pfmoore/editables;
-> +    maintainers = with maintainers; [ ];
-> +    homepage = "https://github.com/pfmoore/editables";
->      license = lib.licenses.mit;
+> +```nix
+> +{ pkgs, ... }:
+> +{
+> +  environment.systemPackages = [
 
-```suggestion
-    license = licenses.mit;
-```
+The first 5 snippets in the "Vim" sections show just the package override...
