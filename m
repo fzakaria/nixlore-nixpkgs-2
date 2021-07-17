@@ -1,35 +1,66 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "Matthijs Steen" <emailmatthijs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-prefetch: 0.4.0 -> 0.4.1
-Date: Sat, 17 Jul 2021 22:35:33 +0000
-Message-ID: <130508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-prefetch: 0.4.0 -> 0.4.1
+Date: Sat, 17 Jul 2021 22:35:34 +0000
+Message-ID: <130508.patch.e96c9688310a@nixpkgs.nixlore.dev>
+In-Reply-To: <130508@nixpkgs.nixlore.dev>
+References: <130508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130508/commits/e96c9688310af62e939baff35b0fc40f2966c0d6
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I planned to finish a rewrite, but it has gotten too low on my priority to list, so I thought it better to merge the outstanding PRs and push a new version to include them. Of course I got the sha256 by running:
-`nix-prefetch nix-prefetch` :wink:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130508
-base-commit: 80bd1454bce550c50f7d7602e80a19bf7fca713a
+ .../package-management/nix-prefetch/default.nix   | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix-prefetch/default.nix b/pkgs/tools/package-management/nix-prefetch/default.nix
+index b9ae0b5b4b0b..662be6a09783 100644
+--- a/pkgs/tools/package-management/nix-prefetch/default.nix
++++ b/pkgs/tools/package-management/nix-prefetch/default.nix
+@@ -1,33 +1,25 @@
+ { lib, stdenv, fetchFromGitHub, installShellFiles, makeWrapper, asciidoc
+ , docbook_xml_dtd_45, git, docbook_xsl, libxml2, libxslt, coreutils, gawk
+-, gnugrep, gnused, jq, nix, fetchpatch }:
++, gnugrep, gnused, jq, nix }:
+ 
+ let
+   binPath = lib.makeBinPath [ coreutils gawk git gnugrep gnused jq nix ];
+ 
+ in stdenv.mkDerivation rec {
+   pname = "nix-prefetch";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "msteen";
+     repo = "nix-prefetch";
+     rev = version;
+-    sha256 = "11792677zyi06jw641xi9aywwgh9002b8406w6qids212c14va6n";
++    sha256 = "0bwv6x651gyq703pywrhb7lfby6xwnd1iwnrzzjihipn7x3v2hz9";
+     # the stat call has to be in a subshell or we get the current date
+     extraPostFetch = ''
+       echo $(stat -c %Y $out) > $out/.timestamp
+     '';
+   };
+ 
+-  patches = [
+-    # Fix input_type regex for macOS systems: https://github.com/msteen/nix-prefetch/pull/24
+-    (fetchpatch {
+-      url = "https://github.com/msteen/nix-prefetch/commit/08282891bdb108e886eaf39be2030ba1feda1cb1.patch";
+-      sha256 = "1v6ask54ind6f3784pbncv0dfg6draaaicg0q46jfvp0lafms70x";
+-    })
+-  ];
+-
+   postPatch = ''
+     lib=$out/lib/${pname}
+ 
+@@ -78,5 +70,6 @@ in stdenv.mkDerivation rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ msteen ];
+     inherit (src.meta) homepage;
++    platforms = platforms.all;
+   };
+ }
