@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.odoc:_1.5.2_=E2=86=92_1.5.3?=
-Date: Sat, 17 Jul 2021 19:06:00 +0000
-Message-ID: <130110.c881945798@nixpkgs.nixlore.dev>
-In-Reply-To: <130110@nixpkgs.nixlore.dev>
-References: <130110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcslib: 7.6 -> 7.7
+Date: Sat, 17 Jul 2021 19:09:00 +0000
+Message-ID: <130459.c881946175@nixpkgs.nixlore.dev>
+In-Reply-To: <130459@nixpkgs.nixlore.dev>
+References: <130459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130110#issuecomment-881945798
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130459#issuecomment-881946175
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dune-release
+Result of `nixpkgs-review pr 130459` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- kstars
+- siril
+- stellarsolver
+- wcslib
