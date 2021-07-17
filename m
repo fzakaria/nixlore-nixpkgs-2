@@ -1,33 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: document plugins
-Date: Sat, 17 Jul 2021 10:58:13 +0000
-Message-ID: <130206.rc671671983@nixpkgs.nixlore.dev>
-In-Reply-To: <130206.patch.f620722174e7@nixpkgs.nixlore.dev>
-References: <130206@nixpkgs.nixlore.dev> <130206.patch.f620722174e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Pantheon 6.0.2
+Date: Sat, 17 Jul 2021 10:59:16 +0000
+Message-ID: <130380.rc671672043@nixpkgs.nixlore.dev>
+In-Reply-To: <130380.patch.f8359434e3d5@nixpkgs.nixlore.dev>
+References: <130380@nixpkgs.nixlore.dev> <130380.patch.f8359434e3d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130206#discussion_r671671983
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#discussion_r671672043
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -154,6 +154,37 @@ in
+> diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/0001-Remove-Install-Unlisted-Engines-function.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/0001-Remove-Install-Unlisted-Engines-function.patch
+> @@ -1,19 +1,17 @@
 > [...]
-> +        };
-> +      };
-> +    })
-> +  ];
-> +}
-> +```
-> +
-> +To enable all grammars packaged in nixpkgs, use `pkgs.vimPlugins.nvim-treesitter.withPlugins (plugins: pkgs.tree-sitter.allGrammars)`.
+> -From: worldofpeace <worldofpeace@protonmail.ch>
+> -Date: Thu,  3 Sep 2020 20:43:25 -0400
+> +From f23363ad2fa402d59b41ffe2c13a46462c6d2194 Mon Sep 17 00:00:00 2001
+> +From: Bobby Rong <rjl931189261@126.com>
+> +Date: Fri, 16 Jul 2021 23:28:56 +0800
+>  Subject: [PATCH] Remove Install Unlisted Engines function
+> 
+> -https://github.com/elementary/switchboard-plug-keyboard/issues/324
 
-```suggestion
-To enable all grammars packaged in nixpkgs, use `(pkgs.vimPlugins.nvim-treesitter.withPlugins (plugins: pkgs.tree-sitter.allGrammars))`.
-```
-
-If you don't put this in brackets it will lead to
-
-> error: cannot coerce a function to a string, at /etc/nixos/nixpkgs/pkgs/misc/vim-plugins/vim-utils.nix:189:44
+Would be nice to preserve this link for context and WORLDofPEACE’s name using `Co-Authored-By` tag to preserve original authorship.
