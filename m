@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pantheon.elementary-files: 4.5.0 -> 6.0.0
-Date: Sat, 17 Jul 2021 09:26:21 +0000
-Message-ID: <130368.c881866864@nixpkgs.nixlore.dev>
-In-Reply-To: <130368@nixpkgs.nixlore.dev>
-References: <130368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openresty: 1.19.3.1 -> 1.19.3.2
+Date: Sat, 17 Jul 2021 09:30:49 +0000
+Message-ID: <130435.r708903571@nixpkgs.nixlore.dev>
+In-Reply-To: <130435@nixpkgs.nixlore.dev>
+References: <130435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130368#issuecomment-881866864
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130435#pullrequestreview-708903571
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, it does not seem like the GTK module is there any more. I wonder what the legacy dialog is used and if the patch is still necessary.
+Approved.
+
+Reviewed-by: lblasc <lblasc@users.noreply.github.com>
