@@ -1,351 +1,285 @@
-From: "Jean-Philippe Braun" <eon@patapon.info>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/99] nixos/wordpress: nginx support
-Date: Sat, 17 Jul 2021 05:39:47 +0000
-Message-ID: <130425.patch.d4eca42de4ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/99] metasploit: 6.0.52 -> 6.0.53
+Date: Sat, 17 Jul 2021 05:39:48 +0000
+Message-ID: <130425.patch.6af9e5db9e7b@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/d4eca42de4ce49c3af02e790a72239506087b210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/6af9e5db9e7b59883dcd9c1a7f0e21dc526054e2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../from_md/release-notes/rl-2111.section.xml |  16 +++
- .../manual/release-notes/rl-2111.section.md   |   4 +
- nixos/modules/services/web-apps/wordpress.nix | 126 +++++++++++++++---
- nixos/tests/wordpress.nix                     |  66 +++++----
- 4 files changed, 173 insertions(+), 39 deletions(-)
+ pkgs/tools/security/metasploit/Gemfile      |  2 +-
+ pkgs/tools/security/metasploit/Gemfile.lock | 24 ++++++-----
+ pkgs/tools/security/metasploit/default.nix  |  4 +-
+ pkgs/tools/security/metasploit/gemset.nix   | 48 +++++++++++++--------
+ 4 files changed, 45 insertions(+), 33 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index b9967ffb9827..fcaac9e8bec4 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -546,6 +546,22 @@
-           <literal>claws-mail-gtk2</literal> package.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The wordpress module provides a new interface which allows to
-+          use different webservers with the new option
-+          <link xlink:href="options.html#opt-services.wordpress.webserver"><literal>services.wordpress.webserver</literal></link>.
-+          Currently <literal>httpd</literal> and
-+          <literal>nginx</literal> are supported. The definitions of
-+          wordpress sites should now be set in
-+          <link xlink:href="options.html#opt-services.wordpress.sites"><literal>services.wordpress.sites</literal></link>.
-+        </para>
-+        <para>
-+          Sites definitions that use the old interface are automatically
-+          migrated in the new option. This backward compatibility will
-+          be removed in 22.05.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
- </section>
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 377dbf598d91..030f1d21818a 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -135,3 +135,7 @@ In addition to numerous new and upgraded packages, this release has the followin
- - Sway: The terminal emulator `rxvt-unicode` is no longer installed by default via `programs.sway.extraPackages`. The current default configuration uses `alacritty` (and soon `foot`) so this is only an issue when using a customized configuration and not installing `rxvt-unicode` explicitly.
+diff --git a/pkgs/tools/security/metasploit/Gemfile b/pkgs/tools/security/metasploit/Gemfile
+index 4a30b94f42e5..8b90f7dd5f99 100644
+--- a/pkgs/tools/security/metasploit/Gemfile
++++ b/pkgs/tools/security/metasploit/Gemfile
+@@ -1,4 +1,4 @@
+ # frozen_string_literal: true
+ source "https://rubygems.org"
  
- - The `claws-mail` package now references the new GTK+ 3 release branch, major version 4. To use the GTK+ 2 releases, one can install the `claws-mail-gtk2` package.
-+
-+- The wordpress module provides a new interface which allows to use different webservers with the new option [`services.wordpress.webserver`](options.html#opt-services.wordpress.webserver).  Currently `httpd` and `nginx` are supported. The definitions of wordpress sites should now be set in [`services.wordpress.sites`](options.html#opt-services.wordpress.sites).
-+
-+  Sites definitions that use the old interface are automatically migrated in the new option. This backward compatibility will be removed in 22.05.
-diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
-index 775ecb3acaf0..6f1ef815bc46 100644
---- a/nixos/modules/services/web-apps/wordpress.nix
-+++ b/nixos/modules/services/web-apps/wordpress.nix
-@@ -3,13 +3,18 @@
- let
-   inherit (lib) mkDefault mkEnableOption mkForce mkIf mkMerge mkOption types;
-   inherit (lib) any attrValues concatMapStringsSep flatten literalExample;
--  inherit (lib) mapAttrs mapAttrs' mapAttrsToList nameValuePair optional optionalAttrs optionalString;
-+  inherit (lib) filterAttrs mapAttrs mapAttrs' mapAttrsToList nameValuePair optional optionalAttrs optionalString;
+-gem "metasploit-framework", git: "https://github.com/rapid7/metasploit-framework", ref: "refs/tags/6.0.52"
++gem "metasploit-framework", git: "https://github.com/rapid7/metasploit-framework", ref: "refs/tags/6.0.53"
+diff --git a/pkgs/tools/security/metasploit/Gemfile.lock b/pkgs/tools/security/metasploit/Gemfile.lock
+index 1d324982a47f..53b1170b210f 100644
+--- a/pkgs/tools/security/metasploit/Gemfile.lock
++++ b/pkgs/tools/security/metasploit/Gemfile.lock
+@@ -1,9 +1,9 @@
+ GIT
+   remote: https://github.com/rapid7/metasploit-framework
+-  revision: f376002331f03483d56ade1c19134dbf02ef2cff
+-  ref: refs/tags/6.0.52
++  revision: b7cef30d11f0509b7e27334030dae6b8cb34e7f2
++  ref: refs/tags/6.0.53
+   specs:
+-    metasploit-framework (6.0.52)
++    metasploit-framework (6.0.53)
+       actionpack (~> 5.2.2)
+       activerecord (~> 5.2.2)
+       activesupport (~> 5.2.2)
+@@ -85,6 +85,7 @@ GIT
+       thin
+       tzinfo
+       tzinfo-data
++      unix-crypt
+       warden
+       windows_error
+       xdr
+@@ -126,13 +127,13 @@ GEM
+     arel-helpers (2.12.0)
+       activerecord (>= 3.1.0, < 7)
+     aws-eventstream (1.1.1)
+-    aws-partitions (1.475.0)
+-    aws-sdk-core (3.116.0)
++    aws-partitions (1.478.0)
++    aws-sdk-core (3.117.0)
+       aws-eventstream (~> 1, >= 1.0.2)
+       aws-partitions (~> 1, >= 1.239.0)
+       aws-sigv4 (~> 1.1)
+       jmespath (~> 1.0)
+-    aws-sdk-ec2 (1.248.0)
++    aws-sdk-ec2 (1.249.0)
+       aws-sdk-core (~> 3, >= 3.112.0)
+       aws-sigv4 (~> 1.1)
+     aws-sdk-iam (1.56.0)
+@@ -173,7 +174,7 @@ GEM
+     eventmachine (1.2.7)
+     faker (2.18.0)
+       i18n (>= 1.6, < 2)
+-    faraday (1.5.0)
++    faraday (1.5.1)
+       faraday-em_http (~> 1.0)
+       faraday-em_synchrony (~> 1.0)
+       faraday-excon (~> 1.1)
+@@ -188,7 +189,7 @@ GEM
+     faraday-excon (1.1.0)
+     faraday-httpclient (1.0.1)
+     faraday-net_http (1.0.1)
+-    faraday-net_http_persistent (1.1.0)
++    faraday-net_http_persistent (1.2.0)
+     faraday-patron (1.0.0)
+     faye-websocket (0.11.1)
+       eventmachine (>= 0.12.0)
+@@ -312,7 +313,7 @@ GEM
+       rex-core
+       rex-struct2
+       rex-text
+-    rex-core (0.1.16)
++    rex-core (0.1.17)
+     rex-encoder (0.1.5)
+       metasm
+       rex-arch
+@@ -331,7 +332,7 @@ GEM
+       rex-arch
+     rex-ole (0.1.7)
+       rex-text
+-    rex-powershell (0.1.90)
++    rex-powershell (0.1.91)
+       rex-random_identifier
+       rex-text
+       ruby-rc4
+@@ -356,7 +357,7 @@ GEM
+     rkelly-remix (0.0.7)
+     ruby-macho (2.5.1)
+     ruby-rc4 (0.1.5)
+-    ruby2_keywords (0.0.4)
++    ruby2_keywords (0.0.5)
+     ruby_smb (2.0.10)
+       bindata
+       openssl-ccm
+@@ -393,6 +394,7 @@ GEM
+     unf (0.1.4)
+       unf_ext
+     unf_ext (0.0.7.7)
++    unix-crypt (1.3.0)
+     warden (1.2.9)
+       rack (>= 2.0.9)
+     webrick (1.7.0)
+diff --git a/pkgs/tools/security/metasploit/default.nix b/pkgs/tools/security/metasploit/default.nix
+index e2e1f6371f7c..5217322fd6bb 100644
+--- a/pkgs/tools/security/metasploit/default.nix
++++ b/pkgs/tools/security/metasploit/default.nix
+@@ -8,13 +8,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "metasploit-framework";
+-  version = "6.0.52";
++  version = "6.0.53";
  
--  eachSite = config.services.wordpress;
-+  cfg = migrateOldAttrs config.services.wordpress;
-+  eachSite = cfg.sites;
-   user = "wordpress";
--  group = config.services.httpd.group;
-+  webserver = config.services.${cfg.webserver};
-   stateDir = hostName: "/var/lib/wordpress/${hostName}";
- 
-+  # Migrate config.services.wordpress.<hostName> to config.services.wordpress.sites.<hostName>
-+  oldSites = filterAttrs (o: _: o != "sites" && o != "webserver");
-+  migrateOldAttrs = cfg: cfg // { sites = cfg.sites // oldSites cfg; };
-+
-   pkg = hostName: cfg: pkgs.stdenv.mkDerivation rec {
-     pname = "wordpress-${hostName}";
-     version = src.version;
-@@ -261,21 +266,48 @@ in
-   # interface
-   options = {
-     services.wordpress = mkOption {
--      type = types.attrsOf (types.submodule siteOpts);
-+      type = types.submodule {
-+        # Used to support old interface
-+        freeformType = types.attrsOf (types.submodule siteOpts);
-+
-+        # New interface
-+        options.sites = mkOption {
-+          type = types.attrsOf (types.submodule siteOpts);
-+          default = {};
-+          description = "Specification of one or more WordPress sites to serve";
-+        };
-+
-+        options.webserver = mkOption {
-+          type = types.enum [ "httpd" "nginx" ];
-+          default = "httpd";
-+          description = ''
-+            Whether to use apache2 or nginx for virtual host management.
-+
-+            Further nginx configuration can be done by adapting <literal>services.nginx.virtualHosts.&lt;name&gt;</literal>.
-+            See <xref linkend="opt-services.nginx.virtualHosts"/> for further information.
-+
-+            Further apache2 configuration can be done by adapting <literal>services.httpd.virtualHosts.&lt;name&gt;</literal>.
-+            See <xref linkend="opt-services.httpd.virtualHosts"/> for further information.
-+          '';
-+        };
-+      };
-       default = {};
--      description = "Specification of one or more WordPress sites to serve via Apache.";
-+      description = "Wordpress configuration";
-     };
-+
+   src = fetchFromGitHub {
+     owner = "rapid7";
+     repo = "metasploit-framework";
+     rev = version;
+-    sha256 = "sha256-JN+ulGd47xZFSR7AdxfvviR5mwCHdfBmFkaAJPdaLJ8=";
++    sha256 = "sha256-0tg2FSRtwo1LRxA5jNQ1Pxx54TPs3ZwErXim8uj24VI=";
    };
  
-   # implementation
--  config = mkIf (eachSite != {}) {
-+  config = mkIf (eachSite != {}) (mkMerge [{
- 
-     assertions = mapAttrsToList (hostName: cfg:
-       { assertion = cfg.database.createLocally -> cfg.database.user == user;
--        message = "services.wordpress.${hostName}.database.user must be ${user} if the database is to be automatically provisioned";
-+        message = ''services.wordpress.sites."${hostName}".database.user must be ${user} if the database is to be automatically provisioned'';
-       }
-     ) eachSite;
- 
-+    warnings = mapAttrsToList (hostName: _: ''services.wordpress."${hostName}" is deprecated use services.wordpress.sites."${hostName}"'') (oldSites cfg);
-+
-     services.mysql = mkIf (any (v: v.database.createLocally) (attrValues eachSite)) {
-       enable = true;
-       package = mkDefault pkgs.mariadb;
-@@ -289,14 +321,18 @@ in
- 
-     services.phpfpm.pools = mapAttrs' (hostName: cfg: (
-       nameValuePair "wordpress-${hostName}" {
--        inherit user group;
-+        inherit user;
-+        group = webserver.group;
-         settings = {
--          "listen.owner" = config.services.httpd.user;
--          "listen.group" = config.services.httpd.group;
-+          "listen.owner" = webserver.user;
-+          "listen.group" = webserver.group;
-         } // cfg.poolConfig;
-       }
-     )) eachSite;
- 
-+  }
-+
-+  (mkIf (cfg.webserver == "httpd") {
-     services.httpd = {
-       enable = true;
-       extraModules = [ "proxy_fcgi" ];
-@@ -332,11 +368,13 @@ in
-         '';
-       } ]) eachSite;
+   nativeBuildInputs = [ makeWrapper ];
+diff --git a/pkgs/tools/security/metasploit/gemset.nix b/pkgs/tools/security/metasploit/gemset.nix
+index 23eb207484a0..ab8a1a21ca98 100644
+--- a/pkgs/tools/security/metasploit/gemset.nix
++++ b/pkgs/tools/security/metasploit/gemset.nix
+@@ -114,30 +114,30 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0x9d0awfm8s9y025iwn7d5an476f6xq9v99lnynj2vvj1kgya79s";
++      sha256 = "0vsxqayzh04gxxan5i8vvfxh0n238dc9305bc89xs2mx2x1pw167";
+       type = "gem";
      };
-+  })
- 
-+  {
-     systemd.tmpfiles.rules = flatten (mapAttrsToList (hostName: cfg: [
--      "d '${stateDir hostName}' 0750 ${user} ${group} - -"
--      "d '${cfg.uploadsDir}' 0750 ${user} ${group} - -"
--      "Z '${cfg.uploadsDir}' 0750 ${user} ${group} - -"
-+      "d '${stateDir hostName}' 0750 ${user} ${webserver.group} - -"
-+      "d '${cfg.uploadsDir}' 0750 ${user} ${webserver.group} - -"
-+      "Z '${cfg.uploadsDir}' 0750 ${user} ${webserver.group} - -"
-     ]) eachSite);
- 
-     systemd.services = mkMerge [
-@@ -350,7 +388,7 @@ in
-           serviceConfig = {
-             Type = "oneshot";
-             User = user;
--            Group = group;
-+            Group = webserver.group;
-           };
-       })) eachSite)
- 
-@@ -360,9 +398,65 @@ in
-     ];
- 
-     users.users.${user} = {
--      group = group;
-+      group = webserver.group;
-       isSystemUser = true;
-     };
-+  }
- 
--  };
-+  (mkIf (cfg.webserver == "nginx") {
-+    services.nginx = {
-+      enable = true;
-+      virtualHosts = mapAttrs (hostName: cfg: {
-+        serverName = mkDefault hostName;
-+        root = "${pkg hostName cfg}/share/wordpress";
-+        extraConfig = ''
-+          index index.php;
-+        '';
-+        locations = {
-+          "/" = {
-+            priority = 200;
-+            extraConfig = ''
-+              try_files $uri $uri/ /index.php$is_args$args;
-+            '';
-+          };
-+          "~ \\.php$" = {
-+            priority = 500;
-+            extraConfig = ''
-+              fastcgi_split_path_info ^(.+\.php)(/.+)$;
-+              fastcgi_pass unix:${config.services.phpfpm.pools."wordpress-${hostName}".socket};
-+              fastcgi_index index.php;
-+              include "${config.services.nginx.package}/conf/fastcgi.conf";
-+              fastcgi_param PATH_INFO $fastcgi_path_info;
-+              fastcgi_param PATH_TRANSLATED $document_root$fastcgi_path_info;
-+              # Mitigate https://httpoxy.org/ vulnerabilities
-+              fastcgi_param HTTP_PROXY "";
-+              fastcgi_intercept_errors off;
-+              fastcgi_buffer_size 16k;
-+              fastcgi_buffers 4 16k;
-+              fastcgi_connect_timeout 300;
-+              fastcgi_send_timeout 300;
-+              fastcgi_read_timeout 300;
-+            '';
-+          };
-+          "~ /\\." = {
-+            priority = 800;
-+            extraConfig = "deny all;";
-+          };
-+          "~* /(?:uploads|files)/.*\\.php$" = {
-+            priority = 900;
-+            extraConfig = "deny all;";
-+          };
-+          "~* \\.(js|css|png|jpg|jpeg|gif|ico)$" = {
-+            priority = 1000;
-+            extraConfig = ''
-+              expires max;
-+              log_not_found off;
-+            '';
-+          };
-+        };
-+      }) eachSite;
-+    };
-+  })
-+
-+  ]);
- }
-diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
-index a5c10c2de741..45c58b5b65c8 100644
---- a/nixos/tests/wordpress.nix
-+++ b/nixos/tests/wordpress.nix
-@@ -10,48 +10,68 @@ import ./make-test-python.nix ({ pkgs, ... }:
-     ];
+-    version = "1.475.0";
++    version = "1.478.0";
    };
- 
--  machine =
--    { ... }:
--    { services.httpd.adminAddr = "webmaster@site.local";
-+  nodes = {
-+    wp_httpd = { ... }: {
-+      services.httpd.adminAddr = "webmaster@site.local";
-       services.httpd.logPerVirtualHost = true;
- 
--      services.wordpress."site1.local" = {
--        database.tablePrefix = "site1_";
-+      services.wordpress = {
-+        # Test support for old interface
-+        "site1.local" = {
-+          database.tablePrefix = "site1_";
-+        };
-+        sites = {
-+          "site2.local" = {
-+            database.tablePrefix = "site2_";
-+          };
-+        };
-       };
- 
--      services.wordpress."site2.local" = {
--        database.tablePrefix = "site2_";
-+      networking.firewall.allowedTCPPorts = [ 80 ];
-+      networking.hosts."127.0.0.1" = [ "site1.local" "site2.local" ];
-+    };
-+
-+    wp_nginx = { ... }: {
-+      services.wordpress.webserver = "nginx";
-+      services.wordpress.sites = {
-+        "site1.local" = {
-+          database.tablePrefix = "site1_";
-+        };
-+        "site2.local" = {
-+          database.tablePrefix = "site2_";
-+        };
-       };
- 
-+      networking.firewall.allowedTCPPorts = [ 80 ];
-       networking.hosts."127.0.0.1" = [ "site1.local" "site2.local" ];
+   aws-sdk-core = {
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0vjr1lzddm1pcs5vkpxns1gmrv0l0wb53kcxhh1xdznb7hm8h5km";
++      sha256 = "1mcagbyzy7l39lxm9g85frvjwlv3yfd9x8jddd1pfc0xsy9y0rax";
+       type = "gem";
      };
+-    version = "3.116.0";
++    version = "3.117.0";
+   };
+   aws-sdk-ec2 = {
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1s0r1vk39sjxkc5km2ldvcm1l5ac2c4w5z9bvz18jgqis98j6zd5";
++      sha256 = "1n6yl7qbzmjlxp3rzm3a62vinzdg9a8rqspq7xdaa9sxrf4zsamf";
+       type = "gem";
+     };
+-    version = "1.248.0";
++    version = "1.249.0";
+   };
+   aws-sdk-iam = {
+     groups = ["default"];
+@@ -354,10 +354,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0gwbii45plm9bljk22bwzhzxrc5xid8qx24f54vrm74q3zaz00ah";
++      sha256 = "1xpq9w46alagszx2mx82mqxxmsmyni2bpxd08gygzpl03zwbpr63";
+       type = "gem";
+     };
+-    version = "1.5.0";
++    version = "1.5.1";
+   };
+   faraday-em_http = {
+     groups = ["default"];
+@@ -414,10 +414,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0l2c835wl7gv34xp49fhd1bl4czkpw2g3ahqsak2251iqv5589ka";
++      sha256 = "0dc36ih95qw3rlccffcb0vgxjhmipsvxhn6cw71l7ffs0f7vq30b";
+       type = "gem";
+     };
+-    version = "1.1.0";
++    version = "1.2.0";
+   };
+   faraday-patron = {
+     groups = ["default"];
+@@ -594,12 +594,12 @@
+     platforms = [];
+     source = {
+       fetchSubmodules = false;
+-      rev = "f376002331f03483d56ade1c19134dbf02ef2cff";
+-      sha256 = "17rcbbvj90262rkg0xc702dpj95yxwbpgh0y952idvvqcyaaxpr4";
++      rev = "b7cef30d11f0509b7e27334030dae6b8cb34e7f2";
++      sha256 = "0lp1yvlg59kqml29rpgc6ghpj71z6pa8qf8h8x5qvhkd4hakdn6j";
+       type = "git";
+       url = "https://github.com/rapid7/metasploit-framework";
+     };
+-    version = "6.0.52";
++    version = "6.0.53";
+   };
+   metasploit-model = {
+     groups = ["default"];
+@@ -1036,10 +1036,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "08krnf05mbq6x2d92fv34bl8xdz1d3yq2m0mp8bfbq5kd6a13l2w";
++      sha256 = "0b0f9s18d2ax2k1xmwrvr97gxh8gfm79kfibv55fqmv846vgkkvk";
+       type = "gem";
+     };
+-    version = "0.1.16";
++    version = "0.1.17";
+   };
+   rex-encoder = {
+     groups = ["default"];
+@@ -1106,10 +1106,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "08a9s82y4bv2bis0szasrrqvz6imwx94ckg259f7w39ng1fbc7b1";
++      sha256 = "0zrc0pr1pla0amw6hagllj82hyq8pyy6wb38xry2cxg7q70ghfq7";
+       type = "gem";
+     };
+-    version = "0.1.90";
++    version = "0.1.91";
+   };
+   rex-random_identifier = {
+     groups = ["default"];
+@@ -1236,10 +1236,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "15wfcqxyfgka05v2a7kpg64x57gl1y4xzvnc9lh60bqx5sf1iqrs";
++      sha256 = "1vz322p8n39hz3b4a9gkmz9y7a5jaz41zrm2ywf31dvkqm03glgz";
+       type = "gem";
+     };
+-    version = "0.0.4";
++    version = "0.0.5";
+   };
+   ruby_smb = {
+     groups = ["default"];
+@@ -1421,6 +1421,16 @@
+     };
+     version = "0.0.7.7";
+   };
++  unix-crypt = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1wflipsmmicmgvqilp9pml4x19b337kh6p6jgrzqrzpkq2z52gdq";
++      type = "gem";
++    };
++    version = "1.3.0";
 +  };
- 
-   testScript = ''
-     import re
- 
-     start_all()
- 
--    machine.wait_for_unit("httpd")
--
--    machine.wait_for_unit("phpfpm-wordpress-site1.local")
--    machine.wait_for_unit("phpfpm-wordpress-site2.local")
-+    wp_httpd.wait_for_unit("httpd")
-+    wp_nginx.wait_for_unit("nginx")
- 
-     site_names = ["site1.local", "site2.local"]
- 
--    with subtest("website returns welcome screen"):
-+    for machine in (wp_httpd, wp_nginx):
-         for site_name in site_names:
--            assert "Welcome to the famous" in machine.succeed(f"curl -fL {site_name}")
-+            machine.wait_for_unit(f"phpfpm-wordpress-{site_name}")
- 
--    with subtest("wordpress-init went through"):
--        for site_name in site_names:
--            info = machine.get_unit_info(f"wordpress-init-{site_name}")
--            assert info["Result"] == "success"
-+            with subtest("website returns welcome screen"):
-+                assert "Welcome to the famous" in machine.succeed(f"curl -L {site_name}")
- 
--    with subtest("secret keys are set"):
--        pattern = re.compile(r"^define.*NONCE_SALT.{64,};$", re.MULTILINE)
--        for site_name in site_names:
--            assert pattern.search(
--                machine.succeed(f"cat /var/lib/wordpress/{site_name}/secret-keys.php")
--            )
-+            with subtest("wordpress-init went through"):
-+                info = machine.get_unit_info(f"wordpress-init-{site_name}")
-+                assert info["Result"] == "success"
-+
-+            with subtest("secret keys are set"):
-+                pattern = re.compile(r"^define.*NONCE_SALT.{64,};$", re.MULTILINE)
-+                assert pattern.search(
-+                    machine.succeed(f"cat /var/lib/wordpress/{site_name}/secret-keys.php")
-+                )
-   '';
- })
+   warden = {
+     groups = ["default"];
+     platforms = [];
