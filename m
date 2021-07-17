@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amass: 3.13.2 -> 3.13.3
-Date: Sat, 17 Jul 2021 07:18:07 +0000
-Message-ID: <130392.merged.1626506287@nixpkgs.nixlore.dev>
-In-Reply-To: <130392@nixpkgs.nixlore.dev>
-References: <130392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iso8601: 0.1.14 -> 0.1.16
+Date: Sat, 17 Jul 2021 07:18:56 +0000
+Message-ID: <130390.merged.1626506336@nixpkgs.nixlore.dev>
+In-Reply-To: <130390@nixpkgs.nixlore.dev>
+References: <130390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130390
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a4e9538cd266322baf66b9847947a9d247f3d55.
+Merged into staging as 62b7217ee2c945963e1af942f6745d7470d7f3b8.
