@@ -1,43 +1,48 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openresty: 1.19.3.1 -> 1.19.3.2
-Date: Sat, 17 Jul 2021 08:34:32 +0000
-Message-ID: <130435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openresty: 1.19.3.1 -> 1.19.3.2
+Date: Sat, 17 Jul 2021 08:34:33 +0000
+Message-ID: <130435.patch.2dbdca1aa4ce@nixpkgs.nixlore.dev>
+In-Reply-To: <130435@nixpkgs.nixlore.dev>
+References: <130435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130435/commits/2dbdca1aa4ce10d3de8e40dcdeed6df6bde4175c
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes CVE-2021-23017.
 
 https://openresty.org/en/ann-1019003002.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- openresty
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130435
-base-commit: c8868a9c48e5be6ad8445d30a3fe4e2b749f2ea0
+ pkgs/servers/http/openresty/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
+index 964517649900..71490b342805 100644
+--- a/pkgs/servers/http/openresty/default.nix
++++ b/pkgs/servers/http/openresty/default.nix
+@@ -9,11 +9,11 @@
+ callPackage ../nginx/generic.nix args rec {
+   pname = "openresty";
+   nginxVersion = "1.19.3";
+-  version = "${nginxVersion}.1";
++  version = "${nginxVersion}.2";
+ 
+   src = fetchurl {
+     url = "https://openresty.org/download/openresty-${version}.tar.gz";
+-    sha256 = "0p9xn0xgbk6nmjfb25a3d6bwxm8q23igkixqma5fpygla6fcsvzk";
++    sha256 = "1fav3qykckqcyw9ksi8s61prpwab44zbcvj95rwfpfqgk5jffh6f";
+   };
+ 
+   # generic.nix applies fixPatch on top of every patch defined there.  This
+@@ -44,7 +44,7 @@ callPackage ../nginx/generic.nix args rec {
+ 
+   meta = {
+     description = "A fast web application server built on Nginx";
+-    homepage = "http://openresty.org";
++    homepage = "https://openresty.org";
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [ thoughtpolice lblasc emily ];
