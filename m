@@ -1,107 +1,74 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/61] haskellPackages: regenerate list of transitively broken pkgs
-Date: Sat, 17 Jul 2021 05:30:29 +0000
-Message-ID: <130424.patch.9dfc62e2b8a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/61] Agda: mark packages as broken until 2.6.2 compatible release is made
+Date: Sat, 17 Jul 2021 05:30:30 +0000
+Message-ID: <130424.patch.9d4867074b5d@nixpkgs.nixlore.dev>
 In-Reply-To: <130424@nixpkgs.nixlore.dev>
 References: <130424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130424/commits/9dfc62e2b8a67ae2d6ec0568205ca2f367342b11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130424/commits/9d4867074b5d279bf0d2611f3005c50d6c7944f2
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
- .../configuration-hackage2nix/transitive-broken.yaml        | 6 ++++--
- pkgs/development/haskell-modules/hackage-packages.nix       | 6 +++---
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/agda/agda-categories/default.nix     | 2 ++
+ pkgs/development/libraries/agda/agda-prelude/default.nix        | 2 ++
+ .../libraries/agda/functional-linear-algebra/default.nix        | 2 ++
+ pkgs/development/libraries/agda/generic/default.nix             | 2 ++
+ 4 files changed, 8 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index e8e415695cf1..3f5ee43b8db0 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -1444,7 +1444,6 @@ dont-distribute-packages:
-  - hasql-cursor-query
-  - hasql-postgres
-  - hasql-postgres-options
-- - hasql-queue
-  - hasql-th
-  - hastache-aeson
-  - haste-app
-@@ -2341,6 +2340,7 @@ dont-distribute-packages:
-  - polysemy-fskvstore
-  - polysemy-http
-  - polysemy-keyed-state
-+ - polysemy-kvstore
-  - polysemy-kvstore-jsonfile
-  - polysemy-log
-  - polysemy-log-co
-@@ -2351,11 +2351,14 @@ dont-distribute-packages:
-  - polysemy-optics
-  - polysemy-path
-  - polysemy-plugin
-+ - polysemy-plugin_0_4_0_0
-  - polysemy-readline
-  - polysemy-req
-  - polysemy-resume
-+ - polysemy-socket
-  - polysemy-test
-  - polysemy-time
-+ - polysemy-uncontrolled
-  - polysemy-video
-  - polysemy-vinyl
-  - polysemy-webserver
-@@ -2893,7 +2896,6 @@ dont-distribute-packages:
-  - swearjure
-  - sweet-egison
-  - switch
-- - sydtest-persistent-postgresql
-  - sylvia
-  - sym-plot
-  - symantic-atom
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 3f1f0b010fd0..c7f19ab0c74f 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -122737,7 +122737,6 @@ self: {
-        ];
-        description = "A PostgreSQL backed queue";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
+diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
+index 3121edccfe45..11058eb07001 100644
+--- a/pkgs/development/libraries/agda/agda-categories/default.nix
++++ b/pkgs/development/libraries/agda/agda-categories/default.nix
+@@ -14,6 +14,8 @@ mkDerivation rec {
+   buildInputs = [ standard-library ];
  
-   "hasql-simple" = callPackage
-@@ -126625,8 +126624,6 @@ self: {
-        testSystemDepends = [ secp256k1 ];
-        description = "Ethereum virtual machine evaluator";
-        license = lib.licenses.agpl3Only;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {inherit (pkgs) libff; inherit (pkgs) secp256k1;};
+   meta = with lib; {
++    # Remove if a version compatible with agda 2.6.2 is made
++    broken = true;
+     inherit (src.meta) homepage;
+     description = "A new Categories library";
+     license = licenses.bsd3;
+diff --git a/pkgs/development/libraries/agda/agda-prelude/default.nix b/pkgs/development/libraries/agda/agda-prelude/default.nix
+index 21883acd1958..c546badef2d2 100644
+--- a/pkgs/development/libraries/agda/agda-prelude/default.nix
++++ b/pkgs/development/libraries/agda/agda-prelude/default.nix
+@@ -19,6 +19,8 @@ mkDerivation rec {
+   '';
  
-   "hevolisa" = callPackage
-@@ -205843,6 +205840,7 @@ self: {
-        libraryHaskellDepends = [ base containers polysemy ];
-        description = "KVStore effect for polysemy";
-        license = lib.licenses.mit;
-+       hydraPlatforms = lib.platforms.none;
-      }) {};
+   meta = with lib; {
++    # Remove if a version compatible with agda 2.6.2 is made
++    broken = true;
+     homepage = "https://github.com/UlfNorell/agda-prelude";
+     description = "Programming library for Agda";
+     license = lib.licenses.mit;
+diff --git a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+index 1e5c0ae28d3a..0253df176edc 100644
+--- a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
++++ b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+@@ -18,6 +18,8 @@ mkDerivation rec {
+   '';
  
-   "polysemy-kvstore-jsonfile" = callPackage
-@@ -206118,6 +206116,7 @@ self: {
-        ];
-        description = "Socket effect for polysemy";
-        license = lib.licenses.mit;
-+       hydraPlatforms = lib.platforms.none;
-      }) {};
+   meta = with lib; {
++    # Remove if a version compatible with agda 2.6.2 is made
++    broken = true;
+     homepage = "https://github.com/ryanorendorff/functional-linear-algebra";
+     description = ''
+       Formalizing linear algebra in Agda by representing matrices as functions
+diff --git a/pkgs/development/libraries/agda/generic/default.nix b/pkgs/development/libraries/agda/generic/default.nix
+index ab2031214260..855dd0f33c51 100644
+--- a/pkgs/development/libraries/agda/generic/default.nix
++++ b/pkgs/development/libraries/agda/generic/default.nix
+@@ -21,6 +21,8 @@ mkDerivation rec {
+   '';
  
-   "polysemy-test" = callPackage
-@@ -206182,6 +206181,7 @@ self: {
-        ];
-        description = "Uncontrolled toy effect for polysemy";
-        license = lib.licenses.mit;
-+       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "polysemy-video" = callPackage
+   meta = with lib; {
++    # Remove if a version compatible with agda 2.6.2 is made
++    broken = true;
+     description =
+       "A library for doing generic programming in Agda";
+     homepage = src.meta.homepage;
