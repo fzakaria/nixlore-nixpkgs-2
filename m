@@ -1,15 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 90/99] Merge pull request #130391 from mmilata/charge-lnd-0.2.2
-Date: Sat, 17 Jul 2021 05:40:57 +0000
-Message-ID: <130425.patch.88e010dcb29e@nixpkgs.nixlore.dev>
+Subject: [PATCH 91/99] runc: 1.0.0 -> 1.0.1
+Date: Sat, 17 Jul 2021 05:40:58 +0000
+Message-ID: <130425.patch.eb7b4bafc5cc@nixpkgs.nixlore.dev>
 In-Reply-To: <130425@nixpkgs.nixlore.dev>
 References: <130425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/88e010dcb29ecf70a973c8d57ed175eadf7f42cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130425/commits/eb7b4bafc5ccbdfae02d733afcabafc874179d90
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 88e010dcb29ecf70a973c8d57ed175eadf7f42cf is a merge and has no patch of its own.]
+---
+ pkgs/applications/virtualization/runc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
+index 8f7a88a21827..2e024c20f41c 100644
+--- a/pkgs/applications/virtualization/runc/default.nix
++++ b/pkgs/applications/virtualization/runc/default.nix
+@@ -16,13 +16,13 @@
+ 
+ buildGoModule rec {
+   pname = "runc";
+-  version = "1.0.0";
++  version = "1.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "opencontainers";
+     repo = "runc";
+     rev = "v${version}";
+-    sha256 = "sha256-slNVSlyJLaqIFF4uJP/7u4M0AkJLQjqkHO5TeKFYgSA=";
++    sha256 = "sha256-xd46HlZenTNCzmnCGN3x7Ah8pPLwbG9LSMGmiPIPyv0=";
+   };
+ 
+   vendorSha256 = null;
