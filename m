@@ -1,35 +1,58 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudmonkey: 5.3.3 -> 6.1.0
-Date: Sat, 17 Jul 2021 12:13:38 +0000
-Message-ID: <130451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudmonkey: 5.3.3 -> 6.1.0
+Date: Sat, 17 Jul 2021 12:13:39 +0000
+Message-ID: <130451.patch.1d9dfb8747b7@nixpkgs.nixlore.dev>
+In-Reply-To: <130451@nixpkgs.nixlore.dev>
+References: <130451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130451/commits/1d9dfb8747b7e662a6f0436a7172b38e6627ca08
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update cloudmonkey 5.3.3 to 6.1.0
-related to #101964
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130451
-base-commit: 3553c0961f1d455c2ff476dc7f7b07412b220849
+ .../virtualization/cloudmonkey/default.nix    | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/cloudmonkey/default.nix b/pkgs/tools/virtualization/cloudmonkey/default.nix
+index 8b9cd18cd0a7..1945e56b96e7 100644
+--- a/pkgs/tools/virtualization/cloudmonkey/default.nix
++++ b/pkgs/tools/virtualization/cloudmonkey/default.nix
+@@ -1,23 +1,23 @@
+-{ python2Packages, lib }:
++{ buildGoModule, fetchFromGitHub, lib }:
+ 
+-with python2Packages;
+-
+-buildPythonApplication rec {
++buildGoModule rec {
+   pname = "cloudmonkey";
+-  version = "5.3.3";
++  version = "6.1.0";
+ 
+-  propagatedBuildInputs = [ argcomplete pygments ];
++  src = fetchFromGitHub {
++    owner = "apache";
++    repo = "cloudstack-cloudmonkey";
++    rev = version;
++    sha256 = "sha256-OmVM6ayrtrLl+PADnkUnrssbsq1GZp2KiMBOXPgfi5Y=";
++  };
+ 
+-  doCheck = false; # upstream has no tests defined
++  runVend = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "064yk3lwl272nyn20xxrh0qxzh3r1rl9015qqf2i4snqdzwd5cf7";
+-  };
++  vendorSha256 = null;
+ 
+   meta = with lib; {
+     description = "CLI for Apache CloudStack";
+-    homepage = "https://cwiki.apache.org/confluence/display/CLOUDSTACK/CloudStack+cloudmonkey+CLI";
++    homepage = "https://github.com/apache/cloudstack-cloudmonkey";
+     license = [ licenses.asl20 ];
+     maintainers = [ maintainers.womfoo ];
+   };
