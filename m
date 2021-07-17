@@ -1,38 +1,69 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] ghc: mark broken for musl + integer-simple builds
-Date: Sat, 17 Jul 2021 09:31:36 +0000
-Message-ID: <130441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] release-haskell: move location of muslGHCs so that musl always comes before static
+Date: Sat, 17 Jul 2021 09:31:37 +0000
+Message-ID: <130441.patch.f78a3ef8355d@nixpkgs.nixlore.dev>
+In-Reply-To: <130441@nixpkgs.nixlore.dev>
+References: <130441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441/commits/f78a3ef8355de25c380d1ed3c073f178f3940d0d
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-This PR correctly marks the GHC musl integer-simple builds as broken.
-
-See https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-881323743.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is just a small reorganization.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130441
-base-commit: 05b69d83daafb043d8fd193b61af3f9290174146
+ pkgs/top-level/release-haskell.nix | 32 ++++++++++++++++--------------
+ 1 file changed, 17 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 1dc728b2da28..2c1d9ec37b56 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -294,6 +294,23 @@ let
+             (name: jobs.haskellPackages."${name}")
+             (maintainedPkgNames pkgs.haskellPackages));
+       };
++
++      muslGHCs = pkgs.releaseTools.aggregate {
++        name = "haskell-pkgsMusl-ghcs";
++        meta = {
++          description = "GHCs built with musl";
++          maintainers = with lib.maintainers; [
++            nh2
++          ];
++        };
++        constituents = accumulateDerivations [
++          jobs.pkgsMusl.haskell.compiler.ghc8102Binary
++          jobs.pkgsMusl.haskell.compiler.ghc884
++          jobs.pkgsMusl.haskell.compiler.ghc8104
++          jobs.pkgsMusl.haskell.compiler.ghc901
++        ];
++      };
++
+       staticHaskellPackages = pkgs.releaseTools.aggregate {
+         name = "static-haskell-packages";
+         meta = {
+@@ -313,21 +330,6 @@ let
+           jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.random.aarch64-linux
+         ];
+       };
+-      muslGHCs = pkgs.releaseTools.aggregate {
+-        name = "haskell-pkgsMusl-ghcs";
+-        meta = {
+-          description = "GHCs built with musl";
+-          maintainers = with lib.maintainers; [
+-            nh2
+-          ];
+-        };
+-        constituents = accumulateDerivations [
+-          jobs.pkgsMusl.haskell.compiler.ghc8102Binary
+-          jobs.pkgsMusl.haskell.compiler.ghc884
+-          jobs.pkgsMusl.haskell.compiler.ghc8104
+-          jobs.pkgsMusl.haskell.compiler.ghc901
+-        ];
+-      };
+     }
+   ];
+ 
