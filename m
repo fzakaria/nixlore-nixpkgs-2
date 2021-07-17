@@ -1,34 +1,33 @@
-From: "michielboekhoff" <michielboekhoff@users.noreply.github.com>
+From: "Michiel Boekhoff" <michielalexanderb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update Android Studio
-Date: Sat, 17 Jul 2021 14:28:54 +0000
-Message-ID: <130457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] androidStudioPackages.beta: 2020.3.1.16 -> 2020.3.1.20
+Date: Sat, 17 Jul 2021 14:28:55 +0000
+Message-ID: <130457.patch.641d8ef0137e@nixpkgs.nixlore.dev>
+In-Reply-To: <130457@nixpkgs.nixlore.dev>
+References: <130457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130457/commits/641d8ef0137e111608631256826b7ab28697fa47
 X-GitHub-Login: michielboekhoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This updates the versions of Android Studio for the stable, canary and beta channels to the latest versions as listed [here](https://developer.android.com/studio/archive).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130457
-base-commit: dfbc940137c1b90a2978cba6f4d660516deaf20d
+ pkgs/applications/editors/android-studio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index e0cf5138310a..d96fc2928b4f 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -14,8 +14,8 @@ let
+     sha256Hash = "074y6i0h8zamjgvvs882im44clds3g6aq8rssl7sq1wx6hrn5q36";
+   };
+   betaVersion = {
+-    version = "2020.3.1.16"; # "Android Studio Arctic Fox (2020.3.1) Beta 1"
+-    sha256Hash = "0mp1cmxkqc022nv8cggywbwcf8lp6r802nh8hcw5j00hcdnhkcq0";
++    version = "2020.3.1.20"; # "Android Studio Arctic Fox (2020.3.1) Beta 5"
++    sha256Hash = "0swcsjx29ar4b0c8yhbynshqdn2sv94ga58h2nrc99927vp17g85";
+   };
+   latestVersion = { # canary & dev
+     version = "2021.1.1.1"; # "Android Studio Bumblebee (2021.1.1) Canary 1"
