@@ -1,75 +1,102 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.zfec: init at 1.5.5
-Date: Sat, 17 Jul 2021 12:32:26 +0000
-Message-ID: <130454.patch.43685a7aec72@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] blocksat-cli: init at 0.3.2
+Date: Sat, 17 Jul 2021 12:32:27 +0000
+Message-ID: <130454.patch.9ffff041562b@nixpkgs.nixlore.dev>
 In-Reply-To: <130454@nixpkgs.nixlore.dev>
 References: <130454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130454/commits/43685a7aec7286f026c01887f4c3707816efb4a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130454/commits/9ffff041562b5ef30c55b89b6863043204d7bd4b
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zfec/default.nix | 9 ++++++---
- pkgs/top-level/python-packages.nix               | 2 ++
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/blocksat-cli/default.nix   | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/blocksat-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/zfec/default.nix b/pkgs/development/python-modules/zfec/default.nix
-index bcec7a092511..391e1656749a 100644
---- a/pkgs/development/python-modules/zfec/default.nix
-+++ b/pkgs/development/python-modules/zfec/default.nix
-@@ -1,8 +1,9 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, setuptoolsDarcs
- , pyutil
-+, setuptoolsTrial
-+, twisted
- }:
- 
- buildPythonPackage rec {
-@@ -14,16 +15,17 @@ buildPythonPackage rec {
-     sha256 = "6033b2f3cc3edacf3f7eeed5f258c1ebf8a1d7e5e35b623db352512ce564e5ca";
-   };
- 
--  buildInputs = [ setuptoolsDarcs ];
-   propagatedBuildInputs = [ pyutil ];
- 
-+  checkInputs = [ setuptoolsTrial twisted ];
+diff --git a/pkgs/development/python-modules/blocksat-cli/default.nix b/pkgs/development/python-modules/blocksat-cli/default.nix
+new file mode 100644
+index 000000000000..1445c2046fb0
+--- /dev/null
++++ b/pkgs/development/python-modules/blocksat-cli/default.nix
+@@ -0,0 +1,49 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
++, distro
++, pysnmp
++, python-gnupg
++, qrcode
++, requests
++, sseclient-py
++, zfec
++, pytestCheckHook
++}:
 +
-   # argparse is in the stdlib but zfec doesn't know that.
-   postPatch = ''
-     sed -i -e '/argparse/d' setup.py
-   '';
- 
-   meta = with lib; {
--    homepage = "http://allmydata.org/trac/zfec";
-+    homepage = "https://github.com/tahoe-lafs/zfec";
-     description = "Zfec, a fast erasure codec which can be used with the command-line, C, Python, or Haskell";
-     longDescription = ''
-       Fast, portable, programmable erasure coding a.k.a. "forward
-@@ -34,6 +36,7 @@ buildPythonPackage rec {
-       and Haskell API.
-     '';
-     license = licenses.gpl2Plus;
++buildPythonPackage rec {
++  pname = "blocksat-cli";
++  version = "0.3.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "06ky5kahh8dm1d7ckid3fdwizvkh3g4aycm39r00kwxdlfca7bgf";
++  };
++
++  propagatedBuildInputs = [
++    distro
++    pysnmp
++    python-gnupg
++    qrcode
++    requests
++    sseclient-py
++    zfec
++  ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  pytestFlagsArray = [
++    # disable tests which require being connected to the satellite
++    "--ignore=blocksatcli/test_satip.py"
++    "--ignore=blocksatcli/api/test_net.py"
++    # disable tests which require being online
++    "--ignore=blocksatcli/api/test_order.py"
++  ];
++
++  meta = with lib; {
++    description = "Blockstream Satellite CLI";
++    homepage = "https://github.com/Blockstream/satellite";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ prusnak ];
-   };
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 999eac9d3862..8834dcec3d5e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1333,6 +1333,8 @@ in
  
- }
+   blockbench-electron = callPackage ../applications/graphics/blockbench-electron { };
+ 
++  blocksat-cli = with python3Packages; toPythonApplication blocksat-cli;
++
+   bmap-tools = callPackage ../tools/misc/bmap-tools { };
+ 
+   bonnmotion = callPackage ../development/tools/misc/bonnmotion { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39cd9db0bc99..1c6873dbad8b 100644
+index 1c6873dbad8b..22ce89cf1c56 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9470,6 +9470,8 @@ in {
+@@ -1141,6 +1141,8 @@ in {
  
-   zetup = callPackage ../development/python-modules/zetup { };
+   block-io = callPackage ../development/python-modules/block-io { };
  
-+  zfec = callPackage ../development/python-modules/zfec { };
++  blocksat-cli = callPackage ../development/python-modules/blocksat-cli { };
 +
-   zha-quirks = callPackage ../development/python-modules/zha-quirks { };
+   blspy = callPackage ../development/python-modules/blspy { };
  
-   zict = callPackage ../development/python-modules/zict { };
+   bluepy = callPackage ../development/python-modules/bluepy { };
