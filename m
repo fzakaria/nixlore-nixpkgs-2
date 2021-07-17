@@ -1,15 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] fig2dev: apply patch for CVE-2021-3561
-Date: Sat, 17 Jul 2021 12:47:03 +0000
-Message-ID: <130293.merged.1626526023@nixpkgs.nixlore.dev>
-In-Reply-To: <130293@nixpkgs.nixlore.dev>
-References: <130293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debugedit-unstable: init at e04296ddf / 2021-07-05
+Date: Sat, 17 Jul 2021 12:55:41 +0000
+Message-ID: <130419.rc671694224@nixpkgs.nixlore.dev>
+In-Reply-To: <130419.patch.ed443e2213ee@nixpkgs.nixlore.dev>
+References: <130419@nixpkgs.nixlore.dev> <130419.patch.ed443e2213ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130293
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130419#discussion_r671694224
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 460f3221710c2bcf0e16840f1d89862be1c1bab4.
+> diff --git a/pkgs/development/tools/misc/debugedit/default.nix b/pkgs/development/tools/misc/debugedit/default.nix
+> @@ -0,0 +1,30 @@
+> +#TODO@deliciouslytyped The tool seems to unnecessarily force mutable access for the debugedit `-l` feature
+> +{fetchgit, lib, stdenv, autoreconfHook, pkgconfig, elfutils, help2man, util-linux}:
+
+`pkgconfig` is only an alias, so use `pkg-config` instead.  That's why OfBorg complains.
