@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] putty: 0.74 -> 0.75
-Date: Sat, 17 Jul 2021 13:18:43 +0000
-Message-ID: <130455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] putty: 0.74 -> 0.75
+Date: Sat, 17 Jul 2021 13:18:44 +0000
+Message-ID: <130436.c881897833@nixpkgs.nixlore.dev>
+In-Reply-To: <130436@nixpkgs.nixlore.dev>
+References: <130436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130436#issuecomment-881897833
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #130436.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/130455
-base-commit: 0a96dbc8b6bd4874ef0f55ce30ec7bdf1cb09452
+Successfully created backport PR #130455 for `release-21.05`.
