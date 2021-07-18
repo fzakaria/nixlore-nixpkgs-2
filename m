@@ -1,40 +1,96 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsync: add patch for CVE-2020-14387
-Date: Sun, 18 Jul 2021 12:23:34 +0000
-Message-ID: <130545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsync: add patch for CVE-2020-14387
+Date: Sun, 18 Jul 2021 12:23:35 +0000
+Message-ID: <130545.patch.a08ee2292caa@nixpkgs.nixlore.dev>
+In-Reply-To: <130545@nixpkgs.nixlore.dev>
+References: <130545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130545/commits/a08ee2292caa8a676332c695d7d46bd38c235931
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2020-14387
-
-Upstream don't seem to be in any hurry to release 3.2.4.
-
-I note here that the `rsync` package makes no attempt to path-wrap the affected `rsync-ssl` script, so god knows what version of the `openssl` command it'll be running when invoked.
-
-See #128426
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130545
-base-commit: 09be4e7750385071130d8c08413afbff792ca53b
+ pkgs/applications/networking/sync/rsync/base.nix    | 9 ++++++++-
+ pkgs/applications/networking/sync/rsync/default.nix | 7 ++++---
+ pkgs/applications/networking/sync/rsync/rrsync.nix  | 6 ++++--
+ 3 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/rsync/base.nix b/pkgs/applications/networking/sync/rsync/base.nix
+index 3479458088ed..39ce5d3a7ea5 100644
+--- a/pkgs/applications/networking/sync/rsync/base.nix
++++ b/pkgs/applications/networking/sync/rsync/base.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl }:
++{ lib, fetchurl, fetchpatch }:
+ 
+ rec {
+   version = "3.2.3";
+@@ -12,6 +12,13 @@ rec {
+     url = "mirror://samba/rsync/rsync-patches-${version}.tar.gz";
+     sha256 = "1wj21v57v135n6fnmlm2dxmb9lhrrg62jgkggldp1gb7d6s4arny";
+   };
++  extraPatches = [
++    (fetchpatch {
++      name = "CVE-2020-14387.patch";
++      url = "https://git.samba.org/?p=rsync.git;a=patch;h=c3f7414;hp=4c4fce51072c9189cfb11b52aa54fed79f5741bd";
++      sha256 = "000lyx48lns84p53nsdlr45mb9558lrvnsz3yic0y3z6h2izv82x";
++    })
++  ];
+ 
+   meta = with lib; {
+     description = "Fast incremental file transfer utility";
+diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
+index 54417e6ef4b7..0aa250ca2652 100644
+--- a/pkgs/applications/networking/sync/rsync/default.nix
++++ b/pkgs/applications/networking/sync/rsync/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, perl, libiconv, zlib, popt
++{ lib, stdenv, fetchurl, fetchpatch, perl, libiconv, zlib, popt
+ , enableACLs ? lib.meta.availableOn stdenv.hostPlatform acl, acl ? null
+ , enableLZ4 ? true, lz4 ? null
+ , enableOpenSSL ? true, openssl ? null
+@@ -15,7 +15,7 @@ assert enableXXHash -> xxHash != null;
+ assert enableZstd -> zstd != null;
+ 
+ let
+-  base = import ./base.nix { inherit lib fetchurl; };
++  base = import ./base.nix { inherit lib fetchurl fetchpatch; };
+ in
+ stdenv.mkDerivation rec {
+   name = "rsync-${base.version}";
+@@ -25,7 +25,8 @@ stdenv.mkDerivation rec {
+   patchesSrc = base.upstreamPatchTarball;
+ 
+   srcs = [mainSrc] ++ lib.optional enableCopyDevicesPatch patchesSrc;
+-  patches = lib.optional enableCopyDevicesPatch "./patches/copy-devices.diff";
++  patches = lib.optional enableCopyDevicesPatch "./patches/copy-devices.diff"
++    ++ base.extraPatches;
+ 
+   buildInputs = [libiconv zlib popt]
+                 ++ lib.optional enableACLs acl
+diff --git a/pkgs/applications/networking/sync/rsync/rrsync.nix b/pkgs/applications/networking/sync/rsync/rrsync.nix
+index 83eb4658d2f3..8ed09c190afb 100644
+--- a/pkgs/applications/networking/sync/rsync/rrsync.nix
++++ b/pkgs/applications/networking/sync/rsync/rrsync.nix
+@@ -1,7 +1,7 @@
+-{ lib, stdenv, fetchurl, perl, rsync }:
++{ lib, stdenv, fetchurl, perl, rsync, fetchpatch }:
+ 
+ let
+-  base = import ./base.nix { inherit lib fetchurl; };
++  base = import ./base.nix { inherit lib fetchurl fetchpatch; };
+ in
+ stdenv.mkDerivation {
+   name = "rrsync-${base.version}";
+@@ -15,6 +15,8 @@ stdenv.mkDerivation {
+   dontConfigure = true;
+   dontBuild = true;
+ 
++  patches = base.extraPatches;
++
+   postPatch = ''
+     substituteInPlace support/rrsync --replace /usr/bin/rsync ${rsync}/bin/rsync
+   '';
