@@ -1,19 +1,35 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] llvmPackages_12: 12.0.0 -> 12.0.1
-Date: Sun, 18 Jul 2021 10:29:38 +0000
-Message-ID: <130529.c882034718@nixpkgs.nixlore.dev>
-In-Reply-To: <130529@nixpkgs.nixlore.dev>
-References: <130529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shellcheck: deprecate phases
+Date: Sun, 18 Jul 2021 10:32:01 +0000
+Message-ID: <130541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130529#issuecomment-882034718
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130541
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lots of rebuilds, I was only expecting a few... :o
-Seems like rustc 1.52 started depending on LLVM 12: 76e136bb5eeb79de8a00a43f8c8dc6eef11934df
+###### Motivation for this change
+#28910
+please check if it is working. not sure why it was defined at all
 
-I could rebase this onto staging but with the bot it might make more sense to update the labels in #124484 and close this PR. Not sure which approach we prefer.
-(cc @vcunat)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130541
+base-commit: 662693386595015dee508ba4f514823194c3692b
