@@ -1,15 +1,34 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "leifhelm" <leifhelm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skytemple-rust: fix for Darwin
-Date: Sun, 18 Jul 2021 13:32:10 +0000
-Message-ID: <130549.c882057160@nixpkgs.nixlore.dev>
-In-Reply-To: <130549@nixpkgs.nixlore.dev>
-References: <130549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mixxx: Fix udev rules installation
+Date: Sun, 18 Jul 2021 13:33:29 +0000
+Message-ID: <130551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130549#issuecomment-882057160
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130551
+X-GitHub-Login: leifhelm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff LGTM. Building now.
+###### Motivation for this change
+This resolves #130544. It consists mostly of code from #92854 by @ejpcmac.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130551
+base-commit: 20117e607d3dd91bef0136220e0056c0827e2854
