@@ -1,29 +1,18 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] kdeltachat: supports Linux
-Date: Sun, 18 Jul 2021 15:51:28 +0000
-Message-ID: <130561.patch.280d92039706@nixpkgs.nixlore.dev>
-In-Reply-To: <130561@nixpkgs.nixlore.dev>
-References: <130561@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Kernels 2021-07-18
+Date: Sun, 18 Jul 2021 15:53:27 +0000
+Message-ID: <130562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130561/commits/280d92039706add32e4c9e525a0c941e776af4d1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130562
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/kdeltachat/default.nix         | 1 +
- 1 file changed, 1 insertion(+)
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
-index 3266b36194f4..dabec65b3cd4 100644
---- a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
-@@ -66,5 +66,6 @@ in mkDerivation rec {
-     homepage = "https://git.sr.ht/~link2xt/kdeltachat";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ dotlambda ];
-+    platforms = platforms.linux;
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130562
+base-commit: 20117e607d3dd91bef0136220e0056c0827e2854
