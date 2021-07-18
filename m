@@ -1,35 +1,69 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fs-uae-launcher: init at 3.0.5
-Date: Sun, 18 Jul 2021 16:44:33 +0000
-Message-ID: <130565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fs-uae-launcher: init at 3.0.5
+Date: Sun, 18 Jul 2021 16:44:34 +0000
+Message-ID: <130565.patch.f123928ec1e6@nixpkgs.nixlore.dev>
+In-Reply-To: <130565@nixpkgs.nixlore.dev>
+References: <130565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130565/commits/f123928ec1e660132de15f6b5ff6a2902ad225f6
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds a graphical front-end to FS-UAE: an Amiga emulator. FS-UAE is command-line driven only.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130565
-base-commit: 01c6894d1db673f69b2e6d009bcb8e5bc5c00307
+ .../emulators/fs-uae-launcher/default.nix     | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/misc/emulators/fs-uae-launcher/default.nix
+
+diff --git a/pkgs/misc/emulators/fs-uae-launcher/default.nix b/pkgs/misc/emulators/fs-uae-launcher/default.nix
+new file mode 100644
+index 000000000000..9416e92e2b02
+--- /dev/null
++++ b/pkgs/misc/emulators/fs-uae-launcher/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, lib, fetchurl, makeWrapper, python3, gettext
++, pyqt5, setuptools, requests
++}:
++
++stdenv.mkDerivation rec {
++  pname = "fs-uae-launcher";
++  version = "3.0.5";
++
++  src = fetchurl {
++    url = "https://fs-uae.net/stable/${version}/${pname}-${version}.tar.gz";
++    sha256 = "1dknra4ngz7bpppwqghmza1q68pn1yaw54p9ba0f42zwp427ly97";
++  };
++
++  makeFlags = [ "prefix=$(out)" ];
++  nativeBuildInputs = [ makeWrapper python3 gettext ];
++  buildInputs = [ pyqt5 setuptools requests ];
++  postInstall = ''
++    wrapProgram $out/bin/fs-uae-launcher --set PYTHONPATH "$PYTHONPATH"
++  '';
++
++  meta = {
++    description = "Graphical front-end for the FS-UAE emulator";
++    license = lib.licenses.gpl2Plus;
++    homepage = "https://fs-uae.net";
++    maintainers = with lib; [ maintainers.sander ];
++    platforms = [ "i686-linux" "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a1dd7beb83a3..17771b16cd13 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31500,6 +31500,10 @@ in
+ 
+   fsuae = callPackage ../misc/emulators/fs-uae { };
+ 
++  fsuae-launcher = callPackage ../misc/emulators/fs-uae-launcher {
++    inherit (python3Packages) pyqt5 setuptools requests;
++  };
++
+   putty = callPackage ../applications/networking/remote/putty {
+     gtk2 = gtk2-x11;
+   };
