@@ -1,407 +1,115 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: cleanup of "inherit version;"
-Date: Sun, 18 Jul 2021 10:38:50 +0000
-Message-ID: <130472.c882035732@nixpkgs.nixlore.dev>
-In-Reply-To: <130472@nixpkgs.nixlore.dev>
-References: <130472@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.05]_treewide:_convert_all_?= =?utf-8?q?links_git.archlinux.org_to_github.com/archlinux=E2=80=A6?=
+Date: Sun, 18 Jul 2021 10:39:46 +0000
+Message-ID: <130530.c882035833@nixpkgs.nixlore.dev>
+In-Reply-To: <130530@nixpkgs.nixlore.dev>
+References: <130530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130472#issuecomment-882035732
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130530#issuecomment-882035833
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130472` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130530` at efd1d6fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  13 packages marked as broken and skipped:
+  1 package marked as broken and skipped:
 
-- authenticator
-- gnome.gnome-documents
-- libsForQt512.dragon
-- libsForQt512.kamoso
-- libsForQt512.kdenlive
-- libsForQt512.phonon-backend-gstreamer
-- libsForQt514.dragon
-- libsForQt514.kamoso
-- libsForQt514.kdenlive
-- odpdown
-- openmodelica
-- termplay
-- xmonad_log_applet
+- split2flac
 
-  21 packages failed to build:
+  2 packages skipped due to time constraints:
 
-- citrix_workspace (citrix_workspace_21_06_0)
-- citrix_workspace_20_04_0
-- citrix_workspace_20_06_0
-- citrix_workspace_20_09_0
-- citrix_workspace_20_10_0
-- citrix_workspace_20_12_0
-- citrix_workspace_21_01_0
-- citrix_workspace_21_03_0
-- gnome.gnome-todo
-- home-assistant
-- hunter
-- ib-controller
-- kooha
-- lexicon
-- libadwaita
-- mousai
-- notejot
-- radiotray-ng
-- shortwave
-- xiphos
-- xpraWithNvenc
+- digikam
+- mixxx
 
-  349 packages built:
+  20 packages built successfully:
 
-- adapta-gtk-theme
-- alfis
-- almanah
-- apacheHttpdPackages.mod_auth_mellon (apacheHttpdPackages_2_4.mod_auth_mellon)
-- apostrophe
-- aravis
-- areca
-- astroid
-- audio-recorder
-- aws-workspaces
-- azureus
-- balsa
-- baresip
-- birdfont
-- bookworm
-- brasero
-- brasero-original
-- bubblemail
-- byzanz
-- calls
-- cawbird
-- chrome-gnome-shell
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- claws-mail
-- cog
-- denemo
-- dropbox-cli
-- easyeffects
-- eclipse-mat
-- eclipses.eclipse-committers
-- eclipses.eclipse-cpp
-- eclipses.eclipse-java
-- eclipses.eclipse-jee
-- eclipses.eclipse-modeling
-- eclipses.eclipse-platform
-- eclipses.eclipse-rcp
-- eclipses.eclipse-scala-sdk
-- eclipses.eclipse-sdk
-- elementary-planner
-- empathy (gnome.empathy)
-- enlightenment.rage
-- eolie
-- ephemeral
-- epiphany (gnome.epiphany)
-- evince (gnome.evince)
-- evolution
-- evolution-data-server (gnome.evolution-data-server ,gnome.evolution_data_server)
-- evolution-ews
-- evolutionWithPlugins
-- farstream
-- fcitx5-gtk
-- fcitx5-with-addons
-- feedreader
-- firefox-esr-78-unwrapped (firefoxPackages.firefox-esr-78)
-- foliate
-- folks (gnome.folks)
-- font-manager
-- formiko
-- fractal
-- gajim
-- gcompris
-- gfbgraph (gnome.gfbgraph)
-- giara
-- glade (gnome.glade)
-- glom
-- gmrender-resurrect
-- gnome-builder
-- gnome-feeds
-- gnome-inform7
-- gnome-keysign
-- gnome-network-displays
-- gnome-online-accounts (gnome.gnome-online-accounts ,gnome.gnome_online_accounts)
-- gnome-photos (gnome.gnome-photos)
-- gnome-podcasts
-- gnome-recipes
-- gnome.bijiben (gnome.gnome-notes)
-- gnome.cheese
-- gnome.devhelp
-- gnome.file-roller
-- gnome.geary
-- gnome.gnome-applets
-- gnome.gnome-books
-- gnome.gnome-boxes
-- gnome.gnome-calendar
-- gnome.gnome-chess
-- gnome.gnome-contacts
-- gnome.gnome-control-center (gnome.gnome_control_center)
-- gnome.gnome-flashback
-- gnome.gnome-initial-setup
-- gnome.gnome-maps
-- gnome.gnome-music
-- gnome.gnome-online-miners
-- gnome.gnome-panel
-- gnome.gnome-session (gnome.gnome_session)
-- gnome.gnome-shell (gnome.gnome_shell)
-- gnome.gnome-software
-- gnome.gnome-sound-recorder
-- gnome.gnome-terminal (gnome.gnome_terminal)
-- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
-- gnome.gnome-user-share
-- grilo-plugins (gnome.grilo-plugins)
-- gnome.gvfs
-- libgdata (gnome.libgdata)
-- libgepub (gnome.libgepub)
-- libzapojit (gnome.libzapojit)
-- gnome.nautilus
-- gnome.nautilus-python
-- gnome.polari
-- gnome.pomodoro
-- gnome.rygel
-- shotwell (gnome.shotwell)
-- gnome.sushi
-- gnome.totem
-- tracker-miners (gnome.tracker-miners)
-- webkitgtk (gnome.webkitgtk)
-- yelp (gnome.yelp)
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- gnucash
-- gnunet-gtk
-- gnvim
-- gnvim-unwrapped
-- gscrabble
-- gst_all_1.gst-editing-services
-- gst_all_1.gst-plugins-bad
-- gst_all_1.gst-rtsp-server
-- gst_all_1.gst-vaapi
-- gthumb
-- gtk4
-- gtkd
-- gtkmm4
-- gtksourceview5
-- haskellPackages.ghcjs-dom-hello
-- haskellPackages.gi-javascriptcore
-- haskellPackages.gi-webkit2
-- haskellPackages.gi-webkit2webextension
-- haskellPackages.jsaddle-webkit2gtk
-- haskellPackages.reflex-dom
-- haskellPackages.reflex-dom-fragment-shader-canvas
-- haskellPackages.reflex-localize-dom
-- haskellPackages.webkit2gtk3-javascriptcore
-- helvum
-- hqplayerd
-- ipscan
-- kaidan
-- kgx
-- kicad-small
-- kicad-unstable-small
-- kmymoney
-- kotatogram-desktop
-- lasso
-- libofa
-- libreoffice (libreoffice-still)
-- libreoffice-fresh
-- libreoffice-fresh-unwrapped
-- libreoffice-qt
-- libreoffice-unwrapped (libreoffice-still-unwrapped)
-- libsForQt5.dragon (libsForQt515.dragon ,plasma5Packages.dragon)
-- libsForQt5.kamoso (libsForQt515.kamoso ,plasma5Packages.kamoso)
-- libsForQt5.kdenlive (libsForQt515.kdenlive ,plasma5Packages.kdenlive)
-- libsForQt5.phonon-backend-gstreamer (libsForQt515.phonon-backend-gstreamer ,plasma5Packages.phonon-backend-gstreamer)
-- libsForQt5.telepathy (libsForQt515.telepathy ,plasma5Packages.telepathy)
-- libsForQt512.telepathy
-- libsForQt514.phonon-backend-gstreamer
-- libsForQt514.telepathy
-- liferea
-- lispPackages.cl-webkit2
-- lispPackages.nyxt
-- lollypop
-- luakit
-- lutris
-- lutris-free
-- lutris-unwrapped
-- mailnag
-- mailnagWithPlugins
-- mapmap
-- marker
-- mate.atril
-- mate.mate-user-guide
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- mavproxy
-- megapixels
-- meteo
-- midori-unwrapped
-- mmex
-- mopidy-iris
-- mopidy-local
-- mopidy-mopify
-- mopidy-mpd
-- mopidy-mpris
-- mopidy-musicbox-webclient
-- mopidy-podcast
-- mopidy-scrobbler
-- mopidy-somafm
-- mopidy-soundcloud
-- mopidy-spotify-tunigo
-- mopidy-subidy
-- mopidy-tunein
-- mopidy-youtube
-- nasc
-- newsflash
-- nheko
-- notes-up
-- nss_3_53
-- nyxt
-- onboard
-- osmo
-- pantheon.elementary-calendar
-- pantheon.elementary-camera
-- pantheon.elementary-capnet-assist
-- pantheon.elementary-code
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-mail
-- pantheon.elementary-music
-- pantheon.elementary-photos
-- pantheon.elementary-session-settings
-- pantheon.elementary-videos
-- pantheon.extra-elementary-contracts
-- pantheon.notes-up
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-with-indicators
-- parlatype
-- pdfpc
-- phosh
-- picard
-- pidgin
-- pidgin-carbons
-- pidgin-latex
-- pidgin-mra
-- pidgin-msn-pecan
-- pidgin-opensteamworks
-- pidgin-osd
-- pidgin-otr
-- pidgin-sipe
-- pidgin-skypeweb
-- pidgin-window-merge
-- pidgin-xmpp-receipts
-- pipelight
-- pithos
-- pitivi
-- playonlinux
-- portfolio
-- powerdns-admin
-- pragha
-- printrun
-- pulseeffects-legacy
-- purple-discord
-- purple-facebook
-- purple-hangouts
-- purple-lurch
-- purple-matrix
-- purple-mm-sms
-- purple-plugin-pack
-- purple-slack
-- purple-vk-plugin
-- purple-xmpp-http-upload
-- python38Packages.humblewx
-- python38Packages.kicad
-- python38Packages.kivy
-- python38Packages.pysaml2
-- python38Packages.python3-saml
-- python38Packages.sunpy
-- python38Packages.total-connect-client
-- python38Packages.wxPython_4_0
-- python38Packages.wxPython_4_1
-- python38Packages.xmlsec
-- python38Packages.zeep
-- python39Packages.humblewx
-- python39Packages.kicad
-- python39Packages.kivy
-- python39Packages.pysaml2
-- python39Packages.python3-saml
-- python39Packages.sunpy
-- python39Packages.total-connect-client
-- python39Packages.wxPython_4_0
-- python39Packages.wxPython_4_1
-- python39Packages.xmlsec
-- python39Packages.zeep
-- pytrainer
-- qgroundcontrol
-- qt-video-wlr
-- quilter
-- quisk
-- quodlibet
-- quodlibet-full
-- quodlibet-without-gst-plugins
-- quodlibet-xine
-- quodlibet-xine-full
-- qutebrowser
-- qxmpp
-- recapp
-- rednotebook
-- remmina
-- rhino
-- run-scaled
-- rymcast
-- sayonara
-- setzer
-- skype4pidgin
-- skytemple
-- sound-juicer
-- sparkleshare
-- subtitleeditor
-- surf
-- surf-display
-- swt
-- swt_jdk8
-- tangram
-- tdesktop
-- telegram-purple
-- telepathy-farstream
-- telepathy-haze
-- thunderbird (thunderbird-78)
-- tilix
-- timeline
-- tonelib-zoom
-- toxprpl
-- transcribe
-- tunefish
-- tuxguitar
-- ulauncher
-- unoconv
-- vala-language-server
-- vimb-unwrapped
-- vocal
-- vokoscreen-ng
-- vuze
-- webkit2-sharp
-- whatsapp-for-linux
-- wine (winePackages.full)
-- wine-staging
-- wineWowPackages.full
-- winetricks
-- wrapGAppsHook4
-- xfce.parole
-- xmlsec
-- xplayer
-- xpra
-- yaxg
+- abiword
+- cuneiform
+- faac
+- hugin
+- kid3
+- lxqt.obconf-qt
+- mediatomb
+- mp4v2
+- obconf
+- openbox
+- paperwork
+- python38Packages.paperwork-backend
+- python38Packages.paperwork-shell
+- python38Packages.pyocr
+- python39Packages.paperwork-backend
+- python39Packages.paperwork-shell
+- python39Packages.pyocr
+- selinux-sandbox
+- tageditor
+- zoneminder
+
+--------
+
+Result of `nixpkgs-review pr 130530` at efd1d6fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages skipped due to time constraints:
+
+- digikam
+- mixxx
+
+  24 packages built successfully:
+
+- abiword
+- cinelerra
+- cuneiform
+- darkice
+- faac
+- hugin
+- kid3
+- lxqt.obconf-qt
+- mediatomb
+- mp4v2
+- obconf
+- openbox
+- paperless
+- paperwork
+- python38Packages.paperwork-backend
+- python38Packages.paperwork-shell
+- python38Packages.pyocr
+- python39Packages.paperwork-backend
+- python39Packages.paperwork-shell
+- python39Packages.pyocr
+- selinux-sandbox
+- split2flac
+- tageditor
+- zoneminder
+
+  3 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/tools/graphics/cuneiform/default.nix:13:3:
+```
+   |
+13 |   (fetchurl {
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/window-managers/openbox/default.nix:62:3:
+```
+   |
+62 |   meta = {
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/office/abiword/default.nix:41:5:
+```
+   |
+41 |     license = licenses.gpl3;
+   |     ^
+```
