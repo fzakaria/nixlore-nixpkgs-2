@@ -1,37 +1,70 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] fs-uae-launcher: init at 3.0.5
-Date: Sun, 18 Jul 2021 21:26:47 +0000
-Message-ID: <130582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fs-uae-launcher: init at 3.0.5
+Date: Sun, 18 Jul 2021 21:26:48 +0000
+Message-ID: <130582.patch.2689890bceab@nixpkgs.nixlore.dev>
+In-Reply-To: <130582@nixpkgs.nixlore.dev>
+References: <130582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130582/commits/2689890bceabec541590884e87745e8e9772f9f1
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit f123928ec1e660132de15f6b5ff6a2902ad225f6)
-
-###### Motivation for this change
-
-Backport of pull request to 21.05: https://github.com/NixOS/nixpkgs/pull/130565
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130582
-base-commit: 6a1885ca6de93a7322a2cc08e70434aee6498061
+ .../emulators/fs-uae-launcher/default.nix     | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/misc/emulators/fs-uae-launcher/default.nix
+
+diff --git a/pkgs/misc/emulators/fs-uae-launcher/default.nix b/pkgs/misc/emulators/fs-uae-launcher/default.nix
+new file mode 100644
+index 000000000000..9416e92e2b02
+--- /dev/null
++++ b/pkgs/misc/emulators/fs-uae-launcher/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, lib, fetchurl, makeWrapper, python3, gettext
++, pyqt5, setuptools, requests
++}:
++
++stdenv.mkDerivation rec {
++  pname = "fs-uae-launcher";
++  version = "3.0.5";
++
++  src = fetchurl {
++    url = "https://fs-uae.net/stable/${version}/${pname}-${version}.tar.gz";
++    sha256 = "1dknra4ngz7bpppwqghmza1q68pn1yaw54p9ba0f42zwp427ly97";
++  };
++
++  makeFlags = [ "prefix=$(out)" ];
++  nativeBuildInputs = [ makeWrapper python3 gettext ];
++  buildInputs = [ pyqt5 setuptools requests ];
++  postInstall = ''
++    wrapProgram $out/bin/fs-uae-launcher --set PYTHONPATH "$PYTHONPATH"
++  '';
++
++  meta = {
++    description = "Graphical front-end for the FS-UAE emulator";
++    license = lib.licenses.gpl2Plus;
++    homepage = "https://fs-uae.net";
++    maintainers = with lib; [ maintainers.sander ];
++    platforms = [ "i686-linux" "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 99675cd40094..8f375f9cbd37 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30785,6 +30785,10 @@ in
+ 
+   fsuae = callPackage ../misc/emulators/fs-uae { };
+ 
++  fsuae-launcher = callPackage ../misc/emulators/fs-uae-launcher {
++    inherit (python3Packages) pyqt5 setuptools requests;
++  };
++
+   putty = callPackage ../applications/networking/remote/putty {
+     gtk2 = gtk2-x11;
+   };
