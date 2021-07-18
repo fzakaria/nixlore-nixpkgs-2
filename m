@@ -1,33 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/journald: don't set nogroup
-Date: Sun, 18 Jul 2021 06:47:05 +0000
-Message-ID: <130519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/journald: don't set nogroup
+Date: Sun, 18 Jul 2021 06:47:06 +0000
+Message-ID: <130519.patch.ad59e62780bd@nixpkgs.nixlore.dev>
+In-Reply-To: <130519@nixpkgs.nixlore.dev>
+References: <130519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130519/commits/ad59e62780bd8889cd73c4e5427cf5acaeaafe4d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130519
-base-commit: ff4f2b6b85c9446001d6a410549223afe141f101
+ nixos/modules/system/boot/systemd.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index abd8ab29caef..e8e827fdcc47 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -1128,6 +1128,7 @@ in
+ 
+     users.groups.systemd-journal.gid = config.ids.gids.systemd-journal;
+     users.users.systemd-journal-gateway.uid = config.ids.uids.systemd-journal-gateway;
++    users.users.systemd-journal-gateway.group = "systemd-journal-gateway";
+     users.groups.systemd-journal-gateway.gid = config.ids.gids.systemd-journal-gateway;
+ 
+     # Generate timer units for all services that have a ‘startAt’ value.
