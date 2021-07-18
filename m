@@ -1,36 +1,44 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zola: unstable-2021-07-10 -> unstable-2021-07-14
-Date: Sun, 18 Jul 2021 17:00:26 +0000
-Message-ID: <130569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zola: unstable-2021-07-10 -> unstable-2021-07-14
+Date: Sun, 18 Jul 2021 17:00:27 +0000
+Message-ID: <130569.patch.c2403f36728a@nixpkgs.nixlore.dev>
+In-Reply-To: <130569@nixpkgs.nixlore.dev>
+References: <130569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130569/commits/c2403f36728a547efc09054bfe53ac846b268142
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Zola currently fails building: https://hydra.nixos.org/build/147776667
-This bumps it and fixes the cargo sha hash to make it build again
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130569
-base-commit: b2fac1cfe0fdb72bbf790891447d2c83995ad9b6
+ pkgs/applications/misc/zola/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/zola/default.nix b/pkgs/applications/misc/zola/default.nix
+index e41bc6bd20de..500ffb0afaf7 100644
+--- a/pkgs/applications/misc/zola/default.nix
++++ b/pkgs/applications/misc/zola/default.nix
+@@ -2,17 +2,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "zola";
+-  version = "unstable-2021-07-10";
++  version = "unstable-2021-07-14";
+ 
+   src = fetchFromGitHub {
+     owner = "getzola";
+     repo = pname;
+     # unstable because the latest release fails to build
+-    rev = "8c3ce7d7fbc0d585d4cbf27598ac7dfe5acd96f1";
+-    sha256 = "sha256-Tw3u96ZPb0yUXvtJ+rna6nnb0a+KfTEiR/PPEadFxDA=";
++    rev = "312ffcb04c06c5f157b9fd2b944b858703238592";
++    sha256 = "0i5zqs1gwxhvsynb540c3azfi4357igr4i5p0bi3h7ras2asas8w";
+   };
+ 
+-  cargoSha256 = "sha256-mOO39LK7lQ5IxwMgfJpNwX/H5MZ3qKqfeDmnY8zXOx4=";
++  cargoSha256 = "0g5z0s837cfwzral2zz0avp0xywyaa3l1adxg520qrnga7z0kbh8";
+ 
+   nativeBuildInputs = [ cmake pkg-config installShellFiles];
+   buildInputs = [ openssl oniguruma ]
