@@ -1,23 +1,40 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ghc: mark broken for musl + integer-simple builds
-Date: Sun, 18 Jul 2021 09:29:10 +0000
-Message-ID: <130441.c882028336@nixpkgs.nixlore.dev>
-In-Reply-To: <130441@nixpkgs.nixlore.dev>
-References: <130441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] man-db: add meta.mainProgram
+Date: Sun, 18 Jul 2021 09:39:30 +0000
+Message-ID: <130532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441#issuecomment-882028336
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130532
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I've tried to clean up the `release-haskell.nix` file.
+###### Motivation for this change
+```
+$ nix run nixpkgs#man-db
+error: unable to execute '/nix/store/27v27l65p8ph4dbrhd4l648sq6fdgjf0-man-db-2.9.4/bin/man-db': No such file or directory
+```
+I'm not very sure if `mainProgram` should be something like `mandb` instead.
 
-Here's what I've done in this PR:
+Also, since this doesn't trigger rebuild, maybe I should target master?
 
-- Stop building Haskell packages from `pkgsStatic` on aarch64 in the `staticHaskellPackages` job.  These jobs appear to be timing out.  This is in f5cd459f5cb0644 and f4af60afa4f07a5b0859.  Here's an example on Hydra of one of these jobs timing out: https://hydra.nixos.org/build/147741210
+###### Things done
 
-- Stop building `pkgsMusl.haskell.compiler.integer-simple` in `release-haskell`.  As we discussed earlier, this just appears to not be supported.  This is in 4b638f60991fb.  I also marked these GHCs as broken in efc6f9b.  This was my original motivation for this PR.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- Build a couple haskell packages from `pkgsMusl.haskellPackages`.  I think it makes sense to have this, since we have a similar thing for `pkgsStatic`.  This is in 3981ec793e98.  We can always remove this if it ends up failing.  @nh2, would you like me to add these packages to your `muslGHCs` aggregate job?  I imagine you might be interested if any of these Haskell packages fail to build on musl.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130532
+base-commit: 662693386595015dee508ba4f514823194c3692b
