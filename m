@@ -1,36 +1,35 @@
 From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] bisq-desktop: 1.7.0 -> 1.7.2
-Date: Sun, 18 Jul 2021 03:12:25 +0000
-Message-ID: <130511.patch.ab8ecd66c571@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] bisq-desktop: optimize DAO state snapshot
+Date: Sun, 18 Jul 2021 03:12:26 +0000
+Message-ID: <130511.patch.961ca777345a@nixpkgs.nixlore.dev>
 In-Reply-To: <130511@nixpkgs.nixlore.dev>
 References: <130511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130511/commits/ab8ecd66c571cd097b4ebb2e0ec82aea747a5900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130511/commits/961ca777345a5050c5f168c0763d244b1afefe99
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This change introduces Java VM arguments to take advantage of
+optimizations introduced in Bisq 1.7.2.
+
+See https://github.com/bisq-network/bisq/pull/5609
 ---
- pkgs/applications/blockchains/bisq-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/bisq-desktop/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
-index 9c8f0363e58a..4d3aaaaf6392 100644
+index 4d3aaaaf6392..c4624b8c94ed 100644
 --- a/pkgs/applications/blockchains/bisq-desktop/default.nix
 +++ b/pkgs/applications/blockchains/bisq-desktop/default.nix
-@@ -35,11 +35,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "bisq-desktop";
--  version = "1.7.0";
-+  version = "1.7.2";
+@@ -24,7 +24,7 @@ let
+     # whereas Nix only scans for hashes in uncompressed text.
+     # ${bisq-tor}
  
-   src = fetchurl {
-     url = "https://github.com/bisq-network/bisq/releases/download/v${version}/Bisq-64bit-${version}.deb";
--    sha256 = "0crry5k7crmrqn14wxiyrnhk09ac8a9ksqrwwky7jsnyah0bx5k4";
-+    sha256 = "0b2rh9sphc9wffkawprrl20frgv0rah7y2k5sfxpjc3shgkqsw80";
-   };
+-    JAVA_TOOL_OPTIONS="-XX:MaxRAM=4g" bisq-desktop-wrapped "$@"
++    JAVA_TOOL_OPTIONS="-XX:+UseG1GC -XX:MaxHeapFreeRatio=10 -XX:MinHeapFreeRatio=5 -XX:+UseStringDeduplication" bisq-desktop-wrapped "$@"
+   '';
  
-   nativeBuildInputs = [ makeWrapper copyDesktopItems imagemagick dpkg gnutar zip xz ];
+   bisq-tor = writeScript "bisq-tor" ''
