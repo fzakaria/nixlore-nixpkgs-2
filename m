@@ -1,35 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skytemple-rust: fix for Darwin
-Date: Sun, 18 Jul 2021 13:35:18 +0000
-Message-ID: <130549.c882057547@nixpkgs.nixlore.dev>
-In-Reply-To: <130549@nixpkgs.nixlore.dev>
-References: <130549@nixpkgs.nixlore.dev>
+Subject: Re: Mixxx: udev rules not installed properly
+Date: Sun, 18 Jul 2021 13:38:13 +0000
+Message-ID: <130544.c882057908@nixpkgs.nixlore.dev>
+In-Reply-To: <130544@nixpkgs.nixlore.dev>
+References: <130544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130549#issuecomment-882057547
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130544#issuecomment-882057908
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130549` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Originally, mixxx did the right thing = install udev files to `"${CMAKE_INSTALL_SYSCONFDIR}/udev/rules.d"` - see https://github.com/mixxxdj/mixxx/blob/e0bca241793926e4d57ad9e8c817fd5d7e0e5c54/CMakeLists.txt#L1146-L1151
 
-  3 packages marked as broken and skipped:
+Later they changed the behaviour and they install to `"${MIXXX_INSTALL_DATADIR}/udev/rules.d"` - see https://github.com/mixxxdj/mixxx/blob/2.3.0/CMakeLists.txt#L1378
 
-- python38Packages.skytemple-ssb-debugger
-- python39Packages.skytemple-ssb-debugger
-- skytemple
-
-  4 packages failed to build:
-
-- python38Packages.skytemple-dtef
-- python38Packages.skytemple-files
-- python39Packages.skytemple-dtef
-- python39Packages.skytemple-files
-
-  2 packages built:
-
-- python38Packages.skytemple-rust
-- python39Packages.skytemple-rust
-
-On M1 using Rosetta.
+Sigh.
