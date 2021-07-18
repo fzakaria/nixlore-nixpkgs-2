@@ -1,239 +1,33 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: convert phases that contain ":" to dont* = true
-Date: Sun, 18 Jul 2021 06:56:49 +0000
-Message-ID: <130500.c882009468@nixpkgs.nixlore.dev>
-In-Reply-To: <130500@nixpkgs.nixlore.dev>
-References: <130500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tinc: don't run as nogroup
+Date: Sun, 18 Jul 2021 06:57:28 +0000
+Message-ID: <130521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130500#issuecomment-882009468
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130521
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  9 packages marked as broken and skipped:
+###### Things done
 
-- gnuradio3_7Packages.ais
-- gnuradio3_7Packages.gsm
-- gnuradio3_7Packages.limesdr
-- gnuradio3_7Packages.osmosdr
-- octave-jit
-- octavePackages.fem-fenics
-- octavePackages.vibes
-- octavePackages.vrml
-- ori
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  17 packages failed to build:
-
-- gnuradio3_8Packages.limesdr
-- octavePackages.level-set
-- pothos
-- python38Packages.aplpy
-- python38Packages.asdf
-- python38Packages.pyregion
-- python38Packages.pytest-astropy
-- python38Packages.reproject
-- python38Packages.spectral-cube
-- python38Packages.sunpy
-- python39Packages.aplpy
-- python39Packages.asdf
-- python39Packages.pyregion
-- python39Packages.pytest-astropy
-- python39Packages.reproject
-- python39Packages.spectral-cube
-- python39Packages.sunpy
-
-  189 packages built:
-
-- afterstep
-- alsa-tools
-- apache-flex-sdk
-- apostrophe
-- bumblebee
-- crowbar
-- csound
-- csound-qt
-- cubicsdr
-- dictdDBs.deu2eng
-- dictdDBs.eng2deu
-- dictdDBs.eng2fra
-- dictdDBs.eng2nld
-- dictdDBs.eng2rus
-- dictdDBs.fra2eng
-- dictdDBs.mueller_eng2rus_pkg
-- dictdDBs.nld2eng
-- dillo
-- ensemble-chorus
-- eureka-editor
-- exrdisplay
-- faust2csound
-- fldigi
-- fllog
-- flmsg
-- flpsed
-- flrig
-- fltk (fltk13)
-- fltk14
-- flwrap
-- foundationdb51
-- foundationdb52
-- foundationdb60
-- gama
-- gede
-- giac-with-xcas
-- giada
-- gmsh
-- gnss-sdr
-- gnuradio3_8Packages.ais
-- gnuradio3_8Packages.osmosdr
-- gqrx
-- hyper-haskell
-- ja2-stracciatella
-- jwm-settings-manager
-- kakounePlugins.active-window-kak
-- kakounePlugins.auto-pairs-kak
-- kakounePlugins.case-kak
-- kakounePlugins.connect-kak
-- kakounePlugins.fzf-kak
-- kakounePlugins.kakboard
-- kakounePlugins.kakoune-buffer-switcher
-- kakounePlugins.kakoune-buffers
-- kakounePlugins.kakoune-easymotion
-- kakounePlugins.kakoune-extra-filetypes
-- kakounePlugins.kakoune-rainbow
-- kakounePlugins.kakoune-registers
-- kakounePlugins.kakoune-state-save
-- kakounePlugins.kakoune-vertical-selection
-- kakounePlugins.openscad-kak
-- kakounePlugins.pandoc-kak
-- kakounePlugins.powerline-kak
-- kakounePlugins.prelude-kak
-- kakounePlugins.quickscope-kak
-- kakounePlugins.replace-mode-kak
-- kakounePlugins.sleuth-kak
-- kakounePlugins.tabs-kak
-- libpressureaudio
-- librsb
-- limesuite
-- liquidwar
-- lmms
-- macse
-- manim
-- minc_widgets
-- mup
-- ne
-- new-session-manager
-- now-cli
-- nuweb
-- octave
-- octaveFull
-- octavePackages.arduino
-- octavePackages.audio
-- octavePackages.bim
-- octavePackages.bsltl
-- octavePackages.cgi
-- octavePackages.communications
-- octavePackages.control
-- octavePackages.data-smoothing
-- octavePackages.database
-- octavePackages.dataframe
-- octavePackages.dicom
-- octavePackages.divand
-- octavePackages.doctest
-- octavePackages.econometrics
-- octavePackages.financial
-- octavePackages.fits
-- octavePackages.fpl
-- octavePackages.fuzzy-logic-toolkit
-- octavePackages.ga
-- octavePackages.general
-- octavePackages.generate_html
-- octavePackages.geometry
-- octavePackages.gsl
-- octavePackages.image
-- octavePackages.image-acquisition
-- octavePackages.instrument-control
-- octavePackages.interval
-- octavePackages.io
-- octavePackages.linear-algebra
-- octavePackages.lssa
-- octavePackages.ltfat
-- octavePackages.mapping
-- octavePackages.matgeom
-- octavePackages.miscellaneous
-- octavePackages.msh
-- octavePackages.mvn
-- octavePackages.nan
-- octavePackages.ncarray
-- octavePackages.netcdf
-- octavePackages.nurbs
-- octavePackages.ocl
-- octavePackages.octclip
-- octavePackages.octproj
-- octavePackages.optics
-- octavePackages.optim
-- octavePackages.optiminterp
-- octavePackages.parallel
-- octavePackages.quaternion
-- octavePackages.queueing
-- octavePackages.signal
-- octavePackages.sockets
-- octavePackages.sparsersb
-- octavePackages.splines
-- octavePackages.statistics
-- octavePackages.stk
-- octavePackages.strings
-- octavePackages.struct
-- octavePackages.symbolic
-- octavePackages.tisean
-- octavePackages.tsa
-- octavePackages.video
-- octavePackages.windows
-- octavePackages.zeromq
-- openems
-- paulstretch
-- posterazor
-- postgresqlPackages.pgjwt (postgresql11Packages.pgjwt)
-- python38Packages.fipy
-- python38Packages.foundationdb51
-- python38Packages.foundationdb52
-- python38Packages.foundationdb60
-- python38Packages.python-csxcad
-- python38Packages.python-openems
-- python38Packages.soapysdr-with-plugins
-- python39Packages.fipy
-- python39Packages.foundationdb51
-- python39Packages.foundationdb52
-- python39Packages.foundationdb60
-- python39Packages.python-csxcad
-- python39Packages.python-openems
-- python39Packages.soapysdr-with-plugins
-- qradiolink
-- rakarrack
-- rtl_433
-- sdrangel
-- seaview
-- soapysdr-with-plugins
-- solfege
-- sweep-visualizer
-- texlive.combined.scheme-full
-- texlive.combined.scheme-medium
-- thinkingRock
-- tigervnc
-- uefitool (uefitoolPackages.new-engine)
-- uefitoolPackages.old-engine
-- urh
-- vdrPlugins.text2skin
-- virtualgl
-- virtualglLib
-- welle-io
-- wootility
-- wooting-udev-rules
-- xautoclick
-- yoshimi
-- zettlr
-- zsh-autoenv
-- zynaddsubfx-fltk
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130521
+base-commit: 0839cf1d45bc216bd83eef75296aa3b8835c8135
