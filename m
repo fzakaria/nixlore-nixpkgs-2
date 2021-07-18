@@ -1,31 +1,19 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xgeometry-select: deprecate phases
-Date: Sun, 18 Jul 2021 10:29:27 +0000
-Message-ID: <130540.patch.195e90b7db8d@nixpkgs.nixlore.dev>
-In-Reply-To: <130540@nixpkgs.nixlore.dev>
-References: <130540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] llvmPackages_12: 12.0.0 -> 12.0.1
+Date: Sun, 18 Jul 2021 10:29:38 +0000
+Message-ID: <130529.c882034718@nixpkgs.nixlore.dev>
+In-Reply-To: <130529@nixpkgs.nixlore.dev>
+References: <130529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130540/commits/195e90b7db8d49fc0629d61dc77d549d0be7a899
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130529#issuecomment-882034718
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xgeometry-select/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Lots of rebuilds, I was only expecting a few... :o
+Seems like rustc 1.52 started depending on LLVM 12: 76e136bb5eeb79de8a00a43f8c8dc6eef11934df
 
-diff --git a/pkgs/tools/X11/xgeometry-select/default.nix b/pkgs/tools/X11/xgeometry-select/default.nix
-index b954205990b9..87c643af483d 100644
---- a/pkgs/tools/X11/xgeometry-select/default.nix
-+++ b/pkgs/tools/X11/xgeometry-select/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0s7kirgh5iz91m3qy8xiq0j4gljy8zrcnylf4szl5h0lrsaqj7ya";
-   };
- 
--  phases = [ "buildPhase" "installPhase" ];
-+  dontUnpack = true;
- 
-   buildInputs = [ libX11 ];
- 
+I could rebase this onto staging but with the bot it might make more sense to update the labels in #124484 and close this PR. Not sure which approach we prefer.
+(cc @vcunat)
