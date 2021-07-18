@@ -1,39 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lsix: init at 1.7.4
-Date: Sun, 18 Jul 2021 08:43:38 +0000
-Message-ID: <130526.c882022314@nixpkgs.nixlore.dev>
-In-Reply-To: <130526@nixpkgs.nixlore.dev>
-References: <130526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecracker: 0.24.3 -> 0.24.4
+Date: Sun, 18 Jul 2021 08:44:46 +0000
+Message-ID: <130320.rc671807528@nixpkgs.nixlore.dev>
+In-Reply-To: <130320.rc671744881@nixpkgs.nixlore.dev>
+References: <130320@nixpkgs.nixlore.dev> <130320.rc671744881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130526#issuecomment-882022314
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130320#discussion_r671807528
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130526` at 007fc4ec run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
+> @@ -22,15 +22,15 @@ stdenv.mkDerivation {
+> [...]
+>    src = dlbin {
+> -    x86_64-linux  = "sha256-i6NMVFoLm4hQJH7RnhfC0t+0DJCINoP5b/iCv9JyRdk=";
+> -    aarch64-linux = "0m7xs12g97z1ipzaf7dgknf3azlah0p6bdr9i454azvzg955238b";
+> +    x86_64-linux = "sha256-EKndfLdkxn+S+2ElAyQ+mKEo5XN6kqZLuLCsQf+fKuk=";
+> +    aarch64-linux = "0zzr8x776aya6f6pw0dc0a6jxgbqv3f37p1vd8mmlsdv66c4kmfb";
+>    };
+>  
+>    configurePhase = ":";
 
-  1 package built successfully:
-
-- lsix
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/graphics/lsix/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 130526` at 396ea725 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- lsix
+I don't disagree that this would be more readable, but it's not great leaving reviews on parts of the derivation that weren't even touched by the PR at all.
