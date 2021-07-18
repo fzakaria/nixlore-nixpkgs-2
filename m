@@ -1,24 +1,27 @@
-From: "ddz" <ddz@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/stage1: copy initrd secrets into place after special mounts
-Date: Sun, 18 Jul 2021 18:36:19 +0000
-Message-ID: <129449.rc671880921@nixpkgs.nixlore.dev>
-In-Reply-To: <129449.rc664689775@nixpkgs.nixlore.dev>
-References: <129449@nixpkgs.nixlore.dev> <129449.rc664689775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Fix GHC not building with musl
+Date: Sun, 18 Jul 2021 23:42:31 +0000
+Message-ID: <129289.rc671915710@nixpkgs.nixlore.dev>
+In-Reply-To: <129289.rc663967264@nixpkgs.nixlore.dev>
+References: <129289@nixpkgs.nixlore.dev> <129289.rc663967264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129449#discussion_r671880921
-X-GitHub-Login: ddz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r671915710
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-> @@ -119,6 +119,14 @@ specialMount() {
->  }
->  source @earlyMountScript@
+> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
+> @@ -38,13 +38,31 @@
+> [...]
+>      (if useLLVM then "perf-cross" else "perf-cross-ncg")
 >  
-> +# Copy initrd secrets staged into /initrd-secrets to their real destinations
-> +if [ -d "/initrd-secrets" ]; then
-> +    for secret in $(cd "/initrd-secrets"; find . -type f); do
+> +, #  Whether to build sphinx documentation.
+> +  enableDocs ? (
+> +    # Docs disabled for musl and cross because it's a large task to keep
+> +    # all `sphinx` dependencies building in those environments.
+> +    # `sphinx` pullls in among others:
+> +    # Ruby, Python, Perl, Rust, OpenGL, Xorg, gtk, LLVM.
 
-This has been addressed with more clarifying comments, resolving conversation...
+Sphinx is only used at build time, so all these should be no problem except for annoying bugs where stuff is target sensative.
