@@ -1,39 +1,30 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: add patches for CVE-2021-3545 & CVE-2021-3546
-Date: Sun, 18 Jul 2021 14:08:02 +0000
-Message-ID: <130554.patch.cddea297f28a@nixpkgs.nixlore.dev>
-In-Reply-To: <130554@nixpkgs.nixlore.dev>
-References: <130554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: add an assert for old Cargo.locks
+Date: Sun, 18 Jul 2021 14:27:23 +0000
+Message-ID: <130462.rc671851103@nixpkgs.nixlore.dev>
+In-Reply-To: <130462.patch.23dd37dd5ed2@nixpkgs.nixlore.dev>
+References: <130462@nixpkgs.nixlore.dev> <130462.patch.23dd37dd5ed2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130554/commits/cddea297f28ab67d1f2bf0902bfdcc95ec29a8a0
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130462#discussion_r671851103
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+> @@ -63,11 +63,17 @@ let
+> [...]
+> -  fetchCrate = pkg: fetchurl {
+> -    name = "crate-${pkg.name}-${pkg.version}.tar.gz";
+> -    url = "https://crates.io/api/v1/crates/${pkg.name}/${pkg.version}/download";
+> -    sha256 = pkg.checksum;
+> -  };
+> +  fetchCrate = pkg:
+> +    assert lib.assertMsg (pkg ? checksum) ''
+> +      package ${pkg.name} does not have a checksum.
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 7fd01a8ffa95..3c9e7ae8c525 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -86,6 +86,16 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./fix-qemu-ga.patch
-     ./9p-ignore-noatime.patch
-+    (fetchpatch {
-+      name = "CVE-2021-3545.patch";
-+      url = "https://gitlab.com/qemu-project/qemu/-/commit/121841b25d72d13f8cad554363138c360f1250ea.patch";
-+      sha256 = "13dgfd8dmxcalh2nvb68iv0kyv4xxrvpdqdxf1h3bjr4451glag1";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2021-3546.patch";
-+      url = "https://gitlab.com/qemu-project/qemu/-/commit/9f22893adcb02580aee5968f32baa2cd109b3ec2.patch";
-+      sha256 = "1vkhm9vl671y4cra60b6704339qk1h5dyyb3dfvmvpsvfyh2pm7n";
-+    })
-   ] ++ optional nixosTestRunner ./force-uid0-on-9p.patch
-     ++ optionals stdenv.hostPlatform.isMusl [
-     (fetchpatch {
+```suggestion
+      Package ${pkg.name} does not have a checksum.
+
+```
