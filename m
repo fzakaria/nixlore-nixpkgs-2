@@ -1,36 +1,47 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "quantmint" <quantmint@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bottles: 3.1.6 -> 2021.7.14-treviso
-Date: Sun, 18 Jul 2021 11:41:14 +0000
-Message-ID: <130543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Updated Bottles to 2021.7.14-treviso
+Date: Sun, 18 Jul 2021 11:41:15 +0000
+Message-ID: <130543.patch.aa0ca9de957e@nixpkgs.nixlore.dev>
+In-Reply-To: <130543@nixpkgs.nixlore.dev>
+References: <130543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130543/commits/aa0ca9de957e3e8f5bc1d1d348f53b32303ace58
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Updated Bottles to 2021.7.14-treviso
-
-###### Things done
-Updated package and added new dependencies.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130543
-base-commit: cd8ad180e62aeb868130514601575424b15f9f6a
+ pkgs/applications/misc/bottles/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
+index 04003f6a9b5c..21e63b8b29bb 100644
+--- a/pkgs/applications/misc/bottles/default.nix
++++ b/pkgs/applications/misc/bottles/default.nix
+@@ -8,13 +8,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "bottles";
+-  version = "3.1.6";
++  version = "2021.7.14-treviso";
+ 
+   src = fetchFromGitHub {
+     owner = "bottlesdevs";
+     repo = pname;
+     rev = version;
+-    sha256 = "1izks01010akjf83xvi70dr4yzgk6yr84kd0slzz22yq204pdh5m";
++    sha256 = "0xhfk1ll8vacgrr0kkhynq4bryjhfjs29j824bark5mj9b6lkbix";
+   };
+ 
+   postPatch = ''
+@@ -44,6 +44,8 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   propagatedBuildInputs = with python3Packages; [
++    pyyaml
++    requests
+     pycairo
+     pygobject3
+     lxml
