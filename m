@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.pvr-hdhomerun: 7.1.0 -> 7.1.1
-Date: Sun, 18 Jul 2021 16:18:26 +0000
-Message-ID: <129290.merged.1626625106@nixpkgs.nixlore.dev>
-In-Reply-To: <129290@nixpkgs.nixlore.dev>
-References: <129290@nixpkgs.nixlore.dev>
+Subject: Re: My NixOS system reports incorrect hashes
+Date: Sun, 18 Jul 2021 17:54:49 +0000
+Message-ID: <129471.c882094794@nixpkgs.nixlore.dev>
+In-Reply-To: <129471@nixpkgs.nixlore.dev>
+References: <129471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129290
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129471#issuecomment-882094794
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01c6894d1db673f69b2e6d009bcb8e5bc5c00307.
+If you only updated `rev` or `version` but not the `sha256` hash, you ran into the known issue that @jakobrs described. A design discussion to attempt to address this happened in [RFC 84](https://github.com/NixOS/rfcs/pull/84), concluding for now that it is best solved by changes in Nix itself.
+
+If you got the `sha256` from a nix-prefetch-* tool, you may have found a bug. An example of the invocation would be helpful in this case.
