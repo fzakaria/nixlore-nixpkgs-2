@@ -1,38 +1,27 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.0-2 -> 7.1.0-4
-Date: Sun, 18 Jul 2021 12:36:57 +0000
-Message-ID: <130547.patch.937dae1dad94@nixpkgs.nixlore.dev>
-In-Reply-To: <130547@nixpkgs.nixlore.dev>
-References: <130547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: document plugins
+Date: Sun, 18 Jul 2021 12:42:27 +0000
+Message-ID: <130206.rc671837122@nixpkgs.nixlore.dev>
+In-Reply-To: <130206.rc671738655@nixpkgs.nixlore.dev>
+References: <130206@nixpkgs.nixlore.dev> <130206.rc671738655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130547/commits/937dae1dad9437d59c175d7c05f3e0bbc860bc41
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130206#discussion_r671837122
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+> @@ -154,6 +154,37 @@ in
+> [...]
+> +of precompiled grammars, you can use `nvim-treesitter.withPlugins` function:
+> +
+> +```nix
+> +{ pkgs, ... }: {
+> +  environment.systemPackages = [
+> +    (pkgs.neovim.override {
+> +      configure = {
+> +        packages.myPlugins = with pkgs.vimPlugins; {
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index 0fd76235f528..316110633891 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.1.0-2";
-+  version = "7.1.0-4";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    sha256 = "sha256-0nTz9UBspROrNj72amyZmFYK/y9Xg4+qNt4raZiK3AI=";
-+    sha256 = "sha256-CvrSeoKaTigR+4egelwLRr2++CQ5OWUePwX9e1/G1GM=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+Given that tree-sitter is to be considered experimental until neovim 0.6, let's not recommend it. `vim-nix` is fine.
