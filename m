@@ -1,175 +1,141 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/hockeypuck: Add service for hockeypuck
-Date: Sun, 18 Jul 2021 08:38:17 +0000
-Message-ID: <130528.patch.09a49354b6da@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests: Init hockeypuck tests
+Date: Sun, 18 Jul 2021 08:38:18 +0000
+Message-ID: <130528.patch.f8b6ba005e8d@nixpkgs.nixlore.dev>
 In-Reply-To: <130528@nixpkgs.nixlore.dev>
 References: <130528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130528/commits/09a49354b6dab9ea9807359ec3f7434b54730eab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130528/commits/f8b6ba005e8dc259a6ae065b1322bb879380aa57
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../from_md/release-notes/rl-2111.section.xml |   7 ++
- .../manual/release-notes/rl-2111.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/security/hockeypuck.nix  | 104 ++++++++++++++++++
- 4 files changed, 114 insertions(+)
- create mode 100644 nixos/modules/services/security/hockeypuck.nix
+ nixos/tests/all-tests.nix          |  1 +
+ nixos/tests/hockeypuck.nix         | 63 ++++++++++++++++++++++++++++++
+ pkgs/servers/hockeypuck/server.nix |  4 +-
+ pkgs/servers/hockeypuck/web.nix    |  4 +-
+ 4 files changed, 70 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/tests/hockeypuck.nix
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index 7ebf6c0187a0..5b5f85148618 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -92,6 +92,13 @@
-           <link linkend="opt-snapraid.enable">snapraid</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://github.com/hockeypuck/hockeypuck">Hockeypuck</link>,
-+          a OpenPGP Key Server. Available as
-+          <link linkend="opt-services.hockeypuck.enable">services.hockeypuck</link>.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-incompatibilities">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index a0ca0ca3d0ed..c1e2dadd6408 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -28,6 +28,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- - [snapraid](https://www.snapraid.it/), a backup program for disk arrays.
-   Available as [snapraid](#opt-snapraid.enable).
- 
-+- [Hockeypuck](https://github.com/hockeypuck/hockeypuck), a OpenPGP Key Server. Available as [services.hockeypuck](#opt-services.hockeypuck.enable).
-+
- 
- ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
- 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ad1bccd54289..13463359a66e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -886,6 +886,7 @@
-   ./services/security/fprot.nix
-   ./services/security/haka.nix
-   ./services/security/haveged.nix
-+  ./services/security/hockeypuck.nix
-   ./services/security/hologram-server.nix
-   ./services/security/hologram-agent.nix
-   ./services/security/munge.nix
-diff --git a/nixos/modules/services/security/hockeypuck.nix b/nixos/modules/services/security/hockeypuck.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index fd502a473b10..746139c48169 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -174,6 +174,7 @@ in
+   hitch = handleTest ./hitch {};
+   hledger-web = handleTest ./hledger-web.nix {};
+   hocker-fetchdocker = handleTest ./hocker-fetchdocker {};
++  hockeypuck = handleTest ./hockeypuck.nix { };
+   home-assistant = handleTest ./home-assistant.nix {};
+   hostname = handleTest ./hostname.nix {};
+   hound = handleTest ./hound.nix {};
+diff --git a/nixos/tests/hockeypuck.nix b/nixos/tests/hockeypuck.nix
 new file mode 100644
-index 000000000000..686634c8add8
+index 000000000000..79313f314fd2
 --- /dev/null
-+++ b/nixos/modules/services/security/hockeypuck.nix
-@@ -0,0 +1,104 @@
-+{ config, lib, pkgs, ... }:
-+
++++ b/nixos/tests/hockeypuck.nix
+@@ -0,0 +1,63 @@
++import ./make-test-python.nix ({ lib, pkgs, ... }:
 +let
-+  cfg = config.services.hockeypuck;
-+  settingsFormat = pkgs.formats.toml { };
++  gpgKeyring = (pkgs.runCommandNoCC "gpg-keyring" { buildInputs = [ pkgs.gnupg ]; } ''
++    mkdir -p $out
++    export GNUPGHOME=$out
++    cat > foo <<EOF
++      %echo Generating a basic OpenPGP key
++      %no-protection
++      Key-Type: DSA
++      Key-Length: 1024
++      Subkey-Type: ELG-E
++      Subkey-Length: 1024
++      Name-Real: Foo Example
++      Name-Email: foo@example.org
++      Expire-Date: 0
++      # Do a commit here, so that we can later print "done"
++      %commit
++      %echo done
++    EOF
++    gpg --batch --generate-key foo
++    rm $out/S.gpg-agent $out/S.gpg-agent.*
++  '');
 +in {
++  name = "hockeypuck";
 +  meta.maintainers = with lib.maintainers; [ etu ];
 +
-+  options.services.hockeypuck = {
-+    enable = lib.mkEnableOption "Hockeypuck OpenPGP Key Server";
++  machine = { ... }: {
++    # Used for test
++    environment.systemPackages = [ pkgs.gnupg ];
 +
-+    port = lib.mkOption {
-+      default = 11371;
-+      type = lib.types.port;
-+      description = "HKP port to listen on.";
-+    };
++    services.hockeypuck.enable = true;
 +
-+    settings = lib.mkOption {
-+      type = settingsFormat.type;
-+      default = { };
-+      example = lib.literalExample ''
-+        {
-+          hockeypuck = {
-+            loglevel = "INFO";
-+            logfile = "/var/log/hockeypuck/hockeypuck.log";
-+            indexTemplate = "''${pkgs.hockeypuck-web}/share/templates/index.html.tmpl";
-+            vindexTemplate = "''${pkgs.hockeypuck-web}/share/templates/index.html.tmpl";
-+            statsTemplate = "''${pkgs.hockeypuck-web}/share/templates/stats.html.tmpl";
-+            webroot = "''${pkgs.hockeypuck-web}/share/webroot";
-+
-+            hkp.bind = ":''${toString cfg.port}";
-+
-+            openpgp.db = {
-+              driver = "postgres-jsonb";
-+              dsn = "database=hockeypuck host=/var/run/postgresql sslmode=disable";
-+            };
-+          };
-+        }
-+      '';
-+      description = ''
-+        Configuration file for hockeypuck, here you can override
-+        certain settings (<literal>loglevel</literal> and
-+        <literal>openpgp.db.dsn</literal>) by just setting those values.
-+
-+        For other settings you need to use lib.mkForce to override them.
-+
-+        This service doesn't provision or enable postgres on your
-+        system, it rather assumes that you enable postgres and create
-+        the database yourself.
-+
-+        Example:
-+        <literal>
-+          services.postgresql = {
-+            enable = true;
-+            ensureDatabases = [ "hockeypuck" ];
-+            ensureUsers = [{
-+              name = "hockeypuck";
-+              ensurePermissions."DATABASE hockeypuck" = "ALL PRIVILEGES";
-+            }];
-+          };
-+        </literal>
-+      '';
++    services.postgresql = {
++      enable = true;
++      ensureDatabases = [ "hockeypuck" ];
++      ensureUsers = [{
++        name = "hockeypuck";
++        ensurePermissions."DATABASE hockeypuck" = "ALL PRIVILEGES";
++      }];
 +    };
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    services.hockeypuck.settings.hockeypuck = {
-+      loglevel = lib.mkDefault "INFO";
-+      logfile = "/var/log/hockeypuck/hockeypuck.log";
-+      indexTemplate = "${pkgs.hockeypuck-web}/share/templates/index.html.tmpl";
-+      vindexTemplate = "${pkgs.hockeypuck-web}/share/templates/index.html.tmpl";
-+      statsTemplate = "${pkgs.hockeypuck-web}/share/templates/stats.html.tmpl";
-+      webroot = "${pkgs.hockeypuck-web}/share/webroot";
++  testScript = ''
++    machine.wait_for_unit("hockeypuck.service")
++    machine.wait_for_open_port(11371)
 +
-+      hkp.bind = ":${toString cfg.port}";
++    response = machine.succeed("curl -vvv -s http://127.0.0.1:11371/")
 +
-+      openpgp.db = {
-+        driver = "postgres-jsonb";
-+        dsn = lib.mkDefault "database=hockeypuck host=/var/run/postgresql sslmode=disable";
-+      };
-+    };
++    assert "<title>OpenPGP Keyserver</title>" in response, "HTML title not found"
 +
-+    users.users.hockeypuck = {
-+      isSystemUser = true;
-+      description = "Hockeypuck user";
-+    };
++    # Copy the keyring
++    machine.succeed("cp -R ${gpgKeyring} /tmp/GNUPGHOME")
 +
-+    systemd.services.hockeypuck = {
-+      description = "Hockeypuck OpenPGP Key Server";
-+      after = [ "network.target" "postgresql.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        WorkingDirectory = "/var/lib/hockeypuck";
-+        User = "hockeypuck";
-+        ExecStart = "${pkgs.hockeypuck}/bin/hockeypuck -config ${settingsFormat.generate "config.toml" cfg.settings}";
-+        Restart = "always";
-+        RestartSec = "5s";
-+        LogsDirectory = "hockeypuck";
-+        LogsDirectoryMode = "0755";
-+        StateDirectory = "hockeypuck";
-+      };
-+    };
-+  };
-+}
++    # Extract our GPG key id
++    keyId = machine.succeed("GNUPGHOME=/tmp/GNUPGHOME gpg --list-keys | grep dsa1024 --after-context=1 | grep -v dsa1024").strip()
++
++    # Send the key to our local keyserver
++    machine.succeed("GNUPGHOME=/tmp/GNUPGHOME gpg --keyserver hkp://127.0.0.1:11371 --send-keys " + keyId)
++
++    # Recieve the key from our local keyserver to a separate directory
++    machine.succeed("GNUPGHOME=$(mktemp -d) gpg --keyserver hkp://127.0.0.1:11371 --recv-keys " + keyId)
++  '';
++})
+diff --git a/pkgs/servers/hockeypuck/server.nix b/pkgs/servers/hockeypuck/server.nix
+index 5a95f227832d..cf48fd5716c9 100644
+--- a/pkgs/servers/hockeypuck/server.nix
++++ b/pkgs/servers/hockeypuck/server.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
+ 
+ let
+   sources = (import ./sources.nix) { inherit fetchFromGitHub; };
+@@ -10,6 +10,8 @@ buildGoModule {
+   vendorSha256 = null;
+   doCheck = false; # Uses networking for tests
+ 
++  passthru.tests = nixosTests.hockeypuck;
++
+   meta = with lib; {
+     description = "OpenPGP Key Server";
+     homepage = "https://github.com/hockeypuck/hockeypuck";
+diff --git a/pkgs/servers/hockeypuck/web.nix b/pkgs/servers/hockeypuck/web.nix
+index eda5317e8c41..32f2b1acd22e 100644
+--- a/pkgs/servers/hockeypuck/web.nix
++++ b/pkgs/servers/hockeypuck/web.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub }:
++{ stdenv, lib, fetchFromGitHub, nixosTests }:
+ 
+ let
+   sources = (import ./sources.nix) { inherit fetchFromGitHub; };
+@@ -17,6 +17,8 @@ stdenv.mkDerivation {
+     cp -vr contrib/templates $out/share/
+   '';
+ 
++  passthru.tests = nixosTests.hockeypuck;
++
+   meta = with lib; {
+     description = "OpenPGP Key Server web resources";
+     homepage = "https://github.com/hockeypuck/hockeypuck";
