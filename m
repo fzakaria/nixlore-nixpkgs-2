@@ -1,15 +1,19 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add vim-ormolu to vimPlugins
-Date: Sun, 18 Jul 2021 18:22:25 +0000
-Message-ID: <130373.c882098276@nixpkgs.nixlore.dev>
-In-Reply-To: <130373@nixpkgs.nixlore.dev>
-References: <130373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft_gsl: 2.1.0 -> 3.1.0
+Date: Sun, 18 Jul 2021 18:59:59 +0000
+Message-ID: <130527.r709053257@nixpkgs.nixlore.dev>
+In-Reply-To: <130527@nixpkgs.nixlore.dev>
+References: <130527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130373#issuecomment-882098276
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130527#pullrequestreview-709053257
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By accident I got a wrong commit in between, that's why the others were called to review. Sorry
+Approved.
+
+LGTM, `nixpkgs-review` happy macos 10.15, nixos x86_64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
