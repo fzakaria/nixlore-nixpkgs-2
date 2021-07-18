@@ -1,13 +1,13 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] hockeypuck: init at 2.1.0
-Date: Sun, 18 Jul 2021 18:05:13 +0000
-Message-ID: <130528.rc671877335@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jul 2021 18:09:45 +0000
+Message-ID: <130528.rc671877930@nixpkgs.nixlore.dev>
 In-Reply-To: <130528.rc671839185@nixpkgs.nixlore.dev>
 References: <130528@nixpkgs.nixlore.dev> <130528.rc671839185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130528#discussion_r671877335
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130528#discussion_r671877930
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  configFile = pkgs.writeText "hockeypuck.config" ''
 
-Wow, that's super nice! Had no idea, I've implemented it now :+1:
+You should either set the `default` values under `config.services.hockeypuck.settings` or use some recursive update function or else if anyone sets any value under `settings` it will erase your defaults.
