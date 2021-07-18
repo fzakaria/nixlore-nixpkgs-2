@@ -1,33 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/polkit: put polkituser into polkitgroup
-Date: Sun, 18 Jul 2021 06:58:54 +0000
-Message-ID: <130522.patch.b5f5a5e3413d@nixpkgs.nixlore.dev>
-In-Reply-To: <130522@nixpkgs.nixlore.dev>
-References: <130522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLinux: pass buildPackages to linuxManualConfig
+Date: Sun, 18 Jul 2021 06:59:44 +0000
+Message-ID: <130510.c882009762@nixpkgs.nixlore.dev>
+In-Reply-To: <130510@nixpkgs.nixlore.dev>
+References: <130510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130522/commits/b5f5a5e3413d2ae7d6f56608eff101823c2bb8e6
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130510#issuecomment-882009762
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/polkit.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
-index a6724bd75832..f556cca23cdc 100644
---- a/nixos/modules/security/polkit.nix
-+++ b/nixos/modules/security/polkit.nix
-@@ -96,8 +96,10 @@ in
-     users.users.polkituser = {
-       description = "PolKit daemon";
-       uid = config.ids.uids.polkituser;
-+      group = "polkituser";
-     };
- 
-+    users.groups.polkituser = {};
-   };
- 
- }
+Result of `nixpkgs-review pr 130510` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
