@@ -1,42 +1,119 @@
 From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] bisq-desktop: *.desktop file improvements
-Date: Sun, 18 Jul 2021 03:12:23 +0000
-Message-ID: <130511.patch.6cb0749fb13c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] bisq-desktop: utilize the built-in Tor handling
+Date: Sun, 18 Jul 2021 03:12:24 +0000
+Message-ID: <130511.patch.c82be07e04db@nixpkgs.nixlore.dev>
 In-Reply-To: <130511@nixpkgs.nixlore.dev>
 References: <130511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130511/commits/6cb0749fb13c9e9e45a5dfeb8a02d4073cecc1e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130511/commits/c82be07e04db4fbe5599aaaefe0d541b58541b42
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit includes two changes to the *.desktop file:
+Bisq comes with an embedded Tor binary (provided by a third party), but we don't use it in this package because it's build for a FHS-abiding Linux distro; Meaning, Tor won't execute because it tried to load libraries from standard locations.
 
- 1. Adds the Bisq version number.
- 2. Fixes the categories.
+To address this problem, the Nix package launches an ephemeral Tor instance for Bisq. The approach works, but it does mean having to manage the tor process, something which is already handled well by Bisq.
 
- Sometimes the Bisq network raises the minimum required Bisq version. Adding the version number so that it's displayed in the desktop environment's menu makes it easy for users to confirm whether they have the necessary version.
+This change modifies the Bisq Jar archive such that it launches the Tor binary from Nixpkgs, allowing Bisq to manage Tor as it does on other Linux distros and operating systems.
 
- Originally, there were two main categories assigned, which violates the standard. This change removes one of the main categories and adds an auxillary category.
+In a nutshell, when Bisq is launched it extracts a copy of the tor binary from its Jar file and saves it in the Bisq data directory. It is then executed from there. Since Nix doesn't know that Bisq has a runtime dependency on Tor, this change modifies the launcher script to contain a reference to Tor, thus convincing Nix that Tor is a runtime dependency.
 ---
- pkgs/applications/blockchains/bisq-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../blockchains/bisq-desktop/default.nix      | 51 +++++++++----------
+ 1 file changed, 24 insertions(+), 27 deletions(-)
 
 diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
-index 715de18a8fa3..700bedf17cec 100644
+index 700bedf17cec..9c8f0363e58a 100644
 --- a/pkgs/applications/blockchains/bisq-desktop/default.nix
 +++ b/pkgs/applications/blockchains/bisq-desktop/default.nix
-@@ -62,9 +62,9 @@ stdenv.mkDerivation rec {
-       name = "Bisq";
-       exec = "bisq-desktop";
-       icon = "bisq";
--      desktopName = "Bisq";
-+      desktopName = "Bisq ${version}";
-       genericName = "Decentralized bitcoin exchange";
--      categories = "Network;Utility;";
-+      categories = "Network;P2P;";
-     })
-   ];
+@@ -8,42 +8,29 @@
+ , openjdk11
+ , dpkg
+ , writeScript
+-, coreutils
+ , bash
+ , tor
+-, psmisc
++, gnutar
++, zip
++, xz
+ }:
+ 
+ let
+   bisq-launcher = writeScript "bisq-launcher" ''
+     #! ${bash}/bin/bash
+ 
+-    # Setup a temporary Tor instance
+-    TMPDIR=$(${coreutils}/bin/mktemp -d)
+-    CONTROLPORT=$(${coreutils}/bin/shuf -i 9100-9499 -n 1)
+-    SOCKSPORT=$(${coreutils}/bin/shuf -i 9500-9999 -n 1)
+-    ${coreutils}/bin/head -c 1024 < /dev/urandom > $TMPDIR/cookie
++    # This is just a comment to convince Nix that Tor is a
++    # runtime dependency; The Tor binary is in a *.jar file,
++    # whereas Nix only scans for hashes in uncompressed text.
++    # ${bisq-tor}
+ 
+-    ${tor}/bin/tor --SocksPort $SOCKSPORT --ControlPort $CONTROLPORT \
+-      --ControlPortWriteToFile $TMPDIR/port --CookieAuthFile $TMPDIR/cookie \
+-      --CookieAuthentication 1 >$TMPDIR/tor.log --RunAsDaemon 1
+-
+-    torpid=$(${psmisc}/bin/fuser $CONTROLPORT/tcp)
+-
+-    echo Temp directory: $TMPDIR
+-    echo Tor PID: $torpid
+-    echo Tor control port: $CONTROLPORT
+-    echo Tor SOCKS port: $SOCKSPORT
+-    echo Tor log: $TMPDIR/tor.log
+-    echo Bisq log file: $TMPDIR/bisq.log
++    JAVA_TOOL_OPTIONS="-XX:MaxRAM=4g" bisq-desktop-wrapped "$@"
++  '';
+ 
+-    JAVA_TOOL_OPTIONS="-XX:MaxRAM=4g" bisq-desktop-wrapped \
+-      --torControlCookieFile=$TMPDIR/cookie \
+-      --torControlUseSafeCookieAuth \
+-      --torControlPort $CONTROLPORT "$@" > $TMPDIR/bisq.log
++  bisq-tor = writeScript "bisq-tor" ''
++    #! ${bash}/bin/bash
+ 
+-    echo Bisq exited. Killing Tor...
+-    kill $torpid
++    exec ${tor}/bin/tor "$@"
+   '';
+ in
+ stdenv.mkDerivation rec {
+@@ -55,7 +42,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0crry5k7crmrqn14wxiyrnhk09ac8a9ksqrwwky7jsnyah0bx5k4";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper copyDesktopItems dpkg ];
++  nativeBuildInputs = [ makeWrapper copyDesktopItems imagemagick dpkg gnutar zip xz ];
+ 
+   desktopItems = [
+     (makeDesktopItem {
+@@ -72,6 +59,16 @@ stdenv.mkDerivation rec {
+     dpkg -x $src .
+   '';
+ 
++  buildPhase = ''
++    # Replace the embedded Tor binary (which is in a Tar archive)
++    # with one from Nixpkgs.
++
++    mkdir -p native/linux/x64/
++    cp ${bisq-tor} ./tor
++    tar -cJf native/linux/x64/tor.tar.xz tor
++    zip -r opt/bisq/lib/app/desktop-${version}-all.jar native
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -86,7 +83,7 @@ stdenv.mkDerivation rec {
+ 
+     for n in 16 24 32 48 64 96 128 256; do
+       size=$n"x"$n
+-      ${imagemagick}/bin/convert opt/bisq/lib/Bisq.png -resize $size bisq.png
++      convert opt/bisq/lib/Bisq.png -resize $size bisq.png
+       install -Dm644 -t $out/share/icons/hicolor/$size/apps bisq.png
+     done;
  
