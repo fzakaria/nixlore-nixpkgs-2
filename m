@@ -1,33 +1,41 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/telegraf: don't run as nogroup
-Date: Sun, 18 Jul 2021 06:55:08 +0000
-Message-ID: <130520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/telegraf: don't run as nogroup
+Date: Sun, 18 Jul 2021 06:55:09 +0000
+Message-ID: <130520.patch.cc56dc078d98@nixpkgs.nixlore.dev>
+In-Reply-To: <130520@nixpkgs.nixlore.dev>
+References: <130520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130520/commits/cc56dc078d9855e8ba5ba374f75235e9829d5754
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130520
-base-commit: 0839cf1d45bc216bd83eef75296aa3b8835c8135
+ nixos/modules/services/monitoring/telegraf.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/telegraf.nix b/nixos/modules/services/monitoring/telegraf.nix
+index bc30ca3b77cf..176a1635b587 100644
+--- a/nixos/modules/services/monitoring/telegraf.nix
++++ b/nixos/modules/services/monitoring/telegraf.nix
+@@ -73,6 +73,7 @@ in {
+         ExecReload="${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+         RuntimeDirectory = "telegraf";
+         User = "telegraf";
++        Group = "telegraf";
+         Restart = "on-failure";
+         # for ping probes
+         AmbientCapabilities = [ "CAP_NET_RAW" ];
+@@ -81,7 +82,10 @@ in {
+ 
+     users.users.telegraf = {
+       uid = config.ids.uids.telegraf;
++      group = "telegraf";
+       description = "telegraf daemon user";
+     };
++
++    users.groups.telegraf = {};
+   };
+ }
