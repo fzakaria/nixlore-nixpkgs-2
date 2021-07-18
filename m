@@ -1,35 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcft: 2.4.2 -> 2.4.3
-Date: Sun, 18 Jul 2021 16:59:07 +0000
-Message-ID: <130567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcft: 2.4.2 -> 2.4.3
+Date: Sun, 18 Jul 2021 16:59:08 +0000
+Message-ID: <130567.patch.977119ef79f1@nixpkgs.nixlore.dev>
+In-Reply-To: <130567@nixpkgs.nixlore.dev>
+References: <130567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130567/commits/977119ef79f1a077b0e2288a31807beacc350198
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://codeberg.org/dnkl/fcft/releases/tag/2.4.3
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130567
-base-commit: b2fac1cfe0fdb72bbf790891447d2c83995ad9b6
+ pkgs/development/libraries/fcft/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
+index c413cf277c8b..b61505f60e6a 100644
+--- a/pkgs/development/libraries/fcft/default.nix
++++ b/pkgs/development/libraries/fcft/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fcft";
+-  version = "2.4.2";
++  version = "2.4.3";
+ 
+   src = fetchzip {
+     url = "https://codeberg.org/dnkl/fcft/archive/${version}.tar.gz";
+-    sha256 = "01zvc8519fcg14nmcx3iqap9jnspcnr6pvlr59ipqxs0jprnrxl2";
++    sha256 = "0hxvd6xbvgq1rk8851gswffmvh3fv41lyvz4fhwzln7m12759yw8";
+   };
+ 
+   depsBuildBuild = [ pkg-config ];
