@@ -1,15 +1,27 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "putchar" <putchar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] containerd: 1.5.1 -> 1.5.2
-Date: Sun, 18 Jul 2021 20:02:11 +0000
-Message-ID: <130579.c882109779@nixpkgs.nixlore.dev>
-In-Reply-To: <130579@nixpkgs.nixlore.dev>
-References: <130579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.subprocess-tee: init at 0.3.2
+Date: Sun, 18 Jul 2021 20:08:08 +0000
+Message-ID: <130576.rc671891012@nixpkgs.nixlore.dev>
+In-Reply-To: <130576.rc671889021@nixpkgs.nixlore.dev>
+References: <130576@nixpkgs.nixlore.dev> <130576.rc671889021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130579#issuecomment-882109779
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130576#discussion_r671891012
+X-GitHub-Login: putchar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This containerd version contains a bump to runc with a fix for CVE-2021-30465.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8608,6 +8608,12 @@
+> [...]
+>      name = "Steve Purcell";
+>    };
+> +  putchar = {
+> +    email = "slim.cadoux@gmail.com";
+> +    github = "putchar";
+> +    githubId = 8208767;
+> +    name = "Slim Cadoux";
+> +  };
+
+fixed it. thanks
