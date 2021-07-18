@@ -1,35 +1,40 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Isabelle: 2020 -> 2021
-Date: Sun, 18 Jul 2021 22:32:11 +0000
-Message-ID: <130583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] polyml: 5.8.1 -> 5.8.2
+Date: Sun, 18 Jul 2021 22:32:12 +0000
+Message-ID: <130583.patch.a2497d21d70b@nixpkgs.nixlore.dev>
+In-Reply-To: <130583@nixpkgs.nixlore.dev>
+References: <130583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130583/commits/a2497d21d70be896f4cf0b829eb527461ecbfb40
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The new version has serveral improvements and is out since april
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130583
-base-commit: d5bd34ebf2c2c2b380b76cb86bc68522bc6af4d7
+ pkgs/development/compilers/polyml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
+index d2a150334228..2af100d067bc 100644
+--- a/pkgs/development/compilers/polyml/default.nix
++++ b/pkgs/development/compilers/polyml/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "polyml";
+-  version = "5.8.1";
++  version = "5.8.2";
+ 
+   prePatch = lib.optionalString stdenv.isDarwin ''
+     substituteInPlace configure.ac --replace stdc++ c++
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     owner = "polyml";
+     repo = "polyml";
+     rev = "v${version}";
+-    sha256 = "0gcx2fjiwsiazlyfhm7zlrd563blc4fy9w2mspib9divbavaxin6";
++    sha256 = "0vvla816g9rk9aa75gq63rb7bf6yla27p8wh1s1ycgq2in2zk0py";
+   };
+ 
+   meta = with lib; {
