@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node2nix: Remove `node_` prefix in buildNodePackage
-Date: Sat, 17 Jul 2021 22:54:24 +0000
-Message-ID: <129697.merged.1626562464@nixpkgs.nixlore.dev>
-In-Reply-To: <129697@nixpkgs.nixlore.dev>
-References: <129697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskellPackages: allow hnix-store-{core,remote} 0.5
+Date: Sun, 18 Jul 2021 02:15:45 +0000
+Message-ID: <129634.c881986597@nixpkgs.nixlore.dev>
+In-Reply-To: <129634@nixpkgs.nixlore.dev>
+References: <129634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129697
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129634#issuecomment-881986597
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 688b4cb03efd8bd6bd0796297a8738f8f91a5ff6.
+I believe this is safe to merge into `haskell-updates` as the latest version of `hnix` on Hackage supports the latest versions of `hnix-store-{core,remote}`.  I can merge this myself tomorrow if nobody objects
