@@ -1,52 +1,35 @@
-From: "Jakob Leifhelm" <jakob.leifhelm@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mixxx: Fix udev rules installation
-Date: Sun, 18 Jul 2021 13:33:30 +0000
-Message-ID: <130551.patch.acbc4bd3113a@nixpkgs.nixlore.dev>
-In-Reply-To: <130551@nixpkgs.nixlore.dev>
-References: <130551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skytemple-rust: fix for Darwin
+Date: Sun, 18 Jul 2021 13:35:18 +0000
+Message-ID: <130549.c882057547@nixpkgs.nixlore.dev>
+In-Reply-To: <130549@nixpkgs.nixlore.dev>
+References: <130549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130551/commits/acbc4bd3113a4e36189e9f72d27b2a0b44034eda
-X-GitHub-Login: leifhelm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130549#issuecomment-882057547
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mixxx/default.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+Result of `nixpkgs-review pr 130549` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
-index 6f0d34b870aa..60591f42e816 100644
---- a/pkgs/applications/audio/mixxx/default.nix
-+++ b/pkgs/applications/audio/mixxx/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , mkDerivation
- , fetchurl
- , fetchFromGitHub
-@@ -116,6 +117,23 @@ mkDerivation rec {
-     "--set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive"
-   ];
- 
-+  # mixxx installs udev rules to DATADIR instead of SYSCONFDIR
-+  # let's disable this and install udev rules manually via postInstall
-+  # see https://github.com/mixxxdj/mixxx/blob/2.3.0/CMakeLists.txt#L1381-L1392
-+  cmakeFlags = [
-+    "-DINSTALL_USER_UDEV_RULES=OFF"
-+  ];
-+
-+  postInstall = lib.optionalString stdenv.isLinux ''
-+    rules="$src/res/linux/mixxx-usb-uaccess.rules"
-+    if [ ! -f "$rules" ]; then
-+        echo "$rules is missing, must update the Nix file."
-+        exit 1
-+    fi
-+    mkdir -p "$out/lib/udev/rules.d"
-+    cp "$rules" "$out/lib/udev/rules.d/69-mixxx-usb-uaccess.rules"
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://mixxx.org";
-     description = "Digital DJ mixing software";
+  3 packages marked as broken and skipped:
+
+- python38Packages.skytemple-ssb-debugger
+- python39Packages.skytemple-ssb-debugger
+- skytemple
+
+  4 packages failed to build:
+
+- python38Packages.skytemple-dtef
+- python38Packages.skytemple-files
+- python39Packages.skytemple-dtef
+- python39Packages.skytemple-files
+
+  2 packages built:
+
+- python38Packages.skytemple-rust
+- python39Packages.skytemple-rust
+
+On M1 using Rosetta.
