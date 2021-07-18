@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: add patches for CVE-2021-3545, CVE-2021-3546
-Date: Sun, 18 Jul 2021 19:55:59 +0000
-Message-ID: <130554.c882109028@nixpkgs.nixlore.dev>
-In-Reply-To: <130554@nixpkgs.nixlore.dev>
-References: <130554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skytemple-rust: fix for Darwin
+Date: Sun, 18 Jul 2021 20:00:27 +0000
+Message-ID: <130549.c882109564@nixpkgs.nixlore.dev>
+In-Reply-To: <130549@nixpkgs.nixlore.dev>
+References: <130549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130554#issuecomment-882109028
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130549#issuecomment-882109564
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #130578 for `release-21.05`.
+> I wonder, why `python38Packages.skytemple-files` fails to build? Could you provide build log for `skytemple-files`?
+
+I don't believe this PR affects those builds, as in they already wouldn't build on MacOS like you mentioned.
