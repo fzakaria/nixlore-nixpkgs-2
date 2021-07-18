@@ -1,15 +1,19 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.null-ls-nvim: init at 2021-07-14
-Date: Sun, 18 Jul 2021 17:56:59 +0000
-Message-ID: <130418.merged.1626631019@nixpkgs.nixlore.dev>
-In-Reply-To: <130418@nixpkgs.nixlore.dev>
-References: <130418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.29.0 -> 2.30.0
+Date: Sun, 18 Jul 2021 17:59:38 +0000
+Message-ID: <130398.c882095358@nixpkgs.nixlore.dev>
+In-Reply-To: <130398@nixpkgs.nixlore.dev>
+References: <130398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130398#issuecomment-882095358
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1997eb35315ea3e90c558b4420747673ad6826a2.
+Result of `nixpkgs-review pr 130398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ledger-live-desktop
