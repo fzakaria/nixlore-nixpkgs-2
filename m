@@ -1,29 +1,15 @@
-From: "Kid" <44045911+kidonng@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] du-dust: add meta.mainProgram
-Date: Sun, 18 Jul 2021 13:24:17 +0000
-Message-ID: <130550.patch.59df8abe6c5c@nixpkgs.nixlore.dev>
-In-Reply-To: <130550@nixpkgs.nixlore.dev>
-References: <130550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixStable: 2.3.12 -> 2.3.14
+Date: Sun, 18 Jul 2021 13:25:14 +0000
+Message-ID: <130538.c882056265@nixpkgs.nixlore.dev>
+In-Reply-To: <130538@nixpkgs.nixlore.dev>
+References: <130538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130550/commits/59df8abe6c5c945edd997cf171cea600adee49e7
-X-GitHub-Login: kidonng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130538#issuecomment-882056265
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dust/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/misc/dust/default.nix b/pkgs/tools/misc/dust/default.nix
-index dc8dc5af97c3..97b98eea4f9a 100644
---- a/pkgs/tools/misc/dust/default.nix
-+++ b/pkgs/tools/misc/dust/default.nix
-@@ -25,5 +25,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/bootandy/dust";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ infinisil SuperSandro2000 ];
-+    mainProgram = "dust";
-   };
- }
+@domenkozar tbh I don't know. It seems as it was always used the previosu Nix version as fallback, but this might be because `upload-release.pl` created a release AND updated the Nix expression (without waiting for Hydra). In other words: it might be possible to just use 2.3.14 as fallback, but I'd like @edolstra (or somebody else who feels sufficiently qualified) to confirm.
