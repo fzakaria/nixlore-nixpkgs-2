@@ -1,31 +1,19 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shellcheck: deprecate phases
-Date: Sun, 18 Jul 2021 10:32:02 +0000
-Message-ID: <130541.patch.f439e8dba78e@nixpkgs.nixlore.dev>
-In-Reply-To: <130541@nixpkgs.nixlore.dev>
-References: <130541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requests-futures: init at 1.0.0
+Date: Sun, 18 Jul 2021 10:36:31 +0000
+Message-ID: <130535.rc671820972@nixpkgs.nixlore.dev>
+In-Reply-To: <130535.rc671819407@nixpkgs.nixlore.dev>
+References: <130535@nixpkgs.nixlore.dev> <130535.rc671819407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130541/commits/f439e8dba78ea00cd0300db888fa7ad88c9c809c
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130535#discussion_r671820972
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/shellcheck/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/requests-futures/default.nix b/pkgs/development/python-modules/requests-futures/default.nix
+> @@ -0,0 +1,22 @@
+> +{ buildPythonPackage, fetchPypi, requests, lib, pythonOlder }:
 
-diff --git a/pkgs/development/tools/shellcheck/default.nix b/pkgs/development/tools/shellcheck/default.nix
-index 568b9e1e1ddd..284ce6d817a9 100644
---- a/pkgs/development/tools/shellcheck/default.nix
-+++ b/pkgs/development/tools/shellcheck/default.nix
-@@ -27,8 +27,6 @@ let
- 
-     outputs = [ "bin" "man" "doc" "out" ];
- 
--    phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
--
-     buildPhase = ''
-       pandoc -s -f markdown-smart -t man shellcheck.1.md -o shellcheck.1
-     '';
+Fixed both
