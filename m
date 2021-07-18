@@ -1,35 +1,36 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.oci: 3.79.0 -> 4.35.0
-Date: Sun, 18 Jul 2021 18:17:29 +0000
-Message-ID: <130573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.oci: 3.79.0 -> 4.35.0
+Date: Sun, 18 Jul 2021 18:17:30 +0000
+Message-ID: <130573.patch.bf6c6276299f@nixpkgs.nixlore.dev>
+In-Reply-To: <130573@nixpkgs.nixlore.dev>
+References: <130573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130573/commits/bf6c6276299f3f82d28cd8050bece07073df0f2d
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was unable to use the provider before updating it (authentication error).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130573
-base-commit: eb0aa6ea31ea14724a5c8b6c10f3d9b282d77461
+ .../networking/cluster/terraform-providers/providers.json  | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index f7eb378e716e..cc46bf16ac7d 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -728,9 +728,10 @@
+     "owner": "terraform-providers",
+     "provider-source-address": "registry.terraform.io/hashicorp/oci",
+     "repo": "terraform-provider-oci",
+-    "rev": "v3.79.0",
+-    "sha256": "11n2v537zniiv5xvhpypqrm09my8zybirvq4ly94hp69v73xj89c",
+-    "version": "3.79.0"
++    "rev": "v4.35.0",
++    "sha256": "12acy39cr6pxq8gk483b6i78x463ml9pk10qp9jpz0dr05zcyhqw",
++    "vendorSha256": null,
++    "version": "4.35.0"
+   },
+   "okta": {
+     "owner": "terraform-providers",
