@@ -1,33 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/polkit: put polkituser into polkituser group
-Date: Sun, 18 Jul 2021 06:58:53 +0000
-Message-ID: <130522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/polkit: put polkituser into polkitgroup
+Date: Sun, 18 Jul 2021 06:58:54 +0000
+Message-ID: <130522.patch.b5f5a5e3413d@nixpkgs.nixlore.dev>
+In-Reply-To: <130522@nixpkgs.nixlore.dev>
+References: <130522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130522/commits/b5f5a5e3413d2ae7d6f56608eff101823c2bb8e6
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130522
-base-commit: 0839cf1d45bc216bd83eef75296aa3b8835c8135
+ nixos/modules/security/polkit.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
+index a6724bd75832..f556cca23cdc 100644
+--- a/nixos/modules/security/polkit.nix
++++ b/nixos/modules/security/polkit.nix
+@@ -96,8 +96,10 @@ in
+     users.users.polkituser = {
+       description = "PolKit daemon";
+       uid = config.ids.uids.polkituser;
++      group = "polkituser";
+     };
+ 
++    users.groups.polkituser = {};
+   };
+ 
+ }
