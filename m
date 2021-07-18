@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 91.0.4472.114 -> 91.0.4472.164
-Date: Sun, 18 Jul 2021 05:02:19 +0000
-Message-ID: <130438.c881998671@nixpkgs.nixlore.dev>
-In-Reply-To: <130438@nixpkgs.nixlore.dev>
-References: <130438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Pantheon 6.0.2
+Date: Sun, 18 Jul 2021 05:11:50 +0000
+Message-ID: <130380.c881999770@nixpkgs.nixlore.dev>
+In-Reply-To: <130380@nixpkgs.nixlore.dev>
+References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130438#issuecomment-881998671
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-881999770
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #130516 for `release-21.05`.
+>shall we replace geary with elementary-mail by default?
+
+if that's what they ship, sure. i expect it to be usable then
