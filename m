@@ -1,67 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixStable: 2.3.12 -> 2.3.14
-Date: Sun, 18 Jul 2021 10:25:17 +0000
-Message-ID: <130538.patch.e66237af154f@nixpkgs.nixlore.dev>
-In-Reply-To: <130538@nixpkgs.nixlore.dev>
-References: <130538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.{flask-restx,h2}: fix typo (pythonImportCheck -> pythonImportsCheck)
+Date: Sun, 18 Jul 2021 10:27:44 +0000
+Message-ID: <130539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130538/commits/e66237af154f63998eaf45233763b2e535b78b95
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130539
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/NixOS/nix/compare/2.3.12...2.3.14
+###### Motivation for this change
 
-Since this is a bugfix release that wasn't pushed to `nixpkgs`, I
-decided to take care of it.
+- fix typo (pythonImportCheck -> pythonImportsCheck)
 
-As it's usually done in `upload-release.pl`[1], I updated the
-fallback-paths accordingly and used eval `1687468`[2] for this with Nix
-2.3.14.
+###### Things done
 
-Also added a fallback-path for `aarch64-darwin` as Nix 2.3.14 seems to
-support this now[3].
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[1] https://github.com/NixOS/nix/blob/2.3-maintenance/maintainers/upload-release.pl
-[2] https://hydra.nixos.org/eval/1687468
-[3] https://github.com/NixOS/nix/commit/14262b86cc5825deae095c14553d623af498124c
 ---
- nixos/modules/installer/tools/nix-fallback-paths.nix | 9 +++++----
- pkgs/tools/package-management/nix/default.nix        | 4 ++--
- 2 files changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
-index 801e28cec44a..e3576074a5b7 100644
---- a/nixos/modules/installer/tools/nix-fallback-paths.nix
-+++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
-@@ -1,6 +1,7 @@
- {
--  x86_64-linux = "/nix/store/d1ppfhjhdwcsb4npfzyifv5z8i00fzsk-nix-2.3.11";
--  i686-linux = "/nix/store/c6ikndcrzwpfn2sb5b9xb1f17p9b8iga-nix-2.3.11";
--  aarch64-linux = "/nix/store/fb0lfrn0m8s197d264jzd64vhz9c8zbx-nix-2.3.11";
--  x86_64-darwin = "/nix/store/qvb86ffv08q3r66qbd6nqifz425lyyhf-nix-2.3.11";
-+  x86_64-linux = "/nix/store/qsgz2hhn6mzlzp53a7pwf9z2pq3l5z6h-nix-2.3.14";
-+  i686-linux = "/nix/store/1yw40bj04lykisw2jilq06lir3k9ga4a-nix-2.3.14";
-+  aarch64-linux = "/nix/store/32yzwmynmjxfrkb6y6l55liaqdrgkj4a-nix-2.3.14";
-+  x86_64-darwin = "/nix/store/06j0vi2d13w4l0p3jsigq7lk4x6gkycj-nix-2.3.14";
-+  aarch64-darwin = "/nix/store/77wi7vpbrghw5rgws25w30bwb8yggnk9-nix-2.3.14";
- }
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 6ba5135fdd6c..108f24ce5141 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -203,10 +203,10 @@ in rec {
- 
-   nixStable = callPackage common (rec {
-     pname = "nix";
--    version = "2.3.12";
-+    version = "2.3.14";
-     src = fetchurl {
-       url = "https://nixos.org/releases/nix/${pname}-${version}/${pname}-${version}.tar.xz";
--      sha256 = "sha256-ITp9ScRhB5syNh5NAI0kjX9o400syTR/Oo/5Ap+a+10=";
-+      sha256 = "sha256-cToMnZU3+UpjeiiXnG3clz9zn8Xk+TbB7UbqmLMrlFk=";
-     };
- 
-     inherit storeDir stateDir confDir boehmgc;
+GitHub: https://github.com/NixOS/nixpkgs/pull/130539
+base-commit: 662693386595015dee508ba4f514823194c3692b
