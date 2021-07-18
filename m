@@ -1,27 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 56.0.0 -> 59.0.0
-Date: Sun, 18 Jul 2021 08:17:27 +0000
-Message-ID: <130248.rc671804014@nixpkgs.nixlore.dev>
-In-Reply-To: <130248.rc671261434@nixpkgs.nixlore.dev>
-References: <130248@nixpkgs.nixlore.dev> <130248.rc671261434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 10.0.18 -> 10.5.2
+Date: Sun, 18 Jul 2021 08:25:15 +0000
+Message-ID: <130273.rc671804993@nixpkgs.nixlore.dev>
+In-Reply-To: <130273.rc671747439@nixpkgs.nixlore.dev>
+References: <130273@nixpkgs.nixlore.dev> <130273.rc671747439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130248#discussion_r671804014
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130273#discussion_r671804993
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-> @@ -1,69 +1,138 @@
+> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+> @@ -311,6 +311,13 @@ stdenv.mkDerivation rec {
 > [...]
 >  
-> +  buildPhase = phase "Build" "";
+> +    # Manually specify data paths (by default TB attempts to create these in the store)
+> +    {
+> +      echo "user_pref(\"extensions.torlauncher.toronionauthdir_path\", \"\$HOME/TorBrowser/Data/Tor/onion-auth\");"
+> +      echo "user_pref(\"extensions.torlauncher.torrc_path\", \"\$HOME/TorBrowser/Data/Tor/torrc\");"
+> +      echo "user_pref(\"extensions.torlauncher.tordatadir_path\", \"\$HOME/TorBrowser/Data/Tor\");"
+> +    } >> "\$HOME/TorBrowser/Data/Browser/profile.default/prefs.js"
 > +
-> +  installPhase = phase "Install" "install";
-> +
-> +  doCheck = true;
-> +
-> +  checkPhase = phase "Check" "tests:run_unit";
 
-When redefining a phase, you have to add the `runHook` to make sure `pre` and `post` phases are sourced.
+`$HOME` is set like this in the script:
+
+```
+# Enter local state directory.
+REAL_HOME=\$HOME
+TBB_HOME=\''${TBB_HOME:-''${XDG_DATA_HOME:-\$REAL_HOME/.local/share}/tor-browser}
+HOME=\$TBB_HOME
+```
+
+So it does use `~/.local/share/tor-browser/TorBrowser/Data/Tor`.
