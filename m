@@ -1,40 +1,35 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] linux-rt_5_10: 5.10.47-rt45 -> 5.10.47-rt46
-Date: Sun, 18 Jul 2021 15:53:33 +0000
-Message-ID: <130562.patch.9e7fd90e1530@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] linux/hardened/patches/4.14: 4.14.238-hardened1 -> 4.14.239-hardened1
+Date: Sun, 18 Jul 2021 15:53:34 +0000
+Message-ID: <130562.patch.73667e11f3b8@nixpkgs.nixlore.dev>
 In-Reply-To: <130562@nixpkgs.nixlore.dev>
 References: <130562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130562/commits/9e7fd90e153006f1ec5cdd612eb70305c19019db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130562/commits/73667e11f3b8da2237b4e43816d59151b2f7af50
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-index efe499d024ca..62c411cd9698 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "5.10.47-rt45"; # updated by ./update-rt.sh
-+  version = "5.10.47-rt46"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -25,7 +25,7 @@ in buildLinux (args // {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "0s3y636ymrhm8rg6n47wdk1pvvmpsnynmyhyy5681f2pw5z2c1ay";
-+      sha256 = "12jnnwnh3bgz2ygc173r45sbqm74rz3f2nlp7m2fb8dlxdby460q";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index e97d9151dbd9..cf49bd2b6ac7 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -1,9 +1,9 @@
+ {
+     "4.14": {
+         "extra": "-hardened1",
+-        "name": "linux-hardened-4.14.238-hardened1.patch",
+-        "sha256": "13wld3dm9ymwcsk5f06l64z9q49ff7rh7dqfqxxhkngdx2i1h566",
+-        "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.238-hardened1/linux-hardened-4.14.238-hardened1.patch"
++        "name": "linux-hardened-4.14.239-hardened1.patch",
++        "sha256": "1yfg6c75y1dp627qn8c4795sc9vwywc5dl95ngg8zk15n5d7j9in",
++        "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.239-hardened1/linux-hardened-4.14.239-hardened1.patch"
+     },
+     "4.19": {
+         "extra": "-hardened1",
