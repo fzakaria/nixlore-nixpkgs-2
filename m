@@ -1,45 +1,139 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: arithmetic fixes
-Date: Mon, 19 Jul 2021 03:47:33 +0000
-Message-ID: <130597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: arithmetic fixes
+Date: Mon, 19 Jul 2021 03:47:34 +0000
+Message-ID: <130597.patch.9746d106e4d6@nixpkgs.nixlore.dev>
+In-Reply-To: <130597@nixpkgs.nixlore.dev>
+References: <130597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130597/commits/9746d106e4d606aa892d5d9ed095a9c30b2e1675
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a PR in the series of stdenv proposed shell fixes
-
-This PR can be controversial.
-
-This removes the -i flag that makes the shell parser dynamic. (the -i flag does not work with oil shell, but is not needed as well, the drawback is that the intent that the variable is an integer is less clear).
-This also uses the `((...))` form for arithmetic computation.
-
-The original proposed commits are https://github.com/NixOS/nixpkgs/pull/127736/commits/59ec2c78d25d557a4934c8a5489c800c397a76a9
-and https://github.com/NixOS/nixpkgs/pull/127736/commits/e0b7c1223b5d8bb2861c3f3810820d4f9df45b1e
-
-I omitted some changes in the original PR because I'm not 100% sure about those.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130597
-base-commit: 8517ea002bfc324759e3833f389ab9c1635e8531
+ pkgs/stdenv/generic/setup.sh | 46 ++++++++++++++++++------------------
+ 1 file changed, 23 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 066ef6ed9eb3..e7773c0ee918 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -347,14 +347,14 @@ declare -a allPlatOffsets=(-1 0 1)
+ # implements.
+ findInputs() {
+     local -r pkg="$1"
+-    local -ri hostOffset="$2"
+-    local -ri targetOffset="$3"
++    local -r hostOffset="$2"
++    local -r targetOffset="$3"
+ 
+     # Sanity check
+-    (( "$hostOffset" <= "$targetOffset" )) || exit -1
++    (( hostOffset <= targetOffset )) || exit -1
+ 
+-    local varVar="${pkgAccumVarVars[$hostOffset + 1]}"
+-    local varRef="$varVar[\$targetOffset - \$hostOffset]"
++    local varVar="${pkgAccumVarVars[hostOffset + 1]}"
++    local varRef="$varVar[$((targetOffset - hostOffset))]"
+     local var="${!varRef}"
+     unset -v varVar varRef
+ 
+@@ -381,21 +381,21 @@ findInputs() {
+     # offsets to current offset
+     local -i mapOffsetResult
+     function mapOffset() {
+-        local -ri inputOffset="$1"
+-        if (( "$inputOffset" <= 0 )); then
+-            local -ri outputOffset="$inputOffset + $hostOffset"
++        local -r inputOffset="$1"
++        if (( inputOffset <= 0 )); then
++            local -r outputOffset=$((inputOffset + hostOffset))
+         else
+-            local -ri outputOffset="$inputOffset - 1 + $targetOffset"
++            local -r outputOffset=$((inputOffset - 1 + targetOffset))
+         fi
+         mapOffsetResult="$outputOffset"
+     }
+ 
+     # Host offset relative to that of the package whose immediate
+     # dependencies we are currently exploring.
+-    local -i relHostOffset
++    local relHostOffset
+     for relHostOffset in "${allPlatOffsets[@]}"; do
+         # `+ 1` so we start at 0 for valid index
+-        local files="${propagatedDepFilesVars[$relHostOffset + 1]}"
++        local files="${propagatedDepFilesVars[relHostOffset + 1]}"
+ 
+         # Host offset relative to the package currently being
+         # built---as absolute an offset as will be used.
+@@ -473,11 +473,11 @@ done
+ # Add package to the future PATH and run setup hooks
+ activatePackage() {
+     local pkg="$1"
+-    local -ri hostOffset="$2"
+-    local -ri targetOffset="$3"
++    local -r hostOffset="$2"
++    local -r targetOffset="$3"
+ 
+     # Sanity check
+-    (( "$hostOffset" <= "$targetOffset" )) || exit -1
++    (( hostOffset <= targetOffset )) || exit -1
+ 
+     if [ -f "$pkg" ]; then
+         source "$pkg"
+@@ -494,7 +494,7 @@ activatePackage() {
+         addToSearchPath _PATH "$pkg/bin"
+     fi
+ 
+-    if [[ "$hostOffset" -le -1 ]]; then
++    if (( hostOffset <= -1 )); then
+         addToSearchPath _XDG_DATA_DIRS "$pkg/share"
+     fi
+ 
+@@ -508,13 +508,13 @@ activatePackage() {
+ }
+ 
+ _activatePkgs() {
+-    local -i hostOffset targetOffset
++    local hostOffset targetOffset
+     local pkg
+ 
+     for hostOffset in "${allPlatOffsets[@]}"; do
+-        local pkgsVar="${pkgAccumVarVars[$hostOffset + 1]}"
++        local pkgsVar="${pkgAccumVarVars[hostOffset + 1]}"
+         for targetOffset in "${allPlatOffsets[@]}"; do
+-            (( "$hostOffset" <= "$targetOffset" )) || continue
++            (( hostOffset <= targetOffset )) || continue
+             local pkgsRef="${pkgsVar}[$targetOffset - $hostOffset]"
+             local pkgsSlice="${!pkgsRef}[@]"
+             for pkg in ${!pkgsSlice+"${!pkgsSlice}"}; do
+@@ -536,14 +536,14 @@ _activatePkgs
+ # with this information to the relevant env hook array, but bash
+ # doesn't have closures, so it's easier to just pass this in.
+ _addToEnv() {
+-    local -i depHostOffset depTargetOffset
++    local depHostOffset depTargetOffset
+     local pkg
+ 
+     for depHostOffset in "${allPlatOffsets[@]}"; do
+-        local hookVar="${pkgHookVarVars[$depHostOffset + 1]}"
+-        local pkgsVar="${pkgAccumVarVars[$depHostOffset + 1]}"
++        local hookVar="${pkgHookVarVars[depHostOffset + 1]}"
++        local pkgsVar="${pkgAccumVarVars[depHostOffset + 1]}"
+         for depTargetOffset in "${allPlatOffsets[@]}"; do
+-            (( "$depHostOffset" <= "$depTargetOffset" )) || continue
++            (( depHostOffset <= depTargetOffset )) || continue
+             local hookRef="${hookVar}[$depTargetOffset - $depHostOffset]"
+             if [[ -z "${strictDeps-}" ]]; then
+ 
+@@ -635,7 +635,7 @@ export NIX_INDENT_MAKE=1
+ 
+ if [ -z "${NIX_BUILD_CORES:-}" ]; then
+   NIX_BUILD_CORES="1"
+-elif [ "$NIX_BUILD_CORES" -le 0 ]; then
++elif (( NIX_BUILD_CORES <= 0 )); then
+   NIX_BUILD_CORES=$(nproc 2>/dev/null || true)
+   if expr >/dev/null 2>&1 "$NIX_BUILD_CORES" : "^[0-9][0-9]*$"; then
+     :
