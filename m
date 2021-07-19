@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deltachat-desktop: init at unstable-2021-08-04
-Date: Mon, 19 Jul 2021 14:24:25 +0000
-Message-ID: <130561.rc672345675@nixpkgs.nixlore.dev>
-In-Reply-To: <130561.patch.8959f1d2e822@nixpkgs.nixlore.dev>
-References: <130561@nixpkgs.nixlore.dev> <130561.patch.8959f1d2e822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tomli: init at 1.0.4
+Date: Mon, 19 Jul 2021 14:40:22 +0000
+Message-ID: <130581.rc672360490@nixpkgs.nixlore.dev>
+In-Reply-To: <130581.rc672255142@nixpkgs.nixlore.dev>
+References: <130581@nixpkgs.nixlore.dev> <130581.rc672255142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130561#discussion_r672345675
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130581#discussion_r672360490
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-> @@ -0,0 +1,132 @@
+> diff --git a/pkgs/development/python-modules/tomli/default.nix b/pkgs/development/python-modules/tomli/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +  nodeEnv = import ../../../../development/node-packages/node-env.nix {
-> +    inherit lib stdenv nodejs python2 pkgs runCommand writeTextFile;
-> +    libtool = if stdenv.isDarwin then pkgs.darwin.cctools else null;
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-ld0PsYnxVH3RbLG/NpvLDj9UhAe+QgwCQVXgGgqh8kE=";
 > +  };
 > +
-> +  # obtained using `node2nix --development`
-> +  # `--lock` does not work due to https://github.com/svanderburg/node2nix/issues/247
-> +  deltachatNodePackages = import ./node-packages.nix {
+> +  nativeBuildInputs = [
+> +    flit-core
+> +    pytestCheckHook
 
-This is 12k lines quite huge for a single package.
+Thanks, fixed!
