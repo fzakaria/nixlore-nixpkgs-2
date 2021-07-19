@@ -1,39 +1,34 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: stop defaulting to group "nogroup" for users
-Date: Mon, 19 Jul 2021 18:33:42 +0000
-Message-ID: <130649.patch.80d6dc194a88@nixpkgs.nixlore.dev>
-In-Reply-To: <130649@nixpkgs.nixlore.dev>
-References: <130649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.rtoml: 0.6.1 -> 0.7
+Date: Mon, 19 Jul 2021 18:34:08 +0000
+Message-ID: <130650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130649/commits/80d6dc194a88ff96640706c826319e65c71928cd
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130650
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Separate users shouldn't accidentally share files via the "nogroup"
-group, so stop using it by default.
+###### Motivation for this change
+new release
 
-With this change we force the (human) user to think about which group a
-new (NixOS) user should belong to since "nogroup" is seldomly the right
-choice.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/config/users-groups.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 567a8b6f3b97..5033240132ab 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -123,7 +123,9 @@ let
-       group = mkOption {
-         type = types.str;
-         apply = x: assert (builtins.stringLength x < 32 || abort "Group name '${x}' is longer than 31 characters which is not allowed!"); x;
--        default = "nogroup";
-+        # not defaulting to "nogroup" to prevent accidentally sharing files
-+        # across users
-+        #default = "nogroup";
-         description = "The user's primary group.";
-       };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/130650
+base-commit: 6cc55fd6380dd892f1d41ba7d07efa2a813d38fe
