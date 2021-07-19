@@ -1,106 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.taboo-vim: init at 2019-08-27
-Date: Mon, 19 Jul 2021 19:45:08 +0000
-Message-ID: <130653.c882810962@nixpkgs.nixlore.dev>
-In-Reply-To: <130653@nixpkgs.nixlore.dev>
-References: <130653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openrct2: 0.3.3 -> 0.3.4
+Date: Mon, 19 Jul 2021 19:45:54 +0000
+Message-ID: <130657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130653#issuecomment-882810962
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130657
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130653` at f6438e71 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Bump OpenRCT2 to its latest release.
+Next to the version bump, some options were reordered to satisfy nixpkgs-hammering.
 
-  4 packages built successfully:
+###### Things done
 
-- spacevim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.vim-clap
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
---------
-
-Result of `nixpkgs-review pr 130653` at f6438e71 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  32 packages built successfully:
-
-- spacevim
-- tests.vim.test_vim_with_vim_nix
-- vimPlugins.Coqtail
-- vimPlugins.aniseed
-- vimPlugins.chadtree
-- vimPlugins.completion-treesitter
-- vimPlugins.conjure
-- vimPlugins.diffview-nvim
-- vimPlugins.edge
-- vimPlugins.gitsigns-nvim
-- vimPlugins.indent-blankline-nvim
-- vimPlugins.lsp_signature-nvim
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-ts-rainbow
-- vimPlugins.sonokai
-- vimPlugins.srcery-vim
-- vimPlugins.syntastic
-- vimPlugins.taboo-vim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.vim-clap
-- vimPlugins.vim-jinja
-- vimPlugins.vim-matchup
-- vimPlugins.vim-xtabline
-- vimPlugins.vimtex
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130657
+base-commit: 15f88843905ba344fac89cac17f9d9e5fda63731
