@@ -1,37 +1,31 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Stdenv cosmetic
-Date: Mon, 19 Jul 2021 05:51:10 +0000
-Message-ID: <130601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: typo
+Date: Mon, 19 Jul 2021 05:51:11 +0000
+Message-ID: <130601.patch.4fc50527f883@nixpkgs.nixlore.dev>
+In-Reply-To: <130601@nixpkgs.nixlore.dev>
+References: <130601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130601/commits/4fc50527f8830b7b36a4a4d36d3a27601b9cca74
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The changes are really trivial really. There is a space missing and I'm just adding a link for an explanation of a comment
-coming from https://github.com/NixOS/nixpkgs/pull/127736/commits/29a2e18d5191045eb7c1d6bc05633b8b8c739bff
-and https://github.com/NixOS/nixpkgs/pull/127736/commits/907e9b9ea57586fb02086c721c44b4ad929647b2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130601
-base-commit: 75c433e911c4c7d809ec8173719c8beaa00dc394
+ pkgs/stdenv/generic/setup.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 066ef6ed9eb3..2a1e0cfc6de3 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -487,7 +487,7 @@ activatePackage() {
+     # build platform are included here. That would be `depsBuild*`,
+     # and legacy `nativeBuildInputs`, in general. If we aren't cross
+     # compiling, however, everything can be put on the PATH. To ease
+-    # the transition, we do include everything in thatcase.
++    # the transition, we do include everything in that case.
+     #
+     # TODO(@Ericson2314): Don't special-case native compilation
+     if [[ -z "${strictDeps-}" || "$hostOffset" -le -1 ]]; then
