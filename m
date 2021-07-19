@@ -1,17 +1,15 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "wizardwatch" <wizardwatch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qtile: 0.0.16 -> 0.0.17
-Date: Mon, 19 Jul 2021 18:39:19 +0000
-Message-ID: <123257.c882771648@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jul 2021 20:40:08 +0000
+Message-ID: <123257.c882844615@nixpkgs.nixlore.dev>
 In-Reply-To: <123257@nixpkgs.nixlore.dev>
 References: <123257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123257#issuecomment-882771648
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123257#issuecomment-882844615
+X-GitHub-Login: wizardwatch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given the release of qtile [v0.18.0](https://github.com/qtile/qtile/releases/tag/v0.18.0), will this PR be changing scope to that version, or will it remain targeting v0.17.0?
-
-Thanks for the reminder, this PR definitly should update qtile the latest release.
+@SCOTT-HAMILTON I have v17 packaging done, and am working on packaging v18s additional dependencies. Do you want me to add the v17 edits or hold off until I know they apply to v18? Would it be easier to pr your repo or add more edit suggestions?
