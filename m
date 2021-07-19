@@ -1,31 +1,33 @@
-From: "nils-degroot" <nils-degroot@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rm-improved: init at 0.13.0
-Date: Mon, 19 Jul 2021 16:57:21 +0000
-Message-ID: <130641.rc672472341@nixpkgs.nixlore.dev>
-In-Reply-To: <130641.rc672464097@nixpkgs.nixlore.dev>
-References: <130641@nixpkgs.nixlore.dev> <130641.rc672464097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elfcat: 0.1.3 -> 0.1.4
+Date: Mon, 19 Jul 2021 17:08:26 +0000
+Message-ID: <130646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130641#discussion_r672472341
-X-GitHub-Login: nils-degroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130646
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rm-improved/default.nix b/pkgs/applications/misc/rm-improved/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    owner = "nivekuil";
-> +    repo = "rip";
-> +    rev = "0.13.0";
-> +    sha256 = "0d065xia4mwdhxkiqfg7pic6scfzipzmsvvx7l6l97w62lzpiqx3";
-> +  };
-> +
-> +  meta = {
-> +    description = "rip is a command-line deletion tool focused on safety, ergonomics, and performance";
+###### Motivation for this change
 
-Is something like this better?
+###### Things done
 
-```suggestion
-    description = "Replacement for rm with focus on safety, ergonomics and performance";
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130646
+base-commit: 6cc55fd6380dd892f1d41ba7d07efa2a813d38fe
