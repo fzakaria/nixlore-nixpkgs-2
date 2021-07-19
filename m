@@ -1,35 +1,43 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ode: 0.12 -> 0.16.2
-Date: Mon, 19 Jul 2021 15:32:00 +0000
-Message-ID: <130644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ode: 0.12 -> 0.16.2
+Date: Mon, 19 Jul 2021 15:32:01 +0000
+Message-ID: <130644.patch.0ea333554146@nixpkgs.nixlore.dev>
+In-Reply-To: <130644@nixpkgs.nixlore.dev>
+References: <130644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130644/commits/0ea333554146931c6058b4c1c7a3a95737044d12
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates ODE to the latest version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130644
-base-commit: 6cc55fd6380dd892f1d41ba7d07efa2a813d38fe
+ pkgs/development/libraries/ode/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/ode/default.nix b/pkgs/development/libraries/ode/default.nix
+index d9c82f79bb35..211821e084cc 100644
+--- a/pkgs/development/libraries/ode/default.nix
++++ b/pkgs/development/libraries/ode/default.nix
+@@ -2,16 +2,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ode";
+-  version = "0.12";
++  version = "0.16.2";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/opende/ode-${version}.tar.bz2";
+-    sha256 = "0l63ymlkgfp5cb0ggqwm386lxmc3al21nb7a07dd49f789d33ib5";
++    url = "https://bitbucket.org/odedevs/${pname}/downloads/${pname}-${version}.tar.gz";
++    sha256 = "08hgh4gqdk77jcw8b7gq2mwsfg4a5v5y0j7g42bxiqhmn3ffnsmj";
+   };
+ 
+   meta = with lib; {
+     description = "Open Dynamics Engine";
+-    homepage = "https://sourceforge.net/projects/opende";
++    homepage = "https://www.ode.org";
+     platforms = platforms.linux;
+     license = with licenses; [ bsd3 lgpl21 lgpl3 zlib ];
+   };
