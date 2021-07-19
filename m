@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
-Date: Mon, 19 Jul 2021 12:21:19 +0000
-Message-ID: <130625.rc672247738@nixpkgs.nixlore.dev>
-In-Reply-To: <130625.rc672234986@nixpkgs.nixlore.dev>
-References: <130625@nixpkgs.nixlore.dev> <130625.rc672234986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcft: 2.4.2 -> 2.4.3
+Date: Mon, 19 Jul 2021 12:21:33 +0000
+Message-ID: <130567.c882503611@nixpkgs.nixlore.dev>
+In-Reply-To: <130567@nixpkgs.nixlore.dev>
+References: <130567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r672247738
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130567#issuecomment-882503611
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/openrazer.nix b/nixos/modules/hardware/openrazer.nix
-> @@ -49,7 +49,11 @@ in
-> [...]
->    options = {
->      hardware.openrazer = {
-> -      enable = mkEnableOption "OpenRazer drivers and userspace daemon";
-> +      enable = mkEnableOption ''
-> +        OpenRazer drivers and userspace daemon.
-> +        Any users that wish to make use of the daemon need to be
-> +        members of the "plugdev" group.
-> +      '';
-
-I have no strong opinion on the matter.
+@ofborg build foot
