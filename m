@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] gnome.gnome-calendar: 40.1 -> 40.2
-Date: Mon, 19 Jul 2021 18:27:40 +0000
-Message-ID: <125927.c882764848@nixpkgs.nixlore.dev>
-In-Reply-To: <125927@nixpkgs.nixlore.dev>
-References: <125927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] gnome.eog: 40.1 -> 40.2
+Date: Mon, 19 Jul 2021 18:27:41 +0000
+Message-ID: <126011.c882764855@nixpkgs.nixlore.dev>
+In-Reply-To: <126011@nixpkgs.nixlore.dev>
+References: <126011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125927#issuecomment-882764848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126011#issuecomment-882764855
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
