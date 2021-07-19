@@ -1,15 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: 2.7.2 -> 2.10.4 (stable) + 2.9.0-4.0.dev -> 2.12.0-223.0.dev (dev)
-Date: Mon, 19 Jul 2021 18:25:37 +0000
-Message-ID: <96174.closed.1626719137@nixpkgs.nixlore.dev>
-In-Reply-To: <96174@nixpkgs.nixlore.dev>
-References: <96174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slackcat: init at 1.6
+Date: Mon, 19 Jul 2021 19:05:36 +0000
+Message-ID: <96222.c882787302@nixpkgs.nixlore.dev>
+In-Reply-To: <96222@nixpkgs.nixlore.dev>
+References: <96222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96174
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96222#issuecomment-882787302
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
