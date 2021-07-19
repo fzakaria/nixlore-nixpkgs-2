@@ -1,17 +1,34 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: use named ref
-Date: Mon, 19 Jul 2021 11:15:49 +0000
-Message-ID: <130591.c882465548@nixpkgs.nixlore.dev>
-In-Reply-To: <130591@nixpkgs.nixlore.dev>
-References: <130591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flameshot: 0.9.0 -> 0.10.0
+Date: Mon, 19 Jul 2021 11:21:09 +0000
+Message-ID: <130631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130591#issuecomment-882465548
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130631
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Artturin Thank you for your comment. I tried to explain in the PR. If I target staging, I'll probably never get ofborg to evaluate. As a hack I'm targeting master to get faster evaluation. Once people are happy, I will contact someone from the hydra team and will target staging. I'm still not sure this is the best way to proceed, I've seen other people doing it and it seems to work well.
+###### Motivation for this change
 
-okay :+1: i didn't see that comment
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130631
+base-commit: ca0a54d8e18170ba977e5b8a4ac2ce6c7056089c
