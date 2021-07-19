@@ -1,32 +1,35 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-template: 0.1.1 -> 0.1.4
-Date: Mon, 19 Jul 2021 13:51:56 +0000
-Message-ID: <130580.rc672317025@nixpkgs.nixlore.dev>
-In-Reply-To: <130580.patch.11abee4d8f3f@nixpkgs.nixlore.dev>
-References: <130580@nixpkgs.nixlore.dev> <130580.patch.11abee4d8f3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.tezos-*: init at 8.3
+Date: Mon, 19 Jul 2021 13:53:19 +0000
+Message-ID: <130640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130580#discussion_r672317025
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130640
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-template/default.nix b/pkgs/tools/package-management/nix-template/default.nix
-> @@ -8,25 +9,35 @@
-> [...]
->    # needed for nix-prefetch-url
->    postInstall = ''
->      wrapProgram $out/bin/nix-template \
->        --prefix PATH : ${lib.makeBinPath [ nix ]}
-> +
-> +    installShellCompletion --bash --cmd nix-template <($out/bin/nix-template completion bash)
-> +    installShellCompletion --zsh --cmd nix-template <($out/bin/nix-template completion zsh)
-> +    installShellCompletion --fish --cmd nix-template <($out/bin/nix-template completion fish)
+###### Motivation for this change
 
-```suggestion
-    installShellCompletion --cmd nix-template \
-      --bash <($out/bin/nix-template completions bash) \
-      --fish <($out/bin/nix-template completions fish) \
-      --zsh <($out/bin/nix-template completions zsh)
-```
+Adds all the tezos packages needed to build ligo
+
+###### Things done
+
+- [x Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130640
+base-commit: 94675cc77a57461bb9b25934e3cf9a574d799382
