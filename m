@@ -1,17 +1,15 @@
-From: "ryanbooker" <ryanbooker@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for Apple Silicon (aarch64-darwin)
-Date: Wed, 07 Jul 2021 00:32:03 +0000
-Message-ID: <95903.c875174845@nixpkgs.nixlore.dev>
-In-Reply-To: <95903@nixpkgs.nixlore.dev>
-References: <95903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.aioitertools: init at 0.7.0
+Date: Mon, 19 Jul 2021 19:05:22 +0000
+Message-ID: <95828.c882787152@nixpkgs.nixlore.dev>
+In-Reply-To: <95828@nixpkgs.nixlore.dev>
+References: <95828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-875174845
-X-GitHub-Login: ryanbooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95828#issuecomment-882787152
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would like to avoid this ticket staying open forever with reports for packages not working
-
-Sounds fair. :) The installation itself was flawless.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
