@@ -1,37 +1,62 @@
-From: "Herman Fries" <baracoder@googlemail.com>
+From: "ghedamat" <ghedamat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia_x11: 460.73.01 -> 470.57.02
-Date: Mon, 19 Jul 2021 21:07:04 +0000
-Message-ID: <130664.patch.03100da5a714@nixpkgs.nixlore.dev>
-In-Reply-To: <130664@nixpkgs.nixlore.dev>
-References: <130664@nixpkgs.nixlore.dev>
+Subject: elixir iex segfaults on Apple m1
+Date: Mon, 19 Jul 2021 21:09:58 +0000
+Message-ID: <130665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130664/commits/03100da5a714a2b6c5210ceb6af092073ba4fce5
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130665
+X-GitHub-Login: ghedamat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 2cf9cddef4d6..d763c1576cd8 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -19,10 +19,10 @@ rec {
-   # Policy: use the highest stable version as the default (on our master).
-   stable = if stdenv.hostPlatform.system == "x86_64-linux"
-     then generic {
--      version = "460.73.01";
--      sha256_64bit = "120ymf59l6nipczszf82lrm2p4ihhqyv2pfwwfg9wy96vqcckc8i";
--      settingsSha256 = "08jh7g34p9yxv5fh1cw0r2pjx65ryiv3w2lk1qg0gxn2r7xypkx0";
--      persistencedSha256 = "040gx4wqp3hxcfb4aba4sl7b01ixr5slhzw0xldwcqlmhpwqphi5";
-+      version = "470.57.02";
-+      sha256_64bit = "sha256-VdeuEEgn+qeel1Mh/itg+d1C+/9lZCBTRDwOVv20xH0=";
-+      settingsSha256 = "sha256-DJg5QbyuKJmPpLQVYgTLvucI1e9YgQOO16690VXIWvk=";
-+      persistencedSha256 = "sha256-Cqv6oUFnsSi3S1sjplJKeq9bI2pqgBXPPb11HOJSlDo=";
-     }
-     else legacy_390;
- 
+on apple m1 chip iex (the Elixir console) segfaults on boot (latest unstable)
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. nix-shell -p elixir
+2. iex
+
+
+**Expected behavior**
+should not segfault
+
+**Additional context**
+seems related to an issue that exists also on homebrew
+https://elixirforum.com/t/segmentation-fault-after-update-elixir-and-erlang/39871/9
+
+
+**Notify maintainers**
+@ryantm  (sorry if I got it wrong and should tag somone else)
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+these paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
+  /nix/store/3in5xm6whasaic8pd5s9qhgsw8dhkp94-nix-info
+  /nix/store/cp8012xdwn2n3niq4hvh9m4ifhqhni4k-DarwinTools-1
+copying path '/nix/store/cp8012xdwn2n3niq4hvh9m4ifhqhni4k-DarwinTools-1' from 'https://cache.nixos.org'...
+copying path '/nix/store/3in5xm6whasaic8pd5s9qhgsw8dhkp94-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.5.0, macOS 10.16`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.14`
+ - channels(james): `"nixos-21.11pre302265.c6c4a3d45ab, nixpkgs-21.11pre302265.c6c4a3d45ab"`
+ - nixpkgs: `/Users/james/.nix-defexpr/channels/nixpkgs`
+```
+
+^^ note the channel information there is wrong because we use `niv` in our nix-shell so we are running unstable at the following sha
+https://github.com/NixOS/nixpkgs/archive/bfef28861df7a97533e9b9b04ef66019edb390fb.tar.gz
+
+
+
+Based on the linked elixir forum thread it seems like the machine is not reporting the right architecture but i'm not sure how to go about it
+
+thanks for the help!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/130665
