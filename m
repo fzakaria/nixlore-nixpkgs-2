@@ -1,27 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
-Date: Mon, 19 Jul 2021 12:00:53 +0000
-Message-ID: <130625.rc672234986@nixpkgs.nixlore.dev>
-In-Reply-To: <130625.patch.465c9269dd6a@nixpkgs.nixlore.dev>
-References: <130625@nixpkgs.nixlore.dev> <130625.patch.465c9269dd6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.xmm7360-pci: init at unstable-2021-05-18
+Date: Mon, 19 Jul 2021 12:01:28 +0000
+Message-ID: <130629.r709465246@nixpkgs.nixlore.dev>
+In-Reply-To: <130629@nixpkgs.nixlore.dev>
+References: <130629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r672234986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130629#pullrequestreview-709465246
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/openrazer.nix b/nixos/modules/hardware/openrazer.nix
-> @@ -49,7 +49,11 @@ in
-> [...]
->    options = {
->      hardware.openrazer = {
-> -      enable = mkEnableOption "OpenRazer drivers and userspace daemon";
-> +      enable = mkEnableOption ''
-> +        OpenRazer drivers and userspace daemon.
-> +        Any users that wish to make use of the daemon need to be
-> +        members of the "plugdev" group.
-> +      '';
+Approved.
 
-Why don't you add a users option instead? We could manage the group membership based on that option.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
