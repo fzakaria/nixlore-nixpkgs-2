@@ -1,34 +1,71 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] treewide: remove unnecessary enableParallelBuilding when using cmake, meson, qmake
-Date: Mon, 19 Jul 2021 13:05:59 +0000
-Message-ID: <130638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] treewide: remove unnecessary enableParallelBuilding when using cmake
+Date: Mon, 19 Jul 2021 13:06:00 +0000
+Message-ID: <130638.patch.1e2484a27c6c@nixpkgs.nixlore.dev>
+In-Reply-To: <130638@nixpkgs.nixlore.dev>
+References: <130638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130638/commits/1e2484a27c6c130751ed70695f9a20e5bf042502
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I'm following the heuristic used by [nixpkgs-hammering](https://github.com/jtojnar/nixpkgs-hammering/blob/e42eede0e3dc0316a003106024146f9db681688d/overlays/unnecessary-parallel-building.nix)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130638
-base-commit: e86ff5c2b23cc314a8f329ffc9c1fc60fcbd4734
+ pkgs/applications/audio/mixxx/default.nix       | 2 --
+ pkgs/applications/audio/tageditor/default.nix   | 2 --
+ pkgs/development/compilers/terra/default.nix    | 1 -
+ pkgs/test/cuda/cuda-library-samples/generic.nix | 1 -
+ 4 files changed, 6 deletions(-)
+
+diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
+index 6f0d34b870aa..a3df5196cdc0 100644
+--- a/pkgs/applications/audio/mixxx/default.nix
++++ b/pkgs/applications/audio/mixxx/default.nix
+@@ -110,8 +110,6 @@ mkDerivation rec {
+     wavpack
+   ];
+ 
+-  enableParallelBuilding = true;
+-
+   qtWrapperArgs = [
+     "--set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive"
+   ];
+diff --git a/pkgs/applications/audio/tageditor/default.nix b/pkgs/applications/audio/tageditor/default.nix
+index 02e23084cf53..320a26b8172d 100644
+--- a/pkgs/applications/audio/tageditor/default.nix
++++ b/pkgs/applications/audio/tageditor/default.nix
+@@ -45,8 +45,6 @@ stdenv.mkDerivation rec {
+     tagparser
+   ];
+ 
+-  enableParallelBuilding = true;
+-
+   meta = with pkgs.lib; {
+     homepage = "https://github.com/Martchus/tageditor";
+     description = "A tag editor with Qt GUI and command-line interface supporting MP4/M4A/AAC (iTunes), ID3, Vorbis, Opus, FLAC and Matroska";
+diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
+index ac1851a683bf..3174744fdde8 100644
+--- a/pkgs/development/compilers/terra/default.nix
++++ b/pkgs/development/compilers/terra/default.nix
+@@ -50,7 +50,6 @@ in stdenv.mkDerivation rec {
+   ] ++ lib.optional enableCUDA "-DTERRA_ENABLE_CUDA=ON";
+ 
+   doCheck = true;
+-  enableParallelBuilding = true;
+   hardeningDisable = [ "fortify" ];
+   outputs = [ "bin" "dev" "out" "static" ];
+ 
+diff --git a/pkgs/test/cuda/cuda-library-samples/generic.nix b/pkgs/test/cuda/cuda-library-samples/generic.nix
+index f1ce243bfa6a..350decef22dc 100644
+--- a/pkgs/test/cuda/cuda-library-samples/generic.nix
++++ b/pkgs/test/cuda/cuda-library-samples/generic.nix
+@@ -16,7 +16,6 @@ let
+     version = lib.strings.substring 0 7 rev + "-" + lib.versions.majorMinor cudatoolkit.version;
+     nativeBuildInputs = [ cmake addOpenGLRunpath ];
+     buildInputs = [ cudatoolkit ];
+-    enableParallelBuilding = true;
+     postFixup = ''
+       for exe in $out/bin/*; do
+         addOpenGLRunpath $exe
