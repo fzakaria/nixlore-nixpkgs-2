@@ -1,17 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildkite-agent-metrics: init at 5.2.1, nixos/prometheus-buildkite-agent-exporter: init
-Date: Mon, 19 Jul 2021 16:04:10 +0000
-Message-ID: <130291.r709727847@nixpkgs.nixlore.dev>
-In-Reply-To: <130291@nixpkgs.nixlore.dev>
-References: <130291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshuttle: 1.0.3 -> 1.0.5
+Date: Mon, 19 Jul 2021 17:43:21 +0000
+Message-ID: <130474.rc672502933@nixpkgs.nixlore.dev>
+In-Reply-To: <130474.rc671742252@nixpkgs.nixlore.dev>
+References: <130474@nixpkgs.nixlore.dev> <130474.rc671742252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130291#pullrequestreview-709727847
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130474#discussion_r672502933
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/sshuttle/default.nix b/pkgs/tools/security/sshuttle/default.nix
+> @@ -10,17 +10,19 @@
+> [...]
+> +    sha256 = "fd8c691aac2cb80933aae7f94d9d9e271a820efc5c48e73408f1a90da426a1bd";
+>    };
+>  
+>    patches = [ ./sudo.patch ];
+>  
+>    nativeBuildInputs = [ makeWrapper python3Packages.setuptools-scm ];
+>  
+> +  propagatedBuildInputs = [ python3Packages.psutil ];
 
-Reviewed-by: grahamc <grahamc@users.noreply.github.com>
+I backed out of that change because it broke `nix-build -A telepresence`.
