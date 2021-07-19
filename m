@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
-Date: Mon, 19 Jul 2021 19:59:05 +0000
-Message-ID: <130625.rc672589913@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jul 2021 20:02:24 +0000
+Message-ID: <130625.rc672591966@nixpkgs.nixlore.dev>
 In-Reply-To: <130625.rc672234986@nixpkgs.nixlore.dev>
 References: <130625@nixpkgs.nixlore.dev> <130625.rc672234986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r672589913
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r672591966
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        members of the "plugdev" group.
 > +      '';
 
-It would be easy enough to substitute the distinctive term `plugdev` with `openrazer` in the package build without involving the upstream. The chances for upstream to consider this are slim to none IMO.
-
-And obviously this would need a release notes entry, since it is a breaking change.
+indeed. I will wait for everyone else voice their opinion on this, and will implement what everyone else things is best
