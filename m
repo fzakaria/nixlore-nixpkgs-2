@@ -1,31 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix neo4j java home
-Date: Mon, 19 Jul 2021 07:30:05 +0000
-Message-ID: <130114.c882312592@nixpkgs.nixlore.dev>
-In-Reply-To: <130114@nixpkgs.nixlore.dev>
-References: <130114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ocaml packages/hacl star
+Date: Mon, 19 Jul 2021 07:34:20 +0000
+Message-ID: <130277.rc672054126@nixpkgs.nixlore.dev>
+In-Reply-To: <130277.patch.4efb520719ea@nixpkgs.nixlore.dev>
+References: <130277@nixpkgs.nixlore.dev> <130277.patch.4efb520719ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130114#issuecomment-882312592
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130277#discussion_r672054126
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > apply the suggestions by r-rmcgibbo
-> 
-> It's rude to address someone in the imperative mood.
-> 
-> > https://git-rebase.io/#fixup
-> 
-> Probably meant to be helpful, but it is not. Please provide context when you post a link. What am I supposed to infer? That I need to fixup or squash something? Like what? I've only made independent changes. One refactoring and one real change. Those shouldn't be combined into a single commit.
-> 
-> I was trying to help someone who has a _real_ problem and all I get is this superficial, bureaucratic "feedback" that has no bearing on reality. Perhaps I should have just merged this PR myself. I'm sorry for wasting your time.
-> 
-> I hope you do allow incremental improvements from nixpkgs non-members.
+> diff --git a/pkgs/development/ocaml-modules/hacl-star/raw.nix b/pkgs/development/ocaml-modules/hacl-star/raw.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    };
+> +  */
+> +
+> +  src = builtins.fetchurl {
+> +    url = "https://github.com/project-everest/hacl-star/releases/download/ocaml-v${version}/hacl-star.${version}.tar.gz";
+> +    sha256 = "0iybh7nnxyf4r97px2154a2p534cxvlwxgrzi5lq7hh5mpvx6ykb";
+> +  };
+> +  sourceRoot = ".";
 
-I didn't mean to be imperative or rude
-
-Sorry for not elaborating that I thought this could have been in the previous commit [`2ed8c5f` (#130114)](https://github.com/NixOS/nixpkgs/pull/130114/commits/2ed8c5f4a901c80e0cbf8f930f37022a02be608a)
-
-I will make better comments in the future
+If you set the `sourceRoot` to "raw", other things will become cleaner.
