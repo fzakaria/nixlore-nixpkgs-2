@@ -1,53 +1,106 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boolector: 3.2.1 -> 3.2.2
-Date: Mon, 19 Jul 2021 19:44:33 +0000
-Message-ID: <130656.patch.e434af643aee@nixpkgs.nixlore.dev>
-In-Reply-To: <130656@nixpkgs.nixlore.dev>
-References: <130656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.taboo-vim: init at 2019-08-27
+Date: Mon, 19 Jul 2021 19:45:08 +0000
+Message-ID: <130653.c882810962@nixpkgs.nixlore.dev>
+In-Reply-To: <130653@nixpkgs.nixlore.dev>
+References: <130653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130656/commits/e434af643aee66a886072330446c608c3938507f
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130653#issuecomment-882810962
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/boolector/default.nix          | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+Result of `nixpkgs-review pr 130653` at f6438e71 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/logic/boolector/default.nix b/pkgs/applications/science/logic/boolector/default.nix
-index 6916379bdea6..7d90dca46f59 100644
---- a/pkgs/applications/science/logic/boolector/default.nix
-+++ b/pkgs/applications/science/logic/boolector/default.nix
-@@ -1,26 +1,18 @@
--{ stdenv, fetchFromGitHub, fetchpatch, lib, python3
-+{ stdenv, fetchFromGitHub, lib, python3
- , cmake, lingeling, btor2tools, gtest, gmp
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "boolector";
--  version = "3.2.1";
-+  version = "3.2.2";
- 
-   src = fetchFromGitHub {
-     owner  = "boolector";
-     repo   = "boolector";
--    rev    = "refs/tags/${version}";
--    sha256 = "0jkmaw678njqgkflzj9g374yk1mci8yqvsxkrqzlifn6bwhwb7ci";
-+    rev    = version;
-+    sha256 = "1smcy6yp8wvnw2brgnv5bf40v87k4v4fbdbrhi7987vja632k50z";
-   };
- 
--  # excludes development artifacts from install, will be included in next release
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/Boolector/boolector/commit/4d240436e34e65096671099766344dd9126145b1.patch";
--      sha256 = "1girsbvlhkkl1hldl2gsjynwc3m92jskn798qhx0ydg6whrfgcgw";
--    })
--  ];
--
-   postPatch = ''
-     sed s@REPLACEME@file://${gtest.src}@ ${./cmake-gtest.patch} | patch -p1
-   '';
+  4 packages built successfully:
+
+- spacevim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.vim-clap
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+--------
+
+Result of `nixpkgs-review pr 130653` at f6438e71 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  32 packages built successfully:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.Coqtail
+- vimPlugins.aniseed
+- vimPlugins.chadtree
+- vimPlugins.completion-treesitter
+- vimPlugins.conjure
+- vimPlugins.diffview-nvim
+- vimPlugins.edge
+- vimPlugins.gitsigns-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.sonokai
+- vimPlugins.srcery-vim
+- vimPlugins.syntastic
+- vimPlugins.taboo-vim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.vim-clap
+- vimPlugins.vim-jinja
+- vimPlugins.vim-matchup
+- vimPlugins.vim-xtabline
+- vimPlugins.vimtex
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
