@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joplin-desktop: 1.8.5 -> 2.1.9
-Date: Mon, 19 Jul 2021 21:55:05 +0000
-Message-ID: <130611.merged.1626731705@nixpkgs.nixlore.dev>
-In-Reply-To: <130611@nixpkgs.nixlore.dev>
-References: <130611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: 2.26.0 -> 2.26.1
+Date: Mon, 19 Jul 2021 22:03:04 +0000
+Message-ID: <130667.r710016077@nixpkgs.nixlore.dev>
+In-Reply-To: <130667@nixpkgs.nixlore.dev>
+References: <130667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130611
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130667#pullrequestreview-710016077
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b48df55ff722bdac9578a55fb9134d6ee830b8ac.
+Approved.
+
+well, pleasantly surprised. Must have been a bug fix release.
+
+```
+https://github.com/NixOS/nixpkgs/pull/130667
+
+1 package built:
+azure-cli
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
