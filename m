@@ -1,77 +1,17 @@
-From: "Heph" <srht@mrkeebs.eu>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] telescope: init at 0.3.1
-Date: Mon, 19 Jul 2021 11:15:43 +0000
-Message-ID: <130630.patch.6671b113bd3a@nixpkgs.nixlore.dev>
-In-Reply-To: <130630@nixpkgs.nixlore.dev>
-References: <130630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: use named ref
+Date: Mon, 19 Jul 2021 11:15:49 +0000
+Message-ID: <130591.c882465548@nixpkgs.nixlore.dev>
+In-Reply-To: <130591@nixpkgs.nixlore.dev>
+References: <130591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130630/commits/6671b113bd3aca45910616f178e1ed262e1795b6
-X-GitHub-Login: heph2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130591#issuecomment-882465548
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/telescope/default.nix | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/networking/browsers/telescope/default.nix
+> @Artturin Thank you for your comment. I tried to explain in the PR. If I target staging, I'll probably never get ofborg to evaluate. As a hack I'm targeting master to get faster evaluation. Once people are happy, I will contact someone from the hydra team and will target staging. I'm still not sure this is the best way to proceed, I've seen other people doing it and it seems to work well.
 
-diff --git a/pkgs/applications/networking/browsers/telescope/default.nix b/pkgs/applications/networking/browsers/telescope/default.nix
-new file mode 100644
-index 000000000000..fa9b3853a9d1
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/telescope/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, pkg-config
-+, bison
-+, libevent
-+, libressl
-+, ncurses
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "telescope";
-+  version = "0.3.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/omar-polo/telescope/releases/download/${version}/telescope-${version}.tar.gz";
-+    sha256 = "11xrsh064ph1idhygh52y4mqapgwn1cqr0l3naj5n2a2p7lcsvvw";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    bison
-+  ];
-+
-+  buildInputs = [
-+    libevent
-+    libressl
-+    ncurses
-+  ];
-+
-+  meta = with lib; {
-+    description = "Telescope is a w3m-like browser for Gemini";
-+    homepage = "https://telescope.omarpolo.com/";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ heph2 ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 134d26935606..56c711539587 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9241,6 +9241,8 @@ in
- 
-   teler = callPackage ../tools/security/teler { };
- 
-+  telescope = callPackage ../applications/networking/browsers/telescope { };
-+
-   termius = callPackage ../applications/networking/termius { };
- 
-   termplay = callPackage ../tools/misc/termplay { };
+okay :+1: i didn't see that comment
