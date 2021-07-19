@@ -1,15 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox-modules is marked as broken
-Date: Mon, 05 Jul 2021 19:20:01 +0000
-Message-ID: <105762.closed.1625512801@nixpkgs.nixlore.dev>
-In-Reply-To: <105762@nixpkgs.nixlore.dev>
-References: <105762@nixpkgs.nixlore.dev>
+Subject: Re: Hyper has missing libraries
+Date: Mon, 19 Jul 2021 18:06:17 +0000
+Message-ID: <105961.c882751082@nixpkgs.nixlore.dev>
+In-Reply-To: <105961@nixpkgs.nixlore.dev>
+References: <105961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105762
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105961#issuecomment-882751082
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
