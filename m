@@ -1,27 +1,42 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.graph-theory: init at 0.9
-Date: Mon, 19 Jul 2021 11:22:13 +0000
-Message-ID: <130624.rc672211370@nixpkgs.nixlore.dev>
-In-Reply-To: <130624.patch.3db4322366a7@nixpkgs.nixlore.dev>
-References: <130624@nixpkgs.nixlore.dev> <130624.patch.3db4322366a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-powder-toy: 96.0.348 -> 96.1.349
+Date: Mon, 19 Jul 2021 11:28:24 +0000
+Message-ID: <130626.c882473394@nixpkgs.nixlore.dev>
+In-Reply-To: <130626@nixpkgs.nixlore.dev>
+References: <130626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130624#discussion_r672211370
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130626#issuecomment-882473394
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/graph-theory/default.nix b/pkgs/development/coq-modules/graph-theory/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  release."0.9".sha256 = "sha256-Hl3JS9YERD8QQziXqZ9DqLHKp63RKI9HxoFYWSkJQZI=";
-> +
-> +  releaseRev = v: "v${v}";
-> +
-> +  inherit version;
-> +  defaultVersion = with versions; switch coq.coq-version [
-> +    { case = isGe "8.12"; out = "0.9"; }
+Result of `nixpkgs-review pr 130626` at 950ecb9c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Does this build with Coq 8.12?
+  1 package built successfully:
+
+- the-powder-toy
+
+  2 suggestions:
+
+- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
+
+Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
+
+Near pkgs/games/the-powder-toy/default.nix:25:3:
+```
+   |
+25 |   enableParallelBuilding = true;
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/games/the-powder-toy/default.nix:19:3:
+```
+   |
+19 |   installPhase = ''
+   |   ^
+```
