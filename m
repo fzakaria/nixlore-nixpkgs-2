@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Fix GHC not building with musl
-Date: Sun, 18 Jul 2021 23:42:31 +0000
-Message-ID: <129289.rc671915710@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jul 2021 00:43:36 +0000
+Message-ID: <129289.rc671924891@nixpkgs.nixlore.dev>
 In-Reply-To: <129289.rc663967264@nixpkgs.nixlore.dev>
 References: <129289@nixpkgs.nixlore.dev> <129289.rc663967264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r671915710
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129289#discussion_r671924891
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # `sphinx` pullls in among others:
 > +    # Ruby, Python, Perl, Rust, OpenGL, Xorg, gtk, LLVM.
 
-Sphinx is only used at build time, so all these should be no problem except for annoying bugs where stuff is target sensative.
+@Ericson2314 Yes, the problem with it is that a lot of those build-time dependencies often simply have broken builds in `pkgsMusl`.
