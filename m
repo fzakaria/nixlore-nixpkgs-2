@@ -1,47 +1,47 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkgnutella: 1.2.0 -> 1.2.1
-Date: Mon, 19 Jul 2021 09:22:20 +0000
-Message-ID: <130612.c882393359@nixpkgs.nixlore.dev>
-In-Reply-To: <130612@nixpkgs.nixlore.dev>
-References: <130612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/klipper: Tweaks
+Date: Mon, 19 Jul 2021 09:24:49 +0000
+Message-ID: <130616.c882395155@nixpkgs.nixlore.dev>
+In-Reply-To: <130616@nixpkgs.nixlore.dev>
+References: <130616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130612#issuecomment-882393359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130616#issuecomment-882395155
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130612` at 6591b6bc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130616` at f8658c81 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- gtkgnutella
+- klipper
+- nixos-install-tools
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: unused-argument
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
 
-Unused argument: `binutils`.
-Near pkgs/tools/networking/p2p/gtk-gnutella/default.nix:13:3:
-```
-   |
-13 | , binutils
-   |   ^
-```
-- warning: unused-argument
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
 
-Unused argument: `fetchpatch`.
-Near pkgs/tools/networking/p2p/gtk-gnutella/default.nix:3:3:
+Near pkgs/servers/klipper/default.nix:8:3:
 ```
   |
-3 | , fetchpatch
+8 |   name = "klipper";
+  |   ^
+```
+Near pkgs/servers/klipper/default.nix:9:3:
+```
+  |
+9 |   version = "unstable-2021-07-15";
   |   ^
 ```
 --------
 
-Result of `nixpkgs-review pr 130612` at 6591b6bc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130616` at 0c830788 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- gtkgnutella
+- klipper
+- nixos-install-tools
