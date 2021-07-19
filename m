@@ -1,52 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libuv: 1.41.1 -> 1.42.0
-Date: Mon, 19 Jul 2021 16:09:36 +0000
-Message-ID: <130645.patch.3ba8bc012cfa@nixpkgs.nixlore.dev>
-In-Reply-To: <130645@nixpkgs.nixlore.dev>
-References: <130645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
+Date: Mon, 19 Jul 2021 16:10:35 +0000
+Message-ID: <130625.rc672438330@nixpkgs.nixlore.dev>
+In-Reply-To: <130625.rc672234986@nixpkgs.nixlore.dev>
+References: <130625@nixpkgs.nixlore.dev> <130625.rc672234986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130645/commits/3ba8bc012cfa3db8c15ca38aaaaf562dd501ff8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r672438330
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libuv/libuv/releases/tag/v1.42.0
----
- pkgs/development/libraries/libuv/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+> diff --git a/nixos/modules/hardware/openrazer.nix b/nixos/modules/hardware/openrazer.nix
+> @@ -49,7 +49,11 @@ in
+> [...]
+>    options = {
+>      hardware.openrazer = {
+> -      enable = mkEnableOption "OpenRazer drivers and userspace daemon";
+> +      enable = mkEnableOption ''
+> +        OpenRazer drivers and userspace daemon.
+> +        Any users that wish to make use of the daemon need to be
+> +        members of the "plugdev" group.
+> +      '';
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 9d4059d0f699..a3de139fb440 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -1,25 +1,16 @@
--{ stdenv, lib, fetchFromGitHub, fetchpatch, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices }:
-+{ stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices }:
- 
- stdenv.mkDerivation rec {
--  version = "1.41.1";
-+  version = "1.42.0";
-   pname = "libuv";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-cE/Hg9YRYwpjzFg8hp97iuK/fWDTB4tTYYqpLpJgsUg=";
-+    sha256 = "0f6mfbg750q26fa85nhmw2m0gyp8jcp1kyx9zn6lgi8bha5b7kny";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # Fixes out-of-bounds read in uv__idna_toascii() function
--      name = "CVE-2021-22918.patch";
--      url = "https://github.com/libuv/libuv/commit/b7466e31e4bee160d82a68fca11b1f61d46debae.patch";
--      sha256 = "0fbjy0jh7r9nrd27ag1k6am6d8p5ih7p0ywvjn53nq4cyqdqxhi7";
--    })
--  ];
--
-   postPatch = let
-     toDisable = [
-       "getnameinfo_basic" "udp_send_hang_loop" # probably network-dependent
+Indeed, so udev files shipped should use a dedicated group, not plugdev.
+
+```
+etc/udev/rules.d/99-razer.rules
+31:SUBSYSTEM=="usb|input|hid", GROUP:="plugdev"
+
+bin/razer_mount
+57:	/nix/store/937f5738d2frws07ixcpg5ip176pfss1-coreutils-8.32/bin/chgrp -R plugdev /sys/bus/hid/drivers/"$DRIVER"/"$DEVICE_ID"/
+```
+
+I reiterate that sentiment, but plugdev is a debianism, that doesn't even match for most use cases, which is why I prefer we create more specific groups instead.
+
+> plugdev: Allows members to mount (only with the options nodev and nosuid, for security reasons) and umount removable devices through pmount. 
+
+https://wiki.debian.org/SystemGroups
