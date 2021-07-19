@@ -1,40 +1,35 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] linux: 5.4.132 -> 5.4.133
-Date: Mon, 19 Jul 2021 12:33:27 +0000
-Message-ID: <130635.patch.1e8af69febc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] linux/hardened/patches/5.10: 5.10.50-hardened1 -> 5.10.51-hardened1
+Date: Mon, 19 Jul 2021 12:33:28 +0000
+Message-ID: <130635.patch.8e75e31ae4f6@nixpkgs.nixlore.dev>
 In-Reply-To: <130635@nixpkgs.nixlore.dev>
 References: <130635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130635/commits/1e8af69febc3205e403209caa7f0c711d92c2463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130635/commits/8e75e31ae4f6b98cf68d68bdb1ce9ecd6d24a807
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index 003f1e96e4f6..318d0887fb94 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.4.132";
-+  version = "5.4.133";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,7 +13,7 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1vq0dmrn7gl2vprm08l8by5ja3xjgggrcd38vqg7b7jpnfzssrl4";
-+    sha256 = "0c08jp5k5h4c2s4pbpyvnvzczr79jh833wy9jv15nkvqp3xnd8w9";
-   };
- 
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_4 ];
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index eac71ee36aa1..142de8f6fb92 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -13,9 +13,9 @@
+     },
+     "5.10": {
+         "extra": "-hardened1",
+-        "name": "linux-hardened-5.10.50-hardened1.patch",
+-        "sha256": "0z57cdvyaarl5p0b6sj93pag34wvf128s30ymkc4m50a60kp7cr8",
+-        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.50-hardened1/linux-hardened-5.10.50-hardened1.patch"
++        "name": "linux-hardened-5.10.51-hardened1.patch",
++        "sha256": "0s9q7vlhnsd484kzg9mnqc7zab09ch3i3w654wvhkxk9zy4kgzhr",
++        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.51-hardened1/linux-hardened-5.10.51-hardened1.patch"
+     },
+     "5.12": {
+         "extra": "-hardened1",
