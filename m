@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK apps in GNOME Shell under Wayland use primary keyboard layout for shortcuts instead of the active one
-Date: Mon, 19 Jul 2021 18:06:06 +0000
-Message-ID: <109826.c882750931@nixpkgs.nixlore.dev>
-In-Reply-To: <109826@nixpkgs.nixlore.dev>
-References: <109826@nixpkgs.nixlore.dev>
+Subject: Re: Add `pkgconfig` aliasing to release notes
+Date: Mon, 19 Jul 2021 18:06:09 +0000
+Message-ID: <109995.c882750969@nixpkgs.nixlore.dev>
+In-Reply-To: <109995@nixpkgs.nixlore.dev>
+References: <109995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109826#issuecomment-882750931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109995#issuecomment-882750969
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
