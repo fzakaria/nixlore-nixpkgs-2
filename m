@@ -1,73 +1,83 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.streaming-form-data: init at 1.8.1
-Date: Mon, 19 Jul 2021 08:30:58 +0000
-Message-ID: <130617.patch.d96f1bc3211f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] moonraker: init at unstable-2021-07-18
+Date: Mon, 19 Jul 2021 08:30:59 +0000
+Message-ID: <130617.patch.9050f3a37e0a@nixpkgs.nixlore.dev>
 In-Reply-To: <130617@nixpkgs.nixlore.dev>
 References: <130617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130617/commits/d96f1bc3211f55fd1d67624a0d8a8a646ab2c676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130617/commits/9050f3a37e0a6a5871adc364e3b601e9512ff518
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../streaming-form-data/default.nix           | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/streaming-form-data/default.nix
+ pkgs/servers/moonraker/default.nix | 44 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/servers/moonraker/default.nix
 
-diff --git a/pkgs/development/python-modules/streaming-form-data/default.nix b/pkgs/development/python-modules/streaming-form-data/default.nix
+diff --git a/pkgs/servers/moonraker/default.nix b/pkgs/servers/moonraker/default.nix
 new file mode 100644
-index 000000000000..2f52d4aeb308
+index 000000000000..2ca35beeff11
 --- /dev/null
-+++ b/pkgs/development/python-modules/streaming-form-data/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, fetchFromGitHub, buildPythonPackage, pythonOlder,
-+cython, numpy, pytest, requests-toolbelt }:
++++ b/pkgs/servers/moonraker/default.nix
+@@ -0,0 +1,44 @@
++{ lib, stdenvNoCC, fetchFromGitHub, python3, makeWrapper, unstableGitUpdater }:
 +
-+buildPythonPackage rec {
-+  pname = "streaming-form-data";
-+  version = "1.8.1";
-+  disabled = pythonOlder "3.6";
++let
++  pythonEnv = python3.withPackages (packages: with packages; [
++    tornado
++    pyserial
++    pillow
++    lmdb
++    streaming-form-data
++    distro
++    inotify-simple
++    libnacl
++    paho-mqtt
++  ]);
++in stdenvNoCC.mkDerivation rec {
++  pname = "moonraker";
++  version = "unstable-2021-07-18";
 +
 +  src = fetchFromGitHub {
-+    owner = "siddhantgoel";
-+    repo = "streaming-form-data";
-+    rev = "v${version}";
-+    sha256 = "1wnak8gwkc42ihgf0g9r7r858hxbqav2xdgqa8azid8v2ff6iq4d";
++    owner = "Arksine";
++    repo = "moonraker";
++    rev = "42f61ceafa90fcfea8bffbe968e26a6fd8b61af6";
++    sha256 = "1w6l9pgs4n4nnk3h40y346bf6j3v4j4h1qnhj5dwlbwdxiqpd9gs";
 +  };
 +
-+  nativeBuildInputs = [ cython ];
++  nativeBuildInputs = [ makeWrapper ];
 +
-+  propagatedBuildInputs = [ requests-toolbelt ];
++  installPhase = ''
++    mkdir -p $out $out/bin $out/lib
++    cp -r moonraker $out/lib
 +
-+  checkInputs = [ numpy pytest ];
-+
-+  checkPhase = ''
-+    make test
++    makeWrapper ${pythonEnv}/bin/python $out/bin/moonraker \
++      --add-flags "$out/lib/moonraker/moonraker.py"
 +  '';
 +
-+  pythonImportsCheck = [ "streaming_form_data" ];
++  passthru.updateScript = unstableGitUpdater { url = meta.homepage; };
 +
 +  meta = with lib; {
-+    description = "Streaming parser for multipart/form-data";
-+    homepage = "https://github.com/siddhantgoel/streaming-form-data";
-+    license = licenses.mit;
++    description = "API web server for Klipper";
++    homepage = "https://github.com/Arksine/moonraker";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ zhaofengli ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ff292debd202..ebbf5b5e76ef 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8402,6 +8402,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5f1d3b4c7453..4a87c3f9095d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3100,6 +3100,8 @@ in
  
-   stravalib = callPackage ../development/python-modules/stravalib { };
+   moodle-dl = callPackage ../tools/networking/moodle-dl { };
  
-+  streaming-form-data = callPackage ../development/python-modules/streaming-form-data { };
++  moonraker = callPackage ../servers/moonraker { };
 +
-   streamz = callPackage ../development/python-modules/streamz { };
- 
-   strict-rfc3339 = callPackage ../development/python-modules/strict-rfc3339 { };
+   mousetweaks = callPackage ../applications/accessibility/mousetweaks {
+     inherit (pkgs.xorg) libX11 libXtst libXfixes;
+   };
