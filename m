@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-airflow: 2.1.1rc1 -> 2.1.2
-Date: Mon, 19 Jul 2021 19:48:23 +0000
-Message-ID: <130658.patch.748eaa71a677@nixpkgs.nixlore.dev>
-In-Reply-To: <130658@nixpkgs.nixlore.dev>
-References: <130658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
+Date: Mon, 19 Jul 2021 19:53:53 +0000
+Message-ID: <130625.rc672586651@nixpkgs.nixlore.dev>
+In-Reply-To: <130625.rc672234986@nixpkgs.nixlore.dev>
+References: <130625@nixpkgs.nixlore.dev> <130625.rc672234986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130658/commits/748eaa71a677f9f6e6105238b15df0dfa3f7463e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r672586651
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apache-airflow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/hardware/openrazer.nix b/nixos/modules/hardware/openrazer.nix
+> @@ -49,7 +49,11 @@ in
+> [...]
+>    options = {
+>      hardware.openrazer = {
+> -      enable = mkEnableOption "OpenRazer drivers and userspace daemon";
+> +      enable = mkEnableOption ''
+> +        OpenRazer drivers and userspace daemon.
+> +        Any users that wish to make use of the daemon need to be
+> +        members of the "plugdev" group.
+> +      '';
 
-diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
-index cc990617157e..dea5776fb616 100644
---- a/pkgs/development/python-modules/apache-airflow/default.nix
-+++ b/pkgs/development/python-modules/apache-airflow/default.nix
-@@ -65,13 +65,13 @@
- }:
- let
- 
--  version = "2.1.1rc1";
-+  version = "2.1.2";
- 
-   airflow-src = fetchFromGitHub rec {
-     owner = "apache";
-     repo = "airflow";
-     rev = version;
--    sha256 = "1vzzmcfgqni9rkf7ggh8mswnm3ffwaishcz1ysrwx0a96ilhm9q2";
-+    sha256 = "sha256-Q0l2c1tuxcoE65zgdxnv/j1TIoQzaNoEFCYHvqN+Bzk=";
-   };
- 
-   # airflow bundles a web interface, which is built using webpack by an undocumented shell script in airflow's source tree.
+That is also a good point. My general feelings on this are:
+- I could ask upstream to change the group name, but that is probably _too_ breaking a change for them
+- Patching it for nix(os) is not particularly friendly towards upstream, since any nixos setups will have different groups, and I'd expect that not to be an obvious difference.
+- it's not particularly great security wise to give users umbrella permissions to a group just to tweak RGB lights
+
+I wonder how easy it would be for upstream to support both plugdev and a new. unique group. I can open an issue there for that. That would be the ideal solution imo.
