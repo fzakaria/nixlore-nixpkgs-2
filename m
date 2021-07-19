@@ -1,13 +1,13 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
-Date: Mon, 19 Jul 2021 12:05:12 +0000
-Message-ID: <130625.rc672237620@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jul 2021 12:06:22 +0000
+Message-ID: <130625.rc672238294@nixpkgs.nixlore.dev>
 In-Reply-To: <130625.rc672234986@nixpkgs.nixlore.dev>
 References: <130625@nixpkgs.nixlore.dev> <130625.rc672234986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r672237620
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r672238294
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        members of the "plugdev" group.
 > +      '';
 
-ah, that's a very good suggestion, I'll take a stab at it, sure
+i cant find other modules that do this so i dont think it should be done like that
+
+having it documented in the enable option is enough
