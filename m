@@ -1,25 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel modules vanished after updating to 21.05?
-Date: Mon, 19 Jul 2021 11:01:35 +0000
-Message-ID: <126967.c882453795@nixpkgs.nixlore.dev>
-In-Reply-To: <126967@nixpkgs.nixlore.dev>
-References: <126967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csound: 6.15.0 -> 6.16.0
+Date: Mon, 19 Jul 2021 13:35:37 +0000
+Message-ID: <127004.c882553490@nixpkgs.nixlore.dev>
+In-Reply-To: <127004@nixpkgs.nixlore.dev>
+References: <127004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126967#issuecomment-882453795
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127004#issuecomment-882553490
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have g_serial but not the others im running unstable
-```
-modinfo g_serial
-filename:       /run/current-system/kernel-modules/lib/modules/5.12.9-zen1/kernel/drivers/usb/gadget/legacy/g_serial.ko.xz
-```
+Result of `nixpkgs-review pr 127004` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-could you give the store path to the kernel with pwm-lpss,pwm-lpss-platform
-if you're currently running it you can get it by doing
-`nix-shell -p chase --run "chase $(chase $(chase /run/current-system/kernel-modules)/bzImage)"`
+  6 packages built:
 
-i will then use `nix-store --realise` to download the path from hydra
+- csound
+- csound-qt
+- faust2csound
+- hyper-haskell
+- liquidwar
+- solfege
