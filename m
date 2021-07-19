@@ -1,27 +1,36 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tomli: init at 1.0.4
-Date: Mon, 19 Jul 2021 14:40:22 +0000
-Message-ID: <130581.rc672360490@nixpkgs.nixlore.dev>
-In-Reply-To: <130581.rc672255142@nixpkgs.nixlore.dev>
-References: <130581@nixpkgs.nixlore.dev> <130581.rc672255142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pylsp-mypy: init at 0.5.1
+Date: Mon, 19 Jul 2021 15:09:12 +0000
+Message-ID: <130642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130581#discussion_r672360490
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130642
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tomli/default.nix b/pkgs/development/python-modules/tomli/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "sha256-ld0PsYnxVH3RbLG/NpvLDj9UhAe+QgwCQVXgGgqh8kE=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    flit-core
-> +    pytestCheckHook
+###### Motivation for this change
 
-Thanks, fixed!
+This PR adds the `pylsp-mypy` plugin. This plugin is the `pylsp`-compatible
+version of `pyls-mypy`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130642
+base-commit: 58128d690dce9e88936be24c314b0f66875550a7
