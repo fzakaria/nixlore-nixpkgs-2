@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam doesn't detect Xbox controllers when already running
-Date: Mon, 19 Jul 2021 02:42:24 +0000
-Message-ID: <101281.c882189335@nixpkgs.nixlore.dev>
-In-Reply-To: <101281@nixpkgs.nixlore.dev>
-References: <101281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/defaults: init
+Date: Mon, 19 Jul 2021 19:05:13 +0000
+Message-ID: <101127.c882787033@nixpkgs.nixlore.dev>
+In-Reply-To: <101127@nixpkgs.nixlore.dev>
+References: <101127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101281#issuecomment-882189335
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101127#issuecomment-882787033
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mixedCase that's my situation too 😞
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
