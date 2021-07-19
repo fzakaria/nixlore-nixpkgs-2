@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.tezos-*: init at 8.3
-Date: Mon, 19 Jul 2021 14:02:48 +0000
-Message-ID: <130640.rc672326762@nixpkgs.nixlore.dev>
-In-Reply-To: <130640.patch.dad615d09782@nixpkgs.nixlore.dev>
-References: <130640@nixpkgs.nixlore.dev> <130640.patch.dad615d09782@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jul 2021 14:03:40 +0000
+Message-ID: <130640.rc672327527@nixpkgs.nixlore.dev>
+In-Reply-To: <130640.rc672326762@nixpkgs.nixlore.dev>
+References: <130640@nixpkgs.nixlore.dev> <130640.rc672326762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130640#discussion_r672326762
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130640#discussion_r672327527
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    tezos-micheline = callPackage ../development/ocaml-modules/tezos/micheline.nix { };
 > +    tezos-mockup-registration = callPackage ../development/ocaml-modules/tezos/mockup-registration.nix { };
 
-Did you forget to commit that file?
+I removed it but forgot to remove this line, fixed now
