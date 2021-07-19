@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyclone-scheme: 0.21 -> 0.30.0
-Date: Mon, 19 Jul 2021 11:04:40 +0000
-Message-ID: <130628.c882456205@nixpkgs.nixlore.dev>
-In-Reply-To: <130628@nixpkgs.nixlore.dev>
-References: <130628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: use named ref
+Date: Mon, 19 Jul 2021 11:07:20 +0000
+Message-ID: <130591.c882458219@nixpkgs.nixlore.dev>
+In-Reply-To: <130591@nixpkgs.nixlore.dev>
+References: <130591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130628#issuecomment-882456205
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130591#issuecomment-882458219
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130628` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cyclone-scheme
+These should target staging right?
