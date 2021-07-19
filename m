@@ -1,27 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
-Date: Mon, 19 Jul 2021 15:48:09 +0000
-Message-ID: <130625.rc672420073@nixpkgs.nixlore.dev>
-In-Reply-To: <130625.rc672234986@nixpkgs.nixlore.dev>
-References: <130625@nixpkgs.nixlore.dev> <130625.rc672234986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rm-improved: init at 0.13.0
+Date: Mon, 19 Jul 2021 15:49:30 +0000
+Message-ID: <130641.c882657803@nixpkgs.nixlore.dev>
+In-Reply-To: <130641@nixpkgs.nixlore.dev>
+References: <130641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r672420073
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130641#issuecomment-882657803
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/openrazer.nix b/nixos/modules/hardware/openrazer.nix
-> @@ -49,7 +49,11 @@ in
-> [...]
->    options = {
->      hardware.openrazer = {
-> -      enable = mkEnableOption "OpenRazer drivers and userspace daemon";
-> +      enable = mkEnableOption ''
-> +        OpenRazer drivers and userspace daemon.
-> +        Any users that wish to make use of the daemon need to be
-> +        members of the "plugdev" group.
-> +      '';
+> @primeos It seems like you've pushed unrelated commits to this PR's branch, or did I miss something?
 
-Such an option may have unforeseen security consequences, because `plugdev` may grant access to more than this specific hardware.
+primeos had no hand in this.
+
+@nils-degroot your 2 commits are compliant, you just need to rebase and nuke the duplicate off-topic ones.
