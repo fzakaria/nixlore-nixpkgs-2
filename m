@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace ssmtp with msmtp (which needs a corresponding module)
-Date: Mon, 28 Jun 2021 23:03:38 +0000
-Message-ID: <105710.c870102129@nixpkgs.nixlore.dev>
-In-Reply-To: <105710@nixpkgs.nixlore.dev>
-References: <105710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.bootstrapped-build: to replace pip
+Date: Mon, 19 Jul 2021 19:05:15 +0000
+Message-ID: <105714.c882787065@nixpkgs.nixlore.dev>
+In-Reply-To: <105714@nixpkgs.nixlore.dev>
+References: <105714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105710#issuecomment-870102129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105714#issuecomment-882787065
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
