@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchCargoTarball: support vendoring extra manifests
-Date: Mon, 19 Jul 2021 19:05:44 +0000
-Message-ID: <104281.c882787396@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jul 2021 22:02:31 +0000
+Message-ID: <104281.c882890376@nixpkgs.nixlore.dev>
 In-Reply-To: <104281@nixpkgs.nixlore.dev>
 References: <104281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104281#issuecomment-882787396
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104281#issuecomment-882890376
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Please add a test case so that we can ensure your feature continues working whenever we refactor the code.
