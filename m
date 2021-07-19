@@ -1,37 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evince: 40.2 -> 40.4
-Date: Mon, 19 Jul 2021 11:46:27 +0000
-Message-ID: <130600.r709453509@nixpkgs.nixlore.dev>
-In-Reply-To: <130600@nixpkgs.nixlore.dev>
-References: <130600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
+Date: Mon, 19 Jul 2021 11:46:57 +0000
+Message-ID: <130625.rc672226344@nixpkgs.nixlore.dev>
+In-Reply-To: <130625.rc672188603@nixpkgs.nixlore.dev>
+References: <130625@nixpkgs.nixlore.dev> <130625.rc672188603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130600#pullrequestreview-709453509
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r672226344
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changes](https://ftp.gnome.org/pub/GNOME/sources/evince/40/evince-40.3.news) look okay:
+> diff --git a/nixos/modules/hardware/openrazer.nix b/nixos/modules/hardware/openrazer.nix
+> @@ -49,7 +49,10 @@ in
+>  {
+>    options = {
+>      hardware.openrazer = {
+> -      enable = mkEnableOption "OpenRazer drivers and userspace daemon";
+> +      enable = mkEnableOption ''
+> +        OpenRazer drivers and userspace daemon.
+> +        Any users that wish to make use of the daemon need to be
+> +        members of the "plugdev" group.'';
 
-> Evince    40.3
-> ==============
->
-> shell:
->   * Show None when missing creation/modification date (#1549 <https://gitlab.gnome.org/GNOME/evince/issues/1549>, Volte--Vieira Philippe)
->   * Enable odd pages left when dual page is on (#602 <https://gitlab.gnome.org/GNOME/evince/issues/602>, Germán Poo-Caamaño)
->
-> Developers:
->   * Germán Poo-Caamaño, Volte--Vieira Philippe
-
-[Changes](https://ftp.gnome.org/pub/GNOME/sources/evince/40/evince-40.4.news) look okay:
-
-> Evince    40.4
-> ==============
->
-> shell:
->   *  fix compilation error when DBus is disabled (Tom Schoonjans)
->
-> Developers:
->   * Tom Schoonjans
->
+one of these days I'll submit a PR without any formatting fixes required :sweat_smile:
