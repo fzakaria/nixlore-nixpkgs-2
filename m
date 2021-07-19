@@ -1,46 +1,55 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: replace string expasion with array element check
-Date: Mon, 19 Jul 2021 09:30:00 +0000
-Message-ID: <130621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: replace string expasion with array element check
+Date: Mon, 19 Jul 2021 09:30:01 +0000
+Message-ID: <130621.patch.761f94c851e1@nixpkgs.nixlore.dev>
+In-Reply-To: <130621@nixpkgs.nixlore.dev>
+References: <130621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130621/commits/761f94c851e168bc499afc1a69929cae2d126a16
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This commit removes a string expansion to check array inclusion in favor of an array traversal.
-It uses a named reference since that is perceived to be the code's intent.
-(this removes an eval as a positive side effect).
-
-Note that this change comes from a problematic commit and it was proposed in a previous PR.
-
-@aszlig thank you for reviewing this the first time!
-I believe that even though the resulting code is slightly different, the semantic meaning should be preserved. I do want to try a hydra test to make sure of my hypothesis.
-
-https://github.com/NixOS/nixpkgs/pull/129903/files
-
-The original commit with some comments https://github.com/NixOS/nixpkgs/commit/bf99a819a16089a8df03cc06262f06b31dfb683c
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130621
-base-commit: 5bd0c66364512d1d8b36e49d6c8ad150f8128fc2
+ pkgs/stdenv/generic/setup.sh | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 066ef6ed9eb3..e74acad569af 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -353,23 +353,24 @@ findInputs() {
+     # Sanity check
+     (( "$hostOffset" <= "$targetOffset" )) || exit -1
+ 
++    # shellcheck disable=SC2034
++    local emptyArray=()
+     local varVar="${pkgAccumVarVars[$hostOffset + 1]}"
+     local varRef="$varVar[\$targetOffset - \$hostOffset]"
+-    local var="${!varRef}"
++    local -n arrayRef="${!varRef:emptyArray}"
+     unset -v varVar varRef
+ 
+     # TODO(@Ericson2314): Restore using associative array once Darwin
+     # nix-shell doesn't use impure bash. This should replace the O(n)
+     # case with an O(1) hash map lookup, assuming bash is implemented
+     # well :D.
+-    local varSlice="$var[*]"
+-    # ${..-} to hack around old bash empty array problem
+-    case "${!varSlice-}" in
+-        *" $pkg "*) return 0 ;;
+-    esac
+-    unset -v varSlice
++    for el in "${arrayRef[@]}"; do
++        if [[ "$el" = "$pkg" ]]; then
++            return 0
++        fi
++    done
+ 
+-    eval "$var"'+=("$pkg")'
++    arrayRef+=("$pkg")
+ 
+     if ! [ -e "$pkg" ]; then
+         echo "build input $pkg does not exist" >&2
