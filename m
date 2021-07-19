@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: License of package versus license of source/project and propagation of licenses
-Date: Fri, 16 Jul 2021 17:39:01 +0000
-Message-ID: <106471.c881610497@nixpkgs.nixlore.dev>
-In-Reply-To: <106471@nixpkgs.nixlore.dev>
-References: <106471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss-plugin-fever: Init at 2.2.0
+Date: Mon, 19 Jul 2021 18:05:03 +0000
+Message-ID: <106493.c882750124@nixpkgs.nixlore.dev>
+In-Reply-To: <106493@nixpkgs.nixlore.dev>
+References: <106493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106471#issuecomment-881610497
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106493#issuecomment-882750124
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/generating-software-bill-of-materials-from-derivation/14089/2
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
