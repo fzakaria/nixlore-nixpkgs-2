@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dogecoin: 1.14.2 -> 1.14.3
-Date: Mon, 19 Jul 2021 22:51:32 +0000
-Message-ID: <130599.r710040294@nixpkgs.nixlore.dev>
-In-Reply-To: <130599@nixpkgs.nixlore.dev>
-References: <130599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CopyQ: 3.13.0 -> 4.1.0
+Date: Mon, 19 Jul 2021 22:52:08 +0000
+Message-ID: <130670.c882912000@nixpkgs.nixlore.dev>
+In-Reply-To: <130670@nixpkgs.nixlore.dev>
+References: <130670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130599#pullrequestreview-710040294
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130670#issuecomment-882912000
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 130599 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- dogecoin
-- dogecoind
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+i tried to get it to build on darwin but https://github.com/Artturin/artturin-build/runs/3108796413?check_suite_focus=true
