@@ -1,106 +1,28 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bitwuzla: init at unstable-2021-07-01
-Date: Mon, 19 Jul 2021 20:41:53 +0000
-Message-ID: <130663.patch.1894e8d94526@nixpkgs.nixlore.dev>
-In-Reply-To: <130663@nixpkgs.nixlore.dev>
-References: <130663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emscripten: 2.0.1 > 2.0.25.
+Date: Mon, 19 Jul 2021 20:49:11 +0000
+Message-ID: <130659.c882849376@nixpkgs.nixlore.dev>
+In-Reply-To: <130659@nixpkgs.nixlore.dev>
+References: <130659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130663/commits/1894e8d9452640610c531a31186261b97d5d8f1c
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130659#issuecomment-882849376
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/bitwuzla/default.nix        | 67 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/applications/science/logic/bitwuzla/default.nix
-
-diff --git a/pkgs/applications/science/logic/bitwuzla/default.nix b/pkgs/applications/science/logic/bitwuzla/default.nix
-new file mode 100644
-index 000000000000..a8820b55b746
---- /dev/null
-+++ b/pkgs/applications/science/logic/bitwuzla/default.nix
-@@ -0,0 +1,67 @@
-+{ stdenv
-+, fetchFromGitHub
-+, lib
-+, python3
-+, cmake
-+, lingeling
-+, btor2tools
-+, gtest
-+, gmp
-+, cadical
-+, minisat
-+, picosat
-+, cryptominisat
-+, zlib
-+, pkg-config
-+  # "*** internal error in 'lglib.c': watcher stack overflow" on aarch64-linux
-+, withLingeling ? !stdenv.hostPlatform.isAarch64
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bitwuzla";
-+  version = "unstable-2021-07-01";
-+
-+  src = fetchFromGitHub {
-+    owner = "bitwuzla";
-+    repo = "bitwuzla";
-+    rev = "58d720598e359b1fdfec4a469c76f1d1f24db51a";
-+    sha256 = "06ymqsdppyixb918161rmbgqvbnarj4nm4az88lkn3ri4gyimw04";
-+  };
-+
-+  nativeBuildInputs = [ cmake pkg-config ];
-+  buildInputs = [
-+    cadical
-+    cryptominisat
-+    picosat
-+    minisat
-+    btor2tools
-+    gmp
-+    zlib
-+  ] ++ lib.optional withLingeling lingeling;
-+
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=ON"
-+    "-DPicoSAT_INCLUDE_DIR=${lib.getDev picosat}/include/picosat"
-+    "-DBtor2Tools_INCLUDE_DIR=${lib.getDev btor2tools}/include/btor2parser"
-+    "-DBtor2Tools_LIBRARIES=${lib.getLib btor2tools}/lib/libbtor2parser${stdenv.hostPlatform.extensions.sharedLibrary}"
-+  ] ++ lib.optional doCheck "-DTESTING=YES";
-+
-+  checkInputs = [ python3 gtest ];
-+  # two tests fail on darwin and 3 on aarch64-linux
-+  doCheck = stdenv.hostPlatform.isLinux && (!stdenv.hostPlatform.isAarch64);
-+  preCheck = let
-+    var = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
-+  in
-+    ''
-+      export ${var}=$(readlink -f lib)
-+      patchShebangs ..
-+    '';
-+
-+  meta = with lib; {
-+    description = "A SMT solver for fixed-size bit-vectors, floating-point arithmetic, arrays, and uninterpreted functions";
-+    homepage = "https://bitwuzla.github.io";
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ symphorien ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1c3366e81d33..c803a6547834 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30447,6 +30447,8 @@ in
- 
-   boolector = callPackage ../applications/science/logic/boolector {};
- 
-+  bitwuzla = callPackage ../applications/science/logic/bitwuzla {};
-+
-   symbiyosys = callPackage ../applications/science/logic/symbiyosys {};
- 
-   mcy = callPackage ../applications/science/logic/mcy {};
+Specifically, it fails like this:
+```
+hared:INFO: (Emscripten: Running sanity checks)
+cache:INFO: generating system headers: sysroot_install.stamp... (this will be cached in "/nix/store/p7rmq1j3nrvhk31hx9iknmvm2mc5rp4c-emscripten-2.0.25/share/emscripten/cache/sysroot_install.stamp" for subsequent builds)
+cache:INFO:  - ok
+cache:INFO: generating system asset: sysroot/lib/wasm32-emscripten/lto/crt1.o... (this will be cached in "/nix/store/p7rmq1j3nrvhk31hx9iknmvm2mc5rp4c-emscripten-2.0.25/share/emscripten/cache/sysroot/lib/wasm32-emscripten/lto/crt1.o" for subsequent builds)
+In file included from /nix/store/p7rmq1j3nrvhk31hx9iknmvm2mc5rp4c-emscripten-2.0.25/share/emscripten/system/lib/libc/crt1.c:12:
+/nix/store/p7rmq1j3nrvhk31hx9iknmvm2mc5rp4c-emscripten-2.0.25/share/emscripten/cache/sysroot/include/compat/stdlib.h:14:15: fatal error: 'stdlib.h' file not found
+#include_next <stdlib.h>
+              ^~~~~~~~~~
+1 error generated.
+emcc: error: '/nix/store/z4cg3qr4dcaqaw6wnvhfpyg6qykh8yy3-emscripten-llvm-2.0.25/bin/clang -target wasm32-unknown-emscripten -DEMSCRIPTEN -fignore-exceptions -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr -D__EMSCRIPTEN_major__=2 -D__EMSCRIPTEN_minor__=0 -D__EMSCRIPTEN_tiny__=25 -D_LIBCPP_ABI_VERSION=2 -Dunix -D__unix -D__unix__ -Werror=implicit-function-declaration -Xclang -iwithsysroot/include/SDL --sysroot=/nix/store/p7rmq1j3nrvhk31hx9iknmvm2mc5rp4c-emscripten-2.0.25/share/emscripten/cache/sysroot -Xclang -iwithsysroot/include/compat -Werror -fno-unroll-loops -D_XOPEN_SOURCE=700 -Wno-unused-result -O2 -g -I/nix/store/p7rmq1j3nrvhk31hx9iknmvm2mc5rp4c-emscripten-2.0.25/share/emscripten/system/lib/libc/musl/src/internal -c /nix/store/p7rmq1j3nrvhk31hx9iknmvm2mc5rp4c-emscripten-2.0.25/share/emscripten/system/lib/libc/crt1.c -o /nix/store/p7rmq1j3nrvhk31hx9iknmvm2mc5rp4c-emscripten-2.0.25/share/emscripten/cache/build/crt1/crt1.o' failed (returned 1)
+```
+It works if `-iwithsysroot/include` is added to that `clang` command line, and I don't understand why that isn't done implicitly.  I also don't understand why this would be Nix specific.
