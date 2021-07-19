@@ -1,46 +1,43 @@
-From: "happysalada" <raphael@megzari.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stdenv setup.sh: remove combined [ in favor of [[
-Date: Mon, 19 Jul 2021 03:00:21 +0000
-Message-ID: <130595.patch.bb482d594aca@nixpkgs.nixlore.dev>
-In-Reply-To: <130595@nixpkgs.nixlore.dev>
-References: <130595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: remove bash version compatibility hack
+Date: Mon, 19 Jul 2021 03:14:56 +0000
+Message-ID: <130596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130595/commits/bb482d594aca176be047459c55c6cb8ad66f8229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130596
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ ... ] && [ ...] -> [[ ... && ... ]]
----
- pkgs/stdenv/generic/setup.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 066ef6ed9eb3..53aecbf32d6d 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1,7 +1,7 @@
- set -eu
- set -o pipefail
- 
--if [ -n "${BASH_VERSINFO-}" ] && [ "${BASH_VERSINFO-}" -lt 4 ]; then
-+if [[ -n "${BASH_VERSINFO-}" && "${BASH_VERSINFO-}" -lt 4 ]]; then
-     echo "Detected Bash version that isn't supported by Nixpkgs (${BASH_VERSION})"
-     echo "Please install Bash 4 or greater to continue."
-     exit 1
-@@ -648,11 +648,11 @@ export NIX_BUILD_CORES
- 
- # Prevent SSL libraries from using certificates in /etc/ssl, unless set explicitly.
- # Leave it in impure shells for convenience.
--if [ -z "${NIX_SSL_CERT_FILE:-}" ] && [ "${IN_NIX_SHELL:-}" != "impure" ]; then
-+if [[ -z "${NIX_SSL_CERT_FILE:-}" && "${IN_NIX_SHELL:-}" != "impure" ]]; then
-   export NIX_SSL_CERT_FILE=/no-cert-file.crt
- fi
- # Another variant left for compatibility.
--if [ -z "${SSL_CERT_FILE:-}" ] && [ "${IN_NIX_SHELL:-}" != "impure" ]; then
-+if [[ -z "${SSL_CERT_FILE:-}" && "${IN_NIX_SHELL:-}" != "impure" ]]; then
-   export SSL_CERT_FILE=/no-cert-file.crt
- fi
- 
+This removes a compatibility hack accross all version of bash prior to 4.4
+In my understanding we won't be using older versions of bash anymore, so this is safe to remove.
+For more informations check https://stackoverflow.com/questions/7577052/bash-empty-array-expansion-with-set-u
+
+Note that there are other occurrences of this in the nixpkgs (notably in cargo-hooks) just search for the pattern `Array+"` to find them. I want to remove those at the same time, but I'm not sure those other occurrences can be safely removed.
+
+I think this PR is uncontroversial
+
+This is coming from https://github.com/NixOS/nixpkgs/pull/127736/commits/d685a680e74a65354d0700410877bfb350b2dca6
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130596
+base-commit: dda98f3673b1a64316700aa47b611cd04044eb35
