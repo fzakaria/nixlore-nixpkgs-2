@@ -1,62 +1,124 @@
-From: "ghedamat" <ghedamat@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: elixir iex segfaults on Apple m1
-Date: Mon, 19 Jul 2021 21:09:58 +0000
-Message-ID: <130665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atomicparsley: 20210617.200601.1ac7c08 -> 20210715.151551.e7ad03a
+Date: Mon, 19 Jul 2021 21:13:44 +0000
+Message-ID: <130662.c882864091@nixpkgs.nixlore.dev>
+In-Reply-To: <130662@nixpkgs.nixlore.dev>
+References: <130662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130665
-X-GitHub-Login: ghedamat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130662#issuecomment-882864091
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Result of `nixpkgs-review pr 130662` at ce0159c8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-on apple m1 chip iex (the Elixir console) segfaults on boot (latest unstable)
+  1 package failed to build:
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-shell -p elixir
-2. iex
+- catt <https://gist.github.com/96b002385aec073c13fc2aaedef2a39e>
 
+  2 packages skipped due to time constraints:
 
-**Expected behavior**
-should not segfault
+- plex-media-player
+- plex-mpv-shim
 
-**Additional context**
-seems related to an issue that exists also on homebrew
-https://elixirforum.com/t/segmentation-fault-after-update-elixir-and-erlang/39871/9
+  40 packages built successfully:
 
+- atomicparsley
+- botamusique
+- celluloid
+- curseradio
+- get_iplayer
+- haruna
+- haskellPackages.cut-the-crap
+- hydrus
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jftui
+- kodi-cli
+- lollypop
+- minitube
+- mkchromecast
+- moodle-dl
+- mopidy-youtube
+- mpc-qt
+- mps-youtube
+- mpv
+- mpvScripts.mpv-playlistmanager
+- persepolis
+- play-with-mpv
+- python38Packages.mpv
+- python38Packages.pafy
+- python38Packages.tubeup
+- youtube-dl (python38Packages.youtube-dl)
+- youtube-dl-light (python38Packages.youtube-dl-light)
+- python39Packages.mpv
+- python39Packages.pafy
+- python39Packages.tubeup
+- python39Packages.youtube-dl
+- python39Packages.youtube-dl-light
+- qimgv
+- somafm-cli
+- sublime-music
+- tartube
+- ytcc
+- ytfzf
+- ytmdl
 
-**Notify maintainers**
-@ryantm  (sorry if I got it wrong and should tag somone else)
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+--------
 
-```
-these paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
-  /nix/store/3in5xm6whasaic8pd5s9qhgsw8dhkp94-nix-info
-  /nix/store/cp8012xdwn2n3niq4hvh9m4ifhqhni4k-DarwinTools-1
-copying path '/nix/store/cp8012xdwn2n3niq4hvh9m4ifhqhni4k-DarwinTools-1' from 'https://cache.nixos.org'...
-copying path '/nix/store/3in5xm6whasaic8pd5s9qhgsw8dhkp94-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.5.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.14`
- - channels(james): `"nixos-21.11pre302265.c6c4a3d45ab, nixpkgs-21.11pre302265.c6c4a3d45ab"`
- - nixpkgs: `/Users/james/.nix-defexpr/channels/nixpkgs`
-```
+Result of `nixpkgs-review pr 130662` at ce0159c8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-^^ note the channel information there is wrong because we use `niv` in our nix-shell so we are running unstable at the following sha
-https://github.com/NixOS/nixpkgs/archive/bfef28861df7a97533e9b9b04ef66019edb390fb.tar.gz
+  1 package failed to build:
 
+- catt <https://gist.github.com/faf188b7d2902ce4dda392aa4ff76c1e>
 
+  1 package skipped due to time constraints:
 
-Based on the linked elixir forum thread it seems like the machine is not reporting the right architecture but i'm not sure how to go about it
+- plex-mpv-shim
 
-thanks for the help!
+  36 packages built successfully:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/130665
+- atomicparsley
+- botamusique
+- celluloid
+- curseradio
+- get_iplayer
+- haskellPackages.cut-the-crap
+- hydrus
+- jellyfin-mpv-shim
+- jftui
+- kodi-cli
+- lollypop
+- minitube
+- mkchromecast
+- moodle-dl
+- mopidy-youtube
+- mpc-qt
+- mps-youtube
+- mpvScripts.mpv-playlistmanager
+- persepolis
+- play-with-mpv
+- python38Packages.mpv
+- python38Packages.pafy
+- python38Packages.tubeup
+- youtube-dl (python38Packages.youtube-dl)
+- youtube-dl-light (python38Packages.youtube-dl-light)
+- python39Packages.mpv
+- python39Packages.pafy
+- python39Packages.tubeup
+- python39Packages.youtube-dl
+- python39Packages.youtube-dl-light
+- qimgv
+- somafm-cli
+- sublime-music
+- tartube
+- ytcc
+- ytmdl
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
