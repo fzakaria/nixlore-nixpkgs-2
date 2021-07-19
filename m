@@ -1,15 +1,25 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boolector: 3.2.1 -> 3.2.2
-Date: Mon, 19 Jul 2021 20:50:14 +0000
-Message-ID: <130656.c882849932@nixpkgs.nixlore.dev>
-In-Reply-To: <130656@nixpkgs.nixlore.dev>
-References: <130656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: remove unnecessary enableParallelBuilding when using cmake, meson, qmake
+Date: Mon, 19 Jul 2021 20:50:56 +0000
+Message-ID: <130638.rc672622305@nixpkgs.nixlore.dev>
+In-Reply-To: <130638.r709967420@nixpkgs.nixlore.dev>
+References: <130638@nixpkgs.nixlore.dev> <130638.r709967420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130656#issuecomment-882849932
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130638#discussion_r672622305
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64-linux failure was preexisting according to hydra-check.
+> diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+> @@ -38,9 +38,8 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ libdeflate ]; # TODO: move all propagatedBuildInputs to buildInputs.
+>  
+> -  enableParallelBuilding = true;
+> -
+> -  doCheck = true;
+> +  doInstallCheck = true;
+
+Does autoconf also build in parallel by default? Or is this a mistake?
