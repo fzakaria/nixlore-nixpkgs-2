@@ -1,29 +1,44 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tomli: init at 1.0.4
-Date: Mon, 19 Jul 2021 02:57:21 +0000
-Message-ID: <130581.c882193561@nixpkgs.nixlore.dev>
-In-Reply-To: <130581@nixpkgs.nixlore.dev>
-References: <130581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] move-docs.sh: shellcheck 2166
+Date: Mon, 19 Jul 2021 03:00:19 +0000
+Message-ID: <130595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130581#issuecomment-882193561
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130595
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130581` at bb4f5836 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+This PR is in the series of stdenv shell improvements
+commit from a reject PR commit https://github.com/NixOS/nixpkgs/pull/127736/commits/a37fa9ec98739a6b910dd6a4bf9ee0a852f81ad0
 
-- python38Packages.tomli
-- python39Packages.tomli
+This is coming straight from the book shellcheck 2166
+https://github.com/koalaman/shellcheck/wiki/SC2166
 
---------
+IMO it should be straightforward
 
-Result of `nixpkgs-review pr 130581` at bb4f5836 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm grouping this with another commit https://github.com/NixOS/nixpkgs/pull/127736/commits/ebf3f629a7aa8c052ca0381f395578f5c47e493a
+Since those are very similar
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.tomli
-- python39Packages.tomli
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130595
+base-commit: a54bafe50afe0e7a01579def8ae52cd624b1d48c
