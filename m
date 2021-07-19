@@ -1,44 +1,47 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boolector: 3.2.1 -> 3.2.2
+Subject: Re: [PATCH 0/2] snakemake: 6.5.3 -> 6.6.1
 Date: Mon, 19 Jul 2021 20:25:09 +0000
-Message-ID: <130656.c882836228@nixpkgs.nixlore.dev>
-In-Reply-To: <130656@nixpkgs.nixlore.dev>
-References: <130656@nixpkgs.nixlore.dev>
+Message-ID: <130661.c882836224@nixpkgs.nixlore.dev>
+In-Reply-To: <130661@nixpkgs.nixlore.dev>
+References: <130661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130656#issuecomment-882836228
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130661#issuecomment-882836224
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130656` at 95be87d8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  14 packages built successfully:
+### [6.6.1](https://www.github.com/snakemake/snakemake/compare/v6.6.0...v6.6.1) (2021-07-19)
 
-- boolector
-- glasgow (python38Packages.glasgow)
-- haskellPackages.crackNum
-- haskellPackages.linearEqSolver
-- haskellPackages.sbv
-- haskellPackages.verifiable-expressions
-- python38Packages.nmigen
-- python38Packages.nmigen-boards
-- python38Packages.nmigen-soc
-- python39Packages.glasgow
-- python39Packages.nmigen
-- python39Packages.nmigen-boards
-- python39Packages.nmigen-soc
-- symbiyosys
 
-  1 suggestion:
+### Bug Fixes
 
-- warning: unused-argument
+* avoid superfluous calls of conda info that have slowed down Snakemake since 6.4.1. ([#1099](https://www.github.com/snakemake/snakemake/issues/1099)) ([e990927](https://www.github.com/snakemake/snakemake/commit/e9909273c22a316dbd7301a243498e3c2a372642))
 
-Unused argument: `fetchpatch`.
-Near pkgs/applications/science/logic/boolector/default.nix:1:28:
-```
-  |
-1 | { stdenv, fetchFromGitHub, fetchpatch, lib, python3
-  |                            ^
-```
+## [6.6.0](https://www.github.com/snakemake/snakemake/compare/v6.5.5...v6.6.0) (2021-07-16)
+
+
+### Features
+
+* Allow to mark all output files as temp with --all-temp ([#1097](https://www.github.com/snakemake/snakemake/issues/1097)) ([0ac3b38](https://www.github.com/snakemake/snakemake/commit/0ac3b3806c065d0ec3a551a5992faf30ddcf0576))
+
+### [6.5.5](https://www.github.com/snakemake/snakemake/compare/v6.5.4...v6.5.5) (2021-07-16)
+
+
+### Bug Fixes
+
+* dummy release ([e4dca50](https://www.github.com/snakemake/snakemake/commit/e4dca508f6cbd3427d8580ef61f274f909ec8bab))
+
+### [6.5.4](https://www.github.com/snakemake/snakemake/compare/v6.5.3...v6.5.4) (2021-07-16)
+
+
+### Fixes
+
+* Fixed --touch in combination with temp files (issue 1028) (johanneskoester, iromeo).
+
+### Documentation
+
+* Fix syntax error in docs/conf.py and update sphinx.ext.napoleon import ([#1084](https://www.github.com/snakemake/snakemake/issues/1084)) ([3e3fac2](https://www.github.com/snakemake/snakemake/commit/3e3fac2dbd5a8abad67e252f6181ad14bcfcb711))
+* Improved pepfile (pepschema) documentation (stolarczyk).
