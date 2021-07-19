@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages.compiler-rt missing many libs on i686
-Date: Thu, 15 Jul 2021 20:05:57 +0000
-Message-ID: <97688.c880978628@nixpkgs.nixlore.dev>
-In-Reply-To: <97688@nixpkgs.nixlore.dev>
-References: <97688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mayavi: 4.7.1 -> 4.7.2; vtk -> vtk_9
+Date: Mon, 19 Jul 2021 18:04:57 +0000
+Message-ID: <97602.c882750040@nixpkgs.nixlore.dev>
+In-Reply-To: <97602@nixpkgs.nixlore.dev>
+References: <97602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97688#issuecomment-880978628
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97602#issuecomment-882750040
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We made `compiler-rt-libc` and  `compiler-rt-no-libc` to try to disentangle the bootstrapping vs extra goodies use-cases, but I see in addition to turning things off for the latter, we might to force them on for the former.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
