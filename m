@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] task-spooler: init at 1.0.1
-Date: Mon, 19 Jul 2021 18:05:01 +0000
-Message-ID: <107381.c882750101@nixpkgs.nixlore.dev>
-In-Reply-To: <107381@nixpkgs.nixlore.dev>
-References: <107381@nixpkgs.nixlore.dev>
+Subject: Re: Vim-Plugin YouCompleteMe unavailable: Request Vim Compiled with python (3.6.0+) support
+Date: Mon, 19 Jul 2021 18:06:18 +0000
+Message-ID: <107548.c882751091@nixpkgs.nixlore.dev>
+In-Reply-To: <107548@nixpkgs.nixlore.dev>
+References: <107548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107381#issuecomment-882750101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107548#issuecomment-882751091
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
