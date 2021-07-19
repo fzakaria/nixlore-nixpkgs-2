@@ -1,29 +1,33 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyqtgraph: 0.12.1 -> 0.12.2 and enable tests
-Date: Mon, 19 Jul 2021 12:55:05 +0000
-Message-ID: <130560.rc672271064@nixpkgs.nixlore.dev>
-In-Reply-To: <130560.rc672260010@nixpkgs.nixlore.dev>
-References: <130560@nixpkgs.nixlore.dev> <130560.rc672260010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] althttpd: unstable-2021-05-07 -> unstable-2021-06-09
+Date: Mon, 19 Jul 2021 13:04:12 +0000
+Message-ID: <130637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130560#discussion_r672271064
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130637
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
-> @@ -1,26 +1,58 @@
-> [...]
-> +    export FONTCONFIG_FILE=${fontsConf}
->  
-> -  pythonImportsCheck = [ "pyqtgraph" ];
-> +    # disable 6 tests which try to clone https://github.com/pyqtgraph/test-data
-> +    ${python.interpreter} test.py --pyqt5 \
-> +      -k "not test_ImageItem and not test_ImageItem_axisorder \
-> +      and not test_PlotCurveItem and not test_getArrayRegion \
-> +      and not test_getArrayRegion_axisorder and not test_PolyLineROI"
+###### Motivation for this change
 
-Thanks for the review
+###### Things done
 
-i checked and they dont need to be disabled anymore since the data is included in the repo
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130637
+base-commit: 4a3fbd36ee03cd69c56e46b7672e01ae048c066a
