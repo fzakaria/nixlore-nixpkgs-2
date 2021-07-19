@@ -1,36 +1,43 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: reduce io
-Date: Mon, 19 Jul 2021 06:20:44 +0000
-Message-ID: <130605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: reduce io
+Date: Mon, 19 Jul 2021 06:20:45 +0000
+Message-ID: <130605.patch.213ea52ead85@nixpkgs.nixlore.dev>
+In-Reply-To: <130605@nixpkgs.nixlore.dev>
+References: <130605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130605/commits/213ea52ead85178a2403284705efff968bcd1ab1
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This commit condenses several echo and append to file into a group of echo and one file redirection.
-I think it should be fairly uncontroversial
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130605
-base-commit: 5bd0c66364512d1d8b36e49d6c8ad150f8128fc2
+ pkgs/stdenv/generic/builder.sh | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
+index 79bf21ab4730..2d8d784982a8 100644
+--- a/pkgs/stdenv/generic/builder.sh
++++ b/pkgs/stdenv/generic/builder.sh
+@@ -6,12 +6,14 @@ done
+ 
+ mkdir $out
+ 
+-echo "export SHELL=$shell" > $out/setup
+-echo "initialPath=\"$initialPath\"" >> $out/setup
+-echo "defaultNativeBuildInputs=\"$defaultNativeBuildInputs\"" >> $out/setup
+-echo "defaultBuildInputs=\"$defaultBuildInputs\"" >> $out/setup
+-echo "$preHook" >> $out/setup
+-cat "$setup" >> $out/setup
++{
++    echo "export SHELL=$shell"
++    echo "initialPath=\"$initialPath\""
++    echo "defaultNativeBuildInputs=\"$defaultNativeBuildInputs\""
++    echo "defaultBuildInputs=\"$defaultBuildInputs\""
++    echo "$preHook"
++    cat "$setup"
++} > "$out/setup"
+ 
+ # Allow the user to install stdenv using nix-env and get the packages
+ # in stdenv.
