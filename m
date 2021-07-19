@@ -1,19 +1,30 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 1.8.74 -> 1.9.37
-Date: Mon, 19 Jul 2021 10:42:56 +0000
-Message-ID: <130627.c882444034@nixpkgs.nixlore.dev>
-In-Reply-To: <130627@nixpkgs.nixlore.dev>
-References: <130627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
+Date: Mon, 19 Jul 2021 10:43:08 +0000
+Message-ID: <130625.rc672188603@nixpkgs.nixlore.dev>
+In-Reply-To: <130625.patch.465c9269dd6a@nixpkgs.nixlore.dev>
+References: <130625@nixpkgs.nixlore.dev> <130625.patch.465c9269dd6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130627#issuecomment-882444034
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r672188603
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130627` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/hardware/openrazer.nix b/nixos/modules/hardware/openrazer.nix
+> @@ -49,7 +49,10 @@ in
+>  {
+>    options = {
+>      hardware.openrazer = {
+> -      enable = mkEnableOption "OpenRazer drivers and userspace daemon";
+> +      enable = mkEnableOption ''
+> +        OpenRazer drivers and userspace daemon.
+> +        Any users that wish to make use of the daemon need to be
+> +        members of the "plugdev" group.'';
 
-  1 package built:
-
-- trealla
+```suggestion
+        members of the "plugdev" group.
+        '';
+```
+otherwise LGTM
