@@ -1,28 +1,32 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-template: 0.1.1 -> 0.1.4
-Date: Mon, 19 Jul 2021 21:15:27 +0000
-Message-ID: <130580.rc672636926@nixpkgs.nixlore.dev>
-In-Reply-To: <130580.rc672317025@nixpkgs.nixlore.dev>
-References: <130580@nixpkgs.nixlore.dev> <130580.rc672317025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwuzla: init at unstable-2021-07-01
+Date: Mon, 19 Jul 2021 21:20:33 +0000
+Message-ID: <130663.c882868485@nixpkgs.nixlore.dev>
+In-Reply-To: <130663@nixpkgs.nixlore.dev>
+References: <130663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130580#discussion_r672636926
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130663#issuecomment-882868485
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-template/default.nix b/pkgs/tools/package-management/nix-template/default.nix
-> @@ -8,25 +9,35 @@
-> [...]
->    # needed for nix-prefetch-url
->    postInstall = ''
->      wrapProgram $out/bin/nix-template \
->        --prefix PATH : ${lib.makeBinPath [ nix ]}
-> +
-> +    installShellCompletion --bash --cmd nix-template <($out/bin/nix-template completion bash)
-> +    installShellCompletion --zsh --cmd nix-template <($out/bin/nix-template completion zsh)
-> +    installShellCompletion --fish --cmd nix-template <($out/bin/nix-template completion fish)
+Result of `nixpkgs-review pr 130663` at 38ea87ee run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-i tried it and it works 
-if you decide to keep the current one then you have to change `..template completion` to `..template completions`
+  2 packages built successfully:
+
+- bitwuzla
+- cadical
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/science/logic/bitwuzla/default.nix:3:3:
+```
+  |
+3 | , fetchpatch
+  |   ^
+```
