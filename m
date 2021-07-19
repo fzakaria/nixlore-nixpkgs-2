@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyqtgraph: 0.12.1 -> 0.12.2 and enable tests
-Date: Mon, 19 Jul 2021 12:38:56 +0000
-Message-ID: <130560.rc672259235@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jul 2021 12:40:07 +0000
+Message-ID: <130560.rc672260010@nixpkgs.nixlore.dev>
 In-Reply-To: <130560.patch.e6723a40b1de@nixpkgs.nixlore.dev>
 References: <130560@nixpkgs.nixlore.dev> <130560.patch.e6723a40b1de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130560#discussion_r672259235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130560#discussion_r672260010
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
 > @@ -1,26 +1,58 @@
 > [...]
-> +  checkInputs = [ pytestCheckHook ];
->  
-> -  doCheck = false;  # tries to create windows (QApps) on collection, which fails (probably due to no display)
-> +  checkPhase = ''
-> +    export QT_PLUGIN_PATH="${qt5.qtbase.bin}/${qt5.qtbase.qtPluginPrefix}"
-> +    export QT_QPA_PLATFORM=offscreen
-> +    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
 > +    export FONTCONFIG_FILE=${fontsConf}
+>  
+> -  pythonImportsCheck = [ "pyqtgraph" ];
+> +    # disable 6 tests which try to clone https://github.com/pyqtgraph/test-data
+> +    ${python.interpreter} test.py --pyqt5 \
+> +      -k "not test_ImageItem and not test_ImageItem_axisorder \
+> +      and not test_PlotCurveItem and not test_getArrayRegion \
+> +      and not test_getArrayRegion_axisorder and not test_PolyLineROI"
 
-If you are using `pytestCheckHook` these should be set in `preCheck`.
+Does pytestCheckHook not pick up the test entrypoint correctly, or why do you call it here manually?
+
+If you want to disable tests, add them to `disabledTests`. If you need arbitrary arguments added to the pytest call, use `pytestFlagsArray`.
