@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rename coursier to launcher to cs
-Date: Mon, 28 Jun 2021 11:43:40 +0000
-Message-ID: <92276.c869614047@nixpkgs.nixlore.dev>
-In-Reply-To: <92276@nixpkgs.nixlore.dev>
-References: <92276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi: NixOS drun desktop entry paths fixed
+Date: Mon, 19 Jul 2021 18:05:21 +0000
+Message-ID: <92264.c882750363@nixpkgs.nixlore.dev>
+In-Reply-To: <92264@nixpkgs.nixlore.dev>
+References: <92264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92276#issuecomment-869614047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92264#issuecomment-882750363
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
