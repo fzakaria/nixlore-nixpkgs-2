@@ -1,103 +1,32 @@
-From: "happysalada" <raphael@megzari.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: remove bash version compatibility hack
-Date: Mon, 19 Jul 2021 03:14:57 +0000
-Message-ID: <130596.patch.66d8c2a85cea@nixpkgs.nixlore.dev>
-In-Reply-To: <130596@nixpkgs.nixlore.dev>
-References: <130596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Isabelle: 2020 -> 2021
+Date: Mon, 19 Jul 2021 03:15:46 +0000
+Message-ID: <130583.c882201195@nixpkgs.nixlore.dev>
+In-Reply-To: <130583@nixpkgs.nixlore.dev>
+References: <130583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130596/commits/66d8c2a85cea714c28e4544fa301bb5f3700571c
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130583#issuecomment-882201195
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/setup.sh | 32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+Result of `nixpkgs-review pr 130583` at 9111bd40 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 066ef6ed9eb3..3aca14c1d649 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -555,12 +555,12 @@ _addToEnv() {
-                 #
-                 # TODO(@Ericson2314): Don't special-case native compilation
-                 for pkg in \
--                    ${pkgsBuildBuild+"${pkgsBuildBuild[@]}"} \
--                    ${pkgsBuildHost+"${pkgsBuildHost[@]}"} \
--                    ${pkgsBuildTarget+"${pkgsBuildTarget[@]}"} \
--                    ${pkgsHostHost+"${pkgsHostHost[@]}"} \
--                    ${pkgsHostTarget+"${pkgsHostTarget[@]}"} \
--                    ${pkgsTargetTarget+"${pkgsTargetTarget[@]}"}
-+                    "${pkgsBuildBuild[@]}" \
-+                    "${pkgsBuildHost[@]}" \
-+                    "${pkgsBuildTarget[@]}" \
-+                    "${pkgsHostHost[@]}" \
-+                    "${pkgsHostTarget[@]}" \
-+                    "${pkgsTargetTarget[@]}"
-                 do
-                     if [[ "$visitedPkgs" = *"$pkg"* ]]; then
-                         continue
-@@ -1004,7 +1004,7 @@ configurePhase() {
-         # Old bash empty array hack
-         # shellcheck disable=SC2086
-         local flagsArray=(
--            $configureFlags ${configureFlagsArray+"${configureFlagsArray[@]}"}
-+            $configureFlags "${configureFlagsArray[@]}"
-         )
-         echoCmd 'configure flags' "${flagsArray[@]}"
-         # shellcheck disable=SC2086
-@@ -1034,8 +1034,8 @@ buildPhase() {
-         local flagsArray=(
-             ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
-             SHELL=$SHELL
--            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
--            $buildFlags ${buildFlagsArray+"${buildFlagsArray[@]}"}
-+            $makeFlags "${makeFlagsArray[@]}"
-+            $buildFlags "${buildFlagsArray[@]}"
-         )
- 
-         echoCmd 'build flags' "${flagsArray[@]}"
-@@ -1073,8 +1073,8 @@ checkPhase() {
-         local flagsArray=(
-             ${enableParallelChecking:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
-             SHELL=$SHELL
--            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
--            ${checkFlags:-VERBOSE=y} ${checkFlagsArray+"${checkFlagsArray[@]}"}
-+            $makeFlags "${makeFlagsArray[@]}"
-+            ${checkFlags:-VERBOSE=y} "${checkFlagsArray[@]}"
-             ${checkTarget}
-         )
- 
-@@ -1099,8 +1099,8 @@ installPhase() {
-     # shellcheck disable=SC2086
-     local flagsArray=(
-         SHELL=$SHELL
--        $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
--        $installFlags ${installFlagsArray+"${installFlagsArray[@]}"}
-+        $makeFlags "${makeFlagsArray[@]}"
-+        $installFlags "${installFlagsArray[@]}"
-         ${installTargets:-install}
-     )
- 
-@@ -1207,8 +1207,8 @@ installCheckPhase() {
-         local flagsArray=(
-             ${enableParallelChecking:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
-             SHELL=$SHELL
--            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
--            $installCheckFlags ${installCheckFlagsArray+"${installCheckFlagsArray[@]}"}
-+            $makeFlags "${makeFlagsArray[@]}"
-+            $installCheckFlags "${installCheckFlagsArray[@]}"
-             ${installCheckTarget:-installcheck}
-         )
- 
-@@ -1227,7 +1227,7 @@ distPhase() {
-     # Old bash empty array hack
-     # shellcheck disable=SC2086
-     local flagsArray=(
--        $distFlags ${distFlagsArray+"${distFlagsArray[@]}"} ${distTarget:-dist}
-+        $distFlags "${distFlagsArray[@]}" ${distTarget:-dist}
-     )
- 
-     echo 'dist flags: %q' "${flagsArray[@]}"
+  2 packages marked as broken and skipped:
+
+- isabelle
+- tlaps
+
+  1 package failed to build:
+
+- hol <https://gist.github.com/a12e297b1257eb1f663fd09357db6f04>
+
+  2 packages built successfully:
+
+- nixos-install-tools
+- polyml
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
