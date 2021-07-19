@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hyper has missing libraries
-Date: Mon, 19 Jul 2021 18:06:17 +0000
-Message-ID: <105961.c882751082@nixpkgs.nixlore.dev>
-In-Reply-To: <105961@nixpkgs.nixlore.dev>
-References: <105961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-color-manager: 3.32.0 -> 3.36.0
+Date: Mon, 19 Jul 2021 19:05:33 +0000
+Message-ID: <106015.c882787274@nixpkgs.nixlore.dev>
+In-Reply-To: <106015@nixpkgs.nixlore.dev>
+References: <106015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105961#issuecomment-882751082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106015#issuecomment-882787274
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
