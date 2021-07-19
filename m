@@ -1,40 +1,23 @@
 From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Python's ctypes broken on macOS Big Sur
-Date: Sun, 18 Jul 2021 23:39:22 +0000
-Message-ID: <105038.c882133849@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jul 2021 00:32:04 +0000
+Message-ID: <105038.c882143443@nixpkgs.nixlore.dev>
 In-Reply-To: <105038@nixpkgs.nixlore.dev>
 References: <105038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105038#issuecomment-882133849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105038#issuecomment-882143443
 X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# MacOS Catalina vs MacOS Big Sur
-I set up 2 virtual machines using [OSX-KVM](https://github.com/kholia/OSX-KVM). One with Catalina, and one with Big Sur. Then I installed the latest version of nixpkgs on both VMs.
+This might be the reason ctypes.util.find_library has stopped working on Big Sur:
 
-The Python-version from nixpkgs is exactly the same - but the behaviour when using ctypes.util.find_library is different.
+> New in macOS Big Sur 11.0.1, the system ships with a built-in dynamic linker cache of all system-provided libraries. As part of this change, copies of dynamic libraries are no longer present on the filesystem. Code that attempts to check for dynamic library presence by looking for a file at a path or enumerating a directory will fail. Instead, check for library presence by attempting to dlopen() the path, which will correctly check for the library in the cache. (62986286)
 
-## MacOS Catalina
-- *OS: macOS Catalina 10.15.7 19H15 x86_64*
-- *Kernel: 19.6.0*
-```zsh
-tobias@Catalina ~ % nix-shell -p python39 --run "which python"
-/nix/store/1z0mfkg7hvdh0yzv0gljxpqplv69b4mk-python3-3.9.4/bin/python
+Source: https://developer.apple.com/documentation/macos-release-notes/macos-big-sur-11_0_1-release-notes
 
-tobias@Catalina ~ % nix-shell -p python39 --run "python -c 'import ctypes.util; print(ctypes.util.find_library(\"c\"))'"
-/usr/lib/libc.dylib
-```
-
-## MacOS Big Sur
-- *OS: macOS 11.4 20F71 x86_64*
-- *Kernel: 20.5.0*
-```zsh
-tobias@BigSur ~ % nix-shell -p python39 --run "which python"                                                          
-/nix/store/1z0mfkg7hvdh0yzv0gljxpqplv69b4mk-python3-3.9.4/bin/python
-
-tobias@BigSur ~ % nix-shell -p python39 --run "python -c 'import ctypes.util; print(ctypes.util.find_library(\"c\"))'"
-None
-```
+Also, see:
+- https://developer.apple.com/forums/thread/655588
+- http://ladydebug.com/blog/2021/04/16/big-sur-and-built-in-dynamic-linker-cache/
