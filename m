@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wapm-cli: init at 0.5.0
-Date: Sun, 11 Jul 2021 13:23:03 +0000
-Message-ID: <94675.c877799203@nixpkgs.nixlore.dev>
-In-Reply-To: <94675@nixpkgs.nixlore.dev>
-References: <94675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-dqlite: init at 1.7.0
+Date: Mon, 19 Jul 2021 18:05:04 +0000
+Message-ID: <94924.c882750135@nixpkgs.nixlore.dev>
+In-Reply-To: <94924@nixpkgs.nixlore.dev>
+References: <94924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94675#issuecomment-877799203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94924#issuecomment-882750135
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
