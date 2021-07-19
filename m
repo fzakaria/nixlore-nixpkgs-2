@@ -1,23 +1,74 @@
 From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Python's ctypes broken on macOS Big Sur
-Date: Mon, 19 Jul 2021 00:32:04 +0000
-Message-ID: <105038.c882143443@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jul 2021 00:55:44 +0000
+Message-ID: <105038.c882149215@nixpkgs.nixlore.dev>
 In-Reply-To: <105038@nixpkgs.nixlore.dev>
 References: <105038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105038#issuecomment-882143443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105038#issuecomment-882149215
 X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be the reason ctypes.util.find_library has stopped working on Big Sur:
+Digging into the source code in Python ctypes, we see the following code that is responsible for `None` being returned:
+```py
+# /nix/store/1z0mfkg7hvdh0yzv0gljxpqplv69b4mk-python3-3.9.4/lib/python3.9/ctypes/macholib/dyld.py
 
-> New in macOS Big Sur 11.0.1, the system ships with a built-in dynamic linker cache of all system-provided libraries. As part of this change, copies of dynamic libraries are no longer present on the filesystem. Code that attempts to check for dynamic library presence by looking for a file at a path or enumerating a directory will fail. Instead, check for library presence by attempting to dlopen() the path, which will correctly check for the library in the cache. (62986286)
+# ...
 
-Source: https://developer.apple.com/documentation/macos-release-notes/macos-big-sur-11_0_1-release-notes
+try:
+    from _ctypes import _dyld_shared_cache_contains_path
+except ImportError:
+    def _dyld_shared_cache_contains_path(*args):
+        raise NotImplementedError
 
-Also, see:
-- https://developer.apple.com/forums/thread/655588
-- http://ladydebug.com/blog/2021/04/16/big-sur-and-built-in-dynamic-linker-cache/
+# ...
+
+def dyld_find(name, executable_path=None, env=None):
+    """
+    Find a library or framework using dyld semantics
+    """
+    for path in dyld_image_suffix_search(chain(
+                dyld_override_search(name, env),
+                dyld_executable_path_search(name, executable_path),
+                dyld_default_search(name, env),
+            ), env):
+
+        if os.path.isfile(path):
+            return path
+        try:
+            if _dyld_shared_cache_contains_path(path):
+                return path
+        except NotImplementedError:
+            pass
+# ...
+```
+Notice that `os.path.isfile` will work on MacOS Catalina, but it won't work on MacOS Big Sur, since the shared libraries are no longer present as files in the file system.
+
+The `_dyld_shared_cache_contains_path`-function here seems to be an attempted solution for MacOS Big Sur. Notice that in case this function fails to import on MacOS Big Sur, dyld_find will simply return None.
+
+Let's verify that this import actually fails:
+```sh
+tobias@Catalina ~ % nix-shell -p python39 --run "python -c 'from _ctypes import _dyld_shared_cache_contains_path'"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ImportError: cannot import name '_dyld_shared_cache_contains_path' from '_ctypes' (/nix/store/1z0mfkg7hvdh0yzv0gljxpqplv69b4mk-python3-3.9.4/lib/python3.9/lib-dynload/_ctypes.cpython-39-darwin.so)
+```
+```sh
+tobias@BigSur ~ % nix-shell -p python39 --run "python -c 'from _ctypes import _dyld_shared_cache_contains_path'"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ImportError: cannot import name '_dyld_shared_cache_contains_path' from '_ctypes' (/nix/store/1z0mfkg7hvdh0yzv0gljxpqplv69b4mk-python3-3.9.4/lib/python3.9/lib-dynload/_ctypes.cpython-39-darwin.so)
+```
+As expected, we get an import error, which explains why `ctypes.util.find_library()` always returns None on MacOS Big Sur.
+
+### Why find_library works on /usr/bin/python3
+_dyld_shared_cache_contains_path seems to exist on both the Catalina and Big Sur versions of Python 3.8.2
+```sh
+tobias@Catalina ~ % /usr/bin/python3 -c 'from _ctypes import _dyld_shared_cache_contains_path'
+```
+```sh
+tobias@BigSur ~ % /usr/bin/python3 -c 'from _ctypes import _dyld_shared_cache_contains_path'
+```
