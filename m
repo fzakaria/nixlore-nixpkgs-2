@@ -1,211 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arj: init at 3.10.22
-Date: Mon, 19 Jul 2021 18:04:19 +0000
-Message-ID: <130647.c882749598@nixpkgs.nixlore.dev>
-In-Reply-To: <130647@nixpkgs.nixlore.dev>
-References: <130647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] RFC: nixos: stop defaulting to group "nogroup" for users
+Date: Mon, 19 Jul 2021 18:33:41 +0000
+Message-ID: <130649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130647#issuecomment-882749598
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130649
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130647` at c17a15ee run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Separate users shouldn't accidentally share files via the "nogroup"
+group, so stop using it by default.
 
-  1 package built successfully:
+With this change we force the (human) user to think about which group a
+new (NixOS) user should belong to since "nogroup" is seldomly the right
+choice.
 
-- arj
+###### Things done
 
-  20 suggestions:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:52:5:
-```
-   |
-52 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:67:5:
-```
-   |
-67 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:72:5:
-```
-   |
-72 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:37:5:
-```
-   |
-37 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:17:5:
-```
-   |
-17 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:47:5:
-```
-   |
-47 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:62:5:
-```
-   |
-62 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:27:5:
-```
-   |
-27 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:32:5:
-```
-   |
-32 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:92:5:
-```
-   |
-92 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:42:5:
-```
-   |
-42 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:82:5:
-```
-   |
-82 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:77:5:
-```
-   |
-77 |     (fetchpatch {
-   |     ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-automake is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/tools/archivers/arj/default.nix:128:3:
-```
-    |
-128 |   buildInputs = [ autoconf automake ];
-    |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:97:5:
-```
-   |
-97 |     (fetchpatch {
-   |     ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-autoconf is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/tools/archivers/arj/default.nix:128:3:
-```
-    |
-128 |   buildInputs = [ autoconf automake ];
-    |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:12:5:
-```
-   |
-12 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:22:5:
-```
-   |
-22 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:87:5:
-```
-   |
-87 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/archivers/arj/default.nix:57:5:
-```
-   |
-57 |     (fetchpatch {
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 130647` at c17a15ee run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- arj
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130649
+base-commit: 6cc55fd6380dd892f1d41ba7d07efa2a813d38fe
