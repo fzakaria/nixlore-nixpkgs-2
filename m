@@ -1,38 +1,39 @@
-From: "mpoquet" <mpoquet@users.noreply.github.com>
+From: "Millian Poquet" <millian.poquet@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] simgrid: 3.27 -> 3.28 + fixes
-Date: Mon, 19 Jul 2021 12:12:56 +0000
-Message-ID: <130634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] simgrid: 3.27 -> 3.28
+Date: Mon, 19 Jul 2021 12:12:57 +0000
+Message-ID: <130634.patch.2d05c2d535ad@nixpkgs.nixlore.dev>
+In-Reply-To: <130634@nixpkgs.nixlore.dev>
+References: <130634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130634/commits/2d05c2d535ad311daaa98928f3706a52967459fe
 X-GitHub-Login: mpoquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Keep SimGrid's package up-to-date in nixpkgs.
-- Fix issues with the SimGrid package
-  - One dependency needed by end users (`boost`) was not propagated.
-  - Invalid smpi binaries generated (bad paths)
-  - Build performance (tests were never compiled in parallel)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130634
-base-commit: 0f1b1f4803436c928f4f775c2388cadac88e6c8c
+ pkgs/applications/science/misc/simgrid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
+index 76937d19651b..4ea121c8fd14 100644
+--- a/pkgs/applications/science/misc/simgrid/default.nix
++++ b/pkgs/applications/science/misc/simgrid/default.nix
+@@ -18,14 +18,14 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "simgrid";
+-  version = "3.27";
++  version = "3.28";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "13nwsyk030fhl3srhpc28j5s6594z0m38606f4ygc4qhv9wxw011";
++    sha256 = "0vylwgd4i89bvhbgfay0wq953324dwfmmr8jp9b4vvlc9m0017r9";
+   };
+ 
+   nativeBuildInputs = [ cmake perl python3 boost valgrind ]
