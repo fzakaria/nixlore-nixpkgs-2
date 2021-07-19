@@ -1,30 +1,59 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rm-improved: init at 0.13.0
-Date: Mon, 19 Jul 2021 14:06:30 +0000
-Message-ID: <130641.rc672329830@nixpkgs.nixlore.dev>
-In-Reply-To: <130641.patch.0b39735cdddc@nixpkgs.nixlore.dev>
-References: <130641@nixpkgs.nixlore.dev> <130641.patch.0b39735cdddc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: fix build on darwin
+Date: Mon, 19 Jul 2021 14:11:59 +0000
+Message-ID: <130639.c882581834@nixpkgs.nixlore.dev>
+In-Reply-To: <130639@nixpkgs.nixlore.dev>
+References: <130639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130641#discussion_r672329830
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130639#issuecomment-882581834
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rm-improved/default.nix b/pkgs/applications/misc/rm-improved/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  };
-> +
-> +  meta = {
-> +    description = "rip is a command-line deletion tool focused on safety, ergonomics, and performance";
-> +    longDescription = "rip is a command-line deletion tool focused on safety, ergonomics, and performance. It favors a simple interface, and does not implement the xdg-trash spec or attempt to achieve the same goals.";
-> +    homepage = "https://github.com/nivekuil/rip";
-> +    maintainers = with maintainers; [ nils-degroot ];
-> +    license = licenses.gpl3;
+Result of `nixpkgs-review pr 130639` at e478662e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    license = licenses.gpl3Plus;
+  1 package failed to build:
+
+- diffoscopeMinimal <https://gist.github.com/57cc526490481b1bcd41b3cb7deb58ff>
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/tools/misc/diffoscope/default.nix:29:5:
 ```
-ambiguity is deprecated in this case. Per cargo metadata, that codebase is "or any later version".
+   |
+29 |     ./ignore_links.patch
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 130639` at e478662e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- diffoscopeMinimal <https://gist.github.com/e150de244d6651415eb643053bc76460>
+
+  1 package built successfully:
+
+- diffoscope
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/tools/misc/diffoscope/default.nix:29:5:
+```
+   |
+29 |     ./ignore_links.patch
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
