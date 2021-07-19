@@ -1,74 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-airflow: 2.1.1rc1 -> 2.1.2
-Date: Mon, 19 Jul 2021 20:17:14 +0000
-Message-ID: <130658.c882831327@nixpkgs.nixlore.dev>
-In-Reply-To: <130658@nixpkgs.nixlore.dev>
-References: <130658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inkcut: use 'lpr' from closure
+Date: Mon, 19 Jul 2021 20:21:49 +0000
+Message-ID: <130660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130658#issuecomment-882831327
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130660
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130658` at 748eaa71 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built successfully:
+To fix plotting via CUPS, closes #130351
 
-- apache-airflow
-- python38Packages.apache-airflow
-- python39Packages.apache-airflow
+###### Things done
 
-  2 suggestions:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern 'importlib_metadata~=1.7' doesn't match anything in file 'setup.cfg'
-Near pkgs/development/python-modules/apache-airflow/default.nix:225:0:
-```
-    |
-225 |     description = "Programmatically author, schedule and monitor data pipelines";
-    | ^
-```
-- warning: unused-argument
-
-Unused argument: `writeText`.
-Near pkgs/development/python-modules/apache-airflow/default.nix:6:3:
-```
-  |
-6 | , writeText
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 130658` at 748eaa71 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- apache-airflow
-- python38Packages.apache-airflow
-- python39Packages.apache-airflow
-
-  2 suggestions:
-
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern 'importlib_metadata~=1.7' doesn't match anything in file 'setup.cfg'
-Near pkgs/development/python-modules/apache-airflow/default.nix:225:0:
-```
-    |
-225 |     description = "Programmatically author, schedule and monitor data pipelines";
-    | ^
-```
-- warning: unused-argument
-
-Unused argument: `writeText`.
-Near pkgs/development/python-modules/apache-airflow/default.nix:6:3:
-```
-  |
-6 | , writeText
-  |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130660
+base-commit: 15f88843905ba344fac89cac17f9d9e5fda63731
