@@ -1,37 +1,50 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/klipper: Tweaks
-Date: Mon, 19 Jul 2021 08:23:31 +0000
-Message-ID: <130616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] klipper: unstable-2021-01-31 -> unstable-2021-07-15
+Date: Mon, 19 Jul 2021 08:23:32 +0000
+Message-ID: <130616.patch.942d45f74e99@nixpkgs.nixlore.dev>
+In-Reply-To: <130616@nixpkgs.nixlore.dev>
+References: <130616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130616/commits/942d45f74e994725c27d085a30c25d6615780bdc
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Building a new printer, and this time it's powered by NixOS and not Yocto :stuck_out_tongue:
-
-Anyways, this PR extends `services.klipper` to facilitate the use of alternative integrations (e.g., Moonraker). New options are added to allow the configuration of `--input-tty`, `--api-server`, as well as the user/group Klipper will run as.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130616
-base-commit: 7e2e486bbf84f6ec694bb30085f8faa5ce2a805f
+ pkgs/servers/klipper/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
+index 63ad531bbefe..f120454ac84a 100644
+--- a/pkgs/servers/klipper/default.nix
++++ b/pkgs/servers/klipper/default.nix
+@@ -5,14 +5,14 @@
+ , unstableGitUpdater
+ }:
+ stdenv.mkDerivation rec {
+-  name = "klipper";
+-  version = "unstable-2021-01-31";
++  pname = "klipper";
++  version = "unstable-2021-07-15";
+ 
+   src = fetchFromGitHub {
+     owner = "KevinOConnor";
+     repo = "klipper";
+-    rev = "ef4d9c3abd30ae8a485020fd9ff2fb4529a143b3";
+-    sha256 = "sha256-puAkSGL0DD0JUWejPdzr7zKIW2UP2soBBtgm2msUKzA=";
++    rev = "dafb74e3aba707db364ed773bb2135084ac0fffa";
++    sha256 = "sha256-wF5I8Mo89ohhysBRDMtkCDbCW9SKWrdYdbifmxCPJBc=";
+   };
+ 
+   # We have no LTO on i686 since commit 22284b0
+@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "The Klipper 3D printer firmware";
+     homepage = "https://github.com/KevinOConnor/klipper";
+-    maintainers = with maintainers; [ lovesegfault ];
++    maintainers = with maintainers; [ lovesegfault zhaofengli ];
+     platforms = platforms.linux;
+     license = licenses.gpl3Only;
+   };
