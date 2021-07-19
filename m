@@ -1,35 +1,37 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.tezos-*: init at 8.3
-Date: Mon, 19 Jul 2021 13:53:19 +0000
-Message-ID: <130640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fix tezos-rust-libs to work with tezos-sapling
+Date: Mon, 19 Jul 2021 13:53:20 +0000
+Message-ID: <130640.patch.29114d6d7a1f@nixpkgs.nixlore.dev>
+In-Reply-To: <130640@nixpkgs.nixlore.dev>
+References: <130640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130640/commits/29114d6d7a1f51d80b3457d63ee733e1d6a97651
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds all the tezos packages needed to build ligo
-
-###### Things done
-
-- [x Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130640
-base-commit: 94675cc77a57461bb9b25934e3cf9a574d799382
+ pkgs/development/libraries/tezos-rust-libs/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/tezos-rust-libs/default.nix b/pkgs/development/libraries/tezos-rust-libs/default.nix
+index bd406d632455..67826f07a433 100644
+--- a/pkgs/development/libraries/tezos-rust-libs/default.nix
++++ b/pkgs/development/libraries/tezos-rust-libs/default.nix
+@@ -19,10 +19,11 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   postInstall = ''
+-    mkdir $out/lib/tezos-rust-libs
+     cp -r rustc-bls12-381/include $out/include
+-    cp $out/lib/librustc_bls12_381.a $out/lib/tezos-rust-libs
+-    cp $out/lib/librustzcash.a $out/lib/tezos-rust-libs
++    cp -r librustzcash/include $out
++    cp -r $out/lib $out/tmp
++    mkdir $out/lib/tezos-rust-libs
++    mv $out/tmp/ $out/lib/tezos-rust-libs/
+   '';
+ 
+   doCheck = true;
