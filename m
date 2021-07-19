@@ -1,39 +1,36 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swaybg: 1.0 -> 1.1
-Date: Mon, 19 Jul 2021 12:40:16 +0000
-Message-ID: <130636.patch.88d3e7cf766b@nixpkgs.nixlore.dev>
-In-Reply-To: <130636@nixpkgs.nixlore.dev>
-References: <130636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqtgraph: 0.12.1 -> 0.12.2 and enable tests
+Date: Mon, 19 Jul 2021 12:41:23 +0000
+Message-ID: <130560.rc672261011@nixpkgs.nixlore.dev>
+In-Reply-To: <130560.patch.e6723a40b1de@nixpkgs.nixlore.dev>
+References: <130560@nixpkgs.nixlore.dev> <130560.patch.e6723a40b1de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130636/commits/88d3e7cf766b2f74d5c0ee0c741767fe2d265703
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130560#discussion_r672261011
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/sway/bg.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
+> @@ -1,26 +1,58 @@
+> [...]
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/pyqtgraph/pyqtgraph/commit/2de5cd78da92b48e48255be2f41ae332cf8bb675.patch";
+> +      sha256 = "1hy86psqyl6ipvbg23zvackkd6f7ajs6qll0mbs0x2zmrj92hk00";
+> +    })
+> +  ];
+> +
+> +  propagatedBuildInputs = [ numpy pyqt5 scipy pyopengl ];
 
-diff --git a/pkgs/applications/window-managers/sway/bg.nix b/pkgs/applications/window-managers/sway/bg.nix
-index c27405307919..1d5dea76b379 100644
---- a/pkgs/applications/window-managers/sway/bg.nix
-+++ b/pkgs/applications/window-managers/sway/bg.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "swaybg";
--  version = "1.0";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "swaywm";
-     repo = "swaybg";
--    rev = version;
--    sha256 = "1lmqz5bmig90gq2m7lwf02d2g7z4hzf8fhqz78c8vk92c6p4xwbc";
-+    rev = "v${version}";
-+    sha256 = "17508q9wsw6c1lsxlcbxj74z2naqhwi5c7lkbq24m4lk8qmy0576";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-scanner ];
+```suggestion
+  propagatedBuildInputs = [
+    numpy
+    pyopengl 
+    pyqt5
+    scipy
+  ];
+```
+
+One package per line, simplifies diffs and merges.
