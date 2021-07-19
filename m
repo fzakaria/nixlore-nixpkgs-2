@@ -1,46 +1,83 @@
 From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Python's ctypes broken on macOS Big Sur
-Date: Mon, 19 Jul 2021 02:06:04 +0000
-Message-ID: <105038.c882175717@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jul 2021 10:34:38 +0000
+Message-ID: <105038.c882439382@nixpkgs.nixlore.dev>
 In-Reply-To: <105038@nixpkgs.nixlore.dev>
 References: <105038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105038#issuecomment-882175717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105038#issuecomment-882439382
 X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python's configure-script seems to automatically define `HAVE_DYLD_SHARED_CACHE_CONTAINS_PATH` if it can import `_dyld_shared_cache_contains_path` from `<mach-o/dyld.h>`.
-https://github.com/python/cpython/blob/2c2055884420f22afb4d2045bbdab7aa1394cb63/configure.ac#L3790-L3794
-
-This probably means that if the build server used to populate the nixpkgs cache itself was running on Big Sur, then ctypes.util.find_library would automatically work in nixpkgs.python39.
-
-To better understand why this define-flag exists in the first place, consider the following:
+A more polymorphic/cross-compatible alternative to using `_dyld_shared_cache_contains_path` from `mach-o/dyld` is to use `dlopen`, as described in the MacOS Big Sur 11.0.1 release notes:
 ```c
-// main.c
+// library_exists.c
 #include <stdio.h>
-#include <mach-o/dyld.h>
+#include <dlfcn.h>
 
-void not_used(void) {
-  _dyld_shared_cache_contains_path("test");
+int library_exists(const char* path) {
+    void* handle = dlopen(path, RTLD_LAZY);
+    if (handle != NULL) {
+        dlclose(handle);
+        return 1;
+    }
+    return 0;
 }
 
-int main(void) {
-  printf("Hello world\n");
-  return 0;
+int main(int argc, char** argv) {
+    const char* path = argv[1];
+    if (library_exists(path)) {
+        printf("Library (%s) exists\n", path);
+    } else {
+        printf("Library (%s) not found\n", path);
+    }
+    return 0;
 }
 ```
-Trying to compile this on MacOS Big Sur works fine:
+As we can see below, this can be compiled on either Big Sur or Catalina - and does not require any define-flags when compiling
+
+### Catalina
 ```sh
-tobias@BigSur ctest % clang main.c
+tobias@Catalina ctest % clang library_exists.c -o library_exists
+tobias@Catalina ctest % ./library_exists /usr/lib/libc.dylib
+Library (/usr/lib/libc.dylib) exists
+tobias@Catalina ctest % ./library_exists /usr/lib/libc1.dylib
+Library (/usr/lib/libc1.dylib) not found
 ```
-But trying to compile it on MacOS Catalina is a different story:
+### Big Sur
 ```sh
-tobias@Catalina ctest % clang main.c
-main.c:5:3: error: implicit declaration of function '_dyld_shared_cache_contains_path' is invalid in C99 [-Werror,-Wimplicit-function-declaration]
-  _dyld_shared_cache_contains_path("test");
-  ^
-1 error generated.
+tobias@BigSur ctest % clang library_exists.c -o library_exists
+tobias@BigSur ctest % ./library_exists /usr/lib/libc.dylib
+Library (/usr/lib/libc.dylib) exists
+tobias@BigSur ctest % ./library_exists /usr/lib/libc1.dylib
+Library (/usr/lib/libc1.dylib) not found
+```
+### ctypes change
+Imagine that we have wrapped this function into a CPython function importable from `_ctypes`:
+```py
+# lib/python3.9/ctypes/macholib/dyld.py
+# ...
+
+from _ctypes import library_exists
+
+# ...
+
+def dyld_find(name, executable_path=None, env=None):
+    """
+    Find a library or framework using dyld semantics
+    """
+    for path in dyld_image_suffix_search(chain(
+                dyld_override_search(name, env),
+                dyld_executable_path_search(name, executable_path),
+                dyld_default_search(name, env),
+            ), env):
+
+        if library_exists(path):
+            return path
+
+# ...
+
 ```
