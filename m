@@ -1,37 +1,73 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] moonraker: init at unstable-2021-07-18, nixos/moonraker: init
-Date: Mon, 19 Jul 2021 08:30:57 +0000
-Message-ID: <130617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.streaming-form-data: init at 1.8.1
+Date: Mon, 19 Jul 2021 08:30:58 +0000
+Message-ID: <130617.patch.d96f1bc3211f@nixpkgs.nixlore.dev>
+In-Reply-To: <130617@nixpkgs.nixlore.dev>
+References: <130617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130617/commits/d96f1bc3211f55fd1d67624a0d8a8a646ab2c676
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Moonraker](https://github.com/Arksine/moonraker) is an HTTP API server for Klipper, and [fluidd](https://github.com/cadriel/fluidd) is a web-based client that uses the API.
-
-#130616 is required to be able to configure the Klipper module to work with Moonraker.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130617
-base-commit: 4aaf52423efdb7dacf209ad0ce3e5eb109069dfe
+ .../streaming-form-data/default.nix           | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/streaming-form-data/default.nix
+
+diff --git a/pkgs/development/python-modules/streaming-form-data/default.nix b/pkgs/development/python-modules/streaming-form-data/default.nix
+new file mode 100644
+index 000000000000..2f52d4aeb308
+--- /dev/null
++++ b/pkgs/development/python-modules/streaming-form-data/default.nix
+@@ -0,0 +1,34 @@
++{ lib, fetchFromGitHub, buildPythonPackage, pythonOlder,
++cython, numpy, pytest, requests-toolbelt }:
++
++buildPythonPackage rec {
++  pname = "streaming-form-data";
++  version = "1.8.1";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "siddhantgoel";
++    repo = "streaming-form-data";
++    rev = "v${version}";
++    sha256 = "1wnak8gwkc42ihgf0g9r7r858hxbqav2xdgqa8azid8v2ff6iq4d";
++  };
++
++  nativeBuildInputs = [ cython ];
++
++  propagatedBuildInputs = [ requests-toolbelt ];
++
++  checkInputs = [ numpy pytest ];
++
++  checkPhase = ''
++    make test
++  '';
++
++  pythonImportsCheck = [ "streaming_form_data" ];
++
++  meta = with lib; {
++    description = "Streaming parser for multipart/form-data";
++    homepage = "https://github.com/siddhantgoel/streaming-form-data";
++    license = licenses.mit;
++    maintainers = with maintainers; [ zhaofengli ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ff292debd202..ebbf5b5e76ef 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8402,6 +8402,8 @@ in {
+ 
+   stravalib = callPackage ../development/python-modules/stravalib { };
+ 
++  streaming-form-data = callPackage ../development/python-modules/streaming-form-data { };
++
+   streamz = callPackage ../development/python-modules/streamz { };
+ 
+   strict-rfc3339 = callPackage ../development/python-modules/strict-rfc3339 { };
