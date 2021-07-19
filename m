@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xenia(Xbox 360 emulator)
-Date: Tue, 13 Jul 2021 18:04:14 +0000
-Message-ID: <108212.c879291850@nixpkgs.nixlore.dev>
-In-Reply-To: <108212@nixpkgs.nixlore.dev>
-References: <108212@nixpkgs.nixlore.dev>
+Subject: Re: Doomsday Engine
+Date: Mon, 19 Jul 2021 18:06:22 +0000
+Message-ID: <108391.c882751142@nixpkgs.nixlore.dev>
+In-Reply-To: <108391@nixpkgs.nixlore.dev>
+References: <108391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108212#issuecomment-879291850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108391#issuecomment-882751142
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
