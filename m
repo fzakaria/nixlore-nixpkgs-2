@@ -1,30 +1,37 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "skogsbrus" <skogsbrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnonograms: init at 1.4.5
-Date: Fri, 16 Jul 2021 09:05:29 +0000
-Message-ID: <122625.rc671089302@nixpkgs.nixlore.dev>
-In-Reply-To: <122625.rc630820758@nixpkgs.nixlore.dev>
-References: <122625@nixpkgs.nixlore.dev> <122625.rc630820758@nixpkgs.nixlore.dev>
+Subject: Re: Cisco Webex Client for Linux
+Date: Mon, 19 Jul 2021 14:51:34 +0000
+Message-ID: <122744.c882612639@nixpkgs.nixlore.dev>
+In-Reply-To: <122744@nixpkgs.nixlore.dev>
+References: <122744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122625#discussion_r671089302
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122744#issuecomment-882612639
+X-GitHub-Login: skogsbrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gnonograms/default.nix b/pkgs/games/gnonograms/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    repo = "gnonograms";
-> +    rev = "v${version}";
-> +    sha256 = "1ly3inp6dvjrixdysz5hdfwlhbs49ks0lf8062z2iq6gaf8ivkb2";
-> +  };
-> +
-> +  # Don't update mime/desktop/icon/schemas caches
-> +  postPatch = ''
-> +    sed -i '/post_install/d' meson.build
+Completely new to Nix, but am interested in this as well!
 
-Thanks @jtojnar, this is good to know.
-It should be fixed now.
+I haven't tried it at my day job, but the app has worked well in my limited testing. ~The audio device names look very unfamiliar, but they do map correctly to my mic and speaker.~ [ edit: seems like these unfamiliar names relate to nixos in general rather than webex ]
 
-Also wow, gsettings is _very_ complex..
+Had to change the version and shasum since the package has been updated though. It seems they don't publish versioned urls.
+```
+  src = fetchurl {
+    url = "https://binaries.webex.com/WebexDesktop-Ubuntu-Official-Package/Webex.deb";
+    sha256 = "5b15f4f71024685baa3675e2e1f33d0572cb75943b618ccf67673b04c70904cc";
+  };
+```
+Ran it like so first:
+`nix-build -E 'with import <nixpkgs> {}; callPackage ./webex.nix`
+`./result/bin/webex`
+
+Then installed it with home-manager:
+```
+  home-manager.users.skogsbrus = { pkgs, ... }: {
+    home.packages = [
+      (pkgs.callPackage ./webex.nix {})
+    ];
+  };
+```
