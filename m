@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] applications/networking: /s/name/pname&version/
-Date: Tue, 20 Jul 2021 16:27:13 +0000
-Message-ID: <129359.merged.1626798433@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jul 2021 18:48:35 +0000
+Message-ID: <129359.c883615871@nixpkgs.nixlore.dev>
 In-Reply-To: <129359@nixpkgs.nixlore.dev>
 References: <129359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129359
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129359#issuecomment-883615871
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ab5f5fb163ddc8e285c087a0e984a505ee779b77.
+thanks a lot for merging this.
