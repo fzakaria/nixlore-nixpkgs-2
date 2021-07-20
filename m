@@ -1,27 +1,20 @@
-From: "heph2" <heph2@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added Telescope, a w3m-like gemini client
-Date: Tue, 20 Jul 2021 16:50:36 +0000
-Message-ID: <130630.rc673295332@nixpkgs.nixlore.dev>
-In-Reply-To: <130630.rc672943479@nixpkgs.nixlore.dev>
-References: <130630@nixpkgs.nixlore.dev> <130630.rc672943479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] palemoon: 29.2.1 -> 29.3.0
+Date: Tue, 20 Jul 2021 16:50:54 +0000
+Message-ID: <130816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130630#discussion_r673295332
-X-GitHub-Login: heph2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130816
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/telescope/default.nix b/pkgs/applications/networking/browsers/telescope/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    libevent
-> +    libressl
-> +    ncurses
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Telescope is a w3m-like browser for Gemini";
-> +    homepage = "telescope.omarpolo.com";
+Bot-based backport to `release-21.05`, triggered by a label in #130783.
 
-Thanks for the suggestions!
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130816
+base-commit: f3414d7d2b4d4014fbca6f28c51cf2445602051d
