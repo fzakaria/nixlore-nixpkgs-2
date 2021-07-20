@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] abcm2ps: 8.14.11 -> 8.14.12
-Date: Tue, 20 Jul 2021 08:59:59 +0000
-Message-ID: <130736.patch.9d69d3e488a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] abcm2ps: correct license
+Date: Tue, 20 Jul 2021 09:00:00 +0000
+Message-ID: <130736.patch.82147a26802f@nixpkgs.nixlore.dev>
 In-Reply-To: <130736@nixpkgs.nixlore.dev>
 References: <130736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130736/commits/9d69d3e488a78b0a31b631fdaff839320c06efdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130736/commits/82147a26802fb2cc5b40e8fe561e97261184612b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/abcm2ps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/audio/abcm2ps/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/audio/abcm2ps/default.nix b/pkgs/tools/audio/abcm2ps/default.nix
-index 08f8e03885ee..da9fb934ce28 100644
+index da9fb934ce28..b94d514e8ece 100644
 --- a/pkgs/tools/audio/abcm2ps/default.nix
 +++ b/pkgs/tools/audio/abcm2ps/default.nix
-@@ -2,13 +2,13 @@
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "abcm2ps";
--  version = "8.14.11";
-+  version = "8.14.12";
- 
-   src = fetchFromGitHub {
-     owner = "leesavide";
-     repo = "abcm2ps";
-     rev = "v${version}";
--    sha256 = "0lzzr2nkfg27gljcrdxkmli1wp08vap3vgxq1zgkv7f43rbm0qnw";
-+    sha256 = "sha256-RELWtI+S2cbG7cXCehXymvWRdair28UaDZRVr5xt9Tk=";
-   };
- 
-   configureFlags = [
+   meta = with lib; {
+     homepage = "http://moinejf.free.fr/";
+-    license = licenses.gpl3;
++    license = licenses.lgpl3Plus;
+     description = "A command line program which converts ABC to music sheet in PostScript or SVG format";
+     platforms = platforms.unix;
+     maintainers = [ maintainers.dotlambda ];
