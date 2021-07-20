@@ -1,31 +1,34 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reckon: deprecate phases
-Date: Tue, 20 Jul 2021 09:57:38 +0000
-Message-ID: <130744.patch.abdbec434af6@nixpkgs.nixlore.dev>
-In-Reply-To: <130744@nixpkgs.nixlore.dev>
-References: <130744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] papertrail: deprecate phases
+Date: Tue, 20 Jul 2021 09:59:19 +0000
+Message-ID: <130745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130744/commits/abdbec434af6a4efe5086d2c1718d587b832a07a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130745
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/reckon/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+#28910
 
-diff --git a/pkgs/tools/text/reckon/default.nix b/pkgs/tools/text/reckon/default.nix
-index b37928fc7c5b..3af64e39ed17 100644
---- a/pkgs/tools/text/reckon/default.nix
-+++ b/pkgs/tools/text/reckon/default.nix
-@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
-   pname = "reckon";
-   version = (import ./gemset.nix).reckon.version;
- 
--  phases = [ "installPhase" ];
-+  dontUnpack = true;
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130745
+base-commit: ba7bd30a6808af3d41f68f49fa24022bb1c7b6d3
