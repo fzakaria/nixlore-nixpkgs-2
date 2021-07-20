@@ -1,34 +1,31 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubidump: deprecate phases
-Date: Tue, 20 Jul 2021 10:11:05 +0000
-Message-ID: <130749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubidump: deprecate phases
+Date: Tue, 20 Jul 2021 10:11:06 +0000
+Message-ID: <130749.patch.833a6087b9d8@nixpkgs.nixlore.dev>
+In-Reply-To: <130749@nixpkgs.nixlore.dev>
+References: <130749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130749/commits/833a6087b9d8e4d8785370552efd77a50b043dd1
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130749
-base-commit: 81dc87436c52f7bff9354fae208508df04fc0305
+ pkgs/tools/filesystems/ubidump/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/filesystems/ubidump/default.nix b/pkgs/tools/filesystems/ubidump/default.nix
+index 6a6409ad3251..bf141c8d94d7 100644
+--- a/pkgs/tools/filesystems/ubidump/default.nix
++++ b/pkgs/tools/filesystems/ubidump/default.nix
+@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   propagatedBuildInputs = with python3.pkgs; [ crcmod python-lzo ];
+ 
+-  phases = [ "unpackPhase" "patchPhase" "installPhase" "installCheckPhase" ];
++  dontBuild = true;
+ 
+   patchPhase = ''
+     sed -i '1s;^;#!${python3.interpreter}\n;' ubidump.py
