@@ -1,31 +1,52 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: don't use meta.homepage in fetchurl
-Date: Tue, 20 Jul 2021 21:57:11 +0000
-Message-ID: <130874.patch.f32f7553c55c@nixpkgs.nixlore.dev>
-In-Reply-To: <130874@nixpkgs.nixlore.dev>
-References: <130874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] girara: 0.3.5 -> 0.3.6
+Date: Tue, 20 Jul 2021 21:58:12 +0000
+Message-ID: <130860.c883734164@nixpkgs.nixlore.dev>
+In-Reply-To: <130860@nixpkgs.nixlore.dev>
+References: <130860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130874/commits/f32f7553c55c02f8627a4e7c05f93c45d5941140
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130860#issuecomment-883734164
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/cmake/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 130860` at 7700d6cf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 3b2c8ac2ce53..2de586f97cbf 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   version = "3.19.7";
- 
-   src = fetchurl {
--    url = "${meta.homepage}files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
-+    url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
-     # compare with https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}-SHA-256.txt
-     sha256 = "sha256-WKFfDVagr8zDzFNxI0/Oc/zGyPnb13XYmOUQuDF1WI4=";
-   };
+  2 packages built successfully:
+
+- girara
+- zathura
+
+--------
+
+Result of `nixpkgs-review pr 130860` at 7700d6cf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- girara
+- zathura
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/applications/misc/girara/default.nix:26:3:
+```
+   |
+26 |   checkPhase = ''
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/misc/girara/default.nix:42:5:
+```
+   |
+42 |     maintainers = [ ];
+   |     ^
+```
