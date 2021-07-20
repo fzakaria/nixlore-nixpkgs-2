@@ -1,35 +1,42 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] procs: 0.11.8 -> 0.11.9
-Date: Tue, 20 Jul 2021 12:10:25 +0000
-Message-ID: <130770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] procs: 0.11.8 -> 0.11.9
+Date: Tue, 20 Jul 2021 12:10:26 +0000
+Message-ID: <130770.patch.f65dafaabcae@nixpkgs.nixlore.dev>
+In-Reply-To: <130770@nixpkgs.nixlore.dev>
+References: <130770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130770/commits/f65dafaabcae5f6c159d2c346a77e51cf72d78e0
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/dalance/procs/releases/tag/v0.11.9
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130770
-base-commit: 578dd8d634f0a4666f7481f6ea9e578114da74f8
+ pkgs/tools/admin/procs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/procs/default.nix b/pkgs/tools/admin/procs/default.nix
+index e86bfb31101a..0578bb4703cc 100644
+--- a/pkgs/tools/admin/procs/default.nix
++++ b/pkgs/tools/admin/procs/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "procs";
+-  version = "0.11.8";
++  version = "0.11.9";
+ 
+   src = fetchFromGitHub {
+     owner = "dalance";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ZeCTUoi2HAMUeyze7LdxH0mi1Dd6q8Sw6+xPAVf3HTs=";
++    sha256 = "sha256-zqRjMCyFT7knI1/zH+RF1pA/OKaDhJZLLjWJhfmqopE=";
+   };
+ 
+-  cargoSha256 = "sha256-8myay5y4PGb/8s0vPLeg9xt6xqAQxGFXJz/GiV0ABlA=";
++  cargoSha256 = "sha256-W/ZMDbHC1VsllTSxCt77n4eb8Xgfj9YNx5NG5u+D+qA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
