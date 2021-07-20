@@ -1,19 +1,21 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop (telegram desktop): calls don't work on latest unstable (crash)
-Date: Tue, 20 Jul 2021 01:18:13 +0000
-Message-ID: <126285.c882971211@nixpkgs.nixlore.dev>
-In-Reply-To: <126285@nixpkgs.nixlore.dev>
-References: <126285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam/fhsenv: reorder and fix VK_ICD_FILENAMES
+Date: Tue, 20 Jul 2021 02:11:10 +0000
+Message-ID: <126435.c882997171@nixpkgs.nixlore.dev>
+In-Reply-To: <126435@nixpkgs.nixlore.dev>
+References: <126435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126285#issuecomment-882971211
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126435#issuecomment-882997171
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is the backtrace from gdb.
+Result of `nixpkgs-review pr 126435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-A funny backtrace. Firstly it calls webrtc functions from tg_owt, at the medium of the backtrace it starts to use libtgvoip's webrtc_dsp and then it uses destructors from tg_owt, again.
+  3 packages built:
 
-I don't think two copies of the same library of different versions could really co-exist in one address namespace. Maintainer should allow tdesktop to use bundled libtgvoip that links to tg_owt.
+- kodiPackages.steam-launcher
+- lutris
+- steam
