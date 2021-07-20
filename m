@@ -1,10 +1,12 @@
-From: "DavidRConnell" <DavidRConnell@users.noreply.github.com>
+From: "David R Connell" <davidconnell12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] neo4j: resolve compgen dependency error
-Date: Tue, 20 Jul 2021 20:05:41 +0000
-Message-ID: <130857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] neo4j: resolve compgen dependency error
+Date: Tue, 20 Jul 2021 20:05:42 +0000
+Message-ID: <130857.patch.a9abbd104005@nixpkgs.nixlore.dev>
+In-Reply-To: <130857@nixpkgs.nixlore.dev>
+References: <130857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130857/commits/a9abbd1040059053e471cb235a32916cc3ae5c0b
 X-GitHub-Login: DavidRConnell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,25 +20,38 @@ not have `compgen`.
 -c 'compgen "$@"'` in order to run `compgen` outside of a `bash`
 shell.
 
-###### Motivation for this change
-Fixes issue #130112 where neo4j cannot find compgen.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+neo4j: remove compgen from global environment
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130857
-base-commit: c28262e2fe67c021c37e2e3532d4ebe77401be81
+ pkgs/servers/nosql/neo4j/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
+index 9147de6d4a1e..f2aca2c0231c 100644
+--- a/pkgs/servers/nosql/neo4j/default.nix
++++ b/pkgs/servers/nosql/neo4j/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, makeWrapper, jre, which, gawk }:
++{ lib, stdenv, fetchurl, makeWrapper, jre, which, gawk, bashInteractive }:
+ 
+ with lib;
+ 
+@@ -18,11 +18,18 @@ stdenv.mkDerivation rec {
+     cp -R * "$out/share/neo4j"
+ 
+     mkdir -p "$out/bin"
++
++    compgen_wrapper="$out/share/neo4j/bin/compgen"
++    cat > $compgen_wrapper << _EOF_
++    "${bashInteractive}/bin/bash" -c 'compgen "\$@"'
++    _EOF_
++    chmod +x $compgen_wrapper
++
+     for NEO4J_SCRIPT in neo4j neo4j-admin neo4j-import cypher-shell
+     do
+         makeWrapper "$out/share/neo4j/bin/$NEO4J_SCRIPT" \
+             "$out/bin/$NEO4J_SCRIPT" \
+-            --prefix PATH : "${lib.makeBinPath [ jre which gawk ]}" \
++            --prefix PATH : "${lib.makeBinPath [ jre which gawk ]}:$out/share/neo4j/bin/" \
+             --set JAVA_HOME "${jre}"
+     done
+   '';
