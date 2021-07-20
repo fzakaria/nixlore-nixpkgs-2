@@ -1,50 +1,84 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 14.0.1 -> 14.1.0
-Date: Tue, 20 Jul 2021 15:20:48 +0000
-Message-ID: <130790.c883480294@nixpkgs.nixlore.dev>
-In-Reply-To: <130790@nixpkgs.nixlore.dev>
-References: <130790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Tonelib-{gfx,jam,zoom}: fixed runtimeDependencies
+Date: Tue, 20 Jul 2021 15:21:26 +0000
+Message-ID: <130792.c883480752@nixpkgs.nixlore.dev>
+In-Reply-To: <130792@nixpkgs.nixlore.dev>
+References: <130792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130790#issuecomment-883480294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130792#issuecomment-883480752
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130790` at 8994b8f6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130792` at 0ef0c8b5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  3 packages built successfully:
 
-- gitlab-runner
+- tonelib-gfx
+- tonelib-jam
+- tonelib-zoom
 
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/tools/continuous-integration/gitlab-runner/default.nix:36:15:
-```
-   |
-36 |   patches = [ ./fix-shell-path.patch ];
-   |               ^
-```
 --------
 
-Result of `nixpkgs-review pr 130790` at 8994b8f6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130792` at 0ef0c8b5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  3 packages built successfully:
 
-- gitlab-runner
+- tonelib-gfx
+- tonelib-jam
+- tonelib-zoom
 
-  1 suggestion:
+  5 suggestions:
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/tools/continuous-integration/gitlab-runner/default.nix:36:15:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/audio/tonelib-gfx/default.nix:49:3:
 ```
    |
-36 |   patches = [ ./fix-shell-path.patch ];
-   |               ^
+49 |   installPhase = ''
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+desktop-file-utils is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/audio/tonelib-gfx/default.nix:27:3:
+```
+   |
+27 |   buildInputs = [
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/audio/tonelib-jam/default.nix:49:3:
+```
+   |
+49 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/audio/tonelib-zoom/default.nix:37:3:
+```
+   |
+37 |   installPhase = ''
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+desktop-file-utils is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/audio/tonelib-jam/default.nix:27:3:
+```
+   |
+27 |   buildInputs = [
+   |   ^
 ```
