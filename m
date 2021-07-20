@@ -1,17 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.3.3 -> 0.3.4
-Date: Tue, 20 Jul 2021 20:07:50 +0000
-Message-ID: <130712.r711019770@nixpkgs.nixlore.dev>
-In-Reply-To: <130712@nixpkgs.nixlore.dev>
-References: <130712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corerad: 0.3.2 -> 0.3.3
+Date: Tue, 20 Jul 2021 20:08:56 +0000
+Message-ID: <130850.c883661948@nixpkgs.nixlore.dev>
+In-Reply-To: <130850@nixpkgs.nixlore.dev>
+References: <130850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130712#pullrequestreview-711019770
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130850#issuecomment-883661948
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 130850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+  1 package built:
+
+- corerad
