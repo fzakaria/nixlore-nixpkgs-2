@@ -1,34 +1,35 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "Pacman99" <pachum99@myrdd.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] etesync-web: init at 0.6.1, nixos/etesync-web: init module and test
-Date: Tue, 20 Jul 2021 00:38:28 +0000
-Message-ID: <130680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] etesync-web: init at v0.6.1 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+Date: Tue, 20 Jul 2021 00:38:29 +0000
+Message-ID: <130680.patch.b01164cf6d49@nixpkgs.nixlore.dev>
+In-Reply-To: <130680@nixpkgs.nixlore.dev>
+References: <130680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130680/commits/b01164cf6d494fbcaaaf82e7367844ae029b384e
 X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Provide the official web ui for etesync and make it easy to setup.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130680
-base-commit: b23ec41f14150780d12917e97fb01dc4bd886559
+ pkgs/servers/web-apps/etesync-web/default.nix |    36 +
+ .../servers/web-apps/etesync-web/package.json |    71 +
+ pkgs/servers/web-apps/etesync-web/yarn.lock   | 11817 +++++++++++++++
+ pkgs/servers/web-apps/etesync-web/yarn.nix    | 12269 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               |     2 +
+ 5 files changed, 24195 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/etesync-web/default.nix
+ create mode 100644 pkgs/servers/web-apps/etesync-web/package.json
+ create mode 100644 pkgs/servers/web-apps/etesync-web/yarn.lock
+ create mode 100644 pkgs/servers/web-apps/etesync-web/yarn.nix
+
+[nixlore: this patch is 1027594 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/web-apps/etesync-web/default.nix b/pkgs/servers/web-apps/etesync-web/default.nix
+diff --git a/pkgs/servers/web-apps/etesync-web/package.json b/pkgs/servers/web-apps/etesync-web/package.json
+diff --git a/pkgs/servers/web-apps/etesync-web/yarn.lock b/pkgs/servers/web-apps/etesync-web/yarn.lock
+diff --git a/pkgs/servers/web-apps/etesync-web/yarn.nix b/pkgs/servers/web-apps/etesync-web/yarn.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b01164cf6d494fbcaaaf82e7367844ae029b384e.patch
