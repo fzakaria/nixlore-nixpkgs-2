@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cri-o: Add RFC42 'settings' option
-Date: Tue, 20 Jul 2021 05:35:45 +0000
-Message-ID: <130367.merged.1626759345@nixpkgs.nixlore.dev>
-In-Reply-To: <130367@nixpkgs.nixlore.dev>
-References: <130367@nixpkgs.nixlore.dev>
+Subject: Re: Neo4j error: compgen not found
+Date: Tue, 20 Jul 2021 06:39:31 +0000
+Message-ID: <130112.c883126072@nixpkgs.nixlore.dev>
+In-Reply-To: <130112@nixpkgs.nixlore.dev>
+References: <130112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130367
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130112#issuecomment-883126072
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e6c4f9a2ec1febe7f644dd3be9af597c14c9e7c.
+`-enterprise-` leads me to believe that it doesn't apply to the variant we're packaging. So patching out those lines may be an option.
+
+> rewritten using `derivation` instead of `mkDerivation`
+
+`stdenv` does so much that I wouldn't want to forego it. It's easier to change the relevant bits to run in a `bashInteractive` subshell. Another option is to add to `nativeBuildInputs` a "wrapper" for `compgen` using `bashInteractive` in the shebang.
