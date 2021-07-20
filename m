@@ -1,15 +1,34 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "wheelsandmetal" <wheelsandmetal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity 0.10.0 -> 0.11.0
-Date: Tue, 20 Jul 2021 13:02:38 +0000
-Message-ID: <130559.merged.1626786158@nixpkgs.nixlore.dev>
-In-Reply-To: <130559@nixpkgs.nixlore.dev>
-References: <130559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sentry-native: init at 0.4.11
+Date: Tue, 20 Jul 2021 13:19:17 +0000
+Message-ID: <130776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130559
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130776
+X-GitHub-Login: wheelsandmetal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94e725d3299cbeb71419758d671dfb0771b8e318.
+###### Motivation for this change
+Add sentry-native lib
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130776
+base-commit: 1cfc98dca074f186b1680f81d1ed4896bd42332a
