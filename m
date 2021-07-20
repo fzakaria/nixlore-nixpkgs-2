@@ -1,40 +1,42 @@
 From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lnd: 0.13.0-beta -> 0.13.1-beta
-Date: Tue, 20 Jul 2021 09:33:43 +0000
-Message-ID: <130735.r710375293@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jul 2021 09:34:40 +0000
+Message-ID: <130735.c883248851@nixpkgs.nixlore.dev>
 In-Reply-To: <130735@nixpkgs.nixlore.dev>
 References: <130735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130735#pullrequestreview-710375293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130735#issuecomment-883248851
 X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tested hash with
 
 ```
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA512
+#!/usr/bin/env nix-shell
+#!nix-shell -i bash -p coreutils curl jq common-updater-scripts dotnet-sdk_3 git gnupg
+set -euo pipefail
 
-ACK 3e75263ca766961572ed31134468594b317119b9
------BEGIN PGP SIGNATURE-----
+newVersion=$1
 
-iQIzBAEBCgAdFiEEiDOlIkszv4ojhh+OtgROy6La5dAFAmD2mEoACgkQtgROy6La
-5dD7HQ//fJPiGX6isBO7f95MvpuV7MpiXD6ScSVF3ss4PuNX5GsZwo6sy1YNALFW
-Dqb+nr/R0lvggZfcyBndZVOdrn74MyUsn1vykpskUN3nMGiB5hQQ1BbyDKsnAVH+
-WSR1mM/YIFWegGHR86I6+FoTIkMc394G1sMFcsTb+ezUTxo/z+FmDL+KL4gv5F12
-QBuNVkb/J+Qe7JLFnrBbwOjlJVXXqvMaEM74f/x/HTuFc3vJ6jhUMG+es22+l1yC
-y6XD0F/zgryLBFJvo24JK26Fxx6FswVWDELZIDHrNLZJ92YL1fMsxoqiUhdvndnC
-sJnHITcQyutV/WBW+qRcku4Ncpg5V5sacnfL5aZyDG+7ZDcn4odt4h6iEfMk4iDS
-dDiDCgyJ1vzP2/PjzMnI+9eejb26iBrIqqVCrM0ddK2zxrd2arAo56IzqQms33T4
-TqnGAoJxf2vt6ObdTUFvMMnb1ou9QeJ3iO6vBxTYUHkq1+hPE+jYbVgSY0fQhDeQ
-qNMwHE1/9scqzZo6ohpXRThGarnUarfzEM60ShsUUEyRzF8VW1K9dDsv9SMaDcfM
-uaWWwpz8o5r93DqtSVJjgqow/YF31VEQjK1kLvjr94mrjfDT+5X68ynoNmg3EdE+
-4Na22Iw4XUTkIu00XX5vS/JHVDBo/Re08YU2sSM8AWyeLrD9adU=
-=o4UO
------END PGP SIGNATURE-----
+# Fetch release and GPG-verify the content hash
+tmpdir=$(mktemp -d /tmp/lnd-verify-gpg.XXX)
+repo=$tmpdir/repo
+trap "rm -rf $tmpdir" EXIT
+git clone --depth 1 --branch v${newVersion} -c advice.detachedHead=false https://github.com/lightningnetwork/lnd $repo
+export GNUPGHOME=$tmpdir
+# Fetch Roasbeefs's key (64-bit key ID: 372CBD7633C61696)
+gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys E4D85299674B2D31FAA1892E372CBD7633C61696 2> /dev/null
+# Fetch Bitconner's key (64-bit key ID: E7D737B67FA592C7)
+gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys 9C8D61868A7C492003B2744EE7D737B67FA592C7 2> /dev/null
+echo
+echo "Verifying commit"
+git -C $repo verify-commit HEAD
+rm -rf $repo/.git
+newHash=$(nix hash-path --base32 $repo)
+rm -rf $tmpdir
+echo $newHash
 ```
-
-Reviewed-by: nixbitcoin <nixbitcoin@users.noreply.github.com>
+and functionality with nix-bitcoin test suite.
