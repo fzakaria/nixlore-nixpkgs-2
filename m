@@ -1,17 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folks: 0.15.2 -> 0.15.3
-Date: Tue, 20 Jul 2021 19:04:47 +0000
-Message-ID: <130841.c883625354@nixpkgs.nixlore.dev>
-In-Reply-To: <130841@nixpkgs.nixlore.dev>
-References: <130841@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Kernels 2021-07-20
+Date: Tue, 20 Jul 2021 19:12:47 +0000
+Message-ID: <130845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130841#issuecomment-883625354
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130845
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/folks/-/commits/0.15.3
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+Built linux_latest
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+Tested linux_latest
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Commits LGTM just translation updates and 2 build issue related commits
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130845
+base-commit: 8472d44b82084f8b638b0dca248fae61b9bd1bad
