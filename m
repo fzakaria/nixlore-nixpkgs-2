@@ -1,49 +1,42 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corerad: 0.3.2 -> 0.3.3
-Date: Tue, 20 Jul 2021 19:32:44 +0000
-Message-ID: <130850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-desktop: init at 2.9.0
+Date: Tue, 20 Jul 2021 19:32:45 +0000
+Message-ID: <130774.c883642015@nixpkgs.nixlore.dev>
+In-Reply-To: <130774@nixpkgs.nixlore.dev>
+References: <130774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130850
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130774#issuecomment-883642015
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matt Layher <mdlayher@gmail.com>
+Result of `nixpkgs-review pr 130774` at 9ade6773 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-###### Motivation for this change
+  1 package built successfully:
 
-New minor release.
+- github-desktop
 
-###### Things done
+  2 suggestions:
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-Builds and runs, tests pass:
+git is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/version-management/github-desktop/default.nix:34:3:
 ```
-$ ./result/bin/corerad -h
-CoreRAD v0.3.3 (2021-07-20)
-flags:
-  -c string
-        path to configuration file (default "corerad.toml")
-  -init
-        write out a minimal configuration file to "corerad.toml" and exit
+   |
+34 |   buildInputs = [
+   |   ^
 ```
-/cc @hugolgst @prusnak @SuperSandro2000 (thanks for reviews on my previous PRs!)
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/130850
-base-commit: 3c093fd023e4e31ab3acf6e0c27ec82c2e2d2da0
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/version-management/github-desktop/default.nix:56:3:
+```
+   |
+56 |   installPhase = ''
+   |   ^
+```
