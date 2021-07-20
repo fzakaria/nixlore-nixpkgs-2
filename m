@@ -1,33 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.ansible-core.collections: 4.1.0 -> 4.2.0
-Date: Tue, 20 Jul 2021 01:43:51 +0000
-Message-ID: <130688.patch.dc1137bc9869@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.ansible: 2.9.23 -> 2.9.24
+Date: Tue, 20 Jul 2021 01:43:52 +0000
+Message-ID: <130688.patch.a9206d8c4c85@nixpkgs.nixlore.dev>
 In-Reply-To: <130688@nixpkgs.nixlore.dev>
 References: <130688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130688/commits/dc1137bc98695e2ac2ae71bec57593d801481fdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130688/commits/a9206d8c4c85ca6387129753f8a3877bc8a5321f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ansible/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ansible/legacy.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index ba29b0fb092b..8584ba7166a2 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -23,8 +23,8 @@
+diff --git a/pkgs/development/python-modules/ansible/legacy.nix b/pkgs/development/python-modules/ansible/legacy.nix
+index 12eed6bdb29e..95b127a0db3b 100644
+--- a/pkgs/development/python-modules/ansible/legacy.nix
++++ b/pkgs/development/python-modules/ansible/legacy.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, fetchFromGitHub
++, fetchPypi
+ , buildPythonPackage
+ , pycrypto
+ , paramiko
+@@ -18,13 +18,11 @@
  
- let
-   ansible-collections = callPackage ./collections.nix {
--    version = "4.1.0";
--    sha256 = "0rrivq1g0vizah8zmf012lzig2xxfk5x1371k16s3nn4zfkwqqgm";
-+    version = "4.2.0";
-+    sha256 = "1l30j97q24klylchvbskdmp1xllswn9xskjvg4l0ra6pzfgq2zbk";
-   };
- in
  buildPythonPackage rec {
+   pname = "ansible";
+-  version = "2.9.23";
++  version = "2.9.24";
+ 
+-  src = fetchFromGitHub {
+-    owner = "ansible";
+-    repo = "ansible";
+-    rev = "v${version}";
+-    sha256 = "0mikykpzyqpmaiczz53f71mcyc4qvahi9ckn7wgfx7sw7s2z3skk";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-DC9Tt75z3cNCPZZY/NGQeYl9Wx/FM8StVQ21ixea64o=";
+   };
+ 
+   prePatch = ''
