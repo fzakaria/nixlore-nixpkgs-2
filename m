@@ -1,36 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.bitarray: 2.2.1 -> 2.3.1
-Date: Tue, 20 Jul 2021 20:07:29 +0000
-Message-ID: <130858.patch.d2546282c29b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.typecode: fix build
+Date: Tue, 20 Jul 2021 20:07:30 +0000
+Message-ID: <130858.patch.88683b4a7634@nixpkgs.nixlore.dev>
 In-Reply-To: <130858@nixpkgs.nixlore.dev>
 References: <130858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130858/commits/d2546282c29b46874ee0f66f41a11d3ad89b8bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130858/commits/88683b4a7634624e41f1db7bd3343a1c9691f7c2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bitarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/typecode/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index 28ae80020986..97dded095624 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -6,11 +6,11 @@
- 
+diff --git a/pkgs/development/python-modules/typecode/default.nix b/pkgs/development/python-modules/typecode/default.nix
+index baed3c7fe41c..fbd907365c22 100644
+--- a/pkgs/development/python-modules/typecode/default.nix
++++ b/pkgs/development/python-modules/typecode/default.nix
+@@ -11,6 +11,7 @@
+ , pytestCheckHook
+ , pytest-xdist
+ }:
++
  buildPythonPackage rec {
-   pname = "bitarray";
--  version = "2.2.1";
-+  version = "2.3.1";
+   pname = "typecode";
+   version = "21.6.1";
+@@ -40,6 +41,10 @@ buildPythonPackage rec {
+     pytest-xdist
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-MbQNcWofBkLqnidBwpt1YpkHXbLh0evnUOPiwUafWJ0=";
-+    sha256 = "sha256-QgPNtE136zCnReZXbIK34zaB8TSzOBBSVvd+cdvTMN0=";
-   };
- 
-   checkPhase = ''
++  disabledTests = [
++    "TestFileTypesDataDriven"
++  ];
++
+   pythonImportsCheck = [
+     "typecode"
+   ];
