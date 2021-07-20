@@ -1,15 +1,15 @@
-From: "afrepues" <afrepues@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Backport Mesa 21.1.x to 21.05
-Date: Tue, 20 Jul 2021 14:41:28 +0000
-Message-ID: <130786.c883449459@nixpkgs.nixlore.dev>
-In-Reply-To: <130786@nixpkgs.nixlore.dev>
-References: <130786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roundcube: remove composer.json-dist to prevent roundcube from trying to update composer.json
+Date: Tue, 20 Jul 2021 14:42:34 +0000
+Message-ID: <130777.merged.1626792154@nixpkgs.nixlore.dev>
+In-Reply-To: <130777@nixpkgs.nixlore.dev>
+References: <130777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130786#issuecomment-883449459
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130777
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am OK with dropping the last commit (21.1.3 -> 21.1.4), let me know.
+Merged into master as a5660939b99b0d40a03edef6e0752972e4ee0096.
