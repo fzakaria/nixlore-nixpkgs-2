@@ -1,37 +1,42 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "k4leg" <k4leg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zola: unstable-2021-07-10 -> unstable-2021-07-14
-Date: Tue, 20 Jul 2021 17:32:07 +0000
-Message-ID: <130569.r710891880@nixpkgs.nixlore.dev>
-In-Reply-To: <130569@nixpkgs.nixlore.dev>
-References: <130569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ventoy-bin: init at 1.0.51
+Date: Tue, 20 Jul 2021 17:37:58 +0000
+Message-ID: <130824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130569#pullrequestreview-710891880
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130824
+X-GitHub-Login: k4leg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] other Linux distributions
+- Tested execution of all binary files (usually in `result/bin/`)
+   - `ventoy`
+      - [x] `-i`
+      - [x] `-I`
+      - [x] `-u`
+      - [x] `-l`
+      - [x] `-r`
+      - [x] `-s`
+      - [x] `-g`
+      - [x] `-L`
+   - [x] `ventoy-extend-persistent`
+   - `ventoy-persistent`
+      - [x] `-s`
+      - [x] `-t`
+      - [x] `-l`
+      - [x] `-c`
+      - [x] `-o`
+   - `ventoy-web`
+      - [x] `-H`
+      - [x] `-p`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Lets bump this manually for now, because [0.14.0](https://github.com/getzola/zola/releases/tag/v0.14.0) fails to build:
-```
-   Compiling socket2 v0.4.0
-error[E0658]: `match` is not allowed in a `const fn`
-   --> /build/zola-0.14.0-vendor.tar.gz/socket2/src/lib.rs:156:9
-    |
-156 | /         match address {
-157 | |             SocketAddr::V4(_) => Domain::IPV4,
-158 | |             SocketAddr::V6(_) => Domain::IPV6,
-159 | |         }
-    | |_________^
-    |
-    = note: see issue #49146 <https://github.com/rust-lang/rust/issues/49146> for more information
-
-error: aborting due to previous error
-
-For more information about this error, try `rustc --explain E0658`.
-error: could not compile `socket2`.
-```
-
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130824
+base-commit: b6312861504c24b206b1dfac898f3a22b9943aad
