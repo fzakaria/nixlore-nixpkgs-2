@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mysql-connector: Fix on darwin
-Date: Tue, 20 Jul 2021 09:06:41 +0000
-Message-ID: <130734.c883229961@nixpkgs.nixlore.dev>
-In-Reply-To: <130734@nixpkgs.nixlore.dev>
-References: <130734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecracker: use dontConfigure
+Date: Tue, 20 Jul 2021 09:06:53 +0000
+Message-ID: <130733.merged.1626772013@nixpkgs.nixlore.dev>
+In-Reply-To: <130733@nixpkgs.nixlore.dev>
+References: <130733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130734#issuecomment-883229961
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130733
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit messages should start with `pythonPackages.mysql-connector:` I believe
+Merged into master as 65e6c4c756c8f76198329354b9624e0ab5df2b48.
