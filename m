@@ -1,19 +1,27 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sgx-sdk: init at 2.14
-Date: Tue, 20 Jul 2021 18:17:17 +0000
-Message-ID: <126990.r710914321@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jul 2021 22:11:56 +0000
+Message-ID: <126990.rc673527618@nixpkgs.nixlore.dev>
 In-Reply-To: <126990@nixpkgs.nixlore.dev>
 References: <126990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126990#pullrequestreview-710914321
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126990#discussion_r673527618
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great work, thanks! I also wanted to add sgx support to nixpkgs to have full reproducibility for enclaves so I'll help to get this through.
+> diff --git a/pkgs/os-specific/linux/ippcrypto/default.nix b/pkgs/os-specific/linux/ippcrypto/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "sbellem";
+> +    repo = "linux-sgx";
+> +    rev = "e6036d6edb4371f2acc64c50b7cb51e9dfa439a4";
+> +    sha256 = "0znallianv3lp3y62cfdgp8gacpw516qg8cjxhz8bj5lv5qghchk";
+> +    fetchSubmodules = true;
+> +  };
+> +  buildInputs = [
 
-If the sgxsdk derivation already builds ippcrypto I think we could have one derivation with two outputs to avoid double work.
-
-A couple of cosmetic comments for now. I'll try it build the derivations and see how it goes.
+Please split this into nativeBuildInputs.
