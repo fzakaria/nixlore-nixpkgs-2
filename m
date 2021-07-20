@@ -1,31 +1,28 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qmk: make sure AVR-based keyboards can build too
-Date: Tue, 20 Jul 2021 19:24:01 +0000
-Message-ID: <130847.patch.b32f827d2437@nixpkgs.nixlore.dev>
-In-Reply-To: <130847@nixpkgs.nixlore.dev>
-References: <130847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ventoy-bin: init at 1.0.51
+Date: Tue, 20 Jul 2021 19:24:47 +0000
+Message-ID: <130824.rc673414257@nixpkgs.nixlore.dev>
+In-Reply-To: <130824.patch.c6de81559eb1@nixpkgs.nixlore.dev>
+References: <130824@nixpkgs.nixlore.dev> <130824.patch.c6de81559eb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130847/commits/b32f827d24373e8c77dabbead366dce215da4e07
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130824#discussion_r673414257
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sergey Vlasov <sigprof@gmail.com>
----
- pkgs/tools/misc/qmk/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/cd-dvd/ventoy-bin/default.nix b/pkgs/tools/cd-dvd/ventoy-bin/default.nix
+> @@ -0,0 +1,107 @@
+> +{
+> +  lib, stdenv, fetchurl, fetchpatch,
+> +  autoPatchelfHook, makeWrapper,
+> +  hexdump, exfat, dosfstools, xz, util-linux, bash, parted
+> +}:
 
-diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
-index a16553e2027d..21eb7bdab292 100644
---- a/pkgs/tools/misc/qmk/default.nix
-+++ b/pkgs/tools/misc/qmk/default.nix
-@@ -43,6 +43,7 @@ python3.pkgs.buildPythonApplication rec {
-     teensy-loader-cli
-     gcc-arm-embedded
-     pkgsCross.avr.buildPackages.binutils
-+    pkgsCross.avr.buildPackages.binutils.bintools
-     pkgsCross.avr.buildPackages.gcc8
-     pkgsCross.avr.libcCross
-   ];
+```suggestion
+{ lib, stdenv, fetchurl, fetchpatch
+, autoPatchelfHook, makeWrapper
+, hexdump, exfat, dosfstools, xz, util-linux, bash, parted
+}:
+```
