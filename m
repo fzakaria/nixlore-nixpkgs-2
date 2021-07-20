@@ -1,34 +1,61 @@
-From: "urlordjames" <urlordjames@users.noreply.github.com>
+From: "urlordjames" <urlordjames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.teletype: init at 1.1.0
-Date: Tue, 20 Jul 2021 21:32:15 +0000
-Message-ID: <130871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.teletype: init at 1.1.0
+Date: Tue, 20 Jul 2021 21:32:16 +0000
+Message-ID: <130871.patch.54426520190c@nixpkgs.nixlore.dev>
+In-Reply-To: <130871@nixpkgs.nixlore.dev>
+References: <130871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130871/commits/54426520190c1c0945105c0db9dde20000aee46b
 X-GitHub-Login: urlordjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-dependency of #130839
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130871
-base-commit: 5f496e0da3dee5ad4ee32c485e1c103c1139ae00
+ .../python-modules/teletype/default.nix       | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/teletype/default.nix
+
+diff --git a/pkgs/development/python-modules/teletype/default.nix b/pkgs/development/python-modules/teletype/default.nix
+new file mode 100644
+index 000000000000..c3878bf3c877
+--- /dev/null
++++ b/pkgs/development/python-modules/teletype/default.nix
+@@ -0,0 +1,22 @@
++{ buildPythonPackage, fetchPypi, lib }:
++
++buildPythonPackage rec {
++  pname = "teletype";
++  version = "1.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "02mg0qmdf7hljq6jw1hwaid3hvkf70dfxgrxmpqybaxrph5pfg1y";
++  };
++
++  # no tests
++  doCheck = false;
++  pythonImportsCheck = [ "teletype" ];
++
++  meta = with lib; {
++    description = "A high-level cross platform tty library";
++    homepage = "https://github.com/jkwill87/teletype";
++    license = licenses.mit;
++    maintainers = with maintainers; [ urlordjames ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a31cb4893eed..277611bd4ec5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8486,6 +8486,8 @@ in {
+ 
+   telethon-session-sqlalchemy = callPackage ../development/python-modules/telethon-session-sqlalchemy { };
+ 
++  teletype = callPackage ../development/python-modules/teletype { };
++
+   telfhash = callPackage ../development/python-modules/telfhash { };
+ 
+   tempita = callPackage ../development/python-modules/tempita { };
