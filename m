@@ -1,35 +1,37 @@
-From: "axgfn" <axgfn@users.noreply.github.com>
+From: "Alex Griffin" <a@ajgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anki-bin: install desktop entry and man page
-Date: Tue, 20 Jul 2021 18:55:17 +0000
-Message-ID: <130843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anki-bin: install desktop entry and man page
+Date: Tue, 20 Jul 2021 18:55:18 +0000
+Message-ID: <130843.patch.013fe00139f6@nixpkgs.nixlore.dev>
+In-Reply-To: <130843@nixpkgs.nixlore.dev>
+References: <130843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130843/commits/013fe00139f63ff587869f4ca9c320b3e04753d0
 X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a .desktop entry, icons, and man page to anki-bin.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130843
-base-commit: 8472d44b82084f8b638b0dca248fae61b9bd1bad
+ pkgs/games/anki/bin.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
+index 09f92b0f8481..26b29b9228e3 100644
+--- a/pkgs/games/anki/bin.nix
++++ b/pkgs/games/anki/bin.nix
+@@ -43,6 +43,14 @@ if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
+     exec ${unpacked}/bin/anki
+   '';
+ 
++  extraInstallCommands = ''
++    mkdir -p $out/share
++    cp -R ${unpacked}/share/applications \
++      ${unpacked}/share/man \
++      ${unpacked}/share/pixmaps \
++      $out/share/
++  '';
++
+   inherit meta;
+ }) else stdenv.mkDerivation {
+   inherit pname version;
