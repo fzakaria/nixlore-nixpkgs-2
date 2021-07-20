@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] llvmPackages_11.libclc: 2019-06-09 -> 11.0.1
-Date: Tue, 20 Jul 2021 09:22:57 +0000
-Message-ID: <111065.rc672956707@nixpkgs.nixlore.dev>
-In-Reply-To: <111065.patch.8da875beee4a@nixpkgs.nixlore.dev>
-References: <111065@nixpkgs.nixlore.dev> <111065.patch.8da875beee4a@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jul 2021 15:25:02 +0000
+Message-ID: <111065.merged.1626794702@nixpkgs.nixlore.dev>
+In-Reply-To: <111065@nixpkgs.nixlore.dev>
+References: <111065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111065#discussion_r672956707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111065
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libclc/default.nix b/pkgs/development/libraries/libclc/default.nix
-> @@ -1,34 +1,33 @@
-> [...]
-> +      --replace \
-> +        'find_program( LLVM_CLANG clang PATHS ''${LLVM_BINDIR} NO_DEFAULT_PATH )' \
-> +        'find_program( LLVM_CLANG clang PATHS "${clang-unwrapped}/bin" NO_DEFAULT_PATH )'
->    '';
->  
-> +  nativeBuildInputs = [ cmake ninja python3 ];
-> +  buildInputs = [ llvm clang-unwrapped ]; # Used in postPatch
->    enableParallelBuilding = true;
-
-```suggestion
-  strictDeps = true;
-```
+Merged into master as 8c9748cd5e1ba4a0536523532903b4ad4192fbdd.
