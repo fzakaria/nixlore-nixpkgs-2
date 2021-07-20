@@ -1,21 +1,20 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cimg: 2.9.7 -> 2.9.8
+Subject: [PATCH 0/1] [Backport release-21.05] hugo: 0.84.0 -> 0.84.1
 Date: Tue, 20 Jul 2021 12:50:52 +0000
-Message-ID: <130764.c883366792@nixpkgs.nixlore.dev>
-In-Reply-To: <130764@nixpkgs.nixlore.dev>
-References: <130764@nixpkgs.nixlore.dev>
+Message-ID: <130775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130764#issuecomment-883366792
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130775
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130764` at f39fea1d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.05`, triggered by a label in #128095.
 
-  3 packages built successfully:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- cimg
-- phash
-- wxcam
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130775
+base-commit: 2d31210a3ab636d43fc0b57efaea630254c43999
