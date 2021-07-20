@@ -1,36 +1,65 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] mill: 0.9.6 -> 0.9.9
-Date: Tue, 20 Jul 2021 20:34:16 +0000
-Message-ID: <130866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mill: 0.9.6 -> 0.9.9
+Date: Tue, 20 Jul 2021 20:34:17 +0000
+Message-ID: <130866.patch.c1267254daa4@nixpkgs.nixlore.dev>
+In-Reply-To: <130866@nixpkgs.nixlore.dev>
+References: <130866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130866/commits/c1267254daa4f0b7ef8e53301176e26388606cc5
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport #130823
+Use the `${version}-assembly` artifact, which avoids
+having to download it using the release script
 
-cc @scalavision
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 74090eb68a2fd8e0a6ef0000f36a784ed2d27194)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130866
-base-commit: f3414d7d2b4d4014fbca6f28c51cf2445602051d
+ .../tools/build-managers/mill/default.nix        | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
+index 4fbd0365af95..27a21619c1d7 100644
+--- a/pkgs/development/tools/build-managers/mill/default.nix
++++ b/pkgs/development/tools/build-managers/mill/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mill";
+-  version = "0.9.6";
++  version = "0.9.9";
+ 
+   src = fetchurl {
+-    url = "https://github.com/com-lihaoyi/mill/releases/download/${version}/${version}";
+-    sha256 = "sha256-cAhcTmSPkV5z5ryuCNrpxy9/1iWvvminiVYul9c/DwM=";
++    url = "https://github.com/com-lihaoyi/mill/releases/download/${version}/${version}-assembly";
++    sha256 = "sha256-HIT7bxMEz7jpSsYvohN9+zYuyCf/ARE7hd48YMTo9/4=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -15,6 +15,9 @@ stdenv.mkDerivation rec {
+   dontConfigure = true;
+   dontBuild = true;
+ 
++  # this is mostly downloading a pre-built artifact
++  preferLocal = true;
++
+   installPhase = ''
+     runHook preInstall
+     install -Dm555 "$src" "$out/bin/.mill-wrapped"
+@@ -25,6 +28,13 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  doInstallCheck = true;
++  # The default release is a script which will do an impure download
++  # just ensure that the application can run without network
++  installCheckPhase = ''
++    $out/bin/mill --help > /dev/null
++  '';
++
+   meta = with lib; {
+     homepage = "https://www.lihaoyi.com/mill";
+     license = licenses.mit;
