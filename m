@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 0.10.0 -> 0.11.0
-Date: Tue, 20 Jul 2021 15:45:27 +0000
-Message-ID: <130802.c883498272@nixpkgs.nixlore.dev>
-In-Reply-To: <130802@nixpkgs.nixlore.dev>
-References: <130802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponysay: remove phases
+Date: Tue, 20 Jul 2021 15:45:40 +0000
+Message-ID: <130795.merged.1626795940@nixpkgs.nixlore.dev>
+In-Reply-To: <130795@nixpkgs.nixlore.dev>
+References: <130795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130802#issuecomment-883498272
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130795
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130802` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nerdctl
+Merged into master as e10bb16a68887077163cb6adfea0746c9ffbdb51.
