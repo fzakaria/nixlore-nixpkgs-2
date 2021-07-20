@@ -1,42 +1,39 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _389-ds-base: 2.0.6 -> 2.0.7
-Date: Tue, 20 Jul 2021 12:03:05 +0000
-Message-ID: <130730.c883336844@nixpkgs.nixlore.dev>
-In-Reply-To: <130730@nixpkgs.nixlore.dev>
-References: <130730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kpcli: deprecate phases
+Date: Tue, 20 Jul 2021 12:03:45 +0000
+Message-ID: <130766.c883337371@nixpkgs.nixlore.dev>
+In-Reply-To: <130766@nixpkgs.nixlore.dev>
+References: <130766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130730#issuecomment-883336844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130766#issuecomment-883337371
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130730` at 7cbd6817 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130766` at ee0e085a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- _389-ds-base
+- kpcli
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-rsync is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/servers/ldap/389/default.nix:57:3:
+Near pkgs/tools/security/kpcli/default.nix:17:3:
 ```
    |
-57 |   buildInputs = [
+17 |   installPhase = ''
    |   ^
 ```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+--------
 
-Package does not have a maintainer. Consider adding yourself?
+Result of `nixpkgs-review pr 130766` at ee0e085a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Near pkgs/servers/ldap/389/default.nix:154:3:
-```
-    |
-154 |   meta = with lib; {
-    |   ^
-```
+  1 package built successfully:
+
+- kpcli
