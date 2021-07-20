@@ -1,35 +1,36 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: Patch CVE-2021-33910
-Date: Tue, 20 Jul 2021 13:28:17 +0000
-Message-ID: <130779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: Patch CVE-2021-33910
+Date: Tue, 20 Jul 2021 13:28:18 +0000
+Message-ID: <130779.patch.b361dcf0bd36@nixpkgs.nixlore.dev>
+In-Reply-To: <130779@nixpkgs.nixlore.dev>
+References: <130779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130779/commits/b361dcf0bd3610d1fea6b44d72404add188da51d
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Details here: https://www.openwall.com/lists/oss-security/2021/07/20/2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) → `systemd`
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130779
-base-commit: 94e725d3299cbeb71419758d671dfb0771b8e318
+ pkgs/os-specific/linux/systemd/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index c13f97fcde74..a33bb3c1a1d6 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -157,6 +157,13 @@ stdenv.mkDerivation {
+       url = "https://github.com/systemd/systemd/commit/ab1aa6368a883bce88e3162fee2bea14aacedf23.patch";
+       sha256 = "1b280l5jrjsg8qhsang199mpqjhkpix4c8bm3blknjnq9iv43add";
+     })
++
++    # Fix CVE-2021-33910, disclosed 2021-07-20
++    (fetchpatch {
++      name = "CVE-2021-33910.patch";
++      url = "https://github.com/systemd/systemd/commit/441e0115646d54f080e5c3bb0ba477c892861ab9.patch";
++      sha256 = "1g1lk95igaadg67kah9bpi4zsc01rg398sd1247ghjsvl5hxn4v4";
++    })
+   ];
+ 
+   postPatch = ''
