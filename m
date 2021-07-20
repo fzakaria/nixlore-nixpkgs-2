@@ -1,26 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [DRAFT] Add 1Password-GUI with BrowserHelper & KeyringHelper-Support
-Date: Tue, 20 Jul 2021 07:59:12 +0000
-Message-ID: <130652.rc672895772@nixpkgs.nixlore.dev>
-In-Reply-To: <130652.patch.4b6bc02005fe@nixpkgs.nixlore.dev>
-References: <130652@nixpkgs.nixlore.dev> <130652.patch.4b6bc02005fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 2.1.1 -> 2.1.2
+Date: Tue, 20 Jul 2021 07:59:44 +0000
+Message-ID: <130676.merged.1626767984@nixpkgs.nixlore.dev>
+In-Reply-To: <130676@nixpkgs.nixlore.dev>
+References: <130676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130652#discussion_r672895772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130676
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/1password-gui/default-electron.nix b/pkgs/applications/misc/1password-gui/default-electron.nix
-> @@ -0,0 +1,67 @@
-> +{ lib, stdenv
-> +, fetchurl
-> +, appimageTools
-> +, makeWrapper
-> +, electron_13
-> +, libudev
-
-```suggestion
-, udev
-```
+Merged into master as 109f919ea502ce99305325853e10d1261bf2b709.
