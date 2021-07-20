@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-colors: init at 3.0.1
-Date: Tue, 20 Jul 2021 09:19:56 +0000
-Message-ID: <129972.rc672954449@nixpkgs.nixlore.dev>
-In-Reply-To: <129972.rc669209836@nixpkgs.nixlore.dev>
-References: <129972@nixpkgs.nixlore.dev> <129972.rc669209836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.crate: mark broken
+Date: Tue, 20 Jul 2021 09:21:25 +0000
+Message-ID: <130017.c883240382@nixpkgs.nixlore.dev>
+In-Reply-To: <130017@nixpkgs.nixlore.dev>
+References: <130017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129972#discussion_r672954449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130017#issuecomment-883240382
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/terminal-colors/default.nix b/pkgs/applications/misc/terminal-colors/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    ''
-> +      sed -r -i "3s/([0-9.]+)/$pname - \1\\n/" ./$pname
-> +    ''
-> +    # Upstream shebang uses /usr/bin/env, which is not present in Nix
-> +    # sandbox, so we need to patch it before running help2man, otherwise
-> +    # it would fail with "no such file or directory".
-> +    + ''
-> +      patchShebangs .
+> I approve the changes here after squash.
 
-You didn't push it.
+Just squash merge it.
