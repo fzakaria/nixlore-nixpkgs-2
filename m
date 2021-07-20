@@ -1,52 +1,29 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maphosts: deprecate phases
-Date: Tue, 20 Jul 2021 10:28:34 +0000
-Message-ID: <130748.c883283246@nixpkgs.nixlore.dev>
-In-Reply-To: <130748@nixpkgs.nixlore.dev>
-References: <130748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.mysql-connector: Fix on darwin
+Date: Tue, 20 Jul 2021 10:28:58 +0000
+Message-ID: <130734.c883283452@nixpkgs.nixlore.dev>
+In-Reply-To: <130734@nixpkgs.nixlore.dev>
+References: <130734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130748#issuecomment-883283246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130734#issuecomment-883283452
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130748` at b82f92c1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130734` at 41328f83 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- maphosts
+- python38Packages.mysql-connector
+- python39Packages.mysql-connector
 
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/networking/maphosts/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
 --------
 
-Result of `nixpkgs-review pr 130748` at b82f92c1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130734` at 41328f83 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- maphosts
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/networking/maphosts/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
+- python38Packages.mysql-connector
+- python39Packages.mysql-connector
