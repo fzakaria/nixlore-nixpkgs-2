@@ -1,36 +1,30 @@
 From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] matrix-synapse: 1.38.1 -> 1.39.0
-Date: Tue, 20 Jul 2021 16:10:15 +0000
-Message-ID: <130808.patch.2044dcf1bb36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add sumnerevans to the matrix team
+Date: Tue, 20 Jul 2021 16:10:16 +0000
+Message-ID: <130808.patch.519eb5a74318@nixpkgs.nixlore.dev>
 In-Reply-To: <130808@nixpkgs.nixlore.dev>
 References: <130808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130808/commits/2044dcf1bb36206027624f7531cfe45545e4f36c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130808/commits/519eb5a7431836dfaf2d03c83f1595b368c55e2c
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/team-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index b2e61d506560..982ced37df4b 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -12,11 +12,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.38.1";
-+  version = "1.39.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-bGKGzhuDjKaNbjXSwvidk9SrRmJsLQyLe5jps4DXN+s=";
-+    sha256 = "sha256-dErfNHDUo0yGLbrRQdwbNkMVfnMfbrO3f7bsRwgRQMM=";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index a39567f572cf..ff7d9eb3fb42 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -162,6 +162,7 @@ with lib.maintainers; {
+       ralith
+       mjlbach
+       dandellion
++      sumnerevans
+     ];
+     scope = "Maintain the ecosystem around Matrix, a decentralized messenger.";
    };
- 
-   patches = [
