@@ -1,17 +1,17 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corerad: 0.3.2 -> 0.3.3
-Date: Tue, 20 Jul 2021 20:09:01 +0000
-Message-ID: <130850.r711020733@nixpkgs.nixlore.dev>
-In-Reply-To: <130850@nixpkgs.nixlore.dev>
-References: <130850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostctl: 1.0.14 -> 1.1.0
+Date: Tue, 20 Jul 2021 20:10:18 +0000
+Message-ID: <130713.r711021760@nixpkgs.nixlore.dev>
+In-Reply-To: <130713@nixpkgs.nixlore.dev>
+References: <130713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130850#pullrequestreview-711020733
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130713#pullrequestreview-711021760
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: glittershark <glittershark@users.noreply.github.com>
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
