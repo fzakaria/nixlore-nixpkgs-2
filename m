@@ -1,21 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam/fhsenv: reorder and fix VK_ICD_FILENAMES
-Date: Tue, 20 Jul 2021 02:11:10 +0000
-Message-ID: <126435.c882997171@nixpkgs.nixlore.dev>
-In-Reply-To: <126435@nixpkgs.nixlore.dev>
-References: <126435@nixpkgs.nixlore.dev>
+Subject: Re: tdesktop (telegram desktop): calls don't work on latest unstable (crash)
+Date: Tue, 20 Jul 2021 08:25:43 +0000
+Message-ID: <126285.c883202882@nixpkgs.nixlore.dev>
+In-Reply-To: <126285@nixpkgs.nixlore.dev>
+References: <126285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126435#issuecomment-882997171
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126285#issuecomment-883202882
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Maintainer should allow tdesktop to use bundled libtgvoip that links to tg_owt.
 
-  3 packages built:
-
-- kodiPackages.steam-launcher
-- lutris
-- steam
+@ilya-fedin could you elaborate what you mean by this? Does that mean we in Nixpkgs should use the bundled `Telegram/ThirdParty/libtgvoip` from Telegram-Desktop instead of the `libtgvoip` packaged in Nixpkgs (which is based on the same commit/version)?
