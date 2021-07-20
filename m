@@ -1,39 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.84.0 -> 0.84.1
-Date: Tue, 20 Jul 2021 12:50:53 +0000
-Message-ID: <130775.patch.be870d6d3abe@nixpkgs.nixlore.dev>
-In-Reply-To: <130775@nixpkgs.nixlore.dev>
-References: <130775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.56.0 -> 0.57.0
+Date: Tue, 20 Jul 2021 12:59:16 +0000
+Message-ID: <130773.c883372124@nixpkgs.nixlore.dev>
+In-Reply-To: <130773@nixpkgs.nixlore.dev>
+References: <130773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130775/commits/be870d6d3abec1738bbc76290767f4ae2bf2912e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130773#issuecomment-883372124
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c20a18093742134137b583fe66cec77823e30420)
----
- pkgs/applications/misc/hugo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 130773` at 148366e6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 9834e91309da..bf5fe070cbfe 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.84.0";
-+  version = "0.84.1";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-BRp4iboiaoB6zFwleFSJ7oVAd3o6OiR5BB4VRQilExc=";
-+    sha256 = "sha256-ULZa0tepq00v2VHDR3+aYYvRfbxYKcjcltRgRmbVmRA=";
-   };
- 
-   vendorSha256 = "sha256-jY/g92ON5OxjuZzPHJNduXYMgPU8/0ioAYvp4iqjGnU=";
+  1 package built successfully:
+
+- eksctl
+
+  1 suggestion:
+
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`buildFlags` cannot contain spaces, please use `buildFlagsArray` in Bash.
+
+Near pkgs/tools/admin/eksctl/default.nix:20:3:
+```
+   |
+20 |   buildFlags = [ "-tags netgo" "-tags release" ];
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 130773` at 148366e6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- eksctl
+
+  1 suggestion:
+
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`buildFlags` cannot contain spaces, please use `buildFlagsArray` in Bash.
+
+Near pkgs/tools/admin/eksctl/default.nix:20:3:
+```
+   |
+20 |   buildFlags = [ "-tags netgo" "-tags release" ];
+   |   ^
+```
