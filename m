@@ -1,113 +1,51 @@
 From: "Pacman99" <pachum99@myrdd.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/etesync-web: init module and test
-Date: Tue, 20 Jul 2021 00:38:30 +0000
-Message-ID: <130680.patch.e35a4a2f1084@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/etesync-web: add release notes
+Date: Tue, 20 Jul 2021 00:38:31 +0000
+Message-ID: <130680.patch.236424c3e07d@nixpkgs.nixlore.dev>
 In-Reply-To: <130680@nixpkgs.nixlore.dev>
 References: <130680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130680/commits/e35a4a2f108457600811515fba2abea3078de175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130680/commits/236424c3e07d9b4266726c209126ff6b322cc2b6
 X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../modules/services/web-apps/etesync-web.nix | 50 +++++++++++++++++++
- nixos/tests/etesync-web.nix                   | 17 +++++++
- 3 files changed, 68 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/etesync-web.nix
- create mode 100644 nixos/tests/etesync-web.nix
+ .../doc/manual/from_md/release-notes/rl-2111.section.xml  | 8 ++++++++
+ nixos/doc/manual/release-notes/rl-2111.section.md         | 2 ++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 9aa8817ca517..13cb4fed408f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1030,6 +1030,7 @@
-   ./services/web-apps/engelsystem.nix
-   ./services/web-apps/ethercalc.nix
-   ./services/web-apps/fluidd.nix
-+  ./services/web-apps/etesync-web.nix
-   ./services/web-apps/galene.nix
-   ./services/web-apps/gerrit.nix
-   ./services/web-apps/gotify-server.nix
-diff --git a/nixos/modules/services/web-apps/etesync-web.nix b/nixos/modules/services/web-apps/etesync-web.nix
-new file mode 100644
-index 000000000000..8584f9a8c57e
---- /dev/null
-+++ b/nixos/modules/services/web-apps/etesync-web.nix
-@@ -0,0 +1,50 @@
-+{ lib, config, pkgs, ... }:
-+with lib;
-+let
-+  cfg = config.services.etesync-web;
-+  etebaseHost = config.services.etebase-server.settings.allowed_hosts.allowed_host1;
-+  pkg = pkgs.etesync-web.override { inherit (cfg) defaultServer; };
-+  webRoot = "${pkg}/libexec/${pkg.pname}/deps/${pkg.pname}/build/";
-+in
-+{
-+  meta.maintainers = with maintainers; [ pacman99 ];
-+  options = {
-+    services.etesync-web = {
-+      enable = mkEnableOption "host etesync web interface with nginx";
-+      hostName = mkOption {
-+        type = types.str;
-+        description = ''
-+          The hostName to serve etesync-web from
-+        '';
-+      };
-+      defaultServer = mkOption {
-+        type = with types; nullOr str;
-+        default = if etebaseHost != "0.0.0.0" then etebaseHost else null;
-+        defaultText = ''
-+          if set ''${config.services.etebase-server.settings.allowed_hosts.allowed_host1}, otherwise https://etebase.com"
-+        '';
-+        description = ''
-+          The default etebase server to login to
-+        '';
-+      };
-+    };
-+  };
-+  config = lib.mkIf cfg.enable {
-+    services.nginx = {
-+      enable = true;
-+      virtualHosts.${cfg.hostName} = {
-+        locations."/" = {
-+          root = webRoot;
-+          tryFiles = "\$uri \$uri/ /index.html =404";
-+          extraConfig = ''
-+            autoindex on;
-+          '';
-+        };
-+        locations."= /50x.html".root = webRoot;
-+        extraConfig = ''
-+          error_page   500 502 503 504  /50x.html;
-+        '';
-+      };
-+    };
-+  };
-+}
-diff --git a/nixos/tests/etesync-web.nix b/nixos/tests/etesync-web.nix
-new file mode 100644
-index 000000000000..88c9e12e644d
---- /dev/null
-+++ b/nixos/tests/etesync-web.nix
-@@ -0,0 +1,17 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "etesync-web";
-+  meta = with pkgs.lib; {
-+    maintainers = with maintainers; [ pacman99 ];
-+  };
-+  machine = { ... }: {
-+    services.etesync-web = {
-+      enable = true;
-+      hostName = "localhost";
-+    };
-+  };
-+  testScript = ''
-+    machine.wait_for_unit("nginx.service")
-+    machine.wait_for_unit("multi-user.target")
-+    assert "EteSync - Secure Data Sync" in machine.succeed("curl http://localhost")
-+  '';
-+})
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index b61a0268dee2..bde6b441b36f 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -561,6 +561,14 @@
+           <link xlink:href="options.html#opt-services.prometheus.exporters.smartctl.enable">services.prometheus.exporters.smartctl</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://github/etesync/etesync-web">etesync-web</link>,
++          the official web interface for etesync and the etebase server.
++          Available as
++          <link linkend="opt-services.etesync-web.enable">services.etesync-web</link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-incompatibilities">
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 310d32cfdd72..a5c4cd041e1d 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -164,6 +164,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [smartctl_exporter](https://github.com/prometheus-community/smartctl_exporter), a Prometheus exporter for [S.M.A.R.T.](https://en.wikipedia.org/wiki/S.M.A.R.T.) data. Available as [services.prometheus.exporters.smartctl](options.html#opt-services.prometheus.exporters.smartctl.enable).
+ 
++- [etesync-web](https://github/etesync/etesync-web), the official web interface for etesync and the etebase server. Available as [services.etesync-web](#opt-services.etesync-web.enable).
++
+ ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
+ 
+ - The NixOS VM test framework, `pkgs.nixosTest`/`make-test-python.nix`, now requires detaching commands such as `succeed("foo &")` and `succeed("foo | xclip -i")` to close stdout.
