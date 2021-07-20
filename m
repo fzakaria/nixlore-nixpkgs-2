@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appeditor: 1.1.0 -> 1.1.1
-Date: Tue, 20 Jul 2021 22:11:48 +0000
-Message-ID: <108669.c883740541@nixpkgs.nixlore.dev>
-In-Reply-To: <108669@nixpkgs.nixlore.dev>
-References: <108669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: add nativeBuildInputs for extra build tools
+Date: Tue, 20 Jul 2021 22:11:58 +0000
+Message-ID: <108950.c883740623@nixpkgs.nixlore.dev>
+In-Reply-To: <108950@nixpkgs.nixlore.dev>
+References: <108950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108669#issuecomment-883740541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108950#issuecomment-883740623
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
