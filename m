@@ -1,66 +1,35 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tigervnc: remove fontDirectories
-Date: Tue, 20 Jul 2021 13:26:02 +0000
-Message-ID: <130778.patch.cfb935c54940@nixpkgs.nixlore.dev>
-In-Reply-To: <130778@nixpkgs.nixlore.dev>
-References: <130778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: Patch CVE-2021-33910
+Date: Tue, 20 Jul 2021 13:28:17 +0000
+Message-ID: <130779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130778/commits/cfb935c54940115751270011a569ba3214984f5a
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130779
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These aren't necessary for tigervnc to function, and introduce an
-unfree dependency, so let's remove them.
----
- pkgs/tools/admin/tigervnc/default.nix | 8 --------
- pkgs/top-level/all-packages.nix       | 4 +---
- 2 files changed, 1 insertion(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/tigervnc/default.nix b/pkgs/tools/admin/tigervnc/default.nix
-index 01579b059b08..1ef584ec977f 100644
---- a/pkgs/tools/admin/tigervnc/default.nix
-+++ b/pkgs/tools/admin/tigervnc/default.nix
-@@ -1,7 +1,6 @@
- { lib, stdenv, fetchFromGitHub
- , xorg, xkeyboard_config, zlib
- , libjpeg_turbo, pixman, fltk
--, fontDirectories
- , cmake, gettext, libtool
- , libGLU
- , gnutls, pam, nettle
-@@ -23,17 +22,10 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-IX39oEhTyk7NV+9dD9mFtes22fBdMTAVIv5XkqFK560=";
-   };
- 
--  inherit fontDirectories;
- 
-   postPatch = ''
-     sed -i -e '/^\$cmd \.= " -pn";/a$cmd .= " -xkbdir ${xkeyboard_config}/etc/X11/xkb";' unix/vncserver/vncserver.in
-     fontPath=
--    for i in $fontDirectories; do
--      for j in $(find $i -name fonts.dir); do
--        addToSearchPathWithCustomDelimiter "," fontPath $(dirname $j)
--      done
--    done
--    sed -i -e '/^\$cmd \.= " -pn";/a$cmd .= " -fp '"$fontPath"'";' unix/vncserver/vncserver.in
-     substituteInPlace vncviewer/vncviewer.cxx \
-        --replace '"/usr/bin/ssh' '"${openssh}/bin/ssh'
-   '';
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1c3366e81d33..e2bd3bcb3210 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9878,9 +9878,7 @@ in
- 
-   tftp-hpa = callPackage ../tools/networking/tftp-hpa {};
- 
--  tigervnc = callPackage ../tools/admin/tigervnc {
--    fontDirectories = [ xorg.fontadobe75dpi xorg.fontmiscmisc xorg.fontcursormisc xorg.fontbhlucidatypewriter75dpi ];
--  };
-+  tigervnc = callPackage ../tools/admin/tigervnc {};
- 
-   tightvnc = callPackage ../tools/admin/tightvnc {
-     fontDirectories = [ xorg.fontadobe75dpi xorg.fontmiscmisc xorg.fontcursormisc
+Details here: https://www.openwall.com/lists/oss-security/2021/07/20/2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) → `systemd`
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130779
+base-commit: 94e725d3299cbeb71419758d671dfb0771b8e318
