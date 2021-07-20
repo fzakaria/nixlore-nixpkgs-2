@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.84.4 -> 0.85.0
-Date: Tue, 20 Jul 2021 07:28:33 +0000
-Message-ID: <129451.c883162799@nixpkgs.nixlore.dev>
-In-Reply-To: <129451@nixpkgs.nixlore.dev>
-References: <129451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Tue, 20 Jul 2021 08:30:10 +0000
+Message-ID: <129506.c883205795@nixpkgs.nixlore.dev>
+In-Reply-To: <129506@nixpkgs.nixlore.dev>
+References: <129506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129451#issuecomment-883162799
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129506#issuecomment-883205795
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+Well, this is hard.  Rebuilds take time.  And for example the alsa problem was mentioned _here_ only four days ago.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-129451-to-release-21.05 origin/release-21.05
-cd .worktree/backport-129451-to-release-21.05
-git checkout -b backport-129451-to-release-21.05
-ancref=$(git merge-base d04381419435bcc1044cbe206bf717e818cdbcaa fc956a6d2cb1f904c4c7a4c2196ed82d9f7581dd)
-git cherry-pick -x $ancref..fc956a6d2cb1f904c4c7a4c2196ed82d9f7581dd
-```
+More power in the build farm would help to speed things up.  Also more people participating on stabilization, i.e. looking through [regressions](https://hydra.nixos.org/eval/1687481?compare=trunk) and choosing what to do about them.  Ideas about the process are welcome, too.
+
+There's precedent in treating critical security fixes specially, but those are cases where people don't have an option to just wait on an older commit version.  (We also have stable release for people who mind breakages.)
