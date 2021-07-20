@@ -1,15 +1,15 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kcm-wacomtablet not working
-Date: Tue, 20 Jul 2021 08:30:07 +0000
-Message-ID: <104384.closed.1626769807@nixpkgs.nixlore.dev>
-In-Reply-To: <104384@nixpkgs.nixlore.dev>
-References: <104384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendungeons: unbreak
+Date: Tue, 20 Jul 2021 22:12:09 +0000
+Message-ID: <104184.c883740731@nixpkgs.nixlore.dev>
+In-Reply-To: <104184@nixpkgs.nixlore.dev>
+References: <104184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104384
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104184#issuecomment-883740731
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
