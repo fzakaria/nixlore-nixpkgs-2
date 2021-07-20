@@ -1,35 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leatherman: 1.12.5 -> 1.12.6
-Date: Tue, 20 Jul 2021 07:40:15 +0000
-Message-ID: <130722.patch.f6d9f8809755@nixpkgs.nixlore.dev>
-In-Reply-To: <130722@nixpkgs.nixlore.dev>
-References: <130722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fast-cli: 1.0.0 -> 3.0.1
+Date: Tue, 20 Jul 2021 07:41:25 +0000
+Message-ID: <130698.rc672883628@nixpkgs.nixlore.dev>
+In-Reply-To: <130698.patch.d9ef8c9b8d92@nixpkgs.nixlore.dev>
+References: <130698@nixpkgs.nixlore.dev> <130698.patch.d9ef8c9b8d92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130722/commits/f6d9f880975563f0497da67a7c4c540a61525f93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130698#discussion_r672883628
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/leatherman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -35,6 +35,18 @@ let
+> [...]
+> +        prePatch = ''
+> +          export PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1
+> +        '';
+> +        postInstall = ''
+> +          wrapProgram $out/bin/fast \
+> +            --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
+> +        '';
+> +      });
 
-diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
-index 2d439db5934e..24bec8ec350f 100644
---- a/pkgs/development/libraries/leatherman/default.nix
-+++ b/pkgs/development/libraries/leatherman/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "leatherman";
--  version = "1.12.5";
-+  version = "1.12.6";
- 
-   src = fetchFromGitHub {
--    sha256 = "sha256-1romJiOIQDlglo/nAJjn1l06dSwDRwG1b49H6js9MB4=";
-+    sha256 = "sha256-k5Lt/NCSlBaTGhpR4T3Q4Ih+RR1xKROxz+RNYor7zaQ=";
-     rev = version;
-     repo = "leatherman";
-     owner = "puppetlabs";
+```suggestion
+    fast-cli = super.fast-cli.override ({
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      prePatch = ''
+        export PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1
+      '';
+      postInstall = ''
+        wrapProgram $out/bin/fast \
+          --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
+      '';
+    });
+```
