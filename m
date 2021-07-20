@@ -1,15 +1,16 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] hugo: 0.84.0 -> 0.84.1
-Date: Tue, 20 Jul 2021 13:39:45 +0000
-Message-ID: <130775.merged.1626788385@nixpkgs.nixlore.dev>
-In-Reply-To: <130775@nixpkgs.nixlore.dev>
-References: <130775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-desktop: init at 2.9.0
+Date: Tue, 20 Jul 2021 13:42:06 +0000
+Message-ID: <130774.c883403271@nixpkgs.nixlore.dev>
+In-Reply-To: <130774@nixpkgs.nixlore.dev>
+References: <130774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130775
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130774#issuecomment-883403271
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 8ee0dfbfd3fdcbba36ee8cbf14bb28d23b2b92e0.
+PR recreate me with one commit...Because it is impossible to add to squash.
+![image](https://user-images.githubusercontent.com/86075850/126347505-ae4eb206-604f-44cc-b231-3172ca2a88e6.png)
