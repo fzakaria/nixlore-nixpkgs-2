@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doomsday Engine
-Date: Mon, 19 Jul 2021 18:06:22 +0000
-Message-ID: <108391.c882751142@nixpkgs.nixlore.dev>
-In-Reply-To: <108391@nixpkgs.nixlore.dev>
-References: <108391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove Qt 5.14
+Date: Tue, 20 Jul 2021 04:39:46 +0000
+Message-ID: <108129.c883046882@nixpkgs.nixlore.dev>
+In-Reply-To: <108129@nixpkgs.nixlore.dev>
+References: <108129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108391#issuecomment-882751142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108129#issuecomment-883046882
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
