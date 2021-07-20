@@ -1,34 +1,31 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ultrastar-manager: deprecate phases
-Date: Tue, 20 Jul 2021 15:21:43 +0000
-Message-ID: <130799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libbass: fix sha256sum
+Date: Tue, 20 Jul 2021 15:21:44 +0000
+Message-ID: <130799.patch.87c2751d0b89@nixpkgs.nixlore.dev>
+In-Reply-To: <130799@nixpkgs.nixlore.dev>
+References: <130799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130799/commits/87c2751d0b89d54c5e3d8b4b9d4f27323e20b038
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130799
-base-commit: 314f595ab1cd09a27ad66dd1283344fa5745e473
+ pkgs/development/libraries/audio/libbass/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/audio/libbass/default.nix b/pkgs/development/libraries/audio/libbass/default.nix
+index 49a3a5478cff..ab97090e8899 100644
+--- a/pkgs/development/libraries/audio/libbass/default.nix
++++ b/pkgs/development/libraries/audio/libbass/default.nix
+@@ -15,7 +15,7 @@ let
+         x86_64-linux = "x64/libbass.so";
+       };
+       urlpath = "bass24-linux.zip";
+-      sha256 = "1ycvpfa7yyi1qxgflpfzcw1q32f0isd14m9cf351pk8zwndkmp4q";
++      sha256 = "1lmysxfhy727zskavml3ibg5w876ir88923bm17c21s59w5lh7l8";
+     };
+ 
+     bass_fx = {
