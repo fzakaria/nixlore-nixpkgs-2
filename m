@@ -1,31 +1,42 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecryptfs-helper: deprecate phases
-Date: Tue, 20 Jul 2021 11:59:34 +0000
-Message-ID: <130769.patch.814e370b03f3@nixpkgs.nixlore.dev>
-In-Reply-To: <130769@nixpkgs.nixlore.dev>
-References: <130769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _389-ds-base: 2.0.6 -> 2.0.7
+Date: Tue, 20 Jul 2021 12:03:05 +0000
+Message-ID: <130730.c883336844@nixpkgs.nixlore.dev>
+In-Reply-To: <130730@nixpkgs.nixlore.dev>
+References: <130730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130769/commits/814e370b03f3b8f0c5905d5983e9d5182b8fc0fd
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130730#issuecomment-883336844
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ecryptfs/helper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 130730` at 7cbd6817 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/ecryptfs/helper.nix b/pkgs/tools/security/ecryptfs/helper.nix
-index bd558b7ab66d..e0252dac820a 100644
---- a/pkgs/tools/security/ecryptfs/helper.nix
-+++ b/pkgs/tools/security/ecryptfs/helper.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
-     sha256 = "0gp4m22zc80814ng80s38hp930aa8r4zqihr7jr23m0m2iq4pdpg";
-   };
- 
--  phases = [ "installPhase" ];
-+  dontUnpack = true;
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+  1 package built successfully:
+
+- _389-ds-base
+
+  2 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+rsync is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/servers/ldap/389/default.nix:57:3:
+```
+   |
+57 |   buildInputs = [
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/servers/ldap/389/default.nix:154:3:
+```
+    |
+154 |   meta = with lib; {
+    |   ^
+```
