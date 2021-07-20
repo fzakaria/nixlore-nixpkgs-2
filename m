@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qtile: 0.0.16 -> 0.0.17
-Date: Tue, 20 Jul 2021 12:27:45 +0000
-Message-ID: <123257.rc673075465@nixpkgs.nixlore.dev>
-In-Reply-To: <123257.patch.46d7bb063b86@nixpkgs.nixlore.dev>
-References: <123257@nixpkgs.nixlore.dev> <123257.patch.46d7bb063b86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Introduce Arcan
+Date: Tue, 20 Jul 2021 12:30:24 +0000
+Message-ID: <123287.c883354201@nixpkgs.nixlore.dev>
+In-Reply-To: <123287@nixpkgs.nixlore.dev>
+References: <123287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123257#discussion_r673075465
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#issuecomment-883354201
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/qtile/default.nix b/pkgs/applications/window-managers/qtile/default.nix
-> @@ -1,66 +1,127 @@
-> [...]
-> +    libnotify
->      mpd2
->      psutil
-> -    pyxdg
->      pygobject3
-> +    pyxdg
-> +    setuptools
-> +    setuptools_scm
+> Looks like this and more was merged in #128970 . I haven't checked individual files, but that merge seems to be a superset of this one. Don't want to underplay sustained efforts of @a12l , but I think this can be closed now?
 
-```suggestion
-    setuptools-scm
-```
+Yes, it seems that @AndersonTorres choose to merge his PR.
