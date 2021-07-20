@@ -1,19 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.21.1 -> 1.21.2
-Date: Tue, 20 Jul 2021 10:52:59 +0000
-Message-ID: <130755.r710441376@nixpkgs.nixlore.dev>
-In-Reply-To: <130755@nixpkgs.nixlore.dev>
-References: <130755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maphosts: deprecate phases
+Date: Tue, 20 Jul 2021 10:53:01 +0000
+Message-ID: <130748.merged.1626778381@nixpkgs.nixlore.dev>
+In-Reply-To: <130748@nixpkgs.nixlore.dev>
+References: <130748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130755#pullrequestreview-710441376
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130748
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Merged into master as 240da059be232012e5be3ccce0624443d961447e.
