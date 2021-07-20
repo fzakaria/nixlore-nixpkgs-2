@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cascadia-code: 2105.24 -> 2106.17
-Date: Tue, 20 Jul 2021 22:08:32 +0000
-Message-ID: <130838.merged.1626818912@nixpkgs.nixlore.dev>
-In-Reply-To: <130838@nixpkgs.nixlore.dev>
-References: <130838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.23.4.4805-186bae04e -> 1.23.5.4841-549599676
+Date: Tue, 20 Jul 2021 22:08:57 +0000
+Message-ID: <130869.r711105873@nixpkgs.nixlore.dev>
+In-Reply-To: <130869@nixpkgs.nixlore.dev>
+References: <130869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130838
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130869#pullrequestreview-711105873
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eb8808b9d9f48f4a9d4226714c6f97c9e476ddf.
+Approved.
+
+Looks good  on x86_64. Aarch64 sha matches too.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
