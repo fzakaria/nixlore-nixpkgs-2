@@ -1,43 +1,30 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rnix-lsp: 0.1.0 -> unstable-2021-07-18
-Date: Tue, 20 Jul 2021 18:15:14 +0000
-Message-ID: <130836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rnix-lsp: add lovesegfault as maintainer
+Date: Tue, 20 Jul 2021 18:15:15 +0000
+Message-ID: <130836.patch.9659c0662bcc@nixpkgs.nixlore.dev>
+In-Reply-To: <130836@nixpkgs.nixlore.dev>
+References: <130836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130836/commits/9659c0662bccc4a127c6f42b49af98f02b97df78
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The project doesn't see frequent releases, and the 0.1.0 release has its
-internal `nixpkgs-fmt` out-of-sync with the `nixpkgs-fmt` in `nixpkgs`, causing
-constant formatting flip-flops.
-
-This makes us just use the current master instead of any given release.
-
-cc. @Ma27
-
-###### Things done
-
-- rnix-lsp: add lovesegfault as maintainer
-- rnix-lsp: 0.1.0 -> unstable-2021-07-18
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130836
-base-commit: 8472d44b82084f8b638b0dca248fae61b9bd1bad
+ pkgs/development/tools/rnix-lsp/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/rnix-lsp/default.nix b/pkgs/development/tools/rnix-lsp/default.nix
+index 27bad6b51d69..cccda3936401 100644
+--- a/pkgs/development/tools/rnix-lsp/default.nix
++++ b/pkgs/development/tools/rnix-lsp/default.nix
+@@ -17,6 +17,6 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "A work-in-progress language server for Nix, with syntax checking and basic completion";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ lovesegfault ];
+   };
+ }
