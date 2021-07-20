@@ -1,68 +1,58 @@
 From: "Break Yang" <breakds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jedi 2020-08-06 -> 0.18.0
-Date: Tue, 20 Jul 2021 18:50:10 +0000
-Message-ID: <130842.patch.f248a988baa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pudb 2020.1 -> 2021.1
+Date: Tue, 20 Jul 2021 18:50:11 +0000
+Message-ID: <130842.patch.986a16c6c077@nixpkgs.nixlore.dev>
 In-Reply-To: <130842@nixpkgs.nixlore.dev>
 References: <130842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130842/commits/f248a988baa3916e9c0add5376c9879ac9757f07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130842/commits/986a16c6c077424689aba307f0f2614783c368d1
 X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package jedi used to be not on the stable version. `0.18.0` is the current stable version.
+Upgrade python package pudb to 2021.1, its latest version
 ---
- .../python-modules/jedi/default.nix           | 29 +++++++++++--------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/pudb/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jedi/default.nix b/pkgs/development/python-modules/jedi/default.nix
-index 305b9f6c6b6b..42f714522f50 100644
---- a/pkgs/development/python-modules/jedi/default.nix
-+++ b/pkgs/development/python-modules/jedi/default.nix
-@@ -1,17 +1,19 @@
--{ lib, buildPythonPackage, fetchFromGitHub, fetchPypi, pytest, glibcLocales, tox, pytestcov, parso }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytest
-+, glibcLocales
-+, tox
-+, pytestcov
-+, parso }:
+diff --git a/pkgs/development/python-modules/pudb/default.nix b/pkgs/development/python-modules/pudb/default.nix
+index af653f260cd3..adecf50d77a1 100644
+--- a/pkgs/development/python-modules/pudb/default.nix
++++ b/pkgs/development/python-modules/pudb/default.nix
+@@ -3,27 +3,30 @@
+ , fetchPypi
+ , pygments
+ , urwid
++, urwid-readline
++, jedi
+ , isPy3k
+ }:
  
  buildPythonPackage rec {
-   pname = "jedi";
--  # switch back to stable version on the next release.
--  # current stable is incompatible with parso
--  version = "2020-08-06";
--
--  src = fetchFromGitHub {
--    owner = "davidhalter";
--    repo = "jedi";
--    rev = "216f976fd5cab7a460e5d287e853d11759251e52";
--    sha256 = "1kb2ajzigadl95pnwglg8fxz9cvpg9hx30hqqj91jkgrc7djdldj";
--    fetchSubmodules = true;
-+  version = "0.18.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-klUKQEutiv7YgaE37JpGH+1J7KZhQUvkUFkylhTtBwc=";
+   pname = "pudb";
+-  version = "2020.1";
++  version = "2021.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2ef23d3371439f13fffbe7f8b9fc180a19d4183dc9cab204d878d7c7766464bf";
++    sha256 = "sha256-MJ7oK0Wg/8oLxMf1If0+NXWJx2TzOb353Ku3rUBpLW4=";
    };
  
-   checkInputs = [ pytest glibcLocales tox pytestcov ];
-@@ -22,9 +24,12 @@ buildPythonPackage rec {
-     LC_ALL="en_US.UTF-8" py.test test
-   '';
+-  propagatedBuildInputs = [ pygments urwid ];
++  propagatedBuildInputs = [ pygments urwid urwid-readline jedi ];
  
--  # tox required for tests: https://github.com/davidhalter/jedi/issues/808
-+  # A few tests failed because of having to access home directory.
-+  # Therefore disable the tests for now.
-   doCheck = false;
+   # Tests fail on python 3 due to writes to the read-only home directory
+   doCheck = !isPy3k;
  
-+  pythonImportsCheck = [ "jedi" ];
++  pythonImportsCheck = [ "pudb" ];
 +
    meta = with lib; {
-     homepage = "https://github.com/davidhalter/jedi";
-     description = "An autocompletion tool for Python that can be used for text editors";
+     description = "A full-screen, console-based Python debugger";
+     license = licenses.mit;
+     platforms = platforms.all;
+   };
+-
+ }
