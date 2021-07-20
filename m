@@ -1,27 +1,35 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simutrans: 120.4.1 -> 121.0.0
-Date: Tue, 20 Jul 2021 12:09:40 +0000
-Message-ID: <130587.rc673063570@nixpkgs.nixlore.dev>
-In-Reply-To: <130587.rc672925917@nixpkgs.nixlore.dev>
-References: <130587@nixpkgs.nixlore.dev> <130587.rc672925917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] procs: 0.11.8 -> 0.11.9
+Date: Tue, 20 Jul 2021 12:10:25 +0000
+Message-ID: <130770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130587#discussion_r673063570
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130770
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/simutrans/default.nix b/pkgs/games/simutrans/default.nix
-> @@ -11,28 +11,28 @@ let
-> [...]
-> -  ver3 = "1";
-> -  version =   "${ver1}.${ver2}.${ver3}";
-> -  ver_dash =  "${ver1}-${ver2}-${ver3}";
-> +  ver1 = "121";
-> +  ver2 = "0";
-> +  ver3 = "";
-> +  version  = "${ver1}.${ver2}" + (if ver3 == "" then "" else ".${ver3}");
-> +  ver_dash = "${ver1}-${ver2}" + (if ver3 == "" then "" else "-${ver3}");
+###### Motivation for this change
 
-ha, went looking for that and failed. Ty.
+https://github.com/dalance/procs/releases/tag/v0.11.9
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130770
+base-commit: 578dd8d634f0a4666f7481f6ea9e578114da74f8
