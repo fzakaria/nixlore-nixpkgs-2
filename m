@@ -1,38 +1,15 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-07-17 -> 2021-07-20
-Date: Tue, 20 Jul 2021 21:48:40 +0000
-Message-ID: <130873.patch.34141d226ac8@nixpkgs.nixlore.dev>
-In-Reply-To: <130873@nixpkgs.nixlore.dev>
-References: <130873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added Telescope, a w3m-like gemini client
+Date: Tue, 20 Jul 2021 21:48:42 +0000
+Message-ID: <130630.merged.1626817722@nixpkgs.nixlore.dev>
+In-Reply-To: <130630@nixpkgs.nixlore.dev>
+References: <130630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130873/commits/34141d226ac86bd3bd695fbc074722114bef5c15
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130630
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index ba4844d9ed18..bd3057896f68 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-07-17";
-+  version = "2021-07-20";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-33Jv6sGJDguXOn2iiq3KpEPe4+LexDwwcY6P8AWbpVg=";
-+    sha256 = "sha256-WjCayhpWeZ19DygKNLfwE5OGi4sQI+I+j3BMLuce9Z4=";
-   };
- 
-   installPhase = ''
+Merged into master as 0d9a9048412ee8678ee07be6e0a5ed9c23866d85.
