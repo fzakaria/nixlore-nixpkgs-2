@@ -1,34 +1,31 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gibo: remove phases
-Date: Tue, 20 Jul 2021 11:38:25 +0000
-Message-ID: <130763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gibo: remove phases
+Date: Tue, 20 Jul 2021 11:38:26 +0000
+Message-ID: <130763.patch.d36cf5c023f2@nixpkgs.nixlore.dev>
+In-Reply-To: <130763@nixpkgs.nixlore.dev>
+References: <130763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130763/commits/d36cf5c023f256d0ae122e2860c5478ab8d23bb8
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130763
-base-commit: 915a8aac334756ade33d4a44d73eb3870f7467be
+ pkgs/tools/misc/gibo/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/gibo/default.nix b/pkgs/tools/misc/gibo/default.nix
+index 70d0eb19ca85..6ee4698d750c 100644
+--- a/pkgs/tools/misc/gibo/default.nix
++++ b/pkgs/tools/misc/gibo/default.nix
+@@ -11,8 +11,6 @@ stdenv.mkDerivation rec {
+     sha256 = "07j3sv9ar9l074krajw8nfmsfmdp836irsbd053dbqk2v880gfm6";
+   };
+ 
+-  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
+-
+   installPhase = ''
+     mkdir -p $out/bin $out/share/bash-completion/completions
+     cp gibo $out/bin
