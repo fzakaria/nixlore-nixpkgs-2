@@ -1,32 +1,17 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ultrastar-manager: deprecate phases
-Date: Tue, 20 Jul 2021 15:21:45 +0000
-Message-ID: <130799.patch.8adb7faf49d9@nixpkgs.nixlore.dev>
-In-Reply-To: <130799@nixpkgs.nixlore.dev>
-References: <130799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [DRAFT] Add 1Password-GUI with BrowserHelper & KeyringHelper-Support
+Date: Tue, 20 Jul 2021 15:22:48 +0000
+Message-ID: <130652.c883481750@nixpkgs.nixlore.dev>
+In-Reply-To: <130652@nixpkgs.nixlore.dev>
+References: <130652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130799/commits/8adb7faf49d9c566da9172160f31fd7f1c8c21bb
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130652#issuecomment-883481750
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ultrastar-manager/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+@SuperSandro2000 Thanks for your recommendations, I will update the code according when getting feedback from 1Password/a fixed release. I tried two ways, updating the existing derivation with new after-install instructions from bash-script and using existing electron derivation (even I don't know which major is used? 13 worked) which should be easier to update/maintain.
 
-diff --git a/pkgs/tools/misc/ultrastar-manager/default.nix b/pkgs/tools/misc/ultrastar-manager/default.nix
-index f69955020c72..d5dd47e0f669 100644
---- a/pkgs/tools/misc/ultrastar-manager/default.nix
-+++ b/pkgs/tools/misc/ultrastar-manager/default.nix
-@@ -27,7 +27,8 @@ let
-     in mkDerivation {
-       name = "${src.name}-patched";
-       inherit src;
--      phases = [ "unpackPhase" "patchPhase" ];
-+
-+      dontInstall = true;
- 
-       patchPhase = with lib; ''
-         # we don’t want prebuild binaries checked into version control!
+As currently both solutions are not fully working, I stashed the changes to get help in 1Password-community.
