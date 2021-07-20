@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] s3ql: 3.3.2 -> 3.6.0
-Date: Tue, 20 Jul 2021 04:39:41 +0000
-Message-ID: <106283.c883046852@nixpkgs.nixlore.dev>
-In-Reply-To: <106283@nixpkgs.nixlore.dev>
-References: <106283@nixpkgs.nixlore.dev>
+Subject: Re: License of package versus license of source/project and propagation of licenses
+Date: Tue, 20 Jul 2021 16:32:51 +0000
+Message-ID: <106471.c883532056@nixpkgs.nixlore.dev>
+In-Reply-To: <106471@nixpkgs.nixlore.dev>
+References: <106471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106283#issuecomment-883046852
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106471#issuecomment-883532056
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+It'd probably be best to not propagate a certain *license* but *license properties*: i.e. `unfree` or `GPLInfected`, thus creating a new cumulative "license" for the entire closure.
