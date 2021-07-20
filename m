@@ -1,40 +1,47 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] strace: 5.12 -> 5.13
-Date: Tue, 20 Jul 2021 18:49:11 +0000
-Message-ID: <130798.c883616180@nixpkgs.nixlore.dev>
-In-Reply-To: <130798@nixpkgs.nixlore.dev>
-References: <130798@nixpkgs.nixlore.dev>
+Subject: Re: Steam: Proton games don't start anymore
+Date: Tue, 20 Jul 2021 18:50:09 +0000
+Message-ID: <130699.c883616700@nixpkgs.nixlore.dev>
+In-Reply-To: <130699@nixpkgs.nixlore.dev>
+References: <130699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130798#issuecomment-883616180
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130699#issuecomment-883616700
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130798` at b52c349b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+>should I open another issue?
 
-  1 package failed to build:
+@Narice yes
 
-- gcl_2_6_13_pre <https://gist.github.com/bc2a8c08658579f61903e751f15c51f0>
+>do these games work if you force them to run on an older version of proton?
 
-  4 packages built successfully:
+@aanderse yes. **proton 5.0 and older works**
 
-- libabigail
-- nixos-install-tools
-- strace
-- tests.trivial
+these proton versions don't work:
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- experimental
+- 6.3
+- 5.13
 
---------
+these proton versions work:
 
-Result of `nixpkgs-review pr 130798` at b52c349b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- 5.0
+- 4.11
+- 4.2
+- 3.16
+- 3.7
 
-  4 packages built successfully:
+(i actually tested with different proton versions, but only those that don't work)
 
-- gcl_2_6_13_pre
-- libabigail
-- nixos-install-tools
-- strace
+>Are you familiar with how to force that?
+
+yes, in the game properties
+
+![Screenshot from 2021-07-20 20-04-20](https://user-images.githubusercontent.com/91113/126373522-5a5e2dfc-125b-4434-80d7-508ed32073fd.png)
+
+>If you select Steam Linux Runtime - Soldier -> Betas -> previous_release, it works.
+
+@baracoder yes. **that solves the issue** for now.
