@@ -1,35 +1,38 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] convos: 6.24 -> 6.26
-Date: Tue, 20 Jul 2021 17:55:38 +0000
-Message-ID: <130833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] convos: 6.24 -> 6.26
+Date: Tue, 20 Jul 2021 17:55:39 +0000
+Message-ID: <130833.patch.21ba59294db9@nixpkgs.nixlore.dev>
+In-Reply-To: <130833@nixpkgs.nixlore.dev>
+References: <130833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130833/commits/21ba59294db9a3a0e4f7f1b39400a2f53b1d5186
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/convos-chat/convos/blob/v6.26/Changes
-
-* Fixes security issue with "raw" messages https://github.com/convos-chat/convos/commit/3dc16dcb3947a0c99f09648479e540b0bd304a10
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130833
-base-commit: 8472d44b82084f8b638b0dca248fae61b9bd1bad
+ pkgs/applications/networking/irc/convos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
+index 8ff5c50b8a78..762fdf78ce3f 100644
+--- a/pkgs/applications/networking/irc/convos/default.nix
++++ b/pkgs/applications/networking/irc/convos/default.nix
+@@ -6,13 +6,13 @@ with lib;
+ 
+ perlPackages.buildPerlPackage rec {
+   pname = "convos";
+-  version = "6.24";
++  version = "6.26";
+ 
+   src = fetchFromGitHub {
+     owner = "convos-chat";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0hrz74fybypkjf9hraknylxrhnz7bhk00pk6wla2wfg8s2798zlx";
++    sha256 = "1wh3ryhd4b7nanh0yp2nycmhky5afw8lpfx34858p6wfimsv9794";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ]
