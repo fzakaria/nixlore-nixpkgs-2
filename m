@@ -1,19 +1,21 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Patch CVE-2021-33910
-Date: Tue, 20 Jul 2021 14:36:27 +0000
-Message-ID: <130779.r710660163@nixpkgs.nixlore.dev>
-In-Reply-To: <130779@nixpkgs.nixlore.dev>
-References: <130779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Backport Mesa 21.1.x to 21.05
+Date: Tue, 20 Jul 2021 14:37:15 +0000
+Message-ID: <130786.r710661165@nixpkgs.nixlore.dev>
+In-Reply-To: <130786@nixpkgs.nixlore.dev>
+References: <130786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130779#pullrequestreview-710660163
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130786#pullrequestreview-710661165
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. I did build some tests locally and they ran without issues (as expected).
+Sounds OK, at least in principle.  We were even tentatively planning to get mesa 21.1.
 
-Reviewed-by: andir <andir@users.noreply.github.com>
+This 21.1.4 [has been](https://hydra.nixos.org/job/nixpkgs/trunk/mesa.x86_64-linux) on master for over two weeks.  I hope we haven't missed some significant breakage (e.g. hidden by another master fix).
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
