@@ -1,40 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] mesa: 21.1.3 -> 21.1.4
-Date: Tue, 20 Jul 2021 14:21:08 +0000
-Message-ID: <130786.patch.c6f1d6bf1e8e@nixpkgs.nixlore.dev>
-In-Reply-To: <130786@nixpkgs.nixlore.dev>
-References: <130786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsidplayfp: 2.2.0 -> 2.2.1
+Date: Tue, 20 Jul 2021 14:23:02 +0000
+Message-ID: <130780.c883435553@nixpkgs.nixlore.dev>
+In-Reply-To: <130780@nixpkgs.nixlore.dev>
+References: <130780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130786/commits/c6f1d6bf1e8ef58fd257c4e8b944edb0c54365f0
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130780#issuecomment-883435553
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 130780` at 7498e4c2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 4759e1066243..12ff91648098 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -31,7 +31,7 @@ with lib;
- let
-   # Release calendar: https://www.mesa3d.org/release-calendar.html
-   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
--  version = "21.1.3";
-+  version = "21.1.4";
-   branch  = versions.major version;
- 
- self = stdenv.mkDerivation {
-@@ -45,7 +45,7 @@ self = stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-     ];
--    sha256 = "0s8yi7y63xsyqw19ihil18fykkjxr6ibcir2fvymz1vh4ql23qnb";
-+    sha256 = "02z9g6zpkg1p1sm8f84xdi7v2n7x534x9pn565bvcr411527y5qz";
-   };
- 
-   prePatch = "patchShebangs .";
+  5 packages built successfully:
+
+- audacious (audaciousQt5)
+- gjay
+- libsidplayfp
+- qmplay2
+- sidplayfp
+
+--------
+
+Result of `nixpkgs-review pr 130780` at 7498e4c2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- audacious (audaciousQt5)
+- gjay
+- libsidplayfp
+- qmplay2
+- sidplayfp
