@@ -1,10 +1,12 @@
-From: "git-machete-bot" <git-machete-bot@users.noreply.github.com>
+From: "Git Machete Release Bot" <gitmachete@virtuslab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.git-machete: 3.2.1 -> 3.3.0
-Date: Tue, 20 Jul 2021 12:31:14 +0000
-Message-ID: <130772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.git-machete: 3.2.1 -> 3.3.0
+Date: Tue, 20 Jul 2021 12:31:15 +0000
+Message-ID: <130772.patch.0e11a1ba024f@nixpkgs.nixlore.dev>
+In-Reply-To: <130772@nixpkgs.nixlore.dev>
+References: <130772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130772/commits/0e11a1ba024f051c8b61f27a8d1c4d69e8f4915b
 X-GitHub-Login: git-machete-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,10 +28,25 @@ Update to latest upstream version
  * [ ]  Determined the impact on package closure size (by running `nix path-info -S` before and after)
  * [ ]  Ensured that relevant documentation is up to date
  * [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-###### Notify maintainers
-cc @blitz @tfc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130772
-base-commit: 5a848753fd19fe6ffcc5fdc290bb4cc6a5f9706a
+ .../version-management/git-and-tools/git-machete/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+index 3dd241840c70..531d5a547e6e 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+@@ -4,11 +4,11 @@
+ 
+ buildPythonApplication rec {
+   pname = "git-machete";
+-  version = "3.2.1";
++  version = "3.3.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1sw6b1jaddacfm4kvvhgxn743khmsi1c4b4f5mgvm3rabv0h473h";
++    sha256 = "0mq6hmb3wvj0ash27h4zyl46l3fikpf0mv3ng330lcy6v7bhy5b8";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles pbr ];
