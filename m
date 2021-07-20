@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gnat-wrapper/cc-wrapper cleanup and fixes
-Date: Tue, 20 Jul 2021 22:11:50 +0000
-Message-ID: <99027.c883740564@nixpkgs.nixlore.dev>
-In-Reply-To: <99027@nixpkgs.nixlore.dev>
-References: <99027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gama: 2.09 -> 2.10
+Date: Tue, 20 Jul 2021 22:11:57 +0000
+Message-ID: <98941.c883740616@nixpkgs.nixlore.dev>
+In-Reply-To: <98941@nixpkgs.nixlore.dev>
+References: <98941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99027#issuecomment-883740564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98941#issuecomment-883740616
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
