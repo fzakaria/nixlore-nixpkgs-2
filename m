@@ -1,52 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] girara: 0.3.5 -> 0.3.6
-Date: Tue, 20 Jul 2021 21:58:12 +0000
-Message-ID: <130860.c883734164@nixpkgs.nixlore.dev>
-In-Reply-To: <130860@nixpkgs.nixlore.dev>
-References: <130860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lha: init at 2021-01-07
+Date: Tue, 20 Jul 2021 22:00:00 +0000
+Message-ID: <130848.rc673522156@nixpkgs.nixlore.dev>
+In-Reply-To: <130848.patch.c4508944773a@nixpkgs.nixlore.dev>
+References: <130848@nixpkgs.nixlore.dev> <130848.patch.c4508944773a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130860#issuecomment-883734164
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130848#discussion_r673522156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130860` at 7700d6cf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/archivers/lha/default.nix b/pkgs/tools/archivers/lha/default.nix
+> @@ -0,0 +1,28 @@
+> +{stdenv, lib, fetchFromGitHub, autoreconfHook}:
+> +
+> +stdenv.mkDerivation {
+> +  name = "lha-1.14i";
 
-  2 packages built successfully:
-
-- girara
-- zathura
-
---------
-
-Result of `nixpkgs-review pr 130860` at 7700d6cf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- girara
-- zathura
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
-
-Near pkgs/applications/misc/girara/default.nix:26:3:
-```
-   |
-26 |   checkPhase = ''
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/misc/girara/default.nix:42:5:
-```
-   |
-42 |     maintainers = [ ];
-   |     ^
+```suggestion
+  pname = "lha";
+  version = "1.14i";
 ```
