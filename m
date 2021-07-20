@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtmpdump: support cross-compilation
-Date: Tue, 20 Jul 2021 10:03:59 +0000
-Message-ID: <130482.merged.1626775439@nixpkgs.nixlore.dev>
-In-Reply-To: <130482@nixpkgs.nixlore.dev>
-References: <130482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: 1.5.2 -> 1.5.3
+Date: Tue, 20 Jul 2021 11:13:52 +0000
+Message-ID: <130311.c883309324@nixpkgs.nixlore.dev>
+In-Reply-To: <130311@nixpkgs.nixlore.dev>
+References: <130311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130482
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130311#issuecomment-883309324
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9f1774c721127112f7a4567a5212b99ade1c101a.
+Apparently superseded by by #130681 :/
