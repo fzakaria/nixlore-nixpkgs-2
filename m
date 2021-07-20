@@ -1,72 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.21.2 -> 1.21.3
-Date: Tue, 20 Jul 2021 08:04:40 +0000
-Message-ID: <130721.c883187913@nixpkgs.nixlore.dev>
-In-Reply-To: <130721@nixpkgs.nixlore.dev>
-References: <130721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] amass: 3.13.3 -> 3.13.4
+Date: Tue, 20 Jul 2021 08:09:31 +0000
+Message-ID: <130727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130721#issuecomment-883187913
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130721` at bf975558 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 3.13.4
 
-  2 packages built successfully:
+###### Things done
 
-- kubectl
-- kubernetes
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/kubernetes/default.nix:36:15:
-```
-   |
-36 |   patches = [ ./fixup-addonmanager-lib-path.patch ];
-   |               ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/cluster/kubernetes/default.nix:61:3:
-```
-   |
-61 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 130721` at bf975558 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- kubectl
-- kubernetes
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/kubernetes/default.nix:36:15:
-```
-   |
-36 |   patches = [ ./fixup-addonmanager-lib-path.patch ];
-   |               ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/cluster/kubernetes/default.nix:61:3:
-```
-   |
-61 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130727
+base-commit: 109f919ea502ce99305325853e10d1261bf2b709
