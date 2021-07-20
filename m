@@ -1,27 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etesync-web: init at 0.6.1, nixos/etesync-web: init module and test
-Date: Tue, 20 Jul 2021 13:44:03 +0000
-Message-ID: <130680.rc673135549@nixpkgs.nixlore.dev>
-In-Reply-To: <130680.rc672848543@nixpkgs.nixlore.dev>
-References: <130680@nixpkgs.nixlore.dev> <130680.rc672848543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] punes: unstable-2021-06-05 -> unstable-2021-07-19
+Date: Tue, 20 Jul 2021 13:44:28 +0000
+Message-ID: <130781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130680#discussion_r673135549
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130781
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/etesync-web.nix b/nixos/modules/services/web-apps/etesync-web.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +        type = types.str;
-> +        description = ''
-> +          The hostName to serve etesync-web from
-> +        '';
-> +      };
-> +      defaultServer = mkOption {
-> +        type = with types; nullOr str;
-> +        default = if etebaseHost != "0.0.0.0" then etebaseHost else null;
+###### Motivation for this change
+Bump & add new dependencies.
 
-I suggest `default = "0.0.0.0"`. The resulting package will be cached anyway due to the test.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130781
+base-commit: 94e725d3299cbeb71419758d671dfb0771b8e318
