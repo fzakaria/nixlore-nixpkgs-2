@@ -1,17 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [DRAFT] Add 1Password-GUI with BrowserHelper & KeyringHelper-Support
-Date: Tue, 20 Jul 2021 15:22:48 +0000
-Message-ID: <130652.c883481750@nixpkgs.nixlore.dev>
-In-Reply-To: <130652@nixpkgs.nixlore.dev>
-References: <130652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreterminal: init at 4.2.0
+Date: Tue, 20 Jul 2021 15:23:18 +0000
+Message-ID: <130737.c883482092@nixpkgs.nixlore.dev>
+In-Reply-To: <130737@nixpkgs.nixlore.dev>
+References: <130737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130652#issuecomment-883481750
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130737#issuecomment-883482092
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thanks for your recommendations, I will update the code according when getting feedback from 1Password/a fixed release. I tried two ways, updating the existing derivation with new after-install instructions from bash-script and using existing electron derivation (even I don't know which major is used? 13 worked) which should be easier to update/maintain.
-
-As currently both solutions are not fully working, I stashed the changes to get help in 1Password-community.
+I meant one commit for libcprime and one for coreterminal.
