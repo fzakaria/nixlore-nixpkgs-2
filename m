@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Kernels 2021-07-19
-Date: Tue, 20 Jul 2021 12:35:54 +0000
-Message-ID: <130635.c883357529@nixpkgs.nixlore.dev>
-In-Reply-To: <130635@nixpkgs.nixlore.dev>
-References: <130635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arj: init at 3.10.22
+Date: Tue, 20 Jul 2021 12:36:48 +0000
+Message-ID: <130647.rc673081972@nixpkgs.nixlore.dev>
+In-Reply-To: <130647.patch.37601fd76d96@nixpkgs.nixlore.dev>
+References: <130647@nixpkgs.nixlore.dev> <130647.patch.37601fd76d96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130635#issuecomment-883357529
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130647#discussion_r673081972
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/tools/archivers/arj/default.nix b/pkgs/tools/archivers/arj/default.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +    })
+> +  ];
+> +
+> +  buildInputs = [ autoconf automake ];
+> +
+> +  preConfigure = ''
+> +    cd gnu
+> +    autoreconf -f -v -i
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-130635-to-release-21.05 origin/release-21.05
-cd .worktree/backport-130635-to-release-21.05
-git checkout -b backport-130635-to-release-21.05
-ancref=$(git merge-base 15f88843905ba344fac89cac17f9d9e5fda63731 e87737ca6026c81e81514e447f2a82c7ca56c8a2)
-git cherry-pick -x $ancref..e87737ca6026c81e81514e447f2a82c7ca56c8a2
-```
+Can we use the autoreconfHook instead?
