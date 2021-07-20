@@ -1,36 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asyncio-mqtt: 0.9.1 -> 0.10.0
-Date: Tue, 20 Jul 2021 19:59:16 +0000
-Message-ID: <130855.patch.b9c4bdb4f774@nixpkgs.nixlore.dev>
-In-Reply-To: <130855@nixpkgs.nixlore.dev>
-References: <130855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ppp: 2.4.8 -> 2.4.9
+Date: Tue, 20 Jul 2021 20:00:08 +0000
+Message-ID: <130853.c883656665@nixpkgs.nixlore.dev>
+In-Reply-To: <130853@nixpkgs.nixlore.dev>
+References: <130853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130855/commits/b9c4bdb4f7741a95738b68ebd3bfa191adad8f29
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130853#issuecomment-883656665
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncio_mqtt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/asyncio_mqtt/default.nix b/pkgs/development/python-modules/asyncio_mqtt/default.nix
-index 522f406da423..d8a378b082fc 100644
---- a/pkgs/development/python-modules/asyncio_mqtt/default.nix
-+++ b/pkgs/development/python-modules/asyncio_mqtt/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "asyncio_mqtt";
--  version = "0.9.1";
-+  version = "0.10.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0550229cecde6ff1751c49dd5ea26b02bf52b7e9bbe9bf763da765f35bb281de";
-+    sha256 = "0s94dvgh1fazycppki5m6f9d60hc4ykhqfznlzpwl4dzknxplpsz";
-   };
- 
-   propagatedBuildInputs = [
+Experiencing a lack of IPv6 connectivity and the systemd unit isn't happy, neither am I.
+```
+Jul 20 21:58:12 io pppd[8060]: rcvd [IPV6CP ConfAck id=0x1 <addr fe80::e8d5:24b4:fa14:db27>]
+Jul 20 21:58:12 io pppd[8060]: sif6addr: setting remote peer address failed: Address family not supported by protocol
+Jul 20 21:58:12 io pppd[8060]: sif6addr failed
+Jul 20 21:58:12 io pppd[8060]: sent [IPV6CP TermReq id=0x2 "Interface configuration failed"]
+Jul 20 21:58:12 io pppd[8060]: rcvd [IPV6CP TermAck id=0x2]
+```
+Not sure if my config is at fault.
+```
+        debug
+        plugin rp-pppoe.so
+        nic-vlan7
+        user ...
+        password ....
+        mtu 1500
+        mru 1500
+        maxfail 0
+        nomultilink
+        novj
+        +ipv6
+        noauth
+        defaultroute
+        replacedefaultroute
+        persist
+        noaccomp
+        default-asyncmap
+        lcp-echo-interval 30
+        lcp-echo-failure 4
+        lcp-echo-adaptive
+        lcp-max-configure 10
+```
