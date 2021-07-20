@@ -1,22 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] Darwin stdenv bump LLVM to 11
-Date: Tue, 20 Jul 2021 14:06:32 +0000
-Message-ID: <126411.rc673155784@nixpkgs.nixlore.dev>
-In-Reply-To: <126411.rc673073575@nixpkgs.nixlore.dev>
-References: <126411@nixpkgs.nixlore.dev> <126411.rc673073575@nixpkgs.nixlore.dev>
+Subject: Re: tdesktop (telegram desktop): calls don't work on latest unstable (crash)
+Date: Tue, 20 Jul 2021 14:09:33 +0000
+Message-ID: <126285.c883425089@nixpkgs.nixlore.dev>
+In-Reply-To: <126285@nixpkgs.nixlore.dev>
+References: <126285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#discussion_r673155784
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126285#issuecomment-883425089
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-> @@ -41,6 +41,8 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "lib" "dev" "man" ];
->  
-> +  patches = lib.optional stdenv.isDarwin ./0001-TargetConditionals.patch;
+I guess packaging `libtgvoip` was required at some point but since @ilya-fedin says so we can certainly drop it. A PR would be welcome.
 
-It shouldn't affect it though, since it's guarded by an `ifdef`.
+AFAIK `libtg_owt` isn't bundled by Telegram-Desktop so that package is likely still required.
