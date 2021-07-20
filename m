@@ -1,36 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.bitarray: 2.2.1 -> 2.3.1
-Date: Tue, 20 Jul 2021 20:07:28 +0000
-Message-ID: <130858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.bitarray: 2.2.1 -> 2.3.1
+Date: Tue, 20 Jul 2021 20:07:29 +0000
+Message-ID: <130858.patch.d2546282c29b@nixpkgs.nixlore.dev>
+In-Reply-To: <130858@nixpkgs.nixlore.dev>
+References: <130858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130858/commits/d2546282c29b46874ee0f66f41a11d3ad89b8bd8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.3.1
-
-Change log: https://github.com/ilanschnell/bitarray/blob/master/CHANGE_LOG
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130858
-base-commit: fbfc876625d740e71f1969828cb4fa13792a673a
+ pkgs/development/python-modules/bitarray/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
+index 28ae80020986..97dded095624 100644
+--- a/pkgs/development/python-modules/bitarray/default.nix
++++ b/pkgs/development/python-modules/bitarray/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "bitarray";
+-  version = "2.2.1";
++  version = "2.3.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-MbQNcWofBkLqnidBwpt1YpkHXbLh0evnUOPiwUafWJ0=";
++    sha256 = "sha256-QgPNtE136zCnReZXbIK34zaB8TSzOBBSVvd+cdvTMN0=";
+   };
+ 
+   checkPhase = ''
