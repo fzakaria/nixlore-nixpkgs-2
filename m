@@ -1,54 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.bitstring: enable tests
+Subject: [PATCH 0/1] mingw-64: 6.0.0 -> 9.0.0
 Date: Tue, 20 Jul 2021 20:24:20 +0000
-Message-ID: <130863.patch.ee05c8e8b588@nixpkgs.nixlore.dev>
-In-Reply-To: <130863@nixpkgs.nixlore.dev>
-References: <130863@nixpkgs.nixlore.dev>
+Message-ID: <130864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130863/commits/ee05c8e8b588b53b1f28378124413387e9f7b65d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130864
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bitstring/default.nix      | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/bitstring/default.nix b/pkgs/development/python-modules/bitstring/default.nix
-index ab94ad344ff9..52bc9bae865b 100644
---- a/pkgs/development/python-modules/bitstring/default.nix
-+++ b/pkgs/development/python-modules/bitstring/default.nix
-@@ -1,14 +1,27 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, python
-+}:
- 
- buildPythonPackage rec {
-   pname = "bitstring";
-   version = "3.1.9";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1rv0x3vicjz7df6jq13aypgfqqjvlz0b92ya9li8a5qicczqm155";
-+  src = fetchFromGitHub {
-+    owner = "scott-griffiths";
-+    repo = pname;
-+    rev = "bitstring-${version}";
-+    sha256 = "0y2kcq58psvl038r6dhahhlhp1wjgr5zsms45wyz1naq6ri8x9qa";
-   };
- 
-+  checkPhase = ''
-+    cd test
-+    ${python.interpreter} -m unittest discover
-+  '';
-+
-+  pythonImportsCheck = [ "bitstring" ];
-+
-   meta = with lib; {
-     description = "Module for binary data manipulation";
-     homepage = "https://github.com/scott-griffiths/bitstring";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130864
+base-commit: 68885a709e15c734d2ee5d5d4b18f9d1bbef8702
