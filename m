@@ -1,31 +1,34 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emv: deprecate phases
-Date: Tue, 20 Jul 2021 11:37:14 +0000
-Message-ID: <130762.patch.25404a3418a3@nixpkgs.nixlore.dev>
-In-Reply-To: <130762@nixpkgs.nixlore.dev>
-References: <130762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gibo: remove phases
+Date: Tue, 20 Jul 2021 11:38:25 +0000
+Message-ID: <130763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130762/commits/25404a3418a3bfc0cd68d8f570802f0c8daeedb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130763
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/emv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+#28910
 
-diff --git a/pkgs/tools/misc/emv/default.nix b/pkgs/tools/misc/emv/default.nix
-index 1dbb5199f754..3e5a348c5823 100644
---- a/pkgs/tools/misc/emv/default.nix
-+++ b/pkgs/tools/misc/emv/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
-     sha256 = "7e0e12afa45ef5ed8025e5f2c6deea0ff5f512644a721f7b1b95b63406a8f7ce";
-   };
- 
--  phases = [ "installPhase" ];
-+  dontUnpack = true;
- 
-   installPhase = ''
-     mkdir -pv $out/bin
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130763
+base-commit: 915a8aac334756ade33d4a44d73eb3870f7467be
