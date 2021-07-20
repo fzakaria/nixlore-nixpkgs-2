@@ -1,38 +1,39 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcube: remove composer.json-dist to prevent roundcube from trying to update composer.json
-Date: Tue, 20 Jul 2021 13:23:18 +0000
-Message-ID: <130777.patch.105602b5aedb@nixpkgs.nixlore.dev>
-In-Reply-To: <130777@nixpkgs.nixlore.dev>
-References: <130777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Tigervnc tests and no proprietary fonts
+Date: Tue, 20 Jul 2021 13:26:00 +0000
+Message-ID: <130778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130777/commits/105602b5aedb6d8e39aa427e43665f664093e2e6
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130778
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this removes the warning
+###### Motivation for this change
 
-```
-WARNING: unable to update composer.json!
-```
+Proprietary fonts aren't necessary for tigervnc to function, and introduce an
+unfree dependency, so let's remove them. And add a test to make sure :)
 
-since it might be confusing people, as nixOS already handles dependency updates
+cc @iblech whose work (#85124) this is based on (I didn't touch vncserver, sorry :/ )
+cc @ma27 who expressed interest
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/roundcube/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
-index 75afedaa2ddc..0b0b5a0f8299 100644
---- a/pkgs/servers/roundcube/default.nix
-+++ b/pkgs/servers/roundcube/default.nix
-@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
-     cp -r * $out/
-     ln -sf /etc/roundcube/config.inc.php $out/config/config.inc.php
-     rm -rf $out/installer
-+    # shut up updater
-+    rm $out/composer.json-dist
-   '';
- 
-   passthru.withPlugins = f: buildEnv {
+GitHub: https://github.com/NixOS/nixpkgs/pull/130778
+base-commit: 94e725d3299cbeb71419758d671dfb0771b8e318
