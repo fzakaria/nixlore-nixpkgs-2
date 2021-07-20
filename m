@@ -1,90 +1,38 @@
-From: "LucaFulchir" <LucaFulchir@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kubernetes + podman/cri-o: dependency can not be built
-Date: Tue, 20 Jul 2021 15:53:06 +0000
-Message-ID: <130804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libvirt: 7.0.0 -> 7.7.0
+Date: Tue, 20 Jul 2021 15:53:32 +0000
+Message-ID: <130805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130804
-X-GitHub-Login: LucaFulchir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130805
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Trying to enable both kubernetes and podman, or trying to swithch kubernetes from `containerd` to `cri-o` will fail to build
+###### Motivation for this change
+Version update that should have been done a while ago.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nixos conf included to cause the problem:
-```
-{ config, pkgs, ... }:
-let
-  kubeMasterIP = "YOUR_EXTERNAL_IP";
-  kubeMasterHostname = "MYHOSTNAME";
-in
-{
-  # resolve master hostname
-  networking.extraHosts = "${kubeMasterIP} ${kubeMasterHostname}";
+- https://libvirt.org/news.html#v7-7-0-2021-09-01
+- https://gitlab.com/libvirt/libvirt-python/-/compare/v7.0.0...v7.7.0
+- https://gitlab.com/libvirt/libvirt-perl/-/compare/v7.0.0...v7.7.0
 
-  # packages for administration tasks
-  environment.systemPackages = with pkgs; [
-    kompose
-    kubectl
-    kubernetes
-  ];
+###### Things done
 
-  virtualisation = {
-#     docker.enable = true;
-    podman = {
-      enable = true;
-#      dockerCompat = true;
-#      dockerSocket.enable = true;
-    };
-    cri-o = {
-      enable = true;
-    };
-  };
-
-  services.kubernetes = {
-    roles = ["master" "node"];
-    masterAddress = kubeMasterHostname;
-    apiserverAddress = "https://${kubeMasterHostname}:1443";
-    easyCerts = true;
-  };
-}
-```
-
-The error is something like: 
-```
-created 10687 symlinks in user environment
-building '/nix/store/amzs8x7lj8wmx066cpi9c4cg1a8f669f-dbus-1.drv'...
-building '/nix/store/nzr3x23zzli54wfayccrssl4sf8sfzvm-unit-polkit.service.drv'...
-building '/nix/store/mwr991khpq788hhy9piwj8nc3h1fnkb0-unit-systemd-fsck-.service.drv'...
-building '/nix/store/glldjpmshciir0l4bnz4qf7940dxzk71-unit-dbus.service.drv'...
-building '/nix/store/k39wcndq2b9a8fsj9hwvmpiy13289mgc-unit-dbus.service.drv'...
-building '/nix/store/dcahfd7rr6sbjayp858nik0lr8qi7sza-system-units.drv'...
-building '/nix/store/npvr0nyrjq7lzkvba78snnl1d1j66fqx-user-units.drv'...
-building '/nix/store/si1b0lgvsbl7mhan9n3jy7lbppvwqr77-etc.drv'...
-ln: failed to create symbolic link '/nix/store/4ywr7ff5swk09mv9p2rn76il7nggz5rn-etc/etc/cni/net.d/87-podman-bridge.conflist': Permission denied
-builder for '/nix/store/si1b0lgvsbl7mhan9n3jy7lbppvwqr77-etc.drv' failed with exit code 1
-cannot build derivation '/nix/store/5bxjk779bd4jj8f2i0qdn4cb5z2yp42i-nixos-system-multivac-21.11pre302501.b59c06dc92f.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/5bxjk779bd4jj8f2i0qdn4cb5z2yp42i-nixos-system-multivac-21.11pre302501.b59c06dc92f.drv' failed
-```
-
-Similar errors (always link for `etc/cni/net.d`) are triggered with `podman` and `cri-o`, but `docker.enable` does not give problems
-
-**Expected behavior**
-`nixos-rebuild build` completes successfully. (ignore kubernetes actually working or not for now)
-
-**Additional context**
-
-nixos on raspberrypi4, aarch64, unstable
-
-Note that the minimal given configuration might not give a tuned or working kubernetes cluster, but I wanted to test cri-o and podman compatibility, and I am stuck before that
-
-**Notify maintainers**
-from podman: @adisbladis @saschagrunert @vdemeester @zowoq
-kubernetes: ??
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/130804
+GitHub: https://github.com/NixOS/nixpkgs/pull/130805
+base-commit: 33d3282b12347a139d1d7804738b8ea9b642e60b
