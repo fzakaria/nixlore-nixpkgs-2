@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neo4j: 3.5.14 -> 4.1.1
-Date: Mon, 19 Jul 2021 19:05:20 +0000
-Message-ID: <98443.c882787128@nixpkgs.nixlore.dev>
-In-Reply-To: <98443@nixpkgs.nixlore.dev>
-References: <98443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add kdeapps
+Date: Tue, 20 Jul 2021 04:39:48 +0000
+Message-ID: <98212.c883046898@nixpkgs.nixlore.dev>
+In-Reply-To: <98212@nixpkgs.nixlore.dev>
+References: <98212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98443#issuecomment-882787128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212#issuecomment-883046898
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
