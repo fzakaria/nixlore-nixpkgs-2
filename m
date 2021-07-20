@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-pw-mgr: 2.4.2 -> 2.7
-Date: Mon, 19 Jul 2021 19:05:16 +0000
-Message-ID: <98662.c882787073@nixpkgs.nixlore.dev>
-In-Reply-To: <98662@nixpkgs.nixlore.dev>
-References: <98662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gnat-wrapper/cc-wrapper cleanup and fixes
+Date: Tue, 20 Jul 2021 22:11:50 +0000
+Message-ID: <99027.c883740564@nixpkgs.nixlore.dev>
+In-Reply-To: <99027@nixpkgs.nixlore.dev>
+References: <99027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98662#issuecomment-882787073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99027#issuecomment-883740564
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
