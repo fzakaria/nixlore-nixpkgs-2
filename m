@@ -1,33 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlfluff: 0.6.0 -> 0.6.1
-Date: Tue, 20 Jul 2021 21:44:21 +0000
-Message-ID: <130846.c883727899@nixpkgs.nixlore.dev>
-In-Reply-To: <130846@nixpkgs.nixlore.dev>
-References: <130846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libvirt: 7.0.0 -> 7.7.0
+Date: Tue, 20 Jul 2021 21:44:24 +0000
+Message-ID: <130805.rc673514468@nixpkgs.nixlore.dev>
+In-Reply-To: <130805.patch.ae85018d8a73@nixpkgs.nixlore.dev>
+References: <130805@nixpkgs.nixlore.dev> <130805.patch.ae85018d8a73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130846#issuecomment-883727899
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130805#discussion_r673514468
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130846` at 0ad752fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+> @@ -32,19 +32,19 @@ let
+> [...]
+>      if buildFromTarball then
+>        fetchurl {
+>          url = "https://libvirt.org/sources/${pname}-${version}.tar.xz";
+> -        sha256 = "12fxkpy7j2qhfxypw9jg3bzdd9xx6vf6x96iy5kjihh89n236f6a";
+> +        sha256 = "sha256-uKEu9zSg6HrHx7yb8H25Yvt8r6yAGcXVTGNCZc+CDNY=";
+>        }
+>      else
+>        fetchgit {
 
-  1 package failed to build:
-
-- sqlfluff <https://gist.github.com/6de163f601a6d60fe74e7051d639d203>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 130846` at 0ad752fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- sqlfluff <https://gist.github.com/e7ac1b7d9256f39b1e29d94e0c033de5>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Can we use fetchFromGitLab here?
