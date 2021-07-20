@@ -1,31 +1,29 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firecracker: use dontConfigure
-Date: Tue, 20 Jul 2021 08:48:59 +0000
-Message-ID: <130733.patch.0a0f6ab848bb@nixpkgs.nixlore.dev>
-In-Reply-To: <130733@nixpkgs.nixlore.dev>
-References: <130733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.mysql-connector: Fix on darwin
+Date: Tue, 20 Jul 2021 08:51:16 +0000
+Message-ID: <130734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130733/commits/0a0f6ab848bb291d470da05549e0d1e4606c2c43
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130734
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/firecracker/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+python module mysql-conncetor fails to build on darwin (macOS) https://github.com/NixOS/nixpkgs/issues/130376.
 
-diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
-index a8fbb1d09c16..1d049621aa5f 100644
---- a/pkgs/applications/virtualization/firecracker/default.nix
-+++ b/pkgs/applications/virtualization/firecracker/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation {
-     aarch64-linux = "0m7xs12g97z1ipzaf7dgknf3azlah0p6bdr9i454azvzg955238b";
-   };
- 
--  configurePhase = ":";
-+  dontConfigure = true;
- 
-   buildPhase     = ''
-     mv firecracker-* firecracker
+###### Things done
+Compared with last successful version and found out there was a version bump of mysql-connector which add a strange commit https://github.com/mysql/mysql-connector-python/commit/d1e89fd3d7391084cdf35b0806cb5d2a4b413654 for macOS distributions. Reverting this commit makes the derivatoin work again.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130734
+base-commit: c8cd39a4ca025236efb7fe4011cfd88a2081578e
