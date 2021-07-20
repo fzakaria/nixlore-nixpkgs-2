@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ditaa: convert to pname + version; cleanup
-Date: Tue, 20 Jul 2021 16:27:58 +0000
-Message-ID: <130758.merged.1626798478@nixpkgs.nixlore.dev>
-In-Reply-To: <130758@nixpkgs.nixlore.dev>
-References: <130758@nixpkgs.nixlore.dev>
+Subject: Re: GNOME apps freezing and crashing
+Date: Tue, 20 Jul 2021 16:28:56 +0000
+Message-ID: <130574.c883529466@nixpkgs.nixlore.dev>
+In-Reply-To: <130574@nixpkgs.nixlore.dev>
+References: <130574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130758
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130574#issuecomment-883529466
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01db77414a8913f58310e83510d20e413475ef7c.
+Well I erased my system and it started working. Might be something on my side...
