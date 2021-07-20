@@ -1,48 +1,34 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lib.licenses: mark a few unfree redistributable licenses as such
-Date: Tue, 20 Jul 2021 20:24:03 +0000
-Message-ID: <130862.patch.5e2c05abc3df@nixpkgs.nixlore.dev>
-In-Reply-To: <130862@nixpkgs.nixlore.dev>
-References: <130862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.bitstring: 3.1.7 -> 3.1.9
+Date: Tue, 20 Jul 2021 20:24:18 +0000
+Message-ID: <130863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130862/commits/5e2c05abc3df7f5e544c269139ccd39e8129350f
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130863
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sure there are more but it's not feasible for a single person to check all
-of them
----
- lib/licenses.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 3.1.9
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index ce970c58fd5f..57939308c3a3 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -749,6 +749,10 @@ in mkLicense lset) ({
-     fullName = "Server Side Public License";
-     url = "https://www.mongodb.com/licensing/server-side-public-license";
-     free = false;
-+    # NOTE Debatable.
-+    # The license a slightly modified AGPL but still considered unfree by the
-+    # OSI for what seem like political reasons
-+    redistributable = true; # Definitely redistributable though, it's an AGPL derivative
-   };
- 
-   stk = {
-@@ -775,10 +779,12 @@ in mkLicense lset) ({
-   unfreeRedistributable = {
-     fullName = "Unfree redistributable";
-     free = false;
-+    redistributable = true;
-   };
- 
-   unfreeRedistributableFirmware = {
-     fullName = "Unfree redistributable firmware";
-+    redistributable = true;
-     # Note: we currently consider these "free" for inclusion in the
-     # channel and NixOS images.
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130863
+base-commit: 455712841c00c0637f744396c0fe2c609b5364e1
