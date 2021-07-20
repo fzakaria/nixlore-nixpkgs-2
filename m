@@ -1,27 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] coreterminal: init at 4.2.0
-Date: Tue, 20 Jul 2021 04:41:39 +0000
-Message-ID: <130334.rc672800579@nixpkgs.nixlore.dev>
-In-Reply-To: <130334.rc672538676@nixpkgs.nixlore.dev>
-References: <130334@nixpkgs.nixlore.dev> <130334.rc672538676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cri-o: Add RFC42 'settings' option
+Date: Tue, 20 Jul 2021 05:35:45 +0000
+Message-ID: <130367.merged.1626759345@nixpkgs.nixlore.dev>
+In-Reply-To: <130367@nixpkgs.nixlore.dev>
+References: <130367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130334#discussion_r672800579
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130367
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/coreterminal/libcprime/default.nix b/pkgs/applications/terminal-emulators/coreterminal/libcprime/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "A library for bookmarking, saving recent activites, managing settings of C-Suite";
-> +    homepage = "https://gitlab.com/cubocore/coreapps/libcprime";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ dan4ik605743 ];
-> +    platforms = platforms.linux;
-> +  };
-> +}
-
-Yes of course
+Merged into master as 8e6c4f9a2ec1febe7f644dd3be9af597c14c9e7c.
