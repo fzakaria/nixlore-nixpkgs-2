@@ -1,15 +1,21 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
-Date: Fri, 16 Jul 2021 21:42:46 +0000
-Message-ID: <121518.c881734385@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jul 2021 01:54:37 +0000
+Message-ID: <121518.c882986374@nixpkgs.nixlore.dev>
 In-Reply-To: <121518@nixpkgs.nixlore.dev>
 References: <121518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-881734385
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-882986374
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think Marvin broke @timokau. It should've gone and looked for a new reviewer but only added `awaiting_reviewer` back.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
