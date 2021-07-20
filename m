@@ -1,15 +1,16 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "nova-nowiz" <nova-nowiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Kernels 2021-07-20
+Subject: Re: Steam doesn't launch anymore: libGL errors
 Date: Tue, 20 Jul 2021 22:21:33 +0000
-Message-ID: <130845.c883745020@nixpkgs.nixlore.dev>
-In-Reply-To: <130845@nixpkgs.nixlore.dev>
-References: <130845@nixpkgs.nixlore.dev>
+Message-ID: <130861.c883745018@nixpkgs.nixlore.dev>
+In-Reply-To: <130861@nixpkgs.nixlore.dev>
+References: <130861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130845#issuecomment-883745020
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130861#issuecomment-883745018
+X-GitHub-Login: nova-nowiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minus the hardened patches, this duplicates #130807.
+This happens when using the mesa version from current nixpkgs-unstable branch so: https://github.com/NixOS/nixpkgs/tree/1441fa74d213d7cc120d9d7d49e540c1fc59bc58
+or maybe from using a mesa version different from the nixos one (I was doing an override of mesa).
