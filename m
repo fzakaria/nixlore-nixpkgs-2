@@ -1,49 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-ecard: deprecate phases
-Date: Tue, 20 Jul 2021 12:07:27 +0000
-Message-ID: <130765.c883339778@nixpkgs.nixlore.dev>
-In-Reply-To: <130765@nixpkgs.nixlore.dev>
-References: <130765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simutrans: 120.4.1 -> 121.0.0
+Date: Tue, 20 Jul 2021 12:09:40 +0000
+Message-ID: <130587.rc673063570@nixpkgs.nixlore.dev>
+In-Reply-To: <130587.rc672925917@nixpkgs.nixlore.dev>
+References: <130587@nixpkgs.nixlore.dev> <130587.rc672925917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130765#issuecomment-883339778
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130587#discussion_r673063570
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130765` at c0664f56 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/simutrans/default.nix b/pkgs/games/simutrans/default.nix
+> @@ -11,28 +11,28 @@ let
+> [...]
+> -  ver3 = "1";
+> -  version =   "${ver1}.${ver2}.${ver3}";
+> -  ver_dash =  "${ver1}-${ver2}-${ver3}";
+> +  ver1 = "121";
+> +  ver2 = "0";
+> +  ver3 = "";
+> +  version  = "${ver1}.${ver2}" + (if ver3 == "" then "" else ".${ver3}");
+> +  ver_dash = "${ver1}-${ver2}" + (if ver3 == "" then "" else "-${ver3}");
 
-  1 package built successfully:
-
-- open-ecard
-
-  2 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/security/open-ecard/default.nix:60:5:
-```
-   |
-60 |     license = licenses.gpl3;
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/security/open-ecard/default.nix:40:3:
-```
-   |
-40 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 130765` at c0664f56 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- open-ecard
+ha, went looking for that and failed. Ty.
