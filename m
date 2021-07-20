@@ -1,35 +1,42 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushell: 0.33.0 -> 0.34.0
-Date: Tue, 20 Jul 2021 11:15:18 +0000
-Message-ID: <130760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushell: 0.33.0 -> 0.34.0
+Date: Tue, 20 Jul 2021 11:15:19 +0000
+Message-ID: <130760.patch.5509ec0a1e89@nixpkgs.nixlore.dev>
+In-Reply-To: <130760@nixpkgs.nixlore.dev>
+References: <130760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130760/commits/5509ec0a1e896664877682849e5f0afefd3e5909
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/nushell/nushell/releases/tag/0.34.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130760
-base-commit: af24c08146431d8dde965b3ece700ee0ec02531e
+ pkgs/shells/nushell/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index b7fa5453d87a..ca9d1f187f07 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -17,16 +17,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell";
+-  version = "0.33.0";
++  version = "0.34.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Asjm3IoAfzphITLQuNh6r/i/pjEM/A+wpCsAB83bu2U=";
++    sha256 = "sha256-vw3pTAK3pUCkHYy9b/5vUiko9IWXzimQpyt5eu9gTDE=";
+   };
+ 
+-  cargoSha256 = "sha256-Ly59mdUzSI2pIPbckWn1WBz/o2zVzpAzaCDROLdjG7Y=";
++  cargoSha256 = "sha256-CMNUwo6Y2ZC+arYDTfYeVRuAOfqPMkON9dfFL9Tlz2s=";
+ 
+   nativeBuildInputs = [ pkg-config ]
+     ++ lib.optionals (withExtraFeatures && stdenv.isLinux) [ python3 ];
