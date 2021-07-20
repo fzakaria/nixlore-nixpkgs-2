@@ -1,57 +1,68 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] tdesktop: fix calls and voice chat and clean up tg_owt
-Date: Tue, 20 Jul 2021 17:47:56 +0000
-Message-ID: <130827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] tdesktop.tg_owt: rework and clean up
+Date: Tue, 20 Jul 2021 17:47:57 +0000
+Message-ID: <130827.patch.548ff797656e@nixpkgs.nixlore.dev>
+In-Reply-To: <130827@nixpkgs.nixlore.dev>
+References: <130827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130827/commits/548ff797656e6f2e03002746d9d1e42f2c6bd841
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix #126285.
-According to @ilya-fedin https://github.com/NixOS/nixpkgs/issues/126285#issuecomment-882971211, the issue is caused by `libtgvoip` accidentally use another copy of webrtc library instead the `tg_owt` in `tdesktop`.
+- Build shared library to keep binary small.
 
-The solution should be:
-1. Make `libtgvoip` also link to `tg_owt`.
-2. Remove `libtgvoip` and use bundled one, which links to `tg_owt`.
+- Prefer system-wide libraries instead of bundled ones.
 
-I choose solution 2 because:
-1. It's an internal library which is only used by telegram itself, and it's fine to use its bundled source in telegram.
-2. It's forced to produce static library, is very fast to build (less than 1min) and is quite small (<2 MiB).
-3. Reduce extra maintenance work and have almost no other drawback.
-
-Things done:
-- Remove system package `libtgvoip` and use bundled one for `tdesktop`.
-- Do some clean up for `tg_owt` ~~and make it a shared library (like how Arch did)~~ (Arch also builds static library).
-
-Current status:
-- Voice message works.
-- Voice call works.
-- Group voice chat works.
-- When no microphone is available, clicking `Setting` during voice chat causes the whole program to freeze.
-  But It should be another unrelated issue.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-r? @primeos
-
+- `abseil-cpp` (absl) is required for downstream build and appears in
+  output cmake file. So it's added to `propagatedBuildInputs`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130827
-base-commit: 0acf96eb7f42651147261441a384c10854a5cde5
+ .../telegram/tdesktop/tg_owt.nix              | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
+index 46076bca68c3..363650dae5a7 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
+@@ -1,9 +1,9 @@
+ { lib, stdenv, fetchFromGitHub, fetchpatch
+ , pkg-config, cmake, ninja, yasm
+ , libjpeg, openssl, libopus, ffmpeg, alsa-lib, libpulseaudio, protobuf
+-, xorg, libXtst, libXcomposite, libXdamage, libXext, libXrender, libXrandr
++, openh264, usrsctp, libevent, libvpx
+ , glib, abseil-cpp, pcre, util-linuxMinimal, libselinux, libsepol, pipewire
+-, libXi
++, xorg, libX11, libXtst, libXcomposite, libXdamage, libXext, libXrender, libXrandr, libXi
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -24,15 +24,23 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [
+     libjpeg openssl libopus ffmpeg alsa-lib libpulseaudio protobuf
+-    xorg.libX11 libXtst libXcomposite libXdamage libXext libXrender libXrandr
++    openh264 usrsctp libevent libvpx
++    libX11 libXtst libXcomposite libXdamage libXext libXrender libXrandr libXi
+     glib abseil-cpp pcre util-linuxMinimal libselinux libsepol pipewire
+-    libXi
+   ];
+ 
+   cmakeFlags = [
+-    # Building as a shared library isn't officially supported and currently broken:
++    # Building as a shared library isn't officially supported and may break at any time.
+     "-DBUILD_SHARED_LIBS=OFF"
+   ];
+ 
+-  meta.license = lib.licenses.bsd3;
++  propagatedBuildInputs = [
++    # Required for linking downstream binaries.
++    abseil-cpp openh264 usrsctp libevent libvpx
++  ];
++
++  meta = with lib; {
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ oxalica ];
++  };
+ }
