@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: 9.2 -> 9.3
-Date: Tue, 20 Jul 2021 23:38:48 +0000
-Message-ID: <130883.patch.ccd81415321f@nixpkgs.nixlore.dev>
-In-Reply-To: <130883@nixpkgs.nixlore.dev>
-References: <130883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmic: 2.9.7 -> 2.9.8
+Date: Tue, 20 Jul 2021 23:45:56 +0000
+Message-ID: <130875.c883776594@nixpkgs.nixlore.dev>
+In-Reply-To: <130875@nixpkgs.nixlore.dev>
+References: <130875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130883/commits/ccd81415321f84f67c145b11bd8848aaf5ba6df5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130875#issuecomment-883776594
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index a2280e8bb012..0803fadc2a41 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "gpxsee";
--  version = "9.2";
-+  version = "9.3";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = version;
--    sha256 = "sha256-pU02Eaq6tB7X6EPOo8YAyryJRbSV3KebQv8VELxXaBw=";
-+    sha256 = "sha256-h/OWYzZkouhTC7j8HIOt94DHwNyhbkYGoy3wUYrh0O8=";
-   };
- 
-   patches = (substituteAll {
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
