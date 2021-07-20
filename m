@@ -1,15 +1,15 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 37, 38, 39: Tensorflow broken
-Date: Mon, 19 Jul 2021 16:44:20 +0000
-Message-ID: <128829.c882697208@nixpkgs.nixlore.dev>
-In-Reply-To: <128829@nixpkgs.nixlore.dev>
-References: <128829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: updates
+Date: Tue, 20 Jul 2021 07:55:16 +0000
+Message-ID: <128879.c883181267@nixpkgs.nixlore.dev>
+In-Reply-To: <128879@nixpkgs.nixlore.dev>
+References: <128879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128829#issuecomment-882697208
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128879#issuecomment-883181267
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is now this PR upstream https://github.com/tensorflow/tensorflow/pull/48935.
+Successfully created backport PR #130726 for `release-21.05`.
