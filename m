@@ -1,17 +1,15 @@
-From: "maxhille" <maxhille@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aether: init at 2.0.0-dev.15
-Date: Tue, 20 Jul 2021 14:34:19 +0000
-Message-ID: <130105.c883444157@nixpkgs.nixlore.dev>
-In-Reply-To: <130105@nixpkgs.nixlore.dev>
-References: <130105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lsix: init at 1.7.4
+Date: Tue, 20 Jul 2021 14:45:21 +0000
+Message-ID: <130526.merged.1626792321@nixpkgs.nixlore.dev>
+In-Reply-To: <130526@nixpkgs.nixlore.dev>
+References: <130526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130105#issuecomment-883444157
-X-GitHub-Login: maxhille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah that makes sense when run in the aether directory. I assumed to run from the nixpkgs root.
-
-I guess that also explains why I had to remove the `aether` qualifier in the attribute.  Never stop learning - thanks for the help, I appreciate it!
+Merged into master as c14c908a90608000149a154274da255cfc267875.
