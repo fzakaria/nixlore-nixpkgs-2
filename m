@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cisco Webex Client for Linux
-Date: Mon, 19 Jul 2021 15:46:15 +0000
-Message-ID: <122744.c882655493@nixpkgs.nixlore.dev>
-In-Reply-To: <122744@nixpkgs.nixlore.dev>
-References: <122744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: Simplify screen sharing
+Date: Tue, 20 Jul 2021 09:32:56 +0000
+Message-ID: <123034.c883247776@nixpkgs.nixlore.dev>
+In-Reply-To: <123034@nixpkgs.nixlore.dev>
+References: <123034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122744#issuecomment-882655493
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123034#issuecomment-883247776
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/122796 also seems to run for me and I can get signed in with it and stuff. I'm going to try using it for a little while and see how it works
+This breaks screen sharing if the user already has `extraPortals = with pkgs; [ xdg-desktop-portal-wlr ];` set.
