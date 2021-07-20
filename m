@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fltk1{3,4}: refactor
-Date: Thu, 15 Jul 2021 19:50:17 +0000
-Message-ID: <89929.merged.1626378617@nixpkgs.nixlore.dev>
-In-Reply-To: <89929@nixpkgs.nixlore.dev>
-References: <89929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Generated factorio mods
+Date: Tue, 20 Jul 2021 04:39:42 +0000
+Message-ID: <89799.c883046858@nixpkgs.nixlore.dev>
+In-Reply-To: <89799@nixpkgs.nixlore.dev>
+References: <89799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89929
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89799#issuecomment-883046858
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60dd8dda4aae870df4fb67284f9278a5596be0b8.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
