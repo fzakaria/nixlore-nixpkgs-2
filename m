@@ -1,33 +1,42 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] temporal: 1.10.5 -> 1.11.1
-Date: Tue, 20 Jul 2021 01:57:31 +0000
-Message-ID: <130692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] temporal: 1.10.5 -> 1.11.1
+Date: Tue, 20 Jul 2021 01:57:32 +0000
+Message-ID: <130692.patch.f5d2540160e5@nixpkgs.nixlore.dev>
+In-Reply-To: <130692@nixpkgs.nixlore.dev>
+References: <130692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130692/commits/f5d2540160e516b3c37808a65e731a9568ffec20
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-temporal: 1.10.5 -> 1.11.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130692
-base-commit: 51f6c77e0c0d295f166e8839c833c8df28e95ae7
+ pkgs/applications/networking/cluster/temporal/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/temporal/default.nix b/pkgs/applications/networking/cluster/temporal/default.nix
+index 26967b7ed856..55f1a5a2c09e 100644
+--- a/pkgs/applications/networking/cluster/temporal/default.nix
++++ b/pkgs/applications/networking/cluster/temporal/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "temporal";
+-  version = "1.10.5";
++  version = "1.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "temporalio";
+     repo = "temporal";
+     rev = "v${version}";
+-    sha256 = "sha256-+rU/Tn3k/VmAgZl169tVZsRf5SL4bI9r3p1svVfKN2E=";
++    sha256 = "sha256-upoWftm82QBdax0lbeu+Nmwscsj/fsOzGUPI+fzcKUM=";
+   };
+ 
+-  vendorSha256 = "sha256-jbQPhGfZPPxjYTSJ9wMLzQIOhAwxJZypRzqwL421RfM=";
++  vendorSha256 = "sha256-eO/23MQpdXQNPCIzMC9nxvrgUFuEPABJ7vkBZKv+XZI";
+ 
+   # Errors:
+   #  > === RUN   TestNamespaceHandlerGlobalNamespaceDisabledSuite
