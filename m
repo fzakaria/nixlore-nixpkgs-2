@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-21.05] Kernels 2021-07-15
-Date: Tue, 20 Jul 2021 21:57:39 +0000
-Message-ID: <130292.merged.1626818259@nixpkgs.nixlore.dev>
-In-Reply-To: <130292@nixpkgs.nixlore.dev>
-References: <130292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: add aerial-nvim, telescope-fzf-native-nvim
+Date: Tue, 20 Jul 2021 23:45:22 +0000
+Message-ID: <130490.c883776408@nixpkgs.nixlore.dev>
+In-Reply-To: <130490@nixpkgs.nixlore.dev>
+References: <130490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130292
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130490#issuecomment-883776408
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 46f9b120e836b8af69782f8ad05c4b78292cd590.
+seems like something is missing
+```
+|| E5113: Error while calling lua chunk: .../start/telescope-nvim/lua/telescope/_extensions/init.lua:11: This extension doesn't exist or is not installed: fzf
+|| ...pack/nix/start/telescope-fzf-native-nvim/lua/fzf_lib.lua:11: /nix/store/83jg8k5li15s13n5pwlv01kcvvlgirr8-vim-pack-dir/pack/nix/start/telescope-fzf-native-nvim/lua/../build/libfzf.so: cannot open shared object file: No such file or directory
+```
