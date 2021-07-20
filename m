@@ -1,27 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etesync-web: init at 0.6.1, nixos/etesync-web: init module and test
-Date: Tue, 20 Jul 2021 06:43:18 +0000
-Message-ID: <130680.rc672848543@nixpkgs.nixlore.dev>
-In-Reply-To: <130680.patch.e35a4a2f1084@nixpkgs.nixlore.dev>
-References: <130680@nixpkgs.nixlore.dev> <130680.patch.e35a4a2f1084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formatter: 0.3.2 -> 0.4.0
+Date: Tue, 20 Jul 2021 06:44:55 +0000
+Message-ID: <130704.c883130787@nixpkgs.nixlore.dev>
+In-Reply-To: <130704@nixpkgs.nixlore.dev>
+References: <130704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130680#discussion_r672848543
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130704#issuecomment-883130787
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/etesync-web.nix b/nixos/modules/services/web-apps/etesync-web.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +        type = types.str;
-> +        description = ''
-> +          The hostName to serve etesync-web from
-> +        '';
-> +      };
-> +      defaultServer = mkOption {
-> +        type = with types; nullOr str;
-> +        default = if etebaseHost != "0.0.0.0" then etebaseHost else null;
+Result of `nixpkgs-review pr 130704` at c8557d11 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can you explain this line? Why is 0.0.0.0 not a valid value?
+  1 package built successfully:
+
+- formatter
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/misc/formatter/default.nix:34:5:
+```
+   |
+34 |     (substituteAll {
+   |     ^
+```
