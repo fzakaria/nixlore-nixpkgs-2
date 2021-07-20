@@ -1,47 +1,36 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: Proton games don't start anymore
+Subject: [PATCH 0/2] Upgrade pudb
 Date: Tue, 20 Jul 2021 18:50:09 +0000
-Message-ID: <130699.c883616700@nixpkgs.nixlore.dev>
-In-Reply-To: <130699@nixpkgs.nixlore.dev>
-References: <130699@nixpkgs.nixlore.dev>
+Message-ID: <130842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130699#issuecomment-883616700
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130842
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->should I open another issue?
+###### Motivation for this change
 
-@Narice yes
+The package [pudb](https://github.com/inducer/pudb/) is about 1 year older than the current stable version.
+Because the new version depends on [jedi](https://pypi.org/project/jedi/#files)'s latest version, I have also upgraded jedi.
 
->do these games work if you force them to run on an older version of proton?
+###### Things done
 
-@aanderse yes. **proton 5.0 and older works**
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-these proton versions don't work:
-
-- experimental
-- 6.3
-- 5.13
-
-these proton versions work:
-
-- 5.0
-- 4.11
-- 4.2
-- 3.16
-- 3.7
-
-(i actually tested with different proton versions, but only those that don't work)
-
->Are you familiar with how to force that?
-
-yes, in the game properties
-
-![Screenshot from 2021-07-20 20-04-20](https://user-images.githubusercontent.com/91113/126373522-5a5e2dfc-125b-4434-80d7-508ed32073fd.png)
-
->If you select Steam Linux Runtime - Soldier -> Betas -> previous_release, it works.
-
-@baracoder yes. **that solves the issue** for now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130842
+base-commit: 8472d44b82084f8b638b0dca248fae61b9bd1bad
