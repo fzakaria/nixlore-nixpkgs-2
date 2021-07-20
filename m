@@ -1,33 +1,64 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ponysay: cleanup, pname + version
-Date: Tue, 20 Jul 2021 16:25:53 +0000
-Message-ID: <130810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ponysay: cleanup, pname + version
+Date: Tue, 20 Jul 2021 16:25:54 +0000
+Message-ID: <130810.patch.ab7a73a286f5@nixpkgs.nixlore.dev>
+In-Reply-To: <130810@nixpkgs.nixlore.dev>
+References: <130810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130810/commits/ab7a73a286f50d6c5868c3105d6bcfe0a00cff86
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130810
-base-commit: da9f3c0598afdc0298d45df7bdcce8fe8e3ab501
+ pkgs/tools/misc/ponysay/default.nix | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/misc/ponysay/default.nix b/pkgs/tools/misc/ponysay/default.nix
+index 08f0cf0ed62d..b27aa32481c0 100644
+--- a/pkgs/tools/misc/ponysay/default.nix
++++ b/pkgs/tools/misc/ponysay/default.nix
+@@ -1,15 +1,18 @@
+-{ lib, stdenv, fetchurl, python3, texinfo, makeWrapper }:
++{ lib, stdenv, fetchFromGitHub, python3, texinfo, makeWrapper }:
+ 
+-stdenv.mkDerivation {
+-  name = "ponysay-3.0.3";
++stdenv.mkDerivation rec {
++  name = "ponysay";
++  version = "3.0.3";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/erkin/ponysay/archive/3.0.3.tar.gz";
+-    sha256 = "12mjabf5cpp5dgg63s19rlyq3dhhpzzy2sa439yncqzsk7rdg0n3";
++  src = fetchFromGitHub {
++    owner = "erkin";
++    repo = "ponysay";
++    rev = version;
++    sha256 = "sha256-R2B0TU3ZSEncGsijKgvhaHIbcZa5Dx/jVPxrILBaoVw=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ python3 texinfo  ];
++  buildInputs = [ python3 texinfo ];
+ 
+   inherit python3;
+ 
+@@ -23,11 +26,11 @@ stdenv.mkDerivation {
+         --with-bash
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Cowsay reimplemention for ponies";
+     homepage = "https://github.com/erkin/ponysay";
+-    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ bodil ];
+-    platforms = with lib.platforms; unix;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ bodil ];
++    platforms = platforms.unix;
+   };
+ }
