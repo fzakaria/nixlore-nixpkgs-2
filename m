@@ -1,15 +1,17 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.mysql-connector fails to install on macOS
-Date: Tue, 20 Jul 2021 07:59:34 +0000
-Message-ID: <130376.c883184162@nixpkgs.nixlore.dev>
-In-Reply-To: <130376@nixpkgs.nixlore.dev>
-References: <130376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] coreterminal: init at 4.2.0
+Date: Tue, 20 Jul 2021 08:04:33 +0000
+Message-ID: <130334.c883187821@nixpkgs.nixlore.dev>
+In-Reply-To: <130334@nixpkgs.nixlore.dev>
+References: <130334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130376#issuecomment-883184162
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130334#issuecomment-883187821
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turion and I tracked the issue down to https://github.com/mysql/mysql-connector-python/commit/d1e89fd3d7391084cdf35b0806cb5d2a4b413654. I suggest to add a patch to the nixpkgs derivation, which reverses the commit.
+> please squash the fixup commits
+
+ok
