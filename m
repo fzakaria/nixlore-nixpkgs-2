@@ -1,51 +1,73 @@
-From: "Aaron Zeng" <me@bcc32.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/node-packages/default.nix
-Date: Tue, 20 Jul 2021 02:49:50 +0000
-Message-ID: <130698.patch.d9ef8c9b8d92@nixpkgs.nixlore.dev>
-In-Reply-To: <130698@nixpkgs.nixlore.dev>
-References: <130698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-buildx: 0.5.1 -> 0.6.0
+Date: Tue, 20 Jul 2021 02:50:45 +0000
+Message-ID: <130691.c883010453@nixpkgs.nixlore.dev>
+In-Reply-To: <130691@nixpkgs.nixlore.dev>
+References: <130691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130698/commits/d9ef8c9b8d92b2881311fcb830ffa8b2ad87f0c0
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130691#issuecomment-883010453
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/node-packages/default.nix | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+Result of `nixpkgs-review pr 130691` at 1caa4f94 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index 603c19008f4e..c632a4cbc1e2 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -46,17 +46,16 @@ let
-       '';
-     };
- 
--    fast-cli = super.fast-cli.override (
--      {
--        nativeBuildInputs = [ pkgs.makeWrapper ];
--        prePatch = ''
--          export PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1
--        '';
--        postInstall = ''
--          wrapProgram $out/bin/fast \
--            --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
--        '';
--      });
-+    fast-cli = super.fast-cli.override ({
-+      nativeBuildInputs = [ pkgs.makeWrapper ];
-+      prePatch = ''
-+        export PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1
-+      '';
-+      postInstall = ''
-+        wrapProgram $out/bin/fast \
-+          --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
-+      '';
-+    });
- 
-     hyperspace-cli = super."@hyperspace/cli".override {
-       nativeBuildInputs = with pkgs; [
+  12 packages built successfully:
+
+- charliecloud
+- docker (docker-edge ,docker_20_10)
+- docker-buildx
+- docker-client
+- docker-gc
+- fn-cli
+- grype
+- nvidia-docker
+- out-of-tree
+- pipework
+- python38Packages.jupyter-repo2docker
+- python39Packages.jupyter-repo2docker
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/go-modules/generic/default.nix:223:5:
+```
+    |
+223 |     installPhase = args.installPhase or ''
+    |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 130691` at 1caa4f94 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages built successfully:
+
+- charliecloud
+- docker (docker-edge ,docker_20_10)
+- docker-buildx
+- docker-client
+- docker-gc
+- fn-cli
+- grype
+- out-of-tree
+- pipework
+- python38Packages.jupyter-repo2docker
+- python39Packages.jupyter-repo2docker
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/go-modules/generic/default.nix:223:5:
+```
+    |
+223 |     installPhase = args.installPhase or ''
+    |     ^
+```
