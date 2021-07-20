@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixStable: 2.3.12 -> 2.3.14
-Date: Tue, 20 Jul 2021 09:34:27 +0000
-Message-ID: <130538.c883248697@nixpkgs.nixlore.dev>
-In-Reply-To: <130538@nixpkgs.nixlore.dev>
-References: <130538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtmpdump: support cross-compilation
+Date: Tue, 20 Jul 2021 10:03:59 +0000
+Message-ID: <130482.merged.1626775439@nixpkgs.nixlore.dev>
+In-Reply-To: <130482@nixpkgs.nixlore.dev>
+References: <130482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130538#issuecomment-883248697
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130482
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, `fallback-paths.nix` has always been the most recent version (except that I stopped updating it).
+Merged into staging as 9f1774c721127112f7a4567a5212b99ade1c101a.
