@@ -1,17 +1,16 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 14.0.1 -> 14.1.0
-Date: Tue, 20 Jul 2021 16:57:17 +0000
-Message-ID: <130790.r710860609@nixpkgs.nixlore.dev>
-In-Reply-To: <130790@nixpkgs.nixlore.dev>
-References: <130790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added Telescope, a w3m-like gemini client
+Date: Tue, 20 Jul 2021 16:58:07 +0000
+Message-ID: <130630.c883548089@nixpkgs.nixlore.dev>
+In-Reply-To: <130630@nixpkgs.nixlore.dev>
+References: <130630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130790#pullrequestreview-710860609
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130630#issuecomment-883548089
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+I've fixed the commits and changed from `fetchFromGitHub` to `fetchurl` ( for fetch 0.3.1 version ).
+Thanks to all for the suggestions!
