@@ -1,42 +1,38 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerdctl: 0.10.0 -> 0.11.0
-Date: Tue, 20 Jul 2021 15:39:28 +0000
-Message-ID: <130802.patch.0776027aadb0@nixpkgs.nixlore.dev>
-In-Reply-To: <130802@nixpkgs.nixlore.dev>
-References: <130802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mtools: 3.0.31 -> 4.0.33
+Date: Tue, 20 Jul 2021 15:39:55 +0000
+Message-ID: <130803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130802/commits/0776027aadb05ca9a267c9791930dc94adf2da19
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130803
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nerdctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+See release announcements:
 
-diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-index 418f3259178a..4909d734ff31 100644
---- a/pkgs/applications/networking/cluster/nerdctl/default.nix
-+++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "nerdctl";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-cqIIpdkQ6DF7DKXvwCoJBQKG0+lL8iP/Vx0q7rL8prg=";
-+    sha256 = "sha256-uYiGerxZb5GW1dOcflERF3wvgJ8VOtRmQkyzC/ztwjk=";
-   };
- 
--  vendorSha256 = "sha256-0+k1e7Sn+NYGAJDVUbUm0oedc1t2blezUhsjDIuIKvA=";
-+  vendorSha256 = "sha256-kGSibuXutyOvDkmajIQ0AqrwR3VUiWoM1Y2zk3MwwyU=";
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
+- 4.0.33: https://lists.gnu.org/archive/html/info-gnu/2021-07/msg00006.html
+- 4.0.32: https://lists.gnu.org/archive/html/info-gnu/2021-07/msg00004.html
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130803
+base-commit: 285935dae5307afd0b4b71db22afa2936f657e0a
