@@ -1,70 +1,33 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreimage: init at 4.2.0
-Date: Tue, 20 Jul 2021 16:19:54 +0000
-Message-ID: <130809.patch.960fffcbf935@nixpkgs.nixlore.dev>
-In-Reply-To: <130809@nixpkgs.nixlore.dev>
-References: <130809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponysay: cleanup, pname + version
+Date: Tue, 20 Jul 2021 16:25:53 +0000
+Message-ID: <130810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130809/commits/960fffcbf935deb3bac245128a50d5afd4e5031b
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130810
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/coreimage/default.nix            | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/graphics/coreimage/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/coreimage/default.nix b/pkgs/applications/graphics/coreimage/default.nix
-new file mode 100644
-index 000000000000..1dcff1f6e8f2
---- /dev/null
-+++ b/pkgs/applications/graphics/coreimage/default.nix
-@@ -0,0 +1,31 @@
-+{ mkDerivation, lib, fetchFromGitLab, libcprime, qtbase, cmake, ninja }:
-+
-+mkDerivation rec {
-+  pname = "coreimage";
-+  version = "4.2.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "cubocore/coreapps";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-dxRHzSG5ea1MhpTjgZbFztV9mElEaeOK4NsmieSgf5Q";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    libcprime
-+  ];
-+
-+  meta = with lib; {
-+    description = "An image viewer from the C Suite";
-+    homepage = "https://gitlab.com/cubocore/coreapps/coreimage";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ dan4ik605743 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index acda472dbbd6..706455ce0397 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23455,6 +23455,8 @@ in
- 
-   corrscope = libsForQt5.callPackage ../applications/video/corrscope { };
- 
-+  coreimage = libsForQt5.callPackage ../applications/graphics/coreimage { };
-+
-   csa = callPackage ../applications/audio/csa { };
- 
-   csound = callPackage ../applications/audio/csound {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130810
+base-commit: da9f3c0598afdc0298d45df7bdcce8fe8e3ab501
