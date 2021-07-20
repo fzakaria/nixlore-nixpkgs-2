@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exoscale-cli: 1.36.0 -> 1.37.0
-Date: Tue, 20 Jul 2021 02:49:00 +0000
-Message-ID: <130697.patch.8115c9c7bc0b@nixpkgs.nixlore.dev>
-In-Reply-To: <130697@nixpkgs.nixlore.dev>
-References: <130697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fast-cli: 1.0.0 -> 3.0.1
+Date: Tue, 20 Jul 2021 02:49:48 +0000
+Message-ID: <130698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130697/commits/8115c9c7bc0bc4ee83c23a2ea2d3b8d95a0ba07f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130698
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/exoscale-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-index b37f3ce465ea..4fb11de26c3c 100644
---- a/pkgs/tools/admin/exoscale-cli/default.nix
-+++ b/pkgs/tools/admin/exoscale-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "exoscale-cli";
--  version = "1.36.0";
-+  version = "1.37.0";
- 
-   src = fetchFromGitHub {
-     owner  = "exoscale";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "sha256-2pkSwr/8pmRedcsvl55wHskv0aSAjlIbmHFUoTXCTE0=";
-+    sha256 = "sha256-ETj14xwCQJv3xNYXFY/Z0FsxjxLrlpcVkap2sRsLzVU=";
-   };
- 
-   goPackagePath = "github.com/exoscale/cli";
+Unpin fast-cli from version 1.  This adds support for the `--upload` flag so you can test upload speed in addition to download speed.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+This PR is based on a slightly old version of `master` because I currently can't run the `node-packages/generate.sh` script, which encounters this [error](https://github.com/NixOS/nixpkgs/pull/129697#issuecomment-882963109).  Therefore, I also haven't been able to run `nixpkgs-review`, which aborts when it hits a merge conflict.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130698
+base-commit: 285935dae5307afd0b4b71db22afa2936f657e0a
