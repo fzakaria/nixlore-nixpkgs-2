@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffsitter: init at 0.7.1
-Date: Tue, 20 Jul 2021 22:13:36 +0000
-Message-ID: <130835.c883741479@nixpkgs.nixlore.dev>
-In-Reply-To: <130835@nixpkgs.nixlore.dev>
-References: <130835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Kernels 2021-07-20
+Date: Tue, 20 Jul 2021 22:21:33 +0000
+Message-ID: <130845.c883745020@nixpkgs.nixlore.dev>
+In-Reply-To: <130845@nixpkgs.nixlore.dev>
+References: <130845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#issuecomment-883741479
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130845#issuecomment-883745020
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Minus the hardened patches, this duplicates #130807.
