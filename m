@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _389-ds-base: 2.0.6 -> 2.0.7
-Date: Tue, 20 Jul 2021 08:33:22 +0000
-Message-ID: <130730.patch.7cbd6817d57e@nixpkgs.nixlore.dev>
-In-Reply-To: <130730@nixpkgs.nixlore.dev>
-References: <130730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumBeta: 92.0.4515.101 -> 92.0.4515.107
+Date: Tue, 20 Jul 2021 08:34:49 +0000
+Message-ID: <130728.merged.1626770089@nixpkgs.nixlore.dev>
+In-Reply-To: <130728@nixpkgs.nixlore.dev>
+References: <130728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130730/commits/7cbd6817d57e2c8746b03fed9ebc079812480e4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130728
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/ldap/389/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/ldap/389/default.nix b/pkgs/servers/ldap/389/default.nix
-index 34bb901f6713..aa46426142bd 100644
---- a/pkgs/servers/ldap/389/default.nix
-+++ b/pkgs/servers/ldap/389/default.nix
-@@ -43,13 +43,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "389-ds-base";
--  version = "2.0.6";
-+  version = "2.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "389ds";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-MYLRrH3PrNdPVuRffiG39zzJK6eHJcvIDWn1q0IHrZ8=";
-+    sha256 = "sha256-aM1qo+yHrCFespPWHv2f25ooqQVCIZGaZS43dY6kiC4=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config doxygen ];
+Merged into master as 163b5b5d0b05a5f73721fafd98717fc5e498fc6b.
