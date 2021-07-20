@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.84.1 -> 0.84.2
-Date: Tue, 20 Jul 2021 13:48:24 +0000
-Message-ID: <128568.c883408385@nixpkgs.nixlore.dev>
-In-Reply-To: <128568@nixpkgs.nixlore.dev>
-References: <128568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] eigen: 3.3.7 -> 3.3.9
+Date: Tue, 20 Jul 2021 18:53:47 +0000
+Message-ID: <128960.merged.1626807227@nixpkgs.nixlore.dev>
+In-Reply-To: <128960@nixpkgs.nixlore.dev>
+References: <128960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128568#issuecomment-883408385
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128960
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #130784 for `release-21.05`.
+Merged into staging as 6e112807d83b0bed211f0f9cecc2f5347135073d.
