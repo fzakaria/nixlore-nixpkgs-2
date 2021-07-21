@@ -1,21 +1,35 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hylafaxplus: fix build
-Date: Wed, 21 Jul 2021 19:23:00 +0000
-Message-ID: <130888.c884436195@nixpkgs.nixlore.dev>
-In-Reply-To: <130888@nixpkgs.nixlore.dev>
-References: <130888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] update hqplayer-desktop, hqplayerd
+Date: Wed, 21 Jul 2021 19:28:06 +0000
+Message-ID: <130972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130888#issuecomment-884436195
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130972
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick fix, @ajs124 !
+###### Motivation for this change
+- hqplayer-desktop: 4.12.1-35 -> 4.12.2-36
+- hqplayerd: 4.24.1-62 -> 4.24.2-63
 
-* Tested successfully, with an iaxmodem (inside virtualbox): sending and receiving faxes works fine.
-* Not tested with real hardware modem, but I guess libtiff problems would show up irrespective of the modem.
-* I can't find a patch by another distribution that could be used in place of the patch file.  So this is the best we can do.
+###### Things done
 
-I approve this pull request and recommend merging it.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130972
+base-commit: 1779e6fa8ff497c34c515477970ee5bfcf018fe9
