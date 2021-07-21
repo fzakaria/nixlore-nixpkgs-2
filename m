@@ -1,42 +1,50 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neo4j: resolve compgen dependency error
-Date: Wed, 21 Jul 2021 07:36:05 +0000
-Message-ID: <130857.c883962984@nixpkgs.nixlore.dev>
-In-Reply-To: <130857@nixpkgs.nixlore.dev>
-References: <130857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cwltool: init at 3.1.20210628163208
+Date: Wed, 21 Jul 2021 07:38:10 +0000
+Message-ID: <130903.c883964085@nixpkgs.nixlore.dev>
+In-Reply-To: <130903@nixpkgs.nixlore.dev>
+References: <130903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130857#issuecomment-883962984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130903#issuecomment-883964085
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130857` at b3b2fa5e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 130903` at 5ba30bbe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  7 packages built successfully:
 
-- neo4j
+- cwltool
+- python38Packages.bagit
+- python38Packages.schema-salad
+- python38Packages.shellescape
+- python39Packages.bagit
+- python39Packages.schema-salad
+- python39Packages.shellescape
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/nosql/neo4j/default.nix:16:3:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/shellescape/default.nix:18:0:
 ```
    |
-16 |   installPhase = ''
-   |   ^
+18 |     description = "Shell escape a string to safely use it as a token in a shell command (backport of Python shlex.quote)";
+   | ^
 ```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+--------
 
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+Result of `nixpkgs-review pr 130903` at ff05227d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Near pkgs/servers/nosql/neo4j/default.nix:39:5:
-```
-   |
-39 |     license = licenses.gpl3;
-   |     ^
-```
+  7 packages built successfully:
+
+- cwltool
+- python38Packages.bagit
+- python38Packages.schema-salad
+- python38Packages.shellescape
+- python39Packages.bagit
+- python39Packages.schema-salad
+- python39Packages.shellescape
