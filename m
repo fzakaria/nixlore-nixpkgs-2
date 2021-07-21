@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Cleanup compression
-Date: Wed, 21 Jul 2021 23:08:17 +0000
-Message-ID: <130928.rc674402053@nixpkgs.nixlore.dev>
-In-Reply-To: <130928.rc674397930@nixpkgs.nixlore.dev>
-References: <130928@nixpkgs.nixlore.dev> <130928.rc674397930@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire doesn't see Intel HD audio Alsa PCM devices
+Date: Wed, 21 Jul 2021 23:11:15 +0000
+Message-ID: <130970.c884555463@nixpkgs.nixlore.dev>
+In-Reply-To: <130970@nixpkgs.nixlore.dev>
+References: <130970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928#discussion_r674402053
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130970#issuecomment-884555463
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/lzop/default.nix b/pkgs/tools/compression/lzop/default.nix
-> @@ -12,6 +14,7 @@ stdenv.mkDerivation rec {
->    meta = with lib; {
->      homepage = "http://www.lzop.org";
->      description = "Fast file compressor";
-> +    maintainers = with maintainers; [ ];
-
-so that people will visually see that someone should care for the package. If it is absent it can be easily overlooked.
+I built directly on top of master so kernel 5.13.4 and yes it built without a hitch (else I wouldn't have opened the PR in that form) and I've been running it for a few hours now.
