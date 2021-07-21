@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sgx-sdk: init at 2.14
-Date: Wed, 21 Jul 2021 10:19:22 +0000
-Message-ID: <126990.rc673848494@nixpkgs.nixlore.dev>
-In-Reply-To: <126990.rc673367761@nixpkgs.nixlore.dev>
-References: <126990@nixpkgs.nixlore.dev> <126990.rc673367761@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jul 2021 10:20:16 +0000
+Message-ID: <126990.rc673849039@nixpkgs.nixlore.dev>
+In-Reply-To: <126990.r711493614@nixpkgs.nixlore.dev>
+References: <126990@nixpkgs.nixlore.dev> <126990.r711493614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126990#discussion_r673848494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126990#discussion_r673849039
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/sgxsdk/default.nix b/pkgs/os-specific/linux/sgxsdk/default.nix
-> @@ -0,0 +1,96 @@
+> @@ -0,0 +1,109 @@
 > [...]
-> +  ocamlPackages,
-> +  openssl,
-> +  perl,
-> +  python3,
-> +  texinfo
-> +}:
-> +
-> +stdenvNoCC.mkDerivation {
+> +  '';
+> +  postBuild = ''
+> +    patchShebangs ./linux/installer/bin/sgx_linux_x64_sdk_*.bin
+> +  '';
+> +  installPhase = ''
+> +    echo -e 'no\n'$out | ./linux/installer/bin/sgx_linux_x64_sdk_*.bin
+> +  '';
+> +  dontFixup = true;
 
-If we need no compiler this is fine.
+Why not?
