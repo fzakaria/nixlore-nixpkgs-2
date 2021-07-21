@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Make named fenics lib
-Date: Tue, 06 Jul 2021 00:08:12 +0000
-Message-ID: <112262.r699451942@nixpkgs.nixlore.dev>
-In-Reply-To: <112262@nixpkgs.nixlore.dev>
-References: <112262@nixpkgs.nixlore.dev>
+Subject: Re: strawberry: streaming from Subsonic with Gstreamer over TLS fails due to missing glib-networking
+Date: Wed, 21 Jul 2021 18:14:31 +0000
+Message-ID: <112334.c884391139@nixpkgs.nixlore.dev>
+In-Reply-To: <112334@nixpkgs.nixlore.dev>
+References: <112334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112262#pullrequestreview-699451942
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112334#issuecomment-884391139
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+#130966
 
-maintainers are missing.
-
-pythonImportsCheck wouldn't hurt.
+you should update your channels since 20.09 is eol and the pr will not be backported to that only 21.05
