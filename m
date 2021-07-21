@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: enable split-object compilation for static build
-Date: Wed, 21 Jul 2021 03:12:11 +0000
-Message-ID: <109652.c883852427@nixpkgs.nixlore.dev>
-In-Reply-To: <109652@nixpkgs.nixlore.dev>
-References: <109652@nixpkgs.nixlore.dev>
+Subject: Re: Extend zabbix-server module to initialize remote databases
+Date: Wed, 21 Jul 2021 04:11:53 +0000
+Message-ID: <109654.c883872197@nixpkgs.nixlore.dev>
+In-Reply-To: <109654@nixpkgs.nixlore.dev>
+References: <109654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109652#issuecomment-883852427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109654#issuecomment-883872197
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
