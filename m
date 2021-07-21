@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_latest: 5.12.12 -> 5.13
-Date: Wed, 21 Jul 2021 20:06:48 +0000
-Message-ID: <128785.c884464423@nixpkgs.nixlore.dev>
-In-Reply-To: <128785@nixpkgs.nixlore.dev>
-References: <128785@nixpkgs.nixlore.dev>
+Subject: Re: All audio output devices gone after recent update
+Date: Wed, 21 Jul 2021 22:32:06 +0000
+Message-ID: <128893.c884540955@nixpkgs.nixlore.dev>
+In-Reply-To: <128893@nixpkgs.nixlore.dev>
+References: <128893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128785#issuecomment-884464423
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128893#issuecomment-884540955
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #130976 for `release-21.05`.
+i assume this has been fixed now that 128746 is in nixos-unstable
