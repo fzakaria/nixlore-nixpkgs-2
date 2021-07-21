@@ -1,49 +1,57 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam/fhsenv: re-order VK_ICD files
-Date: Wed, 21 Jul 2021 21:02:21 +0000
-Message-ID: <130984.patch.81f608557d87@nixpkgs.nixlore.dev>
-In-Reply-To: <130984@nixpkgs.nixlore.dev>
-References: <130984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] system-config-printer: 1.5.12 -> 1.5.15
+Date: Wed, 21 Jul 2021 21:03:44 +0000
+Message-ID: <130985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130984/commits/81f608557d874ad6f092f710edfbedd1e0cdeb21
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130985
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Order VK_ICD_FILENAMES by preferring more specific drivers
-before generic ones.
----
- pkgs/games/steam/fhsenv.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Fixes  #130969
 
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index b2c303caa54f..a8fd9a9a02bc 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -282,7 +282,23 @@ in buildFHSUserEnv rec {
- 
-     export STEAM_RUNTIME=${if nativeOnly then "0" else "/steamrt"}
- 
--    export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.x86_64.json:/usr/share/vulkan/icd.d/intel_icd.i686.json:/usr/share/vulkan/icd.d/lvp_icd.x86_64.json:/usr/share/vulkan/icd.d/lvp_icd.i686.json:/usr/share/vulkan/icd.d/nvidia_icd.json:/usr/share/vulkan/icd.d/nvidia_icd32.json:/usr/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/share/vulkan/icd.d/radeon_icd.i686.json
-+    # attempt to order ICD files in order of likely desirability
-+    vk_prefixes=(
-+      nvidia
-+      radeon
-+      intel
-+      lvp
-+    )
-+
-+    export VK_ICD_FILENAMES=
-+    for prefix in "''${vk_prefixes[@]}"; do
-+      for icd_filename in "$prefix"_icd.{x86_64,i686}.json; do
-+        icd_filepath=/usr/share/vulkan/icd.d/''${arch_icd}
-+        if [ -e "$icd_filepath" ]; then
-+          export VK_ICD_FILENAMES=''${VK_ICD_FILENAMES}''${VK_ICD_FILENAMES:+:}"$icd_filepath"
-+        fi
-+      done
-+    done
-   '' + extraProfile;
- 
-   runScript = writeScript "steam-wrapper.sh" ''
+https://github.com/OpenPrinting/system-config-printer/blob/v1.5.15/NEWS
+```
+1.5.15 changes
+--------------
+- set the minimum gettext version because autoconf 2.70 requires it (#201)
+- create README file because autoconf requires it (#201)
+- full fix for #179
+
+1.5.14 changes
+--------------
+- set preferred driver for DYMO LabelWriter 400
+- udev: ignore devices capable of IPP over USB, we have ipp-usb for it
+- asyncpk1.py: dont require the exact Gdk version, work arounds #179
+
+1.5.13 changes
+--------------
+- add checks for NULL in udev-configure-printer (Fedora #1761097)
+- github #174 - put back notification about missing pysmbc
+- update .pot file because of fix #174
+- python3.9 - xml module removed elem.getchildren() method, use list(elem)
+- Make the matching rule of printer device path more flexible (#183)
+- 
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130985
+base-commit: 61ac6539fc420ab21f606e534ef2711bfe4c5e1e
