@@ -1,27 +1,33 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.tezos-*: init at 8.3
-Date: Wed, 21 Jul 2021 16:24:25 +0000
-Message-ID: <130640.rc674144427@nixpkgs.nixlore.dev>
-In-Reply-To: <130640.rc673990405@nixpkgs.nixlore.dev>
-References: <130640@nixpkgs.nixlore.dev> <130640.rc673990405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.svsool.markdown-memo: 0.3.8 -> 0.3.9
+Date: Wed, 21 Jul 2021 16:25:08 +0000
+Message-ID: <130956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130640#discussion_r674144427
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130956
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tezos-rust-libs/default.nix b/pkgs/development/libraries/tezos-rust-libs/default.nix
-> @@ -19,10 +19,11 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    mkdir $out/lib/tezos-rust-libs
->      cp -r rustc-bls12-381/include $out/include
-> -    cp $out/lib/librustc_bls12_381.a $out/lib/tezos-rust-libs
-> -    cp $out/lib/librustzcash.a $out/lib/tezos-rust-libs
-> +    cp -r librustzcash/include $out
-> +    cp -r $out/lib $out/tmp
-> +    mkdir $out/lib/tezos-rust-libs
-> +    mv $out/tmp/ $out/lib/tezos-rust-libs/
+###### Motivation for this change
 
-It's outside of the ocaml-packages so I'm not sure that makes sense?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130956
+base-commit: 077b2825cd3328f83dbc1774ce62751dae4cb719
