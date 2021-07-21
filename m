@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] binutils: fix an error handling bug in the Gold linker
-Date: Mon, 11 Jan 2021 18:22:00 +0000
-Message-ID: <101666.c758135088@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jul 2021 00:11:49 +0000
+Message-ID: <101666.c883786730@nixpkgs.nixlore.dev>
 In-Reply-To: <101666@nixpkgs.nixlore.dev>
 References: <101666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101666#issuecomment-758135088
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101666#issuecomment-883786730
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@utsl42 please fix the merge conflict.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
