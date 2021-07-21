@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.homepluscontrol: 0.0.5 -> 0.0.61
-Date: Wed, 21 Jul 2021 20:49:40 +0000
-Message-ID: <130979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.homepluscontrol: 0.0.5 -> 0.0.61
+Date: Wed, 21 Jul 2021 20:49:41 +0000
+Message-ID: <130979.patch.669849691ee6@nixpkgs.nixlore.dev>
+In-Reply-To: <130979@nixpkgs.nixlore.dev>
+References: <130979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130979/commits/669849691ee6e58e6e9b9d1b2672df46e00343da
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream 0.0.61
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130979
-base-commit: 61ac6539fc420ab21f606e534ef2711bfe4c5e1e
+ pkgs/development/python-modules/homepluscontrol/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/homepluscontrol/default.nix b/pkgs/development/python-modules/homepluscontrol/default.nix
+index 680c4a5a7266..7870247e2fdf 100644
+--- a/pkgs/development/python-modules/homepluscontrol/default.nix
++++ b/pkgs/development/python-modules/homepluscontrol/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "homepluscontrol";
+-  version = "0.0.5";
++  version = "0.0.61";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "chemaaa";
+     repo = pname;
+     rev = version;
+-    sha256 = "1nd3a7nhh1xb70cdh2h2bimwbffvpc3457smyzr9fqkjwfbcrr93";
++    sha256 = "1g61xj417dz1nz5g5ic8rs34fp424zvbgsymry1zldg3gskaqgvk";
+   };
+ 
+   propagatedBuildInputs = [
