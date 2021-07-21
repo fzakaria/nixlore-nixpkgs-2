@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mnamer: init at 2.5.3
-Date: Wed, 21 Jul 2021 11:30:00 +0000
-Message-ID: <130902.r711547673@nixpkgs.nixlore.dev>
-In-Reply-To: <130902@nixpkgs.nixlore.dev>
-References: <130902@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] [Backport release-21.05] Kernels 2021-07-20
+Date: Wed, 21 Jul 2021 11:31:22 +0000
+Message-ID: <130924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130902#pullrequestreview-711547673
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130924
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-21.05`, triggered by a label in #130845.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130924
+base-commit: 4025281959437f0aaf30e3cd2b30d7628e8a8af0
