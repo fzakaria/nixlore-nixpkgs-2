@@ -1,36 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.surepy: 0.6.0 -> 0.7.0
-Date: Wed, 21 Jul 2021 21:04:59 +0000
-Message-ID: <130986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.surepy: 0.6.0 -> 0.7.0
+Date: Wed, 21 Jul 2021 21:05:00 +0000
+Message-ID: <130986.patch.9bee9d6d476b@nixpkgs.nixlore.dev>
+In-Reply-To: <130986@nixpkgs.nixlore.dev>
+References: <130986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130986/commits/9bee9d6d476b5cecad597c184a761c088b0058b2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.7.0
-
-Change log: https://github.com/benleb/surepy/compare/v0.6.0...v0.7.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130986
-base-commit: 61ac6539fc420ab21f606e534ef2711bfe4c5e1e
+ pkgs/development/python-modules/surepy/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/surepy/default.nix b/pkgs/development/python-modules/surepy/default.nix
+index 39be204a3d31..e983dfc0e7fd 100644
+--- a/pkgs/development/python-modules/surepy/default.nix
++++ b/pkgs/development/python-modules/surepy/default.nix
+@@ -18,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "surepy";
+-  version = "0.6.0";
++  version = "0.7.0";
+   format = "pyproject";
+   disabled = pythonOlder "3.8";
+ 
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "benleb";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-XoYiZPBc9SybyKocui1HqSA+YPiPpbupJWMCfmQT5RU=";
++    sha256 = "04ywkbgs1lnnlhxakbr96crwc8hl97px8w7yigps2ki69md0xf60";
+   };
+ 
+   postPatch = ''
+@@ -35,7 +35,9 @@ buildPythonPackage rec {
+       --replace 'attrs = "^20.3.0"' 'attrs = "*"'
+   '';
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
+ 
+   propagatedBuildInputs = [
+     aiodns
+@@ -53,6 +55,7 @@ buildPythonPackage rec {
+ 
+   # Project has no tests
+   doCheck = false;
++
+   pythonImportsCheck = [ "surepy" ];
+ 
+   meta = with lib; {
