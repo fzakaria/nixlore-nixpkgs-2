@@ -1,37 +1,52 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.yojson: remove legacy version 1.2.3
-Date: Wed, 21 Jul 2021 08:14:06 +0000
-Message-ID: <130909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.lsp: fix sets of (propagated) inputs
+Date: Wed, 21 Jul 2021 08:14:07 +0000
+Message-ID: <130909.patch.ed2c55274928@nixpkgs.nixlore.dev>
+In-Reply-To: <130909@nixpkgs.nixlore.dev>
+References: <130909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130909/commits/ed2c5527492827fb3012f53b27a20ae653bd8989
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cleaning.
-
-cc maintainers of `lsp` @symphorien @marsam
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130909
-base-commit: 621afb9980bc06ed695b0e3d62109a7dbd00e3da
+ pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix b/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
+index b501282c1558..6e172dee6ee6 100644
+--- a/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
++++ b/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
+@@ -1,4 +1,5 @@
+ { buildDunePackage
++, cppo
+ , stdlib-shims
+ , ppx_yojson_conv_lib
+ , ocaml-syntax-shims
+@@ -26,16 +27,20 @@ buildDunePackage {
+   '';
+ 
+   buildInputs = [
+-    stdlib-shims
++    cppo
+     ppx_yojson_conv_lib
+     ocaml-syntax-shims
+     octavius
+-    uutf
+-    csexp
+     dune-build-info
+     omd
+     cmdliner
++  ];
++
++  propagatedBuildInputs = [
++    csexp
+     jsonrpc
++    stdlib-shims
++    uutf
+   ];
+ 
+   meta = jsonrpc.meta // {
