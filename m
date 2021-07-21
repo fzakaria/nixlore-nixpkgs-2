@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] farge: init at 1.0.8
-Date: Wed, 21 Jul 2021 02:12:11 +0000
-Message-ID: <93793.c883831021@nixpkgs.nixlore.dev>
-In-Reply-To: <93793@nixpkgs.nixlore.dev>
-References: <93793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tempita: fix sources location
+Date: Wed, 21 Jul 2021 03:12:02 +0000
+Message-ID: <93719.c883852359@nixpkgs.nixlore.dev>
+In-Reply-To: <93719@nixpkgs.nixlore.dev>
+References: <93719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93793#issuecomment-883831021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93719#issuecomment-883852359
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
