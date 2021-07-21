@@ -1,19 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.2.3 -> 0.2.6
-Date: Wed, 21 Jul 2021 09:02:11 +0000
-Message-ID: <130905.r711424107@nixpkgs.nixlore.dev>
-In-Reply-To: <130905@nixpkgs.nixlore.dev>
-References: <130905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-updates: add documentation for onboarding new member
+Date: Wed, 21 Jul 2021 09:02:35 +0000
+Message-ID: <130892.c884020483@nixpkgs.nixlore.dev>
+In-Reply-To: <130892@nixpkgs.nixlore.dev>
+References: <130892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130905#pullrequestreview-711424107
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130892#issuecomment-884020483
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I agree that more people should have rights in the matrix room. I am a mod because graham gave me those rights. But a mod can‘t anoint other mods so we need to go through him who is the only admin of that room right now.
 
-test's good
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+I have not really an opinion on the question if this is important enough to document.
