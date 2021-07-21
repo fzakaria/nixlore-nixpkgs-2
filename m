@@ -1,28 +1,28 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.addict: init at 2.4.0
-Date: Wed, 21 Jul 2021 02:21:25 +0000
-Message-ID: <130897.patch.e05b158d7d27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.prefixed: init at 0.3.2
+Date: Wed, 21 Jul 2021 02:21:26 +0000
+Message-ID: <130897.patch.8ba95cee9fc6@nixpkgs.nixlore.dev>
 In-Reply-To: <130897@nixpkgs.nixlore.dev>
 References: <130897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130897/commits/e05b158d7d27a7487fed0260b104442d7350bc4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130897/commits/8ba95cee9fc6db436c69721094f037ba4acc5e21
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/addict/default.nix         | 26 +++++++++++++++++++
+ .../python-modules/prefixed/default.nix       | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/addict/default.nix
+ create mode 100644 pkgs/development/python-modules/prefixed/default.nix
 
-diff --git a/pkgs/development/python-modules/addict/default.nix b/pkgs/development/python-modules/addict/default.nix
+diff --git a/pkgs/development/python-modules/prefixed/default.nix b/pkgs/development/python-modules/prefixed/default.nix
 new file mode 100644
-index 000000000000..2bb531cff908
+index 000000000000..d5837fd90a1c
 --- /dev/null
-+++ b/pkgs/development/python-modules/addict/default.nix
++++ b/pkgs/development/python-modules/prefixed/default.nix
 @@ -0,0 +1,26 @@
 +{ lib
 +, buildPythonPackage
@@ -31,35 +31,35 @@ index 000000000000..2bb531cff908
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "addict";
-+  version = "2.4.0";
++  pname = "prefixed";
++  version = "0.3.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "b3b2210e0e067a281f5646c8c5db92e99b7231ea8b0eb5f74dbdf9e259d4e494";
++    sha256 = "ca48277ba5fa8346dd4b760847da930c7b84416387c39e93affef086add2c029";
 +  };
 +
 +  checkInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "addict" ];
++  pythonImportsCheck = [ "prefixed" ];
 +
 +  meta = with lib; {
-+    description = "Module that exposes a dictionary subclass that allows items to be set like attributes";
-+    homepage = "https://github.com/mewwts/addict";
-+    license = with licenses; [ mit ];
++    description = "Prefixed alternative numeric library";
++    homepage = "https://github.com/Rockhopper-Technologies/prefixed";
++    license = with licenses; [ mpl20 ];
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8eeeca1c66b2..297ad376c921 100644
+index 297ad376c921..ed7b421a3a0c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -199,6 +199,8 @@ in {
-     inherit (pkgs.darwin.apple_sdk.frameworks) CoreFoundation Security;
-   };
+@@ -5546,6 +5546,8 @@ in {
  
-+  addict = callPackage ../development/python-modules/addict { };
+   precis-i18n = callPackage ../development/python-modules/precis-i18n { };
+ 
++  prefixed = callPackage ../development/python-modules/prefixed { };
 +
-   addic7ed-cli = callPackage ../development/python-modules/addic7ed-cli { };
+   pre-commit = callPackage ../development/python-modules/pre-commit { };
  
-   adext = callPackage ../development/python-modules/adext { };
+   pre-commit-hooks = callPackage ../development/python-modules/pre-commit-hooks { };
