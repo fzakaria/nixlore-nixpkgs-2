@@ -1,48 +1,27 @@
-From: "Victor Freire" <victor@freire.dev.br>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.foam.foam-vscode: 0.13.7 -> 0.14.1
-Date: Wed, 21 Jul 2021 16:22:15 +0000
-Message-ID: <130955.patch.4ca54a6ef9eb@nixpkgs.nixlore.dev>
-In-Reply-To: <130955@nixpkgs.nixlore.dev>
-References: <130955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.tezos-*: init at 8.3
+Date: Wed, 21 Jul 2021 16:24:25 +0000
+Message-ID: <130640.rc674144427@nixpkgs.nixlore.dev>
+In-Reply-To: <130640.rc673990405@nixpkgs.nixlore.dev>
+References: <130640@nixpkgs.nixlore.dev> <130640.rc673990405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130955/commits/4ca54a6ef9ebf5f0ad2219179796e39253221a74
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130640#discussion_r674144427
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/libraries/tezos-rust-libs/default.nix b/pkgs/development/libraries/tezos-rust-libs/default.nix
+> @@ -19,10 +19,11 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -    mkdir $out/lib/tezos-rust-libs
+>      cp -r rustc-bls12-381/include $out/include
+> -    cp $out/lib/librustc_bls12_381.a $out/lib/tezos-rust-libs
+> -    cp $out/lib/librustzcash.a $out/lib/tezos-rust-libs
+> +    cp -r librustzcash/include $out
+> +    cp -r $out/lib $out/tmp
+> +    mkdir $out/lib/tezos-rust-libs
+> +    mv $out/tmp/ $out/lib/tezos-rust-libs/
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index c47e17b1c129..08bf2307d785 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -497,6 +497,12 @@ let
-       };
- 
-       foam.foam-vscode = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "foam-vscode";
-+          publisher = "foam";
-+          version = "0.14.1";
-+          sha256 = "sha256-w9xGkezS3A9z6sTk8WWgW7g8qYX6mJFfRV0lv5cu160=";
-+        };
-         meta = with lib; {
-           changelog = "https://marketplace.visualstudio.com/items/foam.foam-vscode/changelog";
-           description = "A personal knowledge management and sharing system for VSCode ";
-@@ -505,12 +511,6 @@ let
-           license = licenses.mit;
-           maintainers = with maintainers; [ ratsclub ];
-         };
--        mktplcRef = {
--          name = "foam-vscode";
--          publisher = "foam";
--          version = "0.13.7";
--          sha256 = "Y2pcd4iXPiuhJdD/9d+tbTJN18O4+kRMqUdOtbx8xy8=";
--        };
-       };
- 
-       formulahendry.auto-close-tag = buildVscodeMarketplaceExtension {
+It's outside of the ocaml-packages so I'm not sure that makes sense?
