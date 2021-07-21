@@ -1,15 +1,15 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Pop shell (Pop!_OS's tiling windows manager extension for GNOME shell)
-Date: Tue, 20 Jul 2021 14:52:07 +0000
-Message-ID: <92769.c883457347@nixpkgs.nixlore.dev>
-In-Reply-To: <92769@nixpkgs.nixlore.dev>
-References: <92769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knoxite: init at 2020-06-15
+Date: Wed, 21 Jul 2021 01:12:11 +0000
+Message-ID: <92809.c883809685@nixpkgs.nixlore.dev>
+In-Reply-To: <92809@nixpkgs.nixlore.dev>
+References: <92809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92769#issuecomment-883457347
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92809#issuecomment-883809685
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I see. I'll then wait until October's update that might give GNOME 40 support!
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
