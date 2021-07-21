@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vial: 0.3 -> 0.4
-Date: Wed, 21 Jul 2021 14:31:39 +0000
-Message-ID: <130546.merged.1626877899@nixpkgs.nixlore.dev>
-In-Reply-To: <130546@nixpkgs.nixlore.dev>
-References: <130546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 56.0.0 -> 59.0.0
+Date: Wed, 21 Jul 2021 14:39:51 +0000
+Message-ID: <130248.rc674035959@nixpkgs.nixlore.dev>
+In-Reply-To: <130248.rc670754507@nixpkgs.nixlore.dev>
+References: <130248@nixpkgs.nixlore.dev> <130248.rc670754507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130248#discussion_r674035959
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b0a776059b27bf7b852eb5e90f206548c6b83f6.
+> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+> @@ -1,69 +1,138 @@
+> [...]
+> +    ''
+> +      runHook pre${name}
+>  
+> -stdenv.mkDerivation rec {
+> +      rake ${args}
+> +
+> +      runHook post${name}
+> +    '';
+
+yeah, either way is not that nice. Your choice.
