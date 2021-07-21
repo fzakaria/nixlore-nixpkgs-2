@@ -1,48 +1,45 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] lrzip: cleanup
-Date: Wed, 21 Jul 2021 11:50:52 +0000
-Message-ID: <130928.patch.8f9e79923c5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] lzop: cleanup
+Date: Wed, 21 Jul 2021 11:50:53 +0000
+Message-ID: <130928.patch.75286ae01675@nixpkgs.nixlore.dev>
 In-Reply-To: <130928@nixpkgs.nixlore.dev>
 References: <130928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/8f9e79923c5a9ca62ca1f84c003c7ff7a86d9d4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/75286ae01675cb3de19bd5c1fad4ef428cbcc727
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/lrzip/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/tools/compression/lzop/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/compression/lrzip/default.nix b/pkgs/tools/compression/lrzip/default.nix
-index 820389300e3b..02f62c3e3c01 100644
---- a/pkgs/tools/compression/lrzip/default.nix
-+++ b/pkgs/tools/compression/lrzip/default.nix
-@@ -1,8 +1,8 @@
--{lib, stdenv, fetchurl, zlib, lzo, bzip2, lz4, nasm, perl}:
-+{ lib, stdenv, fetchurl, zlib, lzo, bzip2, lz4, nasm, perl }:
+diff --git a/pkgs/tools/compression/lzop/default.nix b/pkgs/tools/compression/lzop/default.nix
+index be31048c2186..8bf58d9cc356 100644
+--- a/pkgs/tools/compression/lzop/default.nix
++++ b/pkgs/tools/compression/lzop/default.nix
+@@ -1,9 +1,11 @@
+-{lib, stdenv, fetchurl, lzo}:
++{ lib, stdenv, fetchurl, lzo }:
  
  stdenv.mkDerivation rec {
--  version = "0.641";
-   pname = "lrzip";
-+  version = "0.641";
- 
+-  name = "lzop-1.04";
++  pname = "lzop";
++  version = "1.04";
++
    src = fetchurl {
-     url = "http://ck.kolivas.org/apps/lrzip/${pname}-${version}.tar.xz";
-@@ -15,10 +15,11 @@ stdenv.mkDerivation rec {
-     "--disable-asm"
-   ];
- 
--  meta = {
-+  meta = with lib; {
-     homepage = "http://ck.kolivas.org/apps/lrzip/";
-     description = "The CK LRZIP compression program (LZMA + RZIP)";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.unix;
-+    maintainers = with maintainers; [ ];
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
+-    url = "https://www.lzop.org/download/${name}.tar.gz";
++    url = "https://www.lzop.org/download/lzop-${version}.tar.gz";
+     sha256 = "0h9gb8q7y54m9mvy3jvsmxf21yx8fc3ylzh418hgbbv0i8mbcwky";
    };
- }
+ 
+@@ -12,6 +14,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "http://www.lzop.org";
+     description = "Fast file compressor";
++    maintainers = with maintainers; [ ];
+     license = licenses.gpl2;
+     platforms = platforms.unix;
+   };
