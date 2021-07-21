@@ -1,23 +1,20 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make QMK actually work as per the official documentation
-Date: Wed, 21 Jul 2021 10:55:30 +0000
-Message-ID: <130847.rc673870770@nixpkgs.nixlore.dev>
-In-Reply-To: <130847.rc673524357@nixpkgs.nixlore.dev>
-References: <130847@nixpkgs.nixlore.dev> <130847.rc673524357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] systemd: Patch CVE-2021-33910
+Date: Wed, 21 Jul 2021 10:56:32 +0000
+Message-ID: <130920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130847#discussion_r673870770
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130920
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
-> @@ -27,13 +40,23 @@ buildPythonApplication rec {
->      appdirs
->      argcomplete
->      colorama
-> -    dotty-dict
-> +    #dotty-dict # See https://pypi.org/project/qmk-dotty-dict/
+Bot-based backport to `release-21.05`, triggered by a label in #130779.
 
-I'd rather keep this commented so that on the next update when qmk-dotty-dict becomes dotty-dict again, it's easier to make things work
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130920
+base-commit: 63ee5cd99a2e193d5e4c879feb9683ddec23fa03
