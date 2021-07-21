@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: Only install nvidia-persistenced when it is enabled as a service
-Date: Wed, 21 Jul 2021 01:12:00 +0000
-Message-ID: <90639.c883809597@nixpkgs.nixlore.dev>
-In-Reply-To: <90639@nixpkgs.nixlore.dev>
-References: <90639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesomebump: 5.1 -> 5.1.1
+Date: Wed, 21 Jul 2021 02:12:04 +0000
+Message-ID: <91040.c883830965@nixpkgs.nixlore.dev>
+In-Reply-To: <91040@nixpkgs.nixlore.dev>
+References: <91040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90639#issuecomment-883809597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91040#issuecomment-883830965
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
