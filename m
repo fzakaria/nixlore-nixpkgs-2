@@ -1,90 +1,72 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] pixz: cleanup
-Date: Wed, 21 Jul 2021 11:50:55 +0000
-Message-ID: <130928.patch.ab4a6cbdafb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] pxz: cleanup
+Date: Wed, 21 Jul 2021 11:50:56 +0000
+Message-ID: <130928.patch.676fe1cc8fb7@nixpkgs.nixlore.dev>
 In-Reply-To: <130928@nixpkgs.nixlore.dev>
 References: <130928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/ab4a6cbdafb150e20ff1826c8b77c064703c3c2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/676fe1cc8fb7cfc89d246fbb2a1c36d9e9ebcf75
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/pixz/default.nix | 45 +++++++++++++++++--------
- 1 file changed, 31 insertions(+), 14 deletions(-)
+ pkgs/tools/compression/pxz/default.nix | 34 ++++++++++++++------------
+ 1 file changed, 18 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/tools/compression/pixz/default.nix b/pkgs/tools/compression/pixz/default.nix
-index bb504e85f612..ec05a44a5189 100644
---- a/pkgs/tools/compression/pixz/default.nix
-+++ b/pkgs/tools/compression/pixz/default.nix
-@@ -1,25 +1,42 @@
--{
--  lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config
--  , asciidoc, libxslt, libxml2, docbook_xml_dtd_45, docbook_xsl
--  , libarchive, xz
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoconf
-+, automake
-+, libtool
-+, pkg-config
-+, asciidoc
-+, libxslt
-+, libxml2
-+, docbook_xml_dtd_45
-+, docbook_xsl
-+, libarchive
-+, xz
- }:
-+
- stdenv.mkDerivation rec {
--  baseName = "pixz";
-+  pname = "pixz";
-   version = "1.0.7";
--  name = "${baseName}-${version}";
+diff --git a/pkgs/tools/compression/pxz/default.nix b/pkgs/tools/compression/pxz/default.nix
+index eb1f5d3570b1..725dd4defb92 100644
+--- a/pkgs/tools/compression/pxz/default.nix
++++ b/pkgs/tools/compression/pxz/default.nix
+@@ -1,15 +1,14 @@
+-{ lib, stdenv, fetchgit, xz }:
++{ lib, stdenv, fetchFromGitHub, xz }:
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
--    autoconf automake libtool asciidoc libxslt libxml2
--    docbook_xml_dtd_45 docbook_xsl
--    libarchive xz
-+    autoconf
-+    automake
-+    libtool
-+    asciidoc
-+    libxslt
-+    libxml2
-+    docbook_xml_dtd_45
-+    docbook_xsl
-+    libarchive
-+    xz
-   ];
-   preBuild = ''
-     echo "XML_CATALOG_FILES='$XML_CATALOG_FILES'"
-   '';
-   src = fetchFromGitHub {
-     owner = "vasi";
--    repo = baseName;
-+    repo = pname;
-     rev = "v${version}";
-     sha256 = "163axxs22w7pghr786hda22mnlpvmi50hzhfr9axwyyjl9n41qs2";
+-let name = "pxz";
+-    version = "4.999.9beta+git";
+-in
+-stdenv.mkDerivation {
+-  name = name + "-" + version;
++stdenv.mkDerivation rec {
++  pname = "pxz";
++  version = "4.999.9beta+git";
+ 
+-  src = fetchgit {
+-    url = "https://github.com/jnovy/pxz.git";
+-    rev = "ae808463c2950edfdedb8fb49f95006db0a18667";
+-    sha256 = "0na2kw8cf0qd8l1aywlv9m3xrxnqlcwxfdwp3f7x9vxwqx3k32kc";
++  src = fetchFromGitHub {
++    owner = "jnovy";
++    repo = "pxz";
++    rev = "124382a6d0832b13b7c091f72264f8f3f463070a";
++    sha256 = "15mmv832iqsqwigidvwnf0nyivxf0y8m22j2szy4h0xr76x4z21m";
    };
-@@ -27,10 +44,10 @@ stdenv.mkDerivation rec {
-     ./autogen.sh
+ 
+   buildInputs = [ xz ];
+@@ -30,15 +29,18 @@ stdenv.mkDerivation {
+     cp pxz.1 $out/share/man/man1
    '';
  
 -  meta = {
 +  meta = with lib; {
-     description = "A parallel compressor/decompressor for xz format";
--    license = lib.licenses.bsd2;
--    maintainers = [lib.maintainers.raskin];
--    platforms = lib.platforms.unix;
-+    license = licenses.bsd2;
-+    maintainers = [ maintainers.raskin ];
-+    platforms = platforms.unix;
+     homepage = "https://jnovy.fedorapeople.org/pxz/";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [pashev];
+-    description = ''Parallel XZ is a compression utility that takes advantage of
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ pashev ];
++    description = "compression utility that runs LZMA compression of different parts on multiple cores simultaneously";
++    longDescription = ''
++      Parallel XZ is a compression utility that takes advantage of
+       running LZMA compression of different parts of an input file on multiple
+       cores and processors simultaneously. Its primary goal is to utilize all
+       resources to speed up compression time with minimal possible influence
+-      on compression ratio'';
+-    platforms = with lib.platforms; linux;
++      on compression ratio
++    '';
++    platforms = with platforms; linux;
    };
  }
