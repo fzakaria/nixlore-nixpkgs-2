@@ -1,27 +1,30 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python-leb128
-Date: Wed, 21 Jul 2021 13:29:11 +0000
-Message-ID: <130937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: set proper PYTHONPATH for addons
+Date: Wed, 21 Jul 2021 13:35:03 +0000
+Message-ID: <130887.rc673977644@nixpkgs.nixlore.dev>
+In-Reply-To: <130887.patch.acf6abcafcf0@nixpkgs.nixlore.dev>
+References: <130887@nixpkgs.nixlore.dev> <130887.patch.acf6abcafcf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130937
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130887#discussion_r673977644
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/applications/video/kodi/wrapper.nix b/pkgs/applications/video/kodi/wrapper.nix
+> @@ -1,8 +1,19 @@
+> [...]
+> +{ lib, makeWrapper, buildEnv, kodi, addons, callPackage }:
+>  
+>  let
+> +  kodiPackages = callPackage ../../../top-level/kodi-packages.nix { inherit kodi; };
+> +
+>    # linux distros are supposed to provide pillow and pycryptodome
+> -  requiredPythonPackages = with kodi.pythonPackages; [ pillow pycryptodome] ++ addons;
+> +  requiredPythonPath = kodi.pythonPackages.makePythonPath (with kodi.pythonPackages; [ pillow pycryptodome ]);
 
-LEB128 or Little Endian Base 128 is a form of variable-length code compression used to store an arbitrarily large integer in a small number of bytes. LEB128 is used in the DWARF debug file format and the WebAssembly binary encoding for all integer literals.
-
-This module makes it easy to encode/decode both signed and unsigned LEB128 integers.
-
-**Metadata**
-
-* homepage URL: https://pypi.org/project/leb128/
-* source URL: https://github.com/mohanson/leb128
-* license: MIT
-* platforms: Linux, all Python
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/130937
+```suggestion
+  requiredPythonPath = with kodi.pythonPackages; makePythonPath ([ pillow pycryptodome ]);
+```
+Does that work?
