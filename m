@@ -1,50 +1,28 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cwltool: init at 3.1.20210628163208
-Date: Wed, 21 Jul 2021 07:38:10 +0000
-Message-ID: <130903.c883964085@nixpkgs.nixlore.dev>
-In-Reply-To: <130903@nixpkgs.nixlore.dev>
-References: <130903@nixpkgs.nixlore.dev>
+Subject: Re: Audio Support for Dell XPS 17 9700
+Date: Wed, 21 Jul 2021 07:38:14 +0000
+Message-ID: <130882.c883964122@nixpkgs.nixlore.dev>
+In-Reply-To: <130882@nixpkgs.nixlore.dev>
+References: <130882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130903#issuecomment-883964085
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130882#issuecomment-883964122
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130903` at 5ba30bbe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks @Mic92 but I'm still a little lost at what exactly I'm supposed to be doing here. The two examples you posted seems quite different to me.
 
-  7 packages built successfully:
+I'm not super familiar with how how linux kernel modules work to be honest.
 
-- cwltool
-- python38Packages.bagit
-- python38Packages.schema-salad
-- python38Packages.shellescape
-- python39Packages.bagit
-- python39Packages.schema-salad
-- python39Packages.shellescape
+I guess what is confusing to me is that it is not totally clear what the build outputs of this soundwire-dkms package should be, or how exactly to produce them, especially without using the provided makefile. Should I be recursing in to the individual directories and running the makefiles there?
 
-  1 suggestion:
+arch linux also seems to have a PKGBUILD for this exact package, and all they seem to do is:
 
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/shellescape/default.nix:18:0:
 ```
-   |
-18 |     description = "Shell escape a string to safely use it as a token in a shell command (backport of Python shlex.quote)";
-   | ^
+ install -dm755 "$pkgdir/usr/src"
+ cp -r "$srcdir/$_pkgname" "$pkgdir/usr/src/soundwire-$pkgver"
 ```
---------
 
-Result of `nixpkgs-review pr 130903` at ff05227d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built successfully:
-
-- cwltool
-- python38Packages.bagit
-- python38Packages.schema-salad
-- python38Packages.shellescape
-- python39Packages.bagit
-- python39Packages.schema-salad
-- python39Packages.shellescape
+can this be used as a template?
