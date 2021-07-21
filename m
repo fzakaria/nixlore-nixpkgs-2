@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.26.74 -> 1.26.77
-Date: Wed, 21 Jul 2021 12:02:43 +0000
-Message-ID: <130671.merged.1626868963@nixpkgs.nixlore.dev>
-In-Reply-To: <130671@nixpkgs.nixlore.dev>
-References: <130671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
+Date: Wed, 21 Jul 2021 12:07:34 +0000
+Message-ID: <130625.rc673913490@nixpkgs.nixlore.dev>
+In-Reply-To: <130625.rc672234986@nixpkgs.nixlore.dev>
+References: <130625@nixpkgs.nixlore.dev> <130625.rc672234986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130671
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r673913490
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c41575f8f63391197abf4ad3a78d8c0bc11f0a3d.
+> diff --git a/nixos/modules/hardware/openrazer.nix b/nixos/modules/hardware/openrazer.nix
+> @@ -49,7 +49,11 @@ in
+> [...]
+>    options = {
+>      hardware.openrazer = {
+> -      enable = mkEnableOption "OpenRazer drivers and userspace daemon";
+> +      enable = mkEnableOption ''
+> +        OpenRazer drivers and userspace daemon.
+> +        Any users that wish to make use of the daemon need to be
+> +        members of the "plugdev" group.
+> +      '';
+
+Does this abstraction work for networked users provided by `ldap`, etc...?
