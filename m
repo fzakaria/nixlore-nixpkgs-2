@@ -1,31 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "yaitskov" <yaitskov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bitarray: 2.2.1 -> 2.3.1
-Date: Wed, 21 Jul 2021 15:17:37 +0000
-Message-ID: <130858.c884272957@nixpkgs.nixlore.dev>
-In-Reply-To: <130858@nixpkgs.nixlore.dev>
-References: <130858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] override ap-normalize version with 0.1.0.1
+Date: Wed, 21 Jul 2021 15:18:59 +0000
+Message-ID: <130946.rc674071277@nixpkgs.nixlore.dev>
+In-Reply-To: <130946.rc674055984@nixpkgs.nixlore.dev>
+References: <130946@nixpkgs.nixlore.dev> <130946.rc674055984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130858#issuecomment-884272957
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130946#discussion_r674071277
+X-GitHub-Login: yaitskov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130858` at 7f16cb87 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
+> @@ -47,5 +47,7 @@ self: super: {
+>    # Generated with:
+>    # nix-shell -I nixpkgs=$PWD -p cabal-install -p cabal2nix --run 'cabal update; cabal2nix cabal://arion-compose > pkgs/applications/virtualization/arion/arion-compose.nix'
+>    arion-compose = self.callPackage ../../applications/virtualization/arion/arion-compose.nix {};
+> +  # cabal2nix --revision <rev> https://gitlab.com/lysxia/ap-normalize.git
 
-  7 packages skipped due to time constraints:
-
-- glasgow (python39Packages.glasgow)
-- home-assistant
-- python38Packages.glasgow
-- python38Packages.pyatv
-- python38Packages.scancode-toolkit
-- python39Packages.pyatv
-- python39Packages.scancode-toolkit
-
-  3 packages built successfully:
-
-- python38Packages.bitarray
-- python39Packages.bitarray
-- sacad
+fixed
