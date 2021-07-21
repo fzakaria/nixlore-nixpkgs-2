@@ -1,34 +1,52 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strawberry: add glib-networking to fix #112334
-Date: Wed, 21 Jul 2021 18:14:07 +0000
-Message-ID: <130966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strawberry: add glib-networking
+Date: Wed, 21 Jul 2021 18:14:08 +0000
+Message-ID: <130966.patch.e060a9515343@nixpkgs.nixlore.dev>
+In-Reply-To: <130966@nixpkgs.nixlore.dev>
+References: <130966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130966/commits/e060a9515343e5240e2f6a4ff8354ff2a0096b43
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #112334
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130966
-base-commit: 077b2825cd3328f83dbc1774ce62751dae4cb719
+ pkgs/applications/audio/strawberry/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
+index a1cba439c493..8fb3bda683fe 100644
+--- a/pkgs/applications/audio/strawberry/default.nix
++++ b/pkgs/applications/audio/strawberry/default.nix
+@@ -28,6 +28,7 @@
+ , qtx11extras
+ , qttools
+ , withGstreamer ? true
++, glib-networking
+ , gst_all_1 ? null
+ , withVlc ? true
+ , libvlc ? null
+@@ -69,6 +70,7 @@ mkDerivation rec {
+     p11-kit
+   ]
+   ++ lib.optionals withGstreamer (with gst_all_1; [
++    glib-networking
+     gstreamer
+     gst-plugins-base
+     gst-plugins-good
+@@ -85,8 +87,11 @@ mkDerivation rec {
+     util-linux
+   ];
+ 
+-  postInstall = ''
+-    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
++  postInstall = lib.optionalString withGstreamer ''
++    qtWrapperArgs+=(
++      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
++      --prefix GIO_EXTRA_MODULES : "${glib-networking.out}/lib/gio/modules"
++    )
+   '';
+ 
+   meta = with lib; {
