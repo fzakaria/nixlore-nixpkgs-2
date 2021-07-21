@@ -1,59 +1,27 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] black: Disable failing tests on Darwin
-Date: Wed, 21 Jul 2021 13:46:28 +0000
-Message-ID: <130785.c884202893@nixpkgs.nixlore.dev>
-In-Reply-To: <130785@nixpkgs.nixlore.dev>
-References: <130785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.tezos-*: init at 8.3
+Date: Wed, 21 Jul 2021 13:49:34 +0000
+Message-ID: <130640.rc673990405@nixpkgs.nixlore.dev>
+In-Reply-To: <130640.patch.29114d6d7a1f@nixpkgs.nixlore.dev>
+References: <130640@nixpkgs.nixlore.dev> <130640.patch.29114d6d7a1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130785#issuecomment-884202893
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130640#discussion_r673990405
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't manage to build main because of dependency constraints and I got lost in the weeds.
+> diff --git a/pkgs/development/libraries/tezos-rust-libs/default.nix b/pkgs/development/libraries/tezos-rust-libs/default.nix
+> @@ -19,10 +19,11 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -    mkdir $out/lib/tezos-rust-libs
+>      cp -r rustc-bls12-381/include $out/include
+> -    cp $out/lib/librustc_bls12_381.a $out/lib/tezos-rust-libs
+> -    cp $out/lib/librustzcash.a $out/lib/tezos-rust-libs
+> +    cp -r librustzcash/include $out
+> +    cp -r $out/lib $out/tmp
+> +    mkdir $out/lib/tezos-rust-libs
+> +    mv $out/tmp/ $out/lib/tezos-rust-libs/
 
-This is as far as I got:
-
-```
-self: super:
-{ python3 = super.python3.override {
-    packageOverrides = pyself: pysuper: {
-      tomli = super.callPackage (
-        {buildPythonPackage, fetchPypi}:
-          buildPythonPackage rec {
-            pname = "tomli";
-            version = "1.0.4";
-            src = fetchPypi {
-              sha256 = "0s62r5ar6xjjr722q1nynh36gb533fxxffqil07gsw3mil6hsrxy";
-              inherit pname version;
-            };
-      }) { inherit (pysuper) buildPythonPackage fetchPypi; };
-      platformdirs = super.callPackage (
-        {buildPythonPackage, fetchPypi}:
-          buildPythonPackage rec {
-            pname = "platformdirs";
-            version = "2.0.2";
-            src = fetchPypi {
-              sha256 = "1ypw0r5x9wbnzm1ixsps018fzdcnfxwaa8d5pjxkg43x4a0x001v";
-              inherit pname version;
-            };
-            doCheck = false;
-      }) { inherit (pysuper) buildPythonPackage fetchPypi; };
-      black = super.callPackage (pysuper.black.overridePythonAttrs (oAs: {
-        version = "master";
-        nativeBuildInputs = oAs.nativeBuildInputs ++ [ super.git ];
-        src = super.fetchgit {
-          sha256 = "0v5yh6aq7j4kd62wnbixdmql1qpr6snhf04liyby6avq8b0rr8y2";
-          url = "https://github.com/psf/black.git";
-          rev = "refs/heads/main";
-          leaveDotGit = true;
-        };
-      })) { inherit (pyself) tomli platformdirs; };
-    };
-  };
-}
-```
-
-The problem being that black doesn't pick up the other overridden packages and I don't know how to get it to. (Note that the platformdirs dependency *also* has failing tests for me, failing to import "appdirs".)
+Can’t you use `opaline` or `dune install`?
