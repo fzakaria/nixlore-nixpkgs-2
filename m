@@ -1,15 +1,24 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] networkmanager: 1.30.4 -> 1.32.4
-Date: Wed, 21 Jul 2021 16:58:32 +0000
-Message-ID: <127461.c884343144@nixpkgs.nixlore.dev>
-In-Reply-To: <127461@nixpkgs.nixlore.dev>
-References: <127461@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jul 2021 17:39:03 +0000
+Message-ID: <127461.rc674197258@nixpkgs.nixlore.dev>
+In-Reply-To: <127461.patch.aa7608d7de40@nixpkgs.nixlore.dev>
+References: <127461@nixpkgs.nixlore.dev> <127461.patch.aa7608d7de40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127461#issuecomment-884343144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127461#discussion_r674197258
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The primary change I was thinking about was that networkmanager now relies on nftables as its firewall backend. And yes, I stumbled upon your use of `mkForce` there. Is `mkDefault` not possible? That would leave some wiggle-room for endusers to do what ever they feel like.
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -244,6 +245,15 @@ in {
+>          '';
+>        };
+>  
+> +      firewallBackend = mkOption {
+> +        type = types.enum [ "iptables" "nftables" "none" ];
+> +        default = "iptables";
+
+And just now I'm wondering what the default prio for module options are. Like if they're `mkDefault` or `mkOverride` with a lower priority.
