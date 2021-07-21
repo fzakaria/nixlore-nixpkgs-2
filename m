@@ -1,53 +1,51 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] rzip: cleanup
-Date: Wed, 21 Jul 2021 11:50:57 +0000
-Message-ID: <130928.patch.56d6f78a0ddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] zsync: cleanup
+Date: Wed, 21 Jul 2021 11:50:58 +0000
+Message-ID: <130928.patch.09f99feeba84@nixpkgs.nixlore.dev>
 In-Reply-To: <130928@nixpkgs.nixlore.dev>
 References: <130928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/56d6f78a0ddb993c2629efa567d09a9c61ba7173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/09f99feeba84c614d01b3653567b54de9c4dd88e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/rzip/default.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/tools/compression/zsync/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/compression/rzip/default.nix b/pkgs/tools/compression/rzip/default.nix
-index 60364afa9f30..5f878f8c494f 100644
---- a/pkgs/tools/compression/rzip/default.nix
-+++ b/pkgs/tools/compression/rzip/default.nix
-@@ -1,9 +1,11 @@
--{lib, stdenv, fetchurl, fetchpatch, bzip2}:
-+{ lib, stdenv, fetchurl, fetchpatch, bzip2 }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rzip";
-+  version = "2.1";
+diff --git a/pkgs/tools/compression/zsync/default.nix b/pkgs/tools/compression/zsync/default.nix
+index 94921397e303..b92112a4816e 100644
+--- a/pkgs/tools/compression/zsync/default.nix
++++ b/pkgs/tools/compression/zsync/default.nix
+@@ -1,20 +1,21 @@
+-{lib, stdenv, fetchurl}:
++{ lib, stdenv, fetchurl }:
  
--stdenv.mkDerivation {
--  name = "rzip-2.1";
+ stdenv.mkDerivation rec {
+-  name = "zsync-0.6.2";
++  pname = "zsync";
++  version = "0.6.2";
+ 
    src = fetchurl {
--    url = "mirror://samba/rzip/rzip-2.1.tar.gz";
-+    url = "mirror://samba/rzip/rzip-${version}.tar.gz";
-     sha256 = "4bb96f4d58ccf16749ed3f836957ce97dbcff3e3ee5fd50266229a48f89815b7";
+-    url = "http://zsync.moria.org.uk/download/${name}.tar.bz2";
++    url = "http://zsync.moria.org.uk/download/${pname}-${version}.tar.bz2";
+     sha256 = "1wjslvfy76szf0mgg2i9y9q30858xyjn6v2acc24zal76d1m778b";
    };
-   buildInputs = [ bzip2 ];
-@@ -16,10 +18,11 @@ stdenv.mkDerivation {
-     })
-   ];
+ 
+   makeFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
  
 -  meta = {
 +  meta = with lib; {
-     homepage = "https://rzip.samba.org/";
-     description = "Compression program";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.unix;
-+    maintainers = with maintainers; [ ];
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
+     homepage = "http://zsync.moria.org.uk/";
+     description = "File distribution system using the rsync algorithm";
+-    license = lib.licenses.free;
+-    maintainers = with lib.maintainers; [viric];
+-    platforms = with lib.platforms; all;
++    license = licenses.free;
++    maintainers = with maintainers; [ viric ];
++    platforms = with platforms; all;
    };
  }
