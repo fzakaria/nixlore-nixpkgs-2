@@ -1,53 +1,33 @@
-From: "Noah" <noah@noah-wagner.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strongswan: refactor to load from GitHub instead of archives
-Date: Wed, 21 Jul 2021 16:36:54 +0000
-Message-ID: <130958.patch.33582ac414a8@nixpkgs.nixlore.dev>
-In-Reply-To: <130958@nixpkgs.nixlore.dev>
-References: <130958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.angular.ng-template: init at 12.1.2
+Date: Wed, 21 Jul 2021 16:38:19 +0000
+Message-ID: <130959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130958/commits/33582ac414a862ab9a89dd7c7ad0d3120b5243ec
-X-GitHub-Login: Noah-Wagner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130959
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Artturi <Artturin@artturin.com>
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/networking/strongswan/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
-index 67df00b8e694..ff69dbc75445 100644
---- a/pkgs/tools/networking/strongswan/default.nix
-+++ b/pkgs/tools/networking/strongswan/default.nix
-@@ -1,5 +1,5 @@
--{ lib, stdenv, fetchurl, fetchpatch
--, pkg-config, autoreconfHook
-+{ lib, stdenv, fetchpatch, fetchFromGitHub
-+, pkg-config, autoreconfHook, perl, gperf, bison, flex
- , gmp, python3, iptables, ldns, unbound, openssl, pcsclite, glib
- , openresolv
- , systemd, pam
-@@ -19,14 +19,16 @@ stdenv.mkDerivation rec {
-   pname = "strongswan";
-   version = "5.8.1"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
- 
--  src = fetchurl {
--    url = "https://download.strongswan.org/${pname}-${version}.tar.bz2";
--    sha256 = "034rd6kr1bmnvj8rg2kcxdjb0cgj3dn9310mmm94j1awxan71byr";
-+  src = fetchFromGitHub {
-+    owner = "strongswan";
-+    repo = "strongswan";
-+    rev = version;
-+    sha256 = "1a1hw2jsbwvkdhhxjmq87hz13ivbgvqwks1q3adz14mqgbc64snd";
-   };
- 
-   dontPatchELF = true;
- 
--  nativeBuildInputs = [ pkg-config autoreconfHook ];
-+  nativeBuildInputs = [ pkg-config autoreconfHook perl gperf bison flex ];
-   buildInputs =
-     [ curl gmp python3 ldns unbound openssl pcsclite ]
-     ++ optionals enableTNC [ trousers sqlite libxml2 ]
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130959
+base-commit: 077b2825cd3328f83dbc1774ce62751dae4cb719
