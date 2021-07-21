@@ -1,33 +1,33 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "winston0410" <winston0410@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages_latest: 5.12.12 -> 5.13
-Date: Wed, 21 Jul 2021 20:06:47 +0000
-Message-ID: <130976.patch.c11ea1aa1e92@nixpkgs.nixlore.dev>
-In-Reply-To: <130976@nixpkgs.nixlore.dev>
-References: <130976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nodePackages.autoprefixer: init
+Date: Wed, 21 Jul 2021 20:09:37 +0000
+Message-ID: <130977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130976/commits/c11ea1aa1e9246d4935d5e476a2a1d81728625ad
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130977
+X-GitHub-Login: winston0410
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: 367a53a82b0 ("linux_5_13: init at 5.13")
-(cherry picked from commit 0c21d0fd7035d65e48d561a64d1ad1454c640aff)
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a46a640a85e..d12c932cf833 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20716,7 +20716,7 @@ in
- 
-   # Update this when adding the newest kernel major version!
-   # And update linux_latest_for_hardened below if the patches are already available
--  linuxPackages_latest = linuxPackages_5_12;
-+  linuxPackages_latest = linuxPackages_5_13;
-   linux_latest = linuxPackages_latest.kernel;
- 
-   # Realtime kernel packages.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130977
+base-commit: 7ae5ab5942ccc80932935261a8631685fc3b5c22
