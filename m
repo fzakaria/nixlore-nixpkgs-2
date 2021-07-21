@@ -1,33 +1,38 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grapejuice: 3.12.5 -> 3.40.14
-Date: Wed, 21 Jul 2021 16:38:48 +0000
-Message-ID: <130960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grapejuice: 3.12.5 -> 3.40.14
+Date: Wed, 21 Jul 2021 16:38:49 +0000
+Message-ID: <130960.patch.d2b557bcdd52@nixpkgs.nixlore.dev>
+In-Reply-To: <130960@nixpkgs.nixlore.dev>
+References: <130960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130960/commits/d2b557bcdd52dbd79cc8074d859d390eaed81a1f
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130960
-base-commit: 077b2825cd3328f83dbc1774ce62751dae4cb719
+ pkgs/games/grapejuice/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
+index 1cb27f7b8c52..586d93151e2c 100644
+--- a/pkgs/games/grapejuice/default.nix
++++ b/pkgs/games/grapejuice/default.nix
+@@ -15,13 +15,13 @@
+ 
+ python3Packages.buildPythonApplication rec  {
+   pname = "grapejuice";
+-  version = "3.12.5";
++  version = "3.40.14";
+ 
+   src = fetchFromGitLab {
+     owner = "BrinkerVII";
+     repo = "grapejuice";
+     rev = "v${version}";
+-    sha256 = "1xgxyfwwghy9l17i6y40axdrpp4fgxgdr5y97flwmfivif01ifs1";
++    sha256 = "1bmkkmi1gx5kc39cjnz5bzwqaicxs0zb6bcv4iny9qccbqf3icrd";
+   };
+ 
+   nativeBuildInputs = [
