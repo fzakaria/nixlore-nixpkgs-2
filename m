@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DreymaR's Big Bag of Keyboard Tricks
-Date: Tue, 20 Jul 2021 22:12:57 +0000
-Message-ID: <110362.c883741136@nixpkgs.nixlore.dev>
-In-Reply-To: <110362@nixpkgs.nixlore.dev>
-References: <110362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frostwire-bin: 6.8.9 -> 6.9.1
+Date: Wed, 21 Jul 2021 00:11:47 +0000
+Message-ID: <110418.c883786718@nixpkgs.nixlore.dev>
+In-Reply-To: <110418@nixpkgs.nixlore.dev>
+References: <110418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110362#issuecomment-883741136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110418#issuecomment-883786718
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
