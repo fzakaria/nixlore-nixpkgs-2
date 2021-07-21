@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwuzla: init at unstable-2021-07-01
-Date: Wed, 21 Jul 2021 23:32:59 +0000
-Message-ID: <130663.rc674411130@nixpkgs.nixlore.dev>
-In-Reply-To: <130663.rc673053528@nixpkgs.nixlore.dev>
-References: <130663@nixpkgs.nixlore.dev> <130663.rc673053528@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire doesn't see Intel HD audio Alsa PCM devices
+Date: Wed, 21 Jul 2021 23:33:35 +0000
+Message-ID: <130970.c884563518@nixpkgs.nixlore.dev>
+In-Reply-To: <130970@nixpkgs.nixlore.dev>
+References: <130970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130663#discussion_r674411130
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130970#issuecomment-884563518
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/bitwuzla/default.nix b/pkgs/applications/science/logic/bitwuzla/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  doCheck = true;
-> +  preCheck = let
-> +    var = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
-> +  in
-> +    ''
-> +      export ${var}=$(readlink -f lib)
-> +      patchShebangs ..
-> +    '';
-
-Is .. just the test directory or everything?
+Closing - kernel update fixes the issue, see my previous comment.
