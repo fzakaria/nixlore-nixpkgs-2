@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Maintainer team wanted for looking after pkgsStatic
-Date: Tue, 20 Jul 2021 22:12:56 +0000
-Message-ID: <103290.c883741127@nixpkgs.nixlore.dev>
-In-Reply-To: <103290@nixpkgs.nixlore.dev>
-References: <103290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: Add option to build vboxwebsrv tool
+Date: Wed, 21 Jul 2021 00:11:54 +0000
+Message-ID: <103127.c883786761@nixpkgs.nixlore.dev>
+In-Reply-To: <103127@nixpkgs.nixlore.dev>
+References: <103127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103290#issuecomment-883741127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103127#issuecomment-883786761
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
