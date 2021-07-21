@@ -1,15 +1,15 @@
-From: "michielboekhoff" <michielboekhoff@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Android Studio
-Date: Wed, 21 Jul 2021 12:01:23 +0000
-Message-ID: <130457.c884134820@nixpkgs.nixlore.dev>
-In-Reply-To: <130457@nixpkgs.nixlore.dev>
-References: <130457@nixpkgs.nixlore.dev>
+Subject: Re: RPI4 / usb-storage & xhci_hcd & swiotlb buffer problem filling systemd journal with SSD on USB
+Date: Wed, 21 Jul 2021 12:31:35 +0000
+Message-ID: <130499.c884152669@nixpkgs.nixlore.dev>
+In-Reply-To: <130499@nixpkgs.nixlore.dev>
+References: <130499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130457#issuecomment-884134820
-X-GitHub-Login: michielboekhoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130499#issuecomment-884152669
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 - hey there, haven't received a reply from a maintainer yet. Any chance you could help me out?
+Hey! I have no idea what's going on - did you check what upstream says about this?
