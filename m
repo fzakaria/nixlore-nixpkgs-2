@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "yaitskov" <yaitskov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: set proper PYTHONPATH for addons
-Date: Wed, 21 Jul 2021 14:51:39 +0000
-Message-ID: <130887.rc674046802@nixpkgs.nixlore.dev>
-In-Reply-To: <130887.rc673977644@nixpkgs.nixlore.dev>
-References: <130887@nixpkgs.nixlore.dev> <130887.rc673977644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] override ap-normalize version with 0.1.0.1
+Date: Wed, 21 Jul 2021 14:58:20 +0000
+Message-ID: <130946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130887#discussion_r674046802
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130946
+X-GitHub-Login: yaitskov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/wrapper.nix b/pkgs/applications/video/kodi/wrapper.nix
-> @@ -1,8 +1,19 @@
-> [...]
-> +{ lib, makeWrapper, buildEnv, kodi, addons, callPackage }:
->  
->  let
-> +  kodiPackages = callPackage ../../../top-level/kodi-packages.nix { inherit kodi; };
-> +
->    # linux distros are supposed to provide pillow and pycryptodome
-> -  requiredPythonPackages = with kodi.pythonPackages; [ pillow pycryptodome] ++ addons;
-> +  requiredPythonPath = kodi.pythonPackages.makePythonPath (with kodi.pythonPackages; [ pillow pycryptodome ]);
+ sets ap-normalize with fixed bug causing failure on Mac OS Big Sur.
 
-Yours looks slick. I'll use that. Thanks :+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130946
+base-commit: 50df1c4a236ef1187f6c16244b2848bb05fce10a
