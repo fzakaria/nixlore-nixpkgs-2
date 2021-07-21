@@ -1,33 +1,28 @@
-From: "Victor Freire" <victor@freire.dev.br>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.eamodio.gitlens: 11.5.1 -> 11.6.0
-Date: Wed, 21 Jul 2021 16:14:20 +0000
-Message-ID: <130953.patch.5d55fc2499f2@nixpkgs.nixlore.dev>
-In-Reply-To: <130953@nixpkgs.nixlore.dev>
-References: <130953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] meshcentral: init package and module
+Date: Wed, 21 Jul 2021 16:15:31 +0000
+Message-ID: <130954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130953/commits/5d55fc2499f2ebca9063472d4932e4fb7548dbdd
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130954
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Some very nice remote management software.
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index c47e17b1c129..7625b5ff2e88 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -386,8 +386,8 @@ let
-         mktplcRef = {
-           name = "gitlens";
-           publisher = "eamodio";
--          version = "11.5.1";
--          sha256 = "sha256-Ic7eT8WX2GDYIj/aTu1d4m+fgPtXe4YQx04G0awbwnM=";
-+          version = "11.6.0";
-+          sha256 = "sha256-JxCNE/IL/v94xWmhebsRZo1Gw+nSSpDgZ41ZGongGVI=";
-         };
-         meta = with lib; {
-           changelog = "https://marketplace.visualstudio.com/items/eamodio.gitlens/changelog";
+###### Things done
+
+- [x] Deployed at Mayflower
+- [x] Document the optional-dependency hacks performed here
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130954
+base-commit: 5701e5bc3bfb317e1f37ff3fb889eae7584a1206
