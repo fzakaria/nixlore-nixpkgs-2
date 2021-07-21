@@ -1,76 +1,78 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.enlighten: init at 1.10.1
-Date: Wed, 21 Jul 2021 02:21:27 +0000
-Message-ID: <130897.patch.aa4e92c5e211@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] toil: init at 5.4.0
+Date: Wed, 21 Jul 2021 02:21:28 +0000
+Message-ID: <130897.patch.866fe591502e@nixpkgs.nixlore.dev>
 In-Reply-To: <130897@nixpkgs.nixlore.dev>
 References: <130897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130897/commits/aa4e92c5e211badee4b687fd6ae58b13a73eb51f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130897/commits/866fe591502ef2ce843d7568ffc3f48e3746110c
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/enlighten/default.nix      | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/enlighten/default.nix
+ .../science/misc/toil/default.nix             | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/science/misc/toil/default.nix
 
-diff --git a/pkgs/development/python-modules/enlighten/default.nix b/pkgs/development/python-modules/enlighten/default.nix
+diff --git a/pkgs/applications/science/misc/toil/default.nix b/pkgs/applications/science/misc/toil/default.nix
 new file mode 100644
-index 000000000000..8f58720bd264
+index 000000000000..bf3edab740db
 --- /dev/null
-+++ b/pkgs/development/python-modules/enlighten/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, blessed
-+, prefixed
-+, pytestCheckHook
-+}:
++++ b/pkgs/applications/science/misc/toil/default.nix
+@@ -0,0 +1,39 @@
++{ lib, fetchFromGitHub, python3Packages }:
 +
-+buildPythonPackage rec {
-+  pname = "enlighten";
-+  version = "1.10.1";
++python3Packages.buildPythonApplication rec {
++  pname = "toil";
++  version = "5.4.0";
 +
-+  src = fetchPypi {
++  src = python3Packages.fetchPypi {
 +    inherit pname version;
-+    sha256 = "3391916586364aedced5d6926482b48745e4948f822de096d32258ba238ea984";
++    sha256 = "73c0648828bd3610c07b7648dd06d6ec27efefdb09473bf01d05d91eb899c9fd";
 +  };
 +
-+  propagatedBuildInputs = [
-+    blessed
-+    prefixed
-+  ];
-+  checkInputs = [ pytestCheckHook ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "docker = " "docker = 'docker' #" \
++      --replace "addict = " "addict = 'addict' #"
++  '';
 +
-+  pythonImportsCheck = [ "enlighten" ];
-+  disabledTests =
-+    # https://github.com/Rockhopper-Technologies/enlighten/issues/44
-+    lib.optional stdenv.isDarwin "test_autorefresh"
-+    ;
++  propagatedBuildInputs = with python3Packages; [
++    addict
++    docker
++    pytz
++    pyyaml
++    enlighten
++    psutil
++    python-dateutil
++    dill
++  ];
++  checkInputs = with python3Packages; [ pytestCheckHook ];
++
++  pytestFlagsArray = [ "src/toil/test" ];
++  pythonImportsCheck = [ "toil" ];
 +
 +  meta = with lib; {
-+    description = "Enlighten Progress Bar for Python Console Apps";
-+    homepage = "https://github.com/Rockhopper-Technologies/enlighten";
-+    license = with licenses; [ mpl20 ];
++    homepage = "http://toil.ucsc-cgl.org";
++    license = with licenses; [ asl20 ];
++    description = "Workflow engine written in pure Python";
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ed7b421a3a0c..2829c2535e6e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2299,6 +2299,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 44319d78c812..c4cac16ba29c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14349,6 +14349,8 @@ in
  
-   enamlx = callPackage ../development/python-modules/enamlx { };
+   todoist-electron = callPackage ../applications/misc/todoist-electron { };
  
-+  enlighten = callPackage ../development/python-modules/enlighten { };
++  toil = callPackage ../applications/science/misc/toil { };
 +
-   enocean = callPackage ../development/python-modules/enocean { };
+   travis = callPackage ../development/tools/misc/travis { };
  
-   enrich = callPackage ../development/python-modules/enrich { };
+   tree-sitter = callPackage ../development/tools/parsing/tree-sitter {
