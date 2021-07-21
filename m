@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] networkmanager: 1.30.4 -> 1.32.4
-Date: Wed, 21 Jul 2021 17:39:03 +0000
-Message-ID: <127461.rc674197258@nixpkgs.nixlore.dev>
-In-Reply-To: <127461.patch.aa7608d7de40@nixpkgs.nixlore.dev>
-References: <127461@nixpkgs.nixlore.dev> <127461.patch.aa7608d7de40@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jul 2021 17:52:19 +0000
+Message-ID: <127461.rc674206266@nixpkgs.nixlore.dev>
+In-Reply-To: <127461.rc674197258@nixpkgs.nixlore.dev>
+References: <127461@nixpkgs.nixlore.dev> <127461.rc674197258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127461#discussion_r674197258
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127461#discussion_r674206266
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.enum [ "iptables" "nftables" "none" ];
 > +        default = "iptables";
 
-And just now I'm wondering what the default prio for module options are. Like if they're `mkDefault` or `mkOverride` with a lower priority.
+If I understand `lib/modules.nix` correctly, `mkOptionDefault` is `1500` and `mkDefault` is `1000`, and the comments indicate that their current use is as intended. So I think that part is sorted now.
