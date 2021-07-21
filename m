@@ -1,15 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Kernels 2021-07-20
+Subject: [PATCH 01/13] linux: 4.14.239 -> 4.14.240
 Date: Wed, 21 Jul 2021 11:31:23 +0000
-Message-ID: <130845.c884119092@nixpkgs.nixlore.dev>
-In-Reply-To: <130845@nixpkgs.nixlore.dev>
-References: <130845@nixpkgs.nixlore.dev>
+Message-ID: <130924.patch.078114439e20@nixpkgs.nixlore.dev>
+In-Reply-To: <130924@nixpkgs.nixlore.dev>
+References: <130924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130845#issuecomment-884119092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130924/commits/078114439e20ff4029ffc85491f735777a939873
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #130924 for `release-21.05`.
+(cherry picked from commit 82af4b58ee24caaec68e3803763c0e6dbedf3784)
+---
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 5b94b7ea9b62..ccecc433a4ac 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.14.239";
++  version = "4.14.240";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,7 +13,7 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "167zwm3giizv42m0xjz71xnb2swlwiaw0xw0dg8j8mb74hz1drx0";
++    sha256 = "1k65qwzlnqnh9ym0n2fxpa8nk2qwvykwhwgaixk3b7ndzmr8b6c8";
+   };
+ 
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_14 ];
