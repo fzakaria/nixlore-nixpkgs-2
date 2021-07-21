@@ -1,81 +1,166 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-testing: default to latest if it is newer
-Date: Wed, 21 Jul 2021 18:50:45 +0000
-Message-ID: <130872.c884415071@nixpkgs.nixlore.dev>
-In-Reply-To: <130872@nixpkgs.nixlore.dev>
-References: <130872@nixpkgs.nixlore.dev>
+Subject: Pipewire doesn't see Intel HD audio Alsa PCM devices
+Date: Wed, 21 Jul 2021 18:59:25 +0000
+Message-ID: <130970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130872#issuecomment-884415071
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130970
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130872` at 1ed3a6ef run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+When using pipewire with pulse support (`pulse.enable = true`) there are no inputs or outputs visible in `pavucontrol` (or any other pulse-only application) for my _Intel Cannon Point-LP High Definition Audio Controller_. However, the card itself is visible, properly named and has "Play HiFi quality music" profile available.
 
-  10 packages failed to build:
+The card itself is also detected and properly set up by Alsa (speaker-test  works, alsamixer shows all the knobs) so this is likely an issue between Alsa and pipewire.
 
-- linuxPackages_testing.anbox <https://gist.github.com/b67cdab349ba933261ef9d13cbf79e05>
-- linuxPackages_testing.evdi <https://gist.github.com/2bc48f48dc73739716e52a5e1291cdac>
-- linuxPackages_testing.mwprocapture <https://gist.github.com/df7a67c1476c68aafff3ed2045e251ce>
-- linuxPackages_testing.mxu11x0 <https://gist.github.com/a108d19b4dcf929147215cdc2d28c02b>
-- linuxPackages_testing.odp-dpdk <https://gist.github.com/473128f5372acb10f5ac9c728b6d66c5>
-- linuxPackages_testing.rtl8192eu <https://gist.github.com/1d71aae835961031f52afdc69439187e>
-- linuxPackages_testing.rtl8723bs <https://gist.github.com/c785adba9fd29be90707c9049be927ac>
-- linuxPackages_testing.rtl8821ce <https://gist.github.com/09b09c693c0b66c31669de6211f502cc>
-- linuxPackages_testing.sch_cake <https://gist.github.com/a865fb3fde8bfda15301c6d1c8e2fa91>
-- linuxPackages_testing.tuxedo-keyboard <https://gist.github.com/702d6d3d7563466fd7fba3379243b731>
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Enable Pipewire (as per https://nixos.wiki/wiki/PipeWire)
+2. Open `pavucontrol`
+3. the card is there in the "Configuration" tab but no inputs or outputs are available
 
-  1 package skipped due to time constraints:
+**Expected behavior**
+The card works out-of-the-box as it does with Pulse-only setup; Multiple inputs and outputs (including analog and HDMI) are available in `pavucontrol` and applications can play and record sound using those inputs and outputs.
 
-- linuxPackages_testing.openafs (linuxPackages_testing.openafs_1_8)
+**Additional context**
+Pipewire correctly detects and sets up other sound devices such as TB Dock with Analog audio, USB headsets and Bluetooth headsets. Only the Intel HD audio doesn't work.
 
-  43 packages built successfully:
+This is in Pipewire logs:
+```
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp,5
+ '0001.hw:sofhdadsp,5': playback open failed: No such file or directory
+ adapter 0x562e59adf930: can't get format: No such file or directory
+ usage: node.name=<string>
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp,4
+ '0001.hw:sofhdadsp,4': playback open failed: No such file or directory
+ adapter 0x562e59ae9170: can't get format: No such file or directory
+ usage: node.name=<string>
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp,3
+ '0001.hw:sofhdadsp,3': playback open failed: No such file or directory
+ adapter 0x562e59aeff50: can't get format: No such file or directory
+ usage: node.name=<string>
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp
+ '0001.hw:sofhdadsp': playback open failed: No such file or directory
+ adapter 0x562e59af6d40: can't get format: No such file or directory
+ usage: node.name=<string>
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp
+ '0001.hw:sofhdadsp': capture open failed: No such file or directory
+ adapter 0x562e59afe130: can't get format: No such file or directory
+ usage: node.name=<string>
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp,6
+ '0001.hw:sofhdadsp,6': capture open failed: No such file or directory
+ adapter 0x562e59b04e10: can't get format: No such file or directory
+ usage: node.name=<string>
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp,5
+ '0001.hw:sofhdadsp,5': playback open failed: No such file or directory
+ adapter 0x562e59a8c1d0: can't get format: No such file or directory
+ usage: node.name=<string>
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp,4
+ '0001.hw:sofhdadsp,4': playback open failed: No such file or directory
+ adapter 0x562e59b1eab0: can't get format: No such file or directory
+ usage: node.name=<string>
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp,3
+ '0001.hw:sofhdadsp,3': playback open failed: No such file or directory
+ adapter 0x562e59b16a20: can't get format: No such file or directory
+ usage: node.name=<string>
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp
+ '0001.hw:sofhdadsp': playback open failed: No such file or directory
+ adapter 0x562e59abb9c0: can't get format: No such file or directory
+ usage: node.name=<string>
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp
+ '0001.hw:sofhdadsp': capture open failed: No such file or directory
+ adapter 0x562e59a6cb40: can't get format: No such file or directory
+ usage: node.name=<string>
+ ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM 0001.hw:sofhdadsp,6
+ '0001.hw:sofhdadsp,6': capture open failed: No such file or directory
+ adapter 0x562e59a73970: can't get format: No such file or directory
+ usage: node.name=<string>
+ alsa-pcm hw:1: snd_pcm_drop No such device
+ hw:1: close failed: No such device
+ alsa-pcm hw:1: snd_pcm_drop No such device
+ hw:1: close failed: No such device
+ alsa-pcm hw:1: snd_pcm_drop No such device
+ hw:1: close failed: No such device
+```
+The ` usage: node.name=<string>`  lines suggest that this _might_ be a configuration issue rather than an upstream bug but my experience with Pipewire is extremely limited so this is just a guess.
 
-- linuxPackages_testing.acpi_call
-- linuxPackages_testing.akvcam
-- linuxPackages_testing.apfs
-- linuxPackages_testing.batman_adv
-- linuxPackages_testing.bcc
-- linuxPackages_testing.can-isotp
-- linuxPackages_testing.cpupower
-- linuxPackages_testing.cryptodev
-- linuxPackages_testing.ddcci-driver
-- linuxPackages_testing.digimend
-- linuxPackages_testing.dpdk-kmods
-- linuxPackages_testing.ena
-- linuxPackages_testing.fwts-efi-runtime
-- linuxPackages_testing.gcadapter-oc-kmod
-- linuxPackages_testing.hid-nintendo
-- linuxPackages_testing.hyperv-daemons
-- linuxPackages_testing.jool
-- linuxPackages_testing.kernel
-- linuxPackages_testing.lttng-modules
-- linuxPackages_testing.mba6x_bl
-- linuxPackages_testing.mbp2018-bridge-drv
-- linuxPackages_testing.netatop
-- linuxPackages_testing.oci-seccomp-bpf-hook
-- linuxPackages_testing.openafs_1_9
-- linuxPackages_testing.openrazer
-- linuxPackages_testing.perf
-- linuxPackages_testing.r8125
-- linuxPackages_testing.r8168
-- linuxPackages_testing.rtl8812au
-- linuxPackages_testing.rtl8821cu
-- linuxPackages_testing.rtl88x2bu
-- linuxPackages_testing.rtw88 (linuxPackages_testing.rtlwifi_new)
-- linuxPackages_testing.rtw89
-- linuxPackages_testing.stdenv
-- linuxPackages_testing.systemtap
-- linuxPackages_testing.tmon
-- linuxPackages_testing.usbip
-- linuxPackages_testing.v4l2loopback
-- linuxPackages_testing.veikk-linux-driver
-- linuxPackages_testing.vhba
-- linuxPackages_testing.xmm7360-pci
-- linuxPackages_testing.xpadneo
-- linuxPackages_testing.zfs (linuxPackages_testing.zfsStable ,linuxPackages_testing.zfsUnstable)
+Alsa devices:
+```
+% aplay -l
+**** List of PLAYBACK Hardware Devices ****
+card 0: sofhdadsp [sof-hda-dsp], device 0: HDA Analog (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: sofhdadsp [sof-hda-dsp], device 1: HDA Digital (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: sofhdadsp [sof-hda-dsp], device 3: HDMI1 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: sofhdadsp [sof-hda-dsp], device 4: HDMI2 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: sofhdadsp [sof-hda-dsp], device 5: HDMI3 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 1: USB [ThinkPad Thunderbolt 3 Dock USB], device 0: USB Audio [USB Audio]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+    
+% arecord -l
+**** List of CAPTURE Hardware Devices ****
+card 0: sofhdadsp [sof-hda-dsp], device 0: HDA Analog (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: sofhdadsp [sof-hda-dsp], device 1: HDA Digital (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: sofhdadsp [sof-hda-dsp], device 6: DMIC (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: sofhdadsp [sof-hda-dsp], device 7: DMIC16kHz (*) []
+  Subdevices: 1/1
+card 1: USB [ThinkPad Thunderbolt 3 Dock USB], device 0: USB Audio [USB Audio]
+  Subdevices: 0/1
+  Subdevice #0: subdevice #0
+```
+Pipewire list of outputs:
+```
+% pw-link -o
+Midi-Bridge:Midi Through:(capture_0) Midi Through Port-0
+v4l2_input.pci-0000_00_14.0-usb-0_8_1.0:out_0
+v4l2_input.pci-0000_00_14.0-usb-0_8_1.2:out_0
+alsa_output.usb-Lenovo_ThinkPad_Thunderbolt_3_Dock_USB_Audio_000000000000-00.analog-stereo:monitor_FL
+alsa_output.usb-Lenovo_ThinkPad_Thunderbolt_3_Dock_USB_Audio_000000000000-00.analog-stereo:monitor_FR
+alsa_input.usb-Lenovo_ThinkPad_Thunderbolt_3_Dock_USB_Audio_000000000000-00.mono-fallback:capture_MONO
+PulseAudio Volume Control:monitor_MONO
+```
+This issue is somewhat similar to #128925 and #128893 in terms of "audio devices gone" but in my case there is no direct issue with Alsa or "pure" Pulseaudio. The problem only manifests with Pipewire.
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+**Notify maintainers**
+@jtojnar
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.12.14-lqx2, NixOS, 21.11pre302501.b59c06dc92f (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(user): `"home-manager"`
+ - channels(root): `"nixos-21.11pre302615.967d40bec14, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+ - pipewire
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/130970
