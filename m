@@ -1,35 +1,36 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ferdi: 5.6.0-beta.6 -> 5.6.0
-Date: Wed, 21 Jul 2021 10:37:15 +0000
-Message-ID: <130918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ferdi: 5.6.0-beta.6 -> 5.6.0
+Date: Wed, 21 Jul 2021 10:37:16 +0000
+Message-ID: <130918.patch.2354e8f84fc0@nixpkgs.nixlore.dev>
+In-Reply-To: <130918@nixpkgs.nixlore.dev>
+References: <130918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130918/commits/2354e8f84fc0b8694870d2c93e11b906259bd539
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 ChangeLogs: https://github.com/getferdi/ferdi/blob/v5.6.0/CHANGELOG.md#560-beta8-2021-07-16
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130918
-base-commit: 82ea9cf152103bbacd6f259450a105f04e832f4f
+ .../networking/instant-messengers/ferdi/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/ferdi/default.nix b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
+index 5d3b251089cf..1b6bcd6758f8 100644
+--- a/pkgs/applications/networking/instant-messengers/ferdi/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
+@@ -17,10 +17,10 @@ in
+ mkFranzDerivation' rec {
+   pname = "ferdi";
+   name = "Ferdi";
+-  version = "5.6.0-beta.6";
++  version = "5.6.0";
+   src = fetchurl {
+     url = "https://github.com/getferdi/ferdi/releases/download/v${version}/ferdi_${version}_amd64.deb";
+-    sha256 = "sha256-Q1HSAEVcaxFyOq7oWqa6AJJpsBKRxbsKb9ydyK/gH/A=";
++    sha256 = "sha256-yaAYNQAvbtArw9qAtbTDD11a9nH2OQEPE8QLg1E79Yc=";
+   };
+   extraBuildInputs = [ xorg.libxshmfence ];
+   meta = with lib; {
