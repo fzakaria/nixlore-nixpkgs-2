@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtscreen: fix qt error
-Date: Tue, 20 Jul 2021 04:39:52 +0000
-Message-ID: <100868.c883046923@nixpkgs.nixlore.dev>
-In-Reply-To: <100868@nixpkgs.nixlore.dev>
-References: <100868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Erlang: fix cross compilation
+Date: Wed, 21 Jul 2021 00:12:18 +0000
+Message-ID: <100835.c883786950@nixpkgs.nixlore.dev>
+In-Reply-To: <100835@nixpkgs.nixlore.dev>
+References: <100835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100868#issuecomment-883046923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100835#issuecomment-883786950
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
