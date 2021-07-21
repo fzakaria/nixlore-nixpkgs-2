@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove Qt 5.14
-Date: Tue, 20 Jul 2021 04:39:46 +0000
-Message-ID: <108129.c883046882@nixpkgs.nixlore.dev>
-In-Reply-To: <108129@nixpkgs.nixlore.dev>
-References: <108129@nixpkgs.nixlore.dev>
+Subject: Re: Keybase package is incomplete
+Date: Wed, 21 Jul 2021 01:31:10 +0000
+Message-ID: <108091.closed.1626831070@nixpkgs.nixlore.dev>
+In-Reply-To: <108091@nixpkgs.nixlore.dev>
+References: <108091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108129#issuecomment-883046882
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108091
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
