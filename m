@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] nixos/ddccontrol: init
-Date: Wed, 21 Jul 2021 02:24:23 +0000
-Message-ID: <130891.c883835887@nixpkgs.nixlore.dev>
-In-Reply-To: <130891@nixpkgs.nixlore.dev>
-References: <130891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-shell: 40.2 -> 40.3
+Date: Wed, 21 Jul 2021 02:25:36 +0000
+Message-ID: <130876.merged.1626834336@nixpkgs.nixlore.dev>
+In-Reply-To: <130876@nixpkgs.nixlore.dev>
+References: <130876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130891#issuecomment-883835887
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130876
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixos-install-tools tests.nixos-functions.nixos-test
+Merged into master as 5d55727b303bc4256281e9e45af07a42f962aa4b.
