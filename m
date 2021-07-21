@@ -1,35 +1,65 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] toil: init at 5.4.0
-Date: Wed, 21 Jul 2021 02:21:24 +0000
-Message-ID: <130897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.addict: init at 2.4.0
+Date: Wed, 21 Jul 2021 02:21:25 +0000
+Message-ID: <130897.patch.e05b158d7d27@nixpkgs.nixlore.dev>
+In-Reply-To: <130897@nixpkgs.nixlore.dev>
+References: <130897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130897/commits/e05b158d7d27a7487fed0260b104442d7350bc4d
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add toil
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130897
-base-commit: cba59ab37645e778955c8ebee2b6b26defdb4f9e
+ .../python-modules/addict/default.nix         | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/addict/default.nix
+
+diff --git a/pkgs/development/python-modules/addict/default.nix b/pkgs/development/python-modules/addict/default.nix
+new file mode 100644
+index 000000000000..2bb531cff908
+--- /dev/null
++++ b/pkgs/development/python-modules/addict/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "addict";
++  version = "2.4.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "b3b2210e0e067a281f5646c8c5db92e99b7231ea8b0eb5f74dbdf9e259d4e494";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "addict" ];
++
++  meta = with lib; {
++    description = "Module that exposes a dictionary subclass that allows items to be set like attributes";
++    homepage = "https://github.com/mewwts/addict";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ veprbl ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8eeeca1c66b2..297ad376c921 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -199,6 +199,8 @@ in {
+     inherit (pkgs.darwin.apple_sdk.frameworks) CoreFoundation Security;
+   };
+ 
++  addict = callPackage ../development/python-modules/addict { };
++
+   addic7ed-cli = callPackage ../development/python-modules/addic7ed-cli { };
+ 
+   adext = callPackage ../development/python-modules/adext { };
