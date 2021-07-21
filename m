@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mednaffe unable to find mednafen
-Date: Wed, 21 Jul 2021 04:11:51 +0000
-Message-ID: <110072.c883872191@nixpkgs.nixlore.dev>
-In-Reply-To: <110072@nixpkgs.nixlore.dev>
-References: <110072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.libdispatch: fixing pure approach
+Date: Wed, 21 Jul 2021 09:11:49 +0000
+Message-ID: <110452.c884027260@nixpkgs.nixlore.dev>
+In-Reply-To: <110452@nixpkgs.nixlore.dev>
+References: <110452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110072#issuecomment-883872191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110452#issuecomment-884027260
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
