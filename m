@@ -1,54 +1,37 @@
-From: =?utf-8?q?Vin=C3=ADcius_M=C3=BCller?= <vinigm.nho@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.symbols-outline-nvim: init at 2021-07-21
-Date: Wed, 21 Jul 2021 21:02:06 +0000
-Message-ID: <130983.patch.51bb08705e97@nixpkgs.nixlore.dev>
-In-Reply-To: <130983@nixpkgs.nixlore.dev>
-References: <130983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam/fhsenv: re-order VK_ICD files
+Date: Wed, 21 Jul 2021 21:02:20 +0000
+Message-ID: <130984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130983/commits/51bb08705e9737acb878748a315d84c43b8459c2
-X-GitHub-Login: viniciusmuller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130984
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
+Order VK_ICD_FILENAMES by preferring more specific drivers
+before generic ones.
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 5c36ceb5e1f6..e2c789943e7c 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4921,6 +4921,18 @@ final: prev:
-     meta.homepage = "https://github.com/keith/swift.vim/";
-   };
- 
-+  symbols-outline-nvim = buildVimPluginFrom2Nix {
-+    pname = "symbols-outline-nvim";
-+    version = "2021-07-21";
-+    src = fetchFromGitHub {
-+      owner = "simrat39";
-+      repo = "symbols-outline.nvim";
-+      rev = "7414f30365a342e1d89072d474a35913643b6eec";
-+      sha256 = "19c9dv8dc72nnb1dx7wdraihpzf5b42wwq3c9vn0na8k1xy26h8y";
-+    };
-+    meta.homepage = "https://github.com/simrat39/symbols-outline.nvim";
-+  };
-+
-   syntastic = buildVimPluginFrom2Nix {
-     pname = "syntastic";
-     version = "2021-07-19";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 3e2cba99bd3e..86c7199c8314 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -629,6 +629,7 @@ sickill/vim-pasta
- SidOfc/mkdx
- simnalamburt/vim-mundo
- simrat39/rust-tools.nvim
-+simrat39/symbols-outline.nvim
- sindrets/diffview.nvim@main
- SirVer/ultisnips
- sjl/gundo.vim
+overlaps with: #126435
+may solve:  #126428
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130984
+base-commit: 64538f92553066d0ce61024b306046912c6392e4
