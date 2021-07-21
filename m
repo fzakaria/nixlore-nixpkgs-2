@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
-Date: Wed, 21 Jul 2021 12:07:34 +0000
-Message-ID: <130625.rc673913490@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jul 2021 12:08:18 +0000
+Message-ID: <130625.rc673913954@nixpkgs.nixlore.dev>
 In-Reply-To: <130625.rc672234986@nixpkgs.nixlore.dev>
 References: <130625@nixpkgs.nixlore.dev> <130625.rc672234986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r673913490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#discussion_r673913954
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        members of the "plugdev" group.
 > +      '';
 
-Does this abstraction work for networked users provided by `ldap`, etc...?
+Also, please removing trailing period because `mkEnableOption` adds a trailing period.
