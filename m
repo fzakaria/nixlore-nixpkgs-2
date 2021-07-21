@@ -1,27 +1,17 @@
 From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] tdesktop: fix calls and voice chat and clean up tg_owt
-Date: Wed, 21 Jul 2021 06:38:53 +0000
-Message-ID: <130827.rc673699637@nixpkgs.nixlore.dev>
-In-Reply-To: <130827.patch.548ff797656e@nixpkgs.nixlore.dev>
-References: <130827@nixpkgs.nixlore.dev> <130827.patch.548ff797656e@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jul 2021 06:41:28 +0000
+Message-ID: <130827.c883933919@nixpkgs.nixlore.dev>
+In-Reply-To: <130827@nixpkgs.nixlore.dev>
+References: <130827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130827#discussion_r673699637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130827#issuecomment-883933919
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
-> @@ -24,15 +24,15 @@ stdenv.mkDerivation {
-> [...]
-> +    libX11 libXtst libXcomposite libXdamage libXext libXrender libXrandr libXi
->      glib abseil-cpp pcre util-linuxMinimal libselinux libsepol pipewire
-> -    libXi
->    ];
->  
-> -  cmakeFlags = [
-> -    # Building as a shared library isn't officially supported and currently broken:
-> -    "-DBUILD_SHARED_LIBS=OFF"
+> Do some clean up for tg_owt and make it a shared library (like how Arch did).
 
-That's not a good idea, tg_owt has no stable ABI and share build is community supported (breaks after each big update and requires a long time to be fixed)
+![изображение](https://user-images.githubusercontent.com/17829319/126443225-6b1ad6d3-1bae-498d-9507-e55eb9b5eebc.png)
