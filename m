@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] pkgs/tools/compression: cleanup of various packages
-Date: Wed, 21 Jul 2021 01:20:13 +0000
-Message-ID: <104849.c883812601@nixpkgs.nixlore.dev>
-In-Reply-To: <104849@nixpkgs.nixlore.dev>
-References: <104849@nixpkgs.nixlore.dev>
+Subject: Re: broken iagno package
+Date: Wed, 21 Jul 2021 01:27:06 +0000
+Message-ID: <105028.closed.1626830826@nixpkgs.nixlore.dev>
+In-Reply-To: <105028@nixpkgs.nixlore.dev>
+References: <105028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849#issuecomment-883812601
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105028
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebased this here https://github.com/helsinki-systems/nixpkgs/tree/cleanup/compression, if you want to still have this merged @IvarWithoutBones
+Closed.
