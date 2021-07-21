@@ -1,29 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zola: unstable-2021-07-10 -> unstable-2021-07-14
-Date: Wed, 21 Jul 2021 11:09:54 +0000
-Message-ID: <130569.rc673879001@nixpkgs.nixlore.dev>
-In-Reply-To: <130569.patch.c051d5fcbfd6@nixpkgs.nixlore.dev>
-References: <130569@nixpkgs.nixlore.dev> <130569.patch.c051d5fcbfd6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tdesktop: fix calls and voice chat and clean up tg_owt
+Date: Wed, 21 Jul 2021 11:12:12 +0000
+Message-ID: <130827.c884107411@nixpkgs.nixlore.dev>
+In-Reply-To: <130827@nixpkgs.nixlore.dev>
+References: <130827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130569#discussion_r673879001
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130827#issuecomment-884107411
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zola/default.nix b/pkgs/applications/misc/zola/default.nix
-> @@ -2,17 +2,17 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "getzola";
->      repo = pname;
->      # unstable because the latest release fails to build
-> -    rev = "8c3ce7d7fbc0d585d4cbf27598ac7dfe5acd96f1";
-> -    sha256 = "sha256-Tw3u96ZPb0yUXvtJ+rna6nnb0a+KfTEiR/PPEadFxDA=";
-> +    rev = "312ffcb04c06c5f157b9fd2b944b858703238592";
+Result of `nixpkgs-review pr 130827` at 1b567a2c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    rev = "v${version}";
+  1 package built successfully:
+
+- tdesktop
+
+  3 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix:115:5:
+```
+    |
+115 |     license = licenses.gpl3;
+    |     ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix:57:3:
+```
+   |
+57 |   buildInputs = [
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+extra-cmake-modules is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix:57:3:
+```
+   |
+57 |   buildInputs = [
+   |   ^
 ```
