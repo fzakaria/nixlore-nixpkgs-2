@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kodi.packages.*: updates
-Date: Tue, 20 Jul 2021 23:55:12 +0000
-Message-ID: <130571.merged.1626825312@nixpkgs.nixlore.dev>
-In-Reply-To: <130571@nixpkgs.nixlore.dev>
-References: <130571@nixpkgs.nixlore.dev>
+Subject: Re: Audio Support for Dell XPS 17 9700
+Date: Wed, 21 Jul 2021 00:00:16 +0000
+Message-ID: <130882.c883781125@nixpkgs.nixlore.dev>
+In-Reply-To: <130882@nixpkgs.nixlore.dev>
+References: <130882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130571
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130882#issuecomment-883781125
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4218023470e5d24f3f571963ba54c74327e6c1fe.
+Here is another resource describing how to do this in Ubuntu: https://stukev.com/fixing-the-sound-on-dells-xps-17-9700/
