@@ -1,43 +1,26 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packer: 1.7.3 -> 1.7.4
-Date: Wed, 21 Jul 2021 10:09:56 +0000
-Message-ID: <130916.patch.c9808f0c5bfa@nixpkgs.nixlore.dev>
-In-Reply-To: <130916@nixpkgs.nixlore.dev>
-References: <130916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-testing: default to latest if it is newer
+Date: Wed, 21 Jul 2021 10:10:31 +0000
+Message-ID: <130872.rc673842543@nixpkgs.nixlore.dev>
+In-Reply-To: <130872.rc673576450@nixpkgs.nixlore.dev>
+References: <130872@nixpkgs.nixlore.dev> <130872.rc673576450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130916/commits/c9808f0c5bfa0038234d12fa7d7917b3d47a65e9
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130872#discussion_r673842543
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/hashicorp/packer/blob/v1.7.4/CHANGELOG.md#174-july-20-2021
----
- pkgs/development/tools/packer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21268,7 +21268,10 @@ in
+>    # - Update the rev in ../os-specific/linux/kernel/linux-libre.nix to the latest one.
+>  
+>    # Intentionally lacks recurseIntoAttrs, as -rc kernels will quite likely break out-of-tree modules and cause failed Hydra builds.
+> -  linuxPackages_testing = linuxPackagesFor pkgs.linux_testing;
+> +  linuxPackages_testing =
+> +    if lib.versionAtLeast linux_latest.version pkgs.linux_testing.version
+> +    then linuxPackages_latest
+> +    else linuxPackagesFor pkgs.linux_testing;
 
-diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
-index c4b0546ec368..c48cf727d208 100644
---- a/pkgs/development/tools/packer/default.nix
-+++ b/pkgs/development/tools/packer/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "packer";
--  version = "1.7.3";
-+  version = "1.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "packer";
-     rev = "v${version}";
--    sha256 = "sha256-k5GCUFzjf0mipIQlnf7VCUS2j7cFwoGCeM7T6qgGnJA=";
-+    sha256 = "sha256-VNOq9uhtzf1hdEn+bkAOYy4gZxP5ek0WaaS/71uJzrA=";
-   };
- 
--  vendorSha256 = "sha256-5Wb7WAUGXJ7VMWiQyboH3PXJazsqitD9N0Acd+WItaY=";
-+  vendorSha256 = "sha256-WYA/wZJg93+X4IAX9hOMRHVRQRyA4N4aDaScDgkGUIE=";
- 
-   subPackages = [ "." ];
- 
+Ah yes, didn't actually test.
