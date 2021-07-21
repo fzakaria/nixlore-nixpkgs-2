@@ -1,33 +1,35 @@
-From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
+From: =?utf-8?q?Vin=C3=ADcius_M=C3=BCller?= <vinigm.nho@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions: Add DivyanshuAgrawal.competitive-programming-helper
-Date: Wed, 21 Jul 2021 02:47:53 +0000
-Message-ID: <130899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Add arcticlimer
+Date: Wed, 21 Jul 2021 02:47:54 +0000
+Message-ID: <130899.patch.584107e68abe@nixpkgs.nixlore.dev>
+In-Reply-To: <130899@nixpkgs.nixlore.dev>
+References: <130899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130899/commits/584107e68abeebb00cce863cdc3ab52d150402be
 X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130899
-base-commit: 4711f4b61ef436425252fb74a1f81f95bcd601b3
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 09732359eed0..f6d07ac77a81 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -802,6 +802,12 @@
+     githubId = 13426784;
+     name = "arcnmx";
+   };
++  arcticlimer = {
++    email = "vinigm.nho@gmail.com";
++    github = "arcticlimer";
++    githubId = 59743220;
++    name = "Vinícius Müller";
++  };
+   ardumont = {
+     email = "eniotna.t@gmail.com";
+     github = "ardumont";
