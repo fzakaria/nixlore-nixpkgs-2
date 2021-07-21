@@ -1,37 +1,49 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam/fhsenv: re-order VK_ICD files
-Date: Wed, 21 Jul 2021 21:02:20 +0000
-Message-ID: <130984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam/fhsenv: re-order VK_ICD files
+Date: Wed, 21 Jul 2021 21:02:21 +0000
+Message-ID: <130984.patch.81f608557d87@nixpkgs.nixlore.dev>
+In-Reply-To: <130984@nixpkgs.nixlore.dev>
+References: <130984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130984/commits/81f608557d874ad6f092f710edfbedd1e0cdeb21
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Order VK_ICD_FILENAMES by preferring more specific drivers
 before generic ones.
-
-overlaps with: #126435
-may solve:  #126428
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130984
-base-commit: 64538f92553066d0ce61024b306046912c6392e4
+ pkgs/games/steam/fhsenv.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index b2c303caa54f..a8fd9a9a02bc 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -282,7 +282,23 @@ in buildFHSUserEnv rec {
+ 
+     export STEAM_RUNTIME=${if nativeOnly then "0" else "/steamrt"}
+ 
+-    export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.x86_64.json:/usr/share/vulkan/icd.d/intel_icd.i686.json:/usr/share/vulkan/icd.d/lvp_icd.x86_64.json:/usr/share/vulkan/icd.d/lvp_icd.i686.json:/usr/share/vulkan/icd.d/nvidia_icd.json:/usr/share/vulkan/icd.d/nvidia_icd32.json:/usr/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/share/vulkan/icd.d/radeon_icd.i686.json
++    # attempt to order ICD files in order of likely desirability
++    vk_prefixes=(
++      nvidia
++      radeon
++      intel
++      lvp
++    )
++
++    export VK_ICD_FILENAMES=
++    for prefix in "''${vk_prefixes[@]}"; do
++      for icd_filename in "$prefix"_icd.{x86_64,i686}.json; do
++        icd_filepath=/usr/share/vulkan/icd.d/''${arch_icd}
++        if [ -e "$icd_filepath" ]; then
++          export VK_ICD_FILENAMES=''${VK_ICD_FILENAMES}''${VK_ICD_FILENAMES:+:}"$icd_filepath"
++        fi
++      done
++    done
+   '' + extraProfile;
+ 
+   runScript = writeScript "steam-wrapper.sh" ''
