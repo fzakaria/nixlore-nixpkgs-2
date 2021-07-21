@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeltachat: unstable-2021-07-04 -> unstable-2021-07-17
-Date: Wed, 21 Jul 2021 23:34:52 +0000
-Message-ID: <130974.merged.1626910492@nixpkgs.nixlore.dev>
-In-Reply-To: <130974@nixpkgs.nixlore.dev>
-References: <130974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change link and hash for linux64
+Date: Wed, 21 Jul 2021 23:37:16 +0000
+Message-ID: <130996.rc674412580@nixpkgs.nixlore.dev>
+In-Reply-To: <130996.patch.d95b52b9becf@nixpkgs.nixlore.dev>
+References: <130996@nixpkgs.nixlore.dev> <130996.patch.d95b52b9becf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130996#discussion_r674412580
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 314cf1949b181a1362b96c2e0421f9710a8fe607.
+> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+> @@ -94,8 +94,8 @@ let
+>  
+>    srcs = {
+>      x86_64-linux = fetchurl {
+> -      url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+> -      sha256 = "16zk7d0sxm2j00vb002mjj38wxcxxlahnfdb9lmkmkfms9p9xfkb";
+> +      url = "https://www.torproject.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+
+That redirects to dist.torproject.org.
