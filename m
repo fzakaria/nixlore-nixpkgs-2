@@ -1,66 +1,80 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.shellescape: init at 3.8.1
-Date: Wed, 21 Jul 2021 04:53:23 +0000
-Message-ID: <130903.patch.81e3df355a6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cwltool: init at 3.1.20210628163208
+Date: Wed, 21 Jul 2021 04:53:24 +0000
+Message-ID: <130903.patch.3f24366cdad9@nixpkgs.nixlore.dev>
 In-Reply-To: <130903@nixpkgs.nixlore.dev>
 References: <130903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130903/commits/81e3df355a6ea9cf3af0565de9604eaee08ebafb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130903/commits/3f24366cdad97834f0662d5844996f9d439e82cc
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/shellescape/default.nix    | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/shellescape/default.nix
+ .../science/misc/cwltool/default.nix          | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/science/misc/cwltool/default.nix
 
-diff --git a/pkgs/development/python-modules/shellescape/default.nix b/pkgs/development/python-modules/shellescape/default.nix
+diff --git a/pkgs/applications/science/misc/cwltool/default.nix b/pkgs/applications/science/misc/cwltool/default.nix
 new file mode 100644
-index 000000000000..2d7309d88215
+index 000000000000..21e3c47b323d
 --- /dev/null
-+++ b/pkgs/development/python-modules/shellescape/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/applications/science/misc/cwltool/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
++, python3Packages
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "shellescape";
-+  version = "3.8.1";
++python3Packages.buildPythonApplication rec {
++  pname = "cwltool";
++  version = "3.1.20210628163208";
 +
-+  src = fetchFromGitHub {
-+    owner = "chrissimpkins";
-+    repo = "shellescape";
-+    rev = "v${version}";
-+    hash = "sha256-HAe3Qf3lLeVWw/tVkW0J+CfoxSoOnCcWDR2nEWZn7HM=";
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    sha256 = "21b885f725420413d2f87eadc5e81c08a9c91beceda89b35d1a702ec4df47e52";
 +  };
 +
-+  checkInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "shellescape" ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace 'prov == 1.5.1' 'prov'
++  '';
++
++  propagatedBuildInputs = with python3Packages; [
++    argcomplete
++    bagit
++    coloredlogs
++    mypy-extensions
++    prov
++    psutil
++    pydot
++    schema-salad
++    shellescape
++    typing-extensions
++  ];
++
++  doCheck = false; # hard to setup
++  pythonImportsCheck = [ "cwltool" ];
 +
 +  meta = with lib; {
-+    description = "Shell escape a string to safely use it as a token in a shell command (backport of Python shlex.quote)";
-+    homepage = "https://github.com/chrissimpkins/shellescape";
-+    license = with licenses; [ mit psfl ];
++    homepage = "https://www.commonwl.org";
++    license = with licenses; [ asl20 ];
++    description = "Common Workflow Language reference implementation";
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c5d9ecb1e53..52a2bbf83060 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7938,6 +7938,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed1329180b20..ec1c177e2c5b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13403,6 +13403,8 @@ in
+     inherit (llvmPackages_11) llvm libclang;
+   };
  
-   sh = callPackage ../development/python-modules/sh { };
- 
-+  shellescape = callPackage ../development/python-modules/shellescape { };
++  cwltool = callPackage ../applications/science/misc/cwltool { };
 +
-   shellingham = callPackage ../development/python-modules/shellingham { };
+   dprint = callPackage ../development/tools/dprint { };
  
-   shiboken2 = toPythonModule (callPackage ../development/python-modules/shiboken2 {
+   libcxx = llvmPackages.libcxx;
