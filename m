@@ -1,15 +1,34 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [nixos/stunnel]: Add globalConfig and switch to freeform for servers/clients
-Date: Wed, 21 Jul 2021 17:56:44 +0000
-Message-ID: <130964.c884379420@nixpkgs.nixlore.dev>
-In-Reply-To: <130964@nixpkgs.nixlore.dev>
-References: <130964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nexus: fix #130754 by using jre8_headless
+Date: Wed, 21 Jul 2021 18:02:59 +0000
+Message-ID: <130965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130964#issuecomment-884379420
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130965
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also decided to make a minor change to keep the default debug level to `notice` from `info` to reduce the noise in case of short lived but frequent client connections.
+###### Motivation for this change
+Closes #130754
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/130965
+base-commit: 077b2825cd3328f83dbc1774ce62751dae4cb719
