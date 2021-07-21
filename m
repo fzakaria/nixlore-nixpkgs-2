@@ -1,12 +1,12 @@
 From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: normalize the python entrypoint
-Date: Wed, 21 Jul 2021 15:39:41 +0000
-Message-ID: <125979.c884289378@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jul 2021 16:08:45 +0000
+Message-ID: <125979.c884310442@nixpkgs.nixlore.dev>
 In-Reply-To: <125979@nixpkgs.nixlore.dev>
 References: <125979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125979#issuecomment-884289378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125979#issuecomment-884310442
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
