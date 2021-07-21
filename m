@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Pantheon to version 6
-Date: Sat, 17 Jul 2021 12:17:01 +0000
-Message-ID: <121847.c881889366@nixpkgs.nixlore.dev>
-In-Reply-To: <121847@nixpkgs.nixlore.dev>
-References: <121847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mosquitto: fix escaping, types, allow multiple listeners
+Date: Wed, 21 Jul 2021 15:49:59 +0000
+Message-ID: <121888.c884296519@nixpkgs.nixlore.dev>
+In-Reply-To: <121888@nixpkgs.nixlore.dev>
+References: <121888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121847#issuecomment-881889366
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121888#issuecomment-884296519
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome!
-
-@bobby285271 if it does not break the desktop for existing users and does not lead to rebuild of thousands of packages, master is fine. If it rebuilds more than 1000 packages, use staging.
+friendly ping
