@@ -1,37 +1,41 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-updates: add documentation for onboarding new member
-Date: Wed, 21 Jul 2021 01:29:42 +0000
-Message-ID: <130892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-updates: add documentation for onboarding new member
+Date: Wed, 21 Jul 2021 01:29:43 +0000
+Message-ID: <130892.patch.7c1347975e66@nixpkgs.nixlore.dev>
+In-Reply-To: <130892@nixpkgs.nixlore.dev>
+References: <130892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130892/commits/7c1347975e6605eecd6e7fbcb4b6cf2875a46826
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds documentation about what packages on Hackage a new member of NixOS/haskell needs to be added to.
-
-This is inspired from https://github.com/NixOS/nixpkgs/issues/125980.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130892
-base-commit: 8a3580c2f60ab204ea35562eaae8313e0fe0ce12
+ pkgs/development/haskell-modules/HACKING.md | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
+index 34678328c74c..37bd5544fe1b 100644
+--- a/pkgs/development/haskell-modules/HACKING.md
++++ b/pkgs/development/haskell-modules/HACKING.md
+@@ -295,9 +295,17 @@ Here are some additional tips that didn't fit in above.
+         [@NixOS/haskell](https://github.com/orgs/NixOS/teams/haskell)
+         team.  You may need to ask someone in the NixOS organization
+         to do this, like [@domenkozar](https://github.com/domenkozar).
+-        This gives the new member access to repos like
++        This gives the new member access to the GitHub repos like
+         [cabal2nix](https://github.com/NixOS/cabal2nix).
+ 
++    1.  Add the person as a maintainer for the following packages
++        on Hackage:
++        - https://hackage.haskell.org/package/cabal2nix
++        - https://hackage.haskell.org/package/distribution-nixpkgs
++        - https://hackage.haskell.org/package/hackage-db
++        - https://hackage.haskell.org/package/jailbreak-cabal
++        - https://hackage.haskell.org/package/language-nix
++
+     1.  Add the person to the `haskell` team in
+         [`maintainers/team-list.nix`](../../../maintainers/team-list.nix).
+         This team is responsible for some important packages in
