@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pybind11: 2.6.2 -> 2.7.0
-Date: Wed, 21 Jul 2021 23:31:19 +0000
-Message-ID: <130975.rc674410540@nixpkgs.nixlore.dev>
-In-Reply-To: <130975.patch.2621c1f199f7@nixpkgs.nixlore.dev>
-References: <130975@nixpkgs.nixlore.dev> <130975.patch.2621c1f199f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwuzla: init at unstable-2021-07-01
+Date: Wed, 21 Jul 2021 23:32:04 +0000
+Message-ID: <130663.rc674410808@nixpkgs.nixlore.dev>
+In-Reply-To: <130663.rc673053965@nixpkgs.nixlore.dev>
+References: <130663@nixpkgs.nixlore.dev> <130663.rc673053965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130975#discussion_r674410540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130663#discussion_r674410808
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-> @@ -14,23 +14,15 @@
+> diff --git a/pkgs/applications/science/logic/cadical/default.nix b/pkgs/applications/science/logic/cadical/default.nix
+> @@ -11,14 +11,28 @@ stdenv.mkDerivation rec {
 > [...]
->      rev = "v${version}";
-> -    sha256 = "1lsacpawl2gb5qlh0cawj9swsyfbwhzhwiv6553a7lsigdbadqpy";
-> +    sha256 = "sha256-iEXoNTsfsDq79bKV7A4aOCHr11rT/cqnyLghEtGsaks=";
->    };
->  
-> -  patches = [
-> -    # fix pybind11Config.cmake
-> -    (fetchpatch {
+> +
+> +  configurePhase = ''
+> +    runHook preConfigure
+> +
+> +    ./configure
+> +
+> +    runHook postConfigure
+> +  '';
 
-Please remove the unused fetchpatch from inputs.
+Please add a comment that this is not an autoconf configure script.
