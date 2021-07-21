@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.requests-futures: init at 1.0.0
-Date: Wed, 21 Jul 2021 14:48:27 +0000
-Message-ID: <130535.merged.1626878907@nixpkgs.nixlore.dev>
-In-Reply-To: <130535@nixpkgs.nixlore.dev>
-References: <130535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] libsForQt5.kimageformats: fix CVE-2021-36083
+Date: Wed, 21 Jul 2021 14:49:05 +0000
+Message-ID: <130155.merged.1626878945@nixpkgs.nixlore.dev>
+In-Reply-To: <130155@nixpkgs.nixlore.dev>
+References: <130155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130535
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130155
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81c6210351c3b425f1f9e1e78cb12aad25c7c175.
+Merged into release-21.05 as 7e3eed28fe78a087650dbe573018c7be500104ce.
