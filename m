@@ -1,33 +1,15 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: normalize the python entrypoint
-Date: Wed, 21 Jul 2021 16:08:45 +0000
-Message-ID: <125979.c884310442@nixpkgs.nixlore.dev>
-In-Reply-To: <125979@nixpkgs.nixlore.dev>
-References: <125979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kbd: update search-paths.patch
+Date: Wed, 21 Jul 2021 21:11:45 +0000
+Message-ID: <125704.c884502893@nixpkgs.nixlore.dev>
+In-Reply-To: <125704@nixpkgs.nixlore.dev>
+References: <125704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125979#issuecomment-884310442
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125704#issuecomment-884502893
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test bittorrent
-@GrahamcOfBorg test boot.biosCdrom
-@GrahamcOfBorg test boot.biosNetboot
-@GrahamcOfBorg test boot.biosUsb
-@GrahamcOfBorg test boot.uefiCdrom
-@GrahamcOfBorg test boot.uefiNetboot
-@GrahamcOfBorg test boot.uefiUsb
-@GrahamcOfBorg test installer.bcache
-@GrahamcOfBorg test installer.btrfsSimple
-@GrahamcOfBorg test installer.btrfsSubvolDefault
-@GrahamcOfBorg test installer.btrfsSubvols
-@GrahamcOfBorg test installer.encryptedFSWithKeyfile
-@GrahamcOfBorg test installer.grub1
-@GrahamcOfBorg test installer.luksroot
-@GrahamcOfBorg test installer.lvm
-@GrahamcOfBorg test installer.separateBoot
-@GrahamcOfBorg test installer.simple
-@GrahamcOfBorg test installer.swraid
-@GrahamcOfBorg test installer.fsroot
+I'm currently rebuilding to be sure, but it looks good.
