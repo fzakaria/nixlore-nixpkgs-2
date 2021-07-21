@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 56.0.0 -> 59.0.0
-Date: Wed, 21 Jul 2021 14:39:51 +0000
-Message-ID: <130248.rc674035959@nixpkgs.nixlore.dev>
-In-Reply-To: <130248.rc670754507@nixpkgs.nixlore.dev>
-References: <130248@nixpkgs.nixlore.dev> <130248.rc670754507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requests-futures: init at 1.0.0
+Date: Wed, 21 Jul 2021 14:48:27 +0000
+Message-ID: <130535.merged.1626878907@nixpkgs.nixlore.dev>
+In-Reply-To: <130535@nixpkgs.nixlore.dev>
+References: <130535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130248#discussion_r674035959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130535
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-> @@ -1,69 +1,138 @@
-> [...]
-> +    ''
-> +      runHook pre${name}
->  
-> -stdenv.mkDerivation rec {
-> +      rake ${args}
-> +
-> +      runHook post${name}
-> +    '';
-
-yeah, either way is not that nice. Your choice.
+Merged into master as 81c6210351c3b425f1f9e1e78cb12aad25c7c175.
