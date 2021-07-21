@@ -1,52 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] kzipmix: cleanup
-Date: Wed, 21 Jul 2021 11:50:49 +0000
-Message-ID: <130928.patch.459da1755b09@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] lbzip2: cleanup
+Date: Wed, 21 Jul 2021 11:50:50 +0000
+Message-ID: <130928.patch.7ca9718c5fab@nixpkgs.nixlore.dev>
 In-Reply-To: <130928@nixpkgs.nixlore.dev>
 References: <130928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/459da1755b09c6b99355f15c8011d98a5c18bcec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/7ca9718c5fab01370539d0dc576f760f7fd5d032
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/kzipmix/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/tools/compression/lbzip2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/kzipmix/default.nix b/pkgs/tools/compression/kzipmix/default.nix
-index 73931f6bcaea..ab325ac14a83 100644
---- a/pkgs/tools/compression/kzipmix/default.nix
-+++ b/pkgs/tools/compression/kzipmix/default.nix
-@@ -1,10 +1,11 @@
--{lib, stdenv, fetchurl}:
-+{ lib, stdenv, fetchurl }:
+diff --git a/pkgs/tools/compression/lbzip2/default.nix b/pkgs/tools/compression/lbzip2/default.nix
+index ad36ebb81de6..6d4017ac62ca 100644
+--- a/pkgs/tools/compression/lbzip2/default.nix
++++ b/pkgs/tools/compression/lbzip2/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, gnulib, perl, autoconf, automake }:
  
--stdenv.mkDerivation {
--  name = "kzipmix-20091108";
-+stdenv.mkDerivation rec {
-+  pname = "kzipmix";
-+  version = "20091108";
+ stdenv.mkDerivation rec {
++  pname = "lbzip2";
+   version = "2.5";
+-  name = "lbzip2-${version}";
  
-   src = fetchurl {
--    url = "http://static.jonof.id.au/dl/kenutils/kzipmix-20091108-linux.tar.gz";
-+    url = "http://static.jonof.id.au/dl/kenutils/kzipmix-${version}-linux.tar.gz";
-     sha256 = "19gyn8pblffdz1bf3xkbpzx8a8wn3xb0v411pqzmz5g5l6pm5gph";
+   src = fetchFromGitHub {
+     owner = "kjn";
+     repo = "lbzip2";
+-    sha256 = "1h321wva6fp6khz6x0i6rqb76xh327nw6v5jhgjpcckwdarj5jv8";
+     rev = "v${version}";
++    sha256 = "1h321wva6fp6khz6x0i6rqb76xh327nw6v5jhgjpcckwdarj5jv8";
    };
  
-@@ -16,10 +17,10 @@ stdenv.mkDerivation {
-     patchelf --set-interpreter ${stdenv.glibc.out}/lib/ld-linux.so.2 $out/bin/zipmix
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "A tool that aggressively optimizes the sizes of Zip archives";
--    license = lib.licenses.unfree;
-+    license = licenses.unfree;
-     homepage = "http://advsys.net/ken/utils.htm";
--    maintainers = [ lib.maintainers.sander ];
-+    maintainers = [ maintainers.sander ];
-   };
- }
+   buildInputs = [ gnulib perl ];
