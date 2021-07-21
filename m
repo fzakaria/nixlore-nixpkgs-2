@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Linux updates 2021-07-20 (CVE-2021-33909)
-Date: Wed, 21 Jul 2021 11:14:06 +0000
-Message-ID: <130807.closed.1626866046@nixpkgs.nixlore.dev>
-In-Reply-To: <130807@nixpkgs.nixlore.dev>
-References: <130807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arj: init at 3.10.22
+Date: Wed, 21 Jul 2021 11:14:38 +0000
+Message-ID: <130647.c884108976@nixpkgs.nixlore.dev>
+In-Reply-To: <130647@nixpkgs.nixlore.dev>
+References: <130647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130647#issuecomment-884108976
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build arj
