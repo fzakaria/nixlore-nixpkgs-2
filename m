@@ -1,19 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pipewire doesn't see Intel HD audio Alsa PCM devices
-Date: Wed, 21 Jul 2021 21:37:22 +0000
-Message-ID: <130970.c884516643@nixpkgs.nixlore.dev>
-In-Reply-To: <130970@nixpkgs.nixlore.dev>
-References: <130970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.2.1 -> 3.3.0
+Date: Wed, 21 Jul 2021 21:38:23 +0000
+Message-ID: <130934.c884517133@nixpkgs.nixlore.dev>
+In-Reply-To: <130934@nixpkgs.nixlore.dev>
+References: <130934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130970#issuecomment-884516643
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130934#issuecomment-884517133
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#130982
-should be the same changes you did but i assume it compiled for jansol
-compiling it myself 
-
-edit: builds for me
+This PR has been made redundant by #130772.
