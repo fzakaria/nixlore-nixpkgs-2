@@ -1,45 +1,72 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] lzop: cleanup
-Date: Wed, 21 Jul 2021 11:50:53 +0000
-Message-ID: <130928.patch.75286ae01675@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] pigz: cleanup
+Date: Wed, 21 Jul 2021 11:50:54 +0000
+Message-ID: <130928.patch.d04efb055ca9@nixpkgs.nixlore.dev>
 In-Reply-To: <130928@nixpkgs.nixlore.dev>
 References: <130928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/75286ae01675cb3de19bd5c1fad4ef428cbcc727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/d04efb055ca9db7d7676d6502d15e1438a20c12f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/lzop/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/tools/compression/pigz/default.nix | 28 ++++++++++++-------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/tools/compression/lzop/default.nix b/pkgs/tools/compression/lzop/default.nix
-index be31048c2186..8bf58d9cc356 100644
---- a/pkgs/tools/compression/lzop/default.nix
-+++ b/pkgs/tools/compression/lzop/default.nix
-@@ -1,9 +1,11 @@
--{lib, stdenv, fetchurl, lzo}:
-+{ lib, stdenv, fetchurl, lzo }:
+diff --git a/pkgs/tools/compression/pigz/default.nix b/pkgs/tools/compression/pigz/default.nix
+index a4cdcc08549e..6dbe190c400b 100644
+--- a/pkgs/tools/compression/pigz/default.nix
++++ b/pkgs/tools/compression/pigz/default.nix
+@@ -1,36 +1,34 @@
+ { lib, stdenv, fetchurl, zlib, util-linux }:
  
- stdenv.mkDerivation rec {
--  name = "lzop-1.04";
-+  pname = "lzop";
-+  version = "1.04";
-+
+-let name = "pigz";
+-    version = "2.6";
+-in
+-stdenv.mkDerivation {
+-  name = name + "-" + version;
++stdenv.mkDerivation rec {
++  pname = "pigz";
++  version = "2.6";
+ 
    src = fetchurl {
--    url = "https://www.lzop.org/download/${name}.tar.gz";
-+    url = "https://www.lzop.org/download/lzop-${version}.tar.gz";
-     sha256 = "0h9gb8q7y54m9mvy3jvsmxf21yx8fc3ylzh418hgbbv0i8mbcwky";
+-    url = "https://www.zlib.net/${name}/${name}-${version}.tar.gz";
++    url = "https://www.zlib.net/${pname}/${pname}-${version}.tar.gz";
+     sha256 = "sha256-Lu17DXRJ0dcJA/KmLNYAXSYus6jJ6YaHvIy7WAnbKn0=";
    };
  
-@@ -12,6 +14,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+-  buildInputs = [zlib] ++ lib.optional stdenv.isLinux util-linux;
++  buildInputs = [ zlib ] ++ lib.optional stdenv.isLinux util-linux;
+ 
+   makeFlags = [ "CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc" ];
+ 
+   doCheck = stdenv.isLinux;
+   checkTarget = "tests";
+-  installPhase =
+-  ''
+-      install -Dm755 pigz "$out/bin/pigz"
+-      ln -s pigz "$out/bin/unpigz"
+-      install -Dm755 pigz.1 "$out/share/man/man1/pigz.1"
+-      ln -s pigz.1 "$out/share/man/man1/unpigz.1"
+-      install -Dm755 pigz.pdf "$out/share/doc/pigz/pigz.pdf"
++  installPhase = ''
++    install -Dm755 pigz "$out/bin/pigz"
++    ln -s pigz "$out/bin/unpigz"
++    install -Dm755 pigz.1 "$out/share/man/man1/pigz.1"
++    ln -s pigz.1 "$out/share/man/man1/unpigz.1"
++    install -Dm755 pigz.pdf "$out/share/doc/pigz/pigz.pdf"
+   '';
+ 
    meta = with lib; {
-     homepage = "http://www.lzop.org";
-     description = "Fast file compressor";
+-    homepage = "http://www.zlib.net/pigz/";
++    homepage = "https://www.zlib.net/pigz/";
+     description = "A parallel implementation of gzip for multi-core machines";
 +    maintainers = with maintainers; [ ];
-     license = licenses.gpl2;
+     license = licenses.zlib;
      platforms = platforms.unix;
    };
