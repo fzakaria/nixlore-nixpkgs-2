@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ppp: 2.4.8 -> 2.4.9
-Date: Wed, 21 Jul 2021 14:46:35 +0000
-Message-ID: <130853.c884248781@nixpkgs.nixlore.dev>
-In-Reply-To: <130853@nixpkgs.nixlore.dev>
-References: <130853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotop: cleanup
+Date: Wed, 21 Jul 2021 14:49:20 +0000
+Message-ID: <130938.merged.1626878960@nixpkgs.nixlore.dev>
+In-Reply-To: <130938@nixpkgs.nixlore.dev>
+References: <130938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130853#issuecomment-884248781
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130938
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IPv6 configuration now happens via rtnetlink, so we just needed to add AF_NETLINK into the mix.
-
-**Sent over the internet using pppd-2.4.9**
+Merged into master as e10b631094b690ba2fdbfd6eabdc0ae955408e7a.
