@@ -1,105 +1,59 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsiutil: 1.60 -> 1.72
-Date: Wed, 21 Jul 2021 13:44:15 +0000
-Message-ID: <130940.patch.d56417ecd9f5@nixpkgs.nixlore.dev>
-In-Reply-To: <130940@nixpkgs.nixlore.dev>
-References: <130940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] black: Disable failing tests on Darwin
+Date: Wed, 21 Jul 2021 13:46:28 +0000
+Message-ID: <130785.c884202893@nixpkgs.nixlore.dev>
+In-Reply-To: <130785@nixpkgs.nixlore.dev>
+References: <130785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130940/commits/d56417ecd9f5662e9aeb7927800d9935419f735a
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130785#issuecomment-884202893
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also make various improvements and fixes:
-- Rename pname from lsiutils to lsiutil since that is the actual name
-- Update the URL since the old one was broken
-- Inline the call to fetchurl
-- Use the installPhase to install instead of installing in the buildPhase
-- Replace a call to the modprobe binary with the absolute path to the binary
-- Properly determine the absolute path of the mknod binary
-- Update the description with text from the source code header
-- Declare that this only works on Linux
-- Add myself as maintainer
----
- pkgs/os-specific/linux/lsiutil/default.nix | 59 ++++++++++++----------
- 1 file changed, 31 insertions(+), 28 deletions(-)
+Didn't manage to build main because of dependency constraints and I got lost in the weeds.
 
-diff --git a/pkgs/os-specific/linux/lsiutil/default.nix b/pkgs/os-specific/linux/lsiutil/default.nix
-index 1b1acdb535f5..f88cdcda5237 100644
---- a/pkgs/os-specific/linux/lsiutil/default.nix
-+++ b/pkgs/os-specific/linux/lsiutil/default.nix
-@@ -1,41 +1,44 @@
--{ lib, stdenv, fetchurl, unzip }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, kmod
-+, coreutils
-+}:
- 
--let
--
--  version = "1.60";
-+stdenv.mkDerivation rec {
-+  pname = "lsiutil";
-+  version = "1.72";
- 
-   src = fetchurl {
--    name = "lsiutil-${version}.zip";
--    url = "http://www.lsi.com/DistributionSystem/AssetDocument/support/downloads/hbas/fibre_channel/hardware_drivers/LSIUtil%20Kit_${version}.zip";
--    sha256 = "1d4337faa56e24f7d98db87b9de94d6e2c17ab671f4e301b93833eea08b9e426";
-+    url = "https://github.com/exactassembly/meta-xa-stm/raw/f96cf6e13f3c9c980f5651510dd96279b9b2af4f/recipes-support/lsiutil/files/lsiutil-${version}.tar.gz";
-+    sha256 = "sha256-aTi+EogY1aDWYq3anjRkjz1mzINVfUPQbOPHthxrvS4=";
-   };
- 
--in
--
--stdenv.mkDerivation {
--  pname = "lsiutils";
--  inherit version;
-+  buildPhase = ''
-+    runHook preBuild
- 
--  srcs = [ src "Source/lsiutil.tar.gz" ];
-+    substituteInPlace lsiutil.c \
-+      --replace /sbin/modprobe "${kmod}/bin/modprobe" \
-+      --replace /bin/mknod "${coreutils}/bin/mknod"
-+    gcc -Wall -O lsiutil.c -o lsiutil
- 
--  nativeBuildInputs = [ unzip ];
-+    runHook postBuild
-+  '';
- 
--  sourceRoot = "lsiutil";
-+  installPhase = ''
-+    runHook preInstall
- 
--  preBuild =
--    ''
--      mkdir -p $out/bin
--      substituteInPlace Makefile --replace /usr/bin $out/bin
--      substituteInPlace lsiutil.c \
--        --replace /sbin/modprobe modprobe \
--        --replace /bin/mknod $(type -P mknod)
--    '';
-+    mkdir -p "$out/bin"
-+    install -Dm755 lsiutil "$out/bin/lsiutil"
- 
--  installPhase = "true";
-+    runHook postInstall
-+  '';
- 
--  meta = {
--    homepage = "http://www.lsi.com/";
--    description = "LSI Logic Fusion MPT command line management tool";
--    license = lib.licenses.unfree;
-+  meta = with lib; {
-+    homepage = "https://github.com/exactassembly/meta-xa-stm/tree/master/recipes-support/lsiutil/files";
-+    description = "Configuration utility for MPT adapters (FC, SCSI, and SAS/SATA)";
-+    license = licenses.unfree;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ Luflosi ];
-   };
- }
+This is as far as I got:
+
+```
+self: super:
+{ python3 = super.python3.override {
+    packageOverrides = pyself: pysuper: {
+      tomli = super.callPackage (
+        {buildPythonPackage, fetchPypi}:
+          buildPythonPackage rec {
+            pname = "tomli";
+            version = "1.0.4";
+            src = fetchPypi {
+              sha256 = "0s62r5ar6xjjr722q1nynh36gb533fxxffqil07gsw3mil6hsrxy";
+              inherit pname version;
+            };
+      }) { inherit (pysuper) buildPythonPackage fetchPypi; };
+      platformdirs = super.callPackage (
+        {buildPythonPackage, fetchPypi}:
+          buildPythonPackage rec {
+            pname = "platformdirs";
+            version = "2.0.2";
+            src = fetchPypi {
+              sha256 = "1ypw0r5x9wbnzm1ixsps018fzdcnfxwaa8d5pjxkg43x4a0x001v";
+              inherit pname version;
+            };
+            doCheck = false;
+      }) { inherit (pysuper) buildPythonPackage fetchPypi; };
+      black = super.callPackage (pysuper.black.overridePythonAttrs (oAs: {
+        version = "master";
+        nativeBuildInputs = oAs.nativeBuildInputs ++ [ super.git ];
+        src = super.fetchgit {
+          sha256 = "0v5yh6aq7j4kd62wnbixdmql1qpr6snhf04liyby6avq8b0rr8y2";
+          url = "https://github.com/psf/black.git";
+          rev = "refs/heads/main";
+          leaveDotGit = true;
+        };
+      })) { inherit (pyself) tomli platformdirs; };
+    };
+  };
+}
+```
+
+The problem being that black doesn't pick up the other overridden packages and I don't know how to get it to. (Note that the platformdirs dependency *also* has failing tests for me, failing to import "appdirs".)
