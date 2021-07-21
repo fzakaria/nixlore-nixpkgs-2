@@ -1,31 +1,19 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plexRaw: remove phases
-Date: Wed, 21 Jul 2021 21:36:07 +0000
-Message-ID: <130991.patch.31a3acfe2699@nixpkgs.nixlore.dev>
-In-Reply-To: <130991@nixpkgs.nixlore.dev>
-References: <130991@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire doesn't see Intel HD audio Alsa PCM devices
+Date: Wed, 21 Jul 2021 21:37:22 +0000
+Message-ID: <130970.c884516643@nixpkgs.nixlore.dev>
+In-Reply-To: <130970@nixpkgs.nixlore.dev>
+References: <130970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130991/commits/31a3acfe26995b1f4278d2953301db232c08520a
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130970#issuecomment-884516643
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/raw.nix | 2 --
- 1 file changed, 2 deletions(-)
+#130982
+should be the same changes you did but i assume it compiled for jansol
+compiling it myself 
 
-diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index 3b67c64ffb7a..feab959a2df9 100644
---- a/pkgs/servers/plex/raw.nix
-+++ b/pkgs/servers/plex/raw.nix
-@@ -28,8 +28,6 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ dpkg ];
- 
--  phases = [ "unpackPhase" "installPhase" "fixupPhase" "distPhase" ];
--
-   unpackPhase = ''
-     dpkg-deb -R $src .
-   '';
+edit: builds for me
