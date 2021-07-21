@@ -1,72 +1,53 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] pxz: cleanup
-Date: Wed, 21 Jul 2021 11:50:56 +0000
-Message-ID: <130928.patch.676fe1cc8fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] rzip: cleanup
+Date: Wed, 21 Jul 2021 11:50:57 +0000
+Message-ID: <130928.patch.56d6f78a0ddb@nixpkgs.nixlore.dev>
 In-Reply-To: <130928@nixpkgs.nixlore.dev>
 References: <130928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/676fe1cc8fb7cfc89d246fbb2a1c36d9e9ebcf75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130928/commits/56d6f78a0ddb993c2629efa567d09a9c61ba7173
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/pxz/default.nix | 34 ++++++++++++++------------
- 1 file changed, 18 insertions(+), 16 deletions(-)
+ pkgs/tools/compression/rzip/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/compression/pxz/default.nix b/pkgs/tools/compression/pxz/default.nix
-index eb1f5d3570b1..725dd4defb92 100644
---- a/pkgs/tools/compression/pxz/default.nix
-+++ b/pkgs/tools/compression/pxz/default.nix
-@@ -1,15 +1,14 @@
--{ lib, stdenv, fetchgit, xz }:
-+{ lib, stdenv, fetchFromGitHub, xz }:
- 
--let name = "pxz";
--    version = "4.999.9beta+git";
--in
--stdenv.mkDerivation {
--  name = name + "-" + version;
+diff --git a/pkgs/tools/compression/rzip/default.nix b/pkgs/tools/compression/rzip/default.nix
+index 60364afa9f30..5f878f8c494f 100644
+--- a/pkgs/tools/compression/rzip/default.nix
++++ b/pkgs/tools/compression/rzip/default.nix
+@@ -1,9 +1,11 @@
+-{lib, stdenv, fetchurl, fetchpatch, bzip2}:
++{ lib, stdenv, fetchurl, fetchpatch, bzip2 }:
++
 +stdenv.mkDerivation rec {
-+  pname = "pxz";
-+  version = "4.999.9beta+git";
++  pname = "rzip";
++  version = "2.1";
  
--  src = fetchgit {
--    url = "https://github.com/jnovy/pxz.git";
--    rev = "ae808463c2950edfdedb8fb49f95006db0a18667";
--    sha256 = "0na2kw8cf0qd8l1aywlv9m3xrxnqlcwxfdwp3f7x9vxwqx3k32kc";
-+  src = fetchFromGitHub {
-+    owner = "jnovy";
-+    repo = "pxz";
-+    rev = "124382a6d0832b13b7c091f72264f8f3f463070a";
-+    sha256 = "15mmv832iqsqwigidvwnf0nyivxf0y8m22j2szy4h0xr76x4z21m";
+-stdenv.mkDerivation {
+-  name = "rzip-2.1";
+   src = fetchurl {
+-    url = "mirror://samba/rzip/rzip-2.1.tar.gz";
++    url = "mirror://samba/rzip/rzip-${version}.tar.gz";
+     sha256 = "4bb96f4d58ccf16749ed3f836957ce97dbcff3e3ee5fd50266229a48f89815b7";
    };
- 
-   buildInputs = [ xz ];
-@@ -30,15 +29,18 @@ stdenv.mkDerivation {
-     cp pxz.1 $out/share/man/man1
-   '';
+   buildInputs = [ bzip2 ];
+@@ -16,10 +18,11 @@ stdenv.mkDerivation {
+     })
+   ];
  
 -  meta = {
 +  meta = with lib; {
-     homepage = "https://jnovy.fedorapeople.org/pxz/";
+     homepage = "https://rzip.samba.org/";
+     description = "Compression program";
 -    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [pashev];
--    description = ''Parallel XZ is a compression utility that takes advantage of
+-    platforms = lib.platforms.unix;
++    maintainers = with maintainers; [ ];
 +    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ pashev ];
-+    description = "compression utility that runs LZMA compression of different parts on multiple cores simultaneously";
-+    longDescription = ''
-+      Parallel XZ is a compression utility that takes advantage of
-       running LZMA compression of different parts of an input file on multiple
-       cores and processors simultaneously. Its primary goal is to utilize all
-       resources to speed up compression time with minimal possible influence
--      on compression ratio'';
--    platforms = with lib.platforms; linux;
-+      on compression ratio
-+    '';
-+    platforms = with platforms; linux;
++    platforms = platforms.unix;
    };
  }
