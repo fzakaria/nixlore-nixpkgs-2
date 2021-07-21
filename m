@@ -1,64 +1,62 @@
-From: "Kha" <Kha@users.noreply.github.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clang 12 fails to link C++ programs on Darwin
-Date: Wed, 21 Jul 2021 17:26:06 +0000
-Message-ID: <130963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [nixos/stunnel]: Add globalConfig and switch to freeform for servers/clients
+Date: Wed, 21 Jul 2021 17:28:10 +0000
+Message-ID: <130964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130963
-X-GitHub-Login: Kha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130964
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When using `llvmPackages_12.clang`, `clang++` fails to link (any) C++ programs due to missing stdlib symbols:
-```
-Undefined symbols for architecture x86_64:
-  "___cxa_allocate_exception", referenced from:
-      _main in test.o
-  "___cxa_throw", referenced from:
-      _main in test.o
-ld: symbol(s) not found for architecture x86_64
-```
-Manually specifying `-lc++abi` fixes the issue.
+###### Motivation for this change
 
-**To Reproduce**
-See https://github.com/Kha/nix-test/runs/3126436025:
-```bash
-$ cat test.cpp
-#include <exception>
+The current stunnel module offers very limited configurability. For example, it does not let the user choose PSK ciphers.
 
-int main () { throw std::exception(); }
-$ nix-shell -p llvmPackages_12.clang --command "clang++ test.cpp"
-```
-**Expected behavior**
-Compiling and linking a C++ program should succeed without further linker flags, like on other platforms and LLVM versions
+###### Things done
 
-**Additional context**
-The only possibly relevant change I found in the libc++ 12 release notes is https://reviews.llvm.org/D68269?id=295642. That one only talks about new/delete and Darwin not being affected, though that might not be applicable to the particular way it is built in Nixpkgs.
+The pull request adds a new option `services.stunnel.globalConfig`, which is the driver for configurations set in https://www.stunnel.org/static/stunnel.html#GLOBAL-OPTIONS
+Existing options will generate default values inside `globalConfig`.
 
-**Notify maintainers**
-@lovek323 @7c6f434c @dtzWill @primeos
+At the same time, the submodules for `services.stunnel.servers` and `services.stunnel.clients` (https://www.stunnel.org/static/stunnel.html#SERVICE-LEVEL-OPTIONS) were turned into freeform modules with liberal attribute types. This let's a user model an arbitrary config with just nix.
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.6.0, macOS 10.15.7`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.14`
- - nixpkgs: `/nix/store/mz5n0jj0dfvdxp3kmprrxyc5p479mkny-nixexprs.tar.xz`
-```
-(from GitHub Actions above)
+All of this is done in a backwards compatible way, where the options whose names don't directly match with stunnel options (verifyHostName, certMode, enableInsecureSSLv3) are still available.
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: llvmPackages_12.clang
-# a list of nixos modules affected by the problem
-module:
-```
+Some server/client (cert/verifyPeer/verifyChain) options were removed together with an assertion, because their presence only made sense in a non-PSK setting. Because the submodules are now freeformStyle, they will still work however.
+
+Also added a test alongside.
+
+Updated 2021-07-21:
+
+- Also changed the default log level from `info` to `notice` to reduce logging noise in frequent environments by default. If a user wants to debug connections, they know where the knob is.
+- Removed previous maintainers as per request, taking over the module.
+
+Updated 2021-07-22:
+
+- Correctly generate list of strings
+
+Updated 2021-07-24
+
+- Fixed a bug with lists in globalConfig and restructured config generation
+- Removed some dead code
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Current maintainers: @lschuermann @dasJ
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/130963
+GitHub: https://github.com/NixOS/nixpkgs/pull/130964
+base-commit: 45980bc62c38b85eae194b6766a9bd080e0d3a24
