@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kpcli: deprecate phases
-Date: Wed, 21 Jul 2021 14:45:34 +0000
-Message-ID: <130766.merged.1626878734@nixpkgs.nixlore.dev>
-In-Reply-To: <130766@nixpkgs.nixlore.dev>
-References: <130766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ppp: 2.4.8 -> 2.4.9
+Date: Wed, 21 Jul 2021 14:46:35 +0000
+Message-ID: <130853.c884248781@nixpkgs.nixlore.dev>
+In-Reply-To: <130853@nixpkgs.nixlore.dev>
+References: <130853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130766
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130853#issuecomment-884248781
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 334dfbd45cf99013b0e45e8738d0951a7498f962.
+IPv6 configuration now happens via rtnetlink, so we just needed to add AF_NETLINK into the mix.
+
+**Sent over the internet using pppd-2.4.9**
