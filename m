@@ -1,26 +1,15 @@
-From: "bsima" <bsima@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-minimap: 0.6.0 -> 0.6.1
-Date: Wed, 21 Jul 2021 12:41:38 +0000
-Message-ID: <130913.c884158424@nixpkgs.nixlore.dev>
-In-Reply-To: <130913@nixpkgs.nixlore.dev>
-References: <130913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mingw-64: 6.0.0 -> 9.0.0
+Date: Wed, 21 Jul 2021 12:47:24 +0000
+Message-ID: <130864.c884161971@nixpkgs.nixlore.dev>
+In-Reply-To: <130864@nixpkgs.nixlore.dev>
+References: <130864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130913#issuecomment-884158424
-X-GitHub-Login: bsima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130864#issuecomment-884161971
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Worked for me :+1:
-
-```
-   > /nix/store/2j0y10ymx3j61fvp6rh4h1s98x3b1yrz-code-minimap-0.6.1/bin/code-minimap default.nix
-⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠥⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤
-⠀⠉⠭⠭⠭⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠄
-⠀⠀⠭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣍⡁
-⠀⠀⠒⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒
-⠀⠀⣤⣤⣤⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⣭⠭⠭⠤⠤⠤⠤⠤⠄
-⠀⣀⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠭⠥⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤
-⠒⣒⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀
-```
+Oh and I completely failed to reproduce any failures for `nixos-install-tools` and since ofborg isn't complaining I assume the failure is due to state of nixpkgs at the moment of the review running.
