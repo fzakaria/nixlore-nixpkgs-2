@@ -1,23 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "urlordjames" <urlordjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-gitignore: fix evaluation when .gitignore contains \#
-Date: Wed, 21 Jul 2021 19:50:49 +0000
-Message-ID: <130643.rc674280849@nixpkgs.nixlore.dev>
-In-Reply-To: <130643.rc673943185@nixpkgs.nixlore.dev>
-References: <130643@nixpkgs.nixlore.dev> <130643.rc673943185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mnamer: init at 2.5.3
+Date: Wed, 21 Jul 2021 19:52:25 +0000
+Message-ID: <130902.rc674282279@nixpkgs.nixlore.dev>
+In-Reply-To: <130902.rc673890726@nixpkgs.nixlore.dev>
+References: <130902@nixpkgs.nixlore.dev> <130902.rc673890726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130643#discussion_r674280849
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130902#discussion_r674282279
+X-GitHub-Login: urlordjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/nix-gitignore/default.nix b/pkgs/build-support/nix-gitignore/default.nix
-> @@ -41,6 +41,9 @@ in rec {
->          let split = match "^(!?)(.*)" l;
->          in [(elemAt split 1) (head split == "!")];
->  
-> +      # regex -> regex
-> +      handleHashes = replaceStrings ["\\#"] ["#"];
+> diff --git a/pkgs/applications/misc/mnamer/default.nix b/pkgs/applications/misc/mnamer/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  checkInputs = [ python3Packages.pytestCheckHook ];
+> +
+> +  # disable test that fail (networking, etc)
+> +  disabledTests = [
+> +    "network"
+> +    "e2e"
+> +    "test_utils.py"
+> +  ];
 
-Empirically, if I add `foo\#bar` to .gitignore and create a file called `foo#bar` it is ignored.
+added it now, that's why I originally left this PR as a draft
