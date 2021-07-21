@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade-git 3.1.2 -> 3.2.0
-Date: Wed, 21 Jul 2021 00:12:05 +0000
-Message-ID: <100339.c883786847@nixpkgs.nixlore.dev>
-In-Reply-To: <100339@nixpkgs.nixlore.dev>
-References: <100339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugs: fix build on darwin
+Date: Wed, 21 Jul 2021 02:11:59 +0000
+Message-ID: <100216.c883830927@nixpkgs.nixlore.dev>
+In-Reply-To: <100216@nixpkgs.nixlore.dev>
+References: <100216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100339#issuecomment-883786847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100216#issuecomment-883830927
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
