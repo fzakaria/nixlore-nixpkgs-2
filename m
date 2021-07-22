@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocrmypdf: 11.7.3 -> 12.3.0
-Date: Thu, 22 Jul 2021 14:40:21 +0000
-Message-ID: <130175.merged.1626964821@nixpkgs.nixlore.dev>
-In-Reply-To: <130175@nixpkgs.nixlore.dev>
-References: <130175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ghc: mark broken for musl + integer-simple builds
+Date: Thu, 22 Jul 2021 14:42:14 +0000
+Message-ID: <130441.c884968713@nixpkgs.nixlore.dev>
+In-Reply-To: <130441@nixpkgs.nixlore.dev>
+References: <130441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130175
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441#issuecomment-884968713
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13183513a01a460190dab3ecf44447deeee9db09.
+We should really write a comment above `pkgsMusl`'s and `pkgsStatic`'s definitions to make abundantly clear that the former uses native compilation (just with a different libc), and the latter uses cross-compilation.
+
+This confuses people regularly.
