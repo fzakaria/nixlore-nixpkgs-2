@@ -1,41 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.forecast-solar: 1.3.1 -> 2.0.0
-Date: Thu, 22 Jul 2021 20:14:04 +0000
-Message-ID: <131041.c885202613@nixpkgs.nixlore.dev>
-In-Reply-To: <131041@nixpkgs.nixlore.dev>
-References: <131041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tdesktop: fix calls and voice chat and clean up tg_owt
+Date: Thu, 22 Jul 2021 20:16:03 +0000
+Message-ID: <130827.rc675132475@nixpkgs.nixlore.dev>
+In-Reply-To: <130827.rc674393744@nixpkgs.nixlore.dev>
+References: <130827@nixpkgs.nixlore.dev> <130827.rc674393744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131041#issuecomment-885202613
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130827#discussion_r675132475
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131041` at 4aa494bd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+> @@ -70,7 +74,6 @@ in mkDerivation rec {
+>      # We're allowed to used the API ID of the Snap package:
+>      "-DTDESKTOP_API_ID=611335"
+>      "-DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c"
+> -    #"-DDESKTOP_APP_SPECIAL_TARGET=\"\"" # TODO: Error when set to "": Bad special target '""'
+>      "-DTDESKTOP_LAUNCHER_BASENAME=telegramdesktop" # Note: This is the default
 
-  1 package failed to build:
-
-- python38Packages.forecast-solar <https://gist.github.com/96e4315d4779a22e2c8fb8f79e172c8c>
-
-  1 package built successfully:
-
-- python39Packages.forecast-solar
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 131041` at 4aa494bd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- python38Packages.forecast-solar <https://gist.github.com/b8a37876374a2677d1e049cd38b4d5f2>
-
-  1 package built successfully:
-
-- python39Packages.forecast-solar
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Removed.
