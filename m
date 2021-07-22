@@ -1,28 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebengine: 5.15.3 -> 5.15.5
-Date: Thu, 22 Jul 2021 22:24:47 +0000
-Message-ID: <131123.rc675201294@nixpkgs.nixlore.dev>
-In-Reply-To: <131123.rc675197574@nixpkgs.nixlore.dev>
-References: <131123@nixpkgs.nixlore.dev> <131123.rc675197574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buku: fix build, 4.5 -> 4.6
+Date: Thu, 22 Jul 2021 22:25:29 +0000
+Message-ID: <131140.merged.1626992729@nixpkgs.nixlore.dev>
+In-Reply-To: <131140@nixpkgs.nixlore.dev>
+References: <131140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131123#discussion_r675201294
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131140
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -49,21 +49,17 @@ let
-> [...]
->        in
->        {
->          version = "${branchName}-${lib.substring 0 7 rev}";
->  
->          src = fetchgit {
->            url = "https://github.com/qt/qtwebengine.git";
-> -          sha256 = "1vdgxfbmx4z4qrm2g61dl64gqn3fv5f83jwpp7h1gyfx5z2qvfmv";
-> +          sha256 = "12wf30d34sgn82mbz91xybxyn3j1mhvxda452cfkxm232n1f2kjb";
-
-Let's see if `leaveDotGit = true;` is the problem. With it commented out I get `1ilmaj3mdfafcj74d94k48k5a7rphwpnfch371nkkx74pb42y2fx
-`. Do you get the same hash?
+Merged into master as daa29dd4b87c8a4288346a5e12fae0b02ea7843c.
