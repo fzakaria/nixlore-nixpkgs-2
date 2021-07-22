@@ -1,122 +1,33 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: init at 2021.07.21
-Date: Thu, 22 Jul 2021 16:27:19 +0000
-Message-ID: <131110.patch.e40ceba3fc17@nixpkgs.nixlore.dev>
-In-Reply-To: <131110@nixpkgs.nixlore.dev>
-References: <131110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxPlugins.dracula: v1.0.1 -> v2.0.0
+Date: Thu, 22 Jul 2021 16:27:47 +0000
+Message-ID: <131111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131110/commits/e40ceba3fc172b6610eb0da96384636e08a510e2
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131111
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yt-dlp/default.nix | 62 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  4 ++
- pkgs/top-level/python-packages.nix |  7 ++++
- 3 files changed, 73 insertions(+)
- create mode 100644 pkgs/tools/misc/yt-dlp/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-new file mode 100644
-index 000000000000..1deaef5eac45
---- /dev/null
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -0,0 +1,62 @@
-+{ lib, fetchurl, buildPythonPackage
-+, zip, ffmpeg, rtmpdump, phantomjs2, atomicparsley, pycryptodome, pandoc
-+, fetchFromGitHub
-+, websockets, mutagen
-+, ffmpegSupport ? true
-+, rtmpSupport ? true
-+, phantomjsSupport ? false
-+, hlsEncryptedSupport ? true
-+, installShellFiles, makeWrapper }:
-+
-+buildPythonPackage rec {
-+  pname = "yt-dlp";
-+  # The websites yt-dlp deals with are a very moving target. That means that
-+  # downloads break constantly. Because of that, updates should always be backported
-+  # to the latest stable release.
-+  version = "2021.07.21";
-+
-+  src = fetchFromGitHub {
-+    owner = "yt-dlp";
-+    repo = "yt-dlp";
-+    rev = version;
-+    sha256 = "ziOW52LJUBe0j7ru8GYgiUCE6YJeBTTjm+H6W8EZjuY=";
-+  };
-+
-+  nativeBuildInputs = [ installShellFiles makeWrapper ];
-+  buildInputs = [ zip pandoc ];
-+  propagatedBuildInputs = [ websockets mutagen ]
-+    ++ lib.optional hlsEncryptedSupport pycryptodome;
-+
-+  # Ensure these utilities are available in $PATH:
-+  # - ffmpeg: post-processing & transcoding support
-+  # - rtmpdump: download files over RTMP
-+  # - atomicparsley: embedding thumbnails
-+  makeWrapperArgs = let
-+      packagesToBinPath = [ atomicparsley ]
-+        ++ lib.optional ffmpegSupport ffmpeg
-+        ++ lib.optional rtmpSupport rtmpdump
-+        ++ lib.optional phantomjsSupport phantomjs2;
-+    in [ ''--prefix PATH : "${lib.makeBinPath packagesToBinPath}"'' ];
-+
-+  setupPyBuildFlags = [
-+    "build_lazy_extractors"
-+  ];
-+
-+  # Requires network
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/yt-dlp/yt-dlp/";
-+    description = "Command-line tool to download videos from YouTube.com and other sites (youtube-dl fork)";
-+    longDescription = ''
-+      yt-dlp is a youtube-dl fork based on the now inactive youtube-dlc.
-+
-+      youtube-dl is a small, Python-based command-line program
-+      to download videos from YouTube.com and a few more sites.
-+      youtube-dl is released to the public domain, which means
-+      you can modify it, redistribute it or use it however you like.
-+    '';
-+    license = licenses.publicDomain;
-+    maintainers = with maintainers; [ mkg20001 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c1e8404fc65..c63b2c4f5bbb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28660,6 +28660,10 @@ with pkgs;
- 
-   youtube-dl-light = with python3Packages; toPythonApplication youtube-dl-light;
- 
-+  yt-dlp = with python3Packages; toPythonApplication yt-dlp;
-+
-+  yt-dlp-light = with python3Packages; toPythonApplication yt-dlp-light;
-+
-   youtube-viewer = perlPackages.WWWYoutubeViewer;
- 
-   ytalk = callPackage ../applications/networking/instant-messengers/ytalk { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee7db9d5d36f..b30dfe4511bf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9529,6 +9529,13 @@ in {
-     phantomjsSupport = false;
-   };
- 
-+  yt-dlp = callPackage ../tools/misc/yt-dlp { };
-+
-+  yt-dlp-light = callPackage ../tools/misc/yt-dlp {
-+    ffmpegSupport = false;
-+    phantomjsSupport = false;
-+  };
-+
-   youtube-search = callPackage ../development/python-modules/youtube-search { };
- 
-   youtube-transcript-api = callPackage ../development/python-modules/youtube-transcript-api { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131111
+base-commit: f98bc23805c5956314f0c0359794225a2557088f
