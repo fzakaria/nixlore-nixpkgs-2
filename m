@@ -1,77 +1,94 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gnatcoll-*: init gnatcoll-bindings at 21.0.0
-Date: Thu, 22 Jul 2021 13:07:23 +0000
-Message-ID: <131076.patch.fd47ccbe0fa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gnatcoll-*: init gnatcoll-db at 21.0.0
+Date: Thu, 22 Jul 2021 13:07:24 +0000
+Message-ID: <131076.patch.9bb052f008fb@nixpkgs.nixlore.dev>
 In-Reply-To: <131076@nixpkgs.nixlore.dev>
 References: <131076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131076/commits/fd47ccbe0fa1ceec2eb067b1058285d348b36da7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131076/commits/9bb052f008fb38faa17bf12fe96b905dd92566ee
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnatcoll-gmp: init at 21.0.0
-gnatcoll-iconv: init at 21.0.0
-gnatcoll-lzma: init at 21.0.0
-gnatcoll-omp: init at 21.0.0
-gnatcoll-python3: init at 21.0.0
-gnatcoll-readline: init at 21.0.0
-gnatcoll-syslog: init at 21.0.0
-gnatcoll-zlib: init at 21.0.0
+gnatcoll-sql: init at 21.0.0
+gnatcoll-sqlite: init at 21.0.0
+gnatcoll-xref: init at 21.0.0
+gnatcoll-postgres: init at 21.0.0
 
-This inits a bunch of gnatcoll-* packages which are managed in the
-gnatcoll-bindings repository. I have chosen not to include "bindings"
-in their derivation or attribute names, since the GPR project
-definitions themselves all don't contain that as well, instead they
-are name `gnatcoll_${component}.gpr`.
+gnatcoll-db2ada: init at 21.0.0
+gnatinspect: init at 21.0.0
+
+Ada database interaction libraries and related tools which are managed
+in the gnatcoll-db repository. The attribute and derivation names
+don't include "db" since the GPR project files upstream also don't:
+They are named `gnatcoll_${component}.gpr` usually, except for the
+executables.
 ---
- .../libraries/ada/gnatcoll/bindings.nix       | 88 +++++++++++++++++++
- .../ada/gnatcoll/omp-setup-text-mode.patch    | 23 +++++
- pkgs/top-level/all-packages.nix               | 10 +++
- 3 files changed, 121 insertions(+)
- create mode 100644 pkgs/development/libraries/ada/gnatcoll/bindings.nix
- create mode 100644 pkgs/development/libraries/ada/gnatcoll/omp-setup-text-mode.patch
+ .../development/libraries/ada/gnatcoll/db.nix | 110 ++++++++++++++++++
+ .../gnatcoll-db-sqlite-static-external.patch  |  18 +++
+ pkgs/top-level/all-packages.nix               |  14 +++
+ 3 files changed, 142 insertions(+)
+ create mode 100644 pkgs/development/libraries/ada/gnatcoll/db.nix
+ create mode 100644 pkgs/development/libraries/ada/gnatcoll/gnatcoll-db-sqlite-static-external.patch
 
-diff --git a/pkgs/development/libraries/ada/gnatcoll/bindings.nix b/pkgs/development/libraries/ada/gnatcoll/bindings.nix
+diff --git a/pkgs/development/libraries/ada/gnatcoll/db.nix b/pkgs/development/libraries/ada/gnatcoll/db.nix
 new file mode 100644
-index 000000000000..666989af0acc
+index 000000000000..d0512507db24
 --- /dev/null
-+++ b/pkgs/development/libraries/ada/gnatcoll/bindings.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/development/libraries/ada/gnatcoll/db.nix
+@@ -0,0 +1,110 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, gnat
 +, gprbuild
++, which
 +, gnatcoll-core
++, xmlada
 +, component
-+# component dependencies
-+, gmp
-+, libiconv
-+, xz
-+, gcc-unwrapped
-+, readline
-+, zlib
-+, python3
-+, ncurses
++# components built by this derivation other components depend on
++, gnatcoll-sql
++, gnatcoll-sqlite
++, gnatcoll-xref
++# component specific extra dependencies
++, gnatcoll-iconv
++, gnatcoll-readline
++, sqlite
++, postgresql
 +}:
 +
 +let
-+  # omit python (2.7), no need to introduce a
-+  # dependency on an EOL package for no reason
 +  libsFor = {
-+    iconv = [ libiconv ];
-+    gmp = [ gmp ];
-+    lzma = [ xz ];
-+    readline = [ readline ];
-+    python3 = [ python3 ncurses ];
-+    syslog = [ ];
-+    zlib = [ zlib ];
++    gnatcoll_db2ada = [
++      gnatcoll-sql
++    ];
++    gnatinspect = [
++      gnatcoll-sqlite
++      gnatcoll-readline
++      gnatcoll-xref
++    ];
++    postgres = [
++      gnatcoll-sql
++      postgresql
++    ];
++    sqlite = [
++      gnatcoll-sql
++      sqlite
++    ];
++    xref = [
++      gnatcoll-iconv
++      gnatcoll-sqlite
++    ];
 +  };
-+in
 +
++  # These components are just tools and don't install a library
++  onlyExecutable = builtins.elem component [
++    "gnatcoll_db2ada"
++    "gnatinspect"
++  ];
++in
 +
 +stdenv.mkDerivation rec {
 +  pname = "gnatcoll-${component}";
@@ -79,101 +96,111 @@ index 000000000000..666989af0acc
 +
 +  src = fetchFromGitHub {
 +    owner = "AdaCore";
-+    repo = "gnatcoll-bindings";
++    repo = "gnatcoll-db";
 +    rev = "v${version}";
-+    sha256 = "1214hf0m8iz289rjpxdiddnixj65l2xjwbcr7mq5ysbddmig5992";
++    sha256 = "0fdfng3yfy645nlw8l3c2za0zkn6pdhkvyrw20wnjx4k26glgb6r";
 +  };
 +
-+  patches = [
-+    ./omp-setup-text-mode.patch
++  patches = lib.optionals (component == "sqlite") [
++    # fixes build of the static sqlite component
++    # when building against the system libsqlite3
++    # See https://github.com/AdaCore/gprbuild/issues/27#issuecomment-298444608
++    ./gnatcoll-db-sqlite-static-external.patch
 +  ];
++
++  # Link executables dynamically unless specified by the platform,
++  # as we usually do in nixpkgs where possible
++  postPatch = lib.optionalString (!stdenv.hostPlatform.isStatic) ''
++    for f in gnatcoll_db2ada/Makefile gnatinspect/Makefile; do
++      substituteInPlace "$f" --replace "=static" "=relocatable"
++    done
++  '';
 +
 +  nativeBuildInputs = [
-+    gprbuild
 +    gnat
-+    python3
++    gprbuild
++    which
 +  ];
 +
-+  # propagate since gprbuild needs to find referenced .gpr files
-+  # and all dependency C libraries when statically linking a
-+  # downstream executable.
-+  propagatedBuildInputs = [
++  # Propagate since GPRbuild needs to find referenced .gpr files
++  # and other libraries to link against when static linking is used.
++  # For executables this is of course not relevant and we can reduce
++  # the closure size dramatically
++  ${if onlyExecutable then "buildInputs" else "propagatedBuildInputs"} = [
 +    gnatcoll-core
 +  ] ++ libsFor."${component}" or [];
 +
-+  # explicit flag for GPL acceptance because upstreams
-+  # allows a gcc runtime exception for all bindings
-+  # except for readline (since it is GPL w/o exceptions)
-+  buildFlags = lib.optionals (component == "readline") [
-+    "--accept-gpl"
++  makeFlags = [
++    "-C" component
++    "PROCESSORS=$(NIX_BUILD_CORES)"
++    # confusingly, for gprbuild --target is autoconf --host
++    "TARGET=${stdenv.hostPlatform.config}"
++    "prefix=${placeholder "out"}"
++  ] ++ lib.optional (component == "sqlite") [
++    # link against packaged, not vendored libsqlite3
++    "GNATCOLL_SQLITE=external"
 +  ];
 +
-+  buildPhase = ''
-+    runHook preBuild
-+    python3 ${component}/setup.py build $buildFlags
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    python3 ${component}/setup.py install --prefix $out
-+    runHook postInstall
-+  '';
-+
 +  meta = with lib; {
-+    description = "GNAT Components Collection - Bindings to C libraries";
-+    homepage = "https://github.com/AdaCore/gnatcoll-bindings";
++    description = "GNAT Components Collection - Database packages";
++    homepage = "https://github.com/AdaCore/gnatcoll-db";
 +    license = licenses.gpl3Plus;
-+    platforms = platforms.all;
 +    maintainers = [ maintainers.sternenseemann ];
++    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/development/libraries/ada/gnatcoll/omp-setup-text-mode.patch b/pkgs/development/libraries/ada/gnatcoll/omp-setup-text-mode.patch
+diff --git a/pkgs/development/libraries/ada/gnatcoll/gnatcoll-db-sqlite-static-external.patch b/pkgs/development/libraries/ada/gnatcoll/gnatcoll-db-sqlite-static-external.patch
 new file mode 100644
-index 000000000000..07953809bb20
+index 000000000000..f67837d7d516
 --- /dev/null
-+++ b/pkgs/development/libraries/ada/gnatcoll/omp-setup-text-mode.patch
-@@ -0,0 +1,23 @@
-+commit 37c815ee660d1bf37256638d23b0346ad7cc19e7
-+Author: sternenseemann <0rpkxez4ksa01gb3typccl0i@systemli.org>
-+Date:   Wed Jul 21 00:18:30 2021 +0200
-+
-+    omp/setup.py: open version_information in text mode
-+    
-+    Otherwise saving the config in setup_support.py will fail as a bytes
-+    object is not encodeable as JSON. Luckily, version_information is text
-+    anyways.
-+
-+diff --git a/omp/setup.py b/omp/setup.py
-+index 942ab1f5..5281398e 100755
-+--- a/omp/setup.py
-++++ b/omp/setup.py
-+@@ -25,7 +25,7 @@ class GNATCollOMP(SetupApp):
++++ b/pkgs/development/libraries/ada/gnatcoll/gnatcoll-db-sqlite-static-external.patch
+@@ -0,0 +1,18 @@
++diff --git a/sqlite/gnatcoll_sqlite.gpr b/sqlite/gnatcoll_sqlite.gpr
++index 5bd53d35..580739f8 100644
++--- a/sqlite/gnatcoll_sqlite.gpr
+++++ b/sqlite/gnatcoll_sqlite.gpr
++@@ -69,7 +69,12 @@ project GnatColl_Sqlite is
++          for Source_Dirs use (".", "amalgamation");
++       when "external" =>
++          for Source_Dirs use (".");
++-         for Library_Options use ("-lsqlite3") & Thread_Lib;
+++         case Library_Type is
+++            when "relocatable" =>
+++               for Library_Options use ("-lsqlite3") & Thread_Lib;
+++            when others =>
+++               null;
+++         end case;
++    end case;
 + 
-+         # Set library version
-+         with open(os.path.join(config.source_dir, '..',
-+-                               'version_information'), 'rb') as fd:
-++                               'version_information'), 'r') as fd:
-+             version = fd.read().strip()
-+         config.set_data('GNATCOLL_VERSION', version, sub='gprbuild')
-+ 
++    package Compiler is
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 161a3788b0bd..fc8a7fa70499 100644
+index fc8a7fa70499..4d290f7a2b80 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15567,6 +15567,16 @@ in
+@@ -13699,6 +13699,14 @@ in
  
-   gnatcoll-core = callPackage ../development/libraries/ada/gnatcoll/core.nix { };
+   global = callPackage ../development/tools/misc/global { };
  
-+  # gnatcoll-bindings repository
-+  gnatcoll-gmp = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "gmp"; };
-+  gnatcoll-iconv = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "iconv"; };
-+  gnatcoll-lzma = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "lzma"; };
-+  gnatcoll-omp = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "omp"; };
-+  gnatcoll-python3 = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "python3"; };
-+  gnatcoll-readline = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "readline"; };
-+  gnatcoll-syslog = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "syslog"; };
-+  gnatcoll-zlib = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "zlib"; };
++  gnatcoll-db2ada = callPackage ../development/libraries/ada/gnatcoll/db.nix {
++    component = "gnatcoll_db2ada";
++  };
++
++  gnatinspect = callPackage ../development/libraries/ada/gnatcoll/db.nix {
++    component = "gnatinspect";
++  };
++
+   gnome-doc-utils = callPackage ../development/tools/documentation/gnome-doc-utils {};
+ 
+   gnome-desktop-testing = callPackage ../development/tools/gnome-desktop-testing {};
+@@ -15577,6 +15585,12 @@ in
+   gnatcoll-syslog = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "syslog"; };
+   gnatcoll-zlib = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "zlib"; };
+ 
++  # gnatcoll-db repository
++  gnatcoll-postgres = callPackage ../development/libraries/ada/gnatcoll/db.nix { component = "postgres"; };
++  gnatcoll-sql = callPackage ../development/libraries/ada/gnatcoll/db.nix { component = "sql"; };
++  gnatcoll-sqlite = callPackage ../development/libraries/ada/gnatcoll/db.nix { component = "sqlite"; };
++  gnatcoll-xref = callPackage ../development/libraries/ada/gnatcoll/db.nix { component = "xref"; };
 +
    gns3Packages = dontRecurseIntoAttrs (callPackage ../applications/networking/gns3 { });
    gns3-gui = gns3Packages.guiStable;
