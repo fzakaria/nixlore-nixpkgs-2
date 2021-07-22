@@ -1,29 +1,21 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plausible, nixos/plausible: Default to listen on localhost.
-Date: Thu, 22 Jul 2021 00:50:34 +0000
-Message-ID: <130297.rc674434781@nixpkgs.nixlore.dev>
-In-Reply-To: <130297.rc674387384@nixpkgs.nixlore.dev>
-References: <130297@nixpkgs.nixlore.dev> <130297.rc674387384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: add patch for CVE-2020-14387
+Date: Thu, 22 Jul 2021 00:52:22 +0000
+Message-ID: <130545.c884590074@nixpkgs.nixlore.dev>
+In-Reply-To: <130545@nixpkgs.nixlore.dev>
+References: <130545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130297#discussion_r674434781
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130545#issuecomment-884590074
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
-> @@ -91,6 +96,17 @@ in {
-> [...]
-> +      listenAddress = mkOption {
-> +        default = "127.0.0.1";
-> +        type = types.str;
-> +        description = ''
-> +          The IP address on which the server is listening.
-> +
-> +          When changing listen IPs, also consider
-> +          <option>services.plausible.erlang.vmListenAddress</option> and
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-> I'd strongly prefer to use `<xlink linkend="opt-services.plausible.etc"/>` here as this makes links clickable :)
+Result of `nixpkgs-review pr 130545` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You mean `<xref` I think. Good idea, I forgot about it. Done.
+1 package built:
+
+- rsync
