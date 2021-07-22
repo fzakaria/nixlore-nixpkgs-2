@@ -1,23 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubie: 0.15.0 -> 0.15.1
-Date: Thu, 22 Jul 2021 17:22:51 +0000
-Message-ID: <129175.r713048099@nixpkgs.nixlore.dev>
-In-Reply-To: <129175@nixpkgs.nixlore.dev>
-References: <129175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin: init at 89.0.2-1
+Date: Thu, 22 Jul 2021 22:27:28 +0000
+Message-ID: <129081.c885276106@nixpkgs.nixlore.dev>
+In-Reply-To: <129081@nixpkgs.nixlore.dev>
+References: <129081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129175#pullrequestreview-713048099
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129081#issuecomment-885276106
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > I think if we seriously need 2.33 and it is very hardcoded in there, we should just wait for this PR to be merged: #111616
+> 
+> So that's great. Then we'll wait. Or appimage
 
-LGTM
-
-Result of nixpkgs-review pr 129175 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- kubie
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Time is up! I just now noticed that 2.33 is in unstable, not sure for how long that has been the case.
