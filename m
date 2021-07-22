@@ -1,35 +1,59 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cpcloud@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyls-isort: 0.1.1 -> 0.2.2
-Date: Thu, 22 Jul 2021 11:17:53 +0000
-Message-ID: <131058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyls-isort: 0.1.1 -> 0.2.2
+Date: Thu, 22 Jul 2021 11:17:54 +0000
+Message-ID: <131058.patch.555fedc26ec3@nixpkgs.nixlore.dev>
+In-Reply-To: <131058@nixpkgs.nixlore.dev>
+References: <131058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131058/commits/555fedc26ec34a46dc89acbd7d842b053c565e2a
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump pyls-isort to the latest release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131058
-base-commit: d6e025edd1cb950a2db3f9c425d42c72f902e0e0
+ .../python-modules/pyls-isort/default.nix          | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyls-isort/default.nix b/pkgs/development/python-modules/pyls-isort/default.nix
+index 35b43969e529..a11acce3c8ba 100644
+--- a/pkgs/development/python-modules/pyls-isort/default.nix
++++ b/pkgs/development/python-modules/pyls-isort/default.nix
+@@ -1,29 +1,29 @@
+ { lib, buildPythonPackage, fetchFromGitHub
+-, python-language-server, isort
++, python-lsp-server, isort
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyls-isort";
+-  version = "0.1.1";
++  version = "0.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "paradoxxxzero";
+     repo = "pyls-isort";
+-    rev = version;
+-    sha256 = "0mf8c6dw5lsj9np20p0vrhr1yfycq2awjk2pil28l579xj9nr0dc";
++    rev = "v${version}";
++    sha256 = "0xba0aiyjfdi9swjzxk26l94dwlwvn17kkfjfscxl8gvspzsn057";
+   };
+ 
+   # no tests
+   doCheck = false;
+ 
+   propagatedBuildInputs = [
+-    isort python-language-server
++    isort python-lsp-server
+   ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/paradoxxxzero/pyls-isort";
+-    description = "Isort plugin for python-language-server";
++    description = "Isort plugin for python-lsp-server";
+     license = licenses.mit;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ cpcloud ];
+   };
+ }
