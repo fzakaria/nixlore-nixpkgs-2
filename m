@@ -1,34 +1,63 @@
-From: "urlordjames" <urlordjames@users.noreply.github.com>
+From: "urlordjames" <urlordjames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.leb128: init at 1.0.4
-Date: Thu, 22 Jul 2021 03:24:16 +0000
-Message-ID: <131012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.leb128: init at 1.0.4
+Date: Thu, 22 Jul 2021 03:24:17 +0000
+Message-ID: <131012.patch.31461fd4c588@nixpkgs.nixlore.dev>
+In-Reply-To: <131012@nixpkgs.nixlore.dev>
+References: <131012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131012/commits/31461fd4c5886db081036dd806df74e885f53bc8
 X-GitHub-Login: urlordjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-resolves #130937
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131012
-base-commit: e0109ef311eee98b97b687500498dd085fe55779
+ .../python-modules/leb128/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/leb128/default.nix
+
+diff --git a/pkgs/development/python-modules/leb128/default.nix b/pkgs/development/python-modules/leb128/default.nix
+new file mode 100644
+index 000000000000..fa71abd735e7
+--- /dev/null
++++ b/pkgs/development/python-modules/leb128/default.nix
+@@ -0,0 +1,24 @@
++{ buildPythonPackage, fetchFromGitHub, pytestCheckHook, lib }:
++
++buildPythonPackage rec {
++  pname = "leb128";
++  version = "1.0.4";
++
++  # fetchPypi doesn't include files required for tests
++  src = fetchFromGitHub {
++    owner = "mohanson";
++    repo = "leb128";
++    rev = "v${version}";
++    sha256 = "040l6fxyzqal841kirf783kk1840gcy1gjd374jfr46v96qc8scm";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "leb128" ];
++
++  meta = with lib; {
++    description = "A utility to encode and decode Little Endian Base 128";
++    homepage = "https://github.com/mohanson/leb128";
++    license = licenses.mit;
++    maintainers = with maintainers; [ urlordjames ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 172fdc4b6681..8365c34992e5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3973,6 +3973,8 @@ in {
+ 
+   leather = callPackage ../development/python-modules/leather { };
+ 
++  leb128 = callPackage ../development/python-modules/leb128 { };
++
+   ledger_agent = callPackage ../development/python-modules/ledger_agent { };
+ 
+   ledgerblue = callPackage ../development/python-modules/ledgerblue { };
