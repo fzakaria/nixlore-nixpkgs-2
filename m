@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cewl: init at 5.5.2
-Date: Thu, 22 Jul 2021 14:43:03 +0000
-Message-ID: <130614.merged.1626964983@nixpkgs.nixlore.dev>
-In-Reply-To: <130614@nixpkgs.nixlore.dev>
-References: <130614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: Rework make-etc.sh
+Date: Thu, 22 Jul 2021 14:46:03 +0000
+Message-ID: <131035.rc674871007@nixpkgs.nixlore.dev>
+In-Reply-To: <131035.rc674690587@nixpkgs.nixlore.dev>
+References: <131035@nixpkgs.nixlore.dev> <131035.rc674690587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130614
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131035#discussion_r674871007
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0109ef311eee98b97b687500498dd085fe55779.
+> diff --git a/nixos/modules/system/etc/make-etc.sh b/nixos/modules/system/etc/make-etc.sh
+> @@ -1,45 +1,57 @@
+> [...]
+> +# \0-separating the strings ensures **any** character can be part
+> +# of any of the fields (since \0 is not a valid character in paths).
+> +# shellcheck disable=SC2154
+> +readarray -d $'\0' -t entries < <(jq -rj '[.[] | [.source, .target, .mode, .user, .group] | join("\u0000")] | join("\u0000")' < "${entriesPath}")
+> +
+> +ret=0
+> +for ((i = 0; i < ${#entries[@]}; i+=5)); do
+> +    src="${entries[$i]}"
+
+I'd think the scales we are dealing with are a bunch smaller.
