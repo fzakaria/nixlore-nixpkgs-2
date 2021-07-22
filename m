@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: init at version 41.7.0.19440
-Date: Thu, 22 Jul 2021 00:37:57 +0000
-Message-ID: <129851.rc674431449@nixpkgs.nixlore.dev>
-In-Reply-To: <129851.patch.29d6b2257a6e@nixpkgs.nixlore.dev>
-References: <129851@nixpkgs.nixlore.dev> <129851.patch.29d6b2257a6e@nixpkgs.nixlore.dev>
+Subject: Re: fonts thin and fc-match monospace is wrong
+Date: Thu, 22 Jul 2021 02:09:45 +0000
+Message-ID: <129711.c884611583@nixpkgs.nixlore.dev>
+In-Reply-To: <129711@nixpkgs.nixlore.dev>
+References: <129711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129851#discussion_r674431449
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129711#issuecomment-884611583
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/webex/default.nix b/pkgs/applications/networking/instant-messengers/webex/default.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +, enableWayland ? false
-> +}:
-> +
-> +let
-> +  inherit (lib) optional;
-> +  name = "Webex";
-> +  binaryName = "CiscoCollabHost";
-> +  versionSpec = builtins.fromJSON (builtins.readFile ./version.json);
-
-Can we just fetch the file instead of having the json file?
+fixed by https://nixpk.gs/pr-tracker.html?pr=129675
