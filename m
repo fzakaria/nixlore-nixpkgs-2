@@ -1,23 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] top-level/release-haskell.nix: add agda packages and test to jobset
-Date: Thu, 22 Jul 2021 13:32:48 +0000
-Message-ID: <130263.rc674798895@nixpkgs.nixlore.dev>
-In-Reply-To: <130263.rc670399334@nixpkgs.nixlore.dev>
-References: <130263@nixpkgs.nixlore.dev> <130263.rc670399334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhythmbox: add support for more features (depend on more libraries)
+Date: Thu, 22 Jul 2021 13:38:58 +0000
+Message-ID: <130118.c884920018@nixpkgs.nixlore.dev>
+In-Reply-To: <130118@nixpkgs.nixlore.dev>
+References: <130118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130263#discussion_r674798895
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130118#issuecomment-884920018
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-> @@ -275,6 +278,8 @@ let
->            jobs.haskellPackages.hopenssl
->            jobs.haskellPackages.hsemail
->            jobs.haskellPackages.hsyslog
-> +          # simple regression test for agda which is updated via haskellPackages
-> +          jobs.nixosTests.agda
+> more gstreamer plugins
 
-Removed from mergeable. One caveat is that the agda packages won't show up in the `maintained` job (which only checks `haskellPackages`). `hydra-report.hs` however should ping the maintainers if I'm not mistaken.
+I thought this would make more sense by extending the default for the `gst_plugins` parameter when we have it already.  It seems to be its purpose, and it would retain the ability for users to `.override` the list.
+
+EDIT: the issue didn't notify me before it closed.
