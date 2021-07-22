@@ -1,27 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: Replace make-etc.sh with nix and bash
-Date: Thu, 22 Jul 2021 19:30:03 +0000
-Message-ID: <131102.rc675104939@nixpkgs.nixlore.dev>
-In-Reply-To: <131102.rc674937610@nixpkgs.nixlore.dev>
-References: <131102@nixpkgs.nixlore.dev> <131102.rc674937610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnschef: init at 0.4
+Date: Thu, 22 Jul 2021 19:31:55 +0000
+Message-ID: <131092.c885178100@nixpkgs.nixlore.dev>
+In-Reply-To: <131092@nixpkgs.nixlore.dev>
+References: <131092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131102#discussion_r675104939
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131092#issuecomment-885178100
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-> @@ -8,21 +8,43 @@ let
-> [...]
-> -
-> -    builder = ./make-etc.sh;
-> -
-> +  etcEntryBuilder = { target, source, mode, user, group, ... }:
-> +    if hasInfix "*" source then
-> +      # If the source name contains '*', perform globbing.
-> +      /* sh */ ''
-> +        mkdir -p "$out/etc/${target}"
-
-We were not on the same page, I fixed that now
+Related to #81418
