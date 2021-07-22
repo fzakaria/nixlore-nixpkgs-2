@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mx-puppet-discord: add module
-Date: Thu, 22 Jul 2021 02:44:15 +0000
-Message-ID: <129749.r712326172@nixpkgs.nixlore.dev>
-In-Reply-To: <129749@nixpkgs.nixlore.dev>
-References: <129749@nixpkgs.nixlore.dev>
+Subject: Re: kodi 19.1 breaks HDMI audio output
+Date: Thu, 22 Jul 2021 07:25:03 +0000
+Message-ID: <129794.c884707984@nixpkgs.nixlore.dev>
+In-Reply-To: <129794@nixpkgs.nixlore.dev>
+References: <129794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129749#pullrequestreview-712326172
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129794#issuecomment-884707984
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@SuperSandro2000 after merge conflicts are resolved are you cool with a merge? I am :+1:
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+This issue seems to have gone away for me with another channel update...
