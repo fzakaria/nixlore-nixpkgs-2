@@ -1,17 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Hentioe" <Hentioe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.tezos-*: init at 8.3
-Date: Thu, 22 Jul 2021 07:57:29 +0000
-Message-ID: <130640.c884723746@nixpkgs.nixlore.dev>
-In-Reply-To: <130640@nixpkgs.nixlore.dev>
-References: <130640@nixpkgs.nixlore.dev>
+Subject: Re: tdesktop 2.8.11 has some bugs in KDE
+Date: Thu, 22 Jul 2021 07:58:28 +0000
+Message-ID: <131022.c884724261@nixpkgs.nixlore.dev>
+In-Reply-To: <131022@nixpkgs.nixlore.dev>
+References: <131022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130640#issuecomment-884723746
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131022#issuecomment-884724261
+X-GitHub-Login: Hentioe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, it's fixed now @vbgl.
+To my surprise, this bug seems to come from the global theme of the Plasma desktop. When I changed some global themes, it disappeared.
 
-I forgot to save without formatting, the file has slightly strange formatting and nixfmt doesn't like it
+I will continue to communicate this issue to the theme developers, and if I find it has nothing to do with NixOS, I will close this issue.
