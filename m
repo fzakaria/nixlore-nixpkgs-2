@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valo: init at 0.2.2
-Date: Wed, 21 Jul 2021 03:12:06 +0000
-Message-ID: <95871.c883852386@nixpkgs.nixlore.dev>
-In-Reply-To: <95871@nixpkgs.nixlore.dev>
-References: <95871@nixpkgs.nixlore.dev>
+Subject: Re: KDE applications over-scaled on HiDPI display
+Date: Thu, 22 Jul 2021 19:31:12 +0000
+Message-ID: <96055.c885177625@nixpkgs.nixlore.dev>
+In-Reply-To: <96055@nixpkgs.nixlore.dev>
+References: <96055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95871#issuecomment-883852386
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96055#issuecomment-885177625
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-correct-nvidia-driver-resolution/14183/2
