@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.synergy: init at 0.5.1
-Date: Thu, 22 Jul 2021 20:41:29 +0000
-Message-ID: <131131.rc675148122@nixpkgs.nixlore.dev>
-In-Reply-To: <131131.patch.4ebfdf3b88d0@nixpkgs.nixlore.dev>
-References: <131131@nixpkgs.nixlore.dev> <131131.patch.4ebfdf3b88d0@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jul 2021 20:44:43 +0000
+Message-ID: <131131.rc675149882@nixpkgs.nixlore.dev>
+In-Reply-To: <131131.rc675148122@nixpkgs.nixlore.dev>
+References: <131131@nixpkgs.nixlore.dev> <131131.rc675148122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131131#discussion_r675148122
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131131#discussion_r675149882
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      (2020) Bioinformatics. https://doi.org/10.1093/bioinformatics/btaa826
 > +    '';
 
-Citations are usually for publications. The users are using the module. Nixpkgs is simply providing it. Thus `longDescription` should not be use for the citation. This should a task the users have to take care.
+Fair enough, removed it :+1:
