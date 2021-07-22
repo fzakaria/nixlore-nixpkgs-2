@@ -1,39 +1,45 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-machete: add test and update script
-Date: Thu, 22 Jul 2021 22:02:36 +0000
-Message-ID: <131141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-machete: enable automatic updates via nix-update
+Date: Thu, 22 Jul 2021 22:02:37 +0000
+Message-ID: <131141.patch.9c5e8eb8da36@nixpkgs.nixlore.dev>
+In-Reply-To: <131141@nixpkgs.nixlore.dev>
+References: <131141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131141/commits/9c5e8eb8da36e44b0f847bee610f941a67fcb38e
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add an update script and a simple version test for `git-machete` to allow fearless automatic updates by @r-ryantm.
-
-I've tried out the update script via `nix-shell ./maintainers/scripts/update.nix --argstr package git-machete` and it works for me.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@pawellipski
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131141
-base-commit: 49f7a7a1f096dc39ce77429e571e620ba44c1e94
+ .../git-and-tools/git-machete/default.nix              | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+index 531d5a547e6e..5913bb33c307 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+@@ -1,6 +1,8 @@
+ { lib, buildPythonApplication, fetchPypi
+ , installShellFiles, pbr
+-, flake8, mock, pycodestyle, pylint, tox }:
++, flake8, mock, pycodestyle, pylint, tox
++, nix-update-script
++}:
+ 
+ buildPythonApplication rec {
+   pname = "git-machete";
+@@ -23,6 +25,12 @@ buildPythonApplication rec {
+       installShellCompletion --zsh --name _git-machete completion/git-machete.completion.zsh
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = pname;
++    };
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/VirtusLab/git-machete";
+     description = "Git repository organizer and rebase/merge workflow automation tool";
