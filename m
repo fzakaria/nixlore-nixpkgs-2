@@ -1,40 +1,40 @@
 From: "dan4ik" <6057430gu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] corearchiver: init at 4.2.0
-Date: Thu, 22 Jul 2021 13:50:35 +0000
-Message-ID: <131081.patch.b866f9e5e9ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libarchive-qt: init at 2.0.4
+Date: Thu, 22 Jul 2021 13:50:36 +0000
+Message-ID: <131081.patch.de7687e73947@nixpkgs.nixlore.dev>
 In-Reply-To: <131081@nixpkgs.nixlore.dev>
 References: <131081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131081/commits/b866f9e5e9ab5f46dc25976af177364c7247e163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131081/commits/de7687e739478df4780e78c0d01f9f4f4f7088bd
 X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/corearchiver/default.nix | 33 +++++++++++++++++++
+ .../libraries/libarchive-qt/default.nix       | 33 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 35 insertions(+)
- create mode 100644 pkgs/tools/archivers/corearchiver/default.nix
+ create mode 100644 pkgs/development/libraries/libarchive-qt/default.nix
 
-diff --git a/pkgs/tools/archivers/corearchiver/default.nix b/pkgs/tools/archivers/corearchiver/default.nix
+diff --git a/pkgs/development/libraries/libarchive-qt/default.nix b/pkgs/development/libraries/libarchive-qt/default.nix
 new file mode 100644
-index 000000000000..217520dde994
+index 000000000000..920cc7efa081
 --- /dev/null
-+++ b/pkgs/tools/archivers/corearchiver/default.nix
++++ b/pkgs/development/libraries/libarchive-qt/default.nix
 @@ -0,0 +1,33 @@
-+{ mkDerivation, lib, fetchFromGitLab, qtbase, libarchive, libarchive-qt, libcprime, cmake, ninja, }:
++{ mkDerivation, lib, fetchFromGitLab, libarchive, xz, zlib, bzip2, cmake, ninja }:
 +
 +mkDerivation rec {
-+  pname = "corearchiver";
-+  version = "4.2.0";
++  pname = "libarchive-qt";
++  version = "2.0.4";
 +
 +  src = fetchFromGitLab {
-+    owner = "cubocore/coreapps";
++    owner = "marcusbritanicus";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-FJGsQp1lbsrvlzKPiTv/FC9RH2+JRwwIvkLDTFW8t5s=";
++    sha256 = "sha256-onTV9dgk6Yl9H35EvA6/8vk1IrYH8vg9OQNVgzkt4q4";
 +  };
 +
 +  nativeBuildInputs = [
@@ -43,30 +43,30 @@ index 000000000000..217520dde994
 +  ];
 +
 +  buildInputs = [
-+    qtbase
-+    libcprime
-+    libarchive-qt
 +    libarchive
++    bzip2
++    zlib
++    xz
 +  ];
 +
 +  meta = with lib; {
-+    description = "Archiver from the C Suite to create and extract archives";
-+    homepage = "https://gitlab.com/cubocore/coreapps/corearchiver";
-+    license = licenses.gpl3Plus;
++    description = "A Qt based archiving solution with libarchive backend";
++    homepage = "https://gitlab.com/marcusbritanicus/libarchive-qt";
++    license = licenses.lgpl3Plus;
 +    maintainers = with maintainers; [ dan4ik605743 ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed1329180b20..e17ddf5e9c6f 100644
+index e17ddf5e9c6f..fc78cd3d094e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1399,6 +1399,8 @@ in
+@@ -16139,6 +16139,8 @@ in
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };
  
-   codeql = callPackage ../development/tools/analysis/codeql { };
- 
-+  corearchiver = libsForQt5.callPackage ../tools/archivers/corearchiver { };
++  libarchive-qt = libsForQt5.callPackage ../development/libraries/libarchive-qt { };
 +
-   container-linux-config-transpiler = callPackage ../development/tools/container-linux-config-transpiler { };
+   libasr = callPackage ../development/libraries/libasr { };
  
-   fedora-backgrounds = callPackage ../data/misc/fedora-backgrounds { };
+   libass = callPackage ../development/libraries/libass { };
