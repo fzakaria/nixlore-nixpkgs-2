@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Timothy DeHerrera" <tim.deh@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-21.05] zsh: fix nixUnstable completions
-Date: Thu, 22 Jul 2021 14:29:19 +0000
-Message-ID: <131086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zsh: remove conflicting nixUnstable completions
+Date: Thu, 22 Jul 2021 14:29:20 +0000
+Message-ID: <131086.patch.a37709b2321c@nixpkgs.nixlore.dev>
+In-Reply-To: <131086@nixpkgs.nixlore.dev>
+References: <131086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131086/commits/a37709b2321c03cc4002e8b3bfc4722481bb09d2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #128649.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit d687fe88fdbb00b89f4e5b82824c7b187659d648)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131086
-base-commit: fd6da5164a8ea21db650617159f0db7f4a7c72b7
+ nixos/modules/programs/zsh/zsh.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+index 049a315c7622..81f1395662a8 100644
+--- a/nixos/modules/programs/zsh/zsh.nix
++++ b/nixos/modules/programs/zsh/zsh.nix
+@@ -279,7 +279,7 @@ in
+     environment.etc.zinputrc.source = ./zinputrc;
+ 
+     environment.systemPackages = [ pkgs.zsh ]
+-      ++ optional cfg.enableCompletion pkgs.nix-zsh-completions;
++      ++ optional (cfg.enableCompletion && ! lib.versionAtLeast (lib.getVersion config.nix.package) "2.4pre") pkgs.nix-zsh-completions;
+ 
+     environment.pathsToLink = optional cfg.enableCompletion "/share/zsh";
+ 
