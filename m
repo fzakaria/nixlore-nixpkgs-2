@@ -1,67 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buku: 4.5 -> 4.6
-Date: Thu, 22 Jul 2021 21:37:09 +0000
-Message-ID: <131140.patch.b47a85441986@nixpkgs.nixlore.dev>
-In-Reply-To: <131140@nixpkgs.nixlore.dev>
-References: <131140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git-machete: add test and update script
+Date: Thu, 22 Jul 2021 22:02:36 +0000
+Message-ID: <131141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131140/commits/b47a85441986b14661fd2109eab6834c6a2b9c55
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131141
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/jarun/buku/releases/tag/v4.6
----
- pkgs/applications/misc/buku/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-index 90bd40e64579..0729df72492b 100644
---- a/pkgs/applications/misc/buku/default.nix
-+++ b/pkgs/applications/misc/buku/default.nix
-@@ -21,20 +21,21 @@ let
-   };
- in
- with python3'.pkgs; buildPythonApplication rec {
--  version = "4.5";
-+  version = "4.6";
-   pname = "buku";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = "buku";
-     rev = "v${version}";
--    sha256 = "1lcq5fk8d5j2kfhn9m5l2hk46v7nj4vfa22m1psz35c9zpw4px8q";
-+    sha256 = "sha256-hr9qiP7SbloigDcs+6KVWu0SOlggMaBr7CCfY8zoJG0=";
-   };
- 
-   checkInputs = [
-     pytestcov
-     hypothesis
-     pytest
-+    pytest-vcr
-     pylint
-     flake8
-     pyyaml
-@@ -75,8 +76,8 @@ with python3'.pkgs; buildPythonApplication rec {
-     # Disables a test which requires internet
-     substituteInPlace tests/test_bukuDb.py \
-       --replace "@pytest.mark.slowtest" "@unittest.skip('skipping')" \
--      --replace "self.assertEqual(shorturl, 'http://tny.im/yt')" "" \
--      --replace "self.assertEqual(url, 'https://www.google.com')" ""
-+      --replace "self.assertEqual(shorturl, \"http://tny.im/yt\")" "" \
-+      --replace "self.assertEqual(url, \"https://www.google.com\")" ""
-     substituteInPlace setup.py \
-       --replace mypy-extensions==0.4.1 mypy-extensions>=0.4.1
-   '';
-@@ -95,7 +96,7 @@ with python3'.pkgs; buildPythonApplication rec {
-     homepage = "https://github.com/jarun/Buku";
-     license = licenses.gpl3;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ matthiasbeyer infinisil ];
-+    maintainers = with maintainers; [ matthiasbeyer infinisil ma27 ];
-   };
- }
- 
+Add an update script and a simple version test for `git-machete` to allow fearless automatic updates by @r-ryantm.
+
+I've tried out the update script via `nix-shell ./maintainers/scripts/update.nix --argstr package git-machete` and it works for me.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@pawellipski
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131141
+base-commit: 49f7a7a1f096dc39ce77429e571e620ba44c1e94
