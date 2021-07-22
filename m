@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgproxy: 2.16.6 -> 2.16.7
-Date: Thu, 22 Jul 2021 16:47:37 +0000
-Message-ID: <130949.r713016179@nixpkgs.nixlore.dev>
-In-Reply-To: <130949@nixpkgs.nixlore.dev>
-References: <130949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.0.228 -> 0.0.229
+Date: Thu, 22 Jul 2021 16:49:38 +0000
+Message-ID: <130703.r713017955@nixpkgs.nixlore.dev>
+In-Reply-To: <130703@nixpkgs.nixlore.dev>
+References: <130703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130949#pullrequestreview-713016179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130703#pullrequestreview-713017955
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 130949 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 130703 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- imgproxy
+- flyctl
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
