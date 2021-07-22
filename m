@@ -1,19 +1,27 @@
-From: "PawelLipski" <PawelLipski@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-machete: add test and update script
-Date: Thu, 22 Jul 2021 22:15:47 +0000
-Message-ID: <131141.r713278062@nixpkgs.nixlore.dev>
-In-Reply-To: <131141@nixpkgs.nixlore.dev>
-References: <131141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtwebengine: 5.15.3 -> 5.15.5
+Date: Thu, 22 Jul 2021 22:15:49 +0000
+Message-ID: <131123.rc675197574@nixpkgs.nixlore.dev>
+In-Reply-To: <131123.patch.4165c1bd85e5@nixpkgs.nixlore.dev>
+References: <131123@nixpkgs.nixlore.dev> <131123.patch.4165c1bd85e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131141#pullrequestreview-713278062
-X-GitHub-Login: PawelLipski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131123#discussion_r675197574
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+> @@ -49,21 +49,17 @@ let
+> [...]
+>        in
+>        {
+>          version = "${branchName}-${lib.substring 0 7 rev}";
+>  
+>          src = fetchgit {
+>            url = "https://github.com/qt/qtwebengine.git";
+> -          sha256 = "1vdgxfbmx4z4qrm2g61dl64gqn3fv5f83jwpp7h1gyfx5z2qvfmv";
+> +          sha256 = "12wf30d34sgn82mbz91xybxyn3j1mhvxda452cfkxm232n1f2kjb";
 
-FWIW, I'm leaving my approval :)
-
-Reviewed-by: PawelLipski <PawelLipski@users.noreply.github.com>
+For some reason the hash is `1kv483dh72vx84zhc526mc9haaifsdf61shs401qmdnhsyxb0skx` on my machine
