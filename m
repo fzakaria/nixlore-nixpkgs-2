@@ -1,37 +1,38 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] agdaPackages: Don't build broken packages on hydra
-Date: Thu, 22 Jul 2021 14:32:06 +0000
-Message-ID: <131089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] agdaPackages: Don't build broken packages on hydra
+Date: Thu, 22 Jul 2021 14:32:07 +0000
+Message-ID: <131089.patch.85e2f849507e@nixpkgs.nixlore.dev>
+In-Reply-To: <131089@nixpkgs.nixlore.dev>
+References: <131089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131089/commits/85e2f849507e3deaa0b52347c438dbb12117aad1
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow-up to https://github.com/NixOS/nixpkgs/pull/130263/files#r674812698
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC @sternenseemann @cdepillabout @alexarice @neosimsim
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131089
-base-commit: 9546f2332ee0d2ffafee712c714c586bf5a22276
+ pkgs/build-support/agda/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+index ed7d11a13147..44d5ebb9f523 100644
+--- a/pkgs/build-support/agda/default.nix
++++ b/pkgs/build-support/agda/default.nix
+@@ -46,6 +46,7 @@ let
+ 
+   defaults =
+     { pname
++    , meta
+     , buildInputs ? []
+     , everythingFile ? "./Everything.agda"
+     , libraryName ? pname
+@@ -76,6 +77,7 @@ let
+           find -not \( -path ${everythingFile} -or -path ${lib.interfaceFile everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
+           runHook postInstall
+         '';
++        meta = if meta.broken or false then meta // { hydraPlatforms = lib.platforms.none; } else meta;
+       };
+ in
+ {
