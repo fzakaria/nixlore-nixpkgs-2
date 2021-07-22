@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libvirt: 7.0.0 -> 7.7.0
-Date: Thu, 22 Jul 2021 09:36:22 +0000
-Message-ID: <130805.rc674644576@nixpkgs.nixlore.dev>
-In-Reply-To: <130805.rc673514468@nixpkgs.nixlore.dev>
-References: <130805@nixpkgs.nixlore.dev> <130805.rc673514468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Evolution etesync
+Date: Thu, 22 Jul 2021 09:37:03 +0000
+Message-ID: <130686.rc674644982@nixpkgs.nixlore.dev>
+In-Reply-To: <130686.patch.7f4f37a0e2b4@nixpkgs.nixlore.dev>
+References: <130686@nixpkgs.nixlore.dev> <130686.patch.7f4f37a0e2b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130805#discussion_r674644576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130686#discussion_r674644982
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-> @@ -32,19 +32,19 @@ let
+> diff --git a/pkgs/development/libraries/libetebase/default.nix b/pkgs/development/libraries/libetebase/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
->      if buildFromTarball then
->        fetchurl {
->          url = "https://libvirt.org/sources/${pname}-${version}.tar.xz";
-> -        sha256 = "12fxkpy7j2qhfxypw9jg3bzdd9xx6vf6x96iy5kjihh89n236f6a";
-> +        sha256 = "sha256-uKEu9zSg6HrHx7yb8H25Yvt8r6yAGcXVTGNCZc+CDNY=";
->        }
->      else
->        fetchgit {
+> +    rev = "v${version}";
+> +    sha256 = "0r6404lgaawwkEsF3HNB+eSJ+nkEeUHUiIKUNxFDAGc=";
+> +  };
+> +
+> +  cargoDeps = rustPlatform.fetchCargoTarball {
+> +    inherit src;
+> +    name = "${pname}-${version}";
+> +    sha256 = "sha256-NN7ouGCfVYyIwTKezROWirmdySaCitbLoIN+FdeSZUE=";
 
-I added those options in #131047
+```suggestion
+    sha256 = "0w04n78b9vjsd1vaz1yrqwr3s7a38qag09qsqc71rvbsar2rmzwz";
+```
