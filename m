@@ -1,27 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: Rework make-etc.sh
-Date: Thu, 22 Jul 2021 13:26:27 +0000
-Message-ID: <131035.rc674793496@nixpkgs.nixlore.dev>
-In-Reply-To: <131035.rc674690587@nixpkgs.nixlore.dev>
-References: <131035@nixpkgs.nixlore.dev> <131035.rc674690587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc: 1.38.1 -> 1.39.0
+Date: Thu, 22 Jul 2021 13:30:09 +0000
+Message-ID: <131021.merged.1626960609@nixpkgs.nixlore.dev>
+In-Reply-To: <131021@nixpkgs.nixlore.dev>
+References: <131021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131035#discussion_r674793496
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/make-etc.sh b/nixos/modules/system/etc/make-etc.sh
-> @@ -1,45 +1,57 @@
-> [...]
-> +# \0-separating the strings ensures **any** character can be part
-> +# of any of the fields (since \0 is not a valid character in paths).
-> +# shellcheck disable=SC2154
-> +readarray -d $'\0' -t entries < <(jq -rj '[.[] | [.source, .target, .mode, .user, .group] | join("\u0000")] | join("\u0000")' < "${entriesPath}")
-> +
-> +ret=0
-> +for ((i = 0; i < ${#entries[@]}; i+=5)); do
-> +    src="${entries[$i]}"
-
-Won't this cause the same problems as https://github.com/svanderburg/node2nix/issues/46#issuecomment-801378717?
+Merged into master as 35e3d5d6aa11f343b5fff108f033ad951c312e85.
