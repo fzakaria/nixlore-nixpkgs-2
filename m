@@ -1,33 +1,37 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.dracula: v1.0.1 -> v2.0.0
-Date: Thu, 22 Jul 2021 16:27:47 +0000
-Message-ID: <131111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.dracula: v1.0.1 -> v2.0.0
+Date: Thu, 22 Jul 2021 16:27:48 +0000
+Message-ID: <131111.patch.1717abe8c817@nixpkgs.nixlore.dev>
+In-Reply-To: <131111@nixpkgs.nixlore.dev>
+References: <131111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131111/commits/1717abe8c8171cb5e3362c9530bab2665c7eb082
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131111
-base-commit: f98bc23805c5956314f0c0359794225a2557088f
+ pkgs/misc/tmux-plugins/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 60d6545ae5f3..b4978e200ab1 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -127,12 +127,12 @@ in rec {
+ 
+   dracula = mkTmuxPlugin rec {
+     pluginName = "dracula";
+-    version = "1.0.1";
++    version = "2.0.0";
+     src = fetchFromGitHub {
+       owner = "dracula";
+       repo = "tmux";
+       rev = "v${version}";
+-      sha256 = "sha256-hq+sKA/EkiKia/31SY1zYPz/bxLuwm6sSrGlip1DULw=";
++      sha256 = "ILs+GMltb2AYNUecFMyQZ/AuETB0PCFF2InSnptVBos=";
+     };
+     meta = with lib; {
+       homepage = "https://draculatheme.com/tmux";
