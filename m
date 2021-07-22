@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-2 -> 7.1.0-4
-Date: Thu, 22 Jul 2021 15:13:18 +0000
-Message-ID: <130547.closed.1626966798@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jul 2021 15:13:22 +0000
+Message-ID: <130547.reopened.1626966802@nixpkgs.nixlore.dev>
 In-Reply-To: <130547@nixpkgs.nixlore.dev>
 References: <130547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
