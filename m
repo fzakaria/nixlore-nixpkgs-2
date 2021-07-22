@@ -1,51 +1,37 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] nixos/tests/sanoid: Improve tests by checking that no permissions are left behind
-Date: Thu, 22 Jul 2021 17:01:29 +0000
-Message-ID: <131118.patch.764e4acee1e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] sanoid: Passthru sanoid tests
+Date: Thu, 22 Jul 2021 17:01:30 +0000
+Message-ID: <131118.patch.bf36e52f64e1@nixpkgs.nixlore.dev>
 In-Reply-To: <131118@nixpkgs.nixlore.dev>
 References: <131118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131118/commits/764e4acee1e0e48383f8fc2648078e5b0828766a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131118/commits/bf36e52f64e1fef287b51d3ff07102bb35a00b8c
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/sanoid.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/tools/backup/sanoid/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/sanoid.nix b/nixos/tests/sanoid.nix
-index 7cef51e42010..3bdbe0a8d8db 100644
---- a/nixos/tests/sanoid.nix
-+++ b/nixos/tests/sanoid.nix
-@@ -85,10 +85,18 @@ in {
-         "chown -R syncoid:syncoid /var/lib/syncoid/",
-     )
+diff --git a/pkgs/tools/backup/sanoid/default.nix b/pkgs/tools/backup/sanoid/default.nix
+index 3a59dcc06408..5c61763f258d 100644
+--- a/pkgs/tools/backup/sanoid/default.nix
++++ b/pkgs/tools/backup/sanoid/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper, zfs
++{ lib, stdenv, fetchFromGitHub, nixosTests, makeWrapper, zfs
+ , perlPackages, procps, which, openssh, mbuffer, pv, lzop, gzip, pigz }:
  
-+    assert len(source.succeed("zfs allow pool")) == 0, "Pool shouldn't have delegated permissions set before snapshotting"
-+    assert len(source.succeed("zfs allow pool/sanoid")) == 0, "Sanoid dataset shouldn't have delegated permissions set before snapshotting"
-+    assert len(source.succeed("zfs allow pool/syncoid")) == 0, "Syncoid dataset shouldn't have delegated permissions set before snapshotting"
-+
-     # Take snapshot with sanoid
-     source.succeed("touch /mnt/pool/sanoid/test.txt")
-     source.systemctl("start --wait sanoid.service")
+ with lib;
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = with perlPackages; [ perl ConfigIniFiles CaptureTiny ];
  
-+    assert len(source.succeed("zfs allow pool")) == 0, "Pool shouldn't have delegated permissions set after snapshotting"
-+    assert len(source.succeed("zfs allow pool/sanoid")) == 0, "Sanoid dataset shouldn't have delegated permissions set after snapshotting"
-+    assert len(source.succeed("zfs allow pool/syncoid")) == 0, "Syncoid dataset shouldn't have delegated permissions set after snapshotting"
++  passthru.tests = nixosTests.sanoid;
 +
-     # Sync snapshots
-     target.wait_for_open_port(22)
-     source.succeed("touch /mnt/pool/syncoid/test.txt")
-@@ -96,5 +104,9 @@ in {
-     target.succeed("cat /mnt/pool/sanoid/test.txt")
-     source.systemctl("start --wait syncoid-pool-syncoid.service")
-     target.succeed("cat /mnt/pool/syncoid/test.txt")
-+
-+    assert len(source.succeed("zfs allow pool")) == 0, "Pool shouldn't have delegated permissions set after syncing snapshots"
-+    assert len(source.succeed("zfs allow pool/sanoid")) == 0, "Sanoid dataset shouldn't have delegated permissions set after syncing snapshots"
-+    assert len(source.succeed("zfs allow pool/syncoid")) == 0, "Syncoid dataset shouldn't have delegated permissions set after syncing snapshots"
-   '';
- })
+   installPhase = ''
+     runHook preInstall
+ 
