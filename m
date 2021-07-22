@@ -1,31 +1,35 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-binary-cache: deprecate phases
-Date: Thu, 22 Jul 2021 16:17:13 +0000
-Message-ID: <131109.patch.121ed6bdf405@nixpkgs.nixlore.dev>
-In-Reply-To: <131109@nixpkgs.nixlore.dev>
-References: <131109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yt-dlp: init at 2021.07.21
+Date: Thu, 22 Jul 2021 16:27:18 +0000
+Message-ID: <131110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131109/commits/121ed6bdf4059f14c095271a24e4d7a754c1c210
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131110
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nix-binary-cache/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/http/nix-binary-cache/default.nix b/pkgs/servers/http/nix-binary-cache/default.nix
-index 5baba231026d..4f26610e10cf 100644
---- a/pkgs/servers/http/nix-binary-cache/default.nix
-+++ b/pkgs/servers/http/nix-binary-cache/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "2014-06-29-1";
-   pname = "nix-binary-cache";
- 
--  phases = ["installPhase"];
-+  dontUnpack = true;
- 
-   installPhase = ''
-     mkdir -p "$out/bin"
+Add new package
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131110
+base-commit: 53bd44342d22b53677b245c15de6e8f8a37718d0
