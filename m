@@ -1,53 +1,51 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] nixos/rl-notes/21.11: Add note about remaining syncoid permissions
-Date: Thu, 22 Jul 2021 17:01:28 +0000
-Message-ID: <131118.patch.bd263441e227@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] nixos/tests/sanoid: Improve tests by checking that no permissions are left behind
+Date: Thu, 22 Jul 2021 17:01:29 +0000
+Message-ID: <131118.patch.764e4acee1e0@nixpkgs.nixlore.dev>
 In-Reply-To: <131118@nixpkgs.nixlore.dev>
 References: <131118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131118/commits/bd263441e227e9fa3022abc518504c7b6086b413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131118/commits/764e4acee1e0e48383f8fc2648078e5b0828766a
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../from_md/release-notes/rl-2111.section.xml       | 13 +++++++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md   |  2 ++
- 2 files changed, 15 insertions(+)
+ nixos/tests/sanoid.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index f573f7313652..9dd98a5262f8 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -702,6 +702,19 @@
-           option.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The
-+          <link xlink:href="options.html#opt-services.syncoid.enable">services.syncoid.enable</link>
-+          module now properly drops ZFS permissions after usage. Before
-+          it delegated permissions to whole pools instead of datasets
-+          and didn’t clean up after execution. You can manually look
-+          this up for your pools by running
-+          <literal>zfs allow your-pool-name</literal> and use
-+          <literal>zfs unallow syncoid your-pool-name</literal> to clean
-+          this up.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
- </section>
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 5e379ad6fd1f..12e1a9384331 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -183,3 +183,5 @@ pt-services.clipcat.enable).
-   - NSS modules which should come after `dns` should use mkAfter.
+diff --git a/nixos/tests/sanoid.nix b/nixos/tests/sanoid.nix
+index 7cef51e42010..3bdbe0a8d8db 100644
+--- a/nixos/tests/sanoid.nix
++++ b/nixos/tests/sanoid.nix
+@@ -85,10 +85,18 @@ in {
+         "chown -R syncoid:syncoid /var/lib/syncoid/",
+     )
  
- - The [networking.wireless.iwd](options.html#opt-networking.wireless.iwd.enable) module has a new [networking.wireless.iwd.settings](options.html#opt-networking.wireless.iwd.settings) option.
++    assert len(source.succeed("zfs allow pool")) == 0, "Pool shouldn't have delegated permissions set before snapshotting"
++    assert len(source.succeed("zfs allow pool/sanoid")) == 0, "Sanoid dataset shouldn't have delegated permissions set before snapshotting"
++    assert len(source.succeed("zfs allow pool/syncoid")) == 0, "Syncoid dataset shouldn't have delegated permissions set before snapshotting"
 +
-+- The [services.syncoid.enable](options.html#opt-services.syncoid.enable) module now properly drops ZFS permissions after usage. Before it delegated permissions to whole pools instead of datasets and didn't clean up after execution. You can manually look this up for your pools by running `zfs allow your-pool-name` and use `zfs unallow syncoid your-pool-name` to clean this up.
+     # Take snapshot with sanoid
+     source.succeed("touch /mnt/pool/sanoid/test.txt")
+     source.systemctl("start --wait sanoid.service")
+ 
++    assert len(source.succeed("zfs allow pool")) == 0, "Pool shouldn't have delegated permissions set after snapshotting"
++    assert len(source.succeed("zfs allow pool/sanoid")) == 0, "Sanoid dataset shouldn't have delegated permissions set after snapshotting"
++    assert len(source.succeed("zfs allow pool/syncoid")) == 0, "Syncoid dataset shouldn't have delegated permissions set after snapshotting"
++
+     # Sync snapshots
+     target.wait_for_open_port(22)
+     source.succeed("touch /mnt/pool/syncoid/test.txt")
+@@ -96,5 +104,9 @@ in {
+     target.succeed("cat /mnt/pool/sanoid/test.txt")
+     source.systemctl("start --wait syncoid-pool-syncoid.service")
+     target.succeed("cat /mnt/pool/syncoid/test.txt")
++
++    assert len(source.succeed("zfs allow pool")) == 0, "Pool shouldn't have delegated permissions set after syncing snapshots"
++    assert len(source.succeed("zfs allow pool/sanoid")) == 0, "Sanoid dataset shouldn't have delegated permissions set after syncing snapshots"
++    assert len(source.succeed("zfs allow pool/syncoid")) == 0, "Syncoid dataset shouldn't have delegated permissions set after syncing snapshots"
+   '';
+ })
