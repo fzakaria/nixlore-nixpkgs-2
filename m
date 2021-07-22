@@ -1,52 +1,42 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.38.2 -> 0.38.3
-Date: Thu, 22 Jul 2021 00:30:16 +0000
-Message-ID: <130917.c884582655@nixpkgs.nixlore.dev>
-In-Reply-To: <130917@nixpkgs.nixlore.dev>
-References: <130917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tidyp: revert to fetchurl
+Date: Thu, 22 Jul 2021 00:30:45 +0000
+Message-ID: <130999.rc674429500@nixpkgs.nixlore.dev>
+In-Reply-To: <130999.rc674428062@nixpkgs.nixlore.dev>
+References: <130999@nixpkgs.nixlore.dev> <130999.rc674428062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130917#issuecomment-884582655
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130999#discussion_r674429500
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130917` at 0c98dd91 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/tidyp/default.nix b/pkgs/development/libraries/tidyp/default.nix
+> @@ -1,14 +1,12 @@
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "petdance";
+> -    repo = "tidyp";
+> -    rev = version;
+> -    sha256 = "0jslskziwzk4hb6i640fvpnbv2zxrvim6pdx2gwx5wyc64aviskc";
+> +  src = fetchurl {
+> +    url = "https://github.com/downloads/petdance/tidyp/${pname}-${version}.tar.gz";
 
-  1 package built successfully:
+No, still seems fine:
 
-- dnsproxy
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
 ```
-   |
-21 |     license = licenses.gpl3;
-   |     ^
-```
---------
+grahamc@hyperchicken:~/projects/github.com/NixOS/nixpkgs/ > curl -L https://github.com/downloads/petdance/tidyp/tidyp-1.04.tar.gz --output foo
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   426  100   426    0     0    460      0 --:--:-- --:--:-- --:--:--   460
+100  647k  100  647k    0     0   464k      0  0:00:01  0:00:01 --:--:-- 2900k
+grahamc@hyperchicken:~/projects/github.com/NixOS/nixpkgs/ > sha256sum foo
+20b0fad32c63575bd4685ed09b8c5ca222bbc7b15284210d4b576d0223f0b338  foo
 
-Result of `nixpkgs-review pr 130917` at 0c98dd91 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+grahamc@hyperchicken:~/projects/github.com/NixOS/nixpkgs/ > sha256sum /nix/store/gbwl81l8rkypk47bi7y3bh70sk66rp0x-tidyp-1.04.tar.gz
+20b0fad32c63575bd4685ed09b8c5ca222bbc7b15284210d4b576d0223f0b338  /nix/store/gbwl81l8rkypk47bi7y3bh70sk66rp0x-tidyp-1.04.tar.gz
 
-- dnsproxy
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
-```
-   |
-21 |     license = licenses.gpl3;
-   |     ^
 ```
