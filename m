@@ -1,33 +1,74 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strawberry: cleanup
-Date: Thu, 22 Jul 2021 00:22:38 +0000
-Message-ID: <130998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strawberry: cleanup
+Date: Thu, 22 Jul 2021 00:22:39 +0000
+Message-ID: <130998.patch.e133ff645ebc@nixpkgs.nixlore.dev>
+In-Reply-To: <130998@nixpkgs.nixlore.dev>
+References: <130998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130998/commits/e133ff645ebcda2e2da6cecaad6d6a85b542d970
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130998
-base-commit: 387621c59bd39bf942681f95663b7cdebbf0d153
+ .../applications/audio/strawberry/default.nix | 23 ++++++++-----------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
+index 8fb3bda683fe..6cc55650220a 100644
+--- a/pkgs/applications/audio/strawberry/default.nix
++++ b/pkgs/applications/audio/strawberry/default.nix
+@@ -19,19 +19,19 @@
+ , protobuf
+ , sqlite
+ , taglib
+-, libpulseaudio ? null
+-, libselinux ? null
+-, libsepol ? null
+-, p11-kit ? null
+-, util-linux ? null
++, libpulseaudio
++, libselinux
++, libsepol
++, p11-kit
++, util-linux
+ , qtbase
+ , qtx11extras
+ , qttools
+ , withGstreamer ? true
+ , glib-networking
+-, gst_all_1 ? null
++, gst_all_1
+ , withVlc ? true
+-, libvlc ? null
++, libvlc
+ }:
+ 
+ mkDerivation rec {
+@@ -62,21 +62,18 @@ mkDerivation rec {
+     taglib
+     qtbase
+     qtx11extras
+-  ]
+-  ++ lib.optionals stdenv.isLinux [
++  ] ++ lib.optionals stdenv.isLinux [
+     libpulseaudio
+     libselinux
+     libsepol
+     p11-kit
+-  ]
+-  ++ lib.optionals withGstreamer (with gst_all_1; [
++  ] ++ lib.optionals withGstreamer (with gst_all_1; [
+     glib-networking
+     gstreamer
+     gst-plugins-base
+     gst-plugins-good
+     gst-plugins-ugly
+-  ])
+-  ++ lib.optional withVlc libvlc;
++  ]) ++ lib.optional withVlc libvlc;
+ 
+   nativeBuildInputs = [
+     cmake
