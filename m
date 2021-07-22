@@ -1,15 +1,15 @@
-From: "PawelLipski" <PawelLipski@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-machete: 3.2.1 -> 3.3.0
-Date: Thu, 22 Jul 2021 22:13:49 +0000
-Message-ID: <130934.c885270110@nixpkgs.nixlore.dev>
-In-Reply-To: <130934@nixpkgs.nixlore.dev>
-References: <130934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.18.372 -> 0.18.455
+Date: Thu, 22 Jul 2021 22:40:07 +0000
+Message-ID: <130950.merged.1626993607@nixpkgs.nixlore.dev>
+In-Reply-To: <130950@nixpkgs.nixlore.dev>
+References: <130950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130934#issuecomment-885270110
-X-GitHub-Login: PawelLipski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130950
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow thanks a lot! 🎉
+Merged into master as 1f64e3fb9665a61793550d07d26b675f9693714f.
