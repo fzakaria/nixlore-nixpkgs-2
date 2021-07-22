@@ -1,36 +1,38 @@
-From: "Marcos Benevides" <marcos.schonfinkel@protonmail.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.tesserocr: 2.5.1 -> 2.5.2
-Date: Thu, 22 Jul 2021 13:24:22 +0000
-Message-ID: <131077.patch.1db273c52ebd@nixpkgs.nixlore.dev>
-In-Reply-To: <131077@nixpkgs.nixlore.dev>
-References: <131077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "llvm_12: disable failing 'DebugInfo/X86/vla-multi.ll' on armv7l"
+Date: Thu, 22 Jul 2021 13:30:11 +0000
+Message-ID: <131078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131077/commits/1db273c52ebd8563022b506241894d70de1e6f5b
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131078
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tesserocr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reverts commit 68bc5b42240c796849212757008b1320acd04670.
 
-diff --git a/pkgs/development/python-modules/tesserocr/default.nix b/pkgs/development/python-modules/tesserocr/default.nix
-index df1b02283043..0b21e17f96b0 100644
---- a/pkgs/development/python-modules/tesserocr/default.nix
-+++ b/pkgs/development/python-modules/tesserocr/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage rec {
-   pname = "tesserocr";
--  version = "2.5.1";
-+  version = "2.5.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0cc7d4r11z26rhcwpmcc42fi9kr3f20nq5pk84jrczr18i0g99mh";
-+    sha256 = "1bmj76gi8401lcqdaaznfmz9yf11myy1bzivqwwq08z3dwzxswck";
-   };
- 
-   nativeBuildInputs = [ cython pkg-config ];
+###### Motivation for this change
+9a761a4fc8f0b07c6162e334b34c69ddd9c754e8 removes 'DebugInfo/X86/vla-multi.ll' on all platforms.
+
+This should fix build on armv7l: https://hydra.cons.org.nz/build/16554/nixlog/1/tail.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131078
+base-commit: 35e3d5d6aa11f343b5fff108f033ad951c312e85
