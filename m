@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.278.0 -> 2.279.0
-Date: Thu, 22 Jul 2021 17:32:00 +0000
-Message-ID: <131091.r713056114@nixpkgs.nixlore.dev>
-In-Reply-To: <131091@nixpkgs.nixlore.dev>
-References: <131091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.19.1 -> 0.19.2
+Date: Thu, 22 Jul 2021 17:35:36 +0000
+Message-ID: <131095.r713059308@nixpkgs.nixlore.dev>
+In-Reply-To: <131095@nixpkgs.nixlore.dev>
+References: <131095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131091#pullrequestreview-713056114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131095#pullrequestreview-713059308
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 131091 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 131095 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- github-runner
+- trivy
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
