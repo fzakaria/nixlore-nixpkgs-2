@@ -1,8 +1,8 @@
 From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] coreaction: init at 4.2.0
-Date: Thu, 22 Jul 2021 03:47:36 +0000
-Message-ID: <130820.closed.1626925656@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jul 2021 03:55:53 +0000
+Message-ID: <130820.reopened.1626926153@nixpkgs.nixlore.dev>
 In-Reply-To: <130820@nixpkgs.nixlore.dev>
 References: <130820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
