@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zen-kernels: 5.12.14 -> 5.12.19
-Date: Thu, 22 Jul 2021 16:04:06 +0000
-Message-ID: <131034.c885031327@nixpkgs.nixlore.dev>
-In-Reply-To: <131034@nixpkgs.nixlore.dev>
-References: <131034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] lha: init at 2021-07-01
+Date: Thu, 22 Jul 2021 16:14:20 +0000
+Message-ID: <130992.c885038903@nixpkgs.nixlore.dev>
+In-Reply-To: <130992@nixpkgs.nixlore.dev>
+References: <130992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131034#issuecomment-885031327
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130992#issuecomment-885038903
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 no. Their release lags behinds significantly (the regular kernels shouldn't be held back by that) and releases aren't always stable when they come out.
+Ah, it finally completed (except for the darwin build, which is having problems for the last few days). Merging.
