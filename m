@@ -1,34 +1,31 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seyren: deprecate phases
-Date: Thu, 22 Jul 2021 21:05:37 +0000
-Message-ID: <131137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seyren: deprecate phases
+Date: Thu, 22 Jul 2021 21:05:38 +0000
+Message-ID: <131137.patch.8e96972790a8@nixpkgs.nixlore.dev>
+In-Reply-To: <131137@nixpkgs.nixlore.dev>
+References: <131137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131137/commits/8e96972790a80ca3a8f1829076822066f67120fb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131137
-base-commit: 100d7db8d05f9ce17e86ec94a000c99d34ae6674
+ pkgs/servers/monitoring/seyren/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/monitoring/seyren/default.nix b/pkgs/servers/monitoring/seyren/default.nix
+index 4dd90cacb8bf..a94de966e4d3 100644
+--- a/pkgs/servers/monitoring/seyren/default.nix
++++ b/pkgs/servers/monitoring/seyren/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1fixij04n8hgmaj8kw8i6vclwyd6n94x0n6ify73ynm6dfv8g37x";
+   };
+ 
+-  phases = ["installPhase"];
++  dontUnpack = true;
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ jre ];
