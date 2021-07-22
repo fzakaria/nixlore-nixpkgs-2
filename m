@@ -1,25 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: add patch for CVE-2020-14387
-Date: Thu, 22 Jul 2021 00:56:18 +0000
-Message-ID: <130545.c884591153@nixpkgs.nixlore.dev>
-In-Reply-To: <130545@nixpkgs.nixlore.dev>
-References: <130545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aether: init at 2.0.0-dev.15
+Date: Thu, 22 Jul 2021 00:57:53 +0000
+Message-ID: <130105.rc674436788@nixpkgs.nixlore.dev>
+In-Reply-To: <130105.patch.8b9bd1657a9d@nixpkgs.nixlore.dev>
+References: <130105@nixpkgs.nixlore.dev> <130105.patch.8b9bd1657a9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130545#issuecomment-884591153
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130105#discussion_r674436788
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/networking/aether/default.nix b/pkgs/applications/networking/aether/default.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  pname = "aether";
+> +  version = "2.0.0-dev.15";
+> +
+> +  srcs = [
+> +    (fetchurl {
+> +      url = "https://static.getaether.net/Releases/Aether-${version}/2011262249.19338c93/linux/Aether-${version}%2B2011262249.19338c93.tar.gz";
+> +      sha256 = "1hi8w83zal3ciyzg2m62shkbyh6hj7gwsidg3dn88mhfy68himf7";
+> +      name = "aether-tarball.tar.gz";
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin staging-21.05
-git worktree add -d .worktree/backport-130545-to-staging-21.05 origin/staging-21.05
-cd .worktree/backport-130545-to-staging-21.05
-git checkout -b backport-130545-to-staging-21.05
-ancref=$(git merge-base 09be4e7750385071130d8c08413afbff792ca53b a08ee2292caa8a676332c695d7d46bd38c235931)
-git cherry-pick -x $ancref..a08ee2292caa8a676332c695d7d46bd38c235931
+```suggestion
+      # % in the filename causes an error
+      name = "aether-tarball.tar.gz";
 ```
