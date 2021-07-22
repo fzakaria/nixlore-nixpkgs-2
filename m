@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-ecard: deprecate phases
-Date: Thu, 22 Jul 2021 14:50:46 +0000
-Message-ID: <130765.merged.1626965446@nixpkgs.nixlore.dev>
-In-Reply-To: <130765@nixpkgs.nixlore.dev>
-References: <130765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openrazer: Change plugdev group to openrazer
+Date: Thu, 22 Jul 2021 14:51:14 +0000
+Message-ID: <130625.c884975717@nixpkgs.nixlore.dev>
+In-Reply-To: <130625@nixpkgs.nixlore.dev>
+References: <130625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130765
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130625#issuecomment-884975717
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db6dfe5f75a2819ffa1182e608d3c11a0887a308.
+> Not sure why this targets staging, it does not need to. Generally we target staging when there are >500 rebuilds.
+> 
+> Please rebase on master.
+
+I read somewhere in the docs that breaking changes should be put in staging. I've mucked something up during the rebase now though, one sec
