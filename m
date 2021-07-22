@@ -1,39 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylitterbot: 2021.5.0 -> 2021.7.2
-Date: Thu, 22 Jul 2021 09:08:36 +0000
-Message-ID: <131040.patch.ea8547b18044@nixpkgs.nixlore.dev>
-In-Reply-To: <131040@nixpkgs.nixlore.dev>
-References: <131040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] override ap-normalize version with 0.1.0.1
+Date: Thu, 22 Jul 2021 09:14:16 +0000
+Message-ID: <130946.rc674629462@nixpkgs.nixlore.dev>
+In-Reply-To: <130946.rc674439394@nixpkgs.nixlore.dev>
+References: <130946@nixpkgs.nixlore.dev> <130946.rc674439394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131040/commits/ea8547b18044244a90b1043f970455692893f82e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130946#discussion_r674629462
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylitterbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/misc/haskell/ap-normalize/default.nix b/pkgs/development/misc/haskell/ap-normalize/default.nix
+> @@ -0,0 +1,17 @@
+> +{ mkDerivation, base, fetchgit, inspection-testing, lib
+> +, transformers
+> +}:
+> +mkDerivation {
+> +  pname = "ap-normalize";
+> +  version = "0.1.0.1";
+> +  src = fetchgit {
 
-diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
-index 9390461a2fef..4e22d52a4c8f 100644
---- a/pkgs/development/python-modules/pylitterbot/default.nix
-+++ b/pkgs/development/python-modules/pylitterbot/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pylitterbot";
--  version = "2021.5.0";
-+  version = "2021.7.2";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "natekspencer";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-EiHdyjGYddtvciiwu2kpIBfUGvIJr38/8oJLFVzoRKE=";
-+    sha256 = "0hnjqj9n2sq1jhiwdrw2aayhyz94cwjxniiak2h1nxh2q0nzigh3";
-   };
- 
-   propagatedBuildInputs = [
+As said [above](https://github.com/NixOS/nixpkgs/pull/130946#discussion_r674075476), regenerating the file using `cabal2nix` will cause it to fetch the sdist tarball from hackage, which is preferrable in every way.
