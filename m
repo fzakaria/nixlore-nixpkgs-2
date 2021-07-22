@@ -1,15 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-07-21 -> 2021-07-22
-Date: Thu, 22 Jul 2021 20:06:05 +0000
-Message-ID: <131107.merged.1626984365@nixpkgs.nixlore.dev>
-In-Reply-To: <131107@nixpkgs.nixlore.dev>
-References: <131107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastapi: 0.65.2 -> 0.67.0
+Date: Thu, 22 Jul 2021 20:11:06 +0000
+Message-ID: <131127.c885200796@nixpkgs.nixlore.dev>
+In-Reply-To: <131127@nixpkgs.nixlore.dev>
+References: <131127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131107
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131127#issuecomment-885200796
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40f39ea04ae8eea2e256bee3ff8010a213b535d4.
+Result of `nixpkgs-review pr 131127` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- dyndnsc
+- python38Packages.dependency-injector
+- python38Packages.fastapi
+- python38Packages.json-logging
+- python38Packages.slowapi
+- python39Packages.dependency-injector
+- python39Packages.fastapi
+- python39Packages.json-logging
+- python39Packages.slowapi
+- theharvester
