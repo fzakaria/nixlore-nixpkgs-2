@@ -1,54 +1,62 @@
 From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tuxguitar: Ensure that tuxguitar is launched with java 8 comtabilbe jre and libraries as greate java version is not supported
-Date: Thu, 22 Jul 2021 05:23:18 +0000
-Message-ID: <131028.patch.fb078769cac9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tuxguitar: Added test to verify application starts without problems
+Date: Thu, 22 Jul 2021 05:23:19 +0000
+Message-ID: <131028.patch.ff2ad473eece@nixpkgs.nixlore.dev>
 In-Reply-To: <131028@nixpkgs.nixlore.dev>
 References: <131028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131028/commits/fb078769cac99c8c76f16dd65452436213a95a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131028/commits/ff2ad473eece31acf47d44e27ba7c7e0e8c1acb0
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/music/tuxguitar/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                       | 5 ++++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/tuxguitar.nix | 24 ++++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 nixos/tests/tuxguitar.nix
 
-diff --git a/pkgs/applications/editors/music/tuxguitar/default.nix b/pkgs/applications/editors/music/tuxguitar/default.nix
-index a48b5eae3de3..30a40f0d613b 100644
---- a/pkgs/applications/editors/music/tuxguitar/default.nix
-+++ b/pkgs/applications/editors/music/tuxguitar/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, swt, jdk, makeWrapper, alsa-lib, jack2, fluidsynth, libpulseaudio }:
-+{ lib, stdenv, fetchurl, swt, jre, makeWrapper, alsa-lib, jack2, fluidsynth, libpulseaudio }:
- 
- let metadata = assert stdenv.hostPlatform.system == "i686-linux" || stdenv.hostPlatform.system == "x86_64-linux";
-   if stdenv.hostPlatform.system == "i686-linux" then
-@@ -26,7 +26,7 @@ in stdenv.mkDerivation rec {
-     ln -s $out/share $out/bin/share
- 
-     wrapProgram $out/bin/tuxguitar \
--      --set JAVA "${jdk}/bin/java" \
-+      --set JAVA "${jre}/bin/java" \
-       --prefix LD_LIBRARY_PATH : "$out/lib/:${lib.makeLibraryPath [ swt alsa-lib jack2 fluidsynth libpulseaudio ]}" \
-       --prefix CLASSPATH : "${swt}/jars/swt.jar:$out/lib/tuxguitar.jar:$out/lib/itext.jar"
-   '';
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 44319d78c812..0bc0458bf595 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27500,7 +27500,10 @@ in
- 
-   tut = callPackage ../applications/misc/tut { };
- 
--  tuxguitar = callPackage ../applications/editors/music/tuxguitar { };
-+  tuxguitar = callPackage ../applications/editors/music/tuxguitar {
-+    jre = jre8;
-+    swt = swt_jdk8;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0e2104a20e2d..d6ef7d42431f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -440,6 +440,7 @@ in
+   txredisapi = handleTest ./txredisapi.nix {};
+   tuptime = handleTest ./tuptime.nix {};
+   turbovnc-headless-server = handleTest ./turbovnc-headless-server.nix {};
++  tuxguitar = handleTest ./tuxguitar.nix {};
+   ucarp = handleTest ./ucarp.nix {};
+   ucg = handleTest ./ucg.nix {};
+   udisks2 = handleTest ./udisks2.nix {};
+diff --git a/nixos/tests/tuxguitar.nix b/nixos/tests/tuxguitar.nix
+new file mode 100644
+index 000000000000..6586132d3cd4
+--- /dev/null
++++ b/nixos/tests/tuxguitar.nix
+@@ -0,0 +1,24 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "tuxguitar";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ asbachb ];
 +  };
- 
-   twister = callPackage ../applications/networking/p2p/twister { };
- 
++
++  machine = { config, pkgs, ... }: {
++    imports = [
++      ./common/x11.nix
++    ];
++
++    services.xserver.enable = true;
++
++    environment.systemPackages = [ pkgs.tuxguitar ];
++  };
++
++  testScript = ''
++    machine.wait_for_x()
++    machine.succeed("tuxguitar &")
++    machine.wait_for_window("TuxGuitar - Untitled.tg")
++    machine.sleep(1)
++    machine.screenshot("tuxguitar")
++  '';
++})
