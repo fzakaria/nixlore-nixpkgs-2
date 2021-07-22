@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: 2.0.1 -> 2.0.10
-Date: Thu, 22 Jul 2021 08:57:21 +0000
-Message-ID: <130723.merged.1626944241@nixpkgs.nixlore.dev>
-In-Reply-To: <130723@nixpkgs.nixlore.dev>
-References: <130723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptimed nixos/uptimed: switch to /var/lib/ and fix perms
+Date: Thu, 22 Jul 2021 08:59:11 +0000
+Message-ID: <131020.rc674619037@nixpkgs.nixlore.dev>
+In-Reply-To: <131020.patch.bd8eeec9c0e8@nixpkgs.nixlore.dev>
+References: <131020@nixpkgs.nixlore.dev> <131020.patch.bd8eeec9c0e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130723
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131020#discussion_r674619037
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3625695405a4d41a0bf580c6a9a7d1876210f4cb.
+> diff --git a/nixos/modules/services/system/uptimed.nix b/nixos/modules/services/system/uptimed.nix
+> @@ -21,12 +21,21 @@ in
+>    };
+>  
+>    config = mkIf cfg.enable {
+> +
+> +    environment.systemPackages = [ pkgs.uptimed ];
+> +
+> +    systemd.tmpfiles.rules = [
+> +      "d '${stateDir}' 0775 uptimed uptimed"
+
+Since it's always in /var/lib, you could also set `StateDirectory = "uptimed"` in the service instead
