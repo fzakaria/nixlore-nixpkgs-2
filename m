@@ -1,27 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aether: init at 2.0.0-dev.15
-Date: Thu, 22 Jul 2021 06:50:59 +0000
-Message-ID: <130105.c884692734@nixpkgs.nixlore.dev>
-In-Reply-To: <130105@nixpkgs.nixlore.dev>
-References: <130105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Pantheon 6.0.2
+Date: Thu, 22 Jul 2021 07:02:30 +0000
+Message-ID: <130380.c884697344@nixpkgs.nixlore.dev>
+In-Reply-To: <130380@nixpkgs.nixlore.dev>
+References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130105#issuecomment-884692734
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-884697344
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @roberth Seem like a check for some inferior, proprietary OS got stuck. Is there something I can do about it?
+> Settings app crash when click Universal Access.
 
-The problem is with our tooling. To be honest, I don't know the exact status of the ofborg x86_64-darwin builders, but I'm pretty sure it's not because of the operating system.
+Not able to reproduce this yet. :-( Would you like to try running `io.elementary.switchboard` from the terminal and click on Universal Access and see if the terminal ouputs anything unusual? A possible reason for this is that `wingpanel-indicator-a11y` is not available on the system, which I should have packaged in 5be6209d66b08202b14c256eca8bb9159ded4626. :-( 
 
-You can ignore the darwin commit status because you didn't package for it and `meta.platforms` is correct.
-
-> some inferior, proprietary OS
-
-Please don't make a fool of yourself.
-
-Also, complacency is a real problem for open source if "it" wants to compete in the OS arena. It's not the root cause though and I won't blame any individual for it.
-
-But hey, let's enjoy ourselves :)
+![2021-07-22 14-54-49 的屏幕截图](https://user-images.githubusercontent.com/20080233/126600312-f18a3568-5c07-48da-8ad3-3a88639977a1.png)
