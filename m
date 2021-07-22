@@ -1,19 +1,19 @@
-From: "PawelLipski" <PawelLipski@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-machete: 3.2.1 -> 3.3.0
-Date: Thu, 22 Jul 2021 20:38:53 +0000
-Message-ID: <130934.c885217205@nixpkgs.nixlore.dev>
-In-Reply-To: <130934@nixpkgs.nixlore.dev>
-References: <130934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clight: 4.5 -> 4.6
+Date: Thu, 22 Jul 2021 20:40:22 +0000
+Message-ID: <130677.r713216011@nixpkgs.nixlore.dev>
+In-Reply-To: <130677@nixpkgs.nixlore.dev>
+References: <130677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130934#issuecomment-885217205
-X-GitHub-Login: PawelLipski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130677#pullrequestreview-713216011
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh okay, I see some very old PRs from the past...
+Approved.
 
-![image](https://user-images.githubusercontent.com/3383210/126706364-615d2dbf-48e2-47b1-98e2-3f059ab36f01.png)
+Working fine locally for me.
 
-so probably RyanTM is running all the time, but still, with our bot we can make the update as soon as possible. Now I remember :)
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
