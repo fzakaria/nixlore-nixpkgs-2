@@ -1,36 +1,39 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] privacyidea: fix migration command
-Date: Thu, 22 Jul 2021 12:39:34 +0000
-Message-ID: <131071.patch.62030c17dc51@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] privacyidea: 3.6 -> 3.6.1
+Date: Thu, 22 Jul 2021 12:39:35 +0000
+Message-ID: <131071.patch.9b86def2fcc5@nixpkgs.nixlore.dev>
 In-Reply-To: <131071@nixpkgs.nixlore.dev>
 References: <131071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131071/commits/62030c17dc51c56b042fa6d9cf8a7063b1f2f833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131071/commits/9b86def2fcc53a7b9ba6a4c06f2da3e2f983ef47
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ChangeLog: https://github.com/privacyidea/privacyidea/blob/v3.6.1/Changelog
 ---
- pkgs/applications/misc/privacyidea/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/misc/privacyidea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/privacyidea/default.nix b/pkgs/applications/misc/privacyidea/default.nix
-index 41ddec76464b..302c8ce42eb7 100644
+index 302c8ce42eb7..98bb6d02ebd1 100644
 --- a/pkgs/applications/misc/privacyidea/default.nix
 +++ b/pkgs/applications/misc/privacyidea/default.nix
-@@ -12,6 +12,13 @@ let
-           sha256 = "ebbb777cbf9312359b897bf81ba00dae0f5cb69fba2a18265dcc18a6f5ef7519";
-         };
-       });
-+      flask_migrate = super.flask_migrate.overridePythonAttrs (oldAttrs: rec {
-+        version = "2.7.0";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "ae2f05671588762dd83a21d8b18c51fe355e86783e24594995ff8d7380dffe38";
-+        };
-+      });
-       werkzeug = self.callPackage ../../../development/python-modules/werkzeug/1.nix { };
-       flask = self.callPackage ../../../development/python-modules/flask/1.nix { };
-     };
+@@ -26,13 +26,13 @@ let
+ in
+ python3'.pkgs.buildPythonPackage rec {
+   pname = "privacyIDEA";
+-  version = "3.6";
++  version = "3.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-yywkQ3TdBzRMbJGY0Seaprztgt0JrCAbgqosMQ5fcQM=";
++    sha256 = "sha256-NRfTEZ/6K6xLP+wcT6o54wqk/EyWTiiC9W1KDgaAEbg=";
+     fetchSubmodules = true;
+   };
+ 
