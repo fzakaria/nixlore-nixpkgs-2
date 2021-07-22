@@ -1,35 +1,38 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amdvlk: 2021.Q3.1 -> 2021.Q3.2
-Date: Thu, 22 Jul 2021 12:42:09 +0000
-Message-ID: <131072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amdvlk: 2021.Q3.1 -> 2021.Q3.2
+Date: Thu, 22 Jul 2021 12:42:10 +0000
+Message-ID: <131072.patch.4b577a328361@nixpkgs.nixlore.dev>
+In-Reply-To: <131072@nixpkgs.nixlore.dev>
+References: <131072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131072/commits/4b577a328361b6b5af389eaf794d65f75ccee187
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-2021.Q3.2 was published: https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2021.Q3.2
-
-###### Things done
-
-- [x] Tested vkcube
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131072
-base-commit: f102bcee7d1f3f607ad502dfe346f4d4066e534a
+ pkgs/development/libraries/amdvlk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
+index 3978f380a3b6..e7cbd0f006d2 100644
+--- a/pkgs/development/libraries/amdvlk/default.nix
++++ b/pkgs/development/libraries/amdvlk/default.nix
+@@ -21,13 +21,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "amdvlk";
+-  version = "2021.Q3.1";
++  version = "2021.Q3.2";
+ 
+   src = fetchRepoProject {
+     name = "${pname}-src";
+     manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
+     rev = "refs/tags/v-${version}";
+-    sha256 = "HisJsG27UvVbe0w8zzZArqioQQRxfuK2TPEWggV3TNA=";
++    sha256 = "q860VD6hUs1U9mlkj/vqkLT/4zqGqQl4JI/flyDwhC8=";
+   };
+ 
+   buildInputs = [
