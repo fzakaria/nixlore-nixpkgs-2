@@ -1,22 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgproxy: 2.16.6 -> 2.16.7
-Date: Thu, 22 Jul 2021 11:07:28 +0000
-Message-ID: <130949.c884829653@nixpkgs.nixlore.dev>
-In-Reply-To: <130949@nixpkgs.nixlore.dev>
-References: <130949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgitlab: add deepClone, fetchSubmodules, leaveDotGit arguments
+Date: Thu, 22 Jul 2021 11:08:26 +0000
+Message-ID: <131047.rc674700793@nixpkgs.nixlore.dev>
+In-Reply-To: <131047.patch.94848bd43075@nixpkgs.nixlore.dev>
+References: <131047@nixpkgs.nixlore.dev> <131047.patch.94848bd43075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130949#issuecomment-884829653
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131047#discussion_r674700793
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130949` at 6a650bac run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
+> @@ -1,22 +1,26 @@
+> [...]
+> -
+>  let
+> -  slug = concatStringsSep "/"
+> -    ((optional (group != null) group) ++ [ owner repo ]);
+> +  slug = lib.concatStringsSep "/" ((lib.optional (group != null) group) ++ [ owner repo ]);
+> +
+> +  escapedSlug = lib.replaceStrings [ "." "/" ] [ "%2E" "%2F" ] slug;
+> +  escapedRev = lib.replaceStrings [ "+" "%" "/" ] [ "%2B" "%25" "%2F" ] rev;
 
-  1 package failed to build:
-
-- imgproxy <https://gist.github.com/ab89beb16e85265089afc9fa8d13776f>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+```suggestion
+  slug = lib.concatStringsSep "/" ((lib.optional (group != null) group) ++ [ owner repo ]);
+  escapedSlug = lib.replaceStrings [ "." "/" ] [ "%2E" "%2F" ] slug;
+  escapedRev = lib.replaceStrings [ "+" "%" "/" ] [ "%2B" "%25" "%2F" ] rev;
+  passthruAttrs = removeAttrs args [ "domain" "owner" "group" "repo" "rev" ];
+```
