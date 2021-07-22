@@ -1,12 +1,12 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/etc: Rework make-etc.sh
-Date: Thu, 22 Jul 2021 11:53:33 +0000
-Message-ID: <131035.rc674727369@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jul 2021 11:58:52 +0000
+Message-ID: <131035.rc674730625@nixpkgs.nixlore.dev>
 In-Reply-To: <131035.rc674726216@nixpkgs.nixlore.dev>
 References: <131035@nixpkgs.nixlore.dev> <131035.rc674726216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131035#discussion_r674727369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131035#discussion_r674730625
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                echo "mismatched duplicate entry $(readlink "$out/etc/$target") <-> $src"
 > +                ret=1
 
-So we can collect all errors and display them together at the end (see my commit message)
+But you are right, I forgot a `continue` here
