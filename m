@@ -1,40 +1,60 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] nixos/{syncoid,sanoid}: Improve ZFS permission delegation
-Date: Thu, 22 Jul 2021 17:01:20 +0000
-Message-ID: <131118@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] nixos/syncoid: Extract datasets rather than pools
+Date: Thu, 22 Jul 2021 17:01:21 +0000
+Message-ID: <131118.patch.70862830f0a1@nixpkgs.nixlore.dev>
+In-Reply-To: <131118@nixpkgs.nixlore.dev>
+References: <131118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131118/commits/70862830f0a1415acd6c9fb7fc74ab59530f41dc
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Sanoid does delegate the following permissions `snapshot,mount,destroy` on the whole pool of the dataset it wants to snapshot. But it also makes sure to unallow this. This PR addresses this to only delegate the permissions to datasets needed.
-- Syncoid does delegate the following permissions `hold,send,snapshot,destroy` when sending and the following permissions `create,mount,receive,rollback` when receiving snapshots. Both of these set it to the whole pool rather than needed datasets. However, it doesn't ever run unallow so the permissions remain after execution. This PR addresses both of these points to only delegate permissions to datasets needed and make sure to drop them when done.
-
-The tests (it's named sanoid, but it also tests syncoid) still works, and I've tested it both on my laptop and fileserver.
-
-I've also took the liberty to reformat the files because the entire module files was badly indented. So it's easiest to read the diffs commit-by-commit.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When sending or receiving datasets with the old implementation it
+wouldn't matter which dataset we were sending or receiving, we would
+always delegate permissions to the entire pool.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131118
-base-commit: 0802970566becac6d5123b0b88d093121a0a4080
+ nixos/modules/services/backup/syncoid.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
+index 888ef20f642e..80a704a7d26e 100644
+--- a/nixos/modules/services/backup/syncoid.nix
++++ b/nixos/modules/services/backup/syncoid.nix
+@@ -5,9 +5,9 @@ with lib;
+ let
+   cfg = config.services.syncoid;
+ 
+-  # Extract the pool name of a local dataset (any dataset not containing "@")
+-  localPoolName = d: optionals (d != null) (
+-    let m = builtins.match "([^/@]+)[^@]*" d; in
++  # Extract local dasaset names (so no datasets containing "@")
++  localDatasetName = d: optionals (d != null) (
++    let m = builtins.match "([^/@]+[^@]*)" d; in
+     optionals (m != null) m);
+ 
+   # Escape as required by: https://www.freedesktop.org/software/systemd/man/systemd.unit.html
+@@ -206,15 +206,15 @@ in {
+             path = [ "/run/booted-system/sw/bin/" ];
+             serviceConfig = {
+               ExecStartPre =
+-                map (pool: lib.escapeShellArgs [
++                map (dataset: lib.escapeShellArgs [
+                   "+/run/booted-system/sw/bin/zfs" "allow"
+-                  cfg.user "bookmark,hold,send,snapshot,destroy" pool
++                  cfg.user "bookmark,hold,send,snapshot,destroy" dataset
+                   # Permissions snapshot and destroy are in case --no-sync-snap is not used
+-                ]) (localPoolName c.source) ++
+-                map (pool: lib.escapeShellArgs [
++                ]) (localDatasetName c.source) ++
++                map (dataset: lib.escapeShellArgs [
+                   "+/run/booted-system/sw/bin/zfs" "allow"
+-                  cfg.user "create,mount,receive,rollback" pool
+-                ]) (localPoolName c.target);
++                  cfg.user "create,mount,receive,rollback" dataset
++                ]) (localDatasetName c.target);
+               ExecStart = lib.escapeShellArgs ([ "${pkgs.sanoid}/bin/syncoid" ]
+                 ++ optionals c.useCommonArgs cfg.commonArgs
+                 ++ optional c.recursive "-r"
