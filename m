@@ -1,23 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] top-level/release-haskell.nix: add agda packages and test to jobset
-Date: Thu, 22 Jul 2021 14:32:16 +0000
-Message-ID: <130263.rc674856689@nixpkgs.nixlore.dev>
-In-Reply-To: <130263.rc674806640@nixpkgs.nixlore.dev>
-References: <130263@nixpkgs.nixlore.dev> <130263.rc674806640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocrmypdf: 11.7.3 -> 12.3.0
+Date: Thu, 22 Jul 2021 14:39:59 +0000
+Message-ID: <130175.rc674864403@nixpkgs.nixlore.dev>
+In-Reply-To: <130175.rc671740932@nixpkgs.nixlore.dev>
+References: <130175@nixpkgs.nixlore.dev> <130175.rc671740932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130263#discussion_r674856689
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130175#discussion_r674864403
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/iowa-stdlib/default.nix b/pkgs/development/libraries/agda/iowa-stdlib/default.nix
-> @@ -26,6 +26,8 @@ mkDerivation (rec {
->      platforms = lib.platforms.unix;
->      # broken since Agda 2.6.1
->      broken = true;
-> +    # remove once unbroken
-> +    hydraPlatforms = lib.platforms.none;
+> diff --git a/pkgs/tools/text/ocrmypdf/default.nix b/pkgs/tools/text/ocrmypdf/default.nix
+> @@ -30,14 +30,14 @@ let
+> [...]
+>    disabled = ! python3Packages.isPy3k;
+>  
+>    src = fetchFromGitHub {
+>      owner = "jbarlow83";
+>      repo = "OCRmyPDF";
+>      rev = "v${version}";
+> -    sha256 = "0gs2w9kl5wwrs0hx2sivq3pdvpf3lkaifblwfbz5g31yl770blji";
+> +    sha256 = "sha256-gKk49aSgD+mT1Ll+s5bZ2iWUO7onoLwvyX4/Xa8XJNw=";
 
-See https://github.com/NixOS/nixpkgs/pull/131089
+There was a hash mismatch. Format does not matter.
