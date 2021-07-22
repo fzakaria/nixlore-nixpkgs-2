@@ -1,25 +1,37 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebengine: 5.15.3 -> 5.15.5
-Date: Thu, 22 Jul 2021 21:12:47 +0000
-Message-ID: <131123.rc675165933@nixpkgs.nixlore.dev>
-In-Reply-To: <131123.rc675158567@nixpkgs.nixlore.dev>
-References: <131123@nixpkgs.nixlore.dev> <131123.rc675158567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trillian: 1.3.11 -> 1.3.13
+Date: Thu, 22 Jul 2021 21:13:31 +0000
+Message-ID: <131138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131123#discussion_r675165933
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131138
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -55,15 +55,15 @@ let
->      # See https://lists.qt-project.org/pipermail/interest/2021-March/036387.html
->      qtwebengine =
->        let
-> -        branchName = "5.15.3";
-> -        rev = "a059e7404a6db799f4da0ad696e65ae9c854b4b0";
-> +        branchName = "5.15.5";
-> +        rev = "9711f64c5082040cb76f6da5ef4a16037dbda08f";
+###### Motivation for this change
 
-True, I didn't see the tag! Thanks.
+Changelogs:
+https://github.com/google/trillian/releases/tag/v1.3.12
+https://github.com/google/trillian/releases/tag/v1.3.13
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131138
+base-commit: 100d7db8d05f9ce17e86ec94a000c99d34ae6674
