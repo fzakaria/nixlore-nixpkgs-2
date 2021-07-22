@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tidyp: revert to fetchurl
-Date: Thu, 22 Jul 2021 15:57:57 +0000
-Message-ID: <130999.c885026696@nixpkgs.nixlore.dev>
-In-Reply-To: <130999@nixpkgs.nixlore.dev>
-References: <130999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-testing: default to latest if it is newer
+Date: Thu, 22 Jul 2021 15:58:11 +0000
+Message-ID: <130872.r712967813@nixpkgs.nixlore.dev>
+In-Reply-To: <130872@nixpkgs.nixlore.dev>
+References: <130872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130999#issuecomment-885026696
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130872#pullrequestreview-712967813
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i will continue to make changes for `pname` and `version`, but `fetchFrom...` will be in seperate PRs.
+Changes requested.
+
+No, just put it that on _latest aswell. I can't imagine a true use-case where you'd want an RC instead of the released version.
