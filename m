@@ -1,28 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreaction: init at 4.2.0
-Date: Thu, 22 Jul 2021 08:22:14 +0000
-Message-ID: <131024.c884737646@nixpkgs.nixlore.dev>
-In-Reply-To: <131024@nixpkgs.nixlore.dev>
-References: <131024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: format, remove ? null
+Date: Thu, 22 Jul 2021 08:22:59 +0000
+Message-ID: <131005.merged.1626942179@nixpkgs.nixlore.dev>
+In-Reply-To: <131005@nixpkgs.nixlore.dev>
+References: <131005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131024#issuecomment-884737646
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131005
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I understood correctly. Add fetchpath and postpatch?
-> 
-> You can do either
-> 
-> ```nix
-> patches = [(fetchpatch {
->   url = "https://gitlab.com/cubocore/coreapps/coreaction/-/commit/1d1307363614a117978723eaad2332e6e8c05b28.patch";
->   sha256 = "039x19rsm23l9vxd5mnbl6gvc3is0igahf47kv54v6apz2q72l3f";
-> })];
-> ```
-> 
-> which fixes the problem + adds another widget, **or** the `postPatch` way, which fixes only the typo without introducing any new features into the 4.2.0 build.
-
-Yes, I did it.
+Merged into staging as dceb7e528cb0af03c29e6d6f14a97d2a4f2ed88f.
