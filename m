@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcft: 2.4.3 -> 2.4.4
-Date: Thu, 22 Jul 2021 13:41:49 +0000
-Message-ID: <131079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcft: 2.4.3 -> 2.4.4
+Date: Thu, 22 Jul 2021 13:41:50 +0000
+Message-ID: <131079.patch.b0aebcb091b7@nixpkgs.nixlore.dev>
+In-Reply-To: <131079@nixpkgs.nixlore.dev>
+References: <131079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131079/commits/b0aebcb091b7844fc9f423523345b7d06b2fb911
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,25 @@ Fixes rendering of bitmap font with freetype >= 2.11 (so this issue
 did not affect us).
 
 https://codeberg.org/dnkl/fcft/releases/tag/2.4.4
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131079
-base-commit: 3ef8465c6d7f59a9cf2757ac38b84bbdbb16a6f3
+ pkgs/development/libraries/fcft/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
+index b61505f60e6a..1340f5e87a80 100644
+--- a/pkgs/development/libraries/fcft/default.nix
++++ b/pkgs/development/libraries/fcft/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fcft";
+-  version = "2.4.3";
++  version = "2.4.4";
+ 
+   src = fetchzip {
+     url = "https://codeberg.org/dnkl/fcft/archive/${version}.tar.gz";
+-    sha256 = "0hxvd6xbvgq1rk8851gswffmvh3fv41lyvz4fhwzln7m12759yw8";
++    sha256 = "0ycc2xy9jhxcxwbfk9d4jdxgf2zsc664phbf859kshb822m3jf57";
+   };
+ 
+   depsBuildBuild = [ pkg-config ];
