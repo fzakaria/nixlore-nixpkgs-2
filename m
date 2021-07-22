@@ -1,15 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-07-20 -> 2021-07-21
-Date: Thu, 22 Jul 2021 08:26:37 +0000
-Message-ID: <131023.merged.1626942397@nixpkgs.nixlore.dev>
-In-Reply-To: <131023@nixpkgs.nixlore.dev>
-References: <131023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] digibyte: 7.17.2 -> 7.17.3
+Date: Thu, 22 Jul 2021 08:27:57 +0000
+Message-ID: <131007.rc674597488@nixpkgs.nixlore.dev>
+In-Reply-To: <131007.r712483358@nixpkgs.nixlore.dev>
+References: <131007@nixpkgs.nixlore.dev> <131007.r712483358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131007#discussion_r674597488
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a460862ea51fcf935de91e853f909c5153d9e5c4.
+> diff --git a/pkgs/applications/blockchains/digibyte.nix b/pkgs/applications/blockchains/digibyte.nix
+> @@ -1,33 +1,21 @@
+> [...]
+> -, zeromq
+> -, withGui
+> -, qtbase ? null
+> -, qttools ? null
+> -, wrapQtAppsHook ? null
+> +{ lib, stdenv, fetchFromGitHub, openssl, boost, libevent, autoreconfHook
+> +, db4, pkg-config, protobuf, hexdump, zeromq, withGui ? true, qtbase ? null
+> +, qttools ? null, wrapQtAppsHook ? null
+
+```suggestion
+, db4, pkg-config, protobuf, hexdump, zeromq, withGui ? true, qtbase
+, qttools, wrapQtAppsHook
+```
