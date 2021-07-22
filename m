@@ -1,15 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Package gprbuild, xmlada, gnatcoll-* and properly build ada-mode
-Date: Thu, 22 Jul 2021 14:30:04 +0000
-Message-ID: <131076.c884959404@nixpkgs.nixlore.dev>
-In-Reply-To: <131076@nixpkgs.nixlore.dev>
-References: <131076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coregarage: init at 4.2.0
+Date: Thu, 22 Jul 2021 14:30:08 +0000
+Message-ID: <131087.c884959456@nixpkgs.nixlore.dev>
+In-Reply-To: <131087@nixpkgs.nixlore.dev>
+References: <131087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131076#issuecomment-884959404
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131087#issuecomment-884959456
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gnatcoll-core gnatcoll-db2ada gnatcoll-gmp gnatcoll-iconv gnatcoll-lzma gnatcoll-omp gnatcoll-postgres gnatcoll-python3 gnatcoll-readline gnatcoll-sql gnatcoll-sqlite gnatcoll-syslog gnatcoll-xref gnatcoll-zlib gnatinspect emacsPackages.elpaPackages.ada-mode
+libarchiver-qt if what is there https://github.com/NixOS/nixpkgs/pull/131081
+Build collected. The package is fully working.
