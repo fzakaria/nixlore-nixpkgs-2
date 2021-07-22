@@ -1,35 +1,47 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsForQt5.qtstyleplugin-kvantum: 0.20.0 -> 0.20.1
-Date: Thu, 22 Jul 2021 12:01:05 +0000
-Message-ID: <131068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsForQt5.qtstyleplugin-kvantum: 0.20.0 -> 0.20.1
+Date: Thu, 22 Jul 2021 12:01:06 +0000
+Message-ID: <131068.patch.629b168587c8@nixpkgs.nixlore.dev>
+In-Reply-To: <131068@nixpkgs.nixlore.dev>
+References: <131068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131068/commits/629b168587c8825cd3c93480706a06416ae125cb
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.20.1](https://github.com/tsujan/Kvantum/releases/tag/V0.20.1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131068
-base-commit: f102bcee7d1f3f607ad502dfe346f4d4066e534a
+ .../development/libraries/qtstyleplugin-kvantum/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+index 80998e6ef19f..4589a2fde18f 100644
+--- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
++++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qtstyleplugin-kvantum";
+-  version = "0.20.0";
++  version = "0.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tsujan";
+     repo = "Kvantum";
+     rev = "V${version}";
+-    sha256 = "133m5ifs8ylhdh78m99n0y76q0nix68xsqfwcsrak4yr1n5pj9qp";
++    sha256 = "0rj7zfm2h6812ga1xypism8a48jj669nh10jmhpf2mjriyaar3di";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "SVG-based Qt5 theme engine plus a config tool and extra themes";
+     homepage = "https://github.com/tsujan/Kvantum";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     broken = lib.versionOlder qtbase.version "5.14";
+     maintainers = [ maintainers.bugworm ];
