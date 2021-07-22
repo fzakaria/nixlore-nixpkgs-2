@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.svsool.markdown-memo: 0.3.8 -> 0.3.9
-Date: Thu, 22 Jul 2021 01:03:24 +0000
-Message-ID: <130956.merged.1626915804@nixpkgs.nixlore.dev>
-In-Reply-To: <130956@nixpkgs.nixlore.dev>
-References: <130956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mc: add libX11 with patchelf to fix #130353
+Date: Thu, 22 Jul 2021 01:04:23 +0000
+Message-ID: <131002.r712299291@nixpkgs.nixlore.dev>
+In-Reply-To: <131002@nixpkgs.nixlore.dev>
+References: <131002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130956
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131002#pullrequestreview-712299291
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e383b11197db54bc0417f77d87978c5c5c6efa5c.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
