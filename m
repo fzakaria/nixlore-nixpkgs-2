@@ -1,31 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.leb128: init at 1.0.4
-Date: Thu, 22 Jul 2021 10:08:44 +0000
-Message-ID: <131012.rc674665715@nixpkgs.nixlore.dev>
-In-Reply-To: <131012.patch.31461fd4c588@nixpkgs.nixlore.dev>
-References: <131012@nixpkgs.nixlore.dev> <131012.patch.31461fd4c588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vapoursynth: R53 -> R54
+Date: Thu, 22 Jul 2021 10:10:49 +0000
+Message-ID: <131054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131012#discussion_r674665715
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131054
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/leb128/default.nix b/pkgs/development/python-modules/leb128/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  version = "1.0.4";
-> +
-> +  # fetchPypi doesn't include files required for tests
-> +  src = fetchFromGitHub {
-> +    owner = "mohanson";
-> +    repo = "leb128";
-> +    # repo lacks proper version tags
-> +    rev = "bffcb77";
+###### Motivation for this change
 
-```suggestion
-    rev = "bffcb77f71501c2972d1961c9559e47e7107d838";
-```
+Keeping packages up-to-date.
 
-https://github.com/mohanson/leb128/issues/5
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131054
+base-commit: 06af719ea8737bae21148e3f7ebe50611ec08c96
