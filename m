@@ -1,21 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "obfusk" <obfusk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Remove some unused inputs
-Date: Thu, 22 Jul 2021 18:20:43 +0000
-Message-ID: <131037.r713104704@nixpkgs.nixlore.dev>
-In-Reply-To: <131037@nixpkgs.nixlore.dev>
-References: <131037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdroidserver: 1.1.9 -> 2.0.3
+Date: Thu, 22 Jul 2021 19:13:50 +0000
+Message-ID: <131038.c885167377@nixpkgs.nixlore.dev>
+In-Reply-To: <131038@nixpkgs.nixlore.dev>
+References: <131038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131037#pullrequestreview-713104704
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131038#issuecomment-885167377
+X-GitHub-Login: obfusk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Duplicate of #129931
 
-LGTM
+That's what I get for having this on my TODO list for two weeks before working on it :sweat_smile: Thanks!
 
-Result of nixpkgs-review pr 131037 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+There are some differences between the PRs though:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+* `substituteInPlace setup.py --replace ...` doesn't seem to be needed any more, so I removed it.
+* I also removed the no longer needed dependencies on `docker` and `docker-py`.
+* and I changed the maintainer to myself (which seems logical since I'm one of the upstream developers).
+
+It it's all right with you, I'll make a new PR w/ those additional changes (since yours has been merged already).
