@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package auctex fails to be fetched
-Date: Wed, 07 Jul 2021 09:35:30 +0000
-Message-ID: <110796.c875451416@nixpkgs.nixlore.dev>
-In-Reply-To: <110796@nixpkgs.nixlore.dev>
-References: <110796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adoptopenjdk-bin, graalvm8-ce, graalvm11-ce, zulu, zulu8: link jni_md.h to include folder
+Date: Thu, 22 Jul 2021 03:30:18 +0000
+Message-ID: <110567.c884634146@nixpkgs.nixlore.dev>
+In-Reply-To: <110567@nixpkgs.nixlore.dev>
+References: <110567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110796#issuecomment-875451416
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110567#issuecomment-884634146
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I get a LGTM from the related Issue. Can we merge this?
 
-https://discourse.nixos.org/t/how-to-override-an-emacs-package-src-url-to-fix-404/13947/3
+https://github.com/NixOS/nixpkgs/issues/109419#issuecomment-876007902
