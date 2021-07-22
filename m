@@ -1,39 +1,33 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "winston0410" <winston0410@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ipfs: 0.9.0 -> 0.9.1
-Date: Thu, 22 Jul 2021 11:26:48 +0000
-Message-ID: <131061.patch.7a4b26853aa4@nixpkgs.nixlore.dev>
-In-Reply-To: <131061@nixpkgs.nixlore.dev>
-References: <131061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Add various nodePackages
+Date: Thu, 22 Jul 2021 11:34:10 +0000
+Message-ID: <131062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131061/commits/7a4b26853aa44152027cf9a62b0be96d75158953
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131062
+X-GitHub-Login: winston0410
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ipfs/go-ipfs/releases/tag/v0.9.1
----
- pkgs/applications/networking/ipfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
-index a20d467b171c..2823b84d473e 100644
---- a/pkgs/applications/networking/ipfs/default.nix
-+++ b/pkgs/applications/networking/ipfs/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "ipfs";
--  version = "0.9.0";
-+  version = "0.9.1";
-   rev = "v${version}";
- 
-   # go-ipfs makes changes to it's source tarball that don't match the git source.
-   src = fetchurl {
-     url = "https://github.com/ipfs/go-ipfs/releases/download/${rev}/go-ipfs-source.tar.gz";
--    sha256 = "sha256:1fyffnw1d860w7gwm6ijbgrh68297z5bmvww8yqfshm3xgvcs6bf";
-+    sha256 = "sha256-RliyIEtNgwzbLVwl6T38VIbhc12CZMBc3LZ6T/llaHc=";
-   };
- 
-   # tarball contains multiple files/directories
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131062
+base-commit: fc8a8266d798da8e1bcf432f451db0155356b788
