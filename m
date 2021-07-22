@@ -1,18 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium and qtwebengine based browsers have broken text rendering (invisible)
-Date: Thu, 22 Jul 2021 15:45:15 +0000
-Message-ID: <131074.c885017623@nixpkgs.nixlore.dev>
-In-Reply-To: <131074@nixpkgs.nixlore.dev>
-References: <131074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: Replace make-etc.sh with nix and bash
+Date: Thu, 22 Jul 2021 15:50:04 +0000
+Message-ID: <131102.rc674937610@nixpkgs.nixlore.dev>
+In-Reply-To: <131102.patch.eb7120dc7996@nixpkgs.nixlore.dev>
+References: <131102@nixpkgs.nixlore.dev> <131102.patch.eb7120dc7996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131074#issuecomment-885017623
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131102#discussion_r674937610
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer (qtwebengine maintainer): Could you look into the fix for QtWebEngine (see https://github.com/NixOS/nixpkgs/issues/131074#issuecomment-884952978)?
-cc @jagajaga @rnhmjoj @ebzzry @dotlambda (qutebrowser maintainers)
+> diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
+> @@ -8,21 +8,43 @@ let
+> [...]
+> -
+> -    builder = ./make-etc.sh;
+> -
+> +  etcEntryBuilder = { target, source, mode, user, group, ... }:
+> +    if hasInfix "*" source then
+> +      # If the source name contains '*', perform globbing.
+> +      /* sh */ ''
+> +        mkdir -p "$out/etc/${target}"
 
-Regarding Chromium: #131100 should hopefully fix this regression: https://nixpk.gs/pr-tracker.html?pr=131100
+Should the arguments be escaped here?
