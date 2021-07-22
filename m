@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foot: fix PGO builds with clang
-Date: Thu, 22 Jul 2021 13:47:23 +0000
-Message-ID: <131080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foot: fix PGO builds with clang
+Date: Thu, 22 Jul 2021 13:47:24 +0000
+Message-ID: <131080.patch.3ff36d31e46d@nixpkgs.nixlore.dev>
+In-Reply-To: <131080@nixpkgs.nixlore.dev>
+References: <131080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131080/commits/3ff36d31e46d786498303b7170f40057af60d073
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +17,35 @@ it (which even failed). See:
 
 * https://codeberg.org/dnkl/foot/issues/642
 * https://codeberg.org/dnkl/foot/pulls/643
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131080
-base-commit: 3ef8465c6d7f59a9cf2757ac38b84bbdbb16a6f3
+ pkgs/applications/terminal-emulators/foot/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/applications/terminal-emulators/foot/default.nix b/pkgs/applications/terminal-emulators/foot/default.nix
+index f069338ae8a9..a5740fc45b13 100644
+--- a/pkgs/applications/terminal-emulators/foot/default.nix
++++ b/pkgs/applications/terminal-emulators/foot/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , fetchzip
+ , fetchurl
++, fetchpatch
+ , runCommandNoCC
+ , fcft
+ , freetype
+@@ -98,6 +99,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1k0alz991cslls4926c5gq02pdq0vfw9jfpprh2a1vb59xgikv7h";
+   };
+ 
++  patches = [
++    # Fixes PGO builds with clang
++    (fetchpatch {
++      url = "https://codeberg.org/dnkl/foot/commit/2acd4b34c57659d86dca76c58e4363de9b0a1f17.patch";
++      sha256 = "13xi9ppaqx2p88cxbh6801ry9ral70ylh40agn6ij7pklybs4d7s";
++      includes = [ "pgo/pgo.c" ];
++    })
++  ];
++
+   depsBuildBuild = [
+     pkg-config
+   ];
