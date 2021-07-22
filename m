@@ -1,30 +1,29 @@
-From: "MayNiklas" <info@niklas-steffen.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plex: add MayNiklas to maintainers
-Date: Thu, 22 Jul 2021 16:43:07 +0000
-Message-ID: <131114.patch.957ed5bcaee3@nixpkgs.nixlore.dev>
-In-Reply-To: <131114@nixpkgs.nixlore.dev>
-References: <131114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tesserocr: 2.5.1 -> 2.5.2
+Date: Thu, 22 Jul 2021 16:47:37 +0000
+Message-ID: <131077.c885060379@nixpkgs.nixlore.dev>
+In-Reply-To: <131077@nixpkgs.nixlore.dev>
+References: <131077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131114/commits/957ed5bcaee34416117c286d4be081c2dcccaa91
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131077#issuecomment-885060379
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/raw.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 131077` at 1db273c5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index feab959a2df9..1d527fb203c1 100644
---- a/pkgs/servers/plex/raw.nix
-+++ b/pkgs/servers/plex/raw.nix
-@@ -88,6 +88,7 @@ stdenv.mkDerivation rec {
-       pjones
-       thoughtpolice
-       maxeaubrey
-+      MayNiklas
-     ];
-     description = "Media library streaming server";
-     longDescription = ''
+  2 packages built successfully:
+
+- python38Packages.tesserocr
+- python39Packages.tesserocr
+
+--------
+
+Result of `nixpkgs-review pr 131077` at 1db273c5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.tesserocr
+- python39Packages.tesserocr
