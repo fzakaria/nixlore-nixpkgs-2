@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 2.7.5 -> 2.8.0
-Date: Thu, 22 Jul 2021 07:44:54 +0000
-Message-ID: <128219.c884717515@nixpkgs.nixlore.dev>
-In-Reply-To: <128219@nixpkgs.nixlore.dev>
-References: <128219@nixpkgs.nixlore.dev>
+Subject: Re: PAM service configuration blocks `login` for AD users
+Date: Thu, 22 Jul 2021 11:11:28 +0000
+Message-ID: <128116.c884831946@nixpkgs.nixlore.dev>
+In-Reply-To: <128116@nixpkgs.nixlore.dev>
+References: <128116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128219#issuecomment-884717515
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128116#issuecomment-884831946
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+Update: This seems to be related to the section following [this line](https://github.com/NixOS/nixpkgs/blob/d1aa855491b03eeb91a474deb43df89a7c03f484/nixos/modules/security/pam.nix#L420) in the pam module.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-128219-to-release-21.05 origin/release-21.05
-cd .worktree/backport-128219-to-release-21.05
-git checkout -b backport-128219-to-release-21.05
-ancref=$(git merge-base 85ff485ca9becc34b4fbee1e254f9c239771650b f287805fafbf9f9b3ad024a35db6b81dad76f491)
-git cherry-pick -x $ancref..f287805fafbf9f9b3ad024a35db6b81dad76f491
-```
+Namely, if any of `config.security.pam.enableEcryptfs`, `cfg.pamMount`, `cfg.enableKwallet`, `cfg.enableGnomeKeyring`, `cfg.googleAuthenticator.enable`, `cfg.gnupg.enable` or `cfg.duoSecurity.enable` is true, `pam_unix.so` is `required`, breaking any remote auth (like LDAP/AD/...). Why is this the case? Do these things (like kwallet or gnome-keyring) only work when called after `pam_unix.so`?
