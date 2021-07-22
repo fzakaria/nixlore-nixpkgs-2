@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mc: add libX11 with patchelf to fix #130353
-Date: Thu, 22 Jul 2021 13:18:55 +0000
-Message-ID: <131002.c884905443@nixpkgs.nixlore.dev>
-In-Reply-To: <131002@nixpkgs.nixlore.dev>
-References: <131002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: Rework make-etc.sh
+Date: Thu, 22 Jul 2021 13:26:27 +0000
+Message-ID: <131035.rc674793496@nixpkgs.nixlore.dev>
+In-Reply-To: <131035.rc674690587@nixpkgs.nixlore.dev>
+References: <131035@nixpkgs.nixlore.dev> <131035.rc674690587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131002#issuecomment-884905443
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131035#discussion_r674793496
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131002` at cb0e81b5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/system/etc/make-etc.sh b/nixos/modules/system/etc/make-etc.sh
+> @@ -1,45 +1,57 @@
+> [...]
+> +# \0-separating the strings ensures **any** character can be part
+> +# of any of the fields (since \0 is not a valid character in paths).
+> +# shellcheck disable=SC2154
+> +readarray -d $'\0' -t entries < <(jq -rj '[.[] | [.source, .target, .mode, .user, .group] | join("\u0000")] | join("\u0000")' < "${entriesPath}")
+> +
+> +ret=0
+> +for ((i = 0; i < ${#entries[@]}; i+=5)); do
+> +    src="${entries[$i]}"
 
-  1 package built successfully:
-
-- mc
-
-  1 suggestion:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-zip is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/tools/misc/mc/default.nix:38:3:
-```
-   |
-38 |   buildInputs = [
-   |   ^
-```
+Won't this cause the same problems as https://github.com/svanderburg/node2nix/issues/46#issuecomment-801378717?
