@@ -1,39 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] privacyidea: 3.6 -> 3.6.1
-Date: Thu, 22 Jul 2021 12:39:35 +0000
-Message-ID: <131071.patch.9b86def2fcc5@nixpkgs.nixlore.dev>
-In-Reply-To: <131071@nixpkgs.nixlore.dev>
-References: <131071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdvlk: 2021.Q3.1 -> 2021.Q3.2
+Date: Thu, 22 Jul 2021 12:42:09 +0000
+Message-ID: <131072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131071/commits/9b86def2fcc53a7b9ba6a4c06f2da3e2f983ef47
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131072
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/privacyidea/privacyidea/blob/v3.6.1/Changelog
----
- pkgs/applications/misc/privacyidea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+2021.Q3.2 was published: https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2021.Q3.2
 
-diff --git a/pkgs/applications/misc/privacyidea/default.nix b/pkgs/applications/misc/privacyidea/default.nix
-index 302c8ce42eb7..98bb6d02ebd1 100644
---- a/pkgs/applications/misc/privacyidea/default.nix
-+++ b/pkgs/applications/misc/privacyidea/default.nix
-@@ -26,13 +26,13 @@ let
- in
- python3'.pkgs.buildPythonPackage rec {
-   pname = "privacyIDEA";
--  version = "3.6";
-+  version = "3.6.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-yywkQ3TdBzRMbJGY0Seaprztgt0JrCAbgqosMQ5fcQM=";
-+    sha256 = "sha256-NRfTEZ/6K6xLP+wcT6o54wqk/EyWTiiC9W1KDgaAEbg=";
-     fetchSubmodules = true;
-   };
- 
+###### Things done
+
+- [x] Tested vkcube
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131072
+base-commit: f102bcee7d1f3f607ad502dfe346f4d4066e534a
