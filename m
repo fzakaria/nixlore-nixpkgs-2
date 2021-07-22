@@ -1,33 +1,59 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdcat: 0.23.1 -> 0.23.2
-Date: Thu, 22 Jul 2021 14:31:32 +0000
-Message-ID: <131088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdcat: 0.23.1 -> 0.23.2
+Date: Thu, 22 Jul 2021 14:31:33 +0000
+Message-ID: <131088.patch.46deeeb0fabd@nixpkgs.nixlore.dev>
+In-Reply-To: <131088@nixpkgs.nixlore.dev>
+References: <131088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131088/commits/46deeeb0fabd99e2aa1e82b4aea7dfc99886ae57
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131088
-base-commit: d3660246ef2ec3ac963286b8398290528c5d2501
+ pkgs/tools/text/mdcat/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
+index 93f65f45d375..67f69ecc71d2 100644
+--- a/pkgs/tools/text/mdcat/default.nix
++++ b/pkgs/tools/text/mdcat/default.nix
+@@ -8,33 +8,24 @@
+ , Security
+ , ansi2html
+ , installShellFiles
+-, fetchpatch
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mdcat";
+-  version = "0.23.1";
++  version = "0.23.2";
+ 
+   src = fetchFromGitHub {
+     owner = "lunaryorn";
+     repo = pname;
+     rev = "mdcat-${version}";
+-    sha256 = "sha256-aJ7rL+EKa5zWmCmekVuRmdeOwTmVo0IQ+GJ8Ga4iTI0=";
++    sha256 = "sha256-PM6bx7qzEx4He9aX4WRO7ad/f9+wzT+gPGXKwYwG8+A=";
+   };
+ 
+-  patches = [
+-    # detect wezterm through TERM again which was removed in 0.23.1
+-    (fetchpatch {
+-      url = "https://github.com/lunaryorn/mdcat/commit/a897b223904748a47c277f7c9a07d59e7d5c916b.patch";
+-      sha256 = "sha256-tSeNyrlqoGvlfQ3xMRkvqZ7HajMvPCIk7kyt/sVjmTo=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkg-config asciidoctor installShellFiles ];
+   buildInputs = [ openssl ]
+     ++ lib.optional stdenv.isDarwin Security;
+ 
+-  cargoSha256 = "sha256-r0dJ/lDOfRzEdwySR/eEvsrO8qn4g7ZIfpekiirUp3Q=";
++  cargoSha256 = "sha256-GL9WGoyM1++QFAR+bzj0XkjaRaDCWcbcahles5amNpk=";
+ 
+   checkInputs = [ ansi2html ];
+   # Skip tests that use the network and that include files.
