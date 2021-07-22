@@ -1,27 +1,68 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.tezos-*: init at 8.3
-Date: Thu, 22 Jul 2021 13:39:29 +0000
-Message-ID: <130640.rc674804507@nixpkgs.nixlore.dev>
-In-Reply-To: <130640.rc673990405@nixpkgs.nixlore.dev>
-References: <130640@nixpkgs.nixlore.dev> <130640.rc673990405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prometheus disable tests
+Date: Thu, 22 Jul 2021 13:51:20 +0000
+Message-ID: <131031.c884929154@nixpkgs.nixlore.dev>
+In-Reply-To: <131031@nixpkgs.nixlore.dev>
+References: <131031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130640#discussion_r674804507
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131031#issuecomment-884929154
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tezos-rust-libs/default.nix b/pkgs/development/libraries/tezos-rust-libs/default.nix
-> @@ -19,10 +19,11 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    mkdir $out/lib/tezos-rust-libs
->      cp -r rustc-bls12-381/include $out/include
-> -    cp $out/lib/librustc_bls12_381.a $out/lib/tezos-rust-libs
-> -    cp $out/lib/librustzcash.a $out/lib/tezos-rust-libs
-> +    cp -r librustzcash/include $out
-> +    cp -r $out/lib $out/tmp
-> +    mkdir $out/lib/tezos-rust-libs
-> +    mv $out/tmp/ $out/lib/tezos-rust-libs/
+Result of `nixpkgs-review pr 131031` at 4d48abce run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It does, particularly because the authors went through the trouble of writing a `.install` file that is precisely meant to be consumed by such a tool. However, said file seems very fragile so you manual post-install script is probably better.
+  1 package built successfully:
+
+- prometheus
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/servers/monitoring/prometheus/default.nix:8:3:
+```
+  |
+8 | , fetchpatch
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/servers/monitoring/prometheus/default.nix:1:3:
+```
+  |
+1 | { stdenv
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 131031` at 4d48abce run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- prometheus
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/servers/monitoring/prometheus/default.nix:8:3:
+```
+  |
+8 | , fetchpatch
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/servers/monitoring/prometheus/default.nix:1:3:
+```
+  |
+1 | { stdenv
+  |   ^
+```
