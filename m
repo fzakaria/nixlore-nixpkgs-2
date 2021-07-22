@@ -1,35 +1,42 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tidyp: revert to fetchurl
-Date: Thu, 22 Jul 2021 00:23:57 +0000
-Message-ID: <130999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tidyp: revert to fetchurl
+Date: Thu, 22 Jul 2021 00:23:58 +0000
+Message-ID: <130999.patch.429bbe3bc309@nixpkgs.nixlore.dev>
+In-Reply-To: <130999@nixpkgs.nixlore.dev>
+References: <130999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130999/commits/429bbe3bc309ea5a36477c4d8cd17414e2f5a945
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't build with fetchFromGitHub.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fetchFromGitHub doesn't build
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/130999
-base-commit: 59c4888e04a9ada2c8c6a21c19d8d2ec4cfe4fc2
+ pkgs/development/libraries/tidyp/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/tidyp/default.nix b/pkgs/development/libraries/tidyp/default.nix
+index c676f8f0174d..268a5f8e5c6b 100644
+--- a/pkgs/development/libraries/tidyp/default.nix
++++ b/pkgs/development/libraries/tidyp/default.nix
+@@ -1,14 +1,12 @@
+-{ lib, stdenv, fetchFromGitHub }:
++{ lib, stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tidyp";
+   version = "1.04";
+ 
+-  src = fetchFromGitHub {
+-    owner = "petdance";
+-    repo = "tidyp";
+-    rev = version;
+-    sha256 = "0jslskziwzk4hb6i640fvpnbv2zxrvim6pdx2gwx5wyc64aviskc";
++  src = fetchurl {
++    url = "https://github.com/downloads/petdance/tidyp/${pname}-${version}.tar.gz";
++    sha256 = "0f5ky0ih4vap9c6j312jn73vn8m2bj69pl2yd3a5nmv35k9zmc10";
+   };
+ 
+   hardeningDisable = [ "format" ];
