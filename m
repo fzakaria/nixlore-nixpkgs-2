@@ -1,15 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-git: 0.5.1 -> 0.5.2
-Date: Thu, 22 Jul 2021 15:03:34 +0000
-Message-ID: <131048.merged.1626966214@nixpkgs.nixlore.dev>
-In-Reply-To: <131048@nixpkgs.nixlore.dev>
-References: <131048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simutrans: 120.4.1 -> 121.0.0
+Date: Thu, 22 Jul 2021 15:04:18 +0000
+Message-ID: <130587.c884986206@nixpkgs.nixlore.dev>
+In-Reply-To: <130587@nixpkgs.nixlore.dev>
+References: <130587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130587#issuecomment-884986206
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4893fa18e9d3ad236293956936926a886f2c9839.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 130587` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- simutrans_binaries
