@@ -1,35 +1,77 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cpcloud@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frilouz: init at 0.0.2
-Date: Thu, 22 Jul 2021 11:49:09 +0000
-Message-ID: <131064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frilouz: init at 0.0.2
+Date: Thu, 22 Jul 2021 11:49:10 +0000
+Message-ID: <131064.patch.4b69fe1dc91d@nixpkgs.nixlore.dev>
+In-Reply-To: <131064@nixpkgs.nixlore.dev>
+References: <131064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131064/commits/4b69fe1dc91d5836996712726569d8c668fd3de8
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR adds the `frilouz` package to nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131064
-base-commit: 67ea2e1044d84e40656896c8b19764dc13c2b24d
+ .../python-modules/frilouz/default.nix        | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/frilouz/default.nix
+
+diff --git a/pkgs/development/python-modules/frilouz/default.nix b/pkgs/development/python-modules/frilouz/default.nix
+new file mode 100644
+index 000000000000..320912c7dd17
+--- /dev/null
++++ b/pkgs/development/python-modules/frilouz/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, astunparse
++, buildPythonPackage
++, fetchFromGitHub
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  pname = "frilouz";
++  version = "0.0.2";
++  disabled = !isPy3k;
++
++  src = fetchFromGitHub {
++    owner = "QuantStack";
++    repo = "frilouz";
++    rev = version;
++    sha256 = "0w2qzi4zb10r9iw64151ay01vf0yzyhh0bsjkx1apxp8fs15cdiw";
++  };
++
++  checkInputs = [ astunparse ];
++
++  preCheck = "cd test";
++
++  checkPhase = ''
++    runHook preCheck
++    python -m unittest
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "frilouz" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/QuantStack/frilouz";
++    description = "Python AST parser adapter with partial error recovery";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ cpcloud ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5cab2a4f0c7d..e7fa90a71c01 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2734,6 +2734,8 @@ in {
+ 
+   freezegun = callPackage ../development/python-modules/freezegun { };
+ 
++  frilouz = callPackage ../development/python-modules/frilouz { };
++
+   fritzconnection = callPackage ../development/python-modules/fritzconnection { };
+ 
+   fritzprofiles = callPackage ../development/python-modules/fritzprofiles { };
