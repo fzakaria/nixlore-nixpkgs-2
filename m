@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmic: 2.9.7 -> 2.9.8
-Date: Thu, 22 Jul 2021 01:14:25 +0000
-Message-ID: <130875.merged.1626916465@nixpkgs.nixlore.dev>
-In-Reply-To: <130875@nixpkgs.nixlore.dev>
-References: <130875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdogs-sdl: 0.12.0 -> 0.13.0
+Date: Thu, 22 Jul 2021 01:15:04 +0000
+Message-ID: <131004.r712302166@nixpkgs.nixlore.dev>
+In-Reply-To: <131004@nixpkgs.nixlore.dev>
+References: <131004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130875
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131004#pullrequestreview-712302166
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b7b77e1aed2d832011af3ba84ed07ee3e3d5d03.
+Approved.
+
+i was able to play
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
