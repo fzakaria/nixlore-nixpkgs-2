@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "smcv" <smcv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.55.1 -> 1.56.0
-Date: Thu, 22 Jul 2021 08:35:55 +0000
-Message-ID: <131016.merged.1626942955@nixpkgs.nixlore.dev>
-In-Reply-To: <131016@nixpkgs.nixlore.dev>
-References: <131016@nixpkgs.nixlore.dev>
+Subject: Re: Steam: Proton games don't start anymore
+Date: Thu, 22 Jul 2021 08:47:29 +0000
+Message-ID: <130699.c884751184@nixpkgs.nixlore.dev>
+In-Reply-To: <130699@nixpkgs.nixlore.dev>
+References: <130699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131016
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130699#issuecomment-884751184
+X-GitHub-Login: smcv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13cc6e314544aa6da4c10e402c108df012118bb1.
+> This might be a bug in pressure-vessel or a bug in NixOS' packaging for Steam, we don't have enough information to know which yet.
+
+It seems to be a pressure-vessel bug. Please use the `previous_release` on NixOS for now; the next beta release should have a fix.
