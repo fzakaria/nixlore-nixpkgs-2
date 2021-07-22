@@ -1,27 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hurl: init at 1.2.0
-Date: Thu, 22 Jul 2021 19:38:06 +0000
-Message-ID: <131103.rc675109869@nixpkgs.nixlore.dev>
-In-Reply-To: <131103.patch.2849d97ee6ed@nixpkgs.nixlore.dev>
-References: <131103@nixpkgs.nixlore.dev> <131103.patch.2849d97ee6ed@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_scheherazade-new:_3.100_=E2=86=92_3.200?=
+Date: Thu, 22 Jul 2021 19:53:50 +0000
+Message-ID: <131126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131103#discussion_r675109869
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131126
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/hurl/default.nix b/pkgs/tools/networking/hurl/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    owner = "Orange-OpenSource";
-> +    repo = "hurl";
-> +    rev = version;
-> +    sha256 = "0hbyqj794pvvfrg6jgz63mih73bnmnvgmwbv705c2238w7wsgk9w";
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
+###### Motivation for this change
 
-Upstream has a [`Cargo.lock`](https://github.com/Orange-OpenSource/hurl/blob/master/Cargo.lock) file. Setting the version to `unstable-XXXX-XX-XX` and using a commit would avoid to ship the file here.
+Unicode 14.0: https://software.sil.org/scheherazade/release-3-200/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131126
+base-commit: 1af4b744e60d0c981de11c754e8297caf4307329
