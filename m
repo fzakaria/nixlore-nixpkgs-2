@@ -1,31 +1,28 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zookeeper: remove phases
-Date: Thu, 22 Jul 2021 20:20:26 +0000
-Message-ID: <131129.patch.8432f6de9c24@nixpkgs.nixlore.dev>
-In-Reply-To: <131129@nixpkgs.nixlore.dev>
-References: <131129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastapi: 0.65.2 -> 0.67.0
+Date: Thu, 22 Jul 2021 20:22:04 +0000
+Message-ID: <131127.c885207466@nixpkgs.nixlore.dev>
+In-Reply-To: <131127@nixpkgs.nixlore.dev>
+References: <131127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131129/commits/8432f6de9c249fb12d909025a936fe415b19282e
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131127#issuecomment-885207466
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/zookeeper/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Result of `nixpkgs-review pr 131127` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/zookeeper/default.nix b/pkgs/servers/zookeeper/default.nix
-index d5bf7b910148..becd765fd8de 100644
---- a/pkgs/servers/zookeeper/default.nix
-+++ b/pkgs/servers/zookeeper/default.nix
-@@ -12,8 +12,6 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ jre ];
- 
--  phases = ["unpackPhase" "installPhase"];
--
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out
+  10 packages built:
+
+- dyndnsc
+- python38Packages.dependency-injector
+- python38Packages.fastapi
+- python38Packages.json-logging
+- python38Packages.slowapi
+- python39Packages.dependency-injector
+- python39Packages.fastapi
+- python39Packages.json-logging
+- python39Packages.slowapi
+- theharvester
