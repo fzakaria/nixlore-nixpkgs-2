@@ -1,15 +1,17 @@
-From: "winston0410" <winston0410@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.autoprefixer: init
-Date: Thu, 22 Jul 2021 07:16:48 +0000
-Message-ID: <130977.c884704070@nixpkgs.nixlore.dev>
-In-Reply-To: <130977@nixpkgs.nixlore.dev>
-References: <130977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: format, remove ? null
+Date: Thu, 22 Jul 2021 07:23:36 +0000
+Message-ID: <131005.r712432133@nixpkgs.nixlore.dev>
+In-Reply-To: <131005@nixpkgs.nixlore.dev>
+References: <131005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130977#issuecomment-884704070
-X-GitHub-Login: winston0410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131005#pullrequestreview-712432133
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I think I made it this time.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
