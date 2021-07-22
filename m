@@ -1,17 +1,15 @@
-From: "Hentioe" <Hentioe@users.noreply.github.com>
+From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop 2.8.11 has some bugs in KDE
-Date: Thu, 22 Jul 2021 05:18:43 +0000
-Message-ID: <131022.c884662015@nixpkgs.nixlore.dev>
-In-Reply-To: <131022@nixpkgs.nixlore.dev>
-References: <131022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fzf-checkout-vim: init at 2021-07-21
+Date: Thu, 22 Jul 2021 05:18:48 +0000
+Message-ID: <130973.c884662060@nixpkgs.nixlore.dev>
+In-Reply-To: <130973@nixpkgs.nixlore.dev>
+References: <130973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131022#issuecomment-884662015
-X-GitHub-Login: Hentioe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130973#issuecomment-884662060
+X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Check upstream
-
-Yes, I will report this issue to the tdesktop project.
+@SuperSandro2000 I think it should work now.
