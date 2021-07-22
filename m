@@ -1,32 +1,20 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tidyp: document autoreconf issues with a source tarball
-Date: Thu, 22 Jul 2021 00:23:59 +0000
-Message-ID: <130999.patch.38bc6d4941e5@nixpkgs.nixlore.dev>
-In-Reply-To: <130999@nixpkgs.nixlore.dev>
-References: <130999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] nexus: fix #130754 by using jre8_headless
+Date: Thu, 22 Jul 2021 00:25:33 +0000
+Message-ID: <131000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130999/commits/38bc6d4941e5272f7475b0313abd95d9375ec11a
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131000
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/libraries/tidyp/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-21.05`, triggered by a label in #130965.
 
-diff --git a/pkgs/development/libraries/tidyp/default.nix b/pkgs/development/libraries/tidyp/default.nix
-index 268a5f8e5c6b..c2a8ae0337ac 100644
---- a/pkgs/development/libraries/tidyp/default.nix
-+++ b/pkgs/development/libraries/tidyp/default.nix
-@@ -5,6 +5,8 @@ stdenv.mkDerivation rec {
-   version = "1.04";
- 
-   src = fetchurl {
-+    # downloads from a legacy GitHub download page from ~11 years ago
-+    # project does not work with autoconf anymore and the configure script cannot be generated from the source download
-     url = "https://github.com/downloads/petdance/tidyp/${pname}-${version}.tar.gz";
-     sha256 = "0f5ky0ih4vap9c6j312jn73vn8m2bj69pl2yd3a5nmv35k9zmc10";
-   };
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131000
+base-commit: 677b13b2c545ccfee579c020bf6a8fb595463524
