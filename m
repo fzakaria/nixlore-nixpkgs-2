@@ -1,15 +1,23 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] lha: init at 2021-07-01
-Date: Thu, 22 Jul 2021 16:14:27 +0000
-Message-ID: <130992.merged.1626970467@nixpkgs.nixlore.dev>
-In-Reply-To: <130992@nixpkgs.nixlore.dev>
-References: <130992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-gitignore: fix evaluation when .gitignore contains \#
+Date: Thu, 22 Jul 2021 16:15:52 +0000
+Message-ID: <130643.rc674958849@nixpkgs.nixlore.dev>
+In-Reply-To: <130643.rc673943185@nixpkgs.nixlore.dev>
+References: <130643@nixpkgs.nixlore.dev> <130643.rc673943185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130992
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130643#discussion_r674958849
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 5b526c90ca344f12771b5ffc64c6ca07e9db89df.
+> diff --git a/pkgs/build-support/nix-gitignore/default.nix b/pkgs/build-support/nix-gitignore/default.nix
+> @@ -41,6 +41,9 @@ in rec {
+>          let split = match "^(!?)(.*)" l;
+>          in [(elemAt split 1) (head split == "!")];
+>  
+> +      # regex -> regex
+> +      handleHashes = replaceStrings ["\\#"] ["#"];
+
+If I create a file `foo#bar#baz` and add `foo\#bar\#baz` to .gitignore, the file is ignored by both git and nix-gitignore.
