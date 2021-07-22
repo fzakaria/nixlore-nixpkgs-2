@@ -1,18 +1,29 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tdesktop: fix calls and voice chat and clean up tg_owt
-Date: Thu, 22 Jul 2021 07:30:07 +0000
-Message-ID: <130827.c884710438@nixpkgs.nixlore.dev>
-In-Reply-To: <130827@nixpkgs.nixlore.dev>
-References: <130827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] digibyte: 7.17.2 -> 7.17.3
+Date: Thu, 22 Jul 2021 07:36:48 +0000
+Message-ID: <131007.c884713576@nixpkgs.nixlore.dev>
+In-Reply-To: <131007@nixpkgs.nixlore.dev>
+References: <131007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130827#issuecomment-884710438
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131007#issuecomment-884713576
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also wonder whether libtgvoip's dlopen calls work or not
+Result of `nixpkgs-review pr 131007` at a124f4d8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not familiar with the code, but when would they be called? How can I test it?
-I tried some voice chat but seems no error log related to `asound` or `libpulse` is printed.
+  2 packages built successfully:
+
+- digibyte
+- digibyted
+
+--------
+
+Result of `nixpkgs-review pr 131007` at a124f4d8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- digibyte
+- digibyted
