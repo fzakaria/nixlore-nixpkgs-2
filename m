@@ -1,19 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoipupdate: 4.7.1 -> 4.8.0
-Date: Thu, 22 Jul 2021 01:18:57 +0000
-Message-ID: <130933.r712303188@nixpkgs.nixlore.dev>
-In-Reply-To: <130933@nixpkgs.nixlore.dev>
-References: <130933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreimage: init at 4.2.0
+Date: Thu, 22 Jul 2021 01:19:42 +0000
+Message-ID: <130809.merged.1626916782@nixpkgs.nixlore.dev>
+In-Reply-To: <130809@nixpkgs.nixlore.dev>
+References: <130809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130933#pullrequestreview-712303188
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130809
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Commits LGTM
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+Merged into master as b65a39311c19f03753023dd1239f06daefe457d1.
