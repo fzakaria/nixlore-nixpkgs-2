@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] itch: init at version v1.24.0
-Date: Wed, 21 Jul 2021 09:11:51 +0000
-Message-ID: <110012.c884027281@nixpkgs.nixlore.dev>
-In-Reply-To: <110012@nixpkgs.nixlore.dev>
-References: <110012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse-rest-password-provider: init at unstable-2020-08-02, matrix-synapse-ldap3, matrix-synapse-pam: Add metadata
+Date: Thu, 22 Jul 2021 00:42:47 +0000
+Message-ID: <110004.c884587253@nixpkgs.nixlore.dev>
+In-Reply-To: <110004@nixpkgs.nixlore.dev>
+References: <110004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110012#issuecomment-884027281
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110004#issuecomment-884587253
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I never ended up using the rest password provider, and it's largely no longer necessary with matrix-corporal
