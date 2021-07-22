@@ -1,19 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Thu, 22 Jul 2021 07:17:57 +0000
-Message-ID: <130380.c884704684@nixpkgs.nixlore.dev>
-In-Reply-To: <130380@nixpkgs.nixlore.dev>
-References: <130380@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.ocaml=5Fpcre:_7.2.3_=E2=86=92_7.4?= =?utf-8?q?.6?=
+Date: Thu, 22 Jul 2021 07:31:45 +0000
+Message-ID: <130202.merged.1626939105@nixpkgs.nixlore.dev>
+In-Reply-To: <130202@nixpkgs.nixlore.dev>
+References: <130202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-884704684
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130202
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Would you like to try running io.elementary.switchboard from the terminal
-
-sure. it does work when started from terminal or application menu. the issue only happens when started from dock
-
-i see the crash report in the journal and it's because wingpanel-a11y is not installed, as you said
+Merged into master as 5349ebee9a395dcc66884b3ea03916e432b75a05.
