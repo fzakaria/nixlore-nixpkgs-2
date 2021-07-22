@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fdroidserver: 1.1.9 -> 2.0.3
-Date: Thu, 22 Jul 2021 11:35:20 +0000
-Message-ID: <129931.merged.1626953720@nixpkgs.nixlore.dev>
-In-Reply-To: <129931@nixpkgs.nixlore.dev>
-References: <129931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Pslab python lib
+Date: Thu, 22 Jul 2021 13:27:22 +0000
+Message-ID: <129578.rc674794233@nixpkgs.nixlore.dev>
+In-Reply-To: <129578.patch.3c80b8044f0c@nixpkgs.nixlore.dev>
+References: <129578@nixpkgs.nixlore.dev> <129578.patch.3c80b8044f0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129578#discussion_r674794233
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15320693cefc85e07998bbb62f7408dcb65df8fb.
+> diff --git a/pkgs/development/python-modules/pslab/default.nix b/pkgs/development/python-modules/pslab/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  version = "2.4.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0iifjz7j6g982sc1id91d2krrv6zr42v2fzln9kw7nwjzg1j2j3a";
+> +  };
+> +
+> +  # Tests not included in the pypi archive
+
+Please fetch from github.
