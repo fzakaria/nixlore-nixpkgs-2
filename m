@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi: NixOS drun desktop entry paths fixed
-Date: Mon, 19 Jul 2021 18:05:21 +0000
-Message-ID: <92264.c882750363@nixpkgs.nixlore.dev>
-In-Reply-To: <92264@nixpkgs.nixlore.dev>
-References: <92264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insomnia-designer: init at 2020.4.1
+Date: Thu, 22 Jul 2021 03:41:59 +0000
+Message-ID: <92093.c884637091@nixpkgs.nixlore.dev>
+In-Reply-To: <92093@nixpkgs.nixlore.dev>
+References: <92093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92264#issuecomment-882750363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92093#issuecomment-884637091
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
