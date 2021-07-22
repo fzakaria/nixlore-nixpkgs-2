@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
-Date: Tue, 20 Jul 2021 01:54:37 +0000
-Message-ID: <121518.c882986374@nixpkgs.nixlore.dev>
-In-Reply-To: <121518@nixpkgs.nixlore.dev>
-References: <121518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npm-merge-driver: init at 2.3.6
+Date: Thu, 22 Jul 2021 00:51:25 +0000
+Message-ID: <121269.merged.1626915085@nixpkgs.nixlore.dev>
+In-Reply-To: <121269@nixpkgs.nixlore.dev>
+References: <121269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-882986374
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121269
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Merged into master as a2b0caea5cc206391d6f20dd307c4578a9a9ca53.
