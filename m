@@ -1,37 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fritzprofiles: 0.6.1 -> 0.7.3
-Date: Fri, 23 Jul 2021 07:18:53 +0000
-Message-ID: <131186.patch.31bc732d8ef9@nixpkgs.nixlore.dev>
-In-Reply-To: <131186@nixpkgs.nixlore.dev>
-References: <131186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hurl: init at 1.2.0
+Date: Fri, 23 Jul 2021 07:23:12 +0000
+Message-ID: <131103.rc675356386@nixpkgs.nixlore.dev>
+In-Reply-To: <131103.rc675109869@nixpkgs.nixlore.dev>
+References: <131103@nixpkgs.nixlore.dev> <131103.rc675109869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131186/commits/31bc732d8ef9fc47c61f0237e6057fc0379d89bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131103#discussion_r675356386
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fritzprofiles/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/hurl/default.nix b/pkgs/tools/networking/hurl/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    owner = "Orange-OpenSource";
+> +    repo = "hurl";
+> +    rev = version;
+> +    sha256 = "0hbyqj794pvvfrg6jgz63mih73bnmnvgmwbv705c2238w7wsgk9w";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
 
-diff --git a/pkgs/development/python-modules/fritzprofiles/default.nix b/pkgs/development/python-modules/fritzprofiles/default.nix
-index 17716e5fc950..b998f9949807 100644
---- a/pkgs/development/python-modules/fritzprofiles/default.nix
-+++ b/pkgs/development/python-modules/fritzprofiles/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "fritzprofiles";
--  version = "0.6.1";
-+  version = "0.7.3";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1bd4sa3i1ldkg6lnsvg004csgqklvi5xk71y971qyjvsbdbwgbn3";
-+    sha256 = "sha256-VoKgLJWF9x8dW8A6CNwLtK+AmehtgZP41nUGQO819es=";
-   };
- 
-   propagatedBuildInputs = [
+@fabaff not sure to get what you say. It's first time I'm packaging a rust application.
+
+Looking at `buildRustPackage` it requires either cargoSha256, cargoHash, cargoVendorDir, or cargoLock, and `cargoLock` uses a local file not some that can be found in the source as I can tell
