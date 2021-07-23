@@ -1,17 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: remove bash version compatibility hack
-Date: Fri, 23 Jul 2021 03:21:05 +0000
-Message-ID: <130596.c885372026@nixpkgs.nixlore.dev>
-In-Reply-To: <130596@nixpkgs.nixlore.dev>
-References: <130596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.31 -> 0.3.32
+Date: Fri, 23 Jul 2021 03:44:25 +0000
+Message-ID: <130982.r713378932@nixpkgs.nixlore.dev>
+In-Reply-To: <130982@nixpkgs.nixlore.dev>
+References: <130982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130596#issuecomment-885372026
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130982#pullrequestreview-713378932
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat when you have a moment, I would like to see if that PR builds correctly.
-(I've tried the build jobs on master and it worked). Last time even if the tests passed, it caused a regression, so I want to make sure I'm not breaking something with this PR.
-When you have a moment, no rush. (once this PR is passed, I can have a go at the PR that introduced breakage with newline in flags).
+Approved.
+
+been running .32 since yesterday
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
