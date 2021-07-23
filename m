@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/61] haskellPackages: update stackage and hackage
-Date: Fri, 23 Jul 2021 11:10:23 +0000
-Message-ID: <130424.c885566572@nixpkgs.nixlore.dev>
-In-Reply-To: <130424@nixpkgs.nixlore.dev>
-References: <130424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-2 -> 7.1.0-4
+Date: Fri, 23 Jul 2021 12:06:57 +0000
+Message-ID: <130547.merged.1627042017@nixpkgs.nixlore.dev>
+In-Reply-To: <130547@nixpkgs.nixlore.dev>
+References: <130547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130424#issuecomment-885566572
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130547
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexarice Thanks, that would be great!
+Merged into staging as aa30d80e748a738cdc38123e191ae1b2ac835ffc.
