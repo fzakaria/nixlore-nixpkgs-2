@@ -1,17 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] webkitgtk: 2.32.1 -> 2.32.3
-Date: Fri, 23 Jul 2021 23:10:17 +0000
-Message-ID: <131287.r714172797@nixpkgs.nixlore.dev>
-In-Reply-To: <131287@nixpkgs.nixlore.dev>
-References: <131287@nixpkgs.nixlore.dev>
+Subject: Re: zstd: 1.5.0 can't compile on macOS
+Date: Fri, 23 Jul 2021 23:15:21 +0000
+Message-ID: <131288.c885957310@nixpkgs.nixlore.dev>
+In-Reply-To: <131288@nixpkgs.nixlore.dev>
+References: <131288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131287#pullrequestreview-714172797
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131288#issuecomment-885957310
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+Ah, I see we already have a patch. Just have to expand that one to include the new additions.
