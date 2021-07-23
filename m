@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aionotion: 3.0.1 -> 3.0.2
-Date: Fri, 23 Jul 2021 18:02:05 +0000
-Message-ID: <131225.merged.1627063325@nixpkgs.nixlore.dev>
-In-Reply-To: <131225@nixpkgs.nixlore.dev>
-References: <131225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apksigner: for apksigcopier, diffoscope, fdroidserver
+Date: Fri, 23 Jul 2021 18:02:49 +0000
+Message-ID: <131258.rc675746086@nixpkgs.nixlore.dev>
+In-Reply-To: <131258.rc675711277@nixpkgs.nixlore.dev>
+References: <131258@nixpkgs.nixlore.dev> <131258.rc675711277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131225
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131258#discussion_r675746086
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 688f6217a0bd1aab8beb1376f6cb9f2ed2720a34.
+> diff --git a/pkgs/development/tools/apksigcopier/default.nix b/pkgs/development/tools/apksigcopier/default.nix
+> @@ -20,7 +19,7 @@ python3.pkgs.buildPythonApplication rec {
+>    };
+>  
+>    nativeBuildInputs = [ installShellFiles pandoc ];
+> -  propagatedBuildInputs = with python3.pkgs; [ click ];
+> +  propagatedBuildInputs = with python3.pkgs; [ apksigner click ];
+
+> So `makeWrapperArgs = ["--prefix" "PATH" ":" (lib.makeBinPath [ apksigner ])];`?
+
+Exactly.
+
+> But would that still make the commands available to the test phase?
+
+It wouldn't, you'll have to add the package to `checkInputs`.
