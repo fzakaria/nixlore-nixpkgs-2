@@ -1,40 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] python3Packages.pysonos: 0.0.52 -> 0.0.54
-Date: Fri, 23 Jul 2021 08:21:20 +0000
-Message-ID: <131193.patch.4172b9822d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] python3Packages.backoff: 1.10.0 -> 1.11.1
+Date: Fri, 23 Jul 2021 08:21:21 +0000
+Message-ID: <131193.patch.9c3a3062921e@nixpkgs.nixlore.dev>
 In-Reply-To: <131193@nixpkgs.nixlore.dev>
 References: <131193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131193/commits/4172b9822d243e5d7c372e60877f58bc4ec3b732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131193/commits/9c3a3062921e5d9f9ef41c0d2a708007482bb702
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysonos/default.nix | 4 ++--
+ pkgs/development/python-modules/backoff/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysonos/default.nix b/pkgs/development/python-modules/pysonos/default.nix
-index fb2bb3d50224..132c904dc3ef 100644
---- a/pkgs/development/python-modules/pysonos/default.nix
-+++ b/pkgs/development/python-modules/pysonos/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/backoff/default.nix b/pkgs/development/python-modules/backoff/default.nix
+index fd92351c4d83..c7d1d5373fb1 100644
+--- a/pkgs/development/python-modules/backoff/default.nix
++++ b/pkgs/development/python-modules/backoff/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "pysonos";
--  version = "0.0.52";
-+  version = "0.0.54";
+   pname = "backoff";
+-  version = "1.10.0";
++  version = "1.11.1";
  
-   disabled = !isPy3k;
- 
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "amelchio";
+   src = fetchFromGitHub {
+     owner = "litl";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-RX+VSy5DkMgpa0kZmTqguD4zHa76LJVeh7SquxEKviA=";
-+    sha256 = "sha256-gBOknYHL5nQWFVhCbLN0Ah+1fovcNY4P2myryZnUadk=";
+-    sha256 = "1jj0l6pjx747d2yyvnzd3qbm4qr73sq6cc56dhvd8wqfbp5279x0";
++    sha256 = "sha256-87IMcLaoCn0Vns8Ub/AFmv0gXtS0aPZX0cSt7+lOPm4=";
    };
  
-   propagatedBuildInputs = [
+   format = "pyproject";
