@@ -1,15 +1,16 @@
-From: "guilhermehas" <guilhermehas@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] FIX: agdaPackages.cubical
-Date: Fri, 23 Jul 2021 22:07:54 +0000
-Message-ID: <131149.closed.1627078074@nixpkgs.nixlore.dev>
-In-Reply-To: <131149@nixpkgs.nixlore.dev>
-References: <131149@nixpkgs.nixlore.dev>
+Subject: Re: peek: settings can't be changed in the GUI
+Date: Fri, 23 Jul 2021 22:14:25 +0000
+Message-ID: <131281.c885940050@nixpkgs.nixlore.dev>
+In-Reply-To: <131281@nixpkgs.nixlore.dev>
+References: <131281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131149
-X-GitHub-Login: guilhermehas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131281#issuecomment-885940050
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems to work for me
+open peek via the terminal and send the output if there is any
