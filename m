@@ -1,31 +1,69 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trash-cli: 0.21.6.30 -> 0.21.7.23
-Date: Fri, 23 Jul 2021 20:33:45 +0000
-Message-ID: <131272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trash-cli: 0.21.6.30 -> 0.21.7.23
+Date: Fri, 23 Jul 2021 20:33:46 +0000
+Message-ID: <131272.patch.89ca5cb8f66b@nixpkgs.nixlore.dev>
+In-Reply-To: <131272@nixpkgs.nixlore.dev>
+References: <131272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131272/commits/89ca5cb8f66b52c1628eb723a914c63f6475b691
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump trash-cli and add installation check.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also add an installation check.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131272
-base-commit: 2d18ed2ec5f8cafcbaad12fbaf2acf791afdb9a0
+ pkgs/tools/misc/trash-cli/default.nix | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
+index dbc00e13e1ae..301f6163d769 100644
+--- a/pkgs/tools/misc/trash-cli/default.nix
++++ b/pkgs/tools/misc/trash-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "trash-cli";
+-  version = "0.21.6.30";
++  version = "0.21.7.23";
+ 
+   src = fetchFromGitHub {
+     owner = "andreafrancia";
+     repo = "trash-cli";
+     rev = version;
+-    sha256 = "09vwg4jpx7pl7rd5ybq5ldgwky8zzf59msmzvmim9vipnmjgkxv7";
++    sha256 = "1kdkzs9mbyac8ndc6r0wa39z8d3fj8zglqp149id4j37aydxb10l";
+   };
+ 
+   propagatedBuildInputs = [ python3Packages.psutil ];
+@@ -18,8 +18,27 @@ python3Packages.buildPythonApplication rec {
+     pytestCheckHook
+   ];
+ 
+-  # Skip `test_user_specified` since its result depends on the mount path.
+-  disabledTests = [ "test_user_specified" ];
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    # Create a home directory with a test file.
++    HOME="$(mktemp -d)"
++    touch "$HOME/deleteme"
++
++    # Verify that trash list is initially empty.
++    [[ $($out/bin/trash-list) == "" ]]
++
++    # Trash a test file and verify that it shows up in the list.
++    $out/bin/trash "$HOME/deleteme"
++    [[ $($out/bin/trash-list) == *" $HOME/deleteme" ]]
++
++    # Empty the trash and verify that it is empty.
++    $out/bin/trash-empty
++    [[ $($out/bin/trash-list) == "" ]]
++
++    runHook postInstallCheck
++  '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/andreafrancia/trash-cli";
