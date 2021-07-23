@@ -1,19 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Fri, 23 Jul 2021 04:33:18 +0000
-Message-ID: <130380.c885392611@nixpkgs.nixlore.dev>
-In-Reply-To: <130380@nixpkgs.nixlore.dev>
-References: <130380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_lqx: 5.12.14 -> 5.12.17
+Date: Fri, 23 Jul 2021 07:27:31 +0000
+Message-ID: <130378.c885453318@nixpkgs.nixlore.dev>
+In-Reply-To: <130378@nixpkgs.nixlore.dev>
+References: <130378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-885392611
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130378#issuecomment-885453318
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebuild finished after 10 hours. It has build chromium and firefox, but without the chromium fix.
-
-I can confirm the `wingpanel-indicator-a11y` issue is fixed.
-
-dyslexic font also works
+Successfully created backport PR #131187 for `release-21.05`.
