@@ -1,17 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "obfusk" <obfusk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] hplip: hardcode ppdc path to fix #44230 and add -n to gzip to improve reproducibility
-Date: Fri, 23 Jul 2021 17:13:53 +0000
-Message-ID: <131200.r713928088@nixpkgs.nixlore.dev>
-In-Reply-To: <131200@nixpkgs.nixlore.dev>
-References: <131200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apksigner: for apksigcopier, diffoscope, fdroidserver
+Date: Fri, 23 Jul 2021 17:19:27 +0000
+Message-ID: <131258.rc675718731@nixpkgs.nixlore.dev>
+In-Reply-To: <131258.rc675711277@nixpkgs.nixlore.dev>
+References: <131258@nixpkgs.nixlore.dev> <131258.rc675711277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131200#pullrequestreview-713928088
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131258#discussion_r675718731
+X-GitHub-Login: obfusk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/apksigcopier/default.nix b/pkgs/development/tools/apksigcopier/default.nix
+> @@ -20,7 +19,7 @@ python3.pkgs.buildPythonApplication rec {
+>    };
+>  
+>    nativeBuildInputs = [ installShellFiles pandoc ];
+> -  propagatedBuildInputs = with python3.pkgs; [ click ];
+> +  propagatedBuildInputs = with python3.pkgs; [ apksigner click ];
 
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+> Apksigner is not a Python package
+
+True.
+
+> so it doesn't go in propagatedBuildInputs.
+
+Why not?
