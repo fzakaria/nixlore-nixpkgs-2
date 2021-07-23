@@ -1,15 +1,15 @@
-From: "obfusk" <obfusk@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdroidserver: change maintainer + small fixes
-Date: Fri, 23 Jul 2021 14:06:17 +0000
-Message-ID: <131224.c885663783@nixpkgs.nixlore.dev>
-In-Reply-To: <131224@nixpkgs.nixlore.dev>
-References: <131224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: 1.10.5 -> 1.10.6
+Date: Fri, 23 Jul 2021 14:09:45 +0000
+Message-ID: <131189.merged.1627049385@nixpkgs.nixlore.dev>
+In-Reply-To: <131189@nixpkgs.nixlore.dev>
+References: <131189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131224#issuecomment-885663783
-X-GitHub-Login: obfusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131189
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thx!
+Merged into master as 82701b2958fd8f9040aac92d4270dba46b152420.
