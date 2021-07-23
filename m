@@ -1,30 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gast: patch 0.5.0 to fix NamedExpr parsing
-Date: Fri, 23 Jul 2021 13:41:40 +0000
-Message-ID: <131237.rc675574164@nixpkgs.nixlore.dev>
-In-Reply-To: <131237.patch.2b871bb8d6ef@nixpkgs.nixlore.dev>
-References: <131237@nixpkgs.nixlore.dev> <131237.patch.2b871bb8d6ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.05] zfsUnstable: 2.1.0-rc5 -> 2.1.0
+Date: Fri, 23 Jul 2021 13:44:35 +0000
+Message-ID: <131238.c885649356@nixpkgs.nixlore.dev>
+In-Reply-To: <131238@nixpkgs.nixlore.dev>
+References: <131238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131237#discussion_r675574164
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131238#issuecomment-885649356
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gast/default.nix b/pkgs/development/python-modules/gast/default.nix
-> @@ -1,16 +1,35 @@
-> [...]
-> +    owner = "serge-sans-paille";
-> +    repo = "gast";
-> +    rev = version;
-> +    sha256 = "0qsg36knv0k2ppzbr5m4w6spxxw7a77lw88y8vjx7m176bajnsbw";
->    };
-> -  checkInputs = [ astunparse ] ;
-> +
-> +  checkInputs = [ astunparse ];
+Result of `nixpkgs-review pr 131238` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  checkInputs = [ astunparse ];
+  2 packages marked as broken and skipped:
 
-```
+- linuxPackages-libre.zfsUnstable
+- linuxPackages_latest-libre.zfsUnstable
+
+  15 packages built:
+
+- linuxPackages.zfsUnstable
+- linuxPackages_4_14.zfsUnstable
+- linuxPackages_4_19.zfsUnstable
+- linuxPackages_4_4.zfsUnstable
+- linuxPackages_4_9.zfsUnstable
+- linuxPackages_5_12.zfsUnstable
+- linuxPackages_5_13.zfsUnstable
+- linuxPackages_5_4.zfsUnstable
+- linuxPackages_hardened.zfsUnstable
+- linuxPackages_latest_hardened.zfsUnstable
+- linuxPackages_lqx.zfsUnstable
+- linuxPackages_testing_bcachefs.zfsUnstable
+- linuxPackages_xanmod.zfsUnstable
+- linuxPackages_zen.zfsUnstable
+- zfsUnstable
