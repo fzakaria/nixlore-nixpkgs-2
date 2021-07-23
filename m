@@ -1,15 +1,15 @@
-From: "winston0410" <winston0410@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: java-language-server: Package Request
-Date: Fri, 23 Jul 2021 08:33:32 +0000
-Message-ID: <128999.c885486921@nixpkgs.nixlore.dev>
-In-Reply-To: <128999@nixpkgs.nixlore.dev>
-References: <128999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: hardcode ppdc path to fix #44230 and add -n to gzip to improve reproducibility
+Date: Fri, 23 Jul 2021 08:47:11 +0000
+Message-ID: <128812.c885493523@nixpkgs.nixlore.dev>
+In-Reply-To: <128812@nixpkgs.nixlore.dev>
+References: <128812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128999#issuecomment-885486921
-X-GitHub-Login: winston0410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128812#issuecomment-885493523
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1. It will be great to have this
+Successfully created backport PR #131200 for `release-21.05`.
