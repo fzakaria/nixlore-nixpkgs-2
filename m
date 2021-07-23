@@ -1,61 +1,41 @@
-From: "Babbaj" <babbaj45@gmail.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-nvfbc: init at 0.0.3
-Date: Fri, 23 Jul 2021 05:13:35 +0000
-Message-ID: <131172.patch.37810bc9a268@nixpkgs.nixlore.dev>
-In-Reply-To: <131172@nixpkgs.nixlore.dev>
-References: <131172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/klipper: Allow lists as values for gcode_macro
+Date: Fri, 23 Jul 2021 05:14:56 +0000
+Message-ID: <131173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131172/commits/37810bc9a268064bb29faa5012183f729eff4834
-X-GitHub-Login: babbaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131173
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/default.nix      |  1 +
- .../video/obs-studio/plugins/obs-nvfbc.nix    | 25 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
-index ef360487a6b1..58151e4d03ef 100644
---- a/pkgs/applications/video/obs-studio/plugins/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/default.nix
-@@ -7,4 +7,5 @@
-   obs-ndi = libsForQt5.callPackage ./obs-ndi.nix {};
-   wlrobs = callPackage ./wlrobs.nix {};
-   looking-glass-obs = callPackage ./looking-glass-obs.nix {};
-+  obs-nvfbc = callPackage ./obs-nvfbc.nix {};
- }
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix b/pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix
-new file mode 100644
-index 000000000000..e64031ce7bbe
---- /dev/null
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, lib, fetchFromGitLab, meson, ninja, pkg-config
-+, obs-studio, libGL, libX11
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "obs-nvfbc";
-+  version = "0.0.3";
-+
-+  src = fetchFromGitLab {
-+    owner = "fzwoch";
-+    repo = "obs-nvfbc";
-+    rev = "v${version}";
-+    sha256 = "0zyvks6gc6fr0a1j5b4y20rcx6ah35v6yiz05f6g3x6bhqi92l33";
-+  };
-+
-+  nativeBuildInputs = [ meson pkg-config ninja ];
-+  buildInputs = [ obs-studio libGL libX11 ];
-+
-+  meta = with lib; {
-+    description = "OBS Studio source plugin for NVIDIA FBC API";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ babbaj ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
+This makes it easier to specify `gcode_macro`s, which should be rendered into something like:
+```
+[gcode_macro start_pa_tuning]
+description: Some description
+gcode:
+  set_velocity_limit square_corner_velocity=1 accel=500
+  tuning_tower command=set_pressure_advance parameter=advance start=0 factor=.020
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131173
+base-commit: 3af210329f8dcbcaac23a9553a21acd5628a672f
