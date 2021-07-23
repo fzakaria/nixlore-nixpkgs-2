@@ -1,29 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] privacyidea: 3.6 -> 3.6.1
-Date: Fri, 23 Jul 2021 07:09:42 +0000
-Message-ID: <131071.c885445182@nixpkgs.nixlore.dev>
-In-Reply-To: <131071@nixpkgs.nixlore.dev>
-References: <131071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice-fresh: 7.1.4.2 -> 7.1.5.2
+Date: Fri, 23 Jul 2021 07:12:23 +0000
+Message-ID: <131184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131071#issuecomment-885445182
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131184
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131071` at 9b86def2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 packages built successfully:
-
-- nixops
-- privacyidea
-
---------
-
-Result of `nixpkgs-review pr 131071` at 9b86def2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nixops
-- privacyidea
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131184
+base-commit: 0acf96eb7f42651147261441a384c10854a5cde5
