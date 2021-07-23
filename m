@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snmpcheck: init at 1.9
-Date: Thu, 22 Jul 2021 14:38:07 +0000
-Message-ID: <127655.r712872970@nixpkgs.nixlore.dev>
-In-Reply-To: <127655@nixpkgs.nixlore.dev>
-References: <127655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] poppler: 21.05.0 -> 21.06.01
+Date: Fri, 23 Jul 2021 12:19:50 +0000
+Message-ID: <127832.c885599479@nixpkgs.nixlore.dev>
+In-Reply-To: <127832@nixpkgs.nixlore.dev>
+References: <127832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127655#pullrequestreview-712872970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127832#issuecomment-885599479
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be easier if we package it like this https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/ruby.section.md#adding-a-gem-to-the-default-gemset-adding-a-gem-to-the-default-gemset
+Could we maybe just backport the entire PR? The constant segfaults are becoming really annoying.
