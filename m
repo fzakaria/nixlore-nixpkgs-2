@@ -1,54 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] python3Packages.aiohomekit: 0.4.2 -> 0.5.1
-Date: Fri, 23 Jul 2021 08:21:14 +0000
-Message-ID: <131193.patch.57c40425afa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] python3Packages.pysma: 0.6.2 -> 0.6.4
+Date: Fri, 23 Jul 2021 08:21:15 +0000
+Message-ID: <131193.patch.c4aed585d8fb@nixpkgs.nixlore.dev>
 In-Reply-To: <131193@nixpkgs.nixlore.dev>
 References: <131193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131193/commits/57c40425afa4d0544f60515ecf485d99414b7b4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131193/commits/c4aed585d8fb71c4bb8fb955b1bc3afa3b69983f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiohomekit/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pysma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
-index 981a541e9ec8..f720cdf9b133 100644
---- a/pkgs/development/python-modules/aiohomekit/default.nix
-+++ b/pkgs/development/python-modules/aiohomekit/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, commentjson
- , cryptography
- , fetchFromGitHub
- , poetry-core
-@@ -11,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/pysma/default.nix b/pkgs/development/python-modules/pysma/default.nix
+index 15d40bce9fa8..4f04038d6507 100644
+--- a/pkgs/development/python-modules/pysma/default.nix
++++ b/pkgs/development/python-modules/pysma/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "aiohomekit";
--  version = "0.4.2";
-+  version = "0.5.1";
-   format = "pyproject";
+   pname = "pysma";
+-  version = "0.6.2";
++  version = "0.6.4";
  
-   src = fetchFromGitHub {
-     owner = "Jc2k";
-     repo = pname;
-     rev = version;
--    sha256 = "12v9szalh3yzfqgmspk4ch8l38kzmhwzjn9jvsq632n4zhjd7qg4";
-+    sha256 = "sha256-Fo9KWBcN6Y/fa7vkWugSer5L7+hOWz99+hw6Hz1LAMM=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-nKnOWVPRFmylwUeb0yApMHdW8vGvPCLlOGkZGNYC128=";
++    sha256 = "sha256-hnvbQOilsoHn1qc/pKJ2Eq1VwJi+HbGlAAJwiME1Pgc=";
    };
  
-   nativeBuildInputs = [
-@@ -26,6 +27,7 @@ buildPythonPackage rec {
-   ];
- 
    propagatedBuildInputs = [
-+    commentjson
-     cryptography
-     zeroconf
-   ];
