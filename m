@@ -1,71 +1,27 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] formats.ini: Introduce `listToValue` argument
-Date: Thu, 22 Jul 2021 21:19:02 +0000
-Message-ID: <121613.c885241996@nixpkgs.nixlore.dev>
-In-Reply-To: <121613@nixpkgs.nixlore.dev>
-References: <121613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optparse-bash: Init at 2021-06-13
+Date: Fri, 23 Jul 2021 13:28:00 +0000
+Message-ID: <121937.rc675564158@nixpkgs.nixlore.dev>
+In-Reply-To: <121937.rc654944167@nixpkgs.nixlore.dev>
+References: <121937@nixpkgs.nixlore.dev> <121937.rc654944167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121613#issuecomment-885241996
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121937#discussion_r675564158
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When values are passed through the module system, somehow everything becomes a list. The end result is confusing:
+> diff --git a/pkgs/development/libraries/optparse-bash/default.nix b/pkgs/development/libraries/optparse-bash/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    bash ./sample_head.sh -v --file README.md
+> +    runHook postCheck
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/bin
+> +    mv optparse.bash $out/bin/
 
-```nix
-let
-  pkgs = import ./. {};
-  lib = pkgs.lib;
-
-  format = pkgs.formats.ini {
-    listToValue = l: lib.concatMapStrings (s: "\n  [list element] ${lib.generators.mkValueStringDefault {} s}") l;
-  };
-
-  original = {
-    foo = {
-      a = "I'm a string";
-      b = [
-        "and I'm a list"
-      ];
-    };
-  };
-
-  eval = lib.evalModules {
-    modules = [
-      {
-        options = {
-          ini = lib.mkOption {
-            type = format.type;
-          };
-        };
-        config = {
-          ini = original;
-        };
-      }
-    ];
-  };
-in {
-  correct = format.generate "correct.ini" original;
-  incorrect = format.generate "incorrect.ini" eval.config.ini;
-}
-```
-
-`correct.ini`:
-```ini
-[foo]
-a=I'm a string
-b=
-  [list element] and I'm a list
-```
-
-`incorrect.ini`:
-```
-[foo]
-a=
-  [list element] I'm a string
-b=
-  [list element] and I'm a list
-
-```
+If you use it in a nix package then you can substitute the store path with ``${optparse}/libexec/optparse.bash``.
