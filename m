@@ -1,15 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Thu, 22 Jul 2021 21:12:39 +0000
-Message-ID: <123046.c885237635@nixpkgs.nixlore.dev>
-In-Reply-To: <123046@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OpenModelica 1.17.0 package
+Date: Fri, 23 Jul 2021 04:31:21 +0000
+Message-ID: <122828.c885392112@nixpkgs.nixlore.dev>
+In-Reply-To: <122828@nixpkgs.nixlore.dev>
+References: <122828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#issuecomment-885237635
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122828#issuecomment-885392112
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to fix merge conflicts and fix test failures caused by Pillow update.
+Result of `nixpkgs-review pr 122828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
