@@ -1,40 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aionotion: 3.0.1 -> 3.0.2
-Date: Fri, 23 Jul 2021 11:41:13 +0000
-Message-ID: <131225.patch.757eee499020@nixpkgs.nixlore.dev>
-In-Reply-To: <131225@nixpkgs.nixlore.dev>
-References: <131225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agdaPackages.cubical: 0.2 -> 0.3pred5030a9
+Date: Fri, 23 Jul 2021 11:43:43 +0000
+Message-ID: <131226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131225/commits/757eee4990206766d93a3584e778052ab0589f3d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131226
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aionotion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+0.2 does not build with agda 2.6.2
 
-diff --git a/pkgs/development/python-modules/aionotion/default.nix b/pkgs/development/python-modules/aionotion/default.nix
-index 078184275eb5..459a06d57d4c 100644
---- a/pkgs/development/python-modules/aionotion/default.nix
-+++ b/pkgs/development/python-modules/aionotion/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aionotion";
--  version = "3.0.1";
-+  version = "3.0.2";
-   format = "pyproject";
-   disabled = pythonOlder "3.6";
- 
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "bachya";
-     repo = pname;
-     rev = version;
--    sha256 = "1ydrazg7gcwf53006n1fvxh9zm77by6zi36haq1bmy5skqccyiki";
-+    sha256 = "1328g2245h9gcrnzrbcxaxw78723d0skznrrj8k77fbijxdc4kwv";
-   };
- 
-   nativeBuildInputs = [ poetry-core ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131226
+base-commit: 5c96c4d2845fd6224a2a8709d67b21369a4206c8
