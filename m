@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tempora-lgc: remove phases
-Date: Fri, 23 Jul 2021 06:45:37 +0000
-Message-ID: <131097.merged.1627022737@nixpkgs.nixlore.dev>
-In-Reply-To: <131097@nixpkgs.nixlore.dev>
-References: <131097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] ipfs: 0.9.0 -> 0.9.1
+Date: Fri, 23 Jul 2021 06:46:58 +0000
+Message-ID: <131179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131097
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131179
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a36c6f893ca1db47b7c26e6d96f58610a0372ea.
+Bot-based backport to `release-21.05`, triggered by a label in #131061.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131179
+base-commit: bf12f607af1a65192d5b062f1705e4cc6983b447
