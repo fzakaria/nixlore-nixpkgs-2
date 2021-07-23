@@ -1,27 +1,15 @@
-From: "k4leg" <k4leg@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ventoy-bin: init at 1.0.51
-Date: Fri, 23 Jul 2021 11:40:14 +0000
-Message-ID: <130824.rc675501312@nixpkgs.nixlore.dev>
-In-Reply-To: <130824.rc675151918@nixpkgs.nixlore.dev>
-References: <130824@nixpkgs.nixlore.dev> <130824.rc675151918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: nixos: stop defaulting to group "nogroup" for users
+Date: Fri, 23 Jul 2021 11:40:30 +0000
+Message-ID: <130649.c885580424@nixpkgs.nixlore.dev>
+In-Reply-To: <130649@nixpkgs.nixlore.dev>
+References: <130649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130824#discussion_r675501312
-X-GitHub-Login: k4leg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130649#issuecomment-885580424
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/cd-dvd/ventoy-bin/default.nix b/pkgs/tools/cd-dvd/ventoy-bin/default.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +    # Setup variables.
-> +    local VENTOY_PATH="$out"/share/ventoy
-> +    local ARCH=${if stdenv.is64bit then "x86_64"
-> +                 else if stdenv.is32bit then "i386"
-> +                 else if stdenv.isAarch64 then "aarch64"
-> +                 else if stdenv.isMips then "mips64el"
-> +                 else ""}
-> +    [ -z "$ARCH" ] && exit 1
-
-Yes you are right. I just don't know how to react to an empty value.
+Ref. https://github.com/NixOS/nixpkgs/pull/119559, https://github.com/NixOS/nixpkgs/issues/55370.
