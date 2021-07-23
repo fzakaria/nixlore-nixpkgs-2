@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpg-tui: 0.7.1 -> 0.7.2
-Date: Fri, 23 Jul 2021 08:59:05 +0000
-Message-ID: <131194.merged.1627030745@nixpkgs.nixlore.dev>
-In-Reply-To: <131194@nixpkgs.nixlore.dev>
-References: <131194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Check the text rendering
+Date: Fri, 23 Jul 2021 08:59:28 +0000
+Message-ID: <131190.merged.1627030768@nixpkgs.nixlore.dev>
+In-Reply-To: <131190@nixpkgs.nixlore.dev>
+References: <131190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131194
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131190
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3b5e8a34067964fadb002044e2a304920a339ec.
+Merged into master as 70d1af74df876b5506c535eb537fbd6b5dda3db5.
