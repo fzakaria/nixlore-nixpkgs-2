@@ -1,12 +1,12 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clojupyter: init at 0.3.2
-Date: Fri, 23 Jul 2021 19:14:16 +0000
-Message-ID: <103560.rc675813978@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jul 2021 19:20:37 +0000
+Message-ID: <103560.rc675817466@nixpkgs.nixlore.dev>
 In-Reply-To: <103560.rc675597046@nixpkgs.nixlore.dev>
 References: <103560@nixpkgs.nixlore.dev> <103560.rc675597046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103560#discussion_r675813978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103560#discussion_r675817466
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  shellScript = writeShellScript "clojupyter" ''
 > +    ${jre}/bin/java -cp ${classp} clojupyter.kernel.core $*
 
-maybe an `exec`, then ...
+.. also, I think the ususal sh idiom, to make sure that quoted arguments get passed correctly, is `"$@"` instead of `$*`
