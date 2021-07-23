@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [21.05] zfsUnstable: 2.1.0-rc5 -> 2.1.0
-Date: Fri, 23 Jul 2021 16:16:40 +0000
-Message-ID: <131238.c885748983@nixpkgs.nixlore.dev>
-In-Reply-To: <131238@nixpkgs.nixlore.dev>
-References: <131238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ofp: remove
+Date: Fri, 23 Jul 2021 16:18:08 +0000
+Message-ID: <131191.merged.1627057088@nixpkgs.nixlore.dev>
+In-Reply-To: <131191@nixpkgs.nixlore.dev>
+References: <131191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131238#issuecomment-885748983
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it should be even ok to do this for zfsStable ok. At least we used to handle it this way since newer linux kernel are also backported on a regular base.
+Merged into master as 8dec9c8797bda05f5d78c10da52433b66aab00b2.
