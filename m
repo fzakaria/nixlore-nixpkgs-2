@@ -1,29 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NiharKod" <NiharKod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] apksigner: for apksigcopier, diffoscope, fdroidserver
-Date: Fri, 23 Jul 2021 18:02:49 +0000
-Message-ID: <131258.rc675746086@nixpkgs.nixlore.dev>
-In-Reply-To: <131258.rc675711277@nixpkgs.nixlore.dev>
-References: <131258@nixpkgs.nixlore.dev> <131258.rc675711277@nixpkgs.nixlore.dev>
+Subject: Pomotroid - Simple and visually-pleasing Pomodoro timer.
+Date: Fri, 23 Jul 2021 18:20:33 +0000
+Message-ID: <131264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131258#discussion_r675746086
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131264
+X-GitHub-Login: NiharKod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/apksigcopier/default.nix b/pkgs/development/tools/apksigcopier/default.nix
-> @@ -20,7 +19,7 @@ python3.pkgs.buildPythonApplication rec {
->    };
->  
->    nativeBuildInputs = [ installShellFiles pandoc ];
-> -  propagatedBuildInputs = with python3.pkgs; [ click ];
-> +  propagatedBuildInputs = with python3.pkgs; [ apksigner click ];
+**Project description**
+Pomotroid is a simple and configurable Pomodoro timer. It aims to provide a visually-pleasing and reliable way to track productivity using the Pomodoro Technique.
 
-> So `makeWrapperArgs = ["--prefix" "PATH" ":" (lib.makeBinPath [ apksigner ])];`?
+**Metadata**
 
-Exactly.
+* homepage URL: https://github.com/Splode/pomotroid
+* source URL: https://github.com/Splode/pomotroid/releases/tag/v0.13.0
+* license: mit
+* platforms: linux, windows, mac
 
-> But would that still make the commands available to the test phase?
-
-It wouldn't, you'll have to add the package to `checkInputs`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/131264
