@@ -1,15 +1,23 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Stdenv cosmetic
-Date: Fri, 23 Jul 2021 07:59:46 +0000
-Message-ID: <130601.c885468128@nixpkgs.nixlore.dev>
-In-Reply-To: <130601@nixpkgs.nixlore.dev>
-References: <130601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: use command that doesn't exit non-zero
+Date: Fri, 23 Jul 2021 08:03:46 +0000
+Message-ID: <130592.rc675377646@nixpkgs.nixlore.dev>
+In-Reply-To: <130592.rc675294745@nixpkgs.nixlore.dev>
+References: <130592@nixpkgs.nixlore.dev> <130592.rc675294745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130601#issuecomment-885468128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130592#discussion_r675377646
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Originally I wanted to target master to get a build faster (higher hydra job priority). I'm not sure overall it was a better idea, since it confused many people. Changed to staging.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -68,7 +68,8 @@ _callImplicitHook() {
+>      local hookName="$2"
+>      if declare -F "$hookName" > /dev/null; then
+>          "$hookName"
+> -    elif type -p "$hookName" > /dev/null; then
+> +    elif test -e "$hookName"; then
+
+If you don't mind, I've taken the liberty to use `[[` and I've also replaced the one below from `[` to `[[`
