@@ -1,17 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdroidserver: change maintainer + small fixes
-Date: Fri, 23 Jul 2021 12:49:44 +0000
-Message-ID: <131224.r713692432@nixpkgs.nixlore.dev>
-In-Reply-To: <131224@nixpkgs.nixlore.dev>
-References: <131224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] hugo: 0.84.3 -> 0.84.4
+Date: Fri, 23 Jul 2021 13:12:25 +0000
+Message-ID: <131234.merged.1627045945@nixpkgs.nixlore.dev>
+In-Reply-To: <131234@nixpkgs.nixlore.dev>
+References: <131234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131224#pullrequestreview-713692432
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131234
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>
+Merged into release-21.05 as fa6a56bf1207cd4bb910f574d8d52d8996ae8513.
