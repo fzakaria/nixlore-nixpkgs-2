@@ -1,15 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/61] haskellPackages: update stackage and hackage
-Date: Fri, 23 Jul 2021 11:05:08 +0000
-Message-ID: <130424.c885563942@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jul 2021 11:07:37 +0000
+Message-ID: <130424.c885565160@nixpkgs.nixlore.dev>
 In-Reply-To: <130424@nixpkgs.nixlore.dev>
 References: <130424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130424#issuecomment-885563942
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130424#issuecomment-885565160
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The agda ones can be marked as broken until they release a new version. Every new agda version pretty much breaks every package
+@alexarice Would you be able to send a PR to the `haskell-updates` branch marking these as broken? (And probably `hydraPlatforms = none`, although https://github.com/NixOS/nixpkgs/pull/131089 might do this automatically?)
+
+Or just feel free to push it directly to this branch if you're a committer.
