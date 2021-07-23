@@ -1,41 +1,37 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/klipper: Allow lists as values for gcode_macro
-Date: Fri, 23 Jul 2021 05:14:56 +0000
-Message-ID: <131173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/klipper: Allow lists as values for gcode_macro
+Date: Fri, 23 Jul 2021 05:14:57 +0000
+Message-ID: <131173.patch.34d2b8329146@nixpkgs.nixlore.dev>
+In-Reply-To: <131173@nixpkgs.nixlore.dev>
+References: <131173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131173/commits/34d2b8329146c9068af20c1dbb71bff94f9b2abe
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This makes it easier to specify `gcode_macro`s, which should be rendered into something like:
-```
-[gcode_macro start_pa_tuning]
-description: Some description
-gcode:
-  set_velocity_limit square_corner_velocity=1 accel=500
-  tuning_tower command=set_pressure_advance parameter=advance start=0 factor=.020
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131173
-base-commit: 3af210329f8dcbcaac23a9553a21acd5628a672f
+ nixos/modules/services/misc/klipper.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
+index 4930648ba8e3..909408225e06 100644
+--- a/nixos/modules/services/misc/klipper.nix
++++ b/nixos/modules/services/misc/klipper.nix
+@@ -2,7 +2,13 @@
+ with lib;
+ let
+   cfg = config.services.klipper;
+-  format = pkgs.formats.ini { mkKeyValue = generators.mkKeyValueDefault {} ":"; };
++  format = pkgs.formats.ini {
++    # https://github.com/NixOS/nixpkgs/pull/121613#issuecomment-885241996
++    listToValue = l:
++      if builtins.length l == 1 then generators.mkValueStringDefault {} (head l)
++      else lib.concatMapStrings (s: "\n  ${generators.mkValueStringDefault {} s}") l;
++    mkKeyValue = generators.mkKeyValueDefault {} ":";
++  };
+ in
+ {
+   ##### interface
