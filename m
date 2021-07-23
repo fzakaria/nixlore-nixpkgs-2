@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.32.1 -> 2.32.3
-Date: Fri, 23 Jul 2021 23:06:13 +0000
-Message-ID: <131266.merged.1627081573@nixpkgs.nixlore.dev>
-In-Reply-To: <131266@nixpkgs.nixlore.dev>
-References: <131266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: make `poolSettings` properly overridable
+Date: Fri, 23 Jul 2021 23:06:52 +0000
+Message-ID: <131248.c885954963@nixpkgs.nixlore.dev>
+In-Reply-To: <131248@nixpkgs.nixlore.dev>
+References: <131248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131266
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131248#issuecomment-885954963
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab0caff134dbe8b5123feead5297708e6e3144b4.
+Actually you're right. The only setting where leaving it as-is is debatable is `pm = "dynamic";`, but a single setting ain't worth the effort, so I'm going to close this.
