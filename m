@@ -1,56 +1,438 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Enforce that package argument defaults are applied, cleans up optional dependency convention
-Date: Fri, 23 Jul 2021 20:29:46 +0000
-Message-ID: <131271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pkgs/treewide: Ensure that each package is called with the same attributes
+Date: Fri, 23 Jul 2021 20:29:47 +0000
+Message-ID: <131271.patch.825e035a6c6e@nixpkgs.nixlore.dev>
+In-Reply-To: <131271@nixpkgs.nixlore.dev>
+References: <131271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131271/commits/825e035a6c6ed82bc1b1e4644a70a22f38a136db
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+There are a small number of packages that are called in differing
+scopes, leading to some attributes being available in one of them but
+not in the other. E.g. pkgs.callPackage and pkgs.libsForQt5.callPackage
 
-Nixpkgs features this pattern a lot for declaring optional dependencies in package definitions:
-```nix
-{ enableBar ? true
-, bar ? null
-}: /* ... */
-```
-One problem with this is that the `bar ? null` has no effect, because `pkgs.bar` exists (it actually does!), meaning that when this file gets `callPackage`'d, `pkgs.bar` will override the default value. The fact that `? null` is specified can be very confusing.
-
-This is in contrast to `enableBar ? true`, which uses the default of `true`, because `pkgs.enableBar` doesn't exist. However here there's also a problem, because what if at some point in the future `enableBar` _does_ exist? This can mess up the result of this expression, giving errors or wrong results.
-
-This PR implements a very simple fix for these problems: If an argument has a default, the default has to be used, it can't be overridden by an implicit attribute in the scope. Specifically above example will throw this warning:
-```
-trace: warning: In /nixpkgs/some/path/default.nix, the argument "bar" has a default value (`bar ? <default>`)
-which is not allowed because the attribute "bar" exists in the call scope, therefore overriding the default
-value. If "bar" should be a package configuration, changeable via `.override { bar = <value>; }`, rename the
-argument to something that doesn't already exist. If "bar" should be optional dependency (commonly done
-with `bar ? null`), remove the default value and use an argument like `enableFeature ? true` to decide when
-to include "bar" as a dependency.
-```
-This means you'll have to update above example to be
-```
-{ enableBar ? true
-, bar
-}: /* ... */
-```
-And when someone at some point defines `pkgs.enableBar`, a warning will be thrown for that too.
-
-Doing this also has the nice side effects that arguments with defaults are now only used for _package configuration_ and not dependencies. This allows people to easily identify what's configuration and what's a dependency.
-
-The main problem with this change is that it might slow down evaluation too much, since this extra checking is not free, and necessary for every package expression. This could be mitigated by introducing a Nix builtin to handle this (https://github.com/NixOS/nixpkgs/pull/79877 could also benefit from a Nix-native `callPackageWith` implementation)
-
-Ping @adrianparvino @pstn because you [recently](https://matrix.to/#/!KqkRjyTEzAGRiZFBYT:nixos.org/$eo_M7_tYIeVYfBXqnJg27IINo-vfE84ru3zEJVhODRg?via=nixos.org&via=matrix.org&via=tchncs.de) ran into such a problem
-
-###### Things done
-
-- [x] Ran `nix-env -qaf .` to see all the current warnings and fix them
-- [ ] Checked package sets that aren't evaluated by `nix-env -qaf .` for warnings/errors
-- [x] Tested how much this slows down evaluation. 1.8% eval time increase, see https://github.com/NixOS/nixpkgs/pull/131271#issuecomment-990176348
-
+This commit changes them to all be called with the same available
+attributes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131271
-base-commit: db4dc04466444d22493b38445afbc823687ca779
+ .../development/libraries/nghttp2/default.nix |  3 +-
+ pkgs/development/libraries/poppler/0.61.nix   |  3 +-
+ .../development/libraries/poppler/default.nix |  3 +-
+ .../libraries/qscintilla/default.nix          |  3 +-
+ .../libraries/qtkeychain/default.nix          |  4 +-
+ pkgs/stdenv/darwin/default.nix                |  2 +
+ pkgs/stdenv/linux/default.nix                 |  6 ++
+ pkgs/top-level/all-packages.nix               | 64 +++++++++++++------
+ pkgs/top-level/python-packages.nix            | 17 ++++-
+ pkgs/top-level/qt5-packages.nix               |  3 +
+ 10 files changed, 82 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
+index 86edacc6166b..676919f4cd8f 100644
+--- a/pkgs/development/libraries/nghttp2/default.nix
++++ b/pkgs/development/libraries/nghttp2/default.nix
+@@ -9,9 +9,10 @@
+ , enableGetAssets ? false, libxml2 ? null
+ , enableJemalloc ? false, jemalloc ? null
+ , enableApp ? with stdenv.hostPlatform; !isWindows && !isStatic
+-, enablePython ? false, python ? null, cython ? null, ncurses ? null, setuptools ? null
++, enablePython ? false, pythonPackages, ncurses ? null
+ }:
+ 
++let inherit (pythonPackages) python cython setuptools; in
+ # Note: this package is used for bootstrapping fetchurl, and thus
+ # cannot use fetchpatch! All mutable patches (generated by GitHub or
+ # cgit) that are needed here should be included directly in Nixpkgs as
+diff --git a/pkgs/development/libraries/poppler/0.61.nix b/pkgs/development/libraries/poppler/0.61.nix
+index e46da53f68dc..ef01ef6fe3a6 100644
+--- a/pkgs/development/libraries/poppler/0.61.nix
++++ b/pkgs/development/libraries/poppler/0.61.nix
+@@ -16,13 +16,14 @@
+ , pkg-config
+ , zlib
+ , withData ? true, poppler_data
+-, qt5Support ? false, qtbase ? null
++, qt5Support ? false, libsForQt5
+ , introspectionSupport ? false, gobject-introspection ? null
+ , utils ? false
+ , minimal ? false, suffix ? "glib"
+ }:
+ 
+ let
++  inherit (libsForQt5) qtbase;
+   version = "0.61.1";
+   mkFlag = optset: flag: "-DENABLE_${flag}=${if optset then "on" else "off"}";
+ in
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 08ca1456ea8f..c195b467ad63 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -22,7 +22,7 @@
+ , texlive
+ , zlib
+ , withData ? true, poppler_data
+-, qt5Support ? false, qtbase ? null
++, qt5Support ? false, libsForQt5
+ , introspectionSupport ? false, gobject-introspection ? null
+ , utils ? false, nss ? null
+ , minimal ? false
+@@ -30,6 +30,7 @@
+ }:
+ 
+ let
++  inherit (libsForQt5) qtbase;
+   mkFlag = optset: flag: "-DENABLE_${flag}=${if optset then "on" else "off"}";
+ in
+ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/qscintilla/default.nix b/pkgs/development/libraries/qscintilla/default.nix
+index 28c16e325350..862d23c87698 100644
+--- a/pkgs/development/libraries/qscintilla/default.nix
++++ b/pkgs/development/libraries/qscintilla/default.nix
+@@ -1,10 +1,11 @@
+ { stdenv, lib, fetchurl, unzip
+ , qt4 ? null, qmake4Hook ? null
+-, withQt5 ? false, qtbase ? null, qtmacextras ? null, qmake ? null
++, withQt5 ? false, libsForQt5
+ , fixDarwinDylibNames
+ }:
+ 
+ let
++  inherit (libsForQt5) qtbase qtmacextras qmake;
+   pname = "qscintilla-qt${if withQt5 then "5" else "4"}";
+   version = "2.11.6";
+ 
+diff --git a/pkgs/development/libraries/qtkeychain/default.nix b/pkgs/development/libraries/qtkeychain/default.nix
+index 3da0587210d8..76b93854959c 100644
+--- a/pkgs/development/libraries/qtkeychain/default.nix
++++ b/pkgs/development/libraries/qtkeychain/default.nix
+@@ -1,9 +1,11 @@
+ { lib, stdenv, fetchFromGitHub, cmake, pkg-config, qt4 ? null
+-, withQt5 ? false, qtbase ? null, qttools ? null
++, withQt5 ? false, libsForQt5
+ , darwin ? null
+ , libsecret
+ }:
+ 
++let inherit (libsForQt5) qtbase qttools; in
++
+ assert withQt5 -> qtbase != null;
+ assert withQt5 -> qttools != null;
+ assert stdenv.isDarwin -> darwin != null;
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index b5a9f0cc5cb9..e92aded875ec 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -114,6 +114,8 @@ rec {
+         let args = {
+           inherit lib shell;
+           inherit (last) stdenvNoCC;
++          gccForLibs = null;
++          zlib = null;
+ 
+           nativeTools = false;
+           nativeLibc = false;
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 1fbd3cba27ef..e225a6526821 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -108,6 +108,9 @@ let
+              else lib.makeOverridable (import ../../build-support/cc-wrapper) {
+           name = "${name}-gcc-wrapper";
+           nativeTools = false;
++          gccForLibs = null;
++          zlib = null;
++          libcxx = null;
+           nativeLibc = false;
+           buildPackages = lib.optionalAttrs (prevStage ? stdenv) {
+             inherit (prevStage) stdenv;
+@@ -350,6 +353,9 @@ in
+         inherit lib;
+         inherit (self) stdenvNoCC coreutils gnugrep;
+         shell = self.bash + "/bin/bash";
++        gccForLibs = null;
++        zlib = null;
++        libcxx = null;
+       };
+     };
+     extraNativeBuildInputs = [ prevStage.patchelf prevStage.xz ] ++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f8010f151bb6..fc7cf1366152 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3904,6 +3904,7 @@ in
+                                                                                 };
+   code-browser-gtk = callPackage ../applications/editors/code-browser { withGtk = true;
+                                                                         qtbase = qt5.qtbase;
++                                                                        wrapQtAppsHook = null;
+                                                                       };
+ 
+   c14 = callPackage ../applications/networking/c14 { };
+@@ -11660,8 +11661,8 @@ in
+ 
+   kotlin = callPackage ../development/compilers/kotlin { };
+ 
+-  lazarus = callPackage ../development/compilers/fpc/lazarus.nix {
+-    fpc = fpc;
++  lazarus = lazarus-qt.override {
++    withQt = false;
+   };
+ 
+   lazarus-qt = libsForQt5.callPackage ../development/compilers/fpc/lazarus.nix {
+@@ -11872,11 +11873,12 @@ in
+ 
+   neko = callPackage ../development/compilers/neko { };
+ 
+-  nextpnr = callPackage ../development/compilers/nextpnr { };
++  nextpnr = libsForQt5.callPackage ../development/compilers/nextpnr {
++    inherit (darwin.apple_sdk.frameworks) OpenGL;
++  };
+ 
+-  nextpnrWithGui = libsForQt5.callPackage ../development/compilers/nextpnr {
++  nextpnrWithGui = nextpnr.override {
+     enableGui = true;
+-    inherit (darwin.apple_sdk.frameworks) OpenGL;
+   };
+ 
+   acme = callPackage ../development/compilers/acme { };
+@@ -12563,10 +12565,18 @@ in
+   octave = callPackage ../development/interpreters/octave {
+     python = python3;
+     mkDerivation = stdenv.mkDerivation;
++    qtbase = null;
++    qtsvg = null;
++    qtscript = null;
++    qttools = null;
+   };
+   octave-jit = callPackage ../development/interpreters/octave {
+     python = python3;
+     enableJIT = true;
++    qtbase = null;
++    qtsvg = null;
++    qtscript = null;
++    qttools = null;
+     mkDerivation = stdenv.mkDerivation;
+   };
+   octaveFull = libsForQt5.callPackage ../development/interpreters/octave {
+@@ -15583,7 +15593,9 @@ in
+ 
+   gpac = callPackage ../applications/video/gpac { };
+ 
+-  gpgme = callPackage ../development/libraries/gpgme { };
++  gpgme = callPackage ../development/libraries/gpgme {
++    qtbase = null;
++  };
+ 
+   pgpdump = callPackage ../tools/security/pgpdump { };
+ 
+@@ -17502,7 +17514,7 @@ in
+ 
+   mkvtoolnix = libsForQt5.callPackage ../applications/video/mkvtoolnix { };
+ 
+-  mkvtoolnix-cli = callPackage ../applications/video/mkvtoolnix {
++  mkvtoolnix-cli = mkvtoolnix.override {
+     withGUI = false;
+   };
+ 
+@@ -25407,6 +25419,15 @@ in
+     libreoffice = callPackage ../applications/office/libreoffice
+       (libreoffice-args // {
+         variant = "fresh";
++        mkDerivation = stdenv.mkDerivation;
++        qtbase = null;
++        qtx11extras = null;
++        ki18n = null;
++        kconfig = null;
++        kcoreaddons = null;
++        kio = null;
++        kwindowsystem = null;
++        wrapQtAppsHook = null;
+       });
+   });
+   libreoffice-fresh-unwrapped = libreoffice-fresh.libreoffice;
+@@ -25415,6 +25436,15 @@ in
+     libreoffice = callPackage ../applications/office/libreoffice
+       (libreoffice-args // {
+         variant = "still";
++        mkDerivation = stdenv.mkDerivation;
++        qtbase = null;
++        qtx11extras = null;
++        ki18n = null;
++        kconfig = null;
++        kcoreaddons = null;
++        kio = null;
++        kwindowsystem = null;
++        wrapQtAppsHook = null;
+       });
+   });
+   libreoffice-still-unwrapped = libreoffice-still.libreoffice;
+@@ -28538,7 +28568,7 @@ in
+   balanceofsatoshis = nodePackages.balanceofsatoshis;
+ 
+   bitcoin  = libsForQt5.callPackage ../applications/blockchains/bitcoin.nix { miniupnpc = miniupnpc_2; withGui = true; };
+-  bitcoind = callPackage ../applications/blockchains/bitcoin.nix { miniupnpc = miniupnpc_2; withGui = false; };
++  bitcoind = bitcoin.override { withGui = false; };
+ 
+   bitcoind-knots = callPackage ../applications/blockchains/bitcoin-knots.nix { miniupnpc = miniupnpc_2; };
+ 
+@@ -28549,8 +28579,7 @@ in
+   clightning = callPackage ../applications/blockchains/clightning.nix { };
+ 
+   bitcoin-abc  = libsForQt5.callPackage ../applications/blockchains/bitcoin-abc.nix { boost = boost165; withGui = true; };
+-  bitcoind-abc = callPackage ../applications/blockchains/bitcoin-abc.nix {
+-    boost = boost165;
++  bitcoind-abc = bitcoin-abc.override {
+     mkDerivation = stdenv.mkDerivation;
+     withGui = false;
+   };
+@@ -28559,16 +28588,15 @@ in
+     inherit (darwin.apple_sdk.frameworks) Foundation ApplicationServices AppKit;
+     withGui = true;
+   };
+-  bitcoind-unlimited = callPackage ../applications/blockchains/bitcoin-unlimited.nix {
+-    inherit (darwin.apple_sdk.frameworks) Foundation ApplicationServices AppKit;
++  bitcoind-unlimited = bitcoin-unlimited.override {
+     withGui = false;
+   };
+ 
+   bitcoin-classic  = libsForQt514.callPackage ../applications/blockchains/bitcoin-classic.nix { boost = boost165; withGui = true; };
+-  bitcoind-classic = callPackage ../applications/blockchains/bitcoin-classic.nix { boost = boost165; withGui = false; };
++  bitcoind-classic = bitcoin-classic.override { withGui = false; };
+ 
+   bitcoin-gold = libsForQt514.callPackage ../applications/blockchains/bitcoin-gold.nix { boost = boost165; withGui = true; };
+-  bitcoind-gold = callPackage ../applications/blockchains/bitcoin-gold.nix { boost = boost165; withGui = false; };
++  bitcoind-gold = bitcoin-gold.override { withGui = false; };
+ 
+   btcpayserver = callPackage ../applications/blockchains/btcpayserver { };
+ 
+@@ -28584,7 +28612,7 @@ in
+   dero = callPackage ../applications/blockchains/dero.nix { boost = boost165; };
+ 
+   digibyte = libsForQt514.callPackage ../applications/blockchains/digibyte.nix { withGui = true; };
+-  digibyted = callPackage ../applications/blockchains/digibyte.nix { withGui = false; };
++  digibyted = digibyte.override { withGui = false; };
+ 
+   dogecoin  = callPackage ../applications/blockchains/dogecoin.nix { boost = boost165; withGui = true; };
+   dogecoind = callPackage ../applications/blockchains/dogecoin.nix { boost = boost165; withGui = false; };
+@@ -28594,7 +28622,7 @@ in
+   electrs = callPackage ../applications/blockchains/electrs.nix { };
+ 
+   elements  = libsForQt5.callPackage ../applications/blockchains/elements.nix { miniupnpc = miniupnpc_2; withGui = true; };
+-  elementsd = callPackage ../applications/blockchains/elements.nix { miniupnpc = miniupnpc_2; withGui = false; };
++  elementsd = elements.override { withGui = false; };
+ 
+   ergo = callPackage ../applications/blockchains/ergo { };
+ 
+@@ -28651,7 +28679,7 @@ in
+   nbxplorer = callPackage ../applications/blockchains/nbxplorer { };
+ 
+   pivx = libsForQt5.callPackage ../applications/blockchains/pivx.nix { withGui = true; };
+-  pivxd = callPackage ../applications/blockchains/pivx.nix {
++  pivxd = pivx.override {
+     withGui = false;
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };
+@@ -28669,7 +28697,7 @@ in
+   turbo-geth = callPackage ../applications/blockchains/turbo-geth.nix { };
+ 
+   vertcoin  = libsForQt514.callPackage ../applications/blockchains/vertcoin.nix { boost = boost165; withGui = true; };
+-  vertcoind = callPackage ../applications/blockchains/vertcoin.nix { boost = boost165; withGui = false; };
++  vertcoind = vertcoin.override { withGui = false; };
+ 
+   wasabiwallet = callPackage ../applications/blockchains/wasabiwallet { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9708579cabc8..fd71f5c9b318 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2772,6 +2772,8 @@ in {
+ 
+   future = callPackage ../development/python-modules/future { };
+ 
++  futures = throw "futures is only available for Python 2";
++
+   future-fstrings = callPackage ../development/python-modules/future-fstrings { };
+ 
+   fuzzyfinder = callPackage ../development/python-modules/fuzzyfinder { };
+@@ -2949,6 +2951,8 @@ in {
+ 
+   googleapis-common-protos = callPackage ../development/python-modules/googleapis-common-protos { };
+ 
++  google-apputils = throw "google-apputils is only available for Python 2";
++
+   google-auth = callPackage ../development/python-modules/google-auth { };
+ 
+   google-auth-httplib2 = callPackage ../development/python-modules/google-auth-httplib2 { };
+@@ -4782,9 +4786,8 @@ in {
+   nextcloudmonitor = callPackage ../development/python-modules/nextcloudmonitor { };
+ 
+   nghttp2 = (toPythonModule (pkgs.nghttp2.override {
+-    inherit (self) python cython setuptools;
+-    inherit (pkgs) ncurses;
+     enablePython = true;
++    pythonPackages = self;
+   })).python;
+ 
+   nibabel = callPackage ../development/python-modules/nibabel { };
+@@ -6696,6 +6699,8 @@ in {
+     inherit (pkgs) sqlcipher;
+   };
+ 
++  pysqlite = throw "pysqlite is only available for Python 2";
++
+   pysqueezebox = callPackage ../development/python-modules/pysqueezebox { };
+ 
+   pysrim = callPackage ../development/python-modules/pysrim { };
+@@ -7735,6 +7740,8 @@ in {
+   ruamel-base = self.ruamel_base;
+   ruamel_base = callPackage ../development/python-modules/ruamel_base { };
+ 
++  ruamel_ordereddict = throw "ruamel_ordereddict is only available for Python 2";
++
+   ruamel-yaml = self.ruamel_yaml;
+   ruamel_yaml = callPackage ../development/python-modules/ruamel_yaml { };
+ 
+@@ -7811,6 +7818,8 @@ in {
+ 
+   scancode-toolkit = callPackage ../development/python-modules/scancode-toolkit { };
+ 
++  scandir = throw "scandir is only available for Python 2";
++
+   scapy = callPackage ../development/python-modules/scapy { };
+ 
+   schedule = callPackage ../development/python-modules/schedule { };
+@@ -8014,6 +8023,8 @@ in {
+ 
+   simpy = callPackage ../development/python-modules/simpy { };
+ 
++  singledispatch = throw "singledispatch is only available for Python 2";
++
+   signify = callPackage ../development/python-modules/signify { };
+ 
+   sip = callPackage ../development/python-modules/sip/default.nix { };
+@@ -8891,7 +8902,7 @@ in {
+ 
+   typesystem = callPackage ../development/python-modules/typesystem { };
+ 
+-  typing = null;
++  typing = throw "typing is only available for Python 2";
+ 
+   typing-extensions = callPackage ../development/python-modules/typing-extensions { };
+ 
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 4c3518436de8..fbcaeb1dc2cf 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -45,6 +45,9 @@ let
+ 
+ in (kdeFrameworks // plasma5 // plasma5.thirdParty // kdeGear // qt5 // {
+ 
++  # Override the libsForQt5 that would be provided by the pkgs scope
++  libsForQt5 = pkgs.dontRecurseIntoAttrs self;
++
+   inherit kdeFrameworks plasma5 kdeGear qt5;
+ 
+   # Alias for backwards compatibility. Added 2021-05-07.
