@@ -1,29 +1,27 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deadbeef-statusnotifier-plugin: init at 1.6
-Date: Fri, 23 Jul 2021 10:05:18 +0000
-Message-ID: <130534.rc675453566@nixpkgs.nixlore.dev>
-In-Reply-To: <130534.rc675433536@nixpkgs.nixlore.dev>
-References: <130534@nixpkgs.nixlore.dev> <130534.rc675433536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/61] haskellPackages: update stackage and hackage
+Date: Fri, 23 Jul 2021 11:03:18 +0000
+Message-ID: <130424.c885563001@nixpkgs.nixlore.dev>
+In-Reply-To: <130424@nixpkgs.nixlore.dev>
+References: <130424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130534#discussion_r675453566
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130424#issuecomment-885563001
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/deadbeef/plugins/statusnotifier.nix b/pkgs/applications/audio/deadbeef/plugins/statusnotifier.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    cp build/sni_gtk3.so $out/lib/deadbeef
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "DeaDBeeF StatusNotifier Plugin";
-> +    homepage = "https://github.com/vovochka404/deadbeef-statusnotifier-plugin";
-> +    license = licenses.gpl3;
+From https://github.com/cdepillabout/nix-haskell-updates-status/tree/b86c2b1ff7f86ffcdd18e905c2b2f23b6770477e, it looks like the following are now additionally failing.
 
-Looks like it's `gpl3Plus`, at least headers mention this: https://github.com/vovochka404/deadbeef-statusnotifier-plugin/blob/c1a8a2d81d40d14a6f34f6b82a5bf154327e0e20/src/sni_timer.c#L12
+agda stuff:
 
-So changed it to gpl3Plus.
+- [ ] [[:iphone::hourglass_flowing_sand:]](https://hydra.nixos.org/build/148413832) [[:apple::x:]](https://hydra.nixos.org/build/148413847) [[:penguin::x:]](https://hydra.nixos.org/build/148413844) [agdaPackages.agda-categories](https://hydra.nixos.org/eval/1688544?filter=agdaPackages.agda-categories) @alexarice @turion
+- [ ] [[:iphone::hourglass_flowing_sand:]](https://hydra.nixos.org/build/148413836) [[:apple::x:]](https://hydra.nixos.org/build/148413835) [[:penguin::x:]](https://hydra.nixos.org/build/148413831) [agdaPackages.agda-prelude](https://hydra.nixos.org/eval/1688544?filter=agdaPackages.agda-prelude) @alexarice @laMudri @turion
+- [ ] [[:iphone::hourglass_flowing_sand:]](https://hydra.nixos.org/build/148413842) [[:apple::x:]](https://hydra.nixos.org/build/148413843) [[:penguin::x:]](https://hydra.nixos.org/build/148413845) [agdaPackages.cubical](https://hydra.nixos.org/eval/1688544?filter=agdaPackages.cubical) @alexarice @ryanorendorff
+- [ ] [[:iphone::hourglass_flowing_sand:]](https://hydra.nixos.org/build/148413837) [[:apple::x:]](https://hydra.nixos.org/build/148413849) [[:penguin::x:]](https://hydra.nixos.org/build/148413846) [agdaPackages.functional-linear-algebra](https://hydra.nixos.org/eval/1688544?filter=agdaPackages.functional-linear-algebra) @ryanorendorff
+- [ ] [[:iphone::hourglass_flowing_sand:]](https://hydra.nixos.org/build/148413830) [[:apple::x:]](https://hydra.nixos.org/build/148413838) [[:penguin::x:]](https://hydra.nixos.org/build/148413834) [agdaPackages.generic](https://hydra.nixos.org/eval/1688544?filter=agdaPackages.generic) @alexarice @turion
+
+other packages:
+
+- [x] [[:iphone::heavy_exclamation_mark:]](https://hydra.nixos.org/build/148376227) [[:apple::heavy_check_mark:]](https://hydra.nixos.org/build/148229749) [[:penguin::heavy_check_mark:]](https://hydra.nixos.org/build/148386697) [haskellPackages.rel8](https://hydra.nixos.org/eval/1688544?filter=haskellPackages.rel8) @sternenseemann
