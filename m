@@ -1,15 +1,30 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "guilhermehas" <guilhermehas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse: remove phases
-Date: Fri, 23 Jul 2021 21:14:15 +0000
-Message-ID: <131106.c885917215@nixpkgs.nixlore.dev>
-In-Reply-To: <131106@nixpkgs.nixlore.dev>
-References: <131106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.cubical: 0.2 -> 0.3pred5030a9
+Date: Fri, 23 Jul 2021 21:20:12 +0000
+Message-ID: <131226.rc675871515@nixpkgs.nixlore.dev>
+In-Reply-To: <131226.patch.36935f973699@nixpkgs.nixlore.dev>
+References: <131226@nixpkgs.nixlore.dev> <131226.patch.36935f973699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131106#issuecomment-885917215
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131226#discussion_r675871515
+X-GitHub-Login: guilhermehas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They should _default_ to `true` in order to keep the current behavior. If there are configure scripts or Makefiles in the source tree, they most likely shouldn't be used, since that's not how Discourse plugins are fetched and installed, normally; if they exist, they're probably only there as a convenience to the developer and should be ignored.
+> diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
+> @@ -1,16 +1,14 @@
+> [...]
+>      owner = "agda";
+> -    rev = "v${version}";
+> -    sha256 = "07qlp2f189jvzbn3aqvpqk2zxpkmkxhhkjsn62iq436kxqj3z6c2";
+> +    rev = "d5030a9c89070255fc575add4e9f37b97e6a0c0c";
+> +    sha256 = "18achbxap4ikydigmz3m3xjfn3i9dw4rn8yih82vrlc01j02nqpi";
+>    };
+>  
+>    LC_ALL = "en_US.UTF-8";
+
+add this line:
+```nix
+   preConfigure = ''export AGDA_EXEC=agda'';
+```
