@@ -1,51 +1,36 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: iterm2: builds as x86_64 on apple silicon
-Date: Fri, 23 Jul 2021 20:05:56 +0000
-Message-ID: <131269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql: fix build with clang on linux
+Date: Fri, 23 Jul 2021 20:13:28 +0000
+Message-ID: <131270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131269
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131270
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The iterm2 attribute builds as an x86_64 binary on apple silicon.
+###### Motivation for this change
+Fix build with clang on Linux.
 
-### Steps To Reproduce
-Steps to reproduce the behavior on an apple silicon machine:
-`nix-env -i iterm2`
+This is or at least should be a no-op on linux and darwin, assuming you don't override postgresql.
+However, _if_ you override postgresql to be built with clang on linux, this fixes the build.
 
-The resulting binary will be built for x86_64:
-```
-matthew@matthews-air ~ [1]> file .nix-profile/Applications/iTerm.app/Contents/MacOS/iTerm2 
-.nix-profile/Applications/iTerm.app/Contents/MacOS/iTerm2: Mach-O 64-bit executable x86_64
-```
-### Expected behavior
-It is built for `arm64`.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-It maybe that we can't produce native `arm64` apps until  #101229 is fixed.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: iterm2
-# a list of nixos modules affected by the problem
-module:
-```
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/131269
+GitHub: https://github.com/NixOS/nixpkgs/pull/131270
+base-commit: 2d18ed2ec5f8cafcbaad12fbaf2acf791afdb9a0
