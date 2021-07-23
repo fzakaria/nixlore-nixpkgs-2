@@ -1,35 +1,40 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "Niklas" <44636701+MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tautulli: 2.7.3 -> 2.7.5
-Date: Fri, 23 Jul 2021 17:44:00 +0000
-Message-ID: <131263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Tautulli: 2.7.3 -> 2.7.5
+Date: Fri, 23 Jul 2021 17:44:01 +0000
+Message-ID: <131263.patch.b93d96a4ca5a@nixpkgs.nixlore.dev>
+In-Reply-To: <131263@nixpkgs.nixlore.dev>
+References: <131263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131263/commits/b93d96a4ca5a2cbd646306a7d958d02d4d090957
 X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A new version of tautulli  got released a week ago: https://github.com/tautulli/Tautulli/releases/
-I already run this 2.7.5 package on my personal NixOS server - it's working flawlessly so far.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131263
-base-commit: 981a57499125660b87f012a96d613bf7701ce5c8
+ pkgs/servers/tautulli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
+index cecdce5aa960..7a48a9b2478a 100644
+--- a/pkgs/servers/tautulli/default.nix
++++ b/pkgs/servers/tautulli/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildPythonApplication rec {
+   pname = "Tautulli";
+-  version = "2.7.3";
++  version = "2.7.5";
+   format = "other";
+ 
+   pythonPath = [ setuptools ];
+@@ -12,7 +12,7 @@ buildPythonApplication rec {
+     owner = "Tautulli";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1ig2vq19sb6n2x2w2zbf54izynaqay9l8xq1zds116v0z729wlkh";
++    sha256 = "h4IRPUaqgb/AgqKJJEsHBydJOH2i//fpWzMFa0VM2ns=";
+   };
+ 
+   installPhase = ''
