@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kiloreux" <kiloreux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmwaw: enableParallelBuilding
-Date: Fri, 23 Jul 2021 12:18:22 +0000
-Message-ID: <131104.merged.1627042702@nixpkgs.nixlore.dev>
-In-Reply-To: <131104@nixpkgs.nixlore.dev>
-References: <131104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: 3.1.1 -> 3.1.2
+Date: Fri, 23 Jul 2021 12:19:57 +0000
+Message-ID: <131210.r713669387@nixpkgs.nixlore.dev>
+In-Reply-To: <131210@nixpkgs.nixlore.dev>
+References: <131210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131104
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131210#pullrequestreview-713669387
+X-GitHub-Login: kiloreux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff632b4a8a557f23250d7fb56798103a328d2abb.
+Approved.
+
+Reviewed-by: kiloreux <kiloreux@users.noreply.github.com>
