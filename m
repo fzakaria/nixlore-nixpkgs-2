@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-agent: 0.16.1 -> 0.17.0
-Date: Fri, 23 Jul 2021 00:50:24 +0000
-Message-ID: <130708.merged.1627001424@nixpkgs.nixlore.dev>
-In-Reply-To: <130708@nixpkgs.nixlore.dev>
-References: <130708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prometheus disable tests
+Date: Fri, 23 Jul 2021 01:18:57 +0000
+Message-ID: <131031.c885338591@nixpkgs.nixlore.dev>
+In-Reply-To: <131031@nixpkgs.nixlore.dev>
+References: <131031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130708
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131031#issuecomment-885338591
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e82d2e6d092c7ec392f1086978473028e4f1cdf.
+Result of `nixpkgs-review pr 131031` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
