@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] influxdb: 1.8.6 -> 1.8.7
-Date: Fri, 23 Jul 2021 09:53:13 +0000
-Message-ID: <131213.patch.f50b55ba0cca@nixpkgs.nixlore.dev>
-In-Reply-To: <131213@nixpkgs.nixlore.dev>
-References: <131213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] kbd: update search-paths.patch
+Date: Fri, 23 Jul 2021 09:53:19 +0000
+Message-ID: <131214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131213/commits/f50b55ba0cca1e4d1e9b09719d4ac93df8dc3609
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131214
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/influxdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/nosql/influxdb/default.nix b/pkgs/servers/nosql/influxdb/default.nix
-index 16449d73fdac..f4d739c528cb 100644
---- a/pkgs/servers/nosql/influxdb/default.nix
-+++ b/pkgs/servers/nosql/influxdb/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "influxdb";
--  version = "1.8.6";
-+  version = "1.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "influxdata";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-v58druwTVeUOItbBUNr8lNsFlam9v0sxXlTeHlM0g6A=";
-+    sha256 = "sha256-IAMbu3uaxUdia6Wk5HLw0llDw6kn9RZ8SBQ/mPSKM0A=";
-   };
- 
--  vendorSha256 = "sha256-t7uwrsrF4LYdRjOhwdsCouDJXvD9364Ma5gvKezvi5o=";
-+  vendorSha256 = "sha256-jgAbEWXL1LYRN7ud9ij0Z1KBGHPZ0sRq78tsK92ob8k=";
- 
-   doCheck = false;
- 
+Backport of https://github.com/NixOS/nixpkgs/pull/125704
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131214
+base-commit: cdda69f6b7e2095e5a45147cab5c762ecaea198e
