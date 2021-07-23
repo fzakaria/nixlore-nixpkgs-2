@@ -1,33 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pysyncthru: run tests
-Date: Fri, 23 Jul 2021 10:32:26 +0000
-Message-ID: <131218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pysyncthru: run tests
+Date: Fri, 23 Jul 2021 10:32:27 +0000
+Message-ID: <131218.patch.67e3992d7a03@nixpkgs.nixlore.dev>
+In-Reply-To: <131218@nixpkgs.nixlore.dev>
+References: <131218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131218/commits/67e3992d7a0317a96114bb78aca077e422a06bd9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131218
-base-commit: ccd348f8460997787832a85a6ee81f6f3cc26ac1
+ .../python-modules/pysyncthru/default.nix          | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysyncthru/default.nix b/pkgs/development/python-modules/pysyncthru/default.nix
+index d3fed5dc4b58..3fc0600f6d7e 100644
+--- a/pkgs/development/python-modules/pysyncthru/default.nix
++++ b/pkgs/development/python-modules/pysyncthru/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , isPy27
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , aiohttp
+ , demjson
+ , python
+@@ -13,10 +13,11 @@ buildPythonPackage rec {
+ 
+   disabled = isPy27;
+ 
+-  src = fetchPypi {
+-    pname = "PySyncThru";
+-    inherit version;
+-    sha256 = "13564018a7de4fe013e195e19d7bae92aa224e0f3a32373576682722d3dbee52";
++  src = fetchFromGitHub {
++    owner = "nielstron";
++    repo = "pysyncthru";
++    rev = "release-${version}";
++    sha256 = "122zxwqwx03vaxbhmp3cjibjnkirayz0w68gvslsdr7n9nqv3pgz";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -28,9 +29,6 @@ buildPythonPackage rec {
+     ${python.interpreter} -m unittest
+   '';
+ 
+-  # no tests on PyPI, no tags on GitHub
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "pysyncthru" ];
+ 
+   meta = with lib; {
