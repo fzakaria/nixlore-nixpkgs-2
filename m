@@ -1,27 +1,17 @@
 From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: Rework make-etc.sh
-Date: Fri, 23 Jul 2021 04:04:29 +0000
-Message-ID: <131035.rc675294811@nixpkgs.nixlore.dev>
-In-Reply-To: <131035.rc674690587@nixpkgs.nixlore.dev>
-References: <131035@nixpkgs.nixlore.dev> <131035.rc674690587@nixpkgs.nixlore.dev>
+Subject: Re: Wrong characters in `etc."xyz".source` causes system crash / unbootable system
+Date: Fri, 23 Jul 2021 04:08:59 +0000
+Message-ID: <130935.c885384996@nixpkgs.nixlore.dev>
+In-Reply-To: <130935@nixpkgs.nixlore.dev>
+References: <130935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131035#discussion_r675294811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130935#issuecomment-885384996
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/make-etc.sh b/nixos/modules/system/etc/make-etc.sh
-> @@ -1,45 +1,57 @@
-> [...]
-> +# \0-separating the strings ensures **any** character can be part
-> +# of any of the fields (since \0 is not a valid character in paths).
-> +# shellcheck disable=SC2154
-> +readarray -d $'\0' -t entries < <(jq -rj '[.[] | [.source, .target, .mode, .user, .group] | join("\u0000")] | join("\u0000")' < "${entriesPath}")
-> +
-> +ret=0
-> +for ((i = 0; i < ${#entries[@]}; i+=5)); do
-> +    src="${entries[$i]}"
+Thanks for looking into this! Personally I'd prefer the second approach and it looks solid to me. I'd be happy to contribute a test case (which should be simple enough by just proving that the system is able to boot through the first activation properly).
 
-On my systems the `etc` derivation is typically around 20k with 150-200 entries for the sources. So yes, that's a lot smaller.
+The scalability issues shouldn't be much of an issue. If they do become an issue then I guess the most likely hotspot would be the escapeShellArgs usage.
