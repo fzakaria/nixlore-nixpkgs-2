@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yaitskov" <yaitskov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libinput module failing to load, wanted `GLIBC_2.32` but have `glibc 2.31`
-Date: Fri, 23 Jul 2021 10:04:01 +0000
-Message-ID: <101457.c885533640@nixpkgs.nixlore.dev>
-In-Reply-To: <101457@nixpkgs.nixlore.dev>
-References: <101457@nixpkgs.nixlore.dev>
+Subject: Re: Enabling pyobjc on python3Packages
+Date: Fri, 23 Jul 2021 17:54:36 +0000
+Message-ID: <101360.c885804152@nixpkgs.nixlore.dev>
+In-Reply-To: <101360@nixpkgs.nixlore.dev>
+References: <101360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101457#issuecomment-885533640
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101360#issuecomment-885804152
+X-GitHub-Login: yaitskov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/update-to-21-05-breaks-opengl-because-of-dependency-on-glibc-2-31/14218/1
+Me too. Guys. I am new to python and nix. 
+I have no clue what is "platform_release"?? 
+Googling give not relevant results. Is it about Mac? Python or Python in Nix?
