@@ -1,34 +1,48 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Jeremy Kolb" <kjeremy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vmware-guest: Use vmware-vmblock-fuse for drag-and-drop synchronization
-Date: Fri, 23 Jul 2021 21:20:39 +0000
-Message-ID: <131278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vmware-guest: Use vmware-vmblock-fuse for drag-and-drop synchronization
+Date: Fri, 23 Jul 2021 21:20:40 +0000
+Message-ID: <131278.patch.8f008b88f291@nixpkgs.nixlore.dev>
+In-Reply-To: <131278@nixpkgs.nixlore.dev>
+References: <131278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131278/commits/8f008b88f291214cae220046026b14b8853997ac
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix drag and drop under Gnome on X11.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Drag and drop sort of works today in X11 but has a high frequency of failure.
+Mounting vmblock-fuse fixes this.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131278
-base-commit: 953909341ea62291a4c4a9483214f9a12d58ec99
+ nixos/modules/virtualisation/vmware-guest.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
+index 9465a8d6800d..163866dab66b 100644
+--- a/nixos/modules/virtualisation/vmware-guest.nix
++++ b/nixos/modules/virtualisation/vmware-guest.nix
+@@ -37,6 +37,23 @@ in
+         serviceConfig.ExecStart = "${open-vm-tools}/bin/vmtoolsd";
+       };
+ 
++    # Mount the vmblock for drag-and-drop and copy-and-paste.
++    systemd.mounts = [
++      {
++        description = "VMware vmblock fuse mount";
++        documentation = [ "https://github.com/vmware/open-vm-tools/blob/master/open-vm-tools/vmblock-fuse/design.txt" ];
++        before = [ "umounts.service" "vmware.service" ];
++        wants = [ "vmware.service" ];
++        what = "${open-vm-tools}/bin/vmware-vmblock-fuse";
++        where = "/run/vmblock-fuse";
++        type = "fuse";
++        options = "subtype=vmware-vmblock,default_permissions,allow_other";
++        wantedBy = [ "multi-user.target" ];
++      }
++    ];
++
++    security.wrappers.vmware-user-suid-wrapper.source = "${open-vm-tools}/bin/vmware-user-suid-wrapper";
++
+     environment.etc.vmware-tools.source = "${open-vm-tools}/etc/vmware-tools/*";
+ 
+     services.xserver = mkIf (!cfg.headless) {
