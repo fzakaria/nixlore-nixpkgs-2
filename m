@@ -1,19 +1,20 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/modules: improve errors for `options`/`config`-mixups
-Date: Fri, 23 Jul 2021 09:40:10 +0000
-Message-ID: <131205.r713547990@nixpkgs.nixlore.dev>
-In-Reply-To: <131205@nixpkgs.nixlore.dev>
-References: <131205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] git-sync: Wrap both binaries
+Date: Fri, 23 Jul 2021 09:42:46 +0000
+Message-ID: <131212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131205#pullrequestreview-713547990
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131212
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.05`, triggered by a label in #130515.
 
-I like it! Some suggestions here.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131212
+base-commit: 54ed4692931c3872c40ff39dae1d78764b55e699
