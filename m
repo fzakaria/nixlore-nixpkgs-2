@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswan: refactor to load from GitHub instead of archives
-Date: Fri, 23 Jul 2021 18:54:12 +0000
-Message-ID: <130958.c885836013@nixpkgs.nixlore.dev>
-In-Reply-To: <130958@nixpkgs.nixlore.dev>
-References: <130958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwuzla: init at unstable-2021-07-01
+Date: Fri, 23 Jul 2021 19:09:51 +0000
+Message-ID: <130663.rc675809431@nixpkgs.nixlore.dev>
+In-Reply-To: <130663.rc673053528@nixpkgs.nixlore.dev>
+References: <130663@nixpkgs.nixlore.dev> <130663.rc673053528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130958#issuecomment-885836013
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130663#discussion_r675809431
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please combine the commits into one with rebase https://git-rebase.io/#fixup and force pushing after that
+> diff --git a/pkgs/applications/science/logic/bitwuzla/default.nix b/pkgs/applications/science/logic/bitwuzla/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  doCheck = true;
+> +  preCheck = let
+> +    var = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
+> +  in
+> +    ''
+> +      export ${var}=$(readlink -f lib)
+> +      patchShebangs ..
+> +    '';
+
+. is the build directory where cmake runs the build. .. is where the source is unpacked.
