@@ -1,47 +1,86 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lib/options: use `depthLimit` for `toPretty` when showing a definition
-Date: Fri, 23 Jul 2021 09:22:59 +0000
-Message-ID: <131205.patch.fbc9084c3929@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] lib/modules: fix error-message when declaring an option inside `config'
+Date: Fri, 23 Jul 2021 09:23:00 +0000
+Message-ID: <131205.patch.b6d3c9f821b7@nixpkgs.nixlore.dev>
 In-Reply-To: <131205@nixpkgs.nixlore.dev>
 References: <131205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131205/commits/fbc9084c39297f6a8ca618b0f6a3ccdd4489ab6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131205/commits/b6d3c9f821b704fbfb68d20a76520fa9e160df36
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When having a bogus declaration such as
+The message I originally implemented here was to catch a mixup of
+`config' and `options' in a `types.submodule'[1]. However it looks
+rather weird for a wrongly declared top-level option.
 
-    { lib, ... }:
-    {
-      foo.bar = mkOption {
-        type = types.str;
-      };
+So I decided to throw
+
+    error: The option `foo' does not exist. Definition values:
+           - In `<unknown-file>':
+               {
+                 bar = {
+                   _type = "option";
+                   type = {
+                     _type = "option-type";
+               ...
+
+           It seems as you're trying to declare an option by placing it into `config' rather than `options'!
+
+for an expression like
+
+    with import ./lib;
+
+    evalModules {
+      modules = [
+        {
+          foo.bar = mkOption {
+            type = types.str;
+          };
+        }
+      ];
     }
 
-the evaluation will terminate with a not-so helpful
-
-    error: stack overflow (possible infinite recursion)
-
-To make sure a useful error is still provided, I added a `depthLimit` of
-`10` which should be perfectly sufficient to `toPretty` when it's used
-in an error-case for `showDefs`.
+[1]  fa30c9abed61f30218a211842204705986d486f9
 ---
- lib/options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/modules.nix | 25 ++++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/lib/options.nix b/lib/options.nix
-index 204c86df9f51..4b39ce824ea0 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -247,7 +247,7 @@ rec {
-   showDefs = defs: concatMapStrings (def:
-     let
-       # Pretty print the value for display, if successful
--      prettyEval = builtins.tryEval (lib.generators.toPretty {} def.value);
-+      prettyEval = builtins.tryEval (lib.generators.toPretty { depthLimit = 10; } def.value);
-       # Split it into its lines
-       lines = filter (v: ! isList v) (builtins.split "\n" prettyEval.value);
-       # Only display the first 5 lines, and indent them for better visibility
+diff --git a/lib/modules.nix b/lib/modules.nix
+index b124ea000a2e..51e12f0659c9 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -162,13 +162,24 @@ rec {
+             baseMsg = "The option `${showOption (prefix ++ firstDef.prefix)}' does not exist. Definition values:${showDefs [ firstDef ]}";
+           in
+             if attrNames options == [ "_module" ]
+-              then throw ''
+-                ${baseMsg}
+-
+-                However there are no options defined in `${showOption prefix}'. Are you sure you've
+-                declared your options properly? This can happen if you e.g. declared your options in `types.submodule'
+-                under `config' rather than `options'.
+-              ''
++              then
++                let
++                  optionName = showOption prefix;
++                in
++                  if optionName == ""
++                    then throw ''
++                      ${baseMsg}
++
++                      It seems as you're trying to declare an option by placing it into `config' rather than `options'!
++                    ''
++                  else
++                    throw ''
++                      ${baseMsg}
++
++                      However there are no options defined in `${showOption prefix}'. Are you sure you've
++                      declared your options properly? This can happen if you e.g. declared your options in `types.submodule'
++                      under `config' rather than `options'.
++                    ''
+             else throw baseMsg
+         else null;
+ 
