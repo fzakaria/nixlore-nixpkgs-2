@@ -1,30 +1,15 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "guilhermehas" <guilhermehas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] coq: enable parallel building
-Date: Fri, 23 Jul 2021 22:06:28 +0000
-Message-ID: <131280.patch.14d0ef236cd7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_Merge_branch_'master'_of_github.com:guilhermehas/ni?= =?utf-8?q?xpkgs_into_agda-cu=E2=80=A6?=
+Date: Fri, 23 Jul 2021 22:06:29 +0000
+Message-ID: <131280.patch.0dc905fe96a9@nixpkgs.nixlore.dev>
 In-Reply-To: <131280@nixpkgs.nixlore.dev>
 References: <131280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131280/commits/14d0ef236cd7047c6bf0d5ea207dc36360ff50c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131280/commits/0dc905fe96a9b43fc980a30b243884888634f66d
 X-GitHub-Login: guilhermehas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/coq/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index b5c66289c9d3..cd19b9a94424 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -162,6 +162,7 @@ self = stdenv.mkDerivation {
-   prefixKey = "-prefix ";
- 
-   buildFlags = [ "revision" "coq" "coqide" "bin/votour" ];
-+  enableParallelBuilding = true;
- 
-   createFindlibDestdir = true;
- 
+[nixlore: commit 0dc905fe96a9b43fc980a30b243884888634f66d is a merge and has no patch of its own.]
