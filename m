@@ -1,38 +1,33 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: coqPackages.VST lacks IO theories
-Date: Fri, 23 Jul 2021 09:06:54 +0000
-Message-ID: <131203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] argocd: 2.0.4 -> 2.0.5
+Date: Fri, 23 Jul 2021 09:13:03 +0000
+Message-ID: <131204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131203
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131204
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-VST doesn't seem to compile files like `io_events.v` in the `floyd` folder, so the user cannot use it.
+argocd: 2.0.4 -> 2.0.5
 
-I have a WIP that tries to resolve this with `fetchSubmodules = true;` but it still doesn't seem to help, see https://github.com/siraben/nixpkgs/blob/a888551ff8afd30d3ce5dcc0a753c20910640aee/pkgs/development/coq-modules/VST/default.nix
+###### Things done
 
-### Steps To Reproduce
-```ShellSession
--bash-4.2$ NIXPKGS_ALLOW_UNFREE=1 nix shell --impure .#coqPackages.VST .#coq
-bash-4.2$ coqtop
-Welcome to Coq 8.13.2 (January 1980)
-
-Coq < Require Import VST.floyd.io_events.
-Toplevel input, characters 15-34:
-> Require Import VST.floyd.io_events.
->                ^^^^^^^^^^^^^^^^^^^
-Error: Cannot find a physical path bound to logical path matching suffix
-VST.floyd.
-```
-### Expected behavior
-The user should be able to import and use `io_events` from VST.
-
-### Notify maintainers
-@vbgl @CohenCyril
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/131203
+GitHub: https://github.com/NixOS/nixpkgs/pull/131204
+base-commit: 70d1af74df876b5506c535eb537fbd6b5dda3db5
