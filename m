@@ -1,27 +1,27 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwuzla: init at unstable-2021-07-01
-Date: Fri, 23 Jul 2021 19:09:51 +0000
-Message-ID: <130663.rc675809431@nixpkgs.nixlore.dev>
-In-Reply-To: <130663.rc673053528@nixpkgs.nixlore.dev>
-References: <130663@nixpkgs.nixlore.dev> <130663.rc673053528@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jul 2021 19:20:22 +0000
+Message-ID: <130663.rc675817332@nixpkgs.nixlore.dev>
+In-Reply-To: <130663.rc673054255@nixpkgs.nixlore.dev>
+References: <130663@nixpkgs.nixlore.dev> <130663.rc673054255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130663#discussion_r675809431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130663#discussion_r675817332
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/bitwuzla/default.nix b/pkgs/applications/science/logic/bitwuzla/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/applications/science/logic/cadical/default.nix b/pkgs/applications/science/logic/cadical/default.nix
+> @@ -11,14 +11,28 @@ stdenv.mkDerivation rec {
 > [...]
-> +  doCheck = true;
-> +  preCheck = let
-> +    var = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
-> +  in
-> +    ''
-> +      export ${var}=$(readlink -f lib)
-> +      patchShebangs ..
-> +    '';
+> +    runHook preInstall
+> +
+>      install -Dm0755 build/cadical "$out/bin/cadical"
+>      install -Dm0755 build/mobical "$out/bin/mobical"
+> +    install -Dm0644 src/ccadical.h "$dev/include/ccadical.h"
+> +    install -Dm0644 build/libcadical.a "$lib/lib/libcadical.a"
+>      mkdir -p "$out/share/doc/${pname}-${version}/"
+>      install -Dm0755 {LICEN?E,README*,VERSION} "$out/share/doc/${pname}-${version}/"
 
-. is the build directory where cmake runs the build. .. is where the source is unpacked.
+changed
