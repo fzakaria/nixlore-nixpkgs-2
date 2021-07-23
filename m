@@ -1,19 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/modules: improve errors for `options`/`config`-mixups
-Date: Fri, 23 Jul 2021 14:10:04 +0000
-Message-ID: <131205.c885666427@nixpkgs.nixlore.dev>
-In-Reply-To: <131205@nixpkgs.nixlore.dev>
-References: <131205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcft: 2.4.3 -> 2.4.4
+Date: Fri, 23 Jul 2021 14:18:53 +0000
+Message-ID: <131079.c885672820@nixpkgs.nixlore.dev>
+In-Reply-To: <131079@nixpkgs.nixlore.dev>
+References: <131079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131205#issuecomment-885666427
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131079#issuecomment-885672820
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I already tried to add this in both #98477 and #98761, but @Profpatsch didn't want it
+Result of `nixpkgs-review pr 131079` at b0aebcb0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-My main problem is that it's relatively easy to (accidentally) write a configuration which results in a `stack overflow` as shown in https://github.com/NixOS/nixpkgs/pull/131205/commits/d844d41666660405c77a6a0177465b2e07d33851.
+  5 packages built successfully:
 
-I don't have much of a problem to implement `toPretty` as an actual Nix-builtin, but until we can use this in `nixpkgs`, we'd still have to use `lib.generators.toPretty`. To me, this seems like an OK tradeoff to eliminate another source of a weird error :)
+- fcft
+- foot
+- fuzzel
+- wbg
+- yambar
+
+--------
+
+Result of `nixpkgs-review pr 131079` at b0aebcb0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- fcft
+- foot
+- fuzzel
+- wbg
+- yambar
