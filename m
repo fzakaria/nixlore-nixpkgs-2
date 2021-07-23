@@ -1,35 +1,36 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [21.05] zfsUnstable: 2.1.0-rc5 -> 2.1.0
-Date: Fri, 23 Jul 2021 13:21:12 +0000
-Message-ID: <131238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] zfsUnstable: 2.1.0-rc5 -> 2.1.0-rc6
+Date: Fri, 23 Jul 2021 13:21:13 +0000
+Message-ID: <131238.patch.80b662dda6b9@nixpkgs.nixlore.dev>
+In-Reply-To: <131238@nixpkgs.nixlore.dev>
+References: <131238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131238/commits/80b662dda6b9248839027aef00f1e847eba29979
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version 2.1.0 has been released and there is no point in letting zfsUnstable sit at a release candidate.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/openzfs/zfs/releases/tag/zfs-2.1.0-rc6
+(cherry picked from commit 917884725dbab2f3855da31b46f9342951cafb57)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131238
-base-commit: fa6a56bf1207cd4bb910f574d8d52d8996ae8513
+ pkgs/os-specific/linux/zfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 6977583adebe..22d274c7d1ce 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -206,9 +206,9 @@ in {
+     kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.13";
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+-    version = "2.1.0-rc5";
++    version = "2.1.0-rc6";
+ 
+-    sha256 = "sha256-cj0P2bw6sTO+Y74pYn/WEpBuVGMMYCreJQjUdC3DMTE=";
++    sha256 = "0q3vl9rid6a84pb85v38hnf17vws65jjb4slw8bhm8dq8fna2a86";
+ 
+     isUnstable = true;
+   };
