@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 10.5.3 -> 10.6.1
-Date: Fri, 23 Jul 2021 13:30:20 +0000
-Message-ID: <130741.merged.1627047020@nixpkgs.nixlore.dev>
-In-Reply-To: <130741@nixpkgs.nixlore.dev>
-References: <130741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tuxguitar: 125945
+Date: Fri, 23 Jul 2021 14:02:20 +0000
+Message-ID: <131028.merged.1627048940@nixpkgs.nixlore.dev>
+In-Reply-To: <131028@nixpkgs.nixlore.dev>
+References: <131028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130741
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131028
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fc54b6ba56b51d6dafdb05798b1165d0971ece4.
+Merged into master as 9fd41a9a5be02faf8e8d08b3b052c4e4fad06fdc.
