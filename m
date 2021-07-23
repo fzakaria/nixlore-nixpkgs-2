@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow: 2.4.1 -> 2.4.2
-Date: Fri, 23 Jul 2021 06:03:52 +0000
-Message-ID: <131144.c885419991@nixpkgs.nixlore.dev>
-In-Reply-To: <131144@nixpkgs.nixlore.dev>
-References: <131144@nixpkgs.nixlore.dev>
+Subject: Re: Problem with fonts in browsers
+Date: Fri, 23 Jul 2021 06:09:06 +0000
+Message-ID: <131168.c885422275@nixpkgs.nixlore.dev>
+In-Reply-To: <131168@nixpkgs.nixlore.dev>
+References: <131168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131144#issuecomment-885419991
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131168#issuecomment-885422275
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gym was broken but fixed in https://github.com/NixOS/nixpkgs/pull/131176 (independent of this PR)
+> Dupe of https://github.com/NixOS/nixpkgs/issues/131074
+
+Thx
