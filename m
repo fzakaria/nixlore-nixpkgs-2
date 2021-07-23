@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: fix /etc/ld-nix.so.preload sharing
-Date: Wed, 21 Jul 2021 00:12:07 +0000
-Message-ID: <96289.c883786862@nixpkgs.nixlore.dev>
-In-Reply-To: <96289@nixpkgs.nixlore.dev>
-References: <96289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-compute-engine-oslogin: 20200507.00 -> 20200819.00
+Date: Fri, 23 Jul 2021 00:39:44 +0000
+Message-ID: <96323.c885327672@nixpkgs.nixlore.dev>
+In-Reply-To: <96323@nixpkgs.nixlore.dev>
+References: <96323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96289#issuecomment-883786862
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96323#issuecomment-885327672
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+`master` is now at `20210429.00` (more recent version), which seems to not show the same vm test failure.
+
+Closing this obsolete PR.
