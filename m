@@ -1,36 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.GitPython: 3.1.18 -> 3.1.19
-Date: Fri, 23 Jul 2021 11:33:57 +0000
-Message-ID: <131223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.GitPython: 3.1.18 -> 3.1.19
+Date: Fri, 23 Jul 2021 11:33:58 +0000
+Message-ID: <131223.patch.00f50b6164fc@nixpkgs.nixlore.dev>
+In-Reply-To: <131223@nixpkgs.nixlore.dev>
+References: <131223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131223/commits/00f50b6164fc9a1216d1e2008d5b2bfc2bee5fe3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.1.19
-
-Change log: https://gitpython.readthedocs.io/en/stable/changes.html#id1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131223
-base-commit: ccd348f8460997787832a85a6ee81f6f3cc26ac1
+ pkgs/development/python-modules/GitPython/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/GitPython/default.nix b/pkgs/development/python-modules/GitPython/default.nix
+index eda574e69cb8..bd3084ae91b5 100644
+--- a/pkgs/development/python-modules/GitPython/default.nix
++++ b/pkgs/development/python-modules/GitPython/default.nix
+@@ -12,12 +12,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "GitPython";
+-  version = "3.1.18";
+-  disabled = isPy27; # no longer supported
++  version = "3.1.19";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b838a895977b45ab6f0cc926a9045c8d1c44e2b653c1fcc39fe91f42c6e8f05b";
++    sha256 = "0lqf5plm02aw9zl73kffk7aa4mp4girm3f2yfk27nmmmjsdh7x0q";
+   };
+ 
+   patches = [
+@@ -30,12 +30,13 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     gitdb
+     ddt
+-  ] ++ lib.optionals (pythonOlder "3.8") [
++  ] ++ lib.optionals (pythonOlder "3.10") [
+     typing-extensions
+   ];
+ 
+   # Tests require a git repo
+   doCheck = false;
++
+   pythonImportsCheck = [ "git" ];
+ 
+   meta = with lib; {
