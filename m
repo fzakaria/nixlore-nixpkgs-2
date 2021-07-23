@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: make `poolSettings` properly overridable
-Date: Fri, 23 Jul 2021 15:37:08 +0000
-Message-ID: <131248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: make `poolSettings` properly overridable
+Date: Fri, 23 Jul 2021 15:37:09 +0000
+Message-ID: <131248.patch.dc3749d52952@nixpkgs.nixlore.dev>
+In-Reply-To: <131248@nixpkgs.nixlore.dev>
+References: <131248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131248/commits/dc3749d5295277bb3c4f4f43fe178b9314096eb6
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 The current `services.nextcloud.poolSettings`-setting doesn't have much
 value since setting a custom value discards all default-settings since the
 entire default-attrset has the priority of an option-default.
@@ -24,23 +24,73 @@ so a user can override a single value with
 Even though `poolSettings` doesn't have an actual default anymore, it
 renders the phpfpm-settings as `defaultText` to have them documented in
 the manual.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131248
-base-commit: 474736d1c87fb5355b63f0fefff4443defee7160
+ nixos/modules/services/web-apps/nextcloud.nix | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 111b31734696..904b0634d29d 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -46,6 +46,15 @@ let
+       occ "$@"
+   '';
+ 
++  phpfpmDefaults = {
++    "pm" = "dynamic";
++    "pm.max_children" = "32";
++    "pm.start_servers" = "2";
++    "pm.min_spare_servers" = "2";
++    "pm.max_spare_servers" = "4";
++    "pm.max_requests" = "500";
++  };
++
+   inherit (config.system) stateVersion;
+ 
+ in {
+@@ -161,16 +170,12 @@ in {
+ 
+     poolSettings = mkOption {
+       type = with types; attrsOf (oneOf [ str int bool ]);
+-      default = {
+-        "pm" = "dynamic";
+-        "pm.max_children" = "32";
+-        "pm.start_servers" = "2";
+-        "pm.min_spare_servers" = "2";
+-        "pm.max_spare_servers" = "4";
+-        "pm.max_requests" = "500";
+-      };
++      defaultText = generators.toPretty {} phpfpmDefaults;
++      default = {};
+       description = ''
+         Options for nextcloud's PHP pool. See the documentation on <literal>php-fpm.conf</literal> for details on configuration directives.
++
++        Additional settings will be merged together with the default-values.
+       '';
+     };
+ 
+@@ -587,6 +592,12 @@ in {
+         };
+       };
+ 
++      services.nextcloud.poolSettings = mapAttrs (const mkDefault)
++        (phpfpmDefaults // {
++          "listen.owner" = config.services.nginx.user;
++          "listen.group" = config.services.nginx.group;
++        });
++
+       services.phpfpm = {
+         pools.nextcloud = {
+           user = "nextcloud";
+@@ -596,10 +607,7 @@ in {
+             NEXTCLOUD_CONFIG_DIR = "${cfg.home}/config";
+             PATH = "/run/wrappers/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/usr/bin:/bin";
+           };
+-          settings = mapAttrs (name: mkDefault) {
+-            "listen.owner" = config.services.nginx.user;
+-            "listen.group" = config.services.nginx.group;
+-          } // cfg.poolSettings;
++          settings = cfg.poolSettings;
+           extraConfig = cfg.poolConfig;
+         };
+       };
