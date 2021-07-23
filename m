@@ -1,39 +1,88 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: use named ref
-Date: Fri, 23 Jul 2021 02:51:22 +0000
-Message-ID: <131160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: use named ref
+Date: Fri, 23 Jul 2021 02:51:23 +0000
+Message-ID: <131160.patch.6a793a5276b2@nixpkgs.nixlore.dev>
+In-Reply-To: <131160@nixpkgs.nixlore.dev>
+References: <131160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131160/commits/6a793a5276b234dd526ad1f07788c226ea22bdeb
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is part of a series of PR that aims at bringing shell improvements.
-
-I'm trying to target staging directly for this one to see if the build gets done in a timely manner (rather than target master to get higher priority)
-
-This PR needs testing, because I'm not exactly sure what is happening with the "@expandResponseParams@" thing. It seems to me that the code would work, however, it needs confirmation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131160
-base-commit: dda98f3673b1a64316700aa47b611cd04044eb35
+ pkgs/build-support/bintools-wrapper/ld-wrapper.sh |  3 ++-
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh       |  3 ++-
+ pkgs/build-support/cc-wrapper/gnat-wrapper.sh     |  3 ++-
+ pkgs/build-support/wrapper-common/utils.bash      | 11 ++++-------
+ 4 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+index 2f96480f80c1..fa0b3661900c 100644
+--- a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
++++ b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+@@ -22,7 +22,8 @@ fi
+ 
+ 
+ # Optionally filter out paths not refering to the store.
+-expandResponseParams "$@"
++declare -a params=( "$@" )
++expandResponseParams params
+ 
+ # NIX_LINK_TYPE is set if ld has been called through our cc wrapper. We take
+ # advantage of this to avoid both recalculating it, and also repeating other
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index aa25de336418..f66b86bace4f 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -30,7 +30,8 @@ cxxInclude=1
+ cxxLibrary=1
+ cInclude=1
+ 
+-expandResponseParams "$@"
++declare -a params=( "$@" )
++expandResponseParams params
+ linkType=$(checkLinkType "$@")
+ 
+ declare -i n=0
+diff --git a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
+index 5714b228c595..9e6dd75a2400 100644
+--- a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
+@@ -37,7 +37,8 @@ dontLink=0
+ nonFlagArgs=0
+ # shellcheck disable=SC2193
+ 
+-expandResponseParams "$@"
++declare -a params=( "$@" )
++expandResponseParams params
+ declare -i n=0
+ nParams=${#params[@]}
+ while (( "$n" < "$nParams" )); do
+diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
+index cb3552ebc54b..79c4e88d0120 100644
+--- a/pkgs/build-support/wrapper-common/utils.bash
++++ b/pkgs/build-support/wrapper-common/utils.bash
+@@ -114,16 +114,13 @@ badPath() {
+ }
+ 
+ expandResponseParams() {
+-    declare -ga params=("$@")
++    declare -n paramsRef=$1
+     local arg
+-    for arg in "$@"; do
++    for arg in "${paramsRef[@]}"; do
+         if [[ "$arg" == @* ]]; then
+             # phase separation makes this look useless
+-            # shellcheck disable=SC2157
+-            if [ -x "@expandResponseParams@" ]; then
+-                # params is used by caller
+-                #shellcheck disable=SC2034
+-                readarray -d '' params < <("@expandResponseParams@" "$@")
++            if [[ -x "@expandResponseParams@" ]]; then
++                paramsRef+=( "@expandResponseParams@" )
+                 return 0
+             fi
+         fi
