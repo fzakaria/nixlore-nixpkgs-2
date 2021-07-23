@@ -1,29 +1,55 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.luddite: init at 1.0.2
-Date: Fri, 23 Jul 2021 19:52:45 +0000
-Message-ID: <131182.c885879401@nixpkgs.nixlore.dev>
-In-Reply-To: <131182@nixpkgs.nixlore.dev>
-References: <131182@nixpkgs.nixlore.dev>
+Subject: Re: [Package Request]: Image-roll: responsive image viewer
+Date: Fri, 23 Jul 2021 20:01:36 +0000
+Message-ID: <131232.c885883817@nixpkgs.nixlore.dev>
+In-Reply-To: <131232@nixpkgs.nixlore.dev>
+References: <131232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131182#issuecomment-885879401
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131232#issuecomment-885883817
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131182` at f0d64756 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+i did not like the program so i will not submit a pr 
 
-  2 packages built successfully:
+you can use the below snippet by putting it into image-roll.nix and adding
+```nix
+nixpkgs.overlays = [
+	(self: super: {
+		image-roll = super.callPackage ./image-roll.nix { };
+	})
+];
+environment.systemPackages = with pkgs; [ image-roll ];
+```
+to your config
 
-- python38Packages.luddite
-- python39Packages.luddite
 
---------
+```nix
+{ lib, rustPlatform, fetchFromGitHub, gtk3, wrapGAppsHook, glib, pkg-config }:
 
-Result of `nixpkgs-review pr 131182` at f0d64756 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+rustPlatform.buildRustPackage rec {
+  pname = "image-roll";
+  version = "1.2.0";
 
-  2 packages built successfully:
+  src = fetchFromGitHub {
+    owner = "weclaw1";
+    repo = pname;
+    rev = version;
+    sha256 = "1idv3k8fnxym5mps0zdni1xry8sglyzvlfiagf709l95ykassxxi";
+  };
 
-- python38Packages.luddite
-- python39Packages.luddite
+  cargoSha256 = "1pdrjiraiawxvkvjmn4v836xwz90l61syhyd0qr068wfzsdmns20";
+
+  nativeBuildInputs = [ wrapGAppsHook glib pkg-config ];
+  buildInputs = [ gtk3 ];
+
+  meta = with lib; {
+    description = "Image Roll - simple and fast GTK image viewer with basic image manipulation tools. Written in Rust.";
+    homepage = "github.com/weclaw1/image-roll";
+    license = licenses.mit;
+    maintainers = with maintainers; [ ];
+  };
+}
+```
