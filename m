@@ -1,15 +1,33 @@
-From: "guilhermehas" <guilhermehas@users.noreply.github.com>
+From: "ursi" <ursi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] agdaPackages.cubical: fix by adding AGDA_EXEC flag
-Date: Fri, 23 Jul 2021 22:06:30 +0000
-Message-ID: <131280.patch.12fe6c21c13c@nixpkgs.nixlore.dev>
-In-Reply-To: <131280@nixpkgs.nixlore.dev>
-References: <131280@nixpkgs.nixlore.dev>
+Subject: peek: settings can't be changed in the GUI
+Date: Fri, 23 Jul 2021 22:06:49 +0000
+Message-ID: <131281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131280/commits/12fe6c21c13c48b3c3451b9ef94008e92704f5a6
-X-GitHub-Login: guilhermehas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131281
+X-GitHub-Login: ursi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 12fe6c21c13c48b3c3451b9ef94008e92704f5a6 is a merge and has no patch of its own.]
+### Describe the bug
+Settings can't be changed in the GUI
+
+### Notify maintainers
+@puffnfresh
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.40, NixOS, 21.11.20210604.1ca6b0a (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
+ - channels(root): `"nixos-20.09.4204.76ed24ceab9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/131281
