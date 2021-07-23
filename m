@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] webkitgtk: 2.32.1 -> 2.32.3
-Date: Fri, 23 Jul 2021 23:09:36 +0000
-Message-ID: <131287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: 2.32.1 -> 2.32.3
+Date: Fri, 23 Jul 2021 23:09:37 +0000
+Message-ID: <131266.c885955747@nixpkgs.nixlore.dev>
+In-Reply-To: <131266@nixpkgs.nixlore.dev>
+References: <131266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131266#issuecomment-885955747
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #131266.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/131287
-base-commit: 91c154210e3e487f584901734dca04e2fbffab16
+Successfully created backport PR #131287 for `release-21.05`.
