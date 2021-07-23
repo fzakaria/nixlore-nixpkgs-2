@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] entt: 3.7.1 -> 3.8.0
-Date: Fri, 23 Jul 2021 04:53:02 +0000
-Message-ID: <131171.patch.b1399834acc8@nixpkgs.nixlore.dev>
-In-Reply-To: <131171@nixpkgs.nixlore.dev>
-References: <131171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-nvfbc: init at 0.0.3
+Date: Fri, 23 Jul 2021 05:13:34 +0000
+Message-ID: <131172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131171/commits/b1399834acc8b3bd92e52b8d4ef8effc0dee66e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131172
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/entt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Another simple OBS plugin
 
-diff --git a/pkgs/development/libraries/entt/default.nix b/pkgs/development/libraries/entt/default.nix
-index 34a4f93bb860..3057c888b02a 100644
---- a/pkgs/development/libraries/entt/default.nix
-+++ b/pkgs/development/libraries/entt/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, cmake }:
- stdenv.mkDerivation rec {
-   pname = "entt";
--  version = "3.7.1";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "skypjack";
-     repo = "entt";
-     rev = "v${version}";
--    sha256 = "sha256-t1QRqasb82W277XEV2FG5JrsQWIWZ0G5V7wLI+p4MpQ=";
-+    sha256 = "sha256-gieft0sErTr3aB6mZLdALSx+RkmCQuE9lopAwJbOXnA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131172
+base-commit: e1533b22aff443e2b021d6ac437f0d5dacf7a745
