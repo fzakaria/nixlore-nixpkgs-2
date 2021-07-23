@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [21.05] zfsUnstable: 2.1.0-rc5 -> 2.1.0
-Date: Fri, 23 Jul 2021 16:20:21 +0000
-Message-ID: <131238.c885751203@nixpkgs.nixlore.dev>
-In-Reply-To: <131238@nixpkgs.nixlore.dev>
-References: <131238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: make `poolSettings` properly overridable
+Date: Fri, 23 Jul 2021 16:20:57 +0000
+Message-ID: <131248.c885751598@nixpkgs.nixlore.dev>
+In-Reply-To: <131248@nixpkgs.nixlore.dev>
+References: <131248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131238#issuecomment-885751203
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131248#issuecomment-885751598
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it should be even ok to do this for zfsStable ok. At least we used to handle it this way since newer linux kernel are also backported on a regular base.
+Currently it provides a nice default so users don't have to muck around if they just want to get a service up and running. If the service is for personal use the values don't really matter that much. If the service for a "real" or "production" setting there is no way we can provide reasonable defaults because the values will entirely depend on a dozen factors we don't know - simply tweaking one value won't provide much value. So I think the current module covers both scenarios nicely, and as a bonus keeps things simple for me users or users who want a simple self hosted instance.
 
-I think there was some cli changes, but they were for rarely-used commands.
-
-However, I also don't want people bitten by the fact that it changed
+My 2 cents at least.
