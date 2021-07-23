@@ -1,31 +1,33 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.pyls-flake8: switch to tag
-Date: Fri, 23 Jul 2021 14:21:15 +0000
-Message-ID: <131241.patch.6596a5a34bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <131241@nixpkgs.nixlore.dev>
-References: <131241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook-mermaid: 0.8.1 -> 0.8.3
+Date: Fri, 23 Jul 2021 14:23:44 +0000
+Message-ID: <131242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131241/commits/6596a5a34bd4d4252a5fc3256bb007a25069559b
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131242
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyls-flake8/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyls-flake8/default.nix b/pkgs/development/python-modules/pyls-flake8/default.nix
-index 495c54d58593..113cf8f24e1f 100644
---- a/pkgs/development/python-modules/pyls-flake8/default.nix
-+++ b/pkgs/development/python-modules/pyls-flake8/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "emanspeaks";
-     repo = "pyls-flake8";
--    rev = "3df8606ad821100e64743f457c77c20170bde722";
-+    rev = "v{version}";
-     sha256 = "14wkmwh8mqr826vdzxhvhdwrnx2akzmnbv3ar391qs4imwqfjx3l";
-   };
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131242
+base-commit: 82701b2958fd8f9040aac92d4270dba46b152420
