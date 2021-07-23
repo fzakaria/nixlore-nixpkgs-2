@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.31 -> 0.3.32
-Date: Fri, 23 Jul 2021 16:27:37 +0000
-Message-ID: <130982.c885755697@nixpkgs.nixlore.dev>
-In-Reply-To: <130982@nixpkgs.nixlore.dev>
-References: <130982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deltachat-desktop: init at unstable-2021-08-04
+Date: Fri, 23 Jul 2021 16:58:23 +0000
+Message-ID: <130561.rc675707620@nixpkgs.nixlore.dev>
+In-Reply-To: <130561.rc672345675@nixpkgs.nixlore.dev>
+References: <130561@nixpkgs.nixlore.dev> <130561.rc672345675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130982#issuecomment-885755697
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130561#discussion_r675707620
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +  nodeEnv = import ../../../../development/node-packages/node-env.nix {
+> +    inherit lib stdenv nodejs python2 pkgs runCommand writeTextFile;
+> +    libtool = if stdenv.isDarwin then pkgs.darwin.cctools else null;
+> +  };
+> +
+> +  # obtained using `node2nix --development`
+> +  # `--lock` does not work due to https://github.com/svanderburg/node2nix/issues/247
+> +  deltachatNodePackages = import ./node-packages.nix {
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-130982-to-release-21.05 origin/release-21.05
-cd .worktree/backport-130982-to-release-21.05
-git checkout -b backport-130982-to-release-21.05
-ancref=$(git merge-base 61ac6539fc420ab21f606e534ef2711bfe4c5e1e c6ff26b19fa083e111005d06e8a4a15625976e66)
-git cherry-pick -x $ancref..c6ff26b19fa083e111005d06e8a4a15625976e66
-```
+@Mic92 If my upstream PR https://github.com/deltachat/deltachat-desktop/pull/2314 is accepted, this can be reduced to about 4k. Do you think that's more acceptable?
