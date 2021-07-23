@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] llvmPackages_11.libclc: 2019-06-09 -> 11.0.1
-Date: Tue, 20 Jul 2021 15:25:02 +0000
-Message-ID: <111065.merged.1626794702@nixpkgs.nixlore.dev>
-In-Reply-To: <111065@nixpkgs.nixlore.dev>
-References: <111065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: 7.36.1 -> 8.0.3
+Date: Fri, 23 Jul 2021 20:28:01 +0000
+Message-ID: <111382.c885897054@nixpkgs.nixlore.dev>
+In-Reply-To: <111382@nixpkgs.nixlore.dev>
+References: <111382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111065
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111382#issuecomment-885897054
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c9748cd5e1ba4a0536523532903b4ad4192fbdd.
+Closed by #122845
