@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] beauties: init at 0.0.14
-Date: Wed, 21 Jul 2021 03:12:05 +0000
-Message-ID: <97476.c883852378@nixpkgs.nixlore.dev>
-In-Reply-To: <97476@nixpkgs.nixlore.dev>
-References: <97476@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox: does not work with Linux 5.4 kernel (on NixOS)
+Date: Fri, 23 Jul 2021 22:55:22 +0000
+Message-ID: <97406.c885951877@nixpkgs.nixlore.dev>
+In-Reply-To: <97406@nixpkgs.nixlore.dev>
+References: <97406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97476#issuecomment-883852378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97406#issuecomment-885951877
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
