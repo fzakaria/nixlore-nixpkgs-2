@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "gridbugs" <gridbugs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pantheon.elementary-files: 4.5.0 -> 6.0.0
-Date: Fri, 23 Jul 2021 12:49:31 +0000
-Message-ID: <130368.closed.1627044571@nixpkgs.nixlore.dev>
-In-Reply-To: <130368@nixpkgs.nixlore.dev>
-References: <130368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Init bsnes hd
+Date: Fri, 23 Jul 2021 12:56:59 +0000
+Message-ID: <130166.rc675543726@nixpkgs.nixlore.dev>
+In-Reply-To: <130166.rc674720399@nixpkgs.nixlore.dev>
+References: <130166@nixpkgs.nixlore.dev> <130166.rc674720399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130368
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130166#discussion_r675543726
+X-GitHub-Login: gridbugs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/misc/emulators/bsnes-hd/default.nix b/pkgs/misc/emulators/bsnes-hd/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +
+> +    # During `make install` on macos the Makefile wants to move the .app into
+> +    # the current user's home directory. This patches the Makefile such that
+> +    # the .app ends up in $(prefix)/Applications. The $(prefix) variable will
+> +    # be set to $out, so this will result in the .app ending up in the
+> +    # Applications directory in the current nix profile.
+> +    ./macos-copy-app-to-prefix.patch
+> +  ];
+
+fixed and squashed
