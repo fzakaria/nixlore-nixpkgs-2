@@ -1,27 +1,23 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib/modules: improve errors for `options`/`config`-mixups
-Date: Fri, 23 Jul 2021 09:31:20 +0000
-Message-ID: <131205.rc675428937@nixpkgs.nixlore.dev>
-In-Reply-To: <131205.patch.681758d41588@nixpkgs.nixlore.dev>
-References: <131205@nixpkgs.nixlore.dev> <131205.patch.681758d41588@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jul 2021 09:32:48 +0000
+Message-ID: <131205.rc675429835@nixpkgs.nixlore.dev>
+In-Reply-To: <131205.patch.5773ae93f75c@nixpkgs.nixlore.dev>
+References: <131205@nixpkgs.nixlore.dev> <131205.patch.5773ae93f75c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131205#discussion_r675428937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131205#discussion_r675429835
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/generators.nix b/lib/generators.nix
-> @@ -205,13 +205,23 @@ rec {
-> [...]
->      let     isPath   = v: typeOf v == "path";
->              introSpace = if multiline then "\n${indent}  " else " ";
->              outroSpace = if multiline then "\n${indent}" else " ";
-> -    in if   isInt      v then toString v
-> +    in if depthLimit != null && depth > depthLimit then
-> +      if throwOnDepthLimit then throw "Exceeded maximum eval-depth limit of ${toString depthLimit} while trying to pretty-print with `generators.toPretty'!"
-> +      else "<unevaluated>"
-> +    else if   isInt      v then toString v
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -246,7 +246,7 @@ rec {
+>    showDefs = defs: concatMapStrings (def:
+>      let
+>        # Pretty print the value for display, if successful
+> -      prettyEval = builtins.tryEval (lib.generators.toPretty {} def.value);
+> +      prettyEval = builtins.tryEval (lib.generators.toPretty { depthLimit = 10; } def.value);
 
-Alignment is off here
+IMHO: Let's disable throwing here explicitly, regardless of whether we want to throw by default or not.
