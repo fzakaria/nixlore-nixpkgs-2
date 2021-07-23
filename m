@@ -1,27 +1,15 @@
-From: "guilhermehas" <guilhermehas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] FIX: agdaPackages.cubical
-Date: Fri, 23 Jul 2021 17:01:21 +0000
-Message-ID: <131149.rc675709265@nixpkgs.nixlore.dev>
-In-Reply-To: <131149.rc675318550@nixpkgs.nixlore.dev>
-References: <131149@nixpkgs.nixlore.dev> <131149.rc675318550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 0.50.7 -> 0.51.2
+Date: Fri, 23 Jul 2021 17:01:22 +0000
+Message-ID: <131228.merged.1627059682@nixpkgs.nixlore.dev>
+In-Reply-To: <131228@nixpkgs.nixlore.dev>
+References: <131228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131149#discussion_r675709265
-X-GitHub-Login: guilhermehas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131228
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
-> @@ -9,12 +9,14 @@ mkDerivation rec {
-> [...]
-> -    sha256 = "07qlp2f189jvzbn3aqvpqk2zxpkmkxhhkjsn62iq436kxqj3z6c2";
-> +    rev = "d5030a9c89070255fc575add4e9f37b97e6a0c0c";
-> +    sha256 = "8WIrgAyA0bwFgtEjmwlvKQ7rZB91/Ppi8zOSq/qCTKE=";
->    };
->  
->    LC_ALL = "en_US.UTF-8";
->  
-> +  patches = [ ./no_werror_patch.txt ];
-
-I have already fixed it.
+Merged into master as 04213a71731c8d16bb75ed108cc8c122a2809cc1.
