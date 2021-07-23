@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.9031 -> 9.0.9166
-Date: Fri, 23 Jul 2021 05:54:29 +0000
-Message-ID: <131139.merged.1627019669@nixpkgs.nixlore.dev>
-In-Reply-To: <131139@nixpkgs.nixlore.dev>
-References: <131139@nixpkgs.nixlore.dev>
+Subject: Re: Problem with fonts in browsers
+Date: Fri, 23 Jul 2021 05:56:23 +0000
+Message-ID: <131168.c885417601@nixpkgs.nixlore.dev>
+In-Reply-To: <131168@nixpkgs.nixlore.dev>
+References: <131168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131139
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131168#issuecomment-885417601
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d0315e3484247219c5a69e75b3400f740acba4d.
+Dupe of https://github.com/NixOS/nixpkgs/issues/131074
