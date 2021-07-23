@@ -1,35 +1,76 @@
-From: "HanEmile" <HanEmile@users.noreply.github.com>
+From: "Emile" <mail@emile.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] interactsh: init at 0.0.3
-Date: Fri, 23 Jul 2021 08:59:38 +0000
-Message-ID: <131201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] interactsh: init at 0.0.3
+Date: Fri, 23 Jul 2021 08:59:39 +0000
+Message-ID: <131201.patch.bb1c12683a4f@nixpkgs.nixlore.dev>
+In-Reply-To: <131201@nixpkgs.nixlore.dev>
+References: <131201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131201/commits/bb1c12683a4f7d2a0c81b58e9368ffb9cbf4e622
 X-GitHub-Login: HanEmile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the [projectdiscovery](https://github.com/projectdiscovery) [interactsh](https://github.com/projectdiscovery/interactsh) package containing the client as well as the server.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131201
-base-commit: 70d1af74df876b5506c535eb537fbd6b5dda3db5
+ pkgs/tools/misc/interactsh/default.nix | 37 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/misc/interactsh/default.nix
+
+diff --git a/pkgs/tools/misc/interactsh/default.nix b/pkgs/tools/misc/interactsh/default.nix
+new file mode 100644
+index 000000000000..efb7f461290d
+--- /dev/null
++++ b/pkgs/tools/misc/interactsh/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "interactsh";
++  version = "0.0.3";
++
++  src = fetchFromGitHub {
++    owner = "projectdiscovery";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0a3jfdnhh5idf2j14gppjxmdhqnyymg42z7nlnbr2zaigkvgz487";
++  };
++
++  vendorSha256 = "sha256-hLnxtARre+7HqEtU7bB9SvEieOaAoBM6VFUnKvLCD60=";
++
++  modRoot = ".";
++  subPackages = [
++    "cmd/interactsh-client"
++    "cmd/interactsh-server"
++  ];
++
++  # Test files are not part of the release tarball
++  doCheck = false;
++
++  meta = with lib; {
++    description = "An Out of bounds interaction gathering server and client library";
++    longDescription = ''
++		Interactsh is an Open-Source Solution for Out of band Data Extraction, A tool designed to detect bugs that cause external interactions, For example - Blind SQLi, Blind CMDi, SSRF, etc.
++    '';
++    homepage = "https://github.com/projectdiscovery/interactsh";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hanemile ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a53bfe32d5a2..cb5b01857606 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2919,6 +2919,8 @@ in
+ 
+   inklecate = callPackage ../development/compilers/inklecate {};
+ 
++  interactsh = callPackage ../tools/misc/interactsh { };
++
+   interlock = callPackage ../servers/interlock {};
+ 
+   iotools = callPackage ../tools/misc/iotools { };
