@@ -1,40 +1,33 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] lib/generators: fix error message
-Date: Fri, 23 Jul 2021 09:23:03 +0000
-Message-ID: <131205.patch.681758d41588@nixpkgs.nixlore.dev>
-In-Reply-To: <131205@nixpkgs.nixlore.dev>
-References: <131205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iputils: 20210202 -> 20210722
+Date: Fri, 23 Jul 2021 09:26:56 +0000
+Message-ID: <131206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131205/commits/681758d41588c27aaa6f3c3a72184dcc4d0aeba8
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131206
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/generators.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/lib/generators.nix b/lib/generators.nix
-index 9271b9746aee..bd82f0a19af1 100644
---- a/lib/generators.nix
-+++ b/lib/generators.nix
-@@ -197,7 +197,7 @@ rec {
- 
-   withRecursion =
-     args@{
--      /* If this option is not null, `toPretty` will stop evaluating at a certain depth */
-+      /* If this option is not null, the given value will stop evaluating at a certain depth */
-       depthLimit
-       /* If this option is true, an error will be thrown, if a certain given depth is exceeded */
-     , throwOnDepthLimit ? true
-@@ -207,7 +207,7 @@ rec {
-         transform = depth:
-           if depthLimit != null && depth > depthLimit then
-             if throwOnDepthLimit
--              then throw "Exceeded maximum eval-depth limit of ${toString depthLimit} while trying to pretty-print with `generators.withRecursion'!"
-+              then throw "Exceeded maximum eval-depth limit of ${toString depthLimit} while trying to evaluate with `generators.withRecursion'!"
-               else const "<unevaluated>"
-           else id;
-         mapAny = with builtins; depth: v:
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131206
+base-commit: 1b3ba289b2a03748d0a8b790c82b638b73a7dd01
