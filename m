@@ -1,29 +1,23 @@
-From: "wheelsandmetal" <wheelsandmetal@users.noreply.github.com>
+From: "smcv" <smcv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: init at 0.4.11
-Date: Fri, 23 Jul 2021 08:57:42 +0000
-Message-ID: <130776.rc675408869@nixpkgs.nixlore.dev>
-In-Reply-To: <130776.rc674876031@nixpkgs.nixlore.dev>
-References: <130776@nixpkgs.nixlore.dev> <130776.rc674876031@nixpkgs.nixlore.dev>
+Subject: Re: Steam: Proton games don't start anymore
+Date: Fri, 23 Jul 2021 09:00:35 +0000
+Message-ID: <130699.c885499820@nixpkgs.nixlore.dev>
+In-Reply-To: <130699@nixpkgs.nixlore.dev>
+References: <130699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130776#discussion_r675408869
-X-GitHub-Login: wheelsandmetal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130699#issuecomment-885499820
+X-GitHub-Login: smcv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sentry-native/default.nix b/pkgs/development/libraries/sentry-native/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  version = "0.4.11";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "getsentry";
-> +    repo = "sentry-native";
-> +    rev = "${version}";
-> +    sha256 = "sha256-RmCFpqm82lTh1AHxfTQRsnxTGOw3JowECiLo3pc0/rE=";
-> +    fetchSubmodules = true;
+> I'm trying it with Proton 5.0
 
-Hey, not sure exactly what you mean by this?
+That's not related to this issue. This issue involves a bug in the pressure-vessel container framework, which is used with Proton 5.13+ but not with 5.0, and the failure mode is different. In this issue, Proton doesn't get run at all; in your issue, Proton runs but the game doesn't work.
 
-Do you mean to get the src files from somewhere else? If so could you point me to an example?
+Your issue is either a bug in NixOS' Steam packaging, or a bug in Proton 5.0. Please follow Proton's debugging steps (involving `PROTON_LOG=1`).
+
+> STEAM_LINUX_RUNTIME_VERBOSE=1 STEAM_LINUX_RUNTIME_LOG=1
+
+Those environment variables are used by the container framework. Proton 5.0 doesn't use the container framework, so it is normal that you don't get a log from doing this.
