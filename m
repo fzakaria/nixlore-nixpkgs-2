@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 24.0.3 -> 24.0.4
-Date: Fri, 23 Jul 2021 16:27:29 +0000
-Message-ID: <131175.c885755602@nixpkgs.nixlore.dev>
-In-Reply-To: <131175@nixpkgs.nixlore.dev>
-References: <131175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcft: 2.4.3 -> 2.4.4
+Date: Fri, 23 Jul 2021 16:32:40 +0000
+Message-ID: <131079.merged.1627057960@nixpkgs.nixlore.dev>
+In-Reply-To: <131079@nixpkgs.nixlore.dev>
+References: <131079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131175#issuecomment-885755602
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131079
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also getting a rebar3 build failure
-[log.gz](https://github.com/NixOS/nixpkgs/files/6870053/log.gz)
+Merged into master as ba803ee57b62e7810013890efa8fd902032e5482.
