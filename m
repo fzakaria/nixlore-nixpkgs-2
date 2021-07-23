@@ -1,17 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Fri, 23 Jul 2021 12:58:30 +0000
-Message-ID: <130380.c885619744@nixpkgs.nixlore.dev>
-In-Reply-To: <130380@nixpkgs.nixlore.dev>
-References: <130380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpu-burn: init at 2021-04-29
+Date: Fri, 23 Jul 2021 13:20:59 +0000
+Message-ID: <130159.rc675559285@nixpkgs.nixlore.dev>
+In-Reply-To: <130159.patch.49f3d95f4331@nixpkgs.nixlore.dev>
+References: <130159@nixpkgs.nixlore.dev> <130159.patch.49f3d95f4331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-885619744
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130159#discussion_r675559285
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Putting the `elementary-files` upgrade into this PR for more testing as I found the old version of `elementary-files` doesn't respect some of the system settings (dark mode for example) in the new Pantheon desktop. Will still be great if anyone can kindly help me improve the upgrade if possible (to be honest I don't know what to do next currently)...
+> diff --git a/pkgs/applications/misc/gpu-burn/default.nix b/pkgs/applications/misc/gpu-burn/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "wilicc";
+> +    repo = "gpu-burn";
+> +    rev = "1e9a84f4bec3b0835c00daace45d79ed6c488edb";
+> +    sha256 = "sha256-x+kta81Z08PsBgbf+fzRTXhNXUPBd5w8bST/T5nNiQA=";
+> +  };
+> +
+> +  postPhase = ''
 
-Reference: https://github.com/NixOS/nixpkgs/pull/130368#issuecomment-881872064, https://github.com/NixOS/nixpkgs/pull/130368#issuecomment-881896397.
+```suggestion
+  postPatch = ''
+```
