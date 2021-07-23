@@ -1,31 +1,23 @@
-From: "ajs124" <git@ajs124.de>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql: fix build with clang on linux
-Date: Fri, 23 Jul 2021 20:13:29 +0000
-Message-ID: <131270.patch.88fc4c24b17b@nixpkgs.nixlore.dev>
-In-Reply-To: <131270@nixpkgs.nixlore.dev>
-References: <131270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Agda: mark packages as broken until 2.6.2 compatible release is made
+Date: Fri, 23 Jul 2021 20:24:10 +0000
+Message-ID: <131245.c885895192@nixpkgs.nixlore.dev>
+In-Reply-To: <131245@nixpkgs.nixlore.dev>
+References: <131245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131270/commits/88fc4c24b17b833777a1016d86137c3913981eb1
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131245#issuecomment-885895192
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> 
+> > Some things are currently being fixed on master, so this could cause merge conflicts, not sure how you want to proceed
+> 
+> Fixed on master how? We don't have the newer Agda merged yet? Are these changes backwards compatible?
+> 
+> Nevertheless master is merged into haskell-updates once per day, so we'll profit from the fixes on master as well.
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 5d0a9cfa8574..1f9a1ffc018b 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -33,7 +33,7 @@ let
-       inherit sha256;
-     };
- 
--    hardeningEnable = lib.optionals (!stdenv.isDarwin) [ "pie" ];
-+    hardeningEnable = lib.optionals (!stdenv.cc.isClang) [ "pie" ];
- 
-     outputs = [ "out" "lib" "doc" "man" ];
-     setOutputFlags = false; # $out retains configureFlags :-/
+I'm not actually sure but see https://github.com/NixOS/nixpkgs/pull/131149 for example
