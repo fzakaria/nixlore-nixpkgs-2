@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.cubical: 0.2 -> 0.3pred5030a9
-Date: Fri, 23 Jul 2021 15:09:53 +0000
-Message-ID: <131226.c885707028@nixpkgs.nixlore.dev>
-In-Reply-To: <131226@nixpkgs.nixlore.dev>
-References: <131226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Agda: mark packages as broken until 2.6.2 compatible release is made
+Date: Fri, 23 Jul 2021 15:10:41 +0000
+Message-ID: <131245.c885707559@nixpkgs.nixlore.dev>
+In-Reply-To: <131245@nixpkgs.nixlore.dev>
+References: <131245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131226#issuecomment-885707028
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131245#issuecomment-885707559
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`agdaPackages.cubical` doesn't build on master and does on this branch, merging.
+Some things are currently being fixed on master, so this could cause merge conflicts, not sure how you want to proceed
