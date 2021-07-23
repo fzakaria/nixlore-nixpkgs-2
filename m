@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.05] teamspeak_server: 3.13.3 -> 3.13.5
-Date: Fri, 23 Jul 2021 08:34:38 +0000
-Message-ID: <125013.r713505863@nixpkgs.nixlore.dev>
-In-Reply-To: <125013@nixpkgs.nixlore.dev>
-References: <125013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] helio-workstation: 3.4 -> 3.6
+Date: Fri, 23 Jul 2021 08:37:28 +0000
+Message-ID: <124833.r713507938@nixpkgs.nixlore.dev>
+In-Reply-To: <124833@nixpkgs.nixlore.dev>
+References: <124833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125013#pullrequestreview-713505863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124833#pullrequestreview-713507938
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
