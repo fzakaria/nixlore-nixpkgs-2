@@ -1,56 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hap-python: 3.5.1 -> 3.5.2
-Date: Fri, 23 Jul 2021 20:52:56 +0000
-Message-ID: <131273.patch.711d2d525bcc@nixpkgs.nixlore.dev>
-In-Reply-To: <131273@nixpkgs.nixlore.dev>
-References: <131273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxlsxwriter: 1.0.9 -> 1.1.1
+Date: Fri, 23 Jul 2021 20:55:07 +0000
+Message-ID: <131274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131273/commits/711d2d525bcc20c2ee1a6d2ffc202133b1018647
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131274
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hap-python/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+###### Motivation for this change
+https://github.com/jmcnamara/libxlsxwriter/releases/tag/RELEASE_1.1.0
+https://github.com/jmcnamara/libxlsxwriter/releases/tag/RELEASE_1.1.1
 
-diff --git a/pkgs/development/python-modules/hap-python/default.nix b/pkgs/development/python-modules/hap-python/default.nix
-index cba02387be5d..c48116776554 100644
---- a/pkgs/development/python-modules/hap-python/default.nix
-+++ b/pkgs/development/python-modules/hap-python/default.nix
-@@ -4,7 +4,6 @@
- , cryptography
- , curve25519-donna
- , ecdsa
--, ed25519
- , fetchFromGitHub
- , h11
- , pyqrcode
-@@ -17,15 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "hap-python";
--  version = "3.5.1";
-+  version = "3.5.2";
-   disabled = pythonOlder "3.6";
- 
--  # pypi package does not include tests
-   src = fetchFromGitHub {
-     owner = "ikalchev";
-     repo = "HAP-python";
-     rev = "v${version}";
--    sha256 = "sha256-ZHTqlb7LIDp8MFNW8MFg6jX7QwaxT40cLi3H13ONLCI=";
-+    sha256 = "1irf4dcq9fcqvvjbijkymm63n2s7a19igs1zsbv7y8fa5a2yprhd";
-   };
- 
-   propagatedBuildInputs = [
-@@ -33,7 +31,6 @@ buildPythonPackage rec {
-     cryptography
-     curve25519-donna
-     ecdsa
--    ed25519
-     h11
-     pyqrcode
-     zeroconf
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131274
+base-commit: 04697264a425c1ea27b463fd660c95259b76f4a6
