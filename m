@@ -1,15 +1,31 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_grafanaPlugins.grafana-polystat-panel:_1.2.5_?= =?utf-8?q?=E2=86=92_1.2.6?=
-Date: Fri, 23 Jul 2021 05:38:22 +0000
-Message-ID: <131143.merged.1627018702@nixpkgs.nixlore.dev>
-In-Reply-To: <131143@nixpkgs.nixlore.dev>
-References: <131143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] FIX: agdaPackages.cubical
+Date: Fri, 23 Jul 2021 05:41:16 +0000
+Message-ID: <131149.rc675318550@nixpkgs.nixlore.dev>
+In-Reply-To: <131149.patch.46174ff46bde@nixpkgs.nixlore.dev>
+References: <131149@nixpkgs.nixlore.dev> <131149.patch.46174ff46bde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131149#discussion_r675318550
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e474a9cc07737564ca4b44d7cc32fc6f758043a0.
+> diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
+> @@ -9,12 +9,14 @@ mkDerivation rec {
+> [...]
+> -    sha256 = "07qlp2f189jvzbn3aqvpqk2zxpkmkxhhkjsn62iq436kxqj3z6c2";
+> +    rev = "d5030a9c89070255fc575add4e9f37b97e6a0c0c";
+> +    sha256 = "8WIrgAyA0bwFgtEjmwlvKQ7rZB91/Ppi8zOSq/qCTKE=";
+>    };
+>  
+>    LC_ALL = "en_US.UTF-8";
+>  
+> +  patches = [ ./no_werror_patch.txt ];
+
+This should have the same effect:
+
+```
+preConfigure = ''makeFlagsArray=("AGDA_EXEC=agda -W error")'';
+```
