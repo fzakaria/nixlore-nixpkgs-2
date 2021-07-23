@@ -1,62 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] python3Packages.pywemo: 0.6.4 -> 0.6.5
-Date: Fri, 23 Jul 2021 08:21:12 +0000
-Message-ID: <131193.patch.48ca89acb1ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] python3Packages.pyinsteon: 1.0.11 -> 1.0.12
+Date: Fri, 23 Jul 2021 08:21:13 +0000
+Message-ID: <131193.patch.684926519000@nixpkgs.nixlore.dev>
 In-Reply-To: <131193@nixpkgs.nixlore.dev>
 References: <131193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131193/commits/48ca89acb1ab8fc7654249b424fd683a1c15f873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131193/commits/684926519000d0e58d059bdc7e22417f45c361a3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pywemo/default.nix | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/pyinsteon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pywemo/default.nix b/pkgs/development/python-modules/pywemo/default.nix
-index ceb190fe753a..ad2574bd86c5 100644
---- a/pkgs/development/python-modules/pywemo/default.nix
-+++ b/pkgs/development/python-modules/pywemo/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , ifaddr
- , lxml
- , poetry-core
-@@ -14,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/pyinsteon/default.nix b/pkgs/development/python-modules/pyinsteon/default.nix
+index be746ae27937..4a0e04943b89 100644
+--- a/pkgs/development/python-modules/pyinsteon/default.nix
++++ b/pkgs/development/python-modules/pyinsteon/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "pywemo";
--  version = "0.6.4";
-+  version = "0.6.5";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+   pname = "pyinsteon";
+-  version = "1.0.11";
++  version = "1.0.12";
+   disabled = pythonOlder "3.6";
  
-@@ -22,19 +21,13 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = pname;
      repo = pname;
      rev = version;
--    sha256 = "1hm1vs6m65vqar0lcjnynz0d9y9ri5s75fzhvp0yfjkcnp06gnfa";
-+    sha256 = "sha256-8nLzNEle5eR5qc/tC1CX+Kh3WkPuKyy9VDMiAVbOykA=";
+-    sha256 = "sha256-dT01nKXDjkFSIf2BmrIcC8a9n00hlyd59oPwXn1CBaw=";
++    sha256 = "sha256-IlRCUogs78kbKY8gp22YzIkNrXhSCLJDDDtFAucrQxE=";
    };
  
--  patches = [
--    (fetchpatch {
--      # https://github.com/pywemo/pywemo/issues/264
--      url = "https://github.com/pywemo/pywemo/commit/4fd7af8ccc7cb2412f61d5e04b79f83c9ca4753c.patch";
--      sha256 = "1x0rm5dxr0z5llmv446bx3i1wvgcfhx22zn78qblcr0m4yv3mif4";
--    })
-+  nativeBuildInputs = [
-+    poetry-core
-   ];
- 
--  nativeBuildInputs = [ poetry-core ];
--
    propagatedBuildInputs = [
-     ifaddr
-     requests
