@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.cubical: 0.2 -> 0.3pred5030a9
-Date: Fri, 23 Jul 2021 15:11:17 +0000
-Message-ID: <131226.merged.1627053077@nixpkgs.nixlore.dev>
-In-Reply-To: <131226@nixpkgs.nixlore.dev>
-References: <131226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mojave-gtk-theme: 2020-11-29 -> 2021-07-20
+Date: Fri, 23 Jul 2021 15:15:23 +0000
+Message-ID: <131145.c885710624@nixpkgs.nixlore.dev>
+In-Reply-To: <131145@nixpkgs.nixlore.dev>
+References: <131145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131226
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131145#issuecomment-885710624
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0470018814cb1d7b03834f24acd988b750de81c.
+Fixed the trailing white spaces.
