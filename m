@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.zigpy: 0.33.0 -> 0.34.0, python3Packages.bellows: 0.24.0 -> 0.25.0
-Date: Fri, 23 Jul 2021 08:36:16 +0000
-Message-ID: <126667.closed.1627029376@nixpkgs.nixlore.dev>
-In-Reply-To: <126667@nixpkgs.nixlore.dev>
-References: <126667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.appindicator: 37 -> 40
+Date: Fri, 23 Jul 2021 12:03:38 +0000
+Message-ID: <127036.c885590722@nixpkgs.nixlore.dev>
+In-Reply-To: <127036@nixpkgs.nixlore.dev>
+References: <127036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126667
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127036#issuecomment-885590722
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This doesn't work due to changes in gnome-appindicator. I have an updated package lying around so I'll try to PR that soon
