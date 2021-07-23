@@ -1,44 +1,34 @@
-From: "happysalada" <raphael@megzari.com>
+From: "takuma-yoneda" <takuma-yoneda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: conservative undefined dynamic variables
-Date: Fri, 23 Jul 2021 03:06:04 +0000
-Message-ID: <131163.patch.dbed2627823e@nixpkgs.nixlore.dev>
-In-Reply-To: <131163@nixpkgs.nixlore.dev>
-References: <131163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slack: support aarch64-darwin
+Date: Fri, 23 Jul 2021 03:08:26 +0000
+Message-ID: <131164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131163/commits/dbed2627823e78d344315c4f6faf3a97641cac96
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131164
+X-GitHub-Login: takuma-yoneda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/cc-wrapper/setup-hook.sh | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Motivation for this change
+To support Apple Silicon (`aarch64-darwin`) for `slack`.
 
-diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
-index 6a913cc4eac7..a66eaf9ffb97 100644
---- a/pkgs/build-support/cc-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
-@@ -66,14 +66,19 @@
- ccWrapper_addCVars () {
-     # See ../setup-hooks/role.bash
-     local role_post
-+    local varName
-     getHostRoleEnvHook
- 
-     if [ -d "$1/include" ]; then
--        export NIX_CFLAGS_COMPILE${role_post}+=" -isystem $1/include"
-+        varName=NIX_CFLAGS_COMPILE${role_post}
-+        eval "$varName=\"${!varName:-} -isystem $1/include\""
-+        export "${varName?}"
-     fi
- 
-     if [ -d "$1/Library/Frameworks" ]; then
--        export NIX_CFLAGS_COMPILE${role_post}+=" -iframework $1/Library/Frameworks"
-+        varName=NIX_CFLAGS_COMPILE${role_post}
-+        eval "$varName=\"${!varName:-} -iframework $1/Library/Frameworks\""
-+        export "${varName?}"
-     fi
- }
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131164
+base-commit: 0eaa40b01d7a88b3787e01093d3f7bb711ad35ab
