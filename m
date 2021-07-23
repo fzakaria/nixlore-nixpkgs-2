@@ -1,33 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aseprite.skia: cleanup, switch to pname + version, add meta
-Date: Fri, 23 Jul 2021 15:53:04 +0000
-Message-ID: <131250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aseprite.skia: cleanup, switch to pname + version, add meta
+Date: Fri, 23 Jul 2021 15:53:05 +0000
+Message-ID: <131250.patch.a9d2bdbae352@nixpkgs.nixlore.dev>
+In-Reply-To: <131250@nixpkgs.nixlore.dev>
+References: <131250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131250/commits/a9d2bdbae3529ab5c2e8cf4aff80fb59f289b26d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131250
-base-commit: 26edbe155b550a54714a8bc727c176362aa5f4f5
+ pkgs/applications/editors/aseprite/skia.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/aseprite/skia.nix b/pkgs/applications/editors/aseprite/skia.nix
+index 141d51bed0f8..2de61c7e20f1 100644
+--- a/pkgs/applications/editors/aseprite/skia.nix
++++ b/pkgs/applications/editors/aseprite/skia.nix
+@@ -16,7 +16,8 @@ let
+   });
+ in
+ stdenv.mkDerivation {
+-  name = "skia-aseprite-m71";
++  pname = "skia";
++  version = "aseprite-m71";
+ 
+   src = fetchFromGitHub {
+     owner = "aseprite";
+@@ -73,4 +74,12 @@ stdenv.mkDerivation {
+       third_party/externals/angle2/include \
+       third_party/skcms/**/*.h
+   '';
++
++  meta = with lib; {
++    description = "Skia is a complete 2D graphic library for drawing Text, Geometries, and Images";
++    homepage = "https://skia.org/";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
++    platforms = platforms.all;
++  };
+ }
