@@ -1,20 +1,19 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtstyleplugin-kvantum: 0.20.0 -> 0.20.1
-Date: Fri, 23 Jul 2021 04:03:35 +0000
-Message-ID: <131068.r713383734@nixpkgs.nixlore.dev>
-In-Reply-To: <131068@nixpkgs.nixlore.dev>
-References: <131068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] FIX: agdaPackages.cubical
+Date: Fri, 23 Jul 2021 04:08:35 +0000
+Message-ID: <131149.c885384821@nixpkgs.nixlore.dev>
+In-Reply-To: <131149@nixpkgs.nixlore.dev>
+References: <131149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131068#pullrequestreview-713383734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131149#issuecomment-885384821
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+you need to change the `version = "..."` to unstable and the date of the commit 
 
-Mostly translation commits 
-LGTM
+follow the title format and commit format read https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+i made this issue so maybe we will get a release https://github.com/agda/cubical/issues/583
