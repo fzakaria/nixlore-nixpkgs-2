@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdroidserver: change maintainer + small fixes
-Date: Fri, 23 Jul 2021 13:45:10 +0000
-Message-ID: <131224.merged.1627047910@nixpkgs.nixlore.dev>
-In-Reply-To: <131224@nixpkgs.nixlore.dev>
-References: <131224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] hugo: 0.84.4 -> 0.85.0
+Date: Fri, 23 Jul 2021 13:54:26 +0000
+Message-ID: <131240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131224
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131240
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10204ffee4e8e0750bff3859a430def0ef5690a5.
+Bot-based backport to `release-21.05`, triggered by a label in #129451.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131240
+base-commit: fa6a56bf1207cd4bb910f574d8d52d8996ae8513
