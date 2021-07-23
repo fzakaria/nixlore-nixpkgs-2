@@ -1,39 +1,35 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sane-backends: add gawk to buildInputs
-Date: Fri, 23 Jul 2021 00:07:05 +0000
-Message-ID: <131147.patch.813f2f11e10f@nixpkgs.nixlore.dev>
-In-Reply-To: <131147@nixpkgs.nixlore.dev>
-References: <131147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gruut-ipa: 0.9.3 -> 0.10.0; gruut: 1.2.3 -> 1.3.0
+Date: Fri, 23 Jul 2021 00:13:12 +0000
+Message-ID: <131148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131147/commits/813f2f11e10f9cba5184ba4c82ef3eb4cb896c38
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131148
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/sane/backends/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-index 3d3c752dcdef..27eb174cdf0c 100644
---- a/pkgs/applications/graphics/sane/backends/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchurl, runtimeShell
- , gettext, pkg-config, python3
- , avahi, libgphoto2, libieee1284, libjpeg, libpng, libtiff, libusb1, libv4l, net-snmp
--, curl, systemd, libxml2, poppler
-+, curl, systemd, libxml2, poppler, gawk
- , sane-drivers
- 
- # List of { src name backend } attibute sets - see installFirmware below:
-@@ -51,6 +51,7 @@ stdenv.mkDerivation {
-     systemd
-     libxml2
-     poppler
-+    gawk
-   ];
- 
-   enableParallelBuilding = true;
+New upstream releases, no changelogs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131148
+base-commit: b09661d41fb93562fd53f31574dbf781b130ac44
