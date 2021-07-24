@@ -1,55 +1,72 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] remarkable-toolchain: 1.8-23.9.2019 -> 3.1.2
-Date: Sat, 24 Jul 2021 12:57:40 +0000
-Message-ID: <131335.patch.1381ddc58de9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] remarkable2-toolchain: 2.5.2 -> 3.1.2
+Date: Sat, 24 Jul 2021 12:57:41 +0000
+Message-ID: <131335.patch.3c5ea6d11d5c@nixpkgs.nixlore.dev>
 In-Reply-To: <131335@nixpkgs.nixlore.dev>
 References: <131335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131335/commits/1381ddc58de9bbb99401df18e628883f28ffae69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131335/commits/3c5ea6d11d5cf1b18ba39fb8a6a4f72d4a71f2c5
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/remarkable/remarkable-toolchain/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../remarkable2-toolchain/default.nix         | 24 ++++++++-----------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/remarkable/remarkable-toolchain/default.nix b/pkgs/development/tools/misc/remarkable/remarkable-toolchain/default.nix
-index 643e28e82b27..e5ed098af8e1 100644
---- a/pkgs/development/tools/misc/remarkable/remarkable-toolchain/default.nix
-+++ b/pkgs/development/tools/misc/remarkable/remarkable-toolchain/default.nix
-@@ -1,18 +1,18 @@
--{ lib, stdenv, fetchurl, libarchive, python, file, which }:
+diff --git a/pkgs/development/tools/misc/remarkable/remarkable2-toolchain/default.nix b/pkgs/development/tools/misc/remarkable/remarkable2-toolchain/default.nix
+index 7b4df5df1647..fe54390c7858 100644
+--- a/pkgs/development/tools/misc/remarkable/remarkable2-toolchain/default.nix
++++ b/pkgs/development/tools/misc/remarkable/remarkable2-toolchain/default.nix
+@@ -1,32 +1,28 @@
+-{ lib, stdenv, fetchurl, libarchive, python3, file }:
 +{ lib, stdenv, fetchurl, libarchive, python3, file, which }:
  
  stdenv.mkDerivation rec {
-   pname = "remarkable-toolchain";
--  version = "1.8-23.9.2019";
+   pname = "remarkable2-toolchain";
+-  version = "2.5.2";
 +  version = "3.1.2";
  
    src = fetchurl {
--    url = "https://remarkable.engineering/oecore-x86_64-cortexa9hf-neon-toolchain-zero-gravitas-${version}.sh";
--    sha256 = "1rk1r80m5d18sw6hrybj6f78s8pna0wrsa40ax6j8jzfwahgzmfb";
-+    url = "https://storage.googleapis.com/remarkable-codex-toolchain/codex-x86_64-cortexa9hf-neon-rm10x-toolchain-${version}.sh";
-+    sha256 = "sha256-ocODUUx2pgmqxMk8J+D+OvqlSHBSay6YzcqnxC9n59w=";
-     executable = true;
+-    url = "https://storage.googleapis.com/codex-public-bucket/codex-x86_64-cortexa7hf-neon-rm11x-toolchain-${version}.sh";
+-    sha256 = "1v410q1jn8flisdpkrymxd4pa1ylawd0rh3rljjpkqw1bp8a5vw1";
++    url = "https://storage.googleapis.com/remarkable-codex-toolchain/codex-x86_64-cortexa7hf-neon-rm11x-toolchain-${version}.sh";
++    sha256 = "sha256-JKMDRbkvoxwHiTm/o4JdLn3Mm2Ld1LyxTnCCwvnxk4c=";
++    executable = true;
    };
  
    nativeBuildInputs = [
      libarchive
--    python
-+    python3
+     python3
      file
-     which
++    which
    ];
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+-  unpackCmd = ''
+-    mkdir src
+-    install $curSrc src/install-toolchain.sh
+-  '';
+-
++  dontUnpack = true;
+   dontBuild = true;
+ 
+   installPhase = ''
+-    patchShebangs install-toolchain.sh
+-    sed -i -e '3,9d' install-toolchain.sh # breaks PATH
+-    sed -i 's|PYTHON=.*$|PYTHON=${python3}/bin/python|' install-toolchain.sh
+-    ./install-toolchain.sh -D -y -d $out
++    mkdir -p $out
++    ENVCLEANED=1 $src -y -d $out
+   '';
+ 
    meta = with lib; {
-     description = "A toolchain for cross-compiling to reMarkable tablets";
+@@ -34,6 +30,6 @@ stdenv.mkDerivation rec {
      homepage = "https://remarkable.engineering/";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ nickhu siraben ];
-     platforms = [ "x86_64-linux" ];
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ tadfisher ];
+-    platforms = platforms.x86_64;
++    platforms = [ "x86_64-linux" ];
    };
+ }
