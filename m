@@ -1,19 +1,20 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framac: 23.0 -> 23.1
-Date: Sat, 24 Jul 2021 05:37:17 +0000
-Message-ID: <131252.c886003470@nixpkgs.nixlore.dev>
-In-Reply-To: <131252@nixpkgs.nixlore.dev>
-References: <131252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-icons: fix icons not installed when documentation disabled
+Date: Sat, 24 Jul 2021 05:41:17 +0000
+Message-ID: <131305.r714208134@nixpkgs.nixlore.dev>
+In-Reply-To: <131305@nixpkgs.nixlore.dev>
+References: <131305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131252#issuecomment-886003470
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131305#pullrequestreview-714208134
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl please use `->` in the commit message to follow the convention
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+this doesn't install it for wayland but neither did the previous one so LGTM
+as wayland gets more popular we should create a gui-common module
 
-Then it can get merged.
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
