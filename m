@@ -1,32 +1,34 @@
-From: "Aleksandr Petrosyan" <a-p-petrosyan@yandex.ru>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] [yandex-disk] fixed curl path.
-Date: Sat, 24 Jul 2021 23:26:17 +0000
-Message-ID: <131403.patch.e9e3ad914792@nixpkgs.nixlore.dev>
-In-Reply-To: <131403@nixpkgs.nixlore.dev>
-References: <131403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scalafix: deprecate phases and use pname&version
+Date: Sat, 24 Jul 2021 23:28:14 +0000
+Message-ID: <131404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131403/commits/e9e3ad914792c85d9e1d95fbbcb2b447960e1e72
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131404
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34038cc35fd12e056b294bcfcff04c2b39b7bea5)
----
- pkgs/tools/filesystems/yandex-disk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+#28910 & #103997
 
-diff --git a/pkgs/tools/filesystems/yandex-disk/default.nix b/pkgs/tools/filesystems/yandex-disk/default.nix
-index 0103d65d3c98..e837350abd6f 100644
---- a/pkgs/tools/filesystems/yandex-disk/default.nix
-+++ b/pkgs/tools/filesystems/yandex-disk/default.nix
-@@ -15,7 +15,7 @@ in
- stdenv.mkDerivation rec {
- 
-   pname = "yandex-disk";
--  version = "0.1.6.1074-1";
-+  version = "0.1.6.1074";
- 
-   src = fetchurl {
-     url = "https://repo.yandex.ru/yandex-disk/rpm/stable/${p.arch}/${pname}-${version}-1.fedora.${p.arch}.rpm";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131404
+base-commit: 4726cd78c25f22ce4311d5e009701956ca0aa10c
