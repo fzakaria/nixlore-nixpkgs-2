@@ -1,38 +1,15 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-07-22 -> 2021-07-24
-Date: Sat, 24 Jul 2021 10:11:41 +0000
-Message-ID: <131320.patch.2dd405c33472@nixpkgs.nixlore.dev>
-In-Reply-To: <131320@nixpkgs.nixlore.dev>
-References: <131320@nixpkgs.nixlore.dev>
+Subject: Re: coqPackages.VST lacks IO theories
+Date: Sat, 24 Jul 2021 10:35:10 +0000
+Message-ID: <131203.c886033766@nixpkgs.nixlore.dev>
+In-Reply-To: <131203@nixpkgs.nixlore.dev>
+References: <131203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131320/commits/2dd405c33472fc8616121f96d5316fec3867554d
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131203#issuecomment-886033766
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 9509288b5819..ccb93c95f897 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-07-22";
-+  version = "2021-07-24";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-pmi1oKam3t4iKqbisFghdVlzp1Ozmc9Nmn19JLrsams=";
-+    sha256 = "sha256-UMajZExQjrbXon/tNYt+xp9LM7QRVXefGHDYuu949AQ=";
-   };
- 
-   installPhase = ''
+@lysxia do you have an idea? It looks like `floyd/io_events.v` is not being compiled.
