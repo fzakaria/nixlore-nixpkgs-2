@@ -1,36 +1,27 @@
-From: "aakropotkin" <alex.ameen.tx@gmail.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p4: 2020.1.2007551 -> 2020.1.2156517
-Date: Sat, 24 Jul 2021 00:30:49 +0000
-Message-ID: <131292.patch.54d3408baa9c@nixpkgs.nixlore.dev>
-In-Reply-To: <131292@nixpkgs.nixlore.dev>
-References: <131292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.cubical: 0.2 -> 0.3pred5030a9
+Date: Sat, 24 Jul 2021 00:32:01 +0000
+Message-ID: <131226.rc675920937@nixpkgs.nixlore.dev>
+In-Reply-To: <131226.rc675871515@nixpkgs.nixlore.dev>
+References: <131226@nixpkgs.nixlore.dev> <131226.rc675871515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131292/commits/54d3408baa9c84da1929404e79079e0be005424f
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131226#discussion_r675920937
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/p4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
+> @@ -1,16 +1,14 @@
+> [...]
+>      owner = "agda";
+> -    rev = "v${version}";
+> -    sha256 = "07qlp2f189jvzbn3aqvpqk2zxpkmkxhhkjsn62iq436kxqj3z6c2";
+> +    rev = "d5030a9c89070255fc575add4e9f37b97e6a0c0c";
+> +    sha256 = "18achbxap4ikydigmz3m3xjfn3i9dw4rn8yih82vrlc01j02nqpi";
+>    };
+>  
+>    LC_ALL = "en_US.UTF-8";
 
-diff --git a/pkgs/applications/version-management/p4/default.nix b/pkgs/applications/version-management/p4/default.nix
-index fd369601c6c4..33e7f471cb18 100644
---- a/pkgs/applications/version-management/p4/default.nix
-+++ b/pkgs/applications/version-management/p4/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "p4";
--  version = "2020.1.2007551";
-+  version = "2020.1.2156517";
- 
-   src = fetchurl {
-     url = "https://cdist2.perforce.com/perforce/r20.1/bin.linux26x86_64/helix-core-server.tgz";
--    sha256 = "0ly9b838zrpp6841fzapizdd3xmria55bwfrh2j29qwxiwzqj80y";
-+    sha256 = "NmXWllJk4rK1Z8rxngSOGONo2zoRMLAsUnPialbRP/I=";
-   };
- 
-   sourceRoot = ".";
+@guilhermehas Why is this needed? It seems to build here...
