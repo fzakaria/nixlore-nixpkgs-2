@@ -1,17 +1,36 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "appetrosyan" <appetrosyan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial implementation of s390 cross-compile
-Date: Sat, 24 Jul 2021 09:36:07 +0000
-Message-ID: <131317.c886027435@nixpkgs.nixlore.dev>
-In-Reply-To: <131317@nixpkgs.nixlore.dev>
-References: <131317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release 21.05] [yandex-disk] backported the fix for Yandex.disk
+Date: Sat, 24 Jul 2021 09:51:25 +0000
+Message-ID: <131318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131317#issuecomment-886027435
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131318
+X-GitHub-Login: appetrosyan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switching to draft so I can add `s390x` support.
+###### Motivation for this change
 
-EDIT: left as future work.
+Backport of #130450 into Release 21.05.
+
+Version bump for the RPM downloaded for installing Yandex.Disk, which unbreaks the package and makes it installable.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   -  macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131318
+base-commit: 537678cb1ead06fca831077c3b193566cbc3f406
