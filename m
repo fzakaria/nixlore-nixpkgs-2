@@ -1,36 +1,30 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastodon-update-script: remove phases
-Date: Sat, 24 Jul 2021 21:23:53 +0000
-Message-ID: <131389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon-update-script: remove phases
+Date: Sat, 24 Jul 2021 21:23:54 +0000
+Message-ID: <131389.patch.2a2026580ffb@nixpkgs.nixlore.dev>
+In-Reply-To: <131389@nixpkgs.nixlore.dev>
+References: <131389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131389/commits/2a2026580ffbd13eec8b16b5d30da76c6b449c81
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i am not sure how test this.
-
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131389
-base-commit: fbf61871eee7d7bf3d4130179a5bf02f847b94da
+ pkgs/servers/mastodon/update.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/servers/mastodon/update.nix b/pkgs/servers/mastodon/update.nix
+index 28c0ff235e74..d7423b3e66c8 100644
+--- a/pkgs/servers/mastodon/update.nix
++++ b/pkgs/servers/mastodon/update.nix
+@@ -8,7 +8,6 @@ stdenv.mkDerivation rec {
+     patchShebangs $out/bin/update.sh
+     wrapProgram $out/bin/update.sh --prefix PATH : ${lib.makeBinPath buildInputs}
+   '';
+-  phases = [ "installPhase" ];
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ yarn2nix bundix coreutils diffutils nix-prefetch-github gnused jq ];
