@@ -1,47 +1,29 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_josm:_17919_=E2=86=92_18004?=
-Date: Sat, 24 Jul 2021 18:14:19 +0000
-Message-ID: <131369.patch.dde2fa8611cb@nixpkgs.nixlore.dev>
-In-Reply-To: <131369@nixpkgs.nixlore.dev>
-References: <131369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enforce that package argument defaults are applied, cleans up optional dependency convention
+Date: Sat, 24 Jul 2021 18:15:18 +0000
+Message-ID: <131271.rc676029043@nixpkgs.nixlore.dev>
+In-Reply-To: <131271.rc676023735@nixpkgs.nixlore.dev>
+References: <131271@nixpkgs.nixlore.dev> <131271.rc676023735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131369/commits/dde2fa8611cb03cf311d0f1f4f527f7f0f13529d
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131271#discussion_r676029043
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/josm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/audio/fmit/default.nix b/pkgs/applications/audio/fmit/default.nix
+> @@ -1,7 +1,7 @@
+> [...]
+> -, jackSupport ? false, libjack2 ? null
+> -, portaudioSupport ? false, portaudio ? null }:
+> +, alsaSupport ? true, alsa-lib
+> +, jackSupport ? false, libjack2
+> +, portaudioSupport ? false, portaudio }:
+>  
+>  assert alsaSupport -> alsa-lib != null;
+>  assert jackSupport -> libjack2 != null;
 
-diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
-index 96ea01f53740..76af55c5082a 100644
---- a/pkgs/applications/misc/josm/default.nix
-+++ b/pkgs/applications/misc/josm/default.nix
-@@ -3,20 +3,20 @@
- }:
- let
-   pname = "josm";
--  version = "17919";
-+  version = "18004";
-   srcs = {
-     jar = fetchurl {
-       url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
--      sha256 = "sha256-Bj1s3vFSHPiZNTjp7hQhu1X2v8nlynC37Cm6sMNOi3g=";
-+      sha256 = "sha256-Cd+/sE6A0MddHeAxy3gx7ev+9UR3ZNcR0tCTmdX2FtY=";
-     };
-     macosx = fetchurl {
-       url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java16.zip";
--      sha256 = "sha256-W+s6ARA5lyRwTuRD89wm4HChb2Up5AXQwh5uk0U7pQk=";
-+      sha256 = "sha256-QSVh8043K/f7gPEjosGo/DNj1d75LUFwf6EMeHk68fM=";
-     };
-     pkg = fetchsvn {
-       url = "https://josm.openstreetmap.de/svn/trunk/native/linux/tested";
-       rev = version;
--      sha256 = "sha256-IjCFngixh2+7SifrV3Ohi1BjIOP+QSWg/QjeqbbP7aw=";
-+      sha256 = "sha256-Ic6RtQPqpQIci1IbKgTcFmLfMdPxSVybrEAk+ttM0j8=";
-     };
-   };
- in
+Using `null` to indicate absence of a dependency can still make sense, which can be done with `.override` or overlays. So these checks would still give early errors in some cases.
+
+Personally I'm not sure how useful these assertions are though, maybe we should think about removing them at some point.
