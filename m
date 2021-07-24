@@ -1,40 +1,37 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hydrus: Update and improve package
-Date: Sat, 24 Jul 2021 15:35:52 +0000
-Message-ID: <131298.c886069403@nixpkgs.nixlore.dev>
-In-Reply-To: <131298@nixpkgs.nixlore.dev>
-References: <131298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.lualine-lsp-progress: init at 2021-07-10
+Date: Sat, 24 Jul 2021 15:36:48 +0000
+Message-ID: <131355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131298#issuecomment-886069403
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131355
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-rmcgibbo (I know it's a bot)
-> Result of `nixpkgs-review pr 131298` at [b80d0a6](https://github.com/NixOS/nixpkgs/commit/b80d0a6b920c5032c8e3f84a39b1d6a95bc26a43) run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 3 packages built successfully:
-> 1 suggestion:
-> 
->     * warning: [duplicate-check-inputs](https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md)
->       Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
->       Detected duplicates:
->       
->       * python3.9-nose-1.3.7
->       
->       Near pkgs/applications/graphics/hydrus/default.nix:53:3:
->       ```
->          |
->       53 |   checkInputs = with pythonPackages; [  mock httmock nose ];
->          |   ^
->       ```
->       
->       Near pkgs/applications/graphics/hydrus/default.nix:27:3:
->       ```
->          |
->       27 |   propagatedBuildInputs = with pythonPackages; [
->          |   ^
->       ```
+###### Motivation for this change
 
-removing nose from checkInputs causes the tests to fail
+lualine-lsp-progress uses information provided by active lsp clients from the $/progress endpoint as a statusline component for [lualine.nvim](https://github.com/hoob3rt/lualine.nvim)
+
+https://github.com/arkav/lualine-lsp-progress
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131355
+base-commit: c5a8d45d410a2e57ec6682cc358f7e30d218ea7b
