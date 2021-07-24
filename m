@@ -1,35 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.python-dateutil: 2.8.1 -> 2.8.2
-Date: Sat, 24 Jul 2021 16:43:47 +0000
-Message-ID: <131360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.python-dateutil: 2.8.1 -> 2.8.2
+Date: Sat, 24 Jul 2021 16:43:48 +0000
+Message-ID: <131360.patch.9f439e5d13e1@nixpkgs.nixlore.dev>
+In-Reply-To: <131360@nixpkgs.nixlore.dev>
+References: <131360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131360/commits/9f439e5d13e1ec9d461a1be60c19b589dca31bbc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/dateutil/dateutil/releases/tag/2.8.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131360
-base-commit: 17e29460ba618b0a90072eb117fe9b2c03b78c25
+ pkgs/development/python-modules/dateutil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dateutil/default.nix b/pkgs/development/python-modules/dateutil/default.nix
+index e71a532a806d..d263414b4a26 100644
+--- a/pkgs/development/python-modules/dateutil/default.nix
++++ b/pkgs/development/python-modules/dateutil/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-dateutil";
+-  version = "2.8.1";
++  version = "2.8.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "73ebfe9dbf22e832286dafa60473e4cd239f8592f699aa5adaf10050e6e1823c";
++    sha256 = "sha256-ASPKzBYnrhnd88J6XeW9Z+5FhvvdZEDZdI+Ku0g9PoY=";
+   };
+ 
+   nativeBuildInputs = [ setuptools-scm ];
