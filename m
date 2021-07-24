@@ -1,45 +1,55 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] asciidoc: enable tests with doCheck
-Date: Sat, 24 Jul 2021 13:44:40 +0000
-Message-ID: <131345.patch.982d06127188@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.setuptools: 54.2.0 -> 57.2.0
+Date: Sat, 24 Jul 2021 13:44:41 +0000
+Message-ID: <131345.patch.4fb27ce7b4d6@nixpkgs.nixlore.dev>
 In-Reply-To: <131345@nixpkgs.nixlore.dev>
 References: <131345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/982d06127188c2bc6c669b2a8982c46187c910f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/4fb27ce7b4d6c0d11dee93d2a217ad6695d60381
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/asciidoc/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../python-modules/setuptools/default.nix            | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
-index cc45455eeaf9..0618a55df441 100644
---- a/pkgs/tools/typesetting/asciidoc/default.nix
-+++ b/pkgs/tools/typesetting/asciidoc/default.nix
-@@ -290,6 +290,12 @@ stdenv.mkDerivation rec {
-     # --replace "python3 -m asciidoc.a2x" "python3 -m asciidoc.a2x -a revdate=01/01/1980"
-     substituteInPlace Makefile.in \
-       --replace "python3 a2x.py" "python3 a2x.py -a revdate=01/01/1980"
-+
-+    # Fix tests
-+    for f in $(grep -R --files-with-matches "2002-11-25") ; do
-+      substituteInPlace $f --replace "2002-11-25" "1970-01-01"
-+      substituteInPlace $f --replace "00:37:42" "00:00:01"
-+    done
-   '' + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-     # We want to use asciidoc from the build platform to build the documentation.
-     substituteInPlace Makefile.in \
-@@ -299,6 +305,9 @@ stdenv.mkDerivation rec {
-   preInstall = "mkdir -p $out/etc/vim";
-   makeFlags = lib.optional stdenv.isCygwin "DESTDIR=/.";
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index 0e144c5b0090..2c8f5d898dcb 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -14,12 +14,7 @@
  
-+  checkInputs = [ sourceHighlight ];
-+  doCheck = true;
-+
-   meta = with lib; {
-     description = "Text-based document generation system";
-     longDescription = ''
+ let
+   pname = "setuptools";
+-  version = "54.2.0";
+-
+-  bootstrap = fetchurl {
+-    url = "https://raw.githubusercontent.com/pypa/setuptools/v52.0.0/bootstrap.py";
+-    sha256 = "sha256-HzhlnJvMskBfb3kVnYltdnjS63wt1GWd0RK+VQqrJQ8=";
+-  };
++  version = "57.2.0";
+ 
+   # Create an sdist of setuptools
+   sdist = stdenv.mkDerivation rec {
+@@ -29,7 +24,7 @@ let
+       owner = "pypa";
+       repo = pname;
+       rev = "v${version}";
+-      sha256 = "sha256-ZHJZiwlWLHP4vf2TLwj/DYB9wjbRp0apVmmjsKCLPq0=";
++      sha256 = "sha256-zFmndVoATNxfvDsacY+gj5bzIbbd/8ldbsJj4qOawTA=";
+       name = "${pname}-${version}-source";
+     };
+ 
+@@ -38,8 +33,7 @@ let
+     ];
+ 
+     buildPhase = ''
+-      cp ${bootstrap} bootstrap.py
+-      ${python.pythonForBuild.interpreter} bootstrap.py
++      ${python.pythonForBuild.interpreter} setup.py egg_info
+       ${python.pythonForBuild.interpreter} setup.py sdist --formats=gztar
+ 
+       # Here we untar the sdist and retar it in order to control the timestamps
