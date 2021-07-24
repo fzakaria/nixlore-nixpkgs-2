@@ -1,47 +1,20 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lrzsz: add patch for CVE-2018-10195
-Date: Sat, 24 Jul 2021 19:41:26 +0000
-Message-ID: <131377.patch.edc01d05a925@nixpkgs.nixlore.dev>
-In-Reply-To: <131377@nixpkgs.nixlore.dev>
-References: <131377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flower: 0.9.7 -> 1.0.0
+Date: Sat, 24 Jul 2021 19:42:19 +0000
+Message-ID: <131376.c886102759@nixpkgs.nixlore.dev>
+In-Reply-To: <131376@nixpkgs.nixlore.dev>
+References: <131376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131377/commits/edc01d05a925369f518b0f3cef6f3689e561011e
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131376#issuecomment-886102759
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-provide gettext because modifying source files triggers
-localization regeneration
----
- pkgs/tools/misc/lrzsz/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 131376` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/lrzsz/default.nix b/pkgs/tools/misc/lrzsz/default.nix
-index 55c11b00c93c..09e90ca07940 100644
---- a/pkgs/tools/misc/lrzsz/default.nix
-+++ b/pkgs/tools/misc/lrzsz/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, gettext, fetchurl, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   name = "lrzsz-0.12.20";
-@@ -8,6 +8,16 @@ stdenv.mkDerivation rec {
-     sha256 = "1wcgfa9fsigf1gri74gq0pa7pyajk12m4z69x7ci9c6x9fqkd2y2";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2018-10195.patch";
-+      url = "https://bugzilla.redhat.com/attachment.cgi?id=79507";
-+      sha256 = "0jlh8w0cjaz6k56f0h3a0h4wgc51axmrdn3mdspk7apjfzqcvx3c";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ gettext ];
-+
-   hardeningDisable = [ "format" ];
- 
-   configureFlags = [ "--program-transform-name=s/^l//" ];
+  2 packages built:
+
+- python38Packages.flower
+- python39Packages.flower
