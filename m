@@ -1,35 +1,39 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "Matthew Leach" <dev@mattleach.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iterm2: 3.3.9 -> 3.4.0
-Date: Sat, 24 Jul 2021 08:11:13 +0000
-Message-ID: <131314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iterm2: 3.3.9 -> 3.4.0
+Date: Sat, 24 Jul 2021 08:11:14 +0000
+Message-ID: <131314.patch.59f3b1833a24@nixpkgs.nixlore.dev>
+In-Reply-To: <131314@nixpkgs.nixlore.dev>
+References: <131314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131314/commits/59f3b1833a2416d07b28e5c601e29814882a6505
 X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #131269
-
-###### Things done
-Built and tested on arm64 darwin.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes:  #131269
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131314
-base-commit: 270afc54e1520caa0f34dc0e8b01362ed31f2688
+ pkgs/applications/terminal-emulators/iterm2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/iterm2/default.nix b/pkgs/applications/terminal-emulators/iterm2/default.nix
+index ff5c7f8dae46..9f157a75f93e 100644
+--- a/pkgs/applications/terminal-emulators/iterm2/default.nix
++++ b/pkgs/applications/terminal-emulators/iterm2/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iterm2";
+-  version = "3.3.9";
++  version = "3.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gnachman";
+     repo = "iTerm2";
+     rev = "v${version}";
+-    sha256 = "06mq3gfjgy8jw2f3fzdsi3pbfkdijfzzlhlw6ixa5bfb4hbcgn5j";
++    sha256 = "09nhrmi25zxw3vp0wlib9kjr3p1j6am2zpwimdzqn0c80fq1lwvi";
+   };
+ 
+   patches = [ ./disable_updates.patch ];
