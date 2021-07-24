@@ -1,21 +1,19 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hikari: 2.3.1 -> 2.3.2
-Date: Sat, 24 Jul 2021 17:58:42 +0000
-Message-ID: <131302.r714250948@nixpkgs.nixlore.dev>
-In-Reply-To: <131302@nixpkgs.nixlore.dev>
-References: <131302@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xournalpp:_1.0.20_=E2=86=92_1.1.0?=
+Date: Sat, 24 Jul 2021 17:59:01 +0000
+Message-ID: <131350.r714250957@nixpkgs.nixlore.dev>
+In-Reply-To: <131350@nixpkgs.nixlore.dev>
+References: <131350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131302#pullrequestreview-714250948
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131350#pullrequestreview-714250957
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Ran updated binary locally with success.
+Confirmed that it builds on my machine and that I can export as SVG. Thanks!
 
-Good suggestion here https://github.com/NixOS/nixpkgs/pull/131302#issuecomment-886064809 but I'm not sure how to add it to this PR, given that it was opened by r-ryantm. IMO, it's an optional fix for this update.
-
-Reviewed-by: jpotier <jpotier@users.noreply.github.com>
+Reviewed-by: andrew-d <andrew-d@users.noreply.github.com>
