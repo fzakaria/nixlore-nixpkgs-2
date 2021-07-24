@@ -1,22 +1,15 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] plasma5: 5.21.5 -> 5.22
-Date: Sat, 24 Jul 2021 11:26:35 +0000
-Message-ID: <127389.rc675987149@nixpkgs.nixlore.dev>
-In-Reply-To: <127389.rc674407513@nixpkgs.nixlore.dev>
-References: <127389@nixpkgs.nixlore.dev> <127389.rc674407513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpgerror: 1.41 -> 1.42
+Date: Sat, 24 Jul 2021 13:21:40 +0000
+Message-ID: <127263.merged.1627132900@nixpkgs.nixlore.dev>
+In-Reply-To: <127263@nixpkgs.nixlore.dev>
+References: <127263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127389#discussion_r675987149
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127263
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-> @@ -123,12 +123,13 @@ let
->        kscreen = callPackage ./kscreen.nix {};
->        kscreenlocker = callPackage ./kscreenlocker.nix {};
->        ksshaskpass = callPackage ./ksshaskpass.nix {};
-> -      ksysguard = callPackage ./ksysguard.nix {};
-
-Best i can do - add throw alias, ksysguard just doesn't build with latest libksysguard, and i am too lazy to package old versions of all of its dependencies :D
+Merged into staging as d073245f24ae81113f2fead586812932b3520f04.
