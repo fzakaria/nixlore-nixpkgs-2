@@ -1,21 +1,53 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Sat, 24 Jul 2021 03:02:49 +0000
-Message-ID: <130380.c885990998@nixpkgs.nixlore.dev>
-In-Reply-To: <130380@nixpkgs.nixlore.dev>
-References: <130380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ghc: mark broken for musl + integer-simple builds
+Date: Sat, 24 Jul 2021 05:20:49 +0000
+Message-ID: <130441.c886002195@nixpkgs.nixlore.dev>
+In-Reply-To: <130441@nixpkgs.nixlore.dev>
+References: <130441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-885990998
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441#issuecomment-886002195
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Will still be great if anyone can kindly help me improve the upgrade if possible (to be honest I don't know what to do next currently)...
+@sternenseemann
 
-I will use it the next days on my main system and report any issue i find. I can also do a high-level review of the changes. What i have seen so far looked good. @jtojnar can maybe review the GTK/GNOME related stuff.
+> > So it looks like the GHCs used for building pkgsStatics.haskell.packages.*.hello and pkgsMusl.haskellPackages.hello are both musl-linked GHCs.
+>
+> Not for pkgsStatic:
 
-One security issue i found is that locking does not work. Try to suspend and resume, you are directly on the desktop without typing in your password. It is enabled in the settings.
+Ah, I didn't expect `pkgsStatic.buildPackages.ghc` to be different from `pkgsStatic.buildPackages.haskell.compiler.ghc8104` (since they are the same for the normal top-level attributes).  Although you're absolutely right:
 
-I also noticed that the dark mode is not applied to non-elementary programs like Remmina (GTK), Kdenlive (Qt), Atom (Electron), Audacity (Wxwidgets). That's probably expected for now and also an upstream issue.
+```nix
+nix-repl> ghc
+«derivation /nix/store/qgp4692xsf4gjpm0ihjzq1wi0yydfh8l-ghc-8.10.4.drv»
+nix-repl> haskell.compiler.ghc8104                          
+«derivation /nix/store/qgp4692xsf4gjpm0ihjzq1wi0yydfh8l-ghc-8.10.4.drv»
+nix-repl> pkgsStatic.buildPackages.ghc
+«derivation /nix/store/qgp4692xsf4gjpm0ihjzq1wi0yydfh8l-ghc-8.10.4.drv»
+nix-repl> pkgsStatic.buildPackages.haskell.compiler.integer-simple.ghc8104
+«derivation /nix/store/7ys2bpnfvgn05pcqq0ma6dy5q2352imk-x86_64-unknown-linux-musl-ghc-8.10.4.drv»
+nix-repl> pkgsStatic.buildPackages.haskell.compiler.ghc8104
+«derivation /nix/store/62lbrqaqh68pa3bigd064midzsz922wb-x86_64-unknown-linux-musl-ghc-8.10.4.drv»
+nix-repl> pkgsStatic.ghc              
+«derivation /nix/store/62lbrqaqh68pa3bigd064midzsz922wb-x86_64-unknown-linux-musl-ghc-8.10.4.drv»
+```
+
+For `pkgsMusl` they are the same though (as you've explained above):
+
+```nix
+nix-repl> pkgsMusl.buildPackages.ghc
+«derivation /nix/store/313pagmnlqd7jw86jv5vccld7nwh4xws-ghc-8.10.4.drv»
+nix-repl> pkgsMusl.buildPackages.haskell.compiler.ghc8104
+«derivation /nix/store/313pagmnlqd7jw86jv5vccld7nwh4xws-ghc-8.10.4.drv»
+nix-repl> pkgsMusl.ghc                     
+«derivation /nix/store/313pagmnlqd7jw86jv5vccld7nwh4xws-ghc-8.10.4.drv»
+nix-repl> pkgsMusl.haskell.compiler.ghc8104               
+«derivation /nix/store/313pagmnlqd7jw86jv5vccld7nwh4xws-ghc-8.10.4.drv»
+```
+
+Also, thanks for the pointers to `pkgsMusl` and `pkgsStatic` in `stage.nix`.
+
+@nh2 Thanks for the clarification on pkgsMusl native compilation and pkgsStatic cross compilation.  That all makes complete sense.
