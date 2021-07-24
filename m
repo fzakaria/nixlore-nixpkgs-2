@@ -1,33 +1,40 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noto-fonts-emoji: 2020-09-16-unicode13_1 -> 2.028
-Date: Sat, 24 Jul 2021 12:19:39 +0000
-Message-ID: <131327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noto-fonts-emoji: 2020-09-16-unicode13_1 -> 2.028
+Date: Sat, 24 Jul 2021 12:19:40 +0000
+Message-ID: <131327.patch.47c6e2fc495d@nixpkgs.nixlore.dev>
+In-Reply-To: <131327@nixpkgs.nixlore.dev>
+References: <131327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131327/commits/47c6e2fc495db334f7b8fbffa52088da13607c8d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131327
-base-commit: dd14e5d78e90a2ccd6007e569820de9b4861a6c2
+ pkgs/data/fonts/noto-fonts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+index 70e43efdb727..07fba382286a 100644
+--- a/pkgs/data/fonts/noto-fonts/default.nix
++++ b/pkgs/data/fonts/noto-fonts/default.nix
+@@ -110,7 +110,7 @@ in
+   };
+ 
+   noto-fonts-emoji = let
+-    version = "2020-09-16-unicode13_1";
++    version = "2.028";
+     emojiPythonEnv =
+       python3.withPackages (p: with p; [ fonttools nototools ]);
+   in stdenv.mkDerivation {
+@@ -121,7 +121,7 @@ in
+       owner = "googlefonts";
+       repo = "noto-emoji";
+       rev = "v${version}";
+-      sha256 = "0659336dp0l2nkac153jpcb9yvp0p3dx1crcyxjd14i8cqkfi2hh";
++      sha256 = "0dy7px7wfl6bqkfzz82jm4gvbjp338ddsx0mwfl6m7z48l7ng4v6";
+     };
+ 
+     nativeBuildInputs = [
