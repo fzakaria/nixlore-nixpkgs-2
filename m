@@ -1,21 +1,27 @@
-From: "marek-lach" <marek-lach@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dbus fails fails to build during the installation process on nixos-unstable channel
-Date: Sat, 24 Jul 2021 12:35:32 +0000
-Message-ID: <131331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vulkan: 1.2.176 -> 1.2.182
+Date: Sat, 24 Jul 2021 12:35:58 +0000
+Message-ID: <131299.rc675994262@nixpkgs.nixlore.dev>
+In-Reply-To: <131299.patch.51b73b63202a@nixpkgs.nixlore.dev>
+References: <131299@nixpkgs.nixlore.dev> <131299.patch.51b73b63202a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131331
-X-GitHub-Login: marek-lach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131299#discussion_r675994262
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`cannot build derivation '/nix/store/pf7gjkbl44687m85ngwcjmwjf9wjpblr-dbus-1.drv': 1 dependencies couldn't be built`
+> diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+> @@ -1,23 +1,23 @@
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "KhronosGroup";
+> -    repo = "Vulkan-Loader";
+> -    rev = "sdk-${version}";
+> -    sha256 = "0w9i2pliw4ccmjyfzff4i2f3hxwsfd54jg7ahv2v634qmx59bsbi";
+> -  };
+> +  src = (assert version == vulkan-headers.version;
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. before running `nixos-install`, switch to the `nixos-unstable` channel
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/131331
+Good call! :slightly_smiling_face:
