@@ -1,39 +1,46 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/adguardhome: make config path configurable
-Date: Sat, 24 Jul 2021 15:49:52 +0000
-Message-ID: <131356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/adguardhome: make config path configurable
+Date: Sat, 24 Jul 2021 15:49:53 +0000
+Message-ID: <131356.patch.4ca8aac2dc45@nixpkgs.nixlore.dev>
+In-Reply-To: <131356@nixpkgs.nixlore.dev>
+References: <131356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131356/commits/4ca8aac2dc4510df76b9c236bb3577bb4ce34fe6
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This makes it possible to do something like this:
-```nix
-services.adguardhome.configPath = (pkgs.formats.yaml { }).generate "AdGuardHome.yaml" {
-    someValue = "value";
-};
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131356
-base-commit: ddc56f1b53e48e0255dd514bd0b54955e83a1de7
+ nixos/modules/services/networking/adguardhome.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+index 4388ef2b7e57..78f6fa029c0b 100644
+--- a/nixos/modules/services/networking/adguardhome.nix
++++ b/nixos/modules/services/networking/adguardhome.nix
+@@ -9,7 +9,7 @@ let
+     "--no-check-update"
+     "--pidfile /run/AdGuardHome/AdGuardHome.pid"
+     "--work-dir /var/lib/AdGuardHome/"
+-    "--config /var/lib/AdGuardHome/AdGuardHome.yaml"
++    "--config ${cfg.configPath}"
+     "--host ${cfg.host}"
+     "--port ${toString cfg.port}"
+   ] ++ cfg.extraArgs);
+@@ -35,6 +35,14 @@ in
+       '';
+     };
+ 
++    configPath = mkOption {
++      type = path;
++      default = "/var/lib/AdGuardHome/AdGuardHome.yaml";
++      description = ''
++        Location of config file for AdGuardHome.
++      '';
++    };
++
+     openFirewall = mkOption {
+       default = false;
+       type = bool;
