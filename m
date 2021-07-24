@@ -1,27 +1,27 @@
 From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] hydrus: Update and improve package
-Date: Sat, 24 Jul 2021 19:38:38 +0000
-Message-ID: <131298.rc676036866@nixpkgs.nixlore.dev>
-In-Reply-To: <131298.rc676021038@nixpkgs.nixlore.dev>
-References: <131298@nixpkgs.nixlore.dev> <131298.rc676021038@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jul 2021 19:39:01 +0000
+Message-ID: <131298.rc676036888@nixpkgs.nixlore.dev>
+In-Reply-To: <131298.rc676021132@nixpkgs.nixlore.dev>
+References: <131298@nixpkgs.nixlore.dev> <131298.rc676021132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131298#discussion_r676036866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131298#discussion_r676036888
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
-> @@ -1,23 +1,23 @@
+> diff --git a/pkgs/development/python-modules/pylzma/default.nix b/pkgs/development/python-modules/pylzma/default.nix
+> @@ -0,0 +1,21 @@
 > [...]
->  , fetchFromGitHub
-> -, xz
->  , wrapQtAppsHook
->  , miniupnpc_2
-> +, ffmpeg
->  , enableSwftools ? false
->  , swftools
->  , pythonPackages
+> +  # This vendors an old LZMA SDK
+> +  # After some discussion, it seemed most reasonable to keep it that way
+> +  # xz, and uefi-firmware-parser also does this
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "074anvhyjgsv2iby2ql1ixfvjgmhnvcwjbdz8gk70xzkzcm1fx5q";
+> +  };
+> +
 
-sure
+pythonImportsCheck added, there are no checkInputs afaik.
