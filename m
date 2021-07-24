@@ -1,37 +1,39 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tdesktop: patch dlopen paths
-Date: Sat, 24 Jul 2021 17:03:09 +0000
-Message-ID: <131363.patch.e0952c6afdc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tdesktop: bundle the default font
+Date: Sat, 24 Jul 2021 17:03:10 +0000
+Message-ID: <131363.patch.18f9a94bcd4d@nixpkgs.nixlore.dev>
 In-Reply-To: <131363@nixpkgs.nixlore.dev>
 References: <131363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131363/commits/e0952c6afdc9dd0e4c5ebdb049ab2d3f8fc1a3bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131363/commits/18f9a94bcd4d54e145462f292963af7aae1d8c94
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6019d8abff9e4cc31001d2b9a55088bdefa245cd)
+It's worth to think about setting -DDESKTOP_APP_USE_PACKAGED_FONTS=OFF
+since it's impossible to install fonts as dependencies of packages with
+Nix and tdesktop's widgets are developed only with Open Sans in mind (it
+has a lot of hardcoded values and wide fonts like DejaVu may
+even go out of widgets' bounds)
+
+https://github.com/NixOS/nixpkgs/pull/130827#issuecomment-885212649
+(cherry picked from commit 27585b98971f8180e12592e694d38a19c072d1bf)
 ---
- .../instant-messengers/telegram/tdesktop/default.nix       | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../networking/instant-messengers/telegram/tdesktop/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index 9766a1987320..32f0b480fb48 100644
+index 32f0b480fb48..5997de14edb7 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -47,6 +47,13 @@ in mkDerivation rec {
-       --replace '"libenchant-2.so.2"' '"${enchant2}/lib/libenchant-2.so.2"'
-     substituteInPlace Telegram/CMakeLists.txt \
-       --replace '"''${TDESKTOP_LAUNCHER_BASENAME}.appdata.xml"' '"''${TDESKTOP_LAUNCHER_BASENAME}.metainfo.xml"'
-+
-+    substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioInputALSA.cpp \
-+      --replace '"libasound.so.2"' '"${alsaLib}/lib/libasound.so.2"'
-+    substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioOutputALSA.cpp \
-+      --replace '"libasound.so.2"' '"${alsaLib}/lib/libasound.so.2"'
-+    substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioPulse.cpp \
-+      --replace '"libpulse.so.0"' '"${libpulseaudio}/lib/libpulse.so.0"'
-   '';
+@@ -78,6 +78,8 @@ in mkDerivation rec {
+     "-DTDESKTOP_API_ID=611335"
+     "-DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c"
+     "-DTDESKTOP_LAUNCHER_BASENAME=telegramdesktop" # Note: This is the default
++    # See: https://github.com/NixOS/nixpkgs/pull/130827#issuecomment-885212649
++    "-DDESKTOP_APP_USE_PACKAGED_FONTS=OFF"
+   ];
  
-   # We want to run wrapProgram manually (with additional parameters)
+   # Note: The following packages could be packaged system-wide, but it's
