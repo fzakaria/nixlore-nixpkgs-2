@@ -1,19 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxlsxwriter: 1.0.9 -> 1.1.1
-Date: Sat, 24 Jul 2021 14:33:05 +0000
-Message-ID: <131274.r714238593@nixpkgs.nixlore.dev>
-In-Reply-To: <131274@nixpkgs.nixlore.dev>
-References: <131274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.synergy: init at 0.5.1
+Date: Sat, 24 Jul 2021 14:37:43 +0000
+Message-ID: <131131.c886062274@nixpkgs.nixlore.dev>
+In-Reply-To: <131131@nixpkgs.nixlore.dev>
+References: <131131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131274#pullrequestreview-714238593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131131#issuecomment-886062274
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, nixos x86_64 too
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Nitpick, but I don't *think* this is gpl3 *plus* - I can't see any evidence of the "or greater" clause in https://github.com/djwooten/synergy/blob/master/LICENSE
