@@ -1,20 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jc: 1.14.4 -> 1.16.0
-Date: Sat, 24 Jul 2021 17:01:01 +0000
-Message-ID: <131166.c886080471@nixpkgs.nixlore.dev>
-In-Reply-To: <131166@nixpkgs.nixlore.dev>
-References: <131166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fastparquet: 0.6.3 -> 0.7.0
+Date: Sat, 24 Jul 2021 17:01:18 +0000
+Message-ID: <131306.merged.1627146078@nixpkgs.nixlore.dev>
+In-Reply-To: <131306@nixpkgs.nixlore.dev>
+References: <131306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131166#issuecomment-886080471
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131306
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to change by
-1. changing `/etc/localtime` link to America/Los_Angeles
-2. using `datetimectl set-timezone America/Los_Angeles`
-
-Both, did not work and I don't have any ideas to change timezone temporarily.
-So disabled it. :cry:
+Merged into master as 861f36d871ce0354b0e26ee02d2fbda54a787062.
