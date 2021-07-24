@@ -1,15 +1,15 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: 1.4.9 -> 1.5.0
-Date: Fri, 23 Jul 2021 23:37:11 +0000
-Message-ID: <124870.c885962515@nixpkgs.nixlore.dev>
-In-Reply-To: <124870@nixpkgs.nixlore.dev>
-References: <124870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esptool: 3.0 -> 3.1
+Date: Sat, 24 Jul 2021 08:56:24 +0000
+Message-ID: <124723.closed.1627116984@nixpkgs.nixlore.dev>
+In-Reply-To: <124723@nixpkgs.nixlore.dev>
+References: <124723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124870#issuecomment-885962515
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124723
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.5.0 broke the compilation on darwin. Fix here: https://github.com/NixOS/nixpkgs/pull/131289
+Closed without merging.
