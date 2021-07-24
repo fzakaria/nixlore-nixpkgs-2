@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbluray: 1.2.1 -> 1.3.0
-Date: Sat, 24 Jul 2021 13:41:34 +0000
-Message-ID: <121195.merged.1627134094@nixpkgs.nixlore.dev>
-In-Reply-To: <121195@nixpkgs.nixlore.dev>
-References: <121195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr: use latest Rust
+Date: Sat, 24 Jul 2021 15:45:44 +0000
+Message-ID: <121290.rc676013857@nixpkgs.nixlore.dev>
+In-Reply-To: <121290.patch.903e23ad362e@nixpkgs.nixlore.dev>
+References: <121290@nixpkgs.nixlore.dev> <121290.patch.903e23ad362e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121195
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121290#discussion_r676013857
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f50fa1aca14268a5ac9a0c9e5ef8d8f3febe206a.
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -90,19 +90,13 @@ let
+> [...]
+>    # clang LTO on Darwin is broken so the stdenv is not being changed.
+> -  # Target the LLVM version that rustc -Vv reports it is built with for LTO.
+> -  # rustPackages_1_45 -> LLVM 10, rustPackages -> LLVM 11
+>    llvmPackages = if stdenv.isDarwin
+>                   then buildPackages.llvmPackages
+> -                 else if lib.versionAtLeast rustc.llvm.version "11"
+> -                      then buildPackages.llvmPackages_11
+> -                      else buildPackages.llvmPackages_10;
+
+`rustPackages` uses llvmPackages_12, not `llvmPackages_11` nor `llvmPackages_11`
