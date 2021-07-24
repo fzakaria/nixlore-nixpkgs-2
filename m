@@ -1,17 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: bump the attribute from PostgreSQL 11 to version 13
-Date: Thu, 22 Jul 2021 04:31:07 +0000
-Message-ID: <117968.c884649611@nixpkgs.nixlore.dev>
-In-Reply-To: <117968@nixpkgs.nixlore.dev>
-References: <117968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attr: 2.4.48 -> 2.5.1
+Date: Sat, 24 Jul 2021 13:08:09 +0000
+Message-ID: <117745.merged.1627132089@nixpkgs.nixlore.dev>
+In-Reply-To: <117745@nixpkgs.nixlore.dev>
+References: <117745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117968#issuecomment-884649611
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117745
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you also update the default package in the `postgresql` module?
-
-I have opened a new PR for this: https://github.com/NixOS/nixpkgs/pull/131018
+Merged into staging as 6de88a880dbc6ba0621dc9190ca9db04dc99dc08.
