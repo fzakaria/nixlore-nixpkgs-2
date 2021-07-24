@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: openexr-2.5.3: 4 advisories [8.8]
-Date: Fri, 23 Jul 2021 22:20:49 +0000
-Message-ID: <128406.closed.1627078849@nixpkgs.nixlore.dev>
-In-Reply-To: <128406@nixpkgs.nixlore.dev>
-References: <128406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libGLU: 9.0.1 -> 9.0.2
+Date: Sat, 24 Jul 2021 13:21:16 +0000
+Message-ID: <128155.merged.1627132876@nixpkgs.nixlore.dev>
+In-Reply-To: <128155@nixpkgs.nixlore.dev>
+References: <128155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128406
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128155
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as b575c26b69bd9c09280f581d2f43a6352863508b.
