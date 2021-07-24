@@ -1,34 +1,74 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] rtmpdump: support cross-compilation
-Date: Sat, 24 Jul 2021 13:44:53 +0000
-Message-ID: <131345.patch.e7ab66c5d35f@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] Convert phases that contain ":" to dont* = true
+Date: Sat, 24 Jul 2021 13:44:54 +0000
+Message-ID: <131345.patch.dc48d23a0f57@nixpkgs.nixlore.dev>
 In-Reply-To: <131345@nixpkgs.nixlore.dev>
 References: <131345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/e7ab66c5d35f6c0d8cca3da1f40f0f39ce39b09c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/dc48d23a0f578d069f10d13671abe552d85a2050
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/video/rtmpdump/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/bootstrapped-pip/2.nix        | 2 +-
+ pkgs/development/python-modules/bootstrapped-pip/default.nix  | 2 +-
+ pkgs/misc/vim-plugins/build-vim-plugin.nix                    | 4 ++--
+ .../darwin/apple-source-releases/libunwind/default.nix        | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/video/rtmpdump/default.nix b/pkgs/tools/video/rtmpdump/default.nix
-index 3f71f8abc5ab..720bf7732c85 100644
---- a/pkgs/tools/video/rtmpdump/default.nix
-+++ b/pkgs/tools/video/rtmpdump/default.nix
-@@ -28,7 +28,10 @@ stdenv.mkDerivation {
-     })
-   ];
+diff --git a/pkgs/development/python-modules/bootstrapped-pip/2.nix b/pkgs/development/python-modules/bootstrapped-pip/2.nix
+index 5a6333d656af..2d06b44b5074 100644
+--- a/pkgs/development/python-modules/bootstrapped-pip/2.nix
++++ b/pkgs/development/python-modules/bootstrapped-pip/2.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ makeWrapper unzip ];
+   buildInputs = [ python ];
  
--  makeFlags = [ "prefix=$(out)" ]
-+  makeFlags = [
-+    "prefix=$(out)"
-+    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
-+  ]
-     ++ optional gnutlsSupport "CRYPTO=GNUTLS"
-     ++ optional opensslSupport "CRYPTO=OPENSSL"
-     ++ optional stdenv.isDarwin "SYS=darwin"
+-  buildPhase = ":";
++  dontBuild = true;
+ 
+   installPhase = lib.strings.optionalString (!stdenv.hostPlatform.isWindows) ''
+     export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0
+diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+index 42eb1cccee35..81aca3f3c574 100644
+--- a/pkgs/development/python-modules/bootstrapped-pip/default.nix
++++ b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ makeWrapper unzip ];
+   buildInputs = [ python ];
+ 
+-  buildPhase = ":";
++  dontBuild = true;
+ 
+   installPhase = lib.strings.optionalString (!stdenv.hostPlatform.isWindows) ''
+     export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0
+diff --git a/pkgs/misc/vim-plugins/build-vim-plugin.nix b/pkgs/misc/vim-plugins/build-vim-plugin.nix
+index 6960b7905393..c490f943d435 100644
+--- a/pkgs/misc/vim-plugins/build-vim-plugin.nix
++++ b/pkgs/misc/vim-plugins/build-vim-plugin.nix
+@@ -54,7 +54,7 @@ rec {
+     }));
+ 
+   buildVimPluginFrom2Nix = attrs: buildVimPlugin ({
+-    buildPhase = ":";
+-    configurePhase =":";
++    dontBuild = true;
++    dontConfigure = true;
+   } // attrs);
+ }
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libunwind/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libunwind/default.nix
+index 5021d3cd7fec..0d378f6089fb 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/libunwind/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/libunwind/default.nix
+@@ -1,7 +1,7 @@
+ { lib, appleDerivation }:
+ 
+ appleDerivation {
+-  buildPhase = ":";
++  dontBuild = true;
+ 
+   # install headers only
+   installPhase = ''
