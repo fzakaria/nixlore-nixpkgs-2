@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] kbd: update search-paths.patch
-Date: Sat, 24 Jul 2021 07:50:18 +0000
-Message-ID: <131214.merged.1627113018@nixpkgs.nixlore.dev>
-In-Reply-To: <131214@nixpkgs.nixlore.dev>
-References: <131214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.cubical: 0.2 -> 0.3pred5030a9
+Date: Sat, 24 Jul 2021 08:02:17 +0000
+Message-ID: <131226.rc675966172@nixpkgs.nixlore.dev>
+In-Reply-To: <131226.rc675871515@nixpkgs.nixlore.dev>
+References: <131226@nixpkgs.nixlore.dev> <131226.rc675871515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131214
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131226#discussion_r675966172
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as ccae2fed21d4d48bab4b0955ea08898269b4a0d2.
+> diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
+> @@ -1,16 +1,14 @@
+> [...]
+>      owner = "agda";
+> -    rev = "v${version}";
+> -    sha256 = "07qlp2f189jvzbn3aqvpqk2zxpkmkxhhkjsn62iq436kxqj3z6c2";
+> +    rev = "d5030a9c89070255fc575add4e9f37b97e6a0c0c";
+> +    sha256 = "18achbxap4ikydigmz3m3xjfn3i9dw4rn8yih82vrlc01j02nqpi";
+>    };
+>  
+>    LC_ALL = "en_US.UTF-8";
+
+@guilhermehas I see, thanks, will fix
