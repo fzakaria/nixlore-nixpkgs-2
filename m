@@ -1,42 +1,48 @@
-From: "Monson Shao" <holymonson@gmail.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] unixtools: use real provider name instead of inaccurate version
-Date: Sat, 24 Jul 2021 13:43:45 +0000
-Message-ID: <131345.patch.5bfd6d44918c@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] adoptopenjdk-bin: link jni_md.h to include folder
+Date: Sat, 24 Jul 2021 13:43:46 +0000
+Message-ID: <131345.patch.27f5088cd2bf@nixpkgs.nixlore.dev>
 In-Reply-To: <131345@nixpkgs.nixlore.dev>
 References: <131345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/5bfd6d44918c0a442baf4b085fd7349fcd18744f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/27f5088cd2bfc31eb6aabb3f7bd33ee195690d85
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version "1003.1-2008" comes from IEEE Std but is not quite accurate.
-Using the provider name could give us more info in store path.
+See https://discourse.nixos.org/t/nix-shell-environment-to-debug-a-build-of-an-r-package/11010/4
 ---
- pkgs/top-level/unixtools.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix | 3 +++
+ pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/pkgs/top-level/unixtools.nix b/pkgs/top-level/unixtools.nix
-index b4f708ad5651..b7fea20b76bc 100644
---- a/pkgs/top-level/unixtools.nix
-+++ b/pkgs/top-level/unixtools.nix
-@@ -19,7 +19,7 @@ let
-       provider = providers.${stdenv.hostPlatform.parsed.kernel.name} or providers.linux;
-       bin = "${getBin provider}/bin/${cmd}";
-       manpage = "${getOutput "man" provider}/share/man/man1/${cmd}.1.gz";
--    in runCommand "${cmd}-${version}" {
-+    in runCommand "${cmd}-${provider.name}" {
-       meta = {
-         priority = 10;
-         platforms = lib.platforms.${stdenv.hostPlatform.parsed.kernel.name} or lib.platforms.all;
-@@ -43,7 +43,7 @@ let
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
+index 31a7346108e7..9479e15cd6fb 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
+@@ -23,6 +23,9 @@ let cpuName = stdenv.hostPlatform.parsed.cpu.name;
  
-   # more is unavailable in darwin
-   # so we just use less
--  more_compat = runCommand "more-${version}" {} ''
-+  more_compat = runCommand "more-${pkgs.less.name}" {} ''
-     mkdir -p $out/bin
-     ln -s ${pkgs.less}/bin/less $out/bin/more
-   '';
+     mv $sourceRoot $out
+ 
++    # jni.h expects jni_md.h to be in the header search path.
++    ln -s $out/Contents/Home/include/darwin/*_md.h $out/Contents/Home/include/
++
+     rm -rf $out/Home/demo
+ 
+     # Remove some broken manpages.
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+index ed8935b00421..44126a54d5ba 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+@@ -65,6 +65,9 @@ let result = stdenv.mkDerivation rec {
+ 
+     mv $sourceRoot $out
+ 
++    # jni.h expects jni_md.h to be in the header search path.
++    ln -s $out/include/linux/*_md.h $out/include/
++
+     rm -rf $out/demo
+ 
+     # Remove some broken manpages.
