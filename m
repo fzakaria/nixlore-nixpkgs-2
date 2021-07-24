@@ -1,15 +1,56 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Azure Zanculmarktum" <zanculmarktum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] Merge staging-next into staging
-Date: Sat, 24 Jul 2021 13:45:14 +0000
-Message-ID: <131345.patch.c455b1a6573b@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] nixos/tests: add kbd-update-search-paths-patch
+Date: Sat, 24 Jul 2021 13:45:15 +0000
+Message-ID: <131345.patch.88fbddc149cc@nixpkgs.nixlore.dev>
 In-Reply-To: <131345@nixpkgs.nixlore.dev>
 References: <131345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/c455b1a6573b382552403a7fec2ed7d90a4277a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/88fbddc149cc27eff53ba5846923b41937d617b4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c455b1a6573b382552403a7fec2ed7d90a4277a3 is a merge and has no patch of its own.]
+---
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/kbd-update-search-paths-patch.nix | 18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 nixos/tests/kbd-update-search-paths-patch.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 746139c48169..770aff2abbd3 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -204,6 +204,7 @@ in
+   k3s = handleTest ./k3s.nix {};
+   kafka = handleTest ./kafka.nix {};
+   kbd-setfont-decompress = handleTest ./kbd-setfont-decompress.nix {};
++  kbd-update-search-paths-patch = handleTest ./kbd-update-search-paths-patch.nix {};
+   kea = handleTest ./kea.nix {};
+   keepalived = handleTest ./keepalived.nix {};
+   keepassxc = handleTest ./keepassxc.nix {};
+diff --git a/nixos/tests/kbd-update-search-paths-patch.nix b/nixos/tests/kbd-update-search-paths-patch.nix
+new file mode 100644
+index 000000000000..2967ee489037
+--- /dev/null
++++ b/nixos/tests/kbd-update-search-paths-patch.nix
+@@ -0,0 +1,18 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "kbd-update-search-paths-patch";
++
++  machine = { pkgs, options, ... }: {
++    console = {
++      packages = options.console.packages.default ++ [ pkgs.terminus_font ];
++    };
++  };
++
++  testScript = ''
++    command = "${pkgs.kbd}/bin/setfont ter-112n 2>&1"
++    (status, out) = machine.execute(command)
++    pattern = re.compile(r".*Unable to find file:.*")
++    match = pattern.match(out)
++    if match:
++        raise Exception("command `{}` failed".format(command))
++  '';
++})
