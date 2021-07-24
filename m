@@ -1,31 +1,34 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postiats-utilities: remove phases
-Date: Sat, 24 Jul 2021 23:36:09 +0000
-Message-ID: <131407.patch.38f2a71410a3@nixpkgs.nixlore.dev>
-In-Reply-To: <131407@nixpkgs.nixlore.dev>
-References: <131407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lemon: deprecate phases
+Date: Sat, 24 Jul 2021 23:38:13 +0000
+Message-ID: <131408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131407/commits/38f2a71410a34da37ae8599e003e192cd0ff80bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131408
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/postiats-utilities/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Motivation for this change
+#28910
 
-diff --git a/pkgs/development/tools/postiats-utilities/default.nix b/pkgs/development/tools/postiats-utilities/default.nix
-index 6d4db28f37e0..f65d96382ac0 100644
---- a/pkgs/development/tools/postiats-utilities/default.nix
-+++ b/pkgs/development/tools/postiats-utilities/default.nix
-@@ -19,8 +19,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ python3 python3Packages.wrapPython ];
- 
--  phases = "unpackPhase patchPhase installPhase";
--
-   postPatch = ''
-     for f in pats-* postiats/*.py; do
-       sed -i "$f" -e "1 s,python3,python,"
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131408
+base-commit: 776255ac39cc20b61ee0c80105124a8198aa2c40
