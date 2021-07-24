@@ -1,37 +1,55 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] soapui: 5.5.0 -> 5.6.0
-Date: Sat, 24 Jul 2021 05:24:10 +0000
-Message-ID: <131307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] soapui: 5.5.0 -> 5.6.0
+Date: Sat, 24 Jul 2021 05:24:11 +0000
+Message-ID: <131307.patch.43b0eec649df@nixpkgs.nixlore.dev>
+In-Reply-To: <131307@nixpkgs.nixlore.dev>
+References: <131307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131307/commits/43b0eec649dfd96797aec417dd29d03431c6b621
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #93433
-Closes #117477
+Set jdk to latest lts release (jdk11) as `soapui` is not compatible with a jdk version afte jdk12
 
-###### Motivation for this change
-In the current state `soapui` is broken. see #117477
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This fixes #117477
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131307
-base-commit: 6ada8de2c753cab2486d851bd4203db2bf4486cb
+ pkgs/applications/networking/soapui/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                 | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/soapui/default.nix b/pkgs/applications/networking/soapui/default.nix
+index 12301981f653..9479cc86831a 100644
+--- a/pkgs/applications/networking/soapui/default.nix
++++ b/pkgs/applications/networking/soapui/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "soapui";
+-  version = "5.5.0";
++  version = "5.6.0";
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/downloads.eviware/soapuios/${version}/SoapUI-${version}-linux-bin.tar.gz";
+-    sha256 = "0v1wiy61jgvlxjk8qdvcnyn1gh2ysxf266zln7r4wpzwd5gc3dpw";
++    sha256 = "0vmj11fswja0ddnbc4vb7gj1al8km7ilma9bv1waaj8h5c8qpayi";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 44319d78c812..a82c133fee25 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8899,7 +8899,9 @@ in
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+-  soapui = callPackage ../applications/networking/soapui { };
++  soapui = callPackage ../applications/networking/soapui {
++    jdk = jdk11;
++  };
+ 
+   spglib = callPackage ../development/libraries/spglib { };
+ 
