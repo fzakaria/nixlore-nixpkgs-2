@@ -1,19 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 14.0.5 -> 14.1.0
-Date: Sat, 24 Jul 2021 17:20:18 +0000
-Message-ID: <131017.c886083007@nixpkgs.nixlore.dev>
-In-Reply-To: <131017@nixpkgs.nixlore.dev>
-References: <131017@nixpkgs.nixlore.dev>
+Subject: Re: haskell-updates: package.cache.lock file "hLock: invalid argument" error with ghc8104 in WSL1
+Date: Sat, 24 Jul 2021 17:28:19 +0000
+Message-ID: <130731.c886084116@nixpkgs.nixlore.dev>
+In-Reply-To: <130731@nixpkgs.nixlore.dev>
+References: <130731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131017#issuecomment-886083007
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130731#issuecomment-886084116
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could make the same argument about almost any package and then it makes a farce of the idea of trying to have a stable distribution at all.
+I cannot reproduce this on master. (commit 45980bc)
 
-I guess what I'm asking is - what is the advantage of porting this back to stable over just running off `master`?
+`pkgs.haskell.packages.ghc8104.ghcWithPackages (pkgs: [pkgs.hledger]))`
 
-@talyz it sounds like what you're describing is unstable/master.
+evaluates to the same thing as
+
+`pkgs.haskellPackages.ghcWithPackages (pkgs: [pkgs.hledger]))`
+
+for me, without any errors. Can you still reproduce this? If so we should compare generated derivations to see if it is a build time problem or an evaluation impurity.
+
+`/nix/store/nvqb18jwjsx9d7r49szvih0882l810q2-ghc-8.10.4-with-packages` is my output path.
