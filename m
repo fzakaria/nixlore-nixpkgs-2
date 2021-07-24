@@ -1,15 +1,16 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifyd: generate TOML config via formats
-Date: Fri, 23 Jul 2021 23:22:28 +0000
-Message-ID: <126247.r714173057@nixpkgs.nixlore.dev>
-In-Reply-To: <126247@nixpkgs.nixlore.dev>
-References: <126247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: add postSessionCommands
+Date: Sat, 24 Jul 2021 02:35:40 +0000
+Message-ID: <126313.c885988684@nixpkgs.nixlore.dev>
+In-Reply-To: <126313@nixpkgs.nixlore.dev>
+References: <126313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126247#pullrequestreview-714173057
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126313#issuecomment-885988684
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+can't think of uses for this rn
+will reopen if there's interest
