@@ -1,19 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s9fes: init at 20181205
-Date: Sat, 24 Jul 2021 13:16:27 +0000
-Message-ID: <131338.c886052438@nixpkgs.nixlore.dev>
-In-Reply-To: <131338@nixpkgs.nixlore.dev>
-References: <131338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] soapui: 5.5.0 -> 5.6.0
+Date: Sat, 24 Jul 2021 13:27:36 +0000
+Message-ID: <131307.r714234472@nixpkgs.nixlore.dev>
+In-Reply-To: <131307@nixpkgs.nixlore.dev>
+References: <131307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131338#issuecomment-886052438
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131307#pullrequestreview-714234472
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131338` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Diff LGTM, Thanks!
 
-- s9fes
+Reviewed-by: Gerschtli <Gerschtli@users.noreply.github.com>
