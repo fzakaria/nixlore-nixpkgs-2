@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: asciidoctor missing Ascii85
-Date: Fri, 23 Jul 2021 22:55:26 +0000
-Message-ID: <98638.c885951900@nixpkgs.nixlore.dev>
-In-Reply-To: <98638@nixpkgs.nixlore.dev>
-References: <98638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoprism: init at 2020-09-21
+Date: Sat, 24 Jul 2021 18:51:12 +0000
+Message-ID: <99016.c886096364@nixpkgs.nixlore.dev>
+In-Reply-To: <99016@nixpkgs.nixlore.dev>
+References: <99016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98638#issuecomment-885951900
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99016#issuecomment-886096364
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+any chance to ever get a working photoprism package in nixpkgs?
