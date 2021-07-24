@@ -1,27 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: 1.0.0-alpha.1 -> 1.0.0-alpha.2
-Date: Sat, 24 Jul 2021 17:16:10 +0000
-Message-ID: <131276.c886082446@nixpkgs.nixlore.dev>
-In-Reply-To: <131276@nixpkgs.nixlore.dev>
-References: <131276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enforce that package argument defaults are applied, cleans up optional dependency convention
+Date: Sat, 24 Jul 2021 17:19:43 +0000
+Message-ID: <131271.rc676023735@nixpkgs.nixlore.dev>
+In-Reply-To: <131271.patch.17db5e42f5d2@nixpkgs.nixlore.dev>
+References: <131271@nixpkgs.nixlore.dev> <131271.patch.17db5e42f5d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131276#issuecomment-886082446
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131271#discussion_r676023735
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131276` at c6e18173 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/fmit/default.nix b/pkgs/applications/audio/fmit/default.nix
+> @@ -1,7 +1,7 @@
+> [...]
+> -, jackSupport ? false, libjack2 ? null
+> -, portaudioSupport ? false, portaudio ? null }:
+> +, alsaSupport ? true, alsa-lib
+> +, jackSupport ? false, libjack2
+> +, portaudioSupport ? false, portaudio }:
+>  
+>  assert alsaSupport -> alsa-lib != null;
+>  assert jackSupport -> libjack2 != null;
 
-  6 packages failed to build:
-
-- gnome.gnome-todo <https://gist.github.com/a2873cf4f3e708868f393774f39ebc5c>
-- kooha <https://gist.github.com/beec4f9909731d2a56a02011c054c076>
-- libadwaita <https://gist.github.com/7eb150caa8c5669362315ee2c706b752>
-- mousai <https://gist.github.com/a75a71ee2066ef0cb4f036cfff05533d>
-- notejot <https://gist.github.com/1fa045bb3d7184c3599c7c620ca2afb5>
-- shortwave <https://gist.github.com/a8a51600b61928969c5f07cf45fbc1d7>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+What are we doing with those? Are you gonna remove them, too or will this be another cleanup PR?
