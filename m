@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "InLaw" <InLaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
-Date: Fri, 23 Jul 2021 07:03:52 +0000
-Message-ID: <121518.c885442400@nixpkgs.nixlore.dev>
-In-Reply-To: <121518@nixpkgs.nixlore.dev>
-References: <121518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
+Date: Sat, 24 Jul 2021 12:09:27 +0000
+Message-ID: <121425.c886044511@nixpkgs.nixlore.dev>
+In-Reply-To: <121425@nixpkgs.nixlore.dev>
+References: <121425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-885442400
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#issuecomment-886044511
+X-GitHub-Login: InLaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_reviewer
+any update on when the pending review could be?
