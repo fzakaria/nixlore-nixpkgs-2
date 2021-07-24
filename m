@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [WIP]: initrd: Use systemd
-Date: Sat, 24 Jul 2021 06:54:37 +0000
-Message-ID: <120015.c886010141@nixpkgs.nixlore.dev>
-In-Reply-To: <120015@nixpkgs.nixlore.dev>
-References: <120015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
+Date: Sat, 24 Jul 2021 16:29:57 +0000
+Message-ID: <119638.rc676018667@nixpkgs.nixlore.dev>
+In-Reply-To: <119638.rc675633840@nixpkgs.nixlore.dev>
+References: <119638@nixpkgs.nixlore.dev> <119638.rc675633840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120015#issuecomment-886010141
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#discussion_r676018667
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also wonder if this rust script could be reused for a souped-up `buildFHSEnv`. That could be neat, and share the "burden" of this more wildly (though I am not concerned, bash is bad.)
+> diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    gnutar
+> +    findutils
+> +  ];
+> +
+> +  unpackPhase = ''
+> +    tar -xzpf $src
+> +    find -type f -executable -exec chmod o-x,g-x-w,a-x-w '{}' \;
+
+Done in 98f95f9, with `chmod -R a-w $out`, not exactly the same but it seems to work for all apps I tested
