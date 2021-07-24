@@ -1,66 +1,37 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.fastparquet: 0.6.3 -> 0.7.0
-Date: Sat, 24 Jul 2021 05:10:33 +0000
-Message-ID: <131306.patch.e04d120fea4b@nixpkgs.nixlore.dev>
-In-Reply-To: <131306@nixpkgs.nixlore.dev>
-References: <131306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] soapui: 5.5.0 -> 5.6.0
+Date: Sat, 24 Jul 2021 05:24:10 +0000
+Message-ID: <131307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131306/commits/e04d120fea4ba25075737c124c7c1909d4376a7e
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131307
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/fastparquet/default.nix            |  4 ++--
- .../python-modules/smbprotocol/default.nix            | 11 +++++++++++
- 2 files changed, 13 insertions(+), 2 deletions(-)
+Closes #93433
+Closes #117477
 
-diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
-index 155f3b6e8290..756d08726c11 100644
---- a/pkgs/development/python-modules/fastparquet/default.nix
-+++ b/pkgs/development/python-modules/fastparquet/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "fastparquet";
--  version = "0.6.3";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "dask";
-     repo = pname;
-     rev = version;
--    hash = "sha256-wSJ6PqW7c8DJCsGuPhXaVGM2s/1dZhLjG4C0JWPcjhY=";
-+    hash = "sha256-08hanzRnt6WuMriNNtOd+ZHycr2XBeIRav+5sgvT7Do=";
-   };
- 
-   nativeBuildInputs = [ pytest-runner ];
-diff --git a/pkgs/development/python-modules/smbprotocol/default.nix b/pkgs/development/python-modules/smbprotocol/default.nix
-index 517acd6f9cca..73a43be383b0 100644
---- a/pkgs/development/python-modules/smbprotocol/default.nix
-+++ b/pkgs/development/python-modules/smbprotocol/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , cryptography
- , fetchFromGitHub
-@@ -32,6 +33,16 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = lib.optionals stdenv.isDarwin [
-+    # https://github.com/jborean93/smbprotocol/issues/119
-+    "test_copymode_local_to_local_symlink_dont_follow"
-+    "test_copystat_local_to_local_symlink_dont_follow_fail"
-+
-+    # fail in sandbox due to networking
-+    "test_small_recv"
-+    "test_recv_"
-+  ];
-+
-   pythonImportsCheck = [ "smbprotocol" ];
- 
-   meta = with lib; {
+###### Motivation for this change
+In the current state `soapui` is broken. see #117477
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131307
+base-commit: 6ada8de2c753cab2486d851bd4203db2bf4486cb
