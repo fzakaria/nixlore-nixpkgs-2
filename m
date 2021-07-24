@@ -1,23 +1,50 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enforce that package argument defaults are applied, cleans up optional dependency convention
-Date: Sat, 24 Jul 2021 17:22:09 +0000
-Message-ID: <131271.rc676024055@nixpkgs.nixlore.dev>
-In-Reply-To: <131271.patch.825e035a6c6e@nixpkgs.nixlore.dev>
-References: <131271@nixpkgs.nixlore.dev> <131271.patch.825e035a6c6e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: Fix build on Darwin
+Date: Sat, 24 Jul 2021 17:22:17 +0000
+Message-ID: <131324.c886083307@nixpkgs.nixlore.dev>
+In-Reply-To: <131324@nixpkgs.nixlore.dev>
+References: <131324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131271#discussion_r676024055
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131324#issuecomment-886083307
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2770,6 +2770,9 @@ in {
->  
->    future = callPackage ../development/python-modules/future { };
->  
-> +  # Defined only for Python 2 in ./python2-packages.nix
-> +  futures = null;
+Result of `nixpkgs-review pr 131324` at 1fa46c67 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think this is a good idea. We should at least use a throw.
+  1 package built successfully:
+
+- vscode-extensions.vadimcn.vscode-lldb
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/misc/vscode-extensions/vscode-lldb/default.nix:54:15:
+```
+   |
+54 |   patches = [ ./cmake-build-extension-only.patch ];
+   |               ^
+```
+--------
+
+Result of `nixpkgs-review pr 131324` at 1fa46c67 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- vscode-extensions.vadimcn.vscode-lldb
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/misc/vscode-extensions/vscode-lldb/default.nix:54:15:
+```
+   |
+54 |   patches = [ ./cmake-build-extension-only.patch ];
+   |               ^
+```
