@@ -1,38 +1,34 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.vadimcn.vscode-lldb: Fix build on Darwin
-Date: Sat, 24 Jul 2021 11:57:39 +0000
-Message-ID: <131324.patch.1fa46c67ec95@nixpkgs.nixlore.dev>
-In-Reply-To: <131324@nixpkgs.nixlore.dev>
-References: <131324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtspim: init at 9.1.22
+Date: Sat, 24 Jul 2021 11:58:12 +0000
+Message-ID: <131325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131324/commits/1fa46c67ec952d8de5d3ff9325e1068fb5b9404f
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131325
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/vscode-lldb/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+Add the QtSpim MIPS simulator
 
-diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/default.nix b/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
-index 0ef98818dbd1..819650bdb01a 100644
---- a/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
-+++ b/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
-@@ -31,7 +31,7 @@ let
- 
-     buildAndTestSubdir = "adapter";
- 
--    cargoFlags = [
-+    cargoBuildFlags = [
-       "--lib"
-       "--bin=codelldb"
-       "--features=weak-linkage"
-@@ -99,6 +99,5 @@ in stdenv.mkDerivation {
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ oxalica ];
-     platforms = platforms.all;
--    broken = stdenv.isDarwin; # Build failed on x86_64-darwin currently.
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131325
+base-commit: 4726cd78c25f22ce4311d5e009701956ca0aa10c
