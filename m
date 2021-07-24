@@ -1,16 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/setup: force libtool to skip dep checks
-Date: Sat, 24 Jul 2021 22:11:11 +0000
-Message-ID: <131395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/setup: force libtool to skip dep checks
+Date: Sat, 24 Jul 2021 22:11:12 +0000
+Message-ID: <131395.patch.9071763944c3@nixpkgs.nixlore.dev>
+In-Reply-To: <131395@nixpkgs.nixlore.dev>
+References: <131395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131395/commits/9071763944c3fffb3160ab4c5a9b8cafd64a9c8b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 When we "fix" libtool, we empty out its system library path to avoid
 it discovering libraries in e.g. /usr when the sandbox is disabled.
@@ -41,23 +41,19 @@ transitive dependencies.  So making this change fixes _lots_ of
 packages on those platforms.
 
 [1]: https://git.savannah.gnu.org/cgit/libtool.git/tree/m4/libtool.m4?id=544fc0e2c2a03129a540aebef41ad32bfb5c06b8#n3445
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131395
-base-commit: 2a21f96a6d4b67c2efbcc88f6d115de30d0202a6
+ pkgs/stdenv/generic/setup.sh | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 066ef6ed9eb3..1469f0cadbb2 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -975,6 +975,7 @@ configurePhase() {
+     fi
+ 
+     if [ -z "${dontFixLibtool:-}" ]; then
++        export lt_cv_deplibs_check_method="${lt_cv_deplibs_check_method-pass_all}"
+         local i
+         find . -iname "ltmain.sh" -print0 | while IFS='' read -r -d '' i; do
+             echo "fixing libtool script $i"
