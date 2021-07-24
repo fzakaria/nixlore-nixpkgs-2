@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s9fes: init at 20181205
-Date: Sat, 24 Jul 2021 13:13:48 +0000
-Message-ID: <131338.c886052100@nixpkgs.nixlore.dev>
-In-Reply-To: <131338@nixpkgs.nixlore.dev>
-References: <131338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Prompt toolkit
+Date: Sat, 24 Jul 2021 13:15:48 +0000
+Message-ID: <131096.merged.1627132548@nixpkgs.nixlore.dev>
+In-Reply-To: <131096@nixpkgs.nixlore.dev>
+References: <131096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131338#issuecomment-886052100
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131096
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131338` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- s9fes
+Merged into staging as e261c9ab1596b5a43e600de1258fd3817e340089.
