@@ -1,37 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mirage-crypto: 0.10.1 -> 0.10.2
-Date: Sat, 24 Jul 2021 23:15:11 +0000
-Message-ID: <131344.c886122246@nixpkgs.nixlore.dev>
-In-Reply-To: <131344@nixpkgs.nixlore.dev>
-References: <131344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquibase: 4.4.1 -> 4.4.2
+Date: Sat, 24 Jul 2021 23:16:44 +0000
+Message-ID: <131341.c886122343@nixpkgs.nixlore.dev>
+In-Reply-To: <131341@nixpkgs.nixlore.dev>
+References: <131341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131344#issuecomment-886122246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131341#issuecomment-886122343
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131344` at 2db0b4c2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 131341` at b014e65d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built successfully:
 
-- jackline <https://gist.github.com/310e596327dba6bf28664d6edd09dbdd>
+- liquibase
 
-  2 packages built successfully:
+  2 suggestions:
 
-- comby
-- dune-release
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
---------
+Near pkgs/development/tools/database/liquibase/default.nix:27:3:
+```
+   |
+27 |   installPhase =
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-Result of `nixpkgs-review pr 131344` at 2db0b4c2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Package does not have a maintainer. Consider adding yourself?
 
-  3 packages built successfully:
-
-- comby
-- dune-release
-- jackline
+Near pkgs/development/tools/database/liquibase/default.nix:64:5:
+```
+   |
+64 |     maintainers = with maintainers; [ ];
+   |     ^
+```
