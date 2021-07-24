@@ -1,49 +1,37 @@
 From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] soapui: Added test to validate application startup
-Date: Sat, 24 Jul 2021 05:24:13 +0000
-Message-ID: <131307.patch.fe763ec5e254@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] soapui: Review: Added `preInstall` and `postInstall` to `installPhase`
+Date: Sat, 24 Jul 2021 05:24:14 +0000
+Message-ID: <131307.patch.53c1cfd3a74d@nixpkgs.nixlore.dev>
 In-Reply-To: <131307@nixpkgs.nixlore.dev>
 References: <131307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131307/commits/fe763ec5e2543d688b6b0c63a46d0c4ebc883252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131307/commits/53c1cfd3a74d5e08fad0361b5af9652fe533f303
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/soapui.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
- create mode 100644 nixos/tests/soapui.nix
+ pkgs/applications/networking/soapui/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/tests/soapui.nix b/nixos/tests/soapui.nix
-new file mode 100644
-index 000000000000..205128df91f4
---- /dev/null
-+++ b/nixos/tests/soapui.nix
-@@ -0,0 +1,24 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "soapui";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ asbachb ];
-+  };
+diff --git a/pkgs/applications/networking/soapui/default.nix b/pkgs/applications/networking/soapui/default.nix
+index 32bb20d296a3..dbf25e3de03f 100644
+--- a/pkgs/applications/networking/soapui/default.nix
++++ b/pkgs/applications/networking/soapui/default.nix
+@@ -13,10 +13,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [ jdk ];
+ 
+   installPhase = ''
++    runHook preInstall
 +
-+  machine = { config, pkgs, ... }: {
-+    imports = [
-+      ./common/x11.nix
-+    ];
+     mkdir -p $out/share/java
+     cp -R bin lib $out/share/java
+ 
+     makeWrapper $out/share/java/bin/soapui.sh $out/bin/soapui --set SOAPUI_HOME $out/share/java
 +
-+    services.xserver.enable = true;
-+
-+    environment.systemPackages = [ pkgs.soapui ];
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_x()
-+    machine.succeed("soapui &")
-+    machine.wait_for_window(r"SoapUI \d+\.\d+\.\d+")
-+    machine.sleep(1)
-+    machine.screenshot("soapui")
-+  '';
-+})
++    runHook postInstall
+   '';
+ 
+   patches = [
