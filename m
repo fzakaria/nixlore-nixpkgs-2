@@ -1,35 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python37: 3.7.10 -> 3.7.11
-Date: Sat, 24 Jul 2021 13:43:57 +0000
-Message-ID: <131345.patch.b322c5ecaab8@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] nettools: Add mii-tool
+Date: Sat, 24 Jul 2021 13:43:58 +0000
+Message-ID: <131345.patch.370a25c0eeec@nixpkgs.nixlore.dev>
 In-Reply-To: <131345@nixpkgs.nixlore.dev>
 References: <131345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/b322c5ecaab811090690b026e1db857de6523e64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/370a25c0eeec6451db0a1fa424308e661b340fea
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/net-tools/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 91c9bf7a8171..9f68819c6c56 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -171,10 +171,10 @@ in {
-     sourceVersion = {
-       major = "3";
-       minor = "7";
--      patch = "10";
-+      patch = "11";
-       suffix = "";
-     };
--    sha256 = "+NgudXLIbsnVXIYnquUEAST9IgOvQAw4PIIbmAMG7ms=";
-+    sha256 = "0d57b5a47wapzpkkq5rbvvi4caylc35j5910b64rxxn4nmm1kd6x";
-     inherit (darwin) configd;
-     inherit passthruFun;
-   };
+diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
+index c9410c27df96..9630b5c0c7a1 100644
+--- a/pkgs/os-specific/linux/net-tools/default.nix
++++ b/pkgs/os-specific/linux/net-tools/default.nix
+@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+     "HAVE_SERIAL_TOOLS=1"
+     "HAVE_HOSTNAME_TOOLS=1"
+     "HAVE_HOSTNAME_SYMLINKS=1"
++    "HAVE_MII=1"
+   ];
+ 
+   meta = {
