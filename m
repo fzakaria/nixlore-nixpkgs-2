@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "gilescope" <gilescope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmqcc: init at unstable-2020-10-27
-Date: Mon, 19 Jul 2021 19:05:34 +0000
-Message-ID: <105903.c882787280@nixpkgs.nixlore.dev>
-In-Reply-To: <105903@nixpkgs.nixlore.dev>
-References: <105903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
+Date: Sat, 24 Jul 2021 11:49:26 +0000
+Message-ID: <105910.c886042033@nixpkgs.nixlore.dev>
+In-Reply-To: <105910@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105903#issuecomment-882787280
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#issuecomment-886042033
+X-GitHub-Login: gilescope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Love to see this PR land!
