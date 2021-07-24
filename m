@@ -1,24 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_pythonPackages.debugpy:_1.3.0_=E2=86=92_1.4.1?=
-Date: Sat, 24 Jul 2021 17:10:14 +0000
-Message-ID: <131357.rc676022783@nixpkgs.nixlore.dev>
-In-Reply-To: <131357.rc676022650@nixpkgs.nixlore.dev>
-References: <131357@nixpkgs.nixlore.dev> <131357.rc676022650@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nnn:_4.1.1_=E2=86=92_4.2?=
+Date: Sat, 24 Jul 2021 17:10:16 +0000
+Message-ID: <131351.r714248255@nixpkgs.nixlore.dev>
+In-Reply-To: <131351@nixpkgs.nixlore.dev>
+References: <131351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131357#discussion_r676022783
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131351#pullrequestreview-714248255
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
-> @@ -49,12 +49,6 @@ buildPythonPackage rec {
->      # To avoid this issue, debugpy should be installed using python.withPackages:
->      # python.withPackages (ps: with ps; [ debugpy ])
->      ./fix-test-pythonpath.patch
-> -
-> -    # Fix tests with flask>=2.0
-> -    (fetchpatch {
+Approved.
 
-Oh right, thanks! :slightly_smiling_face:
+Builds & seems to work, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
