@@ -1,19 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: 1.0.0-alpha.1 -> 1.0.0-alpha.2
-Date: Sat, 24 Jul 2021 20:22:30 +0000
-Message-ID: <131276.r714258306@nixpkgs.nixlore.dev>
-In-Reply-To: <131276@nixpkgs.nixlore.dev>
-References: <131276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xplugd: init at 1.4
+Date: Sat, 24 Jul 2021 20:23:22 +0000
+Message-ID: <131368.c886107111@nixpkgs.nixlore.dev>
+In-Reply-To: <131368@nixpkgs.nixlore.dev>
+References: <131368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131276#pullrequestreview-714258306
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131368#issuecomment-886107111
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 131368` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff LGTM
+  1 package built:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- xplugd
+
+<hr>
+Human tested by unplugging the mouse: (that has its own keyboard device)
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-131368]$ cat << EOF > /tmp/ex
+> #!/bin/sh
+> echo hi
+> EOF
+[nix-shell:~/.cache/nixpkgs-review/pr-131368]$ chmod +x /tmp/ex
+[nix-shell:~/.cache/nixpkgs-review/pr-131368]$ xplugd -n /tmp/ex
+hi
+hi
+hi
+```
