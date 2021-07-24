@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwuzla: init at unstable-2021-07-01
-Date: Sat, 24 Jul 2021 23:13:04 +0000
-Message-ID: <130663.rc676055685@nixpkgs.nixlore.dev>
-In-Reply-To: <130663.patch.1894e8d94526@nixpkgs.nixlore.dev>
-References: <130663@nixpkgs.nixlore.dev> <130663.patch.1894e8d94526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 14.0.5 -> 14.1.0
+Date: Sat, 24 Jul 2021 23:27:35 +0000
+Message-ID: <131017.c886123143@nixpkgs.nixlore.dev>
+In-Reply-To: <131017@nixpkgs.nixlore.dev>
+References: <131017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130663#discussion_r676055685
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131017#issuecomment-886123143
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/bitwuzla/default.nix b/pkgs/applications/science/logic/bitwuzla/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    cadical
-> +    cryptominisat
-> +    picosat
-> +    minisat
-> +    btor2tools
-> +    gmp
-> +    zlib
-> +  ] ++ (lib.optional withLingeling lingeling);
+The problem is, what you might consider to be a leaf package might not be a leaf package to a user. And users who have needs for stability (i.e. you won't have things randomly break on monday morning) and don't get it from the "stable" branch will simply stop updating at completely. And then they don't even get security updates.
 
-```suggestion
-  ] ++ lib.optional withLingeling lingeling;
-```
+I'm not _even_ suggesting here that you maintain a security-backported branch for stable - I'm just suggesting that you don't bump stable _unless_ you actually have a declared vulnerability. And who knows, if you manage to make it 6 months without a security issue, users get that stability as a bonus.
