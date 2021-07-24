@@ -1,27 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.cubical: 0.2 -> 0.3pred5030a9
-Date: Sat, 24 Jul 2021 00:32:01 +0000
-Message-ID: <131226.rc675920937@nixpkgs.nixlore.dev>
-In-Reply-To: <131226.rc675871515@nixpkgs.nixlore.dev>
-References: <131226@nixpkgs.nixlore.dev> <131226.rc675871515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: fix datadir location
+Date: Sat, 24 Jul 2021 00:38:43 +0000
+Message-ID: <131279.c885975152@nixpkgs.nixlore.dev>
+In-Reply-To: <131279@nixpkgs.nixlore.dev>
+References: <131279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131226#discussion_r675920937
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131279#issuecomment-885975152
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
-> @@ -1,16 +1,14 @@
-> [...]
->      owner = "agda";
-> -    rev = "v${version}";
-> -    sha256 = "07qlp2f189jvzbn3aqvpqk2zxpkmkxhhkjsn62iq436kxqj3z6c2";
-> +    rev = "d5030a9c89070255fc575add4e9f37b97e6a0c0c";
-> +    sha256 = "18achbxap4ikydigmz3m3xjfn3i9dw4rn8yih82vrlc01j02nqpi";
->    };
->  
->    LC_ALL = "en_US.UTF-8";
-
-@guilhermehas Why is this needed? It seems to build here...
+i've just completed a full system rebuild with this pr and all seems fine. i can confirm it resolves the linked steam runtime issue.
