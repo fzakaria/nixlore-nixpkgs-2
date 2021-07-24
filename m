@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enforce that package argument defaults are applied, cleans up optional dependency convention
-Date: Sat, 24 Jul 2021 20:16:58 +0000
-Message-ID: <131271.rc676040317@nixpkgs.nixlore.dev>
-In-Reply-To: <131271.rc676023735@nixpkgs.nixlore.dev>
-References: <131271@nixpkgs.nixlore.dev> <131271.rc676023735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow: remove unused input
+Date: Sat, 24 Jul 2021 20:17:01 +0000
+Message-ID: <131381.r714258064@nixpkgs.nixlore.dev>
+In-Reply-To: <131381@nixpkgs.nixlore.dev>
+References: <131381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131271#discussion_r676040317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131381#pullrequestreview-714258064
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/fmit/default.nix b/pkgs/applications/audio/fmit/default.nix
-> @@ -1,7 +1,7 @@
-> [...]
-> -, jackSupport ? false, libjack2 ? null
-> -, portaudioSupport ? false, portaudio ? null }:
-> +, alsaSupport ? true, alsa-lib
-> +, jackSupport ? false, libjack2
-> +, portaudioSupport ? false, portaudio }:
->  
->  assert alsaSupport -> alsa-lib != null;
->  assert jackSupport -> libjack2 != null;
+Approved.
 
-I am personally for removing them. I don't think they are useful or people normally run into these.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
