@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] s9fes: init at 20181205
-Date: Sat, 24 Jul 2021 17:07:54 +0000
-Message-ID: <131338.rc676022495@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jul 2021 17:08:42 +0000
+Message-ID: <131338.rc676022568@nixpkgs.nixlore.dev>
 In-Reply-To: <131338.rc676021339@nixpkgs.nixlore.dev>
 References: <131338@nixpkgs.nixlore.dev> <131338.rc676021339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131338#discussion_r676022495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131338#discussion_r676022568
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl {
 > +    url = "http://www.t3x.org/s9fes/s9fes-${version}.tgz";
 
-Not sure if another commit is necessary but it drives me nuts now
+Oops I thought it was a whitespace issue. Nevermind, this is fine.
