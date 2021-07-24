@@ -1,53 +1,45 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-icons: fix icons not installed when documentation disabled
-Date: Sat, 24 Jul 2021 05:02:53 +0000
-Message-ID: <131305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-icons: fix icons not installed when documentation disabled
+Date: Sat, 24 Jul 2021 05:02:54 +0000
+Message-ID: <131305.patch.aa8373ab1b98@nixpkgs.nixlore.dev>
+In-Reply-To: <131305@nixpkgs.nixlore.dev>
+References: <131305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131305/commits/aa8373ab1b98b700c411eac1fe9e3d858a802909
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #101221
-
-This issue annoyed me for a long time and i couldn't show off my desktop.
-
-With this change, you can disable all documentation and still have the nixos-icons installed.
-
-```
-  # don't install documentation i don't use
-  documentation.enable = false; # documentation of packages
-  documentation.nixos.enable = false; # nixos documentation
-  documentation.man.enable = false; # manual pages and the man command
-  documentation.info.enable = false; # info pages and the info command
-  documentation.doc.enable = false; # documentation distributed in packages' /share/doc
-```
-
-We could install this package in more specific cases, like when gnome, pantheon or the nixos-manual is actually installed, but i don't know where else it is expected. To not break anything, i just continue installing it when xserver is enabled.
-
-![Screenshot from 2021-07-24 07-09-15](https://user-images.githubusercontent.com/91113/126858097-a37824aa-1a2c-453b-922b-05dc3fc4cde6.png)
-
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131305
-base-commit: 6ada8de2c753cab2486d851bd4203db2bf4486cb
+ nixos/modules/misc/documentation.nix   | 3 +--
+ nixos/modules/services/x11/xserver.nix | 1 +
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+index c88cc6930614..7e04f0f16a99 100644
+--- a/nixos/modules/misc/documentation.nix
++++ b/nixos/modules/misc/documentation.nix
+@@ -258,8 +258,7 @@ in
+ 
+       environment.systemPackages = []
+         ++ optional cfg.man.enable manual.manpages
+-        ++ optionals cfg.doc.enable ([ manual.manualHTML nixos-help ]
+-           ++ optionals config.services.xserver.enable [ pkgs.nixos-icons ]);
++        ++ optionals cfg.doc.enable [ manual.manualHTML nixos-help ];
+ 
+       services.getty.helpLine = mkIf cfg.doc.enable (
+           "\nRun 'nixos-help' for the NixOS manual."
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index 4dde4476d2c4..52af552cd138 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -651,6 +651,7 @@ in
+         pkgs.xterm
+         pkgs.xdg-utils
+         xorg.xf86inputevdev.out # get evdev.4 man page
++        pkgs.nixos-icons # needed for gnome and pantheon about dialog, nixos-manual and maybe more
+       ]
+       ++ optional (elem "virtualbox" cfg.videoDrivers) xorg.xrefresh;
+ 
