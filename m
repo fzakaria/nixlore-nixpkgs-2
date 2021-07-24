@@ -1,15 +1,29 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] photoprism: init at 2020-09-21
-Date: Sat, 24 Jul 2021 18:51:12 +0000
-Message-ID: <99016.c886096364@nixpkgs.nixlore.dev>
-In-Reply-To: <99016@nixpkgs.nixlore.dev>
-References: <99016@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jul 2021 23:26:43 +0000
+Message-ID: <99016.rc676056765@nixpkgs.nixlore.dev>
+In-Reply-To: <99016.patch.72a1547b4a91@nixpkgs.nixlore.dev>
+References: <99016@nixpkgs.nixlore.dev> <99016.patch.72a1547b4a91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99016#issuecomment-886096364
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99016#discussion_r676056765
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any chance to ever get a working photoprism package in nixpkgs?
+> diff --git a/pkgs/servers/web-apps/photoprism/default.nix b/pkgs/servers/web-apps/photoprism/default.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +, libheif
+> +, exiftool
+> +, nodejs
+> +, libtensorflow-bin
+> +}:
+> +
+> +let
+> +  version = "2020-09-21";
+
+```suggestion
+  version = "unstable-2020-09-21";
+```
