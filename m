@@ -1,43 +1,42 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] fish-irssi: use fetchFromGitHub and pname&version
-Date: Sat, 24 Jul 2021 13:44:20 +0000
-Message-ID: <131345.patch.f339344359c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] pidgin-msn-pecan: fix source and pname&version
+Date: Sat, 24 Jul 2021 13:44:21 +0000
+Message-ID: <131345.patch.d3dfacfc2858@nixpkgs.nixlore.dev>
 In-Reply-To: <131345@nixpkgs.nixlore.dev>
 References: <131345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/f339344359c92ab2833ae8c8f5aee3fab48ce05f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/d3dfacfc285846c26c309e045bd93e4d30acb905
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/irc/irssi/fish/default.nix          | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../pidgin-plugins/msn-pecan/default.nix          | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/irssi/fish/default.nix b/pkgs/applications/networking/irc/irssi/fish/default.nix
-index d3b814fb161c..df59ddec6a90 100644
---- a/pkgs/applications/networking/irc/irssi/fish/default.nix
-+++ b/pkgs/applications/networking/irc/irssi/fish/default.nix
-@@ -1,12 +1,14 @@
--{ lib, stdenv, fetchurl, irssi, gmp, automake, autoconf, libtool, openssl, glib, pkg-config }:
-+{ lib, stdenv, fetchFromGitHub, irssi, gmp, automake, autoconf, libtool, openssl, glib, pkg-config }:
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/msn-pecan/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/msn-pecan/default.nix
+index c32bd6f3e398..7a761c1e91c8 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/msn-pecan/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/msn-pecan/default.nix
+@@ -1,10 +1,13 @@
+-{ lib, stdenv, fetchurl, pidgin} :
++{ lib, stdenv, fetchFromGitHub, pidgin} :
  
- stdenv.mkDerivation rec {
--  name = "fish-irssi-20130413-e98156bebd";
-+  pname = "fish-irssi";
-+  version = "unstable-2013-04-13";
- 
+-stdenv.mkDerivation {
+-  name = "pidgin-msn-pecan-0.1.4";
 -  src = fetchurl {
--    url = "https://github.com/falsovsky/FiSH-irssi/tarball/e98156bebd";
--    name = "${name}.tar.gz";
--    sha256 = "1ndr51qrg66h1mfzacwzl1vd6lj39pdc4p4z5iihrj4r2f6gk11a";
+-    url = "http://msn-pecan.googlecode.com/files/msn-pecan-0.1.4.tar.bz2";
+-    sha256 = "0d43z2ay9is1r2kkc9my8pz0fwdyzv7k19vdmbird18lg7rlbjd2";
++stdenv.mkDerivation rec {
++  pname = "pidgin-msn-pecan";
++  version = "0.1.4";
 +  src = fetchFromGitHub {
-+    owner = "falsovsky";
-+    repo = "FiSH-irssi";
-+    rev = "e98156bebd8c150bf100b3a0356e7103bb5c20e6";
-+    sha256 = "0mqq7q3rnkzx4j352g1l8sv3g687d76ikjl9c7g6xw96y91kqvdp";
++    owner = "felipec";
++    repo = "msn-pecan";
++    rev = "v${version}";
++    sha256 = "0133rpiy4ik6rx9qn8m38vp7w505hnycggr53g3a2hfpk5xj03zh";
    };
  
-   preConfigure = ''
+   meta = {
