@@ -1,35 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.x509: 0.13.0 -> 0.14.0
-Date: Sat, 24 Jul 2021 13:40:37 +0000
-Message-ID: <131342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.x509: 0.13.0 -> 0.14.0
+Date: Sat, 24 Jul 2021 13:40:38 +0000
+Message-ID: <131342.patch.fa9165e6ebaa@nixpkgs.nixlore.dev>
+In-Reply-To: <131342@nixpkgs.nixlore.dev>
+References: <131342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131342/commits/fa9165e6ebaa837a888fc3fad03c924ab8ff72b5
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mirleft/ocaml-x509/releases/tag/v0.14.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131342
-base-commit: e1c735229ef79f1356bef5313b391df0ec69eea9
+ pkgs/development/ocaml-modules/x509/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
+index 0ce57b071689..85209098559a 100644
+--- a/pkgs/development/ocaml-modules/x509/default.nix
++++ b/pkgs/development/ocaml-modules/x509/default.nix
+@@ -8,11 +8,11 @@ buildDunePackage rec {
+   minimumOCamlVersion = "4.07";
+ 
+   pname = "x509";
+-  version = "0.13.0";
++  version = "0.14.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirleft/ocaml-x509/releases/download/v${version}/x509-v${version}.tbz";
+-    sha256 = "4577c2a616bda45cc777869fc44e272397d63a029135a993df8937bcfd6f6c49";
++    sha256 = "9b42f34171261b2193ee662f096566c48c48e087949c186c288f90c9b3b9f498";
+   };
+ 
+   useDune2 = true;
