@@ -1,35 +1,59 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blackshades: 1.1.1 -> 1.3.1
-Date: Sat, 24 Jul 2021 08:30:11 +0000
-Message-ID: <131315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blackshades: 1.1.1 -> 1.3.1
+Date: Sat, 24 Jul 2021 08:30:12 +0000
+Message-ID: <131315.patch.6d76262230ca@nixpkgs.nixlore.dev>
+In-Reply-To: <131315@nixpkgs.nixlore.dev>
+References: <131315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131315/commits/6d76262230cafc19f5f12406af5bd29525183d36
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Replacing deprecated SDL_image 1 by stb
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131315
-base-commit: 6df6003859dab9820849f8be7ecbe17818304164
+ pkgs/games/blackshades/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/games/blackshades/default.nix b/pkgs/games/blackshades/default.nix
+index 263d92dcea63..bd29c7b616c4 100644
+--- a/pkgs/games/blackshades/default.nix
++++ b/pkgs/games/blackshades/default.nix
+@@ -1,30 +1,29 @@
+ { lib, stdenv, fetchFromSourcehut
+-, SDL, SDL_image, libGLU, libGL, openal, libvorbis, freealut }:
++, SDL, stb, libGLU, libGL, openal, libvorbis, freealut }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "blackshades";
+-  version = "1.1.1";
++  version = "1.3.1";
+ 
+   src = fetchFromSourcehut {
+     owner = "~cnx";
+     repo = pname;
+     rev = version;
+-    sha256 = "1gx43hcqahbd21ib8blhzmsrwqfzx4qy7f10ck0mh2zc4bfihz64";
++    sha256 = "0yzp74ynkcp6hh5m4zmvrgx5gwm186hq7p3m7qkww54qdyijb3rv";
+   };
+ 
+-  buildInputs = [ SDL SDL_image libGLU libGL openal libvorbis freealut ];
++  buildInputs = [ SDL stb libGLU libGL openal libvorbis freealut ];
+ 
+-  patchPhase = ''
++  postPatch = ''
+     sed -i -e s,Data/,$out/share/$pname/,g \
+       -e s,Data:,$out/share/$pname/,g \
+       src/*.cpp
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin $out/share/doc/$pname
++    mkdir -p $out/bin $out/share
+     cp build/blackshades $out/bin
+     cp -R Data $out/share/$pname
+-    cp README.md $out/share/doc/$pname
+   '';
+ 
+   meta = {
