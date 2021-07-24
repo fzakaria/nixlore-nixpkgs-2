@@ -1,27 +1,33 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s9fes: init at 20181205
-Date: Sat, 24 Jul 2021 17:08:42 +0000
-Message-ID: <131338.rc676022568@nixpkgs.nixlore.dev>
-In-Reply-To: <131338.rc676021339@nixpkgs.nixlore.dev>
-References: <131338@nixpkgs.nixlore.dev> <131338.rc676021339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] s9fes: cleanup
+Date: Sat, 24 Jul 2021 17:08:47 +0000
+Message-ID: <131366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131338#discussion_r676022568
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131366
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/s9fes/default.nix b/pkgs/development/interpreters/s9fes/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +in
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "s9fes";
-> +  version = "20181205";
-> +
-> +  src = fetchurl {
-> +    url = "http://www.t3x.org/s9fes/s9fes-${version}.tgz";
+###### Motivation for this change
 
-Oops I thought it was a whitespace issue. Nevermind, this is fine.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131366
+base-commit: 861f36d871ce0354b0e26ee02d2fbda54a787062
