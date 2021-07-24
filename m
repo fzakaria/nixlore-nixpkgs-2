@@ -1,31 +1,15 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minecraft-server: deprecate phases
-Date: Sat, 24 Jul 2021 22:15:24 +0000
-Message-ID: <131396.patch.df9d5f8fe5ba@nixpkgs.nixlore.dev>
-In-Reply-To: <131396@nixpkgs.nixlore.dev>
-References: <131396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib/modules: improve errors for `options`/`config`-mixups
+Date: Sat, 24 Jul 2021 22:16:38 +0000
+Message-ID: <131205.c886117465@nixpkgs.nixlore.dev>
+In-Reply-To: <131205@nixpkgs.nixlore.dev>
+References: <131205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131396/commits/df9d5f8fe5bacaec418e2489bd34b95d14e64a6e
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131205#issuecomment-886117465
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/minecraft-server/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/games/minecraft-server/default.nix b/pkgs/games/minecraft-server/default.nix
-index ee47a0ecdc21..e67506c10a83 100644
---- a/pkgs/games/minecraft-server/default.nix
-+++ b/pkgs/games/minecraft-server/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
-     chmod +x $out/bin/minecraft-server
-   '';
- 
--  phases = "installPhase";
-+  dontUnpack = true;
- 
-   passthru = {
-     tests = { inherit (nixosTests) minecraft-server; };
+@Ma27 This isn't what @Profpatsch has been arguing in above threads. He argues that things like recursion limiting should be a separate function that first transforms the input, then passes it to `toPretty`. I don't really agree personally, I think having such recursion limiting built into `toPretty` would be very useful (hence my two PR's which added that (and more)).
