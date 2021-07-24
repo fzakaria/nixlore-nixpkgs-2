@@ -1,39 +1,38 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dtc: disable checks for darwin
-Date: Sat, 24 Jul 2021 15:16:09 +0000
-Message-ID: <131352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dtc: disable checks for darwin
+Date: Sat, 24 Jul 2021 15:16:10 +0000
+Message-ID: <131352.patch.8e8f611d6f8d@nixpkgs.nixlore.dev>
+In-Reply-To: <131352@nixpkgs.nixlore.dev>
+References: <131352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131352/commits/8e8f611d6f8d13a2f2187d345cecdb97bc9b7ba9
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The tests fail on darwin aarch64.
 
 https://github.com/NixOS/nixpkgs/pull/118700#issuecomment-885892436
 
-Reported-by: Jiuyang Liu (@sequencer)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Reported-by: Jiuyang Liu (sequencer)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131352
-base-commit: ddc56f1b53e48e0255dd514bd0b54955e83a1de7
+ pkgs/development/compilers/dtc/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+index ac1acfe4b8f1..0050dd44b9a9 100644
+--- a/pkgs/development/compilers/dtc/default.nix
++++ b/pkgs/development/compilers/dtc/default.nix
+@@ -22,7 +22,9 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "PYTHON=python" ];
+   installFlags = [ "INSTALL=install" "PREFIX=$(out)" "SETUP_PREFIX=$(out)" ];
+ 
+-  doCheck = true;
++  # Checks are broken on aarch64 darwin
++  # https://github.com/NixOS/nixpkgs/pull/118700#issuecomment-885892436
++  doCheck = !stdenv.isDarwin;
+ 
+   meta = with lib; {
+     description = "Device Tree Compiler";
