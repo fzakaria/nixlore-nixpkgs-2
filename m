@@ -1,21 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffsitter: init at 0.7.1
-Date: Sat, 24 Jul 2021 17:03:57 +0000
-Message-ID: <130835.c886080847@nixpkgs.nixlore.dev>
-In-Reply-To: <130835@nixpkgs.nixlore.dev>
-References: <130835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 14.0.5 -> 14.1.0
+Date: Sat, 24 Jul 2021 17:11:52 +0000
+Message-ID: <131017.c886081881@nixpkgs.nixlore.dev>
+In-Reply-To: <131017@nixpkgs.nixlore.dev>
+References: <131017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#issuecomment-886080847
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131017#issuecomment-886081881
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> Sure - but I'm asking what qualifies this bump for the stable branch?
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+GitLab updates are usually backported, because security patches and bugfixes are not backported for more than 3 months. If we don't backport this now, we will need to do a huge version jump in three months in order to deliver security updates and bugfixes.
