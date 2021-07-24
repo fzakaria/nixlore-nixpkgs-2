@@ -1,31 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysyncthru: 0.7.3 -> 0.7.5
-Date: Sat, 24 Jul 2021 07:35:04 +0000
-Message-ID: <131313.patch.528fb6cc692d@nixpkgs.nixlore.dev>
-In-Reply-To: <131313@nixpkgs.nixlore.dev>
-References: <131313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin-indicator: init at 1.0.1
+Date: Sat, 24 Jul 2021 07:46:30 +0000
+Message-ID: <131303.rc675964508@nixpkgs.nixlore.dev>
+In-Reply-To: <131303.patch.15873b09f866@nixpkgs.nixlore.dev>
+References: <131303@nixpkgs.nixlore.dev> <131303.patch.15873b09f866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131313/commits/528fb6cc692d4fbe25f754a304d4cb5daa317fff
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131303#discussion_r675964508
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysyncthru/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    sha256 = "sha256-CdA/aUu+CmCRbVBKpJGydicqFQa/rEsLWS3MBKlH2/M=";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +  buildInputs = [ glib intltool libappindicator-gtk2 libtool pidgin ];
+> +
+> +  meta = {
+> +    description = "A AppIndicator/KStatusNotifierItem Plugin for Pidgin";
 
-diff --git a/pkgs/development/python-modules/pysyncthru/default.nix b/pkgs/development/python-modules/pysyncthru/default.nix
-index 3fc0600f6d7e..b23f571dd39f 100644
---- a/pkgs/development/python-modules/pysyncthru/default.nix
-+++ b/pkgs/development/python-modules/pysyncthru/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysyncthru";
--  version = "0.7.3";
-+  version = "0.7.5";
- 
-   disabled = isPy27;
- 
+```suggestion
+    description = "An AppIndicator/KStatusNotifierItem Plugin for Pidgin";
+```
