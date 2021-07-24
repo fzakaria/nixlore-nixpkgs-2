@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libidn2: 2.3.1 -> 2.3.2
-Date: Sat, 24 Jul 2021 13:00:30 +0000
-Message-ID: <131336.patch.cebd3e957658@nixpkgs.nixlore.dev>
-In-Reply-To: <131336@nixpkgs.nixlore.dev>
-References: <131336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mars-mips: init at 4.5
+Date: Sat, 24 Jul 2021 13:01:11 +0000
+Message-ID: <131337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131336/commits/cebd3e9576589df1b7ea8daf293947471257a7b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131337
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libidn2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add the MARS MIPS simulator and IDE
 
-diff --git a/pkgs/development/libraries/libidn2/default.nix b/pkgs/development/libraries/libidn2/default.nix
-index b1d234476c4b..2b5434e723aa 100644
---- a/pkgs/development/libraries/libidn2/default.nix
-+++ b/pkgs/development/libraries/libidn2/default.nix
-@@ -9,11 +9,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "libidn2";
--  version = "2.3.1";
-+  version = "2.3.2";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gnu/libidn/${pname}-${version}.tar.gz";
--    sha256 = "sha256-ivaElDg2uLU5ZdX1tnFO8TwmyR6qNs59JC49IfXUDy0=";
-+    sha256 = "sha256-dpQM1Od46Ak1eanRlbJf/16Tbp3GJCBoUotDenZ2T5E=";
-   };
- 
-   outputs = [ "bin" "dev" "out" "info" "devdoc" ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131337
+base-commit: 404cd360c2607bcfe8d05a7d5ae609d6605f7e22
