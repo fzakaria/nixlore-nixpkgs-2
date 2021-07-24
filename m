@@ -1,176 +1,58 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] netbsd: Use rsync to speed up source merging
-Date: Sat, 24 Jul 2021 13:44:00 +0000
-Message-ID: <131345.patch.75db7f8eb049@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] gtk3: 3.24.27 -> 3.24.30
+Date: Sat, 24 Jul 2021 13:44:01 +0000
+Message-ID: <131345.patch.4164ca1b1418@nixpkgs.nixlore.dev>
 In-Reply-To: <131345@nixpkgs.nixlore.dev>
 References: <131345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/75db7f8eb049e825ca2a5e201180aa45dd82709a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/4164ca1b1418fa5ff6f2d41a9b3d6f781638fc29
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The find -exec that was there before is quite slow on my machine. This
-is much faster.
+drop json-glib from inputs
+https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/3729
 ---
- pkgs/os-specific/bsd/netbsd/default.nix | 27 ++++++++++++++-----------
- pkgs/os-specific/bsd/setup-hook.sh      |  8 ++++----
- 2 files changed, 19 insertions(+), 16 deletions(-)
+ pkgs/development/libraries/gtk/3.x.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index bb0984d9738b..1e9331480007 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -7,6 +7,8 @@
- }:
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index f9b5d5f68b56..01b98d06bf30 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -25,7 +25,6 @@
+ , fribidi
+ , xorg
+ , epoxy
+-, json-glib
+ , libxkbcommon
+ , libxml2
+ , gmp
+@@ -60,7 +59,7 @@ in
  
- let
-+  inherit (buildPackages.buildPackages) rsync;
-+
-   fetchNetBSD = path: version: sha256: fetchcvs {
-     cvsRoot = ":pserver:anoncvs@anoncvs.NetBSD.org:/cvsroot";
-     module = "src/${path}";
-@@ -60,7 +62,7 @@ in lib.makeScopeWithSplicing
-     nativeBuildInputs = with buildPackages.netbsd; [
-       bsdSetupHook
-       makeMinimal
--      install tsort lorder mandoc groff statHook
-+      install tsort lorder mandoc groff statHook rsync
-     ];
-     buildInputs = with self; compatIfNeeded;
+ stdenv.mkDerivation rec {
+   pname = "gtk+3";
+-  version = "3.24.27";
++  version = "3.24.30";
  
-@@ -116,7 +118,7 @@ in lib.makeScopeWithSplicing
-     version = "9.2";
+   outputs = [ "out" "dev" ] ++ lib.optional withGtkDoc "devdoc";
+   outputBin = "dev";
+@@ -72,7 +71,7 @@ stdenv.mkDerivation rec {
  
-     buildInputs = with self; [];
--    nativeBuildInputs = with buildPackages.netbsd; [ bsdSetupHook ];
-+    nativeBuildInputs = with buildPackages.netbsd; [ bsdSetupHook rsync ];
- 
-     skipIncludesPhase = true;
- 
-@@ -165,6 +167,7 @@ in lib.makeScopeWithSplicing
-     nativeBuildInputs = with buildPackages.netbsd; commonDeps ++ [
-       bsdSetupHook
-       makeMinimal
-+      rsync
-     ];
- 
-     buildInputs = with self; commonDeps;
-@@ -237,7 +240,7 @@ in lib.makeScopeWithSplicing
-     nativeBuildInputs = with buildPackages.netbsd; [
-       bsdSetupHook
-       makeMinimal
--      mandoc groff
-+      mandoc groff rsync
-     ];
-     skipIncludesPhase = true;
-     buildInputs = with self; compatIfNeeded ++ [ fts ];
-@@ -259,7 +262,7 @@ in lib.makeScopeWithSplicing
-     sha256 = "01d4fpxvz1pgzfk5xznz5dcm0x0gdzwcsfm1h3d0xc9kc6hj2q77";
-     version = "9.2";
-     nativeBuildInputs = with buildPackages.netbsd; [
--      bsdSetupHook
-+      bsdSetupHook rsync
-     ];
-     propagatedBuildInputs = with self; compatIfNeeded;
-     extraPaths = with self; [
-@@ -297,7 +300,7 @@ in lib.makeScopeWithSplicing
-     nativeBuildInputs = with buildPackages.netbsd; [
-       bsdSetupHook
-       makeMinimal
--      install mandoc groff
-+      install mandoc groff rsync
-     ];
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk+/${lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
+-    sha256 = "09ksflq5j257bf5zn8q2nnf2flicg9qqgfy7za79z7rkf1shc77p";
++    sha256 = "sha256-unW//zIK0fTPvukrqBPsM2MizDxmDUBqrQFLBwh6O6k=";
    };
  
-@@ -319,7 +322,7 @@ in lib.makeScopeWithSplicing
-     nativeBuildInputs = with buildPackages.netbsd; [
-       bsdSetupHook
-       makeMinimal
--      install mandoc groff
-+      install mandoc groff rsync
-     ];
-   };
- 
-@@ -330,7 +333,7 @@ in lib.makeScopeWithSplicing
-     nativeBuildInputs = with buildPackages.netbsd; [
-       bsdSetupHook
-       makeMinimal
--      install mandoc groff
-+      install mandoc groff rsync
-     ];
-   };
-   ##
-@@ -463,7 +466,7 @@ in lib.makeScopeWithSplicing
-     NIX_CFLAGS_COMPILE = [ "-DMAKE_BOOTSTRAP" ];
-     nativeBuildInputs = with buildPackages.netbsd; [
-       bsdSetupHook
--      makeMinimal install mandoc byacc flex
-+      makeMinimal install mandoc byacc flex rsync
-     ];
-     buildInputs = with self; compatIfNeeded;
-     extraPaths = with self; [ cksum.src ];
-@@ -482,7 +485,7 @@ in lib.makeScopeWithSplicing
-     nativeBuildInputs = with buildPackages.netbsd; [
-       bsdSetupHook
-       makeMinimal
--      install mandoc groff nbperf rpcgen
-+      install mandoc groff rsync nbperf rpcgen
-     ];
-     extraPaths = with self; [ common ];
-     headersOnly = true;
-@@ -508,7 +511,7 @@ in lib.makeScopeWithSplicing
-     propagatedBuildInputs = with self; [ include ];
-     nativeBuildInputs = with buildPackages.netbsd; [
-       bsdSetupHook
--      makeMinimal install tsort lorder statHook uudecode config genassym
-+      makeMinimal install tsort lorder statHook rsync uudecode config genassym
-     ];
- 
-     postConfigure = ''
-@@ -748,7 +751,7 @@ in lib.makeScopeWithSplicing
-       bsdSetupHook
-       makeMinimal
-       install mandoc groff flex
--      byacc genassym gencat lorder tsort statHook
-+      byacc genassym gencat lorder tsort statHook rsync
-     ];
-     buildInputs = with self; [ headers ];
-     extraPaths = with self; [ sys.src ld_elf_so.src ];
-@@ -786,7 +789,7 @@ in lib.makeScopeWithSplicing
-       bsdSetupHook
-       makeMinimal
-       install mandoc groff flex
--      byacc genassym gencat lorder tsort statHook rpcgen
-+      byacc genassym gencat lorder tsort statHook rsync rpcgen
-     ];
-     buildInputs = with self; [ headers csu ];
-     NIX_CFLAGS_COMPILE = "-B${self.csu}/lib";
-diff --git a/pkgs/os-specific/bsd/setup-hook.sh b/pkgs/os-specific/bsd/setup-hook.sh
-index 45babc38d7a5..98fee66f5dfe 100644
---- a/pkgs/os-specific/bsd/setup-hook.sh
-+++ b/pkgs/os-specific/bsd/setup-hook.sh
-@@ -70,10 +70,7 @@ setBSDSourceDir() {
-   export _SRC_TOP_=$BSDSRCDIR
-   chmod -R u+w $sourceRoot
-   for path in $extraPaths; do
--    cd $path
--    find . -type d -exec mkdir -p $sourceRoot/\{} \;
--    find . -type f -exec cp -pr \{} $sourceRoot/\{} \;
--    chmod -R u+w $sourceRoot
-+    rsync -Er --chmod u+w $path/ $sourceRoot/
-   done
- 
-   cd $sourceRoot
-@@ -104,6 +101,9 @@ moveUsrDir() {
-   if [ -d $prefix ]; then
-     # Remove lingering /usr references
-     if [ -d $prefix/usr ]; then
-+      # Didn't try using rsync yet because per
-+      # https://unix.stackexchange.com/questions/127712/merging-folders-with-mv,
-+      # it's not neessarily better.
-       pushd $prefix/usr
-       find . -type d -exec mkdir -p $out/\{} \;
-       find . \( -type f -o -type l \) -exec mv \{} $out/\{} \;
+   patches = [
+@@ -111,7 +110,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libxkbcommon
+     epoxy
+-    json-glib
+     isocodes
+   ] ++ lib.optionals stdenv.isDarwin [
+     AppKit
