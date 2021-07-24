@@ -1,15 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-wallpapers: 5.5.0 -> 6.0.0
-Date: Sat, 24 Jul 2021 06:59:44 +0000
-Message-ID: <131026.closed.1627109984@nixpkgs.nixlore.dev>
-In-Reply-To: <131026@nixpkgs.nixlore.dev>
-References: <131026@nixpkgs.nixlore.dev>
+Subject: Re: system-config-printer fails to build in nixos-unstable
+Date: Sat, 24 Jul 2021 08:44:45 +0000
+Message-ID: <130969.c886022042@nixpkgs.nixlore.dev>
+In-Reply-To: <130969@nixpkgs.nixlore.dev>
+References: <130969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131026
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130969#issuecomment-886022042
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I still run into this issue on unstable?
+
+https://nixpk.gs/pr-tracker.html?pr=130985
