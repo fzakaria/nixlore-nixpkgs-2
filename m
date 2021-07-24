@@ -1,39 +1,58 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tdesktop: bundle the default font
-Date: Sat, 24 Jul 2021 17:03:10 +0000
-Message-ID: <131363.patch.18f9a94bcd4d@nixpkgs.nixlore.dev>
-In-Reply-To: <131363@nixpkgs.nixlore.dev>
-References: <131363@nixpkgs.nixlore.dev>
+Subject: chromium: Missing fonts
+Date: Sat, 24 Jul 2021 17:06:16 +0000
+Message-ID: <131364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131363/commits/18f9a94bcd4d54e145462f292963af7aae1d8c94
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131364
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's worth to think about setting -DDESKTOP_APP_USE_PACKAGED_FONTS=OFF
-since it's impossible to install fonts as dependencies of packages with
-Nix and tdesktop's widgets are developed only with Open Sans in mind (it
-has a lot of hardcoded values and wide fonts like DejaVu may
-even go out of widgets' bounds)
+### Describe the bug
+Chromium on unstable does not render fonts.
 
-https://github.com/NixOS/nixpkgs/pull/130827#issuecomment-885212649
-(cherry picked from commit 27585b98971f8180e12592e694d38a19c072d1bf)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p chromium`
+
+### Expected behavior
+Fonts should be displayed.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/1482768/126875800-e41c6248-b36c-40ba-b261-e26f5a4c4404.png)
+
+### Additional context
+see https://discourse.nixos.org/t/qutebrowser-rendering-is-failing/14202
+
+### Notify maintainers
+@squalus @primeos @thefloweringash @bendlas 
+
+/cc @nrdxp 
+
+### Metadata
+```console
+asbachb@nixo-t14s  ~  nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.3, NixOS, 21.11pre303315.16105403bdd (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.14`
+ - channels(asbachb): `"nixos-21.05pre286647.4518794ee53, nixos-20.09-20.09.4025.dc326c78a93"`
+ - channels(root): `"nixos-21.11pre303315.16105403bdd, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+* chromium
+# a list of nixos modules affected by the problem
+module:
+* programs.chromium.enable
+```
+
 ---
- .../networking/instant-messengers/telegram/tdesktop/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index 32f0b480fb48..5997de14edb7 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -78,6 +78,8 @@ in mkDerivation rec {
-     "-DTDESKTOP_API_ID=611335"
-     "-DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c"
-     "-DTDESKTOP_LAUNCHER_BASENAME=telegramdesktop" # Note: This is the default
-+    # See: https://github.com/NixOS/nixpkgs/pull/130827#issuecomment-885212649
-+    "-DDESKTOP_APP_USE_PACKAGED_FONTS=OFF"
-   ];
- 
-   # Note: The following packages could be packaged system-wide, but it's
+GitHub: https://github.com/NixOS/nixpkgs/issues/131364
