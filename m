@@ -1,35 +1,42 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Sat, 24 Jul 2021 13:43:44 +0000
-Message-ID: <131345@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] unixtools: use real provider name instead of inaccurate version
+Date: Sat, 24 Jul 2021 13:43:45 +0000
+Message-ID: <131345.patch.5bfd6d44918c@nixpkgs.nixlore.dev>
+In-Reply-To: <131345@nixpkgs.nixlore.dev>
+References: <131345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345/commits/5bfd6d44918c0a442baf4b085fd7349fcd18744f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Another iteration is here ([docs](https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch)): https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents (soon)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The version "1003.1-2008" comes from IEEE Std but is not quite accurate.
+Using the provider name could give us more info in store path.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131345
-base-commit: 6a3b465b39238f8d12cb2dedd5e418023936d5f3
+ pkgs/top-level/unixtools.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/unixtools.nix b/pkgs/top-level/unixtools.nix
+index b4f708ad5651..b7fea20b76bc 100644
+--- a/pkgs/top-level/unixtools.nix
++++ b/pkgs/top-level/unixtools.nix
+@@ -19,7 +19,7 @@ let
+       provider = providers.${stdenv.hostPlatform.parsed.kernel.name} or providers.linux;
+       bin = "${getBin provider}/bin/${cmd}";
+       manpage = "${getOutput "man" provider}/share/man/man1/${cmd}.1.gz";
+-    in runCommand "${cmd}-${version}" {
++    in runCommand "${cmd}-${provider.name}" {
+       meta = {
+         priority = 10;
+         platforms = lib.platforms.${stdenv.hostPlatform.parsed.kernel.name} or lib.platforms.all;
+@@ -43,7 +43,7 @@ let
+ 
+   # more is unavailable in darwin
+   # so we just use less
+-  more_compat = runCommand "more-${version}" {} ''
++  more_compat = runCommand "more-${pkgs.less.name}" {} ''
+     mkdir -p $out/bin
+     ln -s ${pkgs.less}/bin/less $out/bin/more
+   '';
