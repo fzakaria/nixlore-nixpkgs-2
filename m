@@ -1,57 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hikari: 2.3.1 -> 2.3.2, cleanup
-Date: Sat, 24 Jul 2021 04:04:47 +0000
-Message-ID: <131302.patch.1856387636e7@nixpkgs.nixlore.dev>
-In-Reply-To: <131302@nixpkgs.nixlore.dev>
-References: <131302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pidgin-indicator: init at 1.0.1
+Date: Sat, 24 Jul 2021 04:32:45 +0000
+Message-ID: <131303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131302/commits/1856387636e71d579dfe2a5f67c6220db4e500b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131303
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/hikari/default.nix        | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/window-managers/hikari/default.nix b/pkgs/applications/window-managers/hikari/default.nix
-index a9545757d792..5ee2c8c35e49 100644
---- a/pkgs/applications/window-managers/hikari/default.nix
-+++ b/pkgs/applications/window-managers/hikari/default.nix
-@@ -1,8 +1,8 @@
--{ lib, stdenv, fetchzip, fetchpatch,
--  pkg-config, bmake,
--  cairo, glib, libevdev, libinput, libxkbcommon, linux-pam, pango, pixman,
--  libucl, wayland, wayland-protocols, wlroots, mesa,
--  features ? {
-+{ lib, stdenv, fetchzip
-+, pkg-config, bmake
-+, cairo, glib, libevdev, libinput, libxkbcommon, linux-pam, pango, pixman
-+, libucl, wayland, wayland-protocols, wlroots, mesa
-+, features ? {
-     gammacontrol = true;
-     layershell   = true;
-     screencopy   = true;
-@@ -10,17 +10,13 @@
-   }
- }:
- 
--let
-+stdenv.mkDerivation rec {
-   pname = "hikari";
--  version = "2.3.1";
--in
--
--stdenv.mkDerivation {
--  inherit pname version;
-+  version = "2.3.2";
- 
-   src = fetchzip {
-     url = "https://hikari.acmelabs.space/releases/${pname}-${version}.tar.gz";
--    sha256 = "sha256-o6YsUATcWHSuAEfU7WnwxKNxRNuBt069qCv0FKDWStg=";
-+    sha256 = "sha256-At4b6mkArKe6knNWouLdZ9v8XhfHaUW+aB+CHyEBg8o=";
-   };
- 
-   nativeBuildInputs = [ pkg-config bmake ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131303
+base-commit: 270afc54e1520caa0f34dc0e8b01362ed31f2688
