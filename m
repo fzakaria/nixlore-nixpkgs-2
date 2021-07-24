@@ -1,34 +1,88 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mars-mips: init at 4.5
-Date: Sat, 24 Jul 2021 13:01:11 +0000
-Message-ID: <131337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mars-mips: init at 4.5
+Date: Sat, 24 Jul 2021 13:01:12 +0000
+Message-ID: <131337.patch.5a81d98c8d05@nixpkgs.nixlore.dev>
+In-Reply-To: <131337@nixpkgs.nixlore.dev>
+References: <131337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131337/commits/5a81d98c8d05ef06f3bfdfdb821414a7d8de7afc
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the MARS MIPS simulator and IDE
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131337
-base-commit: 404cd360c2607bcfe8d05a7d5ae609d6605f7e22
+ pkgs/development/tools/mars-mips/default.nix | 49 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/tools/mars-mips/default.nix
+
+diff --git a/pkgs/development/tools/mars-mips/default.nix b/pkgs/development/tools/mars-mips/default.nix
+new file mode 100644
+index 000000000000..6bca1fa64eee
+--- /dev/null
++++ b/pkgs/development/tools/mars-mips/default.nix
+@@ -0,0 +1,49 @@
++{ lib, stdenvNoCC, fetchurl, makeWrapper, copyDesktopItems, makeDesktopItem, unzip, imagemagick, jre }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "mars-mips";
++  version = "4.5";
++
++  src = fetchurl {
++    url = "https://courses.missouristate.edu/KenVollmar/MARS/MARS_${lib.replaceStrings ["."] ["_"] version}_Aug2014/Mars${lib.replaceStrings ["."] ["_"] version}.jar";
++    sha256 = "15kh1fahkkbbf4wvb6ijzny4fi5dh4pycxyzp5325dm2ddkhnd5c";
++  };
++
++  dontUnpack = true;
++
++  nativeBuildInputs = [ makeWrapper copyDesktopItems unzip imagemagick ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      desktopName = "MARS";
++      exec = "mars-mips";
++      icon = "mars-mips";
++      comment = "An IDE for programming in MIPS assembly language";
++      categories = "Development;IDE;";
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    export JAR=$out/share/java/${pname}/${pname}.jar
++    install -D $src $JAR
++    makeWrapper ${jre}/bin/java $out/bin/${pname} \
++      --add-flags "-jar $JAR"
++
++    unzip ${src} images/MarsThumbnail.gif
++    mkdir -p $out/share/pixmaps
++    convert images/MarsThumbnail.gif $out/share/pixmaps/mars-mips.png
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "An IDE for programming in MIPS assembly language intended for educational-level use";
++    homepage = "https://courses.missouristate.edu/KenVollmar/MARS/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ angustrau ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 066abf31ea47..b7fa5c370475 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6977,6 +6977,8 @@ in
+ 
+   marktext = callPackage ../applications/misc/marktext { };
+ 
++  mars-mips = callPackage ../development/tools/mars-mips { };
++
+   mawk = callPackage ../tools/text/mawk { };
+ 
+   mb2md = callPackage ../tools/text/mb2md { };
