@@ -1,34 +1,26 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/syncoid: split in multiple systemd services and harden them
-Date: Sat, 24 Jul 2021 06:45:24 +0000
-Message-ID: <98455.c886009286@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jul 2021 09:20:34 +0000
+Message-ID: <98455.c886025929@nixpkgs.nixlore.dev>
 In-Reply-To: <98455@nixpkgs.nixlore.dev>
 References: <98455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98455#issuecomment-886009286
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98455#issuecomment-886025929
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ju1m 
-
-I've tested this, it seems to work, but some of the locking down seems to cause warnings (not errors though).
+@etu, oh, right, this is an important warning: syncoid [calls `ps`](https://github.com/jimsalterjrs/sanoid/blob/9c0a0e78226a31025743cda464801e18438b469e/syncoid#L1122) to detect whether there is already a `zfs receive` on the receiving dataset. This is caused by my recent addition of `ProcSubset=pid`:
 
 ```
-Jul 24 08:42:26 fenchurch zed[30343]: eid=179 class=history_event pool='zroot'
-Jul 24 08:42:27 fenchurch syncoid[30341]: WARN: lzop not available on source ssh:-S /tmp/syncoid-root@vps05.elis.nu-1627108946 root@vps05.elis.nu- sync will continue without compression.
-Jul 24 08:42:27 fenchurch syncoid[30341]: WARN: mbuffer not available on source ssh:-S /tmp/syncoid-root@vps05.elis.nu-1627108946 root@vps05.elis.nu - sync will continue without source buffering.
-Jul 24 08:42:28 fenchurch syncoid[30383]: Error: /proc must be mounted
-Jul 24 08:42:28 fenchurch syncoid[30383]:   To mount /proc at boot you need an /etc/fstab line like:
-Jul 24 08:42:28 fenchurch syncoid[30383]:       proc   /proc   proc    defaults
-Jul 24 08:42:28 fenchurch syncoid[30383]:   In the meantime, run "mount proc /proc -t proc"
-Jul 24 08:42:28 fenchurch syncoid[30341]: NEWEST SNAPSHOT: autosnap_2021-07-24_06:30:07_frequently
-Jul 24 08:42:28 fenchurch syncoid[30393]: Error: /proc must be mounted
-Jul 24 08:42:28 fenchurch syncoid[30393]:   To mount /proc at boot you need an /etc/fstab line like:
-Jul 24 08:42:28 fenchurch syncoid[30393]:       proc   /proc   proc    defaults
-Jul 24 08:42:28 fenchurch syncoid[30393]:   In the meantime, run "mount proc /proc -t proc"
+$ sudo systemd-run --pipe -p DynamicUser=true -p ProcSubset=pid ps -Ao args=
+Running as unit: run-u10883.service
+Error: /proc must be mounted
+  To mount /proc at boot you need an /etc/fstab line like:
+      proc   /proc   proc    defaults
+  In the meantime, run "mount proc /proc -t proc"
 ```
-
-This is not the case when pushing the snapshots to a remote host, only when pulling snapshots from a remote host.
+I am also relaxing `ProtectProc=invisible` back to `ProtectProc=default` to let `ps` have access to all the processes.
+Thanks!
