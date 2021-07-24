@@ -1,33 +1,72 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pidgin-indicator: init at 1.0.1
-Date: Sat, 24 Jul 2021 04:32:45 +0000
-Message-ID: <131303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pidgin-indicator: init at 1.0.1
+Date: Sat, 24 Jul 2021 04:32:46 +0000
+Message-ID: <131303.patch.15873b09f866@nixpkgs.nixlore.dev>
+In-Reply-To: <131303@nixpkgs.nixlore.dev>
+References: <131303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131303/commits/15873b09f8664e2344fbadba9be8498adcc5a611
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131303
-base-commit: 270afc54e1520caa0f34dc0e8b01362ed31f2688
+ .../pidgin-indicator/default.nix              | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix
+
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix
+new file mode 100644
+index 000000000000..9afdee8cda16
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix
+@@ -0,0 +1,33 @@
++{ autoreconfHook
++, fetchFromGitHub
++, glib
++, intltool
++, lib
++, libappindicator-gtk2
++, libtool
++, pidgin
++, stdenv
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pidgin-indicator";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "philipl";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-CdA/aUu+CmCRbVBKpJGydicqFQa/rEsLWS3MBKlH2/M=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ glib intltool libappindicator-gtk2 libtool pidgin ];
++
++  meta = with lib; {
++    description = "An AppIndicator and KStatusNotifierItem Plugin for Pidgin";
++    homepage = "https://github.com/philipl/pidgin-indicator";
++    maintainers = with maintainers; [ imalison ];
++    license = licenses.gpl2;
++    platforms = with platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 066abf31ea47..394cf8ea69aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26445,6 +26445,8 @@ in
+     plugins = [];
+   };
+ 
++  pidgin-indicator = callPackage ../applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator { };
++
+   pidgin-latex = callPackage ../applications/networking/instant-messengers/pidgin-plugins/pidgin-latex {
+     texLive = texlive.combined.scheme-basic;
+   };
