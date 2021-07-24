@@ -1,15 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZnapZend throws internal error when attempting to send snapshots since 20.09
-Date: Fri, 23 Jul 2021 08:36:11 +0000
-Message-ID: <106662.c885488282@nixpkgs.nixlore.dev>
-In-Reply-To: <106662@nixpkgs.nixlore.dev>
-References: <106662@nixpkgs.nixlore.dev>
+Subject: Re: Align JDK packages
+Date: Sat, 24 Jul 2021 06:15:58 +0000
+Message-ID: <106716.c886006910@nixpkgs.nixlore.dev>
+In-Reply-To: <106716@nixpkgs.nixlore.dev>
+References: <106716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106662#issuecomment-885488282
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106716#issuecomment-886006910
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaldonir The upstream bug was fixed in  v0.21.0. Can we close this issue once znapzend in nixpkgs is bumped?
+#110567 has been merged :tada:.
