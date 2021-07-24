@@ -1,34 +1,29 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] subsonic: remove phases
-Date: Sat, 24 Jul 2021 21:14:21 +0000
-Message-ID: <131387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] subsonic: remove phases
+Date: Sat, 24 Jul 2021 21:14:22 +0000
+Message-ID: <131387.patch.15b29ec38cee@nixpkgs.nixlore.dev>
+In-Reply-To: <131387@nixpkgs.nixlore.dev>
+References: <131387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131387/commits/15b29ec38ceeaae1a4e13f7a8be2c767937ba2a4
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131387
-base-commit: fbf61871eee7d7bf3d4130179a5bf02f847b94da
+ pkgs/servers/misc/subsonic/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/servers/misc/subsonic/default.nix b/pkgs/servers/misc/subsonic/default.nix
+index 4c5ea3fe6c6c..8e04dcb1cb98 100644
+--- a/pkgs/servers/misc/subsonic/default.nix
++++ b/pkgs/servers/misc/subsonic/default.nix
+@@ -33,6 +33,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ telotortium ];
+     platforms = platforms.unix;
+   };
+-
+-  phases = ["unpackPhase" "installPhase"];
+ }
