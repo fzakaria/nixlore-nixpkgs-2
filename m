@@ -1,15 +1,20 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] finalfusion-utils: 0.12.0 -> 0.13.0
-Date: Sat, 24 Jul 2021 12:47:49 +0000
-Message-ID: <131177.merged.1627130869@nixpkgs.nixlore.dev>
-In-Reply-To: <131177@nixpkgs.nixlore.dev>
-References: <131177@nixpkgs.nixlore.dev>
+Subject: $language.withoutPackages
+Date: Sat, 24 Jul 2021 12:49:19 +0000
+Message-ID: <131334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131177
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131334
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cb9eabf96f1ff44d48d232accaac98ea6ff3a1e.
+It would be interesting to have `python.withoutPackages [ ... ]`, `perl.withoutPackages [ ... ]`
+
+Similar to `.withPackages` in some sense, but removing the packages bundled into `python` and `perl` by default.
+
+There are really tons of garbage: support for far-east languages (tens of megabytes), ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/131334
