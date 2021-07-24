@@ -1,30 +1,37 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] swftools: unmark as broken
-Date: Sat, 24 Jul 2021 03:05:25 +0000
-Message-ID: <131298.patch.eb07e28d0f22@nixpkgs.nixlore.dev>
-In-Reply-To: <131298@nixpkgs.nixlore.dev>
-References: <131298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] vulkan: 1.2.176 -> 1.2.182
+Date: Sat, 24 Jul 2021 03:12:11 +0000
+Message-ID: <131299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131298/commits/eb07e28d0f220021465e1a70253cc70672cca53c
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131299
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/swftools/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Based on and superseding https://github.com/NixOS/nixpkgs/pull/122061
 
-diff --git a/pkgs/tools/video/swftools/default.nix b/pkgs/tools/video/swftools/default.nix
-index 6867869a0a9d..c48d684d3fcc 100644
---- a/pkgs/tools/video/swftools/default.nix
-+++ b/pkgs/tools/video/swftools/default.nix
-@@ -19,7 +19,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Only;
-     maintainers = [ maintainers.koral ];
-     platforms = lib.platforms.unix;
--    broken = true;
-     knownVulnerabilities = [
-       "CVE-2017-10976"
-       "CVE-2017-11096"
+CC @kira-bruneau
+
+###### Things done
+
+closes #122061
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131299
+base-commit: 6ada8de2c753cab2486d851bd4203db2bf4486cb
