@@ -1,27 +1,27 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.cubical: 0.2 -> 0.3pred5030a9
-Date: Sat, 24 Jul 2021 08:03:15 +0000
-Message-ID: <131226.rc675966269@nixpkgs.nixlore.dev>
-In-Reply-To: <131226.rc675871515@nixpkgs.nixlore.dev>
-References: <131226@nixpkgs.nixlore.dev> <131226.rc675871515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin-indicator: init at 1.0.1
+Date: Sat, 24 Jul 2021 08:06:23 +0000
+Message-ID: <131303.rc675966517@nixpkgs.nixlore.dev>
+In-Reply-To: <131303.rc675964508@nixpkgs.nixlore.dev>
+References: <131303@nixpkgs.nixlore.dev> <131303.rc675964508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131226#discussion_r675966269
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131303#discussion_r675966517
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
-> @@ -1,16 +1,14 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
->      owner = "agda";
-> -    rev = "v${version}";
-> -    sha256 = "07qlp2f189jvzbn3aqvpqk2zxpkmkxhhkjsn62iq436kxqj3z6c2";
-> +    rev = "d5030a9c89070255fc575add4e9f37b97e6a0c0c";
-> +    sha256 = "18achbxap4ikydigmz3m3xjfn3i9dw4rn8yih82vrlc01j02nqpi";
->    };
->  
->    LC_ALL = "en_US.UTF-8";
+> +    sha256 = "sha256-CdA/aUu+CmCRbVBKpJGydicqFQa/rEsLWS3MBKlH2/M=";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +  buildInputs = [ glib intltool libappindicator-gtk2 libtool pidgin ];
+> +
+> +  meta = {
+> +    description = "A AppIndicator/KStatusNotifierItem Plugin for Pidgin";
 
-Ah looks like the fix is already in, great!
+I mean its not clear which should be used. An does not work with KStatusNotifierItem. Seems like either choice is valid to me.
