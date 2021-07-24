@@ -1,36 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.26.77 -> 1.27.108
-Date: Sat, 24 Jul 2021 15:32:53 +0000
-Message-ID: <131354.patch.f7a21cfb1fb8@nixpkgs.nixlore.dev>
-In-Reply-To: <131354@nixpkgs.nixlore.dev>
-References: <131354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hydrus: Update and improve package
+Date: Sat, 24 Jul 2021 15:35:52 +0000
+Message-ID: <131298.c886069403@nixpkgs.nixlore.dev>
+In-Reply-To: <131298@nixpkgs.nixlore.dev>
+References: <131298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131354/commits/f7a21cfb1fb8706331a1ae89b5c2c6637dee5987
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131298#issuecomment-886069403
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@r-rmcgibbo (I know it's a bot)
+> Result of `nixpkgs-review pr 131298` at [b80d0a6](https://github.com/NixOS/nixpkgs/commit/b80d0a6b920c5032c8e3f84a39b1d6a95bc26a43) run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 3 packages built successfully:
+> 1 suggestion:
+> 
+>     * warning: [duplicate-check-inputs](https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md)
+>       Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+>       Detected duplicates:
+>       
+>       * python3.9-nose-1.3.7
+>       
+>       Near pkgs/applications/graphics/hydrus/default.nix:53:3:
+>       ```
+>          |
+>       53 |   checkInputs = with pythonPackages; [  mock httmock nose ];
+>          |   ^
+>       ```
+>       
+>       Near pkgs/applications/graphics/hydrus/default.nix:27:3:
+>       ```
+>          |
+>       27 |   propagatedBuildInputs = with pythonPackages; [
+>          |   ^
+>       ```
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 7bbbbe082d95..43e62ea049ef 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -90,11 +90,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.26.77";
-+  version = "1.27.108";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "tV/VseU+IncvM3gdrmqkYLPClbsf2kSvIAZj0Ylz2Rw=";
-+    sha256 = "Lz6rNTRoxt/UQFMQ9vurFhXWUshLDfWMxFON4nXfIiY=";
-   };
- 
-   dontConfigure = true;
+removing nose from checkInputs causes the tests to fail
