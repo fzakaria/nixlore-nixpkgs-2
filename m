@@ -1,45 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "guilhermehas" <guilhermehas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: 20210202 -> 20210722
-Date: Sat, 24 Jul 2021 00:54:29 +0000
-Message-ID: <131206.c885977649@nixpkgs.nixlore.dev>
-In-Reply-To: <131206@nixpkgs.nixlore.dev>
-References: <131206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.cubical: 0.2 -> 0.3pred5030a9
+Date: Sat, 24 Jul 2021 01:00:51 +0000
+Message-ID: <131226.rc675924905@nixpkgs.nixlore.dev>
+In-Reply-To: <131226.rc675871515@nixpkgs.nixlore.dev>
+References: <131226@nixpkgs.nixlore.dev> <131226.rc675871515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131206#issuecomment-885977649
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131226#discussion_r675924905
+X-GitHub-Login: guilhermehas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131206` at 514ab981 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
+> @@ -1,16 +1,14 @@
+> [...]
+>      owner = "agda";
+> -    rev = "v${version}";
+> -    sha256 = "07qlp2f189jvzbn3aqvpqk2zxpkmkxhhkjsn62iq436kxqj3z6c2";
+> +    rev = "d5030a9c89070255fc575add4e9f37b97e6a0c0c";
+> +    sha256 = "18achbxap4ikydigmz3m3xjfn3i9dw4rn8yih82vrlc01j02nqpi";
+>    };
+>  
+>    LC_ALL = "en_US.UTF-8";
 
-  2 packages marked as broken and skipped:
-
-- spring
-- springLobby
-
-  394 packages skipped due to time constraints:
-
-- adapta-gtk-theme
-- alfis
-- almanah
-- apostrophe
-- appgate-sdp
-- arc-theme
-- arx-libertatis
-- asciidoc-full
-- asciidoc-full-with-plugins
-- astroid
-- ...
-
-  8 packages built successfully:
-
-- blueman
-- dhcp
-- firehol
-- iputils
-- networkmanager
-- networkmanager098
-- pipework
-- unixtools.ping
+it builds. But if you try to use the library, not everything is compiled.
