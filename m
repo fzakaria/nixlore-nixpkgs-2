@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswan: refactor to load from GitHub instead of archives
-Date: Sat, 24 Jul 2021 19:22:07 +0000
-Message-ID: <130958.rc676035357@nixpkgs.nixlore.dev>
-In-Reply-To: <130958.patch.33582ac414a8@nixpkgs.nixlore.dev>
-References: <130958@nixpkgs.nixlore.dev> <130958.patch.33582ac414a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 14.0.5 -> 14.1.0
+Date: Sat, 24 Jul 2021 21:31:53 +0000
+Message-ID: <131017.c886113659@nixpkgs.nixlore.dev>
+In-Reply-To: <131017@nixpkgs.nixlore.dev>
+References: <131017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130958#discussion_r676035357
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131017#issuecomment-886113659
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
-> @@ -19,14 +19,16 @@ stdenv.mkDerivation rec {
-> [...]
-> 
-> -  src = fetchurl {
-> -    url = "https://download.strongswan.org/${pname}-${version}.tar.bz2";
-> -    sha256 = "034rd6kr1bmnvj8rg2kcxdjb0cgj3dn9310mmm94j1awxan71byr";
-> +  src = fetchFromGitHub {
-> +    owner = "strongswan";
-> +    repo = "strongswan";
-> +    rev = "${version}";
+I don't think that's fair. The point is to prioritize keeping important packages that are likely to pose security risks up-to-date in stable. GitLab is one of those packages. We're not a big team keeping GitLab updated in NixOS, so yes, diverging branches can significantly impact our ability to keep it up-to-date. In case updating the package would cause major breakage, we wouldn't backport the update to stable.
 
-```suggestion
-    rev = version;
-```
+As for why I'm not just running off of master on my production system - severely breaking changes get added to master, which can affect the stability and availability of packages for extended periods of time. Compiler updates, changes to how frameworks are handled, breaking major version upgrades of core dependencies, etc. I want to run a secure and up-to-date version of GitLab, a leaf package, on a stable base.
