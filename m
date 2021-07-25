@@ -1,33 +1,15 @@
-From: "Matthew Leach" <dev@mattleach.net>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] gpredict: use hamlib 4.2
-Date: Sun, 25 Jul 2021 12:48:59 +0000
-Message-ID: <131471.patch.a7fe887c538a@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] Merge pull request #131247 from shlevy/org-roam-v2
+Date: Sun, 25 Jul 2021 12:49:00 +0000
+Message-ID: <131471.patch.fa213ea49e60@nixpkgs.nixlore.dev>
 In-Reply-To: <131471@nixpkgs.nixlore.dev>
 References: <131471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/a7fe887c538a25674a2960489895a992fe841d21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/fa213ea49e60a2810a9e20f3a4a1df6d744868eb
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 53727238adbe..2e3ea88125ce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5471,7 +5471,9 @@ in
- 
-   gpp = callPackage ../development/tools/gpp { };
- 
--  gpredict = callPackage ../applications/science/astronomy/gpredict { };
-+  gpredict = callPackage ../applications/science/astronomy/gpredict {
-+    hamlib = hamlib_4;
-+  };
- 
-   gptfdisk = callPackage ../tools/system/gptfdisk { };
- 
+[nixlore: commit fa213ea49e60a2810a9e20f3a4a1df6d744868eb is a merge and has no patch of its own.]
