@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.9.27 -> 0.10.1
-Date: Sun, 25 Jul 2021 04:35:51 +0000
-Message-ID: <131415.r714276916@nixpkgs.nixlore.dev>
-In-Reply-To: <131415@nixpkgs.nixlore.dev>
-References: <131415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] corehunt: init at 4.2.0
+Date: Sun, 25 Jul 2021 04:36:54 +0000
+Message-ID: <131093.c886145545@nixpkgs.nixlore.dev>
+In-Reply-To: <131093@nixpkgs.nixlore.dev>
+References: <131093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131415#pullrequestreview-714276916
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131093#issuecomment-886145545
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+shit
