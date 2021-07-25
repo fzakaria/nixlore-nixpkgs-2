@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flint: 2.7.1 -> 2.8.0
-Date: Sun, 25 Jul 2021 05:54:53 +0000
-Message-ID: <131423.patch.a9bb83f86259@nixpkgs.nixlore.dev>
-In-Reply-To: <131423@nixpkgs.nixlore.dev>
-References: <131423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nttcp: init at 1.47
+Date: Sun, 25 Jul 2021 06:00:55 +0000
+Message-ID: <131424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131423/commits/a9bb83f86259d4c73f8c8710d96dfa1a94a1a6bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131424
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/flint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/flint/default.nix b/pkgs/development/libraries/flint/default.nix
-index 7f814461f282..e9470986c73a 100644
---- a/pkgs/development/libraries/flint/default.nix
-+++ b/pkgs/development/libraries/flint/default.nix
-@@ -12,11 +12,11 @@ assert withBlas -> openblas != null && blas.implementation == "openblas" && lapa
- 
- stdenv.mkDerivation rec {
-   pname = "flint";
--  version = "2.7.1";
-+  version = "2.8.0";
- 
-   src = fetchurl {
-     url = "http://www.flintlib.org/flint-${version}.tar.gz";
--    sha256 = "07j8r96kdzp19cy3a5yvpjxf90mkd6103yr2n42qmpv7mgcjyvhq";
-+    sha256 = "sha256-WEI1zcOdd52ZIOrvFv4ITzwm/+7qADo//2SiCg8zRJ4=";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131424
+base-commit: b400b6f91d0cc62a29f79e3dd8494cf93a7412ca
