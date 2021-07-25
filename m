@@ -1,29 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison: add desktop file
-Date: Sun, 25 Jul 2021 14:56:20 +0000
-Message-ID: <131413.c886213693@nixpkgs.nixlore.dev>
-In-Reply-To: <131413@nixpkgs.nixlore.dev>
-References: <131413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Kernels 2021-07-25
+Date: Sun, 25 Jul 2021 15:01:17 +0000
+Message-ID: <131484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131413#issuecomment-886213693
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131484
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131413` at 7b95bd01 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 packages built successfully:
-
-- unison
-- usync
-
---------
-
-Result of `nixpkgs-review pr 131413` at 7b95bd01 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- unison
-- usync
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131484
+base-commit: e731250332709eed4384c1176cc176eb217fc55f
