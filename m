@@ -1,27 +1,20 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitter: init at unstable-2021-07-18
-Date: Sun, 25 Jul 2021 09:29:34 +0000
-Message-ID: <131255.c886173537@nixpkgs.nixlore.dev>
-In-Reply-To: <131255@nixpkgs.nixlore.dev>
-References: <131255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] lrzsz: add patch for CVE-2018-10195
+Date: Sun, 25 Jul 2021 09:30:26 +0000
+Message-ID: <131451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131255#issuecomment-886173537
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131451
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe I'm doing it wrong but the executable does not seem to work properly:
-> 
-> ```
-> [nix-shell:~/.cache/nixpkgs-review/pr-131255]$ nitter
-> io.nim(849)              readFile
-> Error: unhandled exception: cannot open: public/md/about.md [IOError]
-> 
-> [nix-shell:~/.cache/nixpkgs-review/pr-131255]$ nitter --help
-> io.nim(849)              readFile
-> Error: unhandled exception: cannot open: public/md/about.md [IOError]
-> ```
+Bot-based backport to `release-21.05`, triggered by a label in #131377.
 
-Nitter needs to be run in a folder that contains `public` folder (found in the derivation output) and [nitter.conf](https://github.com/zedeus/nitter/blob/master/nitter.conf). I have no idea on how to do that cleanly. Should I symlink everything in `/var/lib/nitter` then run nitter inside this folder?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131451
+base-commit: 1eafebd452a99cc84d7f5791ae72432b0b93433f
