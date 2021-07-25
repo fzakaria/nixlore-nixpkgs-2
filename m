@@ -1,54 +1,70 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] ocamlPackages.lwt: remove unnecessary dependency on OMP
-Date: Sun, 25 Jul 2021 12:50:03 +0000
-Message-ID: <131471.patch.629e644af284@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_100/100]_ocamlPackages.graphql=5Fppx:_1.0.1_=E2=86=92_1.?= =?utf-8?q?2.0?=
+Date: Sun, 25 Jul 2021 12:50:04 +0000
+Message-ID: <131471.patch.451dc01e1c40@nixpkgs.nixlore.dev>
 In-Reply-To: <131471@nixpkgs.nixlore.dev>
 References: <131471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/629e644af2846376f1811f0d38b793b6cb42035b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/451dc01e1c404175270e26d97ad0ba1b023be633
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/lwt/default.nix | 4 ++--
- pkgs/top-level/ocaml-packages.nix              | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ .../ocaml-modules/graphql_ppx/default.nix     | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
-index b0f73546eed9..7d6424564d2f 100644
---- a/pkgs/development/ocaml-modules/lwt/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt/default.nix
-@@ -1,5 +1,5 @@
- { lib, fetchzip, pkg-config, ncurses, libev, buildDunePackage, ocaml
--, cppo, dune-configurator, ocaml-migrate-parsetree, ocplib-endian, result
-+, cppo, dune-configurator, ocplib-endian, result
- , mmap, seq
- , ocaml-syntax-shims
- }:
-@@ -18,7 +18,7 @@ buildDunePackage rec {
+diff --git a/pkgs/development/ocaml-modules/graphql_ppx/default.nix b/pkgs/development/ocaml-modules/graphql_ppx/default.nix
+index f75465e99a27..aa149d60e4d8 100644
+--- a/pkgs/development/ocaml-modules/graphql_ppx/default.nix
++++ b/pkgs/development/ocaml-modules/graphql_ppx/default.nix
+@@ -1,32 +1,37 @@
+-{ lib, buildDunePackage, fetchFromGitHub, alcotest, cppo
+-, ocaml-migrate-parsetree, ppx_tools_versioned, reason, yojson }:
++{ lib, buildDunePackage, fetchFromGitHub, alcotest, reason
++, ppxlib
++, yojson }:
+ 
+ buildDunePackage rec {
+   pname = "graphql_ppx";
+-  version = "1.0.1";
++  version = "1.2.0";
+ 
+-  minimumOCamlVersion = "4.06";
++  minimalOCamlVersion = "4.08";
+ 
+   src = fetchFromGitHub {
+     owner = "reasonml-community";
+     repo = "graphql-ppx";
+     rev = "v${version}";
+-    sha256 = "0lvmv1sb0ca9mja6di1dbmsgjqgj3w9var4amv1iz9nhwjjx4cpi";
++    sha256 = "1fymmvk616wv5xkwfdmqibdgfl47ry6idc5wfh20a3mz9mpaa13s";
    };
  
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ cppo dune-configurator ocaml-migrate-parsetree ]
-+  buildInputs = [ cppo dune-configurator ]
-    ++ optional (!versionAtLeast ocaml.version "4.08") ocaml-syntax-shims
-    ++ optional (!versionAtLeast ocaml.version "4.07") ncurses;
-   propagatedBuildInputs = [ libev mmap ocplib-endian seq result ];
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 2e8a4fa59d1e..200743944eeb 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -623,9 +623,7 @@ let
-       inherit (pkgs) file;
-     };
+-  propagatedBuildInputs =
+-    [ cppo ocaml-migrate-parsetree ppx_tools_versioned reason yojson ];
++  buildInputs = [ ppxlib ];
  
--    lwt = callPackage ../development/ocaml-modules/lwt {
--      ocaml-migrate-parsetree = ocaml-migrate-parsetree-2;
--    };
-+    lwt = callPackage ../development/ocaml-modules/lwt { };
+-  checkInputs = lib.optional doCheck alcotest;
++  propagatedBuildInputs = [
++    reason
++    yojson
++  ];
  
-     lwt-canceler = callPackage ../development/ocaml-modules/lwt-canceler { };
+-  doCheck = false;
++  checkInputs = [ alcotest ];
++
++  doCheck = true;
  
+   useDune2 = true;
+ 
+   meta = {
+     homepage = "https://github.com/reasonml-community/graphql_ppx";
+     description = "GraphQL PPX rewriter for Bucklescript/ReasonML";
+-    license = lib.licenses.bsd3;
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ Zimmi48 jtcoolen ];
+   };
+ }
