@@ -1,43 +1,65 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] evcc: init at 0.107.0; nixos/evcc: init; nixos/tests/evcc: init
-Date: Sun, 25 Jul 2021 13:15:44 +0000
-Message-ID: <131475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] enumer: init at 1.5.7
+Date: Sun, 25 Jul 2021 13:15:45 +0000
+Message-ID: <131475.patch.45c65058c03f@nixpkgs.nixlore.dev>
+In-Reply-To: <131475@nixpkgs.nixlore.dev>
+References: <131475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475/commits/45c65058c03ff13f9e242be565a8222f16c70969
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/andig/evcc
-
-Electrovehicular charge controller software.
-
-- [x] Testing
-- [x] Module
-- [x] Test
-
-A minimal test was added to see if the service starts up with a dummy config and is reachable.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131475
-base-commit: aee7510bf1c4942b3ce0f73ed69476c21b896fc4
+ pkgs/tools/misc/enumer/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/misc/enumer/default.nix
+
+diff --git a/pkgs/tools/misc/enumer/default.nix b/pkgs/tools/misc/enumer/default.nix
+new file mode 100644
+index 000000000000..c7e7818d09ef
+--- /dev/null
++++ b/pkgs/tools/misc/enumer/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, buildGoModule
++}:
++
++buildGoModule rec {
++  pname = "enumer";
++  version = "1.5.7";
++
++  src = fetchFromGitHub {
++    owner = "dmarkham";
++    repo = "enumer";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-2fVWrrWOiCtg7I3Lul2PgQ2u/qDEDioPSB61Tp0rfEo=";
++  };
++
++  vendorSha256 = "sha256-BmFv0ytRnjaB7z7Gb+38Fw2ObagnaFMnMhlejhaGxsk=";
++
++  meta = with lib; {
++    description = "Go tool to auto generate methods for enums";
++    homepage = "https://github.com/dmarkham/enumer";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f48ad8215f6..d7f643caa002 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -480,6 +480,8 @@ with pkgs;
+ 
+   efficient-compression-tool = callPackage ../tools/compression/efficient-compression-tool { };
+ 
++  enumer = callPackage ../tools/misc/enumer { };
++
+   evans = callPackage ../development/tools/evans { };
+ 
+   expressvpn = callPackage ../applications/networking/expressvpn { };
