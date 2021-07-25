@@ -1,17 +1,15 @@
-From: "joscha" <joscha@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper: add `--add-post-flags arg`
-Date: Sun, 25 Jul 2021 09:58:35 +0000
-Message-ID: <131170.c886176463@nixpkgs.nixlore.dev>
-In-Reply-To: <131170@nixpkgs.nixlore.dev>
-References: <131170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs:octaveFull: darwin fixes
+Date: Sun, 25 Jul 2021 10:08:50 +0000
+Message-ID: <131379.c886177650@nixpkgs.nixlore.dev>
+In-Reply-To: <131379@nixpkgs.nixlore.dev>
+References: <131379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131170#issuecomment-886176463
-X-GitHub-Login: joscha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131379#issuecomment-886177650
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The name of the package/program that is modified should be mentioned in the commit title
-
-Happy to fix all of that up! Is the general direction acceptable you think? E.g. is there a chance to get this in?
+Thanks for the PR!
