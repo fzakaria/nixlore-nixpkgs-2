@@ -1,37 +1,21 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] chromium: Check the text rendering
-Date: Sun, 25 Jul 2021 09:43:52 +0000
-Message-ID: <131453.patch.2eaf9b409a9f@nixpkgs.nixlore.dev>
-In-Reply-To: <131453@nixpkgs.nixlore.dev>
-References: <131453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.motioneye-client: 0.3.9 -> 0.3.10
+Date: Sun, 25 Jul 2021 09:43:59 +0000
+Message-ID: <131434.c886174949@nixpkgs.nixlore.dev>
+In-Reply-To: <131434@nixpkgs.nixlore.dev>
+References: <131434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131453/commits/2eaf9b409a9f71f425ffe66faf5fa6ecd0bddbc1
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131434#issuecomment-886174949
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should catch regressions like #131074 in the future. In that case a
-glibc update caused a regression that caused most of the text to become
-invisible (just not the "Web Store" we've already been checking for).
+Result of `nixpkgs-review pr 131434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 11400dcd65ed95292d7ac7cb30912e15ec4cf8e1)
----
- nixos/tests/chromium.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+  3 packages built:
 
-diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
-index d2a8f276f120..752c8bef31df 100644
---- a/nixos/tests/chromium.nix
-+++ b/nixos/tests/chromium.nix
-@@ -239,7 +239,8 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
- 
- 
-     with test_new_win("gpu_info", "chrome://gpu", "chrome://gpu"):
--        pass
-+        # To check the text rendering (catches regressions like #131074):
-+        machine.wait_for_text("Graphics Feature Status")
- 
- 
-     machine.shutdown()
+- home-assistant
+- python38Packages.motioneye-client
+- python39Packages.motioneye-client
