@@ -1,72 +1,62 @@
-From: "Ivan Malison" <IvanMalison@gmail.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] pidgin-indicator: init at 1.0.1
-Date: Sun, 25 Jul 2021 12:49:44 +0000
-Message-ID: <131471.patch.15873b09f866@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] regenkfs: init at unstable-2020-10-17
+Date: Sun, 25 Jul 2021 12:49:45 +0000
+Message-ID: <131471.patch.e159380cc282@nixpkgs.nixlore.dev>
 In-Reply-To: <131471@nixpkgs.nixlore.dev>
 References: <131471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/15873b09f8664e2344fbadba9be8498adcc5a611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/e159380cc282c72c3ab2f7ca338135b74a81afd1
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pidgin-indicator/default.nix              | 33 +++++++++++++++++++
+ .../tools/knightos/regenkfs/default.nix       | 23 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/tools/knightos/regenkfs/default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix
+diff --git a/pkgs/development/tools/knightos/regenkfs/default.nix b/pkgs/development/tools/knightos/regenkfs/default.nix
 new file mode 100644
-index 000000000000..9afdee8cda16
+index 000000000000..1e8b992dfe09
 --- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator/default.nix
-@@ -0,0 +1,33 @@
-+{ autoreconfHook
-+, fetchFromGitHub
-+, glib
-+, intltool
-+, lib
-+, libappindicator-gtk2
-+, libtool
-+, pidgin
-+, stdenv
-+}:
++++ b/pkgs/development/tools/knightos/regenkfs/default.nix
+@@ -0,0 +1,23 @@
++{ lib, fetchFromGitHub, rustPlatform }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "pidgin-indicator";
-+  version = "1.0.1";
++rustPlatform.buildRustPackage {
++  pname = "regenkfs";
++  version = "unstable-2020-10-17";
 +
 +  src = fetchFromGitHub {
-+    owner = "philipl";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-CdA/aUu+CmCRbVBKpJGydicqFQa/rEsLWS3MBKlH2/M=";
++    owner = "siraben";
++    repo = "regenkfs";
++    rev = "652155445fc39bbe6628f6b9415b5cd6863f592f";
++    sha256 = "sha256-zkwOpMNPGstn/y1l1s8blUKpBebY4Ta9hiPYxVLvG6Y=";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [ glib intltool libappindicator-gtk2 libtool pidgin ];
++  cargoSha256 = "sha256-05VmQdop4vdzw2XEvVdp9+RNmyZvay1Q7gKN2n8rDEQ=";
++  cargoBuildFlags = [ "--features=c-undef" ];
 +
 +  meta = with lib; {
-+    description = "An AppIndicator and KStatusNotifierItem Plugin for Pidgin";
-+    homepage = "https://github.com/philipl/pidgin-indicator";
-+    maintainers = with maintainers; [ imalison ];
-+    license = licenses.gpl2;
-+    platforms = with platforms; linux;
++    description = "Reimplementation of genkfs in Rust";
++    homepage = "https://github.com/siraben/regenkfs";
++    license = licenses.mit;
++    maintainers = with maintainers; [ siraben ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 066abf31ea47..394cf8ea69aa 100644
+index ed1329180b20..b00ec0ddaf41 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26445,6 +26445,8 @@ in
-     plugins = [];
-   };
+@@ -11615,6 +11615,8 @@ in
  
-+  pidgin-indicator = callPackage ../applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator { };
+   knightos-genkfs = callPackage ../development/tools/knightos/genkfs { };
+ 
++  regenkfs = callPackage ../development/tools/knightos/regenkfs { };
 +
-   pidgin-latex = callPackage ../applications/networking/instant-messengers/pidgin-plugins/pidgin-latex {
-     texLive = texlive.combined.scheme-basic;
-   };
+   knightos-kcc = callPackage ../development/tools/knightos/kcc { };
+ 
+   knightos-kimg = callPackage ../development/tools/knightos/kimg { };
