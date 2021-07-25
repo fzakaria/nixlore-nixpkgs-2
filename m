@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jc: 1.14.4 -> 1.16.0
-Date: Sun, 25 Jul 2021 02:34:49 +0000
-Message-ID: <131166.r714272848@nixpkgs.nixlore.dev>
-In-Reply-To: <131166@nixpkgs.nixlore.dev>
-References: <131166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydroxide: 0.2.18 -> 0.2.19
+Date: Sun, 25 Jul 2021 02:55:46 +0000
+Message-ID: <131209.c886139240@nixpkgs.nixlore.dev>
+In-Reply-To: <131209@nixpkgs.nixlore.dev>
+References: <131209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131166#pullrequestreview-714272848
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131209#issuecomment-886139240
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 131166 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- jc (python39Packages.jc)
-- python38Packages.jc
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@Br1ght0ne should we backport this to stable? Seems like changes in the protonmail break this software before this release for at least some people - maybe everyone? Details [here](https://github.com/emersion/hydroxide/issues/181).
