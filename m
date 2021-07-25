@@ -1,29 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logisim: create desktop entry
-Date: Sun, 25 Jul 2021 09:49:22 +0000
-Message-ID: <131450.rc676118137@nixpkgs.nixlore.dev>
-In-Reply-To: <131450.patch.265683e60ddd@nixpkgs.nixlore.dev>
-References: <131450@nixpkgs.nixlore.dev> <131450.patch.265683e60ddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.systembridge: 1.2.4 -> 2.0.4
+Date: Sun, 25 Jul 2021 09:50:01 +0000
+Message-ID: <131454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131450#discussion_r676118137
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131454
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/logisim/default.nix b/pkgs/applications/science/logic/logisim/default.nix
-> @@ -11,17 +11,41 @@ stdenv.mkDerivation rec {
-> [...]
-> +
-> +    # Create icons
-> +    unzip $src "resources/logisim/img/*"
-> +    for size in 16 20 24 48 64 128
-> +    do
-> +      ICON="$out/share/icons/hicolor/''${size}x''${size}/apps"
-> +      mkdir -p $ICON
-> +      cp "./resources/logisim/img/logisim-icon-$size.png" $ICON/logisim.png
+###### Motivation for this change
+Update to latest upstream release 2.0.4
 
-```suggestion
-      install -D "./resources/logisim/img/logisim-icon-$size.png" "$out/share/icons/hicolor/''${size}x''${size}/apps/logisim.png"
-```
+Change log: https://github.com/timmo001/system-bridge-connector-py/releases/tag/v2.0.4
+
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/53443
+- Target Home Assistant release: 2021.8.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131454
+base-commit: 41bc3eeccd5a1e68a1c806edffce774cf973fefe
