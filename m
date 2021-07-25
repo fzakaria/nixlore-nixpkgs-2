@@ -1,27 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "yisraeldov" <yisraeldov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwuzla: init at unstable-2021-07-01
-Date: Sun, 25 Jul 2021 13:53:51 +0000
-Message-ID: <130663.rc676150151@nixpkgs.nixlore.dev>
-In-Reply-To: <130663.rc673053528@nixpkgs.nixlore.dev>
-References: <130663@nixpkgs.nixlore.dev> <130663.rc673053528@nixpkgs.nixlore.dev>
+Subject: Re: Steam: Proton games don't start anymore
+Date: Sun, 25 Jul 2021 16:41:03 +0000
+Message-ID: <130699.c886227681@nixpkgs.nixlore.dev>
+In-Reply-To: <130699@nixpkgs.nixlore.dev>
+References: <130699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130663#discussion_r676150151
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130699#issuecomment-886227681
+X-GitHub-Login: yisraeldov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/bitwuzla/default.nix b/pkgs/applications/science/logic/bitwuzla/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  doCheck = true;
-> +  preCheck = let
-> +    var = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
-> +  in
-> +    ''
-> +      export ${var}=$(readlink -f lib)
-> +      patchShebangs ..
-> +    '';
+> I can confirm that the client_beta release is working. Rocket League successfully started
 
-this discussion is going in circles.
+I can also confirm, Mortal Kombat X started with proton 6.3 and I hope to see doom start soon.
+
+Sadly I deleted my steam library in an attempt to fix this.
