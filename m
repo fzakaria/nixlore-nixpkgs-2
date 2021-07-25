@@ -1,36 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] black: 21.6b0 -> 21.7b0
-Date: Sun, 25 Jul 2021 20:23:31 +0000
-Message-ID: <131515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tomli: 1.0.4 -> 1.1.0
+Date: Sun, 25 Jul 2021 20:23:32 +0000
+Message-ID: <131515.patch.bf5d2c431b28@nixpkgs.nixlore.dev>
+In-Reply-To: <131515@nixpkgs.nixlore.dev>
+References: <131515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131515/commits/bf5d2c431b28feb24c55cfd1e373385ff31f25d7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 21.7b0
-
-Change log: https://github.com/psf/black/releases/tag/21.7b0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131515
-base-commit: 2f9cf506dd12c86a322ace5ae74b4eafee172cc2
+ pkgs/development/python-modules/tomli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tomli/default.nix b/pkgs/development/python-modules/tomli/default.nix
+index 4204be03b94e..c658339dcd9c 100644
+--- a/pkgs/development/python-modules/tomli/default.nix
++++ b/pkgs/development/python-modules/tomli/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "tomli";
+-  version = "1.0.4";
++  version = "1.1.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "hukkin";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-ld0PsYnxVH3RbLG/NpvLDj9UhAe+QgwCQVXgGgqh8kE=";
++    sha256 = "1cj6iil9sii1zl0l4pw7h4alcnhwdbxinpph2f0rm5rghrp6prjm";
+   };
+ 
+   nativeBuildInputs = [ flit-core ];
