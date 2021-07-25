@@ -1,32 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asysocks: 0.1.1 -> 0.1.2
-Date: Sun, 25 Jul 2021 07:02:10 +0000
-Message-ID: <131430.c886157297@nixpkgs.nixlore.dev>
-In-Reply-To: <131430@nixpkgs.nixlore.dev>
-References: <131430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fail2ban: cleanup
+Date: Sun, 25 Jul 2021 07:06:00 +0000
+Message-ID: <131401.merged.1627196760@nixpkgs.nixlore.dev>
+In-Reply-To: <131401@nixpkgs.nixlore.dev>
+References: <131401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131430#issuecomment-886157297
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131401
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131430` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- python38Packages.aiosmb
-- python38Packages.asysocks
-- python38Packages.lsassy
-- python38Packages.minikerberos
-- python38Packages.msldap
-- python38Packages.pypykatz
-- python38Packages.winsspi
-- python39Packages.aiosmb
-- python39Packages.asysocks
-- python39Packages.lsassy
-- python39Packages.minikerberos
-- python39Packages.msldap
-- python39Packages.pypykatz
-- python39Packages.winsspi
+Merged into master as 6df6003859dab9820849f8be7ecbe17818304164.
