@@ -1,25 +1,34 @@
-From: "serebit" <serebit@users.noreply.github.com>
+From: "NKJe" <NKJe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: Wraith Master
-Date: Sun, 25 Jul 2021 20:45:32 +0000
-Message-ID: <131519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rsmixer: init at 0.5.5
+Date: Sun, 25 Jul 2021 20:45:52 +0000
+Message-ID: <131520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131519
-X-GitHub-Login: serebit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131520
+X-GitHub-Login: NKJe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project Description
+###### Motivation for this change
+Add rsmixer which is a PulseAudio volume mixer written in rust.
 
-A project that provides a native GUI and CLI for manipulating the RGB LEDs on the Wraith Prism CPU cooler, of which I am the author. Similar to cm-rgb, but provides all configuration options that the official Windows software provides, with minimal runtime dependencies. Currently packaged in the AUR and Solus repositories. I'm willing to maintain this package.
+###### Things done
 
-## Metadata
-
-* Homepage URL: https://gitlab.com/serebit/wraith-master
-* Source URL: https://gitlab.com/serebit/wraith-master.git
-* License: Apache 2.0
-* Platforms: Linux
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/131519
+GitHub: https://github.com/NixOS/nixpkgs/pull/131520
+base-commit: 2f9cf506dd12c86a322ace5ae74b4eafee172cc2
