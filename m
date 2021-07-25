@@ -1,15 +1,32 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: helvum: build broken on unstable
-Date: Sun, 25 Jul 2021 17:45:05 +0000
-Message-ID: <131498.c886235510@nixpkgs.nixlore.dev>
-In-Reply-To: <131498@nixpkgs.nixlore.dev>
-References: <131498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.luddite: init at 1.0.2
+Date: Sun, 25 Jul 2021 17:45:18 +0000
+Message-ID: <131182.rc676180105@nixpkgs.nixlore.dev>
+In-Reply-To: <131182.patch.7038d52057ff@nixpkgs.nixlore.dev>
+References: <131182@nixpkgs.nixlore.dev> <131182.patch.7038d52057ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131498#issuecomment-886235510
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131182#discussion_r676180105
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's exactly the same error. You're right, I'll look into pipewire-related issues on GitLab to try and see what's going on.
+> diff --git a/pkgs/development/python-modules/luddite/default.nix b/pkgs/development/python-modules/luddite/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    rev = "e26c0f90629fd362f3683477c0b7790899f43779";
+> +    sha256 = "IgpK4N+zPjRa8xOC4JfWEOOZ62aQGbUaPVc2cFfL0fU=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ setuptools ];
+> +
+> +  checkInputs = [ pytestCheckHook pytest-cov pytest-socket pytest-mock ];
+> +
+
+An additional safeguard
+
+```suggestion
+  pythonImportsCheck = [ "luddite" ];
+
+```
