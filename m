@@ -1,27 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Sun, 25 Jul 2021 07:57:15 +0000
-Message-ID: <130380.rc676103465@nixpkgs.nixlore.dev>
-In-Reply-To: <130380.rc676056183@nixpkgs.nixlore.dev>
-References: <130380@nixpkgs.nixlore.dev> <130380.rc676056183@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jul 2021 08:20:38 +0000
+Message-ID: <130380.c886165583@nixpkgs.nixlore.dev>
+In-Reply-To: <130380@nixpkgs.nixlore.dev>
+References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#discussion_r676103465
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-886165583
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/touchegg/default.nix b/pkgs/tools/inputmethods/touchegg/default.nix
-> @@ -1,26 +1,41 @@
-> [...]
-> +  nativeBuildInputs = [ pkg-config cmake ];
-> +
-> +  meta = with lib; {
->      homepage = "https://github.com/JoseExposito/touchegg";
-> -    description = "Macro binding for touch surfaces";
-> -    license = lib.licenses.gpl2;
-> -    platforms = lib.platforms.linux;
-> +    description = "Linux multi-touch gesture recognizer";
+Seems like elementary OS patched `touchegg.conf` to avoid some gesture conflicts (I guess): https://github.com/elementary/os-patches/commit/ada4e726540a2bb57b606c98e2531cfaaea57211 
 
-we can do that later in #121829, just add a comment there, so we don't forget it
+Update: Resolved. You may delete `~/.config/touchegg` if you are testing Pantheon 6 upgrade and experiencing with the gesture conflict issue.
