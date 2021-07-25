@@ -1,12 +1,12 @@
 From: "Matthew Leach" <dev@mattleach.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] fldigi: use hamlib 4.2
-Date: Sun, 25 Jul 2021 12:48:56 +0000
-Message-ID: <131471.patch.70c06e4c2bf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] cqrlog: use hamlib 4.2
+Date: Sun, 25 Jul 2021 12:48:57 +0000
+Message-ID: <131471.patch.e057fb2ffd58@nixpkgs.nixlore.dev>
 In-Reply-To: <131471@nixpkgs.nixlore.dev>
 References: <131471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/70c06e4c2bf7f90e0b723263e600a52c88e8d5df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/e057fb2ffd5823d8af130d88a3ae20ea69a39e38
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 63e1c73e7ffc..c1756d307d0a 100644
+index c1756d307d0a..162a29c7f66d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23850,7 +23850,9 @@ in
+@@ -23440,7 +23440,9 @@ in
+     python3Packages = python37Packages;
+   };
  
-   flexget = callPackage ../applications/networking/flexget { };
- 
--  fldigi = callPackage ../applications/radio/fldigi { };
-+  fldigi = callPackage ../applications/radio/fldigi {
+-  cqrlog = callPackage ../applications/radio/cqrlog { };
++  cqrlog = callPackage ../applications/radio/cqrlog {
 +    hamlib = hamlib_4;
 +  };
  
-   flink = callPackage ../applications/networking/cluster/flink { };
+   crun = callPackage ../applications/virtualization/crun {};
  
