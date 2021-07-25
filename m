@@ -1,90 +1,43 @@
-From: "Mukund Lakshman" <yaymukund@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: Pin autoconf to 0.31
-Date: Sun, 25 Jul 2021 13:14:28 +0000
-Message-ID: <131474.patch.2fc9bbc44e0d@nixpkgs.nixlore.dev>
-In-Reply-To: <131474@nixpkgs.nixlore.dev>
-References: <131474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] evcc: init at 0.107.0; nixos/evcc: init; nixos/tests/evcc: init
+Date: Sun, 25 Jul 2021 13:15:44 +0000
+Message-ID: <131475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131474/commits/2fc9bbc44e0d7fe5681b4e4c48f4b3dcba889676
-X-GitHub-Login: yaymukund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This prevents https://bugs.launchpad.net/calibre/+bug/1936889 which has
-been patched [1] in calibre master but not yet released.
+###### Motivation for this change
 
-[1]: https://github.com/kovidgoyal/calibre/commit/4f9e83e6426483b6cc0929c61f9207c33c573fec
+https://github.com/andig/evcc
+
+Electrovehicular charge controller software.
+
+- [x] Testing
+- [x] Module
+- [x] Test
+
+A minimal test was added to see if the service starts up with a dummy config and is reachable.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/calibre/default.nix  |  2 +-
- pkgs/applications/misc/calibre/zeroconf.nix | 47 +++++++++++++++++++++
- 2 files changed, 48 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/misc/calibre/zeroconf.nix
-
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index d27c9c9af653..c84f7847a342 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -94,7 +94,7 @@ mkDerivation rec {
-       python
-       regex
-       sip
--      zeroconf
-+      (callPackage ./zeroconf.nix { })
-       # the following are distributed with calibre, but we use upstream instead
-       odfpy
-     ] ++ lib.optional (unrarSupport) unrardll
-diff --git a/pkgs/applications/misc/calibre/zeroconf.nix b/pkgs/applications/misc/calibre/zeroconf.nix
-new file mode 100644
-index 000000000000..9f176bb18b4b
---- /dev/null
-+++ b/pkgs/applications/misc/calibre/zeroconf.nix
-@@ -0,0 +1,47 @@
-+{ stdenv
-+, lib
-+, buildPythonPackage
-+, fetchPypi
-+, ifaddr
-+, pythonOlder
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "zeroconf";
-+  version = "0.31.0";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-U6GAJIRxxvgb0f/8vOA+2T19jq8QkFyRIaweqZbRmEQ=";
-+  };
-+
-+  propagatedBuildInputs = [ ifaddr ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pytestFlagsArray = [ "zeroconf/test.py" ];
-+
-+  disabledTests = [
-+    # disable tests that expect some sort of networking in the build container
-+    "test_close_multiple_times"
-+    "test_launch_and_close"
-+    "test_launch_and_close_v4_v6"
-+    "test_launch_and_close_v6_only"
-+    "test_integration_with_listener_ipv6"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    "test_lots_of_names"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  pythonImportsCheck = [ "zeroconf" ];
-+
-+  meta = with lib; {
-+    description = "Python implementation of multicast DNS service discovery";
-+    homepage = "https://github.com/jstasiak/python-zeroconf";
-+    license = licenses.lgpl21Only;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/131475
+base-commit: aee7510bf1c4942b3ce0f73ed69476c21b896fc4
