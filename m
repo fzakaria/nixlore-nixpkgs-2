@@ -1,37 +1,50 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] erlangR23: 23.3.4.4 -> 23.3.4.5
-Date: Sun, 25 Jul 2021 12:48:24 +0000
-Message-ID: <131471@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] emacs.pkgs.org-packages: 2021-07-23
+Date: Sun, 25 Jul 2021 12:48:25 +0000
+Message-ID: <131471.patch.7375e90e93c2@nixpkgs.nixlore.dev>
+In-Reply-To: <131471@nixpkgs.nixlore.dev>
+References: <131471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/7375e90e93c21a7aa003269e685155a07e39f956
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53d45d04f5ba0e58bd6cc5dac23cb79f02d7a328)
-
-###### Motivation for this change
-
-backporting an important erlang fix
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131471
-base-commit: 37eae1967aadcf96d40ea69c03d21bfc2f1b1f9b
+ .../editors/emacs/elisp-packages/org-generated.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+index 5d043f9de9a1..4dbf968ee26a 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+@@ -4,10 +4,10 @@
+       elpaBuild {
+         pname = "org";
+         ename = "org";
+-        version = "20210712";
++        version = "20210719";
+         src = fetchurl {
+-          url = "https://orgmode.org/elpa/org-20210712.tar";
+-          sha256 = "0xdxzfk7hvsmlyivn61ivci6hy2alxg2ysdm5xad4xxz337jrj7x";
++          url = "https://orgmode.org/elpa/org-20210719.tar";
++          sha256 = "1aravj0krdi8bnfinfj1d92vq3g06djxcnpipibkrw9ggk0d01d6";
+         };
+         packageRequires = [];
+         meta = {
+@@ -19,10 +19,10 @@
+       elpaBuild {
+         pname = "org-plus-contrib";
+         ename = "org-plus-contrib";
+-        version = "20210712";
++        version = "20210719";
+         src = fetchurl {
+-          url = "https://orgmode.org/elpa/org-plus-contrib-20210712.tar";
+-          sha256 = "1cdpwsfjmjplyik1r9kl4lvd5lm52zrixlfg2ml1mhh28s680k0q";
++          url = "https://orgmode.org/elpa/org-plus-contrib-20210719.tar";
++          sha256 = "1knjkf365cnjd8sdhaisjx0n6n0l2zfpql1b2gzw0gj62kbpl476";
+         };
+         packageRequires = [];
+         meta = {
