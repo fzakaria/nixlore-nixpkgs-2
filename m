@@ -1,44 +1,29 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgrss: add patch for CVE-2016-20011
-Date: Sun, 25 Jul 2021 13:32:25 +0000
-Message-ID: <131478.patch.b50d7d0683d6@nixpkgs.nixlore.dev>
-In-Reply-To: <131478@nixpkgs.nixlore.dev>
-References: <131478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flint: 2.7.1 -> 2.8.0
+Date: Sun, 25 Jul 2021 13:34:40 +0000
+Message-ID: <131423.c886203056@nixpkgs.nixlore.dev>
+In-Reply-To: <131423@nixpkgs.nixlore.dev>
+References: <131423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131478/commits/b50d7d0683d61bf00a101ce7b67c7b0f065d7ff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131423#issuecomment-886203056
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgrss/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+On nixos x86_64:
 
-diff --git a/pkgs/development/libraries/libgrss/default.nix b/pkgs/development/libraries/libgrss/default.nix
-index 8c5ea73af0b9..5e1c2b17858d 100644
---- a/pkgs/development/libraries/libgrss/default.nix
-+++ b/pkgs/development/libraries/libgrss/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, vala, gobject-introspection, gtk-doc, docbook_xsl, docbook_xml_dtd_412, glib, libxml2, libsoup, gnome }:
-+{ lib, stdenv, fetchurl, fetchpatch, pkg-config, vala, gobject-introspection, gtk-doc, docbook_xsl, docbook_xml_dtd_412, glib, libxml2, libsoup, gnome }:
- 
- let
-   version = "0.7.0";
-@@ -14,6 +14,15 @@ stdenv.mkDerivation {
-     sha256 = "1nalslgyglvhpva3px06fj6lv5zgfg0qmj0sbxyyl5d963vc02b7";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2016-20011.patch";
-+      # https://gitlab.gnome.org/GNOME/libgrss/-/merge_requests/7, not yet merged!
-+      url = "https://gitlab.gnome.org/GNOME/libgrss/-/commit/2c6ea642663e2a44efc8583fae7c54b7b98f72b3.patch";
-+      sha256 = "1ijvq2jl97vphcvrbrqxvszdmv6yyjfygdca9vyaijpafwyzzb18";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkg-config vala gobject-introspection gtk-doc docbook_xsl docbook_xml_dtd_412 ];
-   buildInputs = [ glib libxml2 libsoup ];
- 
+```
+builder for '/nix/store/b8x5hcbwrmyskr66p5ac5pgw8wshcba7-arb-2.19.0.drv' failed with exit code 2; last 10 log lines:
+                   from /build/source/acb_modular.h:16,
+                   from epsilon_arg.c:12:
+  /nix/store/240aawq8nyyss20xh9sj7zcnxscylw4q-flint-2.8.0/include/flint/fmpz.h:648:15: note: previous declaration of 'fmpz_kronecker' was here
+    648 | FLINT_DLL int fmpz_kronecker(const fmpz_t a, const fmpz_t n);
+        |               ^~~~~~~~~~~~~~
+  make[2]: *** [../Makefile.subdirs:60: ../build/acb_modular/epsilon_arg.lo] Error 1
+  make[2]: Leaving directory '/build/source/acb_modular'
+  make[1]: *** [Makefile:128: libarb.so.2.10.0] Error 2
+  make[1]: Leaving directory '/build/source'
+  make: *** [Makefile:148: library] Error 2
+```
