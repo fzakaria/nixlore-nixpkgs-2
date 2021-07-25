@@ -1,20 +1,36 @@
-From: "jficz" <jficz@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: oci-containers: systemd unit early logs lost
-Date: Sun, 25 Jul 2021 12:39:44 +0000
-Message-ID: <131469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrangler: 1.16.1 -> 1.18.0
+Date: Sun, 25 Jul 2021 12:43:25 +0000
+Message-ID: <131470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131469
-X-GitHub-Login: jficz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131470
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using `virtualisation.oci-containers` to manage containers, early logs (i.e. logs that come from the systemd unit itself rather than from the container) are inherently lost beause of https://github.com/NixOS/nixpkgs/blob/973910f5c31b9ba6c171c33a8bd7199990b14c72/nixos/modules/virtualisation/oci-containers.nix#L265.
+###### Motivation for this change
 
-This causes problems with debugging issues that prevent the container from starting in the first place.
+simple package update
+leaving it open 1 day in case somebody wants to have a look.
 
-I suggest leaving `StandardOutput` and `StandardError` unset by default (effectively making them `journal`) and / or expose those parameters in the `oci-containers` module.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/131469
+GitHub: https://github.com/NixOS/nixpkgs/pull/131470
+base-commit: 3080eb2418cdc4558c6d327a54b85a4295062625
