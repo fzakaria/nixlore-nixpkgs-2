@@ -1,52 +1,36 @@
-From: "happysalada" <raphael@megzari.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] vscode-extentions.betterthantomorrow.calva: init at 2.0.205
-Date: Sun, 25 Jul 2021 12:49:36 +0000
-Message-ID: <131471.patch.8f941e7c911e@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] bluejeans-gui: 2.22.0.87 -> 2.23.0.39
+Date: Sun, 25 Jul 2021 12:49:37 +0000
+Message-ID: <131471.patch.6ada8de2c753@nixpkgs.nixlore.dev>
 In-Reply-To: <131471@nixpkgs.nixlore.dev>
 References: <131471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/8f941e7c911e62e70f23c0f82071cd11cb1e8436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/6ada8de2c753cab2486d851bd4203db2bf4486cb
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/default.nix | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ .../networking/instant-messengers/bluejeans/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 8c8ab911cc37..c8faa5cb7f77 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1,4 +1,4 @@
--{ config, lib, buildEnv, callPackage, vscode-utils, asciidoctor, nodePackages, jdk, llvmPackages_8, nixpkgs-fmt, jq, shellcheck, moreutils, racket-minimal }:
-+{ config, lib, buildEnv, callPackage, vscode-utils, asciidoctor, nodePackages, jdk, llvmPackages_8, nixpkgs-fmt, jq, shellcheck, moreutils, racket-minimal, clojure-lsp }:
+diff --git a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
+index adc19f5dcfdf..bca1a1affc0d 100644
+--- a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
++++ b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
+@@ -44,11 +44,11 @@ in
  
- let
-   inherit (vscode-utils) buildVscodeMarketplaceExtension;
-@@ -206,6 +206,23 @@ let
-         };
-       };
+ stdenv.mkDerivation rec {
+   pname = "bluejeans";
+-  version = "2.22.0.87";
++  version = "2.23.0.39";
  
-+      betterthantomorrow.calva = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "calva";
-+          publisher = "betterthantomorrow";
-+          version = "2.0.205";
-+          sha256 = "sha256-umnG1uLB42fUNKjANaKcABjVmqbdOQakd/6TPsEpF9c";
-+        };
-+        nativeBuildInputs = [ jq moreutils ];
-+        postInstall = ''
-+          cd "$out/$installPrefix"
-+          jq '.contributes.configuration[0].properties."calva.clojureLspPath".default = "${clojure-lsp}/bin/clojure-lsp"' package.json | sponge package.json
-+        '';
-+        meta = with lib; {
-+          license = licenses.mit;
-+        };
-+      };
-+
-       bodil.file-browser = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "file-browser";
+   src = fetchurl {
+     url = "https://swdl.bluejeans.com/desktop-app/linux/${getFirst 3 version}/BlueJeans_${version}.rpm";
+-    sha256 = "sha256-0nobn+YcvqakwvBdkoEJrzHoL+OGym2zJ806oUabYfo=";
++    sha256 = "sha256-LGg14KJ/hEnSaSrdTltY9YXv7Nekkfo66uLkxjMx8AI=";
+   };
+ 
+   nativeBuildInputs = [ rpmextract makeWrapper ];
