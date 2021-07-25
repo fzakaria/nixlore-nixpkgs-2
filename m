@@ -1,15 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soundtracker: 1.0.1 -> 1.0.2.1
-Date: Sun, 25 Jul 2021 13:37:31 +0000
-Message-ID: <127251.c886203389@nixpkgs.nixlore.dev>
-In-Reply-To: <127251@nixpkgs.nixlore.dev>
-References: <127251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] plasma5: 5.21.5 -> 5.22
+Date: Sun, 25 Jul 2021 14:44:04 +0000
+Message-ID: <127389.rc676156833@nixpkgs.nixlore.dev>
+In-Reply-To: <127389.patch.dfb61172152f@nixpkgs.nixlore.dev>
+References: <127389@nixpkgs.nixlore.dev> <127389.patch.dfb61172152f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127251#issuecomment-886203389
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127389#discussion_r676156833
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #131479 for `release-21.05`.
+> diff --git a/pkgs/desktops/plasma-5/ksystemstats.nix b/pkgs/desktops/plasma-5/ksystemstats.nix
+> @@ -0,0 +1,11 @@
+> +{ mkDerivation, lib
+> +, extra-cmake-modules
+> +, libksysguard, libnl, lm_sensors, networkmanager-qt
+> +}:
+> +
+> +mkDerivation {
+> +  name = "ksystemstats";
+> +  NIX_CFLAGS_COMPILE = [ "-I${libksysguard.bin}/share" ];
+
+Just a bit of future-proofing:
+
+```suggestion
+  NIX_CFLAGS_COMPILE = [ "-I${lib.getBin libksysguard}/share" ];
+```
