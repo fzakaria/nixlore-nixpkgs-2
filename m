@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] imagemagick6: 6.9.12-17 -> 6.9.12-19
-Date: Sun, 25 Jul 2021 14:31:56 +0000
-Message-ID: <131481.merged.1627223516@nixpkgs.nixlore.dev>
-In-Reply-To: <131481@nixpkgs.nixlore.dev>
-References: <131481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: make config path configurable
+Date: Sun, 25 Jul 2021 14:36:36 +0000
+Message-ID: <131356.c886211183@nixpkgs.nixlore.dev>
+In-Reply-To: <131356@nixpkgs.nixlore.dev>
+References: <131356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131481
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131356#issuecomment-886211183
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 9317b77a1d205d72b23ab69ebc5ee748900dd7dd.
+In that case we should not add this option.
