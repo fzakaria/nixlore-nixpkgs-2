@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: lrzsz-0.12.20: 1 advisory [7.1]
-Date: Sun, 25 Jul 2021 11:14:04 +0000
-Message-ID: <128397.closed.1627211644@nixpkgs.nixlore.dev>
-In-Reply-To: <128397@nixpkgs.nixlore.dev>
-References: <128397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tt-rss: 2021-01-29 -> 2021-06-23 and modules/tt-rss: updated config.php creation
+Date: Sun, 25 Jul 2021 13:58:21 +0000
+Message-ID: <128141.c886206213@nixpkgs.nixlore.dev>
+In-Reply-To: <128141@nixpkgs.nixlore.dev>
+References: <128141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128397
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128141#issuecomment-886206213
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ping @milogert
