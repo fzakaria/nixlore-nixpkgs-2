@@ -1,37 +1,21 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/chromium: Drop the workaround for Chrome GPU crashes
-Date: Sun, 25 Jul 2021 10:40:59 +0000
-Message-ID: <131458.patch.4ec2b24603e6@nixpkgs.nixlore.dev>
-In-Reply-To: <131458@nixpkgs.nixlore.dev>
-References: <131458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.mutter: fix libdir path
+Date: Sun, 25 Jul 2021 10:41:39 +0000
+Message-ID: <131311.r714302465@nixpkgs.nixlore.dev>
+In-Reply-To: <131311@nixpkgs.nixlore.dev>
+References: <131311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131458/commits/4ec2b24603e6eb4a48272678c75d2518de4e2191
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131311#pullrequestreview-714302465
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This regression was fixed by 51d83077ffb.
----
- nixos/tests/chromium.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+Approved.
 
-diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
-index 4d34c8523899..ea9e19cefbc9 100644
---- a/nixos/tests/chromium.nix
-+++ b/nixos/tests/chromium.nix
-@@ -80,12 +80,8 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
-             binary = pname
-         # Add optional CLI options:
-         options = []
--        major_version = "${versions.major (getVersion chromiumPkg.name)}"
--        if major_version > "91" and pname.startswith("google-chrome"):
--            # To avoid a GPU crash:
--            options += ["--use-gl=angle", "--use-angle=swiftshader"]
--        options.append("file://${startupHTML}")
-         # Launch the process:
-+        options.append("file://${startupHTML}")
-         machine.succeed(ru(f'ulimit -c unlimited; {binary} {shlex.join(options)} & disown'))
-         if binary.startswith("google-chrome"):
-             # Need to click away the first window:
+Thanks for catching this!
+
+I'm confused as to why ofborg didn't ping me tho.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
