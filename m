@@ -1,29 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flint: 2.7.1 -> 2.8.0
-Date: Sun, 25 Jul 2021 13:34:40 +0000
-Message-ID: <131423.c886203056@nixpkgs.nixlore.dev>
-In-Reply-To: <131423@nixpkgs.nixlore.dev>
-References: <131423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] soundtracker: 1.0.1 -> 1.0.2.1
+Date: Sun, 25 Jul 2021 13:37:30 +0000
+Message-ID: <131479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131423#issuecomment-886203056
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131479
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On nixos x86_64:
+Bot-based backport to `release-21.05`, triggered by a label in #127251.
 
-```
-builder for '/nix/store/b8x5hcbwrmyskr66p5ac5pgw8wshcba7-arb-2.19.0.drv' failed with exit code 2; last 10 log lines:
-                   from /build/source/acb_modular.h:16,
-                   from epsilon_arg.c:12:
-  /nix/store/240aawq8nyyss20xh9sj7zcnxscylw4q-flint-2.8.0/include/flint/fmpz.h:648:15: note: previous declaration of 'fmpz_kronecker' was here
-    648 | FLINT_DLL int fmpz_kronecker(const fmpz_t a, const fmpz_t n);
-        |               ^~~~~~~~~~~~~~
-  make[2]: *** [../Makefile.subdirs:60: ../build/acb_modular/epsilon_arg.lo] Error 1
-  make[2]: Leaving directory '/build/source/acb_modular'
-  make[1]: *** [Makefile:128: libarb.so.2.10.0] Error 2
-  make[1]: Leaving directory '/build/source'
-  make: *** [Makefile:148: library] Error 2
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131479
+base-commit: cf2e6fa8dd3e02d56e7e1992f6deb5643d4da930
