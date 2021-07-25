@@ -1,33 +1,38 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_latest-libre: 18165 -> 18191
-Date: Sun, 25 Jul 2021 15:01:20 +0000
-Message-ID: <131484.patch.2004b7b08dc1@nixpkgs.nixlore.dev>
-In-Reply-To: <131484@nixpkgs.nixlore.dev>
-References: <131484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libffi: 3.3 -> 3.4.2
+Date: Sun, 25 Jul 2021 15:06:27 +0000
+Message-ID: <131485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131484/commits/2004b7b08dc1d96a5603d3138545865c036a6081
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131485
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 656324569631..f02c1ad12504 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "18165";
--    sha256 = "17birwp6byxr4yb8cbc0afssli84ds1p2sisjl4g6rx3r7yqvsxn";
-+    rev = "18191";
-+    sha256 = "0ggaccg7z540kh5if48v6sjy39xllzvznqx5srvrlycrs2r89iyr";
-   }
- , ...
- }:
+- New upstream release https://github.com/libffi/libffi/releases/tag/v3.4.2
+- Fixes powerpc32 (cross)compilation.
+
+Repository has moved to GitHub, but `fetchFromGitHub` cannot be used here, as `libffi` is part of bootstrap.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131485
+base-commit: 1f42117e032264480729f5061534376e0fbfd0d1
