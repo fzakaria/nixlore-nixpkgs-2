@@ -1,41 +1,76 @@
 From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] docker: 20.10.6 -> 20.10.7
-Date: Sun, 25 Jul 2021 10:32:18 +0000
-Message-ID: <131456.patch.3d0968b53eb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] docker: improve readability, drop unneeded substitutes
+Date: Sun, 25 Jul 2021 10:32:19 +0000
+Message-ID: <131456.patch.405f6e41f88b@nixpkgs.nixlore.dev>
 In-Reply-To: <131456@nixpkgs.nixlore.dev>
 References: <131456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131456/commits/3d0968b53eb775c78d7ccc484052af95fdbbe77f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131456/commits/405f6e41f88b7ee757b1a25fdc3c5f40a5b2b023
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff2c16095d559ed0a89a972ed93faeb3f8e24749)
+(cherry picked from commit 1553e742f522da7cc4cf7e9d79c0dc53d8da86b4)
 ---
- pkgs/applications/virtualization/docker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../virtualization/docker/default.nix         | 25 +++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index bec51af81aca..e746d17f55fe 100644
+index e746d17f55fe..4328267d5773 100644
 --- a/pkgs/applications/virtualization/docker/default.nix
 +++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -220,14 +220,14 @@ rec {
-   # Get revisions from
-   # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
-   docker_20_10 = callPackage dockerGen rec {
--    version = "20.10.6";
-+    version = "20.10.7";
-     rev = "v${version}";
--    sha256 = "15kknb26vyzjgqmn8r81a1sy1i5br6bvngqd5xljihppnxvp2gvl";
-+    sha256 = "1r854jrjph4v1n5lr82z0cl0241ycili4qr3qh3k3bmqx790cds3";
-     moby-src = fetchFromGitHub {
-       owner = "moby";
-       repo = "moby";
-       rev = "v${version}";
--      sha256 = "1l4ra9bsvydaxd2fy7dgxp7ynpp0mrlwvcdhxiafw596559ab6qk";
-+      sha256 = "0xhn11kgcbzda4z9j0rflvq0nfivizh3jrzhanwn5vnghafy4zqw";
-     };
-     runcRev = "b9ee9c6314599f1b4a7f497e1f1f856fe433d3b7"; # v1.0.0-rc95
-     runcSha256 = "18sbvmlvb6kird4w3rqsfrjdj7n25firabvdxsl0rxjfy9r1g2xb";
+@@ -75,6 +75,10 @@ rec {
+ 
+       extraPath = optionals (stdenv.isLinux) (makeBinPath [ iproute2 iptables e2fsprogs xz xfsprogs procps util-linux git ]);
+ 
++      postPatch = ''
++        patchShebangs .
++      '';
++
+       buildPhase = ''
+         export GOCACHE="$TMPDIR/go-cache"
+         # build engine
+@@ -86,11 +90,6 @@ rec {
+         cd -
+       '';
+ 
+-      postPatch = ''
+-        patchShebangs .
+-        substituteInPlace ./hack/make.sh --replace libsystemd-journal libsystemd
+-      '';
+-
+       installPhase = ''
+         cd ./go/src/${goPackagePath}
+         install -Dm755 ./bundles/dynbinary-daemon/dockerd $out/libexec/docker/dockerd
+@@ -142,6 +141,14 @@ rec {
+       sqlite lvm2 btrfs-progs systemd libseccomp
+     ] ++ optionals (buildxSupport) [ docker-buildx ];
+ 
++    postPatch = ''
++      patchShebangs .
++      substituteInPlace ./scripts/build/.variables --replace "set -eu" ""
++    '' + optionalString buildxSupport ''
++      substituteInPlace ./cli-plugins/manager/manager_unix.go --replace /usr/libexec/docker/cli-plugins \
++          ${lib.strings.makeSearchPathOutput "bin" "libexec/docker/cli-plugins" [docker-buildx]}
++    '';
++
+     # Keep eyes on BUILDTIME format - https://github.com/docker/cli/blob/${version}/scripts/build/.variables
+     buildPhase = ''
+       export GOCACHE="$TMPDIR/go-cache"
+@@ -160,14 +167,6 @@ rec {
+       cd -
+     '';
+ 
+-    postPatch = ''
+-      patchShebangs .
+-      substituteInPlace ./scripts/build/.variables --replace "set -eu" ""
+-    '' + optionalString buildxSupport ''
+-      substituteInPlace ./cli-plugins/manager/manager_unix.go --replace /usr/libexec/docker/cli-plugins \
+-          ${lib.strings.makeSearchPathOutput "bin" "libexec/docker/cli-plugins" [docker-buildx]}
+-    '';
+-
+     outputs = ["out" "man"];
+ 
+     installPhase = ''
