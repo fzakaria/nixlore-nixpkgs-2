@@ -1,41 +1,34 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eduke32: 20200907 -> 20210722
-Date: Sun, 25 Jul 2021 20:06:11 +0000
-Message-ID: <131513.patch.94ac68c879f4@nixpkgs.nixlore.dev>
-In-Reply-To: <131513@nixpkgs.nixlore.dev>
-References: <131513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyvicare: 1.0.0 -> 1.1
+Date: Sun, 25 Jul 2021 20:20:37 +0000
+Message-ID: <131514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131513/commits/94ac68c879f4b172ade9cd7fabca1b9ed85bcdd1
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131514
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/eduke32/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 1.1
 
-diff --git a/pkgs/games/eduke32/default.nix b/pkgs/games/eduke32/default.nix
-index e15cf241f759..8c7a79ff9822 100644
---- a/pkgs/games/eduke32/default.nix
-+++ b/pkgs/games/eduke32/default.nix
-@@ -16,13 +16,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "eduke32";
--  version = "20200907";
--  rev = "9257";
--  revExtra = "93f62bbad";
-+  version = "20210722";
-+  rev = "9484";
-+  revExtra = "f3fea8c15";
- 
-   src = fetchurl {
--    url = "http://dukeworld.duke4.net/eduke32/synthesis/latest/eduke32_src_${version}-${rev}-${revExtra}.tar.xz";
--    sha256 = "972630059be61ef9564a241b84ef2ee4f69fc85c19ee36ce46052ff2f1ce3bf9";
-+    url = "http://dukeworld.duke4.net/eduke32/synthesis/${version}-${rev}-${revExtra}/eduke32_src_${version}-${rev}-${revExtra}.tar.xz";
-+    sha256 = "0fdl2i465cl5x7129772ksx97lvim98m9009q5cfmf6scagj9pvz";
-   };
- 
-   buildInputs = [ alsa-lib flac gtk2 libvorbis libvpx libGL libGLU SDL2 SDL2_mixer ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131514
+base-commit: 2f9cf506dd12c86a322ace5ae74b4eafee172cc2
