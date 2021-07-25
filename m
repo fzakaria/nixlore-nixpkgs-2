@@ -1,35 +1,71 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logisim: create desktop entry
-Date: Sun, 25 Jul 2021 09:28:23 +0000
-Message-ID: <131450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logisim: create desktop entry
+Date: Sun, 25 Jul 2021 09:28:24 +0000
+Message-ID: <131450.patch.265683e60ddd@nixpkgs.nixlore.dev>
+In-Reply-To: <131450@nixpkgs.nixlore.dev>
+References: <131450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131450/commits/265683e60ddd1452fe1a2bc8a6560ef8821cfe6e
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Improves the logisim application by creating a desktop entry file with associated icons.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131450
-base-commit: a0b7bd69ac1ff18f6cfc501700b4607b8a47bed9
+ .../science/logic/logisim/default.nix         | 30 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/logisim/default.nix b/pkgs/applications/science/logic/logisim/default.nix
+index 9b3f42dd4ba8..f94f08e43ab2 100644
+--- a/pkgs/applications/science/logic/logisim/default.nix
++++ b/pkgs/applications/science/logic/logisim/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, jre, makeWrapper }:
++{ lib, stdenv, fetchurl, jre, makeWrapper, copyDesktopItems, makeDesktopItem, unzip }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "logisim";
+@@ -11,17 +11,39 @@ stdenv.mkDerivation rec {
+ 
+   dontUnpack = true;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper copyDesktopItems unzip ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      desktopName = "Logisim";
++      exec = "logisim";
++      icon = "logisim";
++      comment = meta.description;
++      categories = "Education;";
++    })
++  ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin
+     makeWrapper ${jre}/bin/java $out/bin/logisim --add-flags "-jar $src"
++
++    # Create icons
++    unzip $src "resources/logisim/img/*"
++    for size in 16 20 24 48 64 128
++    do
++      install -D "./resources/logisim/img/logisim-icon-$size.png" "$out/share/icons/hicolor/''${size}x''${size}/apps/logisim.png"
++    done
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+-    homepage = "http://ozark.hendrix.edu/~burch/logisim";
++    homepage = "http://www.cburch.com/logisim/";
+     description = "Educational tool for designing and simulating digital logic circuits";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ angustrau ];
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+   };
