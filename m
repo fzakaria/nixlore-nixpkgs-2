@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Use dependabot to bump GitHub Actions
-Date: Sun, 25 Jul 2021 09:07:17 +0000
-Message-ID: <131445.c886170969@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jul 2021 09:11:06 +0000
+Message-ID: <131445.c886171383@nixpkgs.nixlore.dev>
 In-Reply-To: <131445@nixpkgs.nixlore.dev>
 References: <131445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131445#issuecomment-886170969
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131445#issuecomment-886171383
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like it's disabled now for the forks: https://github.com/dependabot/dependabot-core/issues/2804#issuecomment-737781797
+> It seems like it's disabled now for the forks: [dependabot/dependabot-core#2804 (comment)](https://github.com/dependabot/dependabot-core/issues/2804#issuecomment-737781797)
+
+_New_ forks, not existing.
