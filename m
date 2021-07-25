@@ -1,33 +1,52 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cozy: 0.7.2 -> 1.0.3
-Date: Sun, 25 Jul 2021 11:56:33 +0000
-Message-ID: <131467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pantheon.granite: propagate dependencies
+Date: Sun, 25 Jul 2021 11:56:34 +0000
+Message-ID: <131467.patch.6832d846fd83@nixpkgs.nixlore.dev>
+In-Reply-To: <131467@nixpkgs.nixlore.dev>
+References: <131467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131467/commits/6832d846fd8370d22ca52b92e27ecdd9e4275c90
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+All of these dependencies are pkg-config Requires, so dependent
+packages have to depend on all of them, or they'll get messages like
+this:
 
-###### Things done
+meson.build:17:0: ERROR: Could not generate cargs for granite:
+Package gee-0.8 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `gee-0.8.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'gee-0.8', required by 'granite', not found
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Hence, they should be propagated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131467
-base-commit: 788a365c7acdc97252be7a56429d6684eb4fd001
+ pkgs/desktops/pantheon/granite/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/granite/default.nix b/pkgs/desktops/pantheon/granite/default.nix
+index 2397dd8ffcf5..7f3a6dc0983e 100644
+--- a/pkgs/desktops/pantheon/granite/default.nix
++++ b/pkgs/desktops/pantheon/granite/default.nix
+@@ -46,16 +46,13 @@ stdenv.mkDerivation rec {
+     wrapGAppsHook
+   ];
+ 
+-  buildInputs = [
++  propagatedBuildInputs = [
+     glib
++    gsettings-desktop-schemas # is_clock_format_12h uses "org.gnome.desktop.interface clock-format"
+     gtk3
+     libgee
+   ];
+ 
+-  propagatedBuildInputs = [
+-    gsettings-desktop-schemas # is_clock_format_12h uses "org.gnome.desktop.interface clock-format"
+-  ];
+-
+   postPatch = ''
+     chmod +x meson/post_install.py
+     patchShebangs meson/post_install.py
