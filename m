@@ -1,36 +1,42 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrangler: 1.16.1 -> 1.18.0
-Date: Sun, 25 Jul 2021 12:43:25 +0000
-Message-ID: <131470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrangler: 1.16.1 -> 1.18.0
+Date: Sun, 25 Jul 2021 12:43:26 +0000
+Message-ID: <131470.patch.87ee988e7d52@nixpkgs.nixlore.dev>
+In-Reply-To: <131470@nixpkgs.nixlore.dev>
+References: <131470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131470/commits/87ee988e7d527e7bf16a443dfa89e24352039059
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-simple package update
-leaving it open 1 day in case somebody wants to have a look.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131470
-base-commit: 3080eb2418cdc4558c6d327a54b85a4295062625
+ pkgs/development/tools/wrangler/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
+index bb1f23164858..b26d5a8a9dba 100644
+--- a/pkgs/development/tools/wrangler/default.nix
++++ b/pkgs/development/tools/wrangler/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wrangler";
+-  version = "1.16.1";
++  version = "1.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-chKmn38yB05NqDvtYWo4EwEIiD6kjy/1OMaMFM4qAA8=";
++    sha256 = "sha256-Ue9HCAYqv8DXiEZEuGRFPywNegakxBpb66RELP1Y+cg=";
+   };
+ 
+-  cargoSha256 = "sha256-pG3ZsRPa/7QRkUik6a987SlGrl3B0thnN3h62JyzdJo=";
++  cargoSha256 = "sha256-HCsJG//RnlcmRSrBdf7iZTUOiQabMV2rICPLKvuE4AI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
