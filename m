@@ -1,36 +1,95 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/{startx,xserver,sx}: make it possible to use both a gui dm
-Date: Sun, 25 Jul 2021 03:46:56 +0000
-Message-ID: <131416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/{startx,xserver,sx}: make it possible to use both a gui dm and startx at the same time without using lib.mkForce
+Date: Sun, 25 Jul 2021 03:46:57 +0000
+Message-ID: <131416.patch.670f5474b955@nixpkgs.nixlore.dev>
+In-Reply-To: <131416@nixpkgs.nixlore.dev>
+References: <131416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131416/commits/670f5474b955ae020ee0d794a5a688a2918c6c47
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and startx at the same time without using lib.mkForce
-This should also fix https://github.com/NixOS/nixpkgs/issues/131400
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131416
-base-commit: 75b645529450fd4bac3b897dc1fab1701ade3465
+ .../services/x11/display-managers/startx.nix  |  3 ---
+ .../services/x11/display-managers/sx.nix      |  5 ----
+ nixos/modules/services/x11/xserver.nix        | 24 ++++++++++++++-----
+ 3 files changed, 18 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/startx.nix b/nixos/modules/services/x11/display-managers/startx.nix
+index 6cd46cdf9649..a48566ae0684 100644
+--- a/nixos/modules/services/x11/display-managers/startx.nix
++++ b/nixos/modules/services/x11/display-managers/startx.nix
+@@ -35,10 +35,7 @@ in
+   config = mkIf cfg.enable {
+     services.xserver = {
+       exportConfiguration = true;
+-      displayManager.job.execCmd = "";
+-      displayManager.lightdm.enable = lib.mkForce false;
+     };
+-    systemd.services.display-manager.enable = false;
+ 
+     # Other displayManagers log to /dev/null because they're services and put
+     # Xorg's stdout in the journal
+diff --git a/nixos/modules/services/x11/display-managers/sx.nix b/nixos/modules/services/x11/display-managers/sx.nix
+index 73d27390a580..e30977364300 100644
+--- a/nixos/modules/services/x11/display-managers/sx.nix
++++ b/nixos/modules/services/x11/display-managers/sx.nix
+@@ -26,13 +26,8 @@ in {
+     environment.systemPackages = [ pkgs.sx ];
+     services.xserver = {
+       exportConfiguration = true;
+-      displayManager = {
+-        job.execCmd = "";
+-        lightdm.enable = mkForce false;
+-      };
+       logFile = mkDefault null;
+     };
+-    systemd.services.display-manager.enable = false;
+   };
+ 
+   meta.maintainers = with maintainers; [ figsoda ];
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index cb620f10b13f..24d925734423 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -588,11 +588,22 @@ in
+   config = mkIf cfg.enable {
+ 
+     services.xserver.displayManager.lightdm.enable =
+-      let dmconf = cfg.displayManager;
+-          default = !(dmconf.gdm.enable
+-                    || dmconf.sddm.enable
+-                    || dmconf.xpra.enable );
+-      in mkIf (default) true;
++      let dmConf = cfg.displayManager;
++          default = !(dmConf.gdm.enable
++                    || dmConf.sddm.enable
++                    || dmConf.xpra.enable
++                    || dmConf.sx.enable
++                    || dmConf.startx.enable);
++      in mkIf (default) (mkDefault true);
++
++    # so that the service won't be enabled when only startx is used
++    systemd.services.display-manager.enable  =
++      let dmConf = cfg.displayManager;
++          noDmUsed = !(dmConf.gdm.enable
++                    || dmConf.sddm.enable
++                    || dmConf.xpra.enable
++                    || dmConf.lightdm.enable);
++      in mkIf (noDmUsed) (mkDefault false);
+ 
+     hardware.opengl.enable = mkDefault true;
+ 
+@@ -702,7 +713,8 @@ in
+             rm -f /tmp/.X0-lock
+           '';
+ 
+-        script = "${cfg.displayManager.job.execCmd}";
++        # TODO: move declaring the systemd service to its own mkIf
++        script = mkIf (config.systemd.services.display-manager.enable == true) "${cfg.displayManager.job.execCmd}";
+ 
+         # Stop restarting if the display manager stops (crashes) 2 times
+         # in one minute. Starting X typically takes 3-4s.
