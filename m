@@ -1,41 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.composer: 2.1.3 -> 2.1.5
-Date: Sun, 25 Jul 2021 14:04:26 +0000
-Message-ID: <131483.patch.8c59a77a0433@nixpkgs.nixlore.dev>
-In-Reply-To: <131483@nixpkgs.nixlore.dev>
-References: <131483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgrss: add patch for CVE-2016-20011
+Date: Sun, 25 Jul 2021 14:19:12 +0000
+Message-ID: <131478.c886209006@nixpkgs.nixlore.dev>
+In-Reply-To: <131478@nixpkgs.nixlore.dev>
+References: <131478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131483/commits/8c59a77a04339beaced44b293db579c9aaa16aa0
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131478#issuecomment-886209006
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/composer/composer/releases/tag/2.1.4
-https://github.com/composer/composer/releases/tag/2.1.5
----
- pkgs/development/php-packages/composer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Can we just mark `libgrss` as unsafe and drop it as a dependency from `tracker-miners` (by disabling it with `Dminer_rss=false`)? As far as I can see, the only app to use RSS as a source is `gnome-news` which we do not have in nixpkgs, and it's equally unmaintained to `libgrss`.
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index aaa698e6d0c6..15dd3f5bc597 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -1,14 +1,14 @@
- { mkDerivation, fetchurl, makeWrapper, unzip, lib, php }:
- let
-   pname = "composer";
--  version = "2.1.3";
-+  version = "2.1.5";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://getcomposer.org/download/${version}/composer.phar";
--    sha256 = "04ad2zsnf8qi6hzs9sak6y8xxyx8l0f7crmcimnp7nn8vsc2x9zq";
-+    sha256 = "1v4hjwbv1y5jvj91i2fj8bvmfsymp9ls8h231zd85svfqdy5b5dy";
-   };
- 
-   dontUnpack = true;
+I guess let's at least merge and backport this to 21.05 for now, and we can decide on just dropping it completely later.
+
+Also, thanks for opening the PR, I completely forgot about it in the first place!
