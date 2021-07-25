@@ -1,49 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "diogox" <diogox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/chromium: Check the version and that it's an official build
-Date: Sun, 25 Jul 2021 10:09:52 +0000
-Message-ID: <131455.patch.7b3c0545149c@nixpkgs.nixlore.dev>
-In-Reply-To: <131455@nixpkgs.nixlore.dev>
-References: <131455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evans: 0.9.3 -> 0.10.0
+Date: Sun, 25 Jul 2021 10:12:25 +0000
+Message-ID: <131429.r714300091@nixpkgs.nixlore.dev>
+In-Reply-To: <131429@nixpkgs.nixlore.dev>
+References: <131429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131455/commits/7b3c0545149cb5c67611945d6022b61047439d61
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131429#pullrequestreview-714300091
+X-GitHub-Login: diogox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also prints and screenshots the output of chrome://version which
-contains useful information.
+Approved.
 
-Outputs (stable, beta, ungoogled, chrome-stable, chrome-beta, chrome-dev):
-Chromium	92.0.4515.107 (Official Build) (64-bit)
-Chromium        92.0.4515.107 (Official Build) (64-bit)
-Chromium        91.0.4472.164 (Official Build, ungoogled-chromium) (64-bit)
-Google Chrome   92.0.4515.107 (Official Build) (64-bit)
-Google Chrome   92.0.4515.107 (Official Build) beta (64-bit)
-Google Chrome   93.0.4577.8 (Official Build) dev (64-bit)
----
- nixos/tests/chromium.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
-index 0c85b2d21998..4d34c8523899 100644
---- a/nixos/tests/chromium.nix
-+++ b/nixos/tests/chromium.nix
-@@ -243,6 +243,16 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
-         machine.wait_for_text("Graphics Feature Status")
- 
- 
-+    with test_new_win("version_info", "chrome://version", "About Version") as clipboard:
-+        filters = [
-+            r"${chromiumPkg.version} \(Official Build",
-+        ]
-+        if not all(
-+            re.search(filter, clipboard) for filter in filters
-+        ):
-+            assert False, "Version info not correct."
-+
-+
-     machine.shutdown()
-   '';
- }) channelMap
+Reviewed-by: diogox <diogox@users.noreply.github.com>
