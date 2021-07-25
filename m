@@ -1,38 +1,36 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] arb: 2.19.0 -> 2.20.0
-Date: Sun, 25 Jul 2021 16:32:56 +0000
-Message-ID: <131494.patch.d0c2a472d826@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flint: 2.7.1 -> 2.8.0
+Date: Sun, 25 Jul 2021 16:32:57 +0000
+Message-ID: <131494.patch.4036c82da82d@nixpkgs.nixlore.dev>
 In-Reply-To: <131494@nixpkgs.nixlore.dev>
 References: <131494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131494/commits/d0c2a472d826372c4cf94f491a7cadb0ac6ba3bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131494/commits/4036c82da82da2c7218e315871690fec19d467ec
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/arb/default.nix | 4 ++--
+ pkgs/development/libraries/flint/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/arb/default.nix b/pkgs/development/libraries/arb/default.nix
-index 97af236af046..393639ea558b 100644
---- a/pkgs/development/libraries/arb/default.nix
-+++ b/pkgs/development/libraries/arb/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/libraries/flint/default.nix b/pkgs/development/libraries/flint/default.nix
+index 7f814461f282..e9470986c73a 100644
+--- a/pkgs/development/libraries/flint/default.nix
++++ b/pkgs/development/libraries/flint/default.nix
+@@ -12,11 +12,11 @@ assert withBlas -> openblas != null && blas.implementation == "openblas" && lapa
  
  stdenv.mkDerivation rec {
-   pname = "arb";
--  version = "2.19.0";
-+  version = "2.20.0";
+   pname = "flint";
+-  version = "2.7.1";
++  version = "2.8.0";
  
-   src = fetchFromGitHub {
-     owner = "fredrik-johansson";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-J/LQVZ8gmssazE7ru89EtvW6cVjaLEHgUHuwjW1nuOE=";
-+    sha256 = "sha256-HOIbdkVV7NKowIGhDdn/S8unIRV469OnRHiuiCGaWgk=";
+   src = fetchurl {
+     url = "http://www.flintlib.org/flint-${version}.tar.gz";
+-    sha256 = "07j8r96kdzp19cy3a5yvpjxf90mkd6103yr2n42qmpv7mgcjyvhq";
++    sha256 = "sha256-WEI1zcOdd52ZIOrvFv4ITzwm/+7qADo//2SiCg8zRJ4=";
    };
  
-   buildInputs = [ mpir gmp mpfr flint ];
+   buildInputs = [
