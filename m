@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "putchar" <putchar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Backport Mesa 21.1.x to 21.05
-Date: Sun, 25 Jul 2021 05:51:34 +0000
-Message-ID: <130786.merged.1627192294@nixpkgs.nixlore.dev>
-In-Reply-To: <130786@nixpkgs.nixlore.dev>
-References: <130786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.subprocess-tee: init at 0.3.2
+Date: Sun, 25 Jul 2021 08:14:41 +0000
+Message-ID: <130576.rc676105807@nixpkgs.nixlore.dev>
+In-Reply-To: <130576.rc676054864@nixpkgs.nixlore.dev>
+References: <130576@nixpkgs.nixlore.dev> <130576.rc676054864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130786
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130576#discussion_r676105807
+X-GitHub-Login: putchar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as 719e9f31c27d44d3bd74a0b1da512e13ba08d8c0.
+> diff --git a/pkgs/development/python-modules/subprocess-tee/default.nix b/pkgs/development/python-modules/subprocess-tee/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    pytestCheckHook
+> +    enrich
+> +  ];
+> +
+> +  checkPhase = ''
+> +    pytest
+> +  '';
+> +
+
+i am sorry i though i read your request properly. i am doing the change now.
