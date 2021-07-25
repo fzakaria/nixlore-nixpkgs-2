@@ -1,39 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick6: 6.9.12-17 -> 6.9.12-19
-Date: Sun, 25 Jul 2021 13:49:36 +0000
-Message-ID: <131481.patch.58e5ce65b030@nixpkgs.nixlore.dev>
-In-Reply-To: <131481@nixpkgs.nixlore.dev>
-References: <131481@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_systemd:_remove_patchelf,_coreutils_from_nativeBuil?= =?utf-8?q?dInputs_as_it_is_p=E2=80=A6?=
+Date: Sun, 25 Jul 2021 14:02:54 +0000
+Message-ID: <131482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131481/commits/58e5ce65b0300febb95f20d84dc4826138673933
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131482
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3bb091640bc7deb719759deab43cd2e206520b2a)
----
- pkgs/applications/graphics/ImageMagick/6.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+…art of the stdenv, format
 
-diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
-index 1e4d2aa07334..2ce0bc608edb 100644
---- a/pkgs/applications/graphics/ImageMagick/6.x.nix
-+++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
-@@ -16,13 +16,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "6.9.12-17";
-+  version = "6.9.12-19";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick6";
-     rev = version;
--    sha256 = "sha256-yZXvxl9Tbl3JRBmRcfsjbkaxywtD08SuUnJayKfwk9M=";
-+    sha256 = "sha256-8KofT9aNd8SXL0YBQ0RUOTccVxQNacvJL1uYPZiSPkY=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131482
+base-commit: 4c095c59ba1d81fa9c38494159f991d00af94952
