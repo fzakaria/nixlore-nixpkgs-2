@@ -1,70 +1,41 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corehunt: init at 4.2.0
-Date: Sun, 25 Jul 2021 04:42:07 +0000
-Message-ID: <131421.patch.3a284fbde0a7@nixpkgs.nixlore.dev>
-In-Reply-To: <131421@nixpkgs.nixlore.dev>
-References: <131421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR23: 23.3.4.4 -> 23.3.4.5
+Date: Sun, 25 Jul 2021 04:48:38 +0000
+Message-ID: <131418.c886146255@nixpkgs.nixlore.dev>
+In-Reply-To: <131418@nixpkgs.nixlore.dev>
+References: <131418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131421/commits/3a284fbde0a7abe4e4b05f1aad31df6a66f5e8b8
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131418#issuecomment-886146255
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/corehunt/default.nix | 31 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/misc/corehunt/default.nix
+Result of `nixpkgs-review pr 131418` at 53d45d04 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/corehunt/default.nix b/pkgs/applications/misc/corehunt/default.nix
-new file mode 100644
-index 000000000000..ad1fabb25043
---- /dev/null
-+++ b/pkgs/applications/misc/corehunt/default.nix
-@@ -0,0 +1,31 @@
-+{ mkDerivation, lib, fetchFromGitLab, qtbase, libcprime, cmake, ninja }:
-+
-+mkDerivation rec {
-+  pname = "corehunt";
-+  version = "4.2.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "cubocore/coreapps";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-KnIqLI8MtLirFycW2YNHAjS7EDfU3dpqb6vVq9Tl6Ow=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    libcprime
-+  ];
-+
-+  meta = with lib; {
-+    description = "A file finder utility from the C Suite";
-+    homepage = "https://gitlab.com/cubocore/coreapps/corehunt";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ dan4ik605743 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed1329180b20..cccd2bbfa596 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3892,6 +3892,8 @@ in
- 
-   c14 = callPackage ../applications/networking/c14 { };
- 
-+  corehunt = libsForQt5.callPackage ../applications/misc/corehunt { };
-+
-   certstrap = callPackage ../tools/security/certstrap { };
- 
-   cfssl = callPackage ../tools/security/cfssl { };
+  2 packages failed to build:
+
+- cl <https://gist.github.com/b85bdb7dc417645527e334c0bf758f38>
+- wings <https://gist.github.com/48f2bad5ba0a6dd49067e9cc8b9b469f>
+
+  3 packages built successfully:
+
+- elixir_1_8
+- erlangR23
+- rabbitmq-server
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 131418` at 53d45d04 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- cl
+- elixir_1_8
+- erlangR23
+- rabbitmq-server
+- wings
