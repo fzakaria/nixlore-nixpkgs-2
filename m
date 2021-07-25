@@ -1,29 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] build(deps): bump zeebe-io/backport-action
-Date: Sun, 25 Jul 2021 12:00:35 +0000
-Message-ID: <131466.rc676134818@nixpkgs.nixlore.dev>
-In-Reply-To: <131466.patch.361f7983e654@nixpkgs.nixlore.dev>
-References: <131466@nixpkgs.nixlore.dev> <131466.patch.361f7983e654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] markets: init at 0.5.2
+Date: Sun, 25 Jul 2021 12:07:10 +0000
+Message-ID: <131468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131466#discussion_r676134818
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131468
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -15,13 +15,13 @@ jobs:
-> [...]
-> +        uses: zeebe-io/backport-action@0.0.5
->          with:
->            # Config README: https://github.com/zeebe-io/backport-action#backport-action
->            github_token: ${{ secrets.GITHUB_TOKEN }}
->            github_workspace: ${{ github.workspace }}
->            # should be kept in sync with `uses`
-> -          version: 2b994724142df0774855690db56bc6308fb99ffa
-> +          version: 0.0.5
+###### Motivation for this change
 
-```suggestion
-          version: v0.0.5
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131468
+base-commit: 86b5a84abd74224be229646c3d2ad21c7dd8a7a8
