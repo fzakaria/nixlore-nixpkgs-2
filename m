@@ -1,35 +1,37 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/chromium: Drop the workaround for Chrome GPU crashes
-Date: Sun, 25 Jul 2021 10:40:58 +0000
-Message-ID: <131458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/chromium: Drop the workaround for Chrome GPU crashes
+Date: Sun, 25 Jul 2021 10:40:59 +0000
+Message-ID: <131458.patch.4ec2b24603e6@nixpkgs.nixlore.dev>
+In-Reply-To: <131458@nixpkgs.nixlore.dev>
+References: <131458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131458/commits/4ec2b24603e6eb4a48272678c75d2518de4e2191
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This regression was fixed by 51d83077ffb.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131458
-base-commit: dcc6c7dfb10dd90a4f13a9ad56add2cbfa09c833
+ nixos/tests/chromium.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
+index 4d34c8523899..ea9e19cefbc9 100644
+--- a/nixos/tests/chromium.nix
++++ b/nixos/tests/chromium.nix
+@@ -80,12 +80,8 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
+             binary = pname
+         # Add optional CLI options:
+         options = []
+-        major_version = "${versions.major (getVersion chromiumPkg.name)}"
+-        if major_version > "91" and pname.startswith("google-chrome"):
+-            # To avoid a GPU crash:
+-            options += ["--use-gl=angle", "--use-angle=swiftshader"]
+-        options.append("file://${startupHTML}")
+         # Launch the process:
++        options.append("file://${startupHTML}")
+         machine.succeed(ru(f'ulimit -c unlimited; {binary} {shlex.join(options)} & disown'))
+         if binary.startswith("google-chrome"):
+             # Need to click away the first window:
