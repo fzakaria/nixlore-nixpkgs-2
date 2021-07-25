@@ -1,33 +1,45 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [21.05] Backport the test improvements for Chromium (+ wrapper fix)
-Date: Sun, 25 Jul 2021 09:43:47 +0000
-Message-ID: <131453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] chromium: move ed and makeWrapper into nativeBuildInputs
+Date: Sun, 25 Jul 2021 09:43:48 +0000
+Message-ID: <131453.patch.3e6648699f15@nixpkgs.nixlore.dev>
+In-Reply-To: <131453@nixpkgs.nixlore.dev>
+References: <131453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131453/commits/3e6648699f15d1574f04f03f68a895a24749ee90
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This most notably fixes cross _evaluation_ of chromium which previously
+would fail because makeWrapper relies on runtimeShell which is not
+available in the HostTarget package set.
 
-###### Things done
+I tested that the native chromium build still works, but haven't tried
+cross compiling it yet. There very well may be additional errors, but at
+least they will be build errors, not hard to understand evaluation
+errors.
 
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 524aa1c87c4cb024747930cda3a3e68c68dc362c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131453
-base-commit: 40325d6d4ac17adf6e8a5b973a9999452c87c22b
+ pkgs/applications/networking/browsers/chromium/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 14ee3290c71c..535b87a87fd0 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -149,9 +149,11 @@ in stdenv.mkDerivation {
+     + "chromium${suffix}-${version}";
+   inherit version;
+ 
+-  buildInputs = [
++  nativeBuildInputs = [
+     makeWrapper ed
++  ];
+ 
++  buildInputs = [
+     # needed for GSETTINGS_SCHEMAS_PATH
+     gsettings-desktop-schemas glib gtk3
+ 
