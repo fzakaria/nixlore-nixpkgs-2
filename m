@@ -1,17 +1,37 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] houdini: 18.0 -> 18.5
-Date: Sun, 25 Jul 2021 14:19:54 +0000
-Message-ID: <131349.c886209108@nixpkgs.nixlore.dev>
-In-Reply-To: <131349@nixpkgs.nixlore.dev>
-References: <131349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.x509: 0.13.0 -> 0.14.0
+Date: Sun, 25 Jul 2021 14:21:25 +0000
+Message-ID: <131342.c886209316@nixpkgs.nixlore.dev>
+In-Reply-To: <131342@nixpkgs.nixlore.dev>
+References: <131342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131349#issuecomment-886209108
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131342#issuecomment-886209316
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben could you show a bit more of the log from your build? It works for me, so I suspect you did not fetch the installer from https://sidefx.com.
+Result of `nixpkgs-review pr 131342` at fa9165e6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Unfortunately it is not possible to do this automatically, since it requires agreeing to license conditions, so you need to download the installer manually and add it to the Nix store. Somebody did find an FTP host of the installers, but it didn't work reliably for me in #81113, so I haven't included it now. I might experiment a bit more with it in a separate PR.
+  3 packages built successfully:
+
+- comby
+- dune-release
+- jackline
+
+--------
+
+Result of `nixpkgs-review pr 131342` at fa9165e6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- jackline <https://gist.github.com/d9e5fed2d03c6d1bfba218be3a6c9b15>
+
+  2 packages built successfully:
+
+- comby
+- dune-release
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
