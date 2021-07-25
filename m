@@ -1,29 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.9.27 -> 0.10.1
-Date: Sun, 25 Jul 2021 07:10:27 +0000
-Message-ID: <131415.rc676097389@nixpkgs.nixlore.dev>
-In-Reply-To: <131415.patch.c39cde2537dd@nixpkgs.nixlore.dev>
-References: <131415@nixpkgs.nixlore.dev> <131415.patch.c39cde2537dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] androidStudioPackages.{beta,canary.dev}: update
+Date: Sun, 25 Jul 2021 07:14:30 +0000
+Message-ID: <131433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131415#discussion_r676097389
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131433
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
-> @@ -31,15 +31,31 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +  ];
-> +
-> +  preCheck = ''
-> +    HOME=$TMPDIR
->    '';
->  
-> -  checkInputs = [ python3Packages.pytest python3Packages.pytest-rerunfailures glibcLocales git ];
-> +  checkInputs = [ python3Packages.pytestCheckHook python3Packages.pytest-subprocess glibcLocales git ];
+###### Motivation for this change
 
-```suggestion
-  checkInputs = (with python3Packages; [ pytestCheckHook pytest-subprocess ]) ++ [ glibcLocales git ];
-```
+Update Android Studio to use latest available packages
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131433
+base-commit: 6df6003859dab9820849f8be7ecbe17818304164
