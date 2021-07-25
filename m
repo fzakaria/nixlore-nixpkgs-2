@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.environmental-override: init at 0.1.2
-Date: Sun, 25 Jul 2021 17:58:26 +0000
-Message-ID: <131300.r714339037@nixpkgs.nixlore.dev>
-In-Reply-To: <131300@nixpkgs.nixlore.dev>
-References: <131300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] containerd: 1.5.2 -> 1.5.4
+Date: Sun, 25 Jul 2021 18:00:36 +0000
+Message-ID: <131500.r714339182@nixpkgs.nixlore.dev>
+In-Reply-To: <131500@nixpkgs.nixlore.dev>
+References: <131500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131300#pullrequestreview-714339037
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131500#pullrequestreview-714339182
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this a requirement for another package? The last release was 6 years ago and there was zero action in the meantime. It looks like that open issues don't get any attention and that the module is abandoned.
+Approved.
+
+Contains fix for CVE-2021-32760.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
