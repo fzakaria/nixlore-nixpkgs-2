@@ -1,27 +1,31 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Sun, 25 Jul 2021 04:21:53 +0000
-Message-ID: <130380.rc676080751@nixpkgs.nixlore.dev>
-In-Reply-To: <130380.rc676056183@nixpkgs.nixlore.dev>
-References: <130380@nixpkgs.nixlore.dev> <130380.rc676056183@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jul 2021 06:57:21 +0000
+Message-ID: <130380.rc676095907@nixpkgs.nixlore.dev>
+In-Reply-To: <130380.patch.75473c2d7002@nixpkgs.nixlore.dev>
+References: <130380@nixpkgs.nixlore.dev> <130380.patch.75473c2d7002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#discussion_r676080751
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#discussion_r676095907
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/touchegg/default.nix b/pkgs/tools/inputmethods/touchegg/default.nix
-> @@ -1,26 +1,41 @@
+> diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
+> @@ -0,0 +1,161 @@
 > [...]
-> +  nativeBuildInputs = [ pkg-config cmake ];
+> +  passthru = {
+> +    updateScript = gnome.updateScript {
+> +      packageName = pname;
+> +      attrPath = "gnome.${pname}";
+> +    };
+> +  };
 > +
-> +  meta = with lib; {
->      homepage = "https://github.com/JoseExposito/touchegg";
-> -    description = "Macro binding for touch surfaces";
-> -    license = lib.licenses.gpl2;
-> -    platforms = lib.platforms.linux;
-> +    description = "Linux multi-touch gesture recognizer";
+> +  meta = {
 
-Adding `pantheon.maintainers` as touchegg 's maintainers.
+```suggestion
+  meta = with lib; {
+```
+
+this is preferred.
