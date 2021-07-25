@@ -1,43 +1,36 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gphotos-sync: add recommended package
-Date: Sun, 25 Jul 2021 18:58:46 +0000
-Message-ID: <131507.patch.4f91b61192e9@nixpkgs.nixlore.dev>
-In-Reply-To: <131507@nixpkgs.nixlore.dev>
-References: <131507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pypck: 0.7.10 -> 0.7.11
+Date: Sun, 25 Jul 2021 18:59:26 +0000
+Message-ID: <131508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131507/commits/4f91b61192e9e213bd2841872c7469622b556126
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131508
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/gphotos-sync/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Update to latest upstream release 0.7.11
 
-diff --git a/pkgs/tools/backup/gphotos-sync/default.nix b/pkgs/tools/backup/gphotos-sync/default.nix
-index e7cd29e1a812..cce9c5b77b7b 100644
---- a/pkgs/tools/backup/gphotos-sync/default.nix
-+++ b/pkgs/tools/backup/gphotos-sync/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, python3Packages }:
-+{ lib, fetchFromGitHub, python3Packages, ffmpeg }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gphotos-sync";
-@@ -19,10 +19,14 @@ python3Packages.buildPythonApplication rec {
-     pyyaml
-     requests_oauthlib
-   ];
-+
-+  buildInputs = [ ffmpeg ];
-+
-   checkInputs = with python3Packages; [
-     pytestCheckHook
-     mock
-   ];
-+
-   checkPhase = ''
-     export HOME=$(mktemp -d)
- 
+Change log: https://github.com/alengwenus/pypck/releases/tag/0.7.11
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131508
+base-commit: 2f9cf506dd12c86a322ace5ae74b4eafee172cc2
