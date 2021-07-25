@@ -1,36 +1,57 @@
-From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] git-annex-remote-googledrive: 1.3.0 -> 1.3.2
-Date: Sun, 25 Jul 2021 12:49:30 +0000
-Message-ID: <131471.patch.18f1aed44862@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] vscode-extensions.eugleo.magic-racket: init at 0.5.7
+Date: Sun, 25 Jul 2021 12:49:31 +0000
+Message-ID: <131471.patch.85a9a16aa99e@nixpkgs.nixlore.dev>
 In-Reply-To: <131471@nixpkgs.nixlore.dev>
 References: <131471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/18f1aed44862c252175ec0a5a7d726c965fceec8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/85a9a16aa99e8fdf38e37dbf07a076ab0559e56f
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/git-annex-remote-googledrive/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/vscode-extensions/default.nix | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-annex-remote-googledrive/default.nix b/pkgs/applications/version-management/git-and-tools/git-annex-remote-googledrive/default.nix
-index 89b2a5f23b05..66dc5ece90a8 100644
---- a/pkgs/applications/version-management/git-and-tools/git-annex-remote-googledrive/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-annex-remote-googledrive/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 6507a603b86c..8c8ab911cc37 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, buildEnv, callPackage, vscode-utils, asciidoctor, nodePackages, jdk, llvmPackages_8, nixpkgs-fmt, jq, shellcheck }:
++{ config, lib, buildEnv, callPackage, vscode-utils, asciidoctor, nodePackages, jdk, llvmPackages_8, nixpkgs-fmt, jq, shellcheck, moreutils, racket-minimal }:
  
- buildPythonApplication rec {
-   pname = "git-annex-remote-googledrive";
--  version = "1.3.0";
-+  version = "1.3.2";
+ let
+   inherit (vscode-utils) buildVscodeMarketplaceExtension;
+@@ -513,6 +513,28 @@ let
+         };
+       };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "118w0fyy6pck8hyj925ym6ak0xxqhkaq2vharnpl9b97nab4mqg8";
-+    sha256 = "0rwjcdvfgzdlfgrn1rrqwwwiqqzyh114qddrbfwd46ld5spry6r1";
-   };
- 
-   propagatedBuildInputs = [ annexremote drivelib GitPython tenacity humanfriendly ];
++      eugleo.magic-racket = buildVscodeMarketplaceExtension {
++        meta = with lib; {
++          changelog = "https://marketplace.visualstudio.com/items/evzen-wybitul.magic-racket/changelog";
++          description = "The best coding experience for Racket in VS Code ";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=evzen-wybitul.magic-racket";
++          homepage = "https://github.com/Eugleo/magic-raket";
++          license = licenses.agpl3Only;
++
++        };
++        mktplcRef = {
++          name = "magic-racket";
++          publisher = "evzen-wybitul";
++          version = "0.5.7";
++          sha256 = "sha256-34/H0WgM73yzuOGU2w6Ipq7KuEBuN1bykcLGuvzY3mU=";
++        };
++        nativeBuildInputs = [ jq moreutils ];
++        postInstall = ''
++          cd "$out/$installPrefix"
++          jq '.contributes.configuration.properties."magic-racket.general.racketPath".default = "${racket-minimal}/bin/racket"' package.json | sponge package.json
++        '';
++      };
++
+       file-icons.file-icons = buildVscodeMarketplaceExtension {
+         meta = with lib; {
+           changelog = "https://marketplace.visualstudio.com/items/file-icons.file-icons/changelog";
