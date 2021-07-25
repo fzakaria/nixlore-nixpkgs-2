@@ -1,19 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgrss: add patch for CVE-2016-20011
-Date: Sun, 25 Jul 2021 14:19:12 +0000
-Message-ID: <131478.c886209006@nixpkgs.nixlore.dev>
-In-Reply-To: <131478@nixpkgs.nixlore.dev>
-References: <131478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] houdini: 18.0 -> 18.5
+Date: Sun, 25 Jul 2021 14:19:54 +0000
+Message-ID: <131349.c886209108@nixpkgs.nixlore.dev>
+In-Reply-To: <131349@nixpkgs.nixlore.dev>
+References: <131349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131478#issuecomment-886209006
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131349#issuecomment-886209108
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we just mark `libgrss` as unsafe and drop it as a dependency from `tracker-miners` (by disabling it with `Dminer_rss=false`)? As far as I can see, the only app to use RSS as a source is `gnome-news` which we do not have in nixpkgs, and it's equally unmaintained to `libgrss`.
+@siraben could you show a bit more of the log from your build? It works for me, so I suspect you did not fetch the installer from https://sidefx.com.
 
-I guess let's at least merge and backport this to 21.05 for now, and we can decide on just dropping it completely later.
-
-Also, thanks for opening the PR, I completely forgot about it in the first place!
+Unfortunately it is not possible to do this automatically, since it requires agreeing to license conditions, so you need to download the installer manually and add it to the Nix store. Somebody did find an FTP host of the installers, but it didn't work reliably for me in #81113, so I haven't included it now. I might experiment a bit more with it in a separate PR.
