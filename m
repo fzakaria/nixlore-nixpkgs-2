@@ -1,38 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfsec: 0.51.2 -> 0.51.4
-Date: Sun, 25 Jul 2021 07:01:34 +0000
-Message-ID: <131431.patch.c563421ff7ca@nixpkgs.nixlore.dev>
-In-Reply-To: <131431@nixpkgs.nixlore.dev>
-References: <131431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asysocks: 0.1.1 -> 0.1.2
+Date: Sun, 25 Jul 2021 07:02:10 +0000
+Message-ID: <131430.c886157297@nixpkgs.nixlore.dev>
+In-Reply-To: <131430@nixpkgs.nixlore.dev>
+References: <131430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131431/commits/c563421ff7ca3f937af5ff2ebfeb0ca681fd61d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131430#issuecomment-886157297
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tfsec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 131430` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index 62c054396444..176dea9a7bd1 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoPackage rec {
-   pname = "tfsec";
--  version = "0.51.2";
-+  version = "0.51.4";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "18qblimn78w17gydy7h9sjl9ri1wkvzi5phsqz1dkk43i3ryjg3s";
-+    sha256 = "0l9b6hdcfcyn03y5wsfganb3h2vsnlrs9y3vahnnlx4rvv51ldwf";
-   };
- 
-   goPackagePath = "github.com/aquasecurity/tfsec";
+  14 packages built:
+
+- python38Packages.aiosmb
+- python38Packages.asysocks
+- python38Packages.lsassy
+- python38Packages.minikerberos
+- python38Packages.msldap
+- python38Packages.pypykatz
+- python38Packages.winsspi
+- python39Packages.aiosmb
+- python39Packages.asysocks
+- python39Packages.lsassy
+- python39Packages.minikerberos
+- python39Packages.msldap
+- python39Packages.pypykatz
+- python39Packages.winsspi
