@@ -1,34 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.motioneye-client: 0.3.9 -> 0.3.10
-Date: Sun, 25 Jul 2021 07:16:50 +0000
-Message-ID: <131434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.motioneye-client: 0.3.9 -> 0.3.10
+Date: Sun, 25 Jul 2021 07:16:51 +0000
+Message-ID: <131434.patch.abdc77e7d5c1@nixpkgs.nixlore.dev>
+In-Reply-To: <131434@nixpkgs.nixlore.dev>
+References: <131434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131434/commits/abdc77e7d5c1fe413d1bff591a97a4b276798335
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.3.10
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131434
-base-commit: b17d7516f2b9dcfd22b9e2064167e82d54ae15d7
+ pkgs/development/python-modules/motioneye-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/motioneye-client/default.nix b/pkgs/development/python-modules/motioneye-client/default.nix
+index a769128fd861..a7981feb2055 100644
+--- a/pkgs/development/python-modules/motioneye-client/default.nix
++++ b/pkgs/development/python-modules/motioneye-client/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "motioneye-client";
+-  version = "0.3.9";
++  version = "0.3.10";
+   format = "pyproject";
+   disabled = pythonOlder "3.8";
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "dermotduffy";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-pLdAxBipmr+HUr9NSupm7h/68PK95r3zY/qZTBs1m54=";
++    sha256 = "0ilh9wfzggnbfz068vkz66g64ar6isl3m2vcp7jf2zbaj0bqsjax";
+   };
+ 
+   nativeBuildInputs = [
