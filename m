@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper: add `--add-post-flags arg`
-Date: Sun, 25 Jul 2021 07:29:35 +0000
-Message-ID: <131170.r714286910@nixpkgs.nixlore.dev>
-In-Reply-To: <131170@nixpkgs.nixlore.dev>
-References: <131170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidStudioPackages.{beta,canary.dev}: update
+Date: Sun, 25 Jul 2021 07:31:02 +0000
+Message-ID: <131433.merged.1627198262@nixpkgs.nixlore.dev>
+In-Reply-To: <131433@nixpkgs.nixlore.dev>
+References: <131433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131170#pullrequestreview-714286910
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131433
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The name of the package/program that is modified should be mentioned in the commit title
+Merged into master as 8500e79a5e1c62f2017e473f41a058ea4353ebbc.
