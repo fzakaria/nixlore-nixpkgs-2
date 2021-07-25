@@ -1,22 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alacritty has a blank title
-Date: Sun, 25 Jul 2021 04:51:24 +0000
-Message-ID: <131380.c886146493@nixpkgs.nixlore.dev>
-In-Reply-To: <131380@nixpkgs.nixlore.dev>
-References: <131380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] houdini: 18.0 -> 18.5
+Date: Sun, 25 Jul 2021 05:30:01 +0000
+Message-ID: <131349.c886149430@nixpkgs.nixlore.dev>
+In-Reply-To: <131349@nixpkgs.nixlore.dev>
+References: <131349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131380#issuecomment-886146493
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131349#issuecomment-886149430
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also works for me.
+Result of `nixpkgs-review pr 131349` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Does this version works?
+  1 package failed to build:
 
-```console
-$ nix-store -r /nix/store/rkp5f6krr8zmgip97cqvz7ihvkygjafl-alacritty-0.8.0/bin/alacritty 
-$ /nix/store/rkp5f6krr8zmgip97cqvz7ihvkygjafl-alacritty-0.8.0/bin/alacritty --title "Foobar"
-```
+- houdini
