@@ -1,31 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlangR23: 23.3.4.4 -> 23.3.4.5
-Date: Sun, 25 Jul 2021 04:03:06 +0000
-Message-ID: <131418.patch.53d45d04f5ba@nixpkgs.nixlore.dev>
-In-Reply-To: <131418@nixpkgs.nixlore.dev>
-References: <131418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{startx,xserver,sx}: make it possible to use both a gui dm
+Date: Sun, 25 Jul 2021 04:04:35 +0000
+Message-ID: <131416.c886143527@nixpkgs.nixlore.dev>
+In-Reply-To: <131416@nixpkgs.nixlore.dev>
+References: <131416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131418/commits/53d45d04f5ba0e58bd6cc5dac23cb79f02d7a328
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131416#issuecomment-886143527
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/R23.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Kreyren test with
 
-diff --git a/pkgs/development/interpreters/erlang/R23.nix b/pkgs/development/interpreters/erlang/R23.nix
-index 9e344adc15a3..3d0a2b160065 100644
---- a/pkgs/development/interpreters/erlang/R23.nix
-+++ b/pkgs/development/interpreters/erlang/R23.nix
-@@ -3,6 +3,6 @@
- # How to obtain `sha256`:
- # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
- mkDerivation {
--  version = "23.3.4.4";
--  sha256 = "dnoSGfBUZrgcnNQNAoqmVOxK/NQlt1DC187sxg7mPq8=";
-+  version = "23.3.4.5";
-+  sha256 = "2u/w8IPKHEZ+rZ3T7Wn9+Ggxe6JY8cHz8q/N0RjbrNU=";
- }
+```nix
+  disabledModules = [
+    "services/x11/xserver.nix" 
+  ];
+
+  imports =
+    let
+      pkgsArtturin = let 
+				# change REV to the newest commit or after a force push
+				REV = "97e53bd3e794fe1d24759953d82e4acee2d501f9";
+				in builtins.fetchTarball {
+       	url = "https://github.com/Artturin/nixpkgs/archive/${REV}.tar.gz";
+      };
+    in
+    [
+      (import "${pkgsArtturin}/nixos/modules/services/x11/xserver.nix")
+    ];
+```
