@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydroxide: 0.2.18 -> 0.2.19
-Date: Sun, 25 Jul 2021 02:56:00 +0000
-Message-ID: <131209.merged.1627181760@nixpkgs.nixlore.dev>
-In-Reply-To: <131209@nixpkgs.nixlore.dev>
-References: <131209@nixpkgs.nixlore.dev>
+Subject: Re: Alacritty has a blank title
+Date: Sun, 25 Jul 2021 03:21:11 +0000
+Message-ID: <131380.c886140945@nixpkgs.nixlore.dev>
+In-Reply-To: <131380@nixpkgs.nixlore.dev>
+References: <131380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131209
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131380#issuecomment-886140945
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96b882a3c439edbcb590828fabaeeb4b85eedff4.
+works for me 
+
+Does `print -Pn "\e]2;TEST\a"` work?
