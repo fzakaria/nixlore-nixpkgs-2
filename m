@@ -1,31 +1,38 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zef: 0.11.5 -> 0.11.9
-Date: Sun, 25 Jul 2021 07:42:57 +0000
-Message-ID: <131439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zef: 0.11.5 -> 0.11.9
+Date: Sun, 25 Jul 2021 07:42:58 +0000
+Message-ID: <131439.patch.8c72d9ad8df8@nixpkgs.nixlore.dev>
+In-Reply-To: <131439@nixpkgs.nixlore.dev>
+References: <131439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131439/commits/8c72d9ad8df85b33f6a76b5826f44f6ae90f4760
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131439
-base-commit: 0103427daa07e5a5dd4cca22bd3c4f6f5a96737d
+ pkgs/development/interpreters/rakudo/zef.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/rakudo/zef.nix b/pkgs/development/interpreters/rakudo/zef.nix
+index 61008f242b91..350eea43160e 100644
+--- a/pkgs/development/interpreters/rakudo/zef.nix
++++ b/pkgs/development/interpreters/rakudo/zef.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zef";
+-  version = "0.11.5";
++  version = "0.11.9";
+ 
+   src = fetchFromGitHub {
+     owner = "ugexe";
+     repo = "zef";
+     rev = "v${version}";
+-    sha256 = "sha256-LLUAwqky/q9KvFltrcff5U2BSLvOk/BbDSj07QlePSg=";
++    sha256 = "1x1jj9k80lza1b3aidw9ybi26kjf30mvqkmnnmxf27302ipq69jy";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
