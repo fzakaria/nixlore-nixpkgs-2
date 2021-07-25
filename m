@@ -1,34 +1,35 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.26.77 -> 1.27.108
-Date: Sun, 25 Jul 2021 15:16:54 +0000
-Message-ID: <131354.r714327013@nixpkgs.nixlore.dev>
-In-Reply-To: <131354@nixpkgs.nixlore.dev>
-References: <131354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fritzconnection: 1.5.0 -> 1.6.0
+Date: Sun, 25 Jul 2021 15:36:44 +0000
+Message-ID: <131488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131354#pullrequestreview-714327013
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131488
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
 
-```diff
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 43e62ea049e..c45e5298dd1 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -124,9 +124,11 @@ stdenv.mkDerivation rec {
- 
-       ln -sf $BINARYWRAPPER $out/bin/brave
- 
-+      for exe in $out/opt/brave.com/brave/{brave,crashpad_handler}; do
-       patchelf \
-           --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--          --set-rpath "${rpath}" $out/opt/brave.com/brave/brave
-+          --set-rpath "${rpath}" $exe
-+      done
- 
-       # Fix paths
-       substituteInPlace $out/share/applications/brave-browser.desktop \
+###### Motivation for this change
+https://fritzconnection.readthedocs.io/en/1.6.0/sources/changes.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131488
+base-commit: e731250332709eed4384c1176cc176eb217fc55f
