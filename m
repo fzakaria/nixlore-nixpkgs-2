@@ -1,31 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Sun, 25 Jul 2021 06:57:21 +0000
-Message-ID: <130380.rc676095907@nixpkgs.nixlore.dev>
-In-Reply-To: <130380.patch.75473c2d7002@nixpkgs.nixlore.dev>
-References: <130380@nixpkgs.nixlore.dev> <130380.patch.75473c2d7002@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jul 2021 06:58:24 +0000
+Message-ID: <130380.rc676096003@nixpkgs.nixlore.dev>
+In-Reply-To: <130380.rc676056050@nixpkgs.nixlore.dev>
+References: <130380@nixpkgs.nixlore.dev> <130380.rc676056050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#discussion_r676095907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#discussion_r676096003
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
-> @@ -0,0 +1,161 @@
-> [...]
-> +  passthru = {
-> +    updateScript = gnome.updateScript {
-> +      packageName = pname;
-> +      attrPath = "gnome.${pname}";
-> +    };
-> +  };
+> diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
+> @@ -355,7 +359,9 @@ lib.makeScope pkgs.newScope (self: with self; {
+>  
+>    maintainers = lib.teams.gnome.members;
+>  
+> -  mutter328 = throw "Removed as Pantheon is upgraded to mutter334.";
+> +  mutter328 = throw "Removed as Pantheon is upgraded to mutter338.";
 > +
-> +  meta = {
+> +  mutter334 = throw "Removed as Pantheon is upgraded to mutter338.";
 
-```suggestion
-  meta = with lib; {
-```
+~~No, just move them all in one section to aliases.nix. We only have extra files for other package sets because they are in other ways special. I don't think that applies here.~~
 
-this is preferred.
+Maybe an extra file would be actually easier here. I am not sure. I leave it up to you.
