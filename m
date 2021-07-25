@@ -1,36 +1,48 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] chromiumBeta: 92.0.4515.93 -> 92.0.4515.101
-Date: Sun, 25 Jul 2021 09:16:03 +0000
-Message-ID: <131449.patch.affa0971db15@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] chromium: get-commit-message.py: Improve the parsing
+Date: Sun, 25 Jul 2021 09:16:04 +0000
+Message-ID: <131449.patch.741f8416c78c@nixpkgs.nixlore.dev>
 In-Reply-To: <131449@nixpkgs.nixlore.dev>
 References: <131449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131449/commits/affa0971db1570a7c6fd9d03be1462edc717d695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131449/commits/741f8416c78c30712c212c22f54ee1fa82c5c9bc
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b22b804e67e546edda690b3ae9a7d0c7cd38f37e)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The current stable release announcement [0] uses more HTML tags which
+broke the detection of "fixes" and "zero_days". Proper HTML parsing
+could be done using html.parser [1] but for our purposes the naive regex
+trick works well enough.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index adadb4a8249f..d7b14cb4ba6b 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
-     }
-   },
-   "beta": {
--    "version": "92.0.4515.93",
--    "sha256": "077i1rw84cgcmg2k0p1ycg5pwvnhgsa3qdfsr7icrn7gmagagqd0",
--    "sha256bin64": "1gf4qv8wvaagdgsinf2gprx9wcfgm8jql6870k50bi26mjqv9800",
-+    "version": "92.0.4515.101",
-+    "sha256": "1jcas265hhlqd9f63h4zw4n4xsl26c5zmjlmbf1px5icvcjfb2xd",
-+    "sha256bin64": "0sb5l5nzfzisvrnhcfwhdh9rn6z6pkzqz4p92c40q2mlhmjrfhj0",
-     "deps": {
-       "gn": {
-         "version": "2021-05-07",
+[0]: https://chromereleases.googleblog.com/2021/07/stable-channel-update-for-desktop.html
+[1]: https://docs.python.org/3/library/html.parser.html
+
+(cherry picked from commit 3e93811d93b2bc88f047e9a989b456ab3ae3291c)
+---
+ .../networking/browsers/chromium/get-commit-message.py        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+index 2768e31bd032..7a91b74c83d5 100755
+--- a/pkgs/applications/networking/browsers/chromium/get-commit-message.py
++++ b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+@@ -19,14 +19,14 @@ for entry in feed.entries:
+         continue
+     url = requests.get(entry.link).url.split('?')[0]
+     content = entry.content[0].value
++    content = html_tags.sub('', content)  # Remove any HTML tags
+     if re.search(r'Linux', content) is None:
+         continue
+     #print(url)  # For debugging purposes
+     version = re.search(r'\d+(\.\d+){3}', content).group(0)
+     print('chromium: TODO -> ' + version)
+     print('\n' + url)
+-    if fixes := re.search(r'This update includes .+ security fixes\.', content):
+-        fixes = html_tags.sub('', fixes.group(0))
++    if fixes := re.search(r'This update includes .+ security fixes\.', content).group(0):
+         zero_days = re.search(r'Google is aware( of reports)? that .+ in the wild\.', content)
+         if zero_days:
+             fixes += " " + zero_days.group(0)
