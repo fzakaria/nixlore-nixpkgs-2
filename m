@@ -1,54 +1,36 @@
-From: "figsoda" <figsoda@pm.me>
+From: "cwyc" <cwyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.goto-preview: init at 2021-06-20
-Date: Sun, 25 Jul 2021 02:12:54 +0000
-Message-ID: <131412.patch.3201ed1112cf@nixpkgs.nixlore.dev>
-In-Reply-To: <131412@nixpkgs.nixlore.dev>
-References: <131412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unison: add desktop file
+Date: Sun, 25 Jul 2021 02:18:42 +0000
+Message-ID: <131413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131412/commits/3201ed1112cfeed3a8dc581f546189beffec3010
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131413
+X-GitHub-Login: cwyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
+This GUI program can only be launched by command line.
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index fb51f4dab7da..b2d5a726fa2e 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1941,6 +1941,18 @@ final: prev:
-     meta.homepage = "https://github.com/buoto/gotests-vim/";
-   };
- 
-+  goto-preview = buildVimPluginFrom2Nix {
-+    pname = "goto-preview";
-+    version = "2021-06-20";
-+    src = fetchFromGitHub {
-+      owner = "rmagatti";
-+      repo = "goto-preview";
-+      rev = "39aa1e0334b577c59c4f7177ef36624bdd83f100";
-+      sha256 = "0rr22r1yp7s3hqfdqf48wlv2bqw9j5izwgm3np7x1ygp85xizcbg";
-+    };
-+    meta.homepage = "https://github.com/rmagatti/goto-preview/";
-+  };
-+
-   goyo-vim = buildVimPluginFrom2Nix {
-     pname = "goyo-vim";
-     version = "2020-08-29";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index e134963d453b..fc699509360f 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -575,6 +575,7 @@ RishabhRD/popfix
- rktjmp/fwatch.nvim@main
- rktjmp/lush.nvim@main
- rmagatti/auto-session@main
-+rmagatti/goto-preview@main
- rodjek/vim-puppet
- romainl/vim-cool
- romainl/vim-qf
+###### Things done
+Added a desktop file for program launchers.
+Also replaced instances of `if string else ""` with `lib.strings.optionalString`.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131413
+base-commit: ecaf3da9340231e5493eccc3db87604a3705da42
