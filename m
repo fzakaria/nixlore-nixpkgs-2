@@ -1,16 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sun, 25 Jul 2021 07:35:44 +0000
-Message-ID: <131345.c886160584@nixpkgs.nixlore.dev>
-In-Reply-To: <131345@nixpkgs.nixlore.dev>
-References: <131345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.tcpip: 6.1.0 -> 6.2.0
+Date: Sun, 25 Jul 2021 07:35:51 +0000
+Message-ID: <131330.rc676100783@nixpkgs.nixlore.dev>
+In-Reply-To: <131330.patch.7a48d2ddb8e6@nixpkgs.nixlore.dev>
+References: <131330@nixpkgs.nixlore.dev> <131330.patch.7a48d2ddb8e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345#issuecomment-886160584
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131330#discussion_r676100783
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`zstd` fails to build on darwin, both `aarch64` and `x86_64`, and is a big blocker. Failure is identical https://hydra.nixos.org/build/148574691
-cc @NixOS/darwin-maintainers
+> diff --git a/pkgs/development/ocaml-modules/tcpip/default.nix b/pkgs/development/ocaml-modules/tcpip/default.nix
+> @@ -13,27 +13,15 @@
+> [...]
+>    src = fetchurl {
+>      url = "https://github.com/mirage/mirage-${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
+> -    sha256 = "7b3ed2e1ca835c1cc65ac911bcb0de12ebc2b580dd195006bdea2cb387510474";
+> +    sha256 = "d0f6e643ce04da808d5f977c5ab2422cdb4f67e7abdc46dd6776ceada7151e1b";
+>    };
+>  
+> -  patches = [
+> -    ./makefile-no-opam.patch
+
+Please also remove the file.
