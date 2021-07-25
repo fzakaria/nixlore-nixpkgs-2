@@ -1,36 +1,41 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.composer: 2.1.3 -> 2.1.5
-Date: Sun, 25 Jul 2021 14:04:25 +0000
-Message-ID: <131483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.composer: 2.1.3 -> 2.1.5
+Date: Sun, 25 Jul 2021 14:04:26 +0000
+Message-ID: <131483.patch.8c59a77a0433@nixpkgs.nixlore.dev>
+In-Reply-To: <131483@nixpkgs.nixlore.dev>
+References: <131483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131483/commits/8c59a77a04339beaced44b293db579c9aaa16aa0
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/composer/composer/releases/tag/2.1.4
 https://github.com/composer/composer/releases/tag/2.1.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131483
-base-commit: beb353c7765ad6ea632acccb26f0d63c8c12d06b
+ pkgs/development/php-packages/composer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index aaa698e6d0c6..15dd3f5bc597 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -1,14 +1,14 @@
+ { mkDerivation, fetchurl, makeWrapper, unzip, lib, php }:
+ let
+   pname = "composer";
+-  version = "2.1.3";
++  version = "2.1.5";
+ in
+ mkDerivation {
+   inherit pname version;
+ 
+   src = fetchurl {
+     url = "https://getcomposer.org/download/${version}/composer.phar";
+-    sha256 = "04ad2zsnf8qi6hzs9sak6y8xxyx8l0f7crmcimnp7nn8vsc2x9zq";
++    sha256 = "1v4hjwbv1y5jvj91i2fj8bvmfsymp9ls8h231zd85svfqdy5b5dy";
+   };
+ 
+   dontUnpack = true;
