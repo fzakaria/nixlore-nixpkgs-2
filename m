@@ -1,25 +1,15 @@
-From: "notfed" <notfed@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alacritty has a blank title
-Date: Sun, 25 Jul 2021 17:55:41 +0000
-Message-ID: <131380.c886236758@nixpkgs.nixlore.dev>
-In-Reply-To: <131380@nixpkgs.nixlore.dev>
-References: <131380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.environmental-override: init at 0.1.2
+Date: Sun, 25 Jul 2021 17:58:26 +0000
+Message-ID: <131300.r714339037@nixpkgs.nixlore.dev>
+In-Reply-To: <131300@nixpkgs.nixlore.dev>
+References: <131300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131380#issuecomment-886236758
-X-GitHub-Login: notfed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131300#pullrequestreview-714339037
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick responses.
-
-> Does print -Pn "\e]2;TEST\a" work?
-
-Nothing changed.
-
-> Does this version works?
-
-Same symptom.
-
-Sounds like I'm alone here, I must be doing something wrong. What am I missing?
+Is this a requirement for another package? The last release was 6 years ago and there was zero action in the meantime. It looks like that open issues don't get any attention and that the module is abandoned.
