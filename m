@@ -1,17 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alacritty has a blank title
-Date: Sun, 25 Jul 2021 03:21:11 +0000
-Message-ID: <131380.c886140945@nixpkgs.nixlore.dev>
-In-Reply-To: <131380@nixpkgs.nixlore.dev>
-References: <131380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbmate: 1.12.0 -> 1.12.1
+Date: Sun, 25 Jul 2021 03:26:12 +0000
+Message-ID: <131167.r714274646@nixpkgs.nixlore.dev>
+In-Reply-To: <131167@nixpkgs.nixlore.dev>
+References: <131167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131380#issuecomment-886140945
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131167#pullrequestreview-714274646
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works for me 
+Approved.
 
-Does `print -Pn "\e]2;TEST\a"` work?
+LGTM
+
+Result of nixpkgs-review pr 131167 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- dbmate
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
