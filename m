@@ -1,35 +1,156 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_systemd:_remove_patchelf,_coreutils_from_nativeBuil?= =?utf-8?q?dInputs_as_it_is_p=E2=80=A6?=
-Date: Sun, 25 Jul 2021 14:02:54 +0000
-Message-ID: <131482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] systemd: nixpkgs-fmt
+Date: Sun, 25 Jul 2021 14:02:55 +0000
+Message-ID: <131482.patch.c5f0c9273be6@nixpkgs.nixlore.dev>
+In-Reply-To: <131482@nixpkgs.nixlore.dev>
+References: <131482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131482/commits/c5f0c9273be61437075c214c14e655f64dedda2c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…art of the stdenv, format
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131482
-base-commit: 4c095c59ba1d81fa9c38494159f991d00af94952
+ pkgs/os-specific/linux/systemd/default.nix | 113 ++++++++++-----------
+ 1 file changed, 55 insertions(+), 58 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index a33bb3c1a1d6..816952985f53 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -90,7 +90,6 @@
+   # name argument
+ , pname ? "systemd"
+ 
+-
+ , libxslt
+ , docbook_xsl
+ , docbook_xml_dtd_42
+@@ -267,55 +266,53 @@ stdenv.mkDerivation {
+ 
+   outputs = [ "out" "man" "dev" ];
+ 
+-  nativeBuildInputs =
+-    [
+-      pkg-config
+-      gperf
+-      ninja
+-      meson
+-      coreutils # meson calls date, stat etc.
+-      glibcLocales
+-      patchelf
+-      getent
+-      m4
+-
+-      intltool
+-      gettext
+-
+-      libxslt
+-      docbook_xsl
+-      docbook_xml_dtd_42
+-      docbook_xml_dtd_45
+-      (buildPackages.python3Packages.python.withPackages (ps: with ps; [ python3Packages.lxml ]))
+-    ];
+-
+-  buildInputs =
+-    [
+-      acl
+-      audit
+-      glib
+-      kmod
+-      libcap
+-      libgcrypt
+-      libidn2
+-      libuuid
+-      linuxHeaders
+-      pam
+-    ]
+-
+-    ++ lib.optional withApparmor libapparmor
+-    ++ lib.optional wantCurl (lib.getDev curl)
+-    ++ lib.optionals withCompression [ bzip2 lz4 xz ]
+-    ++ lib.optional withCryptsetup (lib.getDev cryptsetup.dev)
+-    ++ lib.optional withEfi gnu-efi
+-    ++ lib.optional withKexectools kexectools
+-    ++ lib.optional withLibseccomp libseccomp
+-    ++ lib.optional withNetworkd iptables
+-    ++ lib.optional withPCRE2 pcre2
+-    ++ lib.optional withResolved libgpgerror
+-    ++ lib.optional withSelinux libselinux
+-    ++ lib.optional withRemote libmicrohttpd
+-    ++ lib.optionals withHomed [ p11-kit libfido2 ]
++  nativeBuildInputs = [
++    pkg-config
++    gperf
++    ninja
++    meson
++    coreutils # meson calls date, stat etc.
++    glibcLocales
++    patchelf
++    getent
++    m4
++
++    intltool
++    gettext
++
++    libxslt
++    docbook_xsl
++    docbook_xml_dtd_42
++    docbook_xml_dtd_45
++    (buildPackages.python3Packages.python.withPackages (ps: with ps; [ python3Packages.lxml ]))
++  ];
++
++  buildInputs = [
++    acl
++    audit
++    glib
++    kmod
++    libcap
++    libgcrypt
++    libidn2
++    libuuid
++    linuxHeaders
++    pam
++  ]
++
++  ++ lib.optional withApparmor libapparmor
++  ++ lib.optional wantCurl (lib.getDev curl)
++  ++ lib.optionals withCompression [ bzip2 lz4 xz ]
++  ++ lib.optional withCryptsetup (lib.getDev cryptsetup.dev)
++  ++ lib.optional withEfi gnu-efi
++  ++ lib.optional withKexectools kexectools
++  ++ lib.optional withLibseccomp libseccomp
++  ++ lib.optional withNetworkd iptables
++  ++ lib.optional withPCRE2 pcre2
++  ++ lib.optional withResolved libgpgerror
++  ++ lib.optional withSelinux libselinux
++  ++ lib.optional withRemote libmicrohttpd
++  ++ lib.optionals withHomed [ p11-kit libfido2 ]
+   ;
+ 
+   #dontAddPrefix = true;
+@@ -368,14 +365,14 @@ stdenv.mkDerivation {
+     "-Db_pie=true"
+     "-Dinstall-sysconfdir=false"
+     /*
+-    As of now, systemd doesn't allow runtime configuration of these values. So
+-    the settings in /etc/login.defs have no effect on it. Many people think this
+-    should be supported however, see
+-    - https://github.com/systemd/systemd/issues/3855
+-    - https://github.com/systemd/systemd/issues/4850
+-    - https://github.com/systemd/systemd/issues/9769
+-    - https://github.com/systemd/systemd/issues/9843
+-    - https://github.com/systemd/systemd/issues/10184
++      As of now, systemd doesn't allow runtime configuration of these values. So
++      the settings in /etc/login.defs have no effect on it. Many people think this
++      should be supported however, see
++      - https://github.com/systemd/systemd/issues/3855
++      - https://github.com/systemd/systemd/issues/4850
++      - https://github.com/systemd/systemd/issues/9769
++      - https://github.com/systemd/systemd/issues/9843
++      - https://github.com/systemd/systemd/issues/10184
+     */
+     "-Dsystem-uid-max=999"
+     "-Dsystem-gid-max=999"
