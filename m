@@ -1,39 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aioambient: 1.2.4 -> 1.2.5
-Date: Sun, 25 Jul 2021 19:31:50 +0000
-Message-ID: <131510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aioambient: 1.2.4 -> 1.2.5
+Date: Sun, 25 Jul 2021 19:31:51 +0000
+Message-ID: <131510.patch.2c8947e6de5a@nixpkgs.nixlore.dev>
+In-Reply-To: <131510@nixpkgs.nixlore.dev>
+References: <131510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131510/commits/2c8947e6de5a91515d1879727328f07c26003e59
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.2.5
-
-Change log: https://github.com/bachya/aioambient/releases/tag/1.2.5
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/53467
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131510
-base-commit: 2f9cf506dd12c86a322ace5ae74b4eafee172cc2
+ pkgs/development/python-modules/aioambient/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioambient/default.nix b/pkgs/development/python-modules/aioambient/default.nix
+index 83c74925b8cd..8d75a1b11ee5 100644
+--- a/pkgs/development/python-modules/aioambient/default.nix
++++ b/pkgs/development/python-modules/aioambient/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioambient";
+-  version = "1.2.4";
++  version = "1.2.5";
+   format = "pyproject";
+   disabled = pythonOlder "3.6";
+ 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "bachya";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-uqvM5F0rpw+xeCXYl4lGMt3r0ugPsUmSvujmTJ9HABk=";
++    sha256 = "1v8xr69y9cajyrdfz8wdksz1hclh5cvgxppf9lpygwfj4q70wh88";
+   };
+ 
+   nativeBuildInputs = [
+@@ -46,12 +46,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    # https://github.com/bachya/aioambient/pull/84
+-    substituteInPlace pyproject.toml \
+-      --replace 'websockets = "^8.1"' 'websockets = ">=8.1,<10.0"'
+-  '';
+-
+   # Ignore the examples directory as the files are prefixed with test_
+   disabledTestPaths = [ "examples/" ];
+ 
