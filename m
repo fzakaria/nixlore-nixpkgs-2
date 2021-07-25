@@ -1,22 +1,30 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xplugd: init at 1.4
-Date: Sun, 25 Jul 2021 19:32:24 +0000
-Message-ID: <131368.rc676191965@nixpkgs.nixlore.dev>
-In-Reply-To: <131368.rc676147942@nixpkgs.nixlore.dev>
-References: <131368@nixpkgs.nixlore.dev> <131368.rc676147942@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jul 2021 19:34:03 +0000
+Message-ID: <131368.rc676192156@nixpkgs.nixlore.dev>
+In-Reply-To: <131368.patch.3fe085cb14ea@nixpkgs.nixlore.dev>
+References: <131368@nixpkgs.nixlore.dev> <131368.patch.3fe085cb14ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131368#discussion_r676191965
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131368#discussion_r676192156
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -28289,6 +28289,8 @@ in
->  
->    xpdf = libsForQt5.callPackage ../applications/misc/xpdf { };
->  
-> +  xplugd = callPackage ../tools/X11/xplugd {};
+> diff --git a/pkgs/tools/X11/xplugd/default.nix b/pkgs/tools/X11/xplugd/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    owner = "troglobit";
+> +    repo = "xplugd";
+> +    rev = "v${version}";
+> +    sha256 = "11vjr69prrs4ir9c267zwq4g9liipzrqi0kmw1zg95dbn7r7zmql";
+> +  };
+> +
+> +  nativeBuildInputs = with xorg; [ libX11 libXi libXrandr libXext ];
+> +  buildInputs = [ pkg-config autoreconfHook ];
 
-Yeah, I meant that they are in clusters but they aren't in the correct categories (i.e. the line with `### TOOLS`)
+```suggestion
+  nativeBuildInputs = [ pkg-config autoreconfHook ];
+  buildInputs = with xorg; [ libX11 libXi libXrandr libXext ];
+```
