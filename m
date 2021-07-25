@@ -1,16 +1,16 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-chrome: add pciutils dep to avoid GPU process crashing
-Date: Sun, 25 Jul 2021 08:01:34 +0000
-Message-ID: <131440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-chrome: avoid crash under some situations
+Date: Sun, 25 Jul 2021 08:01:35 +0000
+Message-ID: <131440.patch.51d83077ffbc@nixpkgs.nixlore.dev>
+In-Reply-To: <131440@nixpkgs.nixlore.dev>
+References: <131440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131440/commits/51d83077ffbca115265b04853e244179713c6518
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 If our Chrome derivation is Vulkan enabled, the Chrome GPU process
 reliably crashes for me under M92 using the proprietary Nvidia drivers.
@@ -20,25 +20,29 @@ to use the Vulkan fallback instead, which then crashes(!!)
 Including libpci allows us to use Angle's
 src/gpu_info_util/SystemInfo_libpci.cpp path instead, which doesn't
 crash, unlike src/gpu_info_util/SystemInfo_vulkan.cpp.
-
-This was fixed in M93 by disabling this path again (https://chromium.googlesource.com/angle/angle/+/e981675a10ce4e10ae82aa0c9788cdc2e8c3539c) - https://bugs.chromium.org/p/chromium/issues/detail?id=1192586 has more info, but is Googlers only.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131440
-base-commit: 4be510e3adfbe630e32e8d92feebaa603270e68f
+ .../networking/browsers/google-chrome/default.nix             | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index ec03a77d2680..61d304becfd8 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -18,7 +18,7 @@
+ , systemd
+ 
+ # Loaded at runtime.
+-, libexif
++, libexif, pciutils
+ 
+ # Additional dependencies according to other distros.
+ ## Ubuntu
+@@ -62,7 +62,7 @@ let
+     alsa-lib libXdamage libXtst libXrandr libxshmfence expat cups
+     dbus gdk-pixbuf gcc-unwrapped.lib
+     systemd
+-    libexif
++    libexif pciutils
+     liberation_ttf curl util-linux xdg-utils wget
+     flac harfbuzz icu libpng opusWithCustomModes snappy speechd
+     bzip2 libcap at-spi2-atk at-spi2-core
