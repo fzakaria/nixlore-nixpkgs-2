@@ -1,39 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Niklas" <44636701+MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.jeepney: 0.6.0 -> 0.7.0
-Date: Sun, 25 Jul 2021 12:49:28 +0000
-Message-ID: <131471.patch.e0ea7f76280e@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] plex: 1.23.5.4841-549599676 -> 1.23.5.4862-0f739d462
+Date: Sun, 25 Jul 2021 12:49:29 +0000
+Message-ID: <131471.patch.77e72c43ce07@nixpkgs.nixlore.dev>
 In-Reply-To: <131471@nixpkgs.nixlore.dev>
 References: <131471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/e0ea7f76280ecfcadf5bc5715a5f24f6a0a4aea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131471/commits/77e72c43ce0721985ee2ed70098f4d620fb45494
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/takluyver/jeepney/-/blob/0.7/docs/release-notes.rst
 ---
- pkgs/development/python-modules/jeepney/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/plex/raw.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jeepney/default.nix b/pkgs/development/python-modules/jeepney/default.nix
-index cea428a9ffd0..2acf0361bcbc 100644
---- a/pkgs/development/python-modules/jeepney/default.nix
-+++ b/pkgs/development/python-modules/jeepney/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
+index 1d527fb203c1..6bde2ed5a57c 100644
+--- a/pkgs/servers/plex/raw.nix
++++ b/pkgs/servers/plex/raw.nix
+@@ -12,16 +12,16 @@
+ # server, and the FHS userenv and corresponding NixOS module should
+ # automatically pick up the changes.
+ stdenv.mkDerivation rec {
+-  version = "1.23.5.4841-549599676";
++  version = "1.23.5.4862-0f739d462";
+   pname = "plexmediaserver";
  
- buildPythonPackage rec {
-   pname = "jeepney";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7d59b6622675ca9e993a6bd38de845051d315f8b0c72cca3aef733a20b648657";
-+    sha256 = "1237cd64c8f7ac3aa4b3f332c4d0fb4a8216f39eaa662ec904302d4d77de5a54";
+   # Fetch the source
+   src = if stdenv.hostPlatform.system == "aarch64-linux" then fetchurl {
+     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
+-    sha256 = "168aill68fcq3cv3a78yhqnfxziww8r80is179y9jxmhymnmzp9q";
++    sha256 = "1qbv30ki8xw9vdvqw8fh56br8gkm1ndcw361sal7ahn62d4h85nq";
+   } else fetchurl {
+     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
+-    sha256 = "0cp2likx2dqy6j5icp5n07kg1md9qvq9vsh4818m86r2p015qlvb";
++    sha256 = "1ac169197gfi78mnm46lhgvzlg2y9c0pzdm5a6031lfalqc7z9nc";
    };
  
-   checkInputs = [
+   outputs = [ "out" "basedb" ];
