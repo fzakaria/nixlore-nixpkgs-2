@@ -1,35 +1,41 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "Matthew Leach" <dev@mattleach.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] multimon-ng: fix for darwin
-Date: Sun, 25 Jul 2021 21:25:46 +0000
-Message-ID: <131522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] multimon-ng: fix for darwin
+Date: Sun, 25 Jul 2021 21:25:47 +0000
+Message-ID: <131522.patch.fc0bd3d09dc8@nixpkgs.nixlore.dev>
+In-Reply-To: <131522@nixpkgs.nixlore.dev>
+References: <131522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131522/commits/fc0bd3d09dc82c499e06ce2ec20e4e6fd2a3798d
 X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Fix the multimon-ng package for darwin systems.
-
-###### Things done
-Built and tested on arm64 darwin.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS (arm64)
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131522
-base-commit: 2f9cf506dd12c86a322ace5ae74b4eafee172cc2
+ pkgs/applications/radio/multimon-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/radio/multimon-ng/default.nix b/pkgs/applications/radio/multimon-ng/default.nix
+index 67d7dbea1740..3df6e7a81527 100644
+--- a/pkgs/applications/radio/multimon-ng/default.nix
++++ b/pkgs/applications/radio/multimon-ng/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "01716cfhxfzsab9zjply9giaa4nn4b7rm3p3vizrwi7n253yiwm2";
+   };
+ 
+-  buildInputs = [ libpulseaudio libX11 ];
++  buildInputs = lib.optionals (stdenv.isLinux) [ libpulseaudio libX11 ];
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://github.com/EliasOenal/multimon-ng";
+     license = licenses.gpl2Only;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ markuskowa ];
+   };
+ }
