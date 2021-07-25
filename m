@@ -1,19 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] hugo: 0.85.0 -> 0.86.0
-Date: Sun, 25 Jul 2021 11:11:10 +0000
-Message-ID: <131322.c886185819@nixpkgs.nixlore.dev>
-In-Reply-To: <131322@nixpkgs.nixlore.dev>
-References: <131322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tdesktop: remove abbradar from maintainers
+Date: Sun, 25 Jul 2021 11:11:27 +0000
+Message-ID: <131462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131322#issuecomment-886185819
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131462
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A user that wants the latest version of hugo, but stable everything else can use an overlay. On the other hand, what is a user to do if they use hugo as part of a complex pipeline and they depend on its stable behaviour? The only choice you're giving them now is to stop updating and then they don't even get any security fixes.
+Their last tdesktop commit is 4c3c71fdd4b from 2018.
+Thank you for maintaining Telegram-Desktop in the past.
 
-To broaden _your_ reasoning, there's no point in having a stable release at all if it just contains the same versions of everything in unstable. And, in wanting to use the stable branch as a base for your new hugo, you're rather relying on other package maintainers _not_ backporting random bumps - because then it would just be the same as using unstable. So it's a bit of a "one rule for them, another for me" situation.
+###### Motivation for this change
 
-Stable backports should really be for security updates or important bugfixes.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131462
+base-commit: 788a365c7acdc97252be7a56429d6684eb4fd001
