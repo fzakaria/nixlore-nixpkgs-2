@@ -1,22 +1,33 @@
-From: "akho" <akho@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xplugd: init at 1.4
-Date: Sun, 25 Jul 2021 16:09:20 +0000
-Message-ID: <131368.rc676167824@nixpkgs.nixlore.dev>
-In-Reply-To: <131368.rc676147942@nixpkgs.nixlore.dev>
-References: <131368@nixpkgs.nixlore.dev> <131368.rc676147942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gonic: 0.12.2 -> 0.13.1
+Date: Sun, 25 Jul 2021 16:15:29 +0000
+Message-ID: <131489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131368#discussion_r676167824
-X-GitHub-Login: akho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131489
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -28289,6 +28289,8 @@ in
->  
->    xpdf = libsForQt5.callPackage ../applications/misc/xpdf { };
->  
-> +  xplugd = callPackage ../tools/X11/xplugd {};
+###### Motivation for this change
 
-Yeah, I’ve inserted before xpointerbarrier, which follows alphabetically in tools/X11. Thanks for the suggestion.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131489
+base-commit: e731250332709eed4384c1176cc176eb217fc55f
