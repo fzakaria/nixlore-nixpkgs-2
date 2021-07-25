@@ -1,36 +1,85 @@
-From: "cwyc" <cwyc@users.noreply.github.com>
+From: "cwyc" <16950437+cwyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unison: add desktop file
-Date: Sun, 25 Jul 2021 02:18:42 +0000
-Message-ID: <131413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unison: add desktop file
+Date: Sun, 25 Jul 2021 02:18:43 +0000
+Message-ID: <131413.patch.7b95bd01c1a9@nixpkgs.nixlore.dev>
+In-Reply-To: <131413@nixpkgs.nixlore.dev>
+References: <131413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131413/commits/7b95bd01c1a960319349e09697db5664c514f69d
 X-GitHub-Login: cwyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This GUI program can only be launched by command line.
-
-###### Things done
-Added a desktop file for program launchers.
-Also replaced instances of `if string else ""` with `lib.strings.optionalString`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Added desktop file for program launchers. Also made use of lib.strings.optionalString to replace instances of `if string else ""`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131413
-base-commit: ecaf3da9340231e5493eccc3db87604a3705da42
+ .../networking/sync/unison/default.nix        | 29 +++++++++++++++----
+ 1 file changed, 23 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/unison/default.nix b/pkgs/applications/networking/sync/unison/default.nix
+index 9ab8d4415082..8a8fc0733553 100644
+--- a/pkgs/applications/networking/sync/unison/default.nix
++++ b/pkgs/applications/networking/sync/unison/default.nix
+@@ -1,4 +1,4 @@
+-{lib, stdenv, fetchFromGitHub, ocamlPackages, fontschumachermisc, xset, makeWrapper, ncurses, gnugrep, fetchpatch
++{lib, stdenv, fetchFromGitHub, ocamlPackages, fontschumachermisc, xset, makeWrapper, ncurses, gnugrep, fetchpatch, copyDesktopItems, makeDesktopItem
+ , enableX11 ? true}:
+ 
+ let inherit (ocamlPackages) ocaml lablgtk; in
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (rec {
+     sha256 = "sha256-42hmdMwOYSWGiDCmhuqtpCWtvtyD2l+kA/bhHD/Qh5Y=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper ] ++ (lib.lists.optional enableX11 copyDesktopItems);
+   buildInputs = [ ocaml ncurses ];
+ 
+   patches = [
+@@ -27,9 +27,9 @@ stdenv.mkDerivation (rec {
+     })
+   ];
+ 
+-  preBuild = (if enableX11 then ''
++  preBuild = (lib.strings.optionalString enableX11 ''
+     sed -i "s|\(OCAMLOPT=.*\)$|\1 -I $(echo "${lablgtk}"/lib/ocaml/*/site-lib/lablgtk2)|" src/Makefile.OCaml
+-  '' else "") + ''
++  '') + ''
+   echo -e '\ninstall:\n\tcp $(FSMONITOR)$(EXEC_EXT) $(INSTALLDIR)' >> src/fsmonitor/linux/Makefile
+   '';
+ 
+@@ -40,15 +40,32 @@ stdenv.mkDerivation (rec {
+ 
+   preInstall = "mkdir -p $out/bin";
+ 
+-  postInstall = if enableX11 then ''
++  postInstall = lib.strings.optionalString enableX11 ''
+     for i in $(cd $out/bin && ls); do
+       wrapProgram $out/bin/$i \
+         --run "[ -n \"\$DISPLAY\" ] && (${xset}/bin/xset q | ${gnugrep}/bin/grep -q \"${fontschumachermisc}\" || ${xset}/bin/xset +fp \"${fontschumachermisc}/lib/X11/fonts/misc\")"
+     done
+-  '' else "";
++
++    install -D $src/icons/U.svg $out/share/icons/hicolor/scalable/apps/unison.svg
++  '';
+ 
+   dontStrip = !ocaml.nativeCompilers;
+ 
++  desktopItems = lib.lists.optional enableX11 (makeDesktopItem {
++    name = pname;
++    desktopName = "Unison";
++    comment = "Bidirectional file synchronizer";
++    genericName = "File synchronization tool";
++    exec = "unison";
++    icon = "unison";
++    categories = "Utility;FileTools;GTK;";
++    extraDesktopEntries={
++      StartupWMClass="Unison";
++      StartupNotify="true";
++      X-MultipleArgs="false";
++    };
++  });
++
+   meta = {
+     homepage = "https://www.cis.upenn.edu/~bcpierce/unison/";
+     description = "Bidirectional file synchronizer";
