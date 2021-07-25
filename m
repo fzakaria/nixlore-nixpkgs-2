@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servers: replace name with pname&version
-Date: Sun, 25 Jul 2021 23:20:06 +0000
-Message-ID: <131523.rc676216496@nixpkgs.nixlore.dev>
-In-Reply-To: <131523.patch.a56d117bdbff@nixpkgs.nixlore.dev>
-References: <131523@nixpkgs.nixlore.dev> <131523.patch.a56d117bdbff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polymake: 3.2.rc4 -> 4.4
+Date: Sun, 25 Jul 2021 23:20:40 +0000
+Message-ID: <131493.rc676216570@nixpkgs.nixlore.dev>
+In-Reply-To: <131493.rc676210308@nixpkgs.nixlore.dev>
+References: <131493@nixpkgs.nixlore.dev> <131493.rc676210308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131523#discussion_r676216496
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131493#discussion_r676216570
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix b/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix
-> @@ -1,23 +1,20 @@
+> diff --git a/pkgs/applications/science/math/polymake/default.nix b/pkgs/applications/science/math/polymake/default.nix
+> @@ -1,27 +1,34 @@
 > [...]
-> +  version = "2.4.7.1";
->  
->    src = fetchurl {
->      url = "https://github.com/FastCGI-Archives/mod_fastcgi/archive/${version}.tar.gz";
->      sha256 = "12g6vcfl9jl8rqf8lzrkdxg2ngca310d3d6an563xqcgrkp8ga55";
+> +    # jReality."
+> +    url = "https://polymake.org/lib/exe/fetch.php/download/polymake-${version}-minimal.tar.bz2";
+> +    sha256 = "sha256-2nF5F2xznI77pl2TslrxA8HLpw4fmzVnPOM8N3kOwJE=";
 >    };
 >  
-> +  apache-24-patch = fetchurl {
+>    buildInputs = [
+> -    libxml2 libxslt readline perl gmp mpfr boost
+> +    perl gmp mpfr flint boost
 
-Please move that back into the let in.
+Good question! I don't really know, is there any easy way I can do a cross-compilation test?
