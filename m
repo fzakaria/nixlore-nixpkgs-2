@@ -1,33 +1,19 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perlPackages.SQLTranslator: add missing deps
-Date: Sun, 25 Jul 2021 02:22:15 +0000
-Message-ID: <131414.patch.d65cee7b07f7@nixpkgs.nixlore.dev>
-In-Reply-To: <131414@nixpkgs.nixlore.dev>
-References: <131414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.05] mesa: fix datadir location
+Date: Sun, 25 Jul 2021 02:26:38 +0000
+Message-ID: <131340.r714272546@nixpkgs.nixlore.dev>
+In-Reply-To: <131340@nixpkgs.nixlore.dev>
+References: <131340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131414/commits/d65cee7b07f7dec99472751aa787aa4485d16def
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131340#pullrequestreview-714272546
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds missing dependencies for the `sqlt*` scripts provided in
-the SQLTranslator package.
----
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f51d3be7ac81..5718edc7b028 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -18806,7 +18806,7 @@ let
-       sha256 = "096fq62iphmxgcfcayg4i0wf09y1rl1ar6hrcxfqsbrsmkwlzk8a";
-     };
-     buildInputs = [ FileShareDirInstall JSONMaybeXS TestDifferences TestException XMLWriter YAML ];
--    propagatedBuildInputs = [ CarpClan DBI FileShareDir Moo PackageVariant ParseRecDescent TryTiny ];
-+    propagatedBuildInputs = [ CarpClan DBI FileShareDir Moo PackageVariant ParseRecDescent TryTiny GraphViz GD ];
- 
-     postPatch = ''
-       patchShebangs script
+LGTM
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
