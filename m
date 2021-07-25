@@ -1,36 +1,35 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rakudo: 2021.06 -> 2021.07
-Date: Sun, 25 Jul 2021 07:38:03 +0000
-Message-ID: <131437.patch.662dbb477f2a@nixpkgs.nixlore.dev>
-In-Reply-To: <131437@nixpkgs.nixlore.dev>
-References: <131437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] zoom-us: 5.7.26030.0627 -> 5.7.28852.0718
+Date: Sun, 25 Jul 2021 07:38:30 +0000
+Message-ID: <131438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131437/commits/662dbb477f2a0169357c8a98d5b100230d6ff3f8
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131438
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/rakudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
-index fdb3a78a1b7e..eabbdf0b757f 100644
---- a/pkgs/development/interpreters/rakudo/default.nix
-+++ b/pkgs/development/interpreters/rakudo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rakudo";
--  version = "2021.06";
-+  version = "2021.07";
- 
-   src = fetchurl {
-     url    = "https://rakudo.org/dl/rakudo/rakudo-${version}.tar.gz";
--    sha256 = "11ixlqmvbb37abksdysg5r4lkbwzr486lkc0ssl3wca4iiy3mhgf";
-+    sha256 = "0lmbgw24f8277b9kj725v3grwh1524p4iy5jbqajxwxjr16zx2hp";
-   };
- 
-   nativeBuildInputs = [ removeReferencesTo ];
+Backport of #131435
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131438
+base-commit: 973910f5c31b9ba6c171c33a8bd7199990b14c72
