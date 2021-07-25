@@ -1,41 +1,33 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.SQLTranslator: fix scripts shebang
-Date: Sun, 25 Jul 2021 02:22:14 +0000
-Message-ID: <131414.patch.cc4f71d619dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.SQLTranslator: add missing deps
+Date: Sun, 25 Jul 2021 02:22:15 +0000
+Message-ID: <131414.patch.d65cee7b07f7@nixpkgs.nixlore.dev>
 In-Reply-To: <131414@nixpkgs.nixlore.dev>
 References: <131414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131414/commits/cc4f71d619ddf6d33da203af3881da9a28b5421e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131414/commits/d65cee7b07f7dec99472751aa787aa4485d16def
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This adds missing dependencies for the `sqlt*` scripts provided in
+the SQLTranslator package.
 ---
- pkgs/top-level/perl-packages.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6124fc5859ec..f51d3be7ac81 100644
+index f51d3be7ac81..5718edc7b028 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -18807,6 +18807,18 @@ let
+@@ -18806,7 +18806,7 @@ let
+       sha256 = "096fq62iphmxgcfcayg4i0wf09y1rl1ar6hrcxfqsbrsmkwlzk8a";
      };
      buildInputs = [ FileShareDirInstall JSONMaybeXS TestDifferences TestException XMLWriter YAML ];
-     propagatedBuildInputs = [ CarpClan DBI FileShareDir Moo PackageVariant ParseRecDescent TryTiny ];
-+
-+    postPatch = ''
-+      patchShebangs script
-+    '';
-+
-+    nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
-+    postInstall = lib.optionalString stdenv.isDarwin ''
-+      for file in $out/bin/*; do
-+        shortenPerlShebang $file
-+      done
-+    '';
-+
-     meta = {
-       description = "SQL DDL transformations and more";
-       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-    propagatedBuildInputs = [ CarpClan DBI FileShareDir Moo PackageVariant ParseRecDescent TryTiny ];
++    propagatedBuildInputs = [ CarpClan DBI FileShareDir Moo PackageVariant ParseRecDescent TryTiny GraphViz GD ];
+ 
+     postPatch = ''
+       patchShebangs script
