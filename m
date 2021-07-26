@@ -1,29 +1,26 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enforce that package argument defaults are applied, cleans up optional dependency convention
-Date: Mon, 26 Jul 2021 19:34:44 +0000
-Message-ID: <131271.c886971326@nixpkgs.nixlore.dev>
-In-Reply-To: <131271@nixpkgs.nixlore.dev>
-References: <131271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] at-spi2-core: 2.40.2 -> 2.40.3
+Date: Mon, 26 Jul 2021 19:43:48 +0000
+Message-ID: <131535.r715218027@nixpkgs.nixlore.dev>
+In-Reply-To: <131535@nixpkgs.nixlore.dev>
+References: <131535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131271#issuecomment-886971326
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131535#pullrequestreview-715218027
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI is finally green. While fixing the eval failures I found a couple of potential bugs that showed themselves via this change, one of which is the above for `krunner`.
+Approved.
 
-As somewhat expected, this increases eval time by a bit, @GrahamcOfBorg shows
+Changelog is rather innocous.
 
+https://gitlab.gnome.org/GNOME/at-spi2-core/-/blob/AT_SPI2_CORE_2_40_3/NEWS
+```
+What's new in at-spi2-core 2.40.3:
 
+* Use abstract sockets if libdbus is older than 1.12.0 (#37).
+```
 
-stat | before | after | Δ | Δ%
--- | -- | -- | -- | --
-cpuTime | 323.85 | 328.14 | 4.29 | 1.33%
-
-We'd have to do more evaluations to get a good statistical estimate of it though.
-
-This is really the only problem with this PR imo. Could be fixed by:
-- For now making sure that CI runs with the `callPackageWith` changes, but not normal evaluation.
-- In the long term, implement `callPackageWith` as a Nix builtin
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
