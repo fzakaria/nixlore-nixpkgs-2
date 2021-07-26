@@ -1,15 +1,19 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse: remove phases
-Date: Mon, 26 Jul 2021 07:59:37 +0000
-Message-ID: <131106.merged.1627286377@nixpkgs.nixlore.dev>
-In-Reply-To: <131106@nixpkgs.nixlore.dev>
-References: <131106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.05] firefox, firefox-bin: 90.0 -> 90.0.2
+Date: Mon, 26 Jul 2021 08:01:08 +0000
+Message-ID: <131546.r714552093@nixpkgs.nixlore.dev>
+In-Reply-To: <131546@nixpkgs.nixlore.dev>
+References: <131546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131106
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131546#pullrequestreview-714552093
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f166a08ba4dbc701545405aa8810e3fddc52586.
+Approved.
+
+Works fine for me, so far at least.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
