@@ -1,35 +1,91 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ecwolf: init at 1.3.3
-Date: Mon, 26 Jul 2021 18:07:06 +0000
-Message-ID: <131593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ecwolf: init at 1.3.3
+Date: Mon, 26 Jul 2021 18:07:07 +0000
+Message-ID: <131593.patch.de9913708c01@nixpkgs.nixlore.dev>
+In-Reply-To: <131593@nixpkgs.nixlore.dev>
+References: <131593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131593/commits/de9913708c019a18adce74f6ecb143073fdbbec2
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds ecwolf: an SDL-based port of Wolfenstein 3D. I wanted to play some classic games with friends, and I did not want to leave a bad impression that it can't be played on NixOS and conveniently launched from KDE.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131593
-base-commit: a3c5343fe6908f62bc5c68b9e34ad3491491c9fd
+ pkgs/games/ecwolf/default.nix   | 52 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/games/ecwolf/default.nix
+
+diff --git a/pkgs/games/ecwolf/default.nix b/pkgs/games/ecwolf/default.nix
+new file mode 100644
+index 000000000000..519398a738bf
+--- /dev/null
++++ b/pkgs/games/ecwolf/default.nix
+@@ -0,0 +1,52 @@
++{stdenv, lib, fetchurl, makeDesktopItem, copyDesktopItems, cmake, pkg-config, zlib, bzip2, libjpeg, SDL, SDL_mixer, gtk2}:
++
++let
++  desktopItem = makeDesktopItem {
++    name = "ecwolf";
++    exec = "ecwolf";
++    comment = "Enhanced Wolfenstein 3D port";
++    desktopName = "Wolfenstein 3D";
++    categories = "Game;";
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "ecwolf";
++  version = "1.3.3";
++
++  src = fetchurl {
++    url = "https://maniacsvault.net/ecwolf/files/ecwolf/1.x/${pname}-${version}-src.tar.xz";
++    sha256 = "1sbdv672dz47la5a5qwmdi1v258k9kc5dkx7cdj2b6gk8nbm2srl";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [ zlib bzip2 libjpeg SDL SDL_mixer gtk2 copyDesktopItems ];
++
++  desktopItems = [ desktopItem ];
++
++  # Change the location where the ecwolf executable looks for the ecwolf.pk3
++  # file.
++  #
++  # By default, it expects the PK3 file to reside in the same directory as the
++  # executable, which is not desirable.
++  # We will adjust the code so that it can be retrieved from the share/
++  # directory.
++
++  preConfigure = ''
++    sed -i -e "s|ecwolf.pk3|$out/share/ecwolf/ecwolf.pk3|" src/version.h
++  '';
++
++  # Install the required PK3 file in the required data directory
++  postInstall = ''
++    mkdir -p $out/share/ecwolf
++    cp ecwolf.pk3 $out/share/ecwolf
++  '';
++
++  meta = with lib; {
++    description = "Enhanched SDL-based port of Wolfenstein 3D for various platforms";
++    homepage = "https://maniacsvault.net/ecwolf/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ sander ];
++    # Darwin is untested (supported by upstream)
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f8010f151bb6..55b98b567009 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28909,6 +28909,8 @@ in
+ 
+   eboard = callPackage ../games/eboard { };
+ 
++  ecwolf = callPackage ../games/ecwolf { };
++
+   eduke32 = callPackage ../games/eduke32 { };
+ 
+   egoboo = callPackage ../games/egoboo { };
