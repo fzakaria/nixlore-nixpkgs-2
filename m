@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfrog-cli: init at 1.43.2
-Date: Mon, 26 Jul 2021 14:24:22 +0000
-Message-ID: <110339.c886750004@nixpkgs.nixlore.dev>
-In-Reply-To: <110339@nixpkgs.nixlore.dev>
-References: <110339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] remctl: init at 3.17
+Date: Mon, 26 Jul 2021 14:24:23 +0000
+Message-ID: <110336.c886750016@nixpkgs.nixlore.dev>
+In-Reply-To: <110336@nixpkgs.nixlore.dev>
+References: <110336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110339#issuecomment-886750004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110336#issuecomment-886750016
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
