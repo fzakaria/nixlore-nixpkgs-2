@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docker: 20.10.6 -> 20.10.7
-Date: Sun, 25 Jul 2021 10:32:19 +0000
-Message-ID: <125946.c886180363@nixpkgs.nixlore.dev>
-In-Reply-To: <125946@nixpkgs.nixlore.dev>
-References: <125946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Qt5: use xcbuild on darwin
+Date: Mon, 26 Jul 2021 09:15:45 +0000
+Message-ID: <125572.merged.1627290945@nixpkgs.nixlore.dev>
+In-Reply-To: <125572@nixpkgs.nixlore.dev>
+References: <125572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125946#issuecomment-886180363
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125572
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #131456 for `release-21.05`.
+Merged into staging as 4c095c59ba1d81fa9c38494159f991d00af94952.
