@@ -1,27 +1,29 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitter: init at unstable-2021-07-18
-Date: Mon, 26 Jul 2021 14:55:34 +0000
-Message-ID: <131255.rc676682726@nixpkgs.nixlore.dev>
-In-Reply-To: <131255.rc676641200@nixpkgs.nixlore.dev>
-References: <131255@nixpkgs.nixlore.dev> <131255.rc676641200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.eugleo.magic-racket: init at 0.5.7
+Date: Mon, 26 Jul 2021 14:56:10 +0000
+Message-ID: <131154.rc676683274@nixpkgs.nixlore.dev>
+In-Reply-To: <131154.rc676646018@nixpkgs.nixlore.dev>
+References: <131154@nixpkgs.nixlore.dev> <131154.rc676646018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131255#discussion_r676682726
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131154#discussion_r676683274
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nitter/default.nix b/pkgs/servers/nitter/default.nix
-> @@ -0,0 +1,131 @@
+> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+> @@ -513,6 +513,28 @@ let
 > [...]
-> +    owner = "zedeus";
-> +    repo = "redis";
-> +    rev = "94bcbf1";
-> +    sha256 = "1p9zv4f4lqrjqa8fk98cb89b9fzlf866jc584ll9sws14904i80j";
-> +  };
-> +in stdenv.mkDerivation rec {
-> +  pname = "nitter";
-> +  version = "2021-07-18";
+> +        meta = with lib; {
+> +          changelog = "https://marketplace.visualstudio.com/items/evzen-wybitul.magic-racket/changelog";
+> +          description = "The best coding experience for Racket in VS Code ";
+> +          downloadPage = "https://marketplace.visualstudio.com/items?itemName=evzen-wybitul.magic-racket";
+> +          homepage = "https://github.com/Eugleo/magic-raket";
+> +          license = licenses.agpl3Only;
+> +
+> +        };
 
-Should I prefix "unstable" even if this software is designed to be in rolling release mode without any tags/versions?
+actually https://github.com/NixOS/nixpkgs/pull/131580
+I've added more fixes to it.
+There was a broken link. I've made the meta change too
