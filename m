@@ -1,15 +1,19 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] R: 4.0.4 -> 4.1.0
-Date: Mon, 26 Jul 2021 02:36:26 +0000
-Message-ID: <127798.c886327444@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jul 2021 06:52:42 +0000
+Message-ID: <127798.r714496886@nixpkgs.nixlore.dev>
 In-Reply-To: <127798@nixpkgs.nixlore.dev>
 References: <127798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127798#issuecomment-886327444
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127798#pullrequestreview-714496886
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have merge access, so I don't know if mergers typically squash PRs, but I think people usually do it themselves instead of waiting for the committer. If you're comfortable with squashing then feel free to do so! If you're not (or would rather not for any other reason), this PR is fine as is too.
+Approved.
+
+Looks good to me. Let's hope CI succeeds.
+
+Reviewed-by: peti <peti@users.noreply.github.com>
