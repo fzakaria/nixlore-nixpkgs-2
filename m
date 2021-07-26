@@ -1,27 +1,19 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "notfed" <notfed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hurl: init at 1.2.0
-Date: Mon, 26 Jul 2021 15:35:33 +0000
-Message-ID: <131103.rc676718370@nixpkgs.nixlore.dev>
-In-Reply-To: <131103.rc676665145@nixpkgs.nixlore.dev>
-References: <131103@nixpkgs.nixlore.dev> <131103.rc676665145@nixpkgs.nixlore.dev>
+Subject: Re: Alacritty has a blank title
+Date: Mon, 26 Jul 2021 15:43:18 +0000
+Message-ID: <131380.c886814905@nixpkgs.nixlore.dev>
+In-Reply-To: <131380@nixpkgs.nixlore.dev>
+References: <131380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131103#discussion_r676718370
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131380#issuecomment-886814905
+X-GitHub-Login: notfed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/hurl/default.nix b/pkgs/tools/networking/hurl/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    libxml2
-> +    openssl
-> +  ];
-> +
-> +  doCheck = false;
+Thanks figsoda, looks like you're right. 
 
-Done
+A workaround was given in your link: `WAYLAND_DISPLAY= alacritty`. This seems to work!
+
+I'll close this, then.
