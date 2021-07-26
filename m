@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.luddite: init at 1.0.2
-Date: Mon, 26 Jul 2021 14:48:57 +0000
-Message-ID: <131182.rc676676555@nixpkgs.nixlore.dev>
-In-Reply-To: <131182.patch.7038d52057ff@nixpkgs.nixlore.dev>
-References: <131182@nixpkgs.nixlore.dev> <131182.patch.7038d52057ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.eugleo.magic-racket: init at 0.5.7
+Date: Mon, 26 Jul 2021 14:51:01 +0000
+Message-ID: <131154.rc676678493@nixpkgs.nixlore.dev>
+In-Reply-To: <131154.rc676646018@nixpkgs.nixlore.dev>
+References: <131154@nixpkgs.nixlore.dev> <131154.rc676646018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131182#discussion_r676676555
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131154#discussion_r676678493
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4229,6 +4229,8 @@ in {
->  
->    lsassy = callPackage ../development/python-modules/lsassy { };
->  
-> +  luddite = callPackage ../development/python-modules/luddite { };
+> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+> @@ -513,6 +513,28 @@ let
+> [...]
+> +        meta = with lib; {
+> +          changelog = "https://marketplace.visualstudio.com/items/evzen-wybitul.magic-racket/changelog";
+> +          description = "The best coding experience for Racket in VS Code ";
+> +          downloadPage = "https://marketplace.visualstudio.com/items?itemName=evzen-wybitul.magic-racket";
+> +          homepage = "https://github.com/Eugleo/magic-raket";
+> +          license = licenses.agpl3Only;
+> +
+> +        };
 
-Can this be used as a library? If not we don't need this entry.
+Thank you for the comment, will remember for next time.
