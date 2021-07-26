@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Mon, 26 Jul 2021 09:06:56 +0000
-Message-ID: <131345.c886520161@nixpkgs.nixlore.dev>
-In-Reply-To: <131345@nixpkgs.nixlore.dev>
-References: <131345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/{syncoid,sanoid}: Improve ZFS permission delegation
+Date: Mon, 26 Jul 2021 09:08:36 +0000
+Message-ID: <131118.c886521574@nixpkgs.nixlore.dev>
+In-Reply-To: <131118@nixpkgs.nixlore.dev>
+References: <131118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131345#issuecomment-886520161
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131118#issuecomment-886521574
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict only showed the desktopitem at a different location, nothing else as far as I could tell.
+@ju1m Now I've squashed in those changes :slightly_smiling_face:
