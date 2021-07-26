@@ -1,19 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: conservative undefined variables
-Date: Mon, 26 Jul 2021 08:45:39 +0000
-Message-ID: <130607.r714592517@nixpkgs.nixlore.dev>
-In-Reply-To: <130607@nixpkgs.nixlore.dev>
-References: <130607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: use named ref
+Date: Mon, 26 Jul 2021 08:58:35 +0000
+Message-ID: <130591.c886513137@nixpkgs.nixlore.dev>
+In-Reply-To: <130591@nixpkgs.nixlore.dev>
+References: <130591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130607#pullrequestreview-714592517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130591#issuecomment-886513137
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Why are we not using bash 5 ? Is it because it's just a matter of making the PR to upgrade, or is there another reason?
 
-This one seems quite safe, though anyway, I expect we'll batch multiple of these stdenv PRs into one Hydra jobset that "verifies the impact".
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+I'm not aware.  It seems quite probable that there's no reason against and noone's dared/bothered to look into switching the default so far. (introduced in PR #53628)
