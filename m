@@ -1,34 +1,38 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openrct2: 0.3.4 -> 0.3.4.1
-Date: Mon, 26 Jul 2021 21:27:54 +0000
-Message-ID: <131619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrct2: 0.3.4 -> 0.3.4.1
+Date: Mon, 26 Jul 2021 21:27:55 +0000
+Message-ID: <131619.patch.8b8819460cd3@nixpkgs.nixlore.dev>
+In-Reply-To: <131619@nixpkgs.nixlore.dev>
+References: <131619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131619/commits/8b8819460cd374c18e1b834dc5eef585d300d38d
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump OpenRCT2 to its latest crash-fixing release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ x Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131619
-base-commit: a3c5343fe6908f62bc5c68b9e34ad3491491c9fd
+ pkgs/games/openrct2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/openrct2/default.nix b/pkgs/games/openrct2/default.nix
+index 9e79a9005dcb..cafa51c8342f 100644
+--- a/pkgs/games/openrct2/default.nix
++++ b/pkgs/games/openrct2/default.nix
+@@ -5,13 +5,13 @@
+ }:
+ 
+ let
+-  version = "0.3.4";
++  version = "0.3.4.1";
+ 
+   openrct2-src = fetchFromGitHub {
+     owner = "OpenRCT2";
+     repo = "OpenRCT2";
+     rev = "v${version}";
+-    sha256 = "051dm7bw3l8qnppk5b7xvavl29xfadqn8aa18q49qdy5mjy6qgk4";
++    sha256 = "0zjqn47pbgd2nrrbdl3lqk1mcdvwvvpjby2g0gfv6ssfw72fji7d";
+   };
+ 
+   objects-src = fetchFromGitHub {
