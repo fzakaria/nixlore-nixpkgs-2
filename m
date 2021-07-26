@@ -1,25 +1,34 @@
-From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-docker fails when intel-driver is used for xserver because libnvidia-ml.so.1 is not found
-Date: Mon, 26 Jul 2021 20:44:30 +0000
-Message-ID: <131608.c887013784@nixpkgs.nixlore.dev>
-In-Reply-To: <131608@nixpkgs.nixlore.dev>
-References: <131608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiowinreg: 0.0.5 -> 0.0.6
+Date: Mon, 26 Jul 2021 20:49:53 +0000
+Message-ID: <131613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131608#issuecomment-887013784
-X-GitHub-Login: moritzschaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131613
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @cpcloud. Thank you for the fast response. I think I just found the underlying problem: 
+###### Motivation for this change
+Update to latest upstream 0.0.6
 
-I was using intel driver for xserver, so nvidia-libraries were not linked to /run/opengl-driver/lib. However, the patch-script (`nixpkgs/pkgs/applications/virtualization/libnvidia-container/libnvc-ldconfig-and-path-fixes.patch`) makes nvidia-container to search for the libraries in /run/opengl-driver/lib...
+###### Things done
 
-Do you have an idea what would be the right way to fix this? 
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-
-Unfortunately, now that I found a workaround (which is using the nvidia driver for xserver instead of intel), the problem is still not resolved. Since it is another issue, I will open another GH issue for it though. 
-
-( Note 1: I was always trying both `hello-world` and the official nvidia-cuda container with nvidia-smi. The results were always the same. I also tried the command you provided, but again got the same error
-Note 2: I am fairly convinced that the **host** version of the libnvidia-container does need to find the driver. However it might be that the container itself ALSO needs it.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131613
+base-commit: 455712841c00c0637f744396c0fe2c609b5364e1
