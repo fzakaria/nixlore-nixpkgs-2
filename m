@@ -1,24 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_systemd:_remove_patchelf,_coreutils_from_native?= =?utf-8?q?BuildInputs_as_it_is_p=E2=80=A6?=
-Date: Mon, 26 Jul 2021 13:10:09 +0000
-Message-ID: <131482.rc676588309@nixpkgs.nixlore.dev>
-In-Reply-To: <131482.patch.b6ac1dedf50a@nixpkgs.nixlore.dev>
-References: <131482@nixpkgs.nixlore.dev> <131482.patch.b6ac1dedf50a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2021.Q3.1 -> 2021.Q3.2
+Date: Mon, 26 Jul 2021 14:01:56 +0000
+Message-ID: <131072.merged.1627308116@nixpkgs.nixlore.dev>
+In-Reply-To: <131072@nixpkgs.nixlore.dev>
+References: <131072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131482#discussion_r676588309
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131072
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -271,9 +270,7 @@ stdenv.mkDerivation rec {
->      gperf
->      ninja
->      meson
-> -    coreutils # meson calls date, stat etc.
->      glibcLocales
-> -    patchelf
-
-Mind explaining why we don't need it anymore? Was its usage removed (when?) but this line left?
+Merged into master as 52196d21ecdd88a4ea4056bccf46e9a11fada0ba.
