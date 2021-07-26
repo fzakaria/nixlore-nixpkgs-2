@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: conservative undefined variables
-Date: Mon, 26 Jul 2021 15:14:11 +0000
-Message-ID: <130607.c886791431@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jul 2021 15:36:47 +0000
+Message-ID: <130607.c886810054@nixpkgs.nixlore.dev>
 In-Reply-To: <130607@nixpkgs.nixlore.dev>
 References: <130607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130607#issuecomment-886791431
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130607#issuecomment-886810054
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the testing I had a full Hydra rebuild in mind (say, just for x86_64-linux).  That's quite expensive to do for every commit, so I'd optimistically try that at least in some batches.
+Got it, thank you!
+Should I just tag the PRs that need to be tested ? Or should those PRs be merged to staging first? Or make a PR cherry-picking the commits that I think should be tested and then we test that PR ?
