@@ -1,13 +1,13 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mc: dont add libX11.so on darwin
-Date: Mon, 26 Jul 2021 17:56:05 +0000
-Message-ID: <131592.rc676823357@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jul 2021 18:01:31 +0000
+Message-ID: <131592.rc676827086@nixpkgs.nixlore.dev>
 In-Reply-To: <131592.rc676809018@nixpkgs.nixlore.dev>
 References: <131592@nixpkgs.nixlore.dev> <131592.rc676809018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131592#discussion_r676823357
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131592#discussion_r676827086
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,8 @@ Content-Transfer-Encoding: 8bit
 > -
 > +  '' + lib.optionalString (!stdenv.isDarwin) ''
 
-Sounds like a good approach. On Linux (and other UNIX-like systems as well, e.g. FreeBSD), we typically have X11 at our disposal as a display manager. On macOS, we only need an X display server in very rare cases.
+the buildInputs has
+```
+  ] ++ lib.optionals (!stdenv.isDarwin) [ e2fsprogs gpm ];
+  ``` 
+so i followed that
