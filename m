@@ -1,15 +1,16 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "remexre" <remexre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs:octaveFull: darwin fixes
-Date: Mon, 26 Jul 2021 06:51:43 +0000
-Message-ID: <131379.c886427082@nixpkgs.nixlore.dev>
-In-Reply-To: <131379@nixpkgs.nixlore.dev>
-References: <131379@nixpkgs.nixlore.dev>
+Subject: pkg request: pyzfs
+Date: Mon, 26 Jul 2021 06:55:32 +0000
+Message-ID: <131551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131379#issuecomment-886427082
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131551
+X-GitHub-Login: remexre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hexagonal-sun see #131550, hopefully that solves it.
+OpenZFS provides Python bindings to libzfs_core via [pyzfs](https://github.com/openzfs/zfs/tree/master/contrib/pyzfs) -- this ought to be built alongside the `zfs` derivations (possibly as an extra output).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/131551
