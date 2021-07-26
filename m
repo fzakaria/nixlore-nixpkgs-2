@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3 fails to build with musl
-Date: Mon, 26 Jul 2021 10:42:21 +0000
-Message-ID: <131557.c886587071@nixpkgs.nixlore.dev>
-In-Reply-To: <131557@nixpkgs.nixlore.dev>
-References: <131557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: 3.7 -> 3.7.1
+Date: Mon, 26 Jul 2021 10:42:55 +0000
+Message-ID: <131560.merged.1627296175@nixpkgs.nixlore.dev>
+In-Reply-To: <131560@nixpkgs.nixlore.dev>
+References: <131560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131557#issuecomment-886587071
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131560
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure of “recompile with `-fPIC`” is strange though, I wonder if there's an alternative fix which makes LTO work with musl as well? I feel like it should at least not be impossible…
-
-Edit: seems like it should work, as [alpine uses LTO](https://github.com/alpinelinux/aports/blob/master/main/python3/APKBUILD), too.
+Merged into master as c98fa09bb9e2643fcc4321414d089a1419d1ca4a.
