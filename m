@@ -1,15 +1,17 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.agda-categories: 0.1.6 -> 0.1.7.1
-Date: Mon, 26 Jul 2021 10:32:01 +0000
-Message-ID: <131567.c886580421@nixpkgs.nixlore.dev>
-In-Reply-To: <131567@nixpkgs.nixlore.dev>
-References: <131567@nixpkgs.nixlore.dev>
+Subject: Re: Python3 fails to build with musl
+Date: Mon, 26 Jul 2021 10:42:21 +0000
+Message-ID: <131557.c886587071@nixpkgs.nixlore.dev>
+In-Reply-To: <131557@nixpkgs.nixlore.dev>
+References: <131557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131567#issuecomment-886580421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131557#issuecomment-886587071
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build agdaPackages.agda-categories
+The failure of “recompile with `-fPIC`” is strange though, I wonder if there's an alternative fix which makes LTO work with musl as well? I feel like it should at least not be impossible…
+
+Edit: seems like it should work, as [alpine uses LTO](https://github.com/alpinelinux/aports/blob/master/main/python3/APKBUILD), too.
