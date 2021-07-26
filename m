@@ -1,19 +1,29 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 14.0.5 -> 14.1.0
-Date: Mon, 26 Jul 2021 13:41:39 +0000
-Message-ID: <131017.c886714161@nixpkgs.nixlore.dev>
-In-Reply-To: <131017@nixpkgs.nixlore.dev>
-References: <131017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] digibyte: 7.17.2 -> 7.17.3
+Date: Mon, 26 Jul 2021 14:02:57 +0000
+Message-ID: <131007.rc676633577@nixpkgs.nixlore.dev>
+In-Reply-To: <131007.rc674597488@nixpkgs.nixlore.dev>
+References: <131007@nixpkgs.nixlore.dev> <131007.rc674597488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131017#issuecomment-886714161
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131007#discussion_r676633577
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What you're describing is _stale_, not _stable_. You're just locking in the bugs and issues that exist at a certain point, refusing to fix them. Stable should be usable in practice, not ignored. That might imply leaving many packages untouched, but GitLab should be kept up-to-date: firstly, the scenario you describe where no security issues arise in six months doesn't happen in practice and secondly, a slow trickle of updates is much easier to handle than jumping multiple versions all at once when the next version of NixOS comes around (if it's even possible to upgrade cleanly at that point).
+> diff --git a/pkgs/applications/blockchains/digibyte.nix b/pkgs/applications/blockchains/digibyte.nix
+> @@ -1,33 +1,21 @@
+> [...]
+> -, zeromq
+> -, withGui
+> -, qtbase ? null
+> -, qttools ? null
+> -, wrapQtAppsHook ? null
+> +{ lib, stdenv, fetchFromGitHub, openssl, boost, libevent, autoreconfHook
+> +, db4, pkg-config, protobuf, hexdump, zeromq, withGui ? true, qtbase ? null
+> +, qttools ? null, wrapQtAppsHook ? null
 
-As stated earlier, major breaking changes should not be backported.
+It cannot be null. The package is still defined. If that throws an eval error the package is wrong.
 
-If GitLab is not a leaf package in your setup, I'm not sure what you're doing, but it probably falls outside any usage we can reasonably account for.
+Lets change the second callPackage to also use libsForQt.
