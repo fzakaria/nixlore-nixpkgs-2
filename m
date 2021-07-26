@@ -1,43 +1,37 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] warzone2100: better fix for absolute bindir
-Date: Mon, 26 Jul 2021 07:23:41 +0000
-Message-ID: <131553.patch.9e4f215465ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] warzone2100: 4.0.1 -> 4.1.0
+Date: Mon, 26 Jul 2021 07:23:42 +0000
+Message-ID: <131553.patch.8fb41def7c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <131553@nixpkgs.nixlore.dev>
 References: <131553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131553/commits/9e4f215465ec50e9b2a9c68bc556a3850f5c22f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131553/commits/8fb41def7c5f928eb5baa6ab3a3f1b3c7b70d831
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5b5dbb62d959e743742e75ef342ff9fca392ada)
+(cherry picked from commit 299f265ce50861b3733733df5da2506c8e25c054)
 ---
- pkgs/games/warzone2100/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/games/warzone2100/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
-index 7f2ad875d8cf..c3eebf203cb8 100644
+index c3eebf203cb8..feadcc7f8b21 100644
 --- a/pkgs/games/warzone2100/default.nix
 +++ b/pkgs/games/warzone2100/default.nix
-@@ -84,10 +84,15 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DWZ_DISTRIBUTOR=NixOS"
-     # The cmake builder automatically sets CMAKE_INSTALL_BINDIR to an absolute
--    # path, but this results in an error.
--    # By resetting it, we let the CMakeLists set it to an accepted value
--    # based on prefix.
--    "-DCMAKE_INSTALL_BINDIR="
-+    # path, but this results in an error:
-+    #
-+    # > An absolute CMAKE_INSTALL_BINDIR path cannot be used if the following
-+    # > are not also absolute paths: WZ_DATADIR
-+    #
-+    # WZ_DATADIR is based on CMAKE_INSTALL_DATAROOTDIR, so we set that.
-+    #
-+    # Alternatively, we could have set CMAKE_INSTALL_BINDIR to "bin".
-+    "-DCMAKE_INSTALL_DATAROOTDIR=${placeholder "out"}/share"
-   ];
+@@ -39,11 +39,11 @@ in
  
-   postInstall = lib.optionalString withVideos ''
+ stdenv.mkDerivation rec {
+   inherit pname;
+-  version  = "4.0.1";
++  version  = "4.1.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/releases/${version}/${pname}_src.tar.xz";
+-    sha256 = "1f8a4kflslsjl8jrryhwg034h1yc9y3y1zmllgww3fqkz3aj4xik";
++    sha256 = "sha256-HQlphogK2jjTXV7cQ8lFNWjHMBnpStyvT3wKYjlDQW0=";
+   };
+ 
+   buildInputs = [
