@@ -1,33 +1,64 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyfakewebcam: init at 0.1.0
-Date: Mon, 26 Jul 2021 21:08:51 +0000
-Message-ID: <131617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyfakewebcam: init at 0.1.0
+Date: Mon, 26 Jul 2021 21:08:52 +0000
+Message-ID: <131617.patch.656524c41608@nixpkgs.nixlore.dev>
+In-Reply-To: <131617@nixpkgs.nixlore.dev>
+References: <131617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131617/commits/656524c416085135167794bf4ba395be34f05576
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131617
-base-commit: d905ae22c60cafa7f94938c639d4518e1ddddcfa
+ .../python-modules/pyfakewebcam/default.nix   | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyfakewebcam/default.nix
+
+diff --git a/pkgs/development/python-modules/pyfakewebcam/default.nix b/pkgs/development/python-modules/pyfakewebcam/default.nix
+new file mode 100644
+index 000000000000..1ef1d2df474d
+--- /dev/null
++++ b/pkgs/development/python-modules/pyfakewebcam/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, fetchPypi, numpy, opencv4 }:
++
++buildPythonPackage rec {
++  pname = "pyfakewebcam";
++  version = "0.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "152nglscxmv7600i1i2gahny5z0bybnqgq3npak8npb0lsnwxn1a";
++  };
++
++  propagatedBuildInputs = [ numpy opencv4 ];
++
++  # No tests are available
++  doCheck = false;
++  pythonImportsCheck = [ "pyfakewebcam" ];
++
++  meta = with lib; {
++    description = "A library for writing RGB frames to a fake webcam device on Linux";
++    homepage = "https://github.com/jremmons/pyfakewebcam";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ angustrau ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 80fec6354089..81efeee19b27 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5977,6 +5977,8 @@ in {
+ 
+   pyfakefs = callPackage ../development/python-modules/pyfakefs { };
+ 
++  pyfakewebcam = callPackage ../development/python-modules/pyfakewebcam { };
++
+   pyfantom = callPackage ../development/python-modules/pyfantom { };
+ 
+   pyfcm = callPackage ../development/python-modules/pyfcm { };
