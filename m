@@ -1,15 +1,19 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-esr segfaults when playing media
-Date: Sat, 24 Jul 2021 15:48:42 +0000
-Message-ID: <121408.c886070916@nixpkgs.nixlore.dev>
-In-Reply-To: <121408@nixpkgs.nixlore.dev>
-References: <121408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add option to load wireless regulatory database as firmware
+Date: Mon, 26 Jul 2021 20:08:34 +0000
+Message-ID: <121530.r715237615@nixpkgs.nixlore.dev>
+In-Reply-To: <121530@nixpkgs.nixlore.dev>
+References: <121530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121408#issuecomment-886070916
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121530#pullrequestreview-715237615
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that's because `clang` and `rust` use different `llvm` versions
+Approved.
+
+Works and seems like a good idea to me.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
