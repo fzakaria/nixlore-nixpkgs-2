@@ -1,45 +1,35 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnucash: deprecate phases
-Date: Mon, 26 Jul 2021 19:30:49 +0000
-Message-ID: <131605.patch.7f25fd8e3146@nixpkgs.nixlore.dev>
-In-Reply-To: <131605@nixpkgs.nixlore.dev>
-References: <131605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mysql80: 8.0.25 -> 8.0.26
+Date: Mon, 26 Jul 2021 19:39:25 +0000
+Message-ID: <131606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131605/commits/7f25fd8e3146cb9e7cca4d4f3d40e62b53735390
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131606
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/gnucash/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-26.html
+https://www.oracle.com/security-alerts/cpujul2021.html
 
-diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
-index d2251da70073..c9390e70d254 100644
---- a/pkgs/applications/office/gnucash/default.nix
-+++ b/pkgs/applications/office/gnucash/default.nix
-@@ -11,7 +11,8 @@ let
-     name = perl.name + "-wrapper-for-gnucash";
-     nativeBuildInputs = [ makeWrapper ];
-     buildInputs = [ perl ] ++ (with perlPackages; [ FinanceQuote DateManip ]);
--    phases = [ "installPhase" ];
-+    dontUnpack = true;
-+
-     installPhase = ''
-       mkdir -p $out/bin
-       for script in ${perl}/bin/*; do
-@@ -40,10 +41,10 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  nativeBuildInputs = [ pkg-config makeWrapper cmake gtest ];
-+  nativeBuildInputs = [ pkg-config makeWrapper cmake gtest swig ];
- 
-   buildInputs = [
--    boost icu libxml2 libxslt gettext swig isocodes gtk3 glibcLocales
-+    boost icu libxml2 libxslt gettext isocodes gtk3 glibcLocales
-     webkitgtk dconf libofx aqbanking gwenhywfar libdbi
-     libdbiDrivers guile
-     perlWrapper perl
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131606
+base-commit: b27f145c81e181723304cb7c2972f025b5d5e775
