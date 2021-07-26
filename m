@@ -1,19 +1,18 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] varnish: bump, add patches for CVE-2021-36740
-Date: Mon, 26 Jul 2021 01:52:07 +0000
-Message-ID: <131512.c886312673@nixpkgs.nixlore.dev>
-In-Reply-To: <131512@nixpkgs.nixlore.dev>
-References: <131512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dragonfly: init at 0.32.0
+Date: Mon, 26 Jul 2021 01:58:12 +0000
+Message-ID: <131526.c886314356@nixpkgs.nixlore.dev>
+In-Reply-To: <131526@nixpkgs.nixlore.dev>
+References: <131526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131512#issuecomment-886312673
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131526#issuecomment-886314356
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into this.
+Okay, I think it should be all clean now. If someone here wants to test it, you can go grab a grammar like [kaldi-grammar-simple](https://github.com/daanzu/kaldi-grammar-simple) and run something like this in that folder:
+`NIX_PATH=nixpkgs=/path/to/patched/nixpkgs nix-shell -p 'python38.withPackages(ps: with ps; [ dragonfly ])' --run 'python3 kaldi*mod*plus.py'`
 
-However, I'd prefer not having these old unsupported releases around, so I created #131537
-
-For 21.05, we should probably add this patch especially since `varnish` defaults to `varnish63` there.
+I didn't package any grammars because I don't think many people would use the default grammar for very long and `override` would get unwieldy quickly.
