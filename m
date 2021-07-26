@@ -1,36 +1,127 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "Azure Zanculmarktum" <zanculmarktum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] networkmanager: 1.30.4 -> 1.30.6
-Date: Mon, 26 Jul 2021 16:41:05 +0000
-Message-ID: <131588.patch.cdda69f6b7e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] kbd: update search-paths.patch
+Date: Mon, 26 Jul 2021 16:41:06 +0000
+Message-ID: <131588.patch.b9d9d2901fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <131588@nixpkgs.nixlore.dev>
 References: <131588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131588/commits/cdda69f6b7e2095e5a45147cab5c762ecaea198e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131588/commits/b9d9d2901fb45bb5a2fda839b656a92998748815
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Backport of 6f89feaeddacab8ad30909dae968bba5b9a066e7
 ---
- pkgs/tools/networking/networkmanager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kbd/default.nix        |  4 +
+ pkgs/os-specific/linux/kbd/search-paths.patch | 85 +++++++++++++++++++
+ 2 files changed, 89 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/kbd/search-paths.patch
 
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index 11c5462ab202..dfe474b51abe 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -10,11 +10,11 @@ let
-   pythonForDocs = python3.withPackages (pkgs: with pkgs; [ pygobject3 ]);
- in stdenv.mkDerivation rec {
-   pname = "networkmanager";
--  version = "1.30.4";
-+  version = "1.30.6";
+diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
+index c7a59e59cab6..3bc8bdb7ecb2 100644
+--- a/pkgs/os-specific/linux/kbd/default.nix
++++ b/pkgs/os-specific/linux/kbd/default.nix
+@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
+     "--disable-nls"
+   ];
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/NetworkManager/${lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
--    sha256 = "sha256-YFC3JCEuo85zhhEzWb6pr6H2eaVPYNmZpZmYkuZywZA=";
-+    sha256 = "sha256-/p+RYUKjgACYu6ECPdEUCHv1O850zc78/wwnxknBHvI=";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
++  patches = [
++    ./search-paths.patch
++  ];
++
+   postPatch =
+     ''
+       # Renaming keymaps with name clashes, because loadkeys just picks
+diff --git a/pkgs/os-specific/linux/kbd/search-paths.patch b/pkgs/os-specific/linux/kbd/search-paths.patch
+new file mode 100644
+index 000000000000..3b337ca7cc2b
+--- /dev/null
++++ b/pkgs/os-specific/linux/kbd/search-paths.patch
+@@ -0,0 +1,85 @@
++Add /etc/kbd to the list of directories to search for the console
++fonts, screen mappings, Unicode maps, keytable files, etc.
++
++Without this patch, kbd will only look inside
++/nix/store/<hash>-kbd-x.x.x/share.
++
++--- a/src/libkeymap/analyze.l
+++++ b/src/libkeymap/analyze.l
++@@ -109,6 +109,9 @@ static const char *const include_dirpath1[] = {
++ 	NULL
++ };
++ static const char *const include_dirpath3[] = {
+++	"/etc/kbd/" KEYMAPDIR "/include/",
+++	"/etc/kbd/" KEYMAPDIR "/i386/include/",
+++	"/etc/kbd/" KEYMAPDIR "/mac/include/",
++ 	DATADIR "/" KEYMAPDIR "/include/",
++ 	DATADIR "/" KEYMAPDIR "/i386/include/",
++ 	DATADIR "/" KEYMAPDIR "/mac/include/",
++--- a/src/libkfont/context.c
+++++ b/src/libkfont/context.c
++@@ -13,6 +13,7 @@
++ /* search for the map file in these directories (with trailing /) */
++ static const char *const mapdirpath[]  = {
++ 	"",
+++	"/etc/kbd/" TRANSDIR "/",
++ 	DATADIR "/" TRANSDIR "/",
++ 	NULL
++ };
++@@ -28,6 +29,7 @@ static const char *const mapsuffixes[] = {
++ /* search for the font in these directories (with trailing /) */
++ static const char *const fontdirpath[]  = {
++ 	"",
+++	"/etc/kbd/" FONTDIR "/",
++ 	DATADIR "/" FONTDIR "/",
++ 	NULL
++ };
++@@ -42,6 +44,7 @@ static char const *const fontsuffixes[] = {
++ 
++ static const char *const unidirpath[]  = {
++ 	"",
+++	"/etc/kbd/" UNIMAPDIR "/",
++ 	DATADIR "/" UNIMAPDIR "/",
++ 	NULL
++ };
++@@ -55,6 +58,7 @@ static const char *const unisuffixes[] = {
++ /* hide partial fonts a bit - loading a single one is a bad idea */
++ const char *const partfontdirpath[]  = {
++ 	"",
+++	"/etc/kbd/" FONTDIR "/" PARTIALDIR "/",
++ 	DATADIR "/" FONTDIR "/" PARTIALDIR "/",
++ 	NULL
++ };
++--- a/src/loadkeys.c
+++++ b/src/loadkeys.c
++@@ -27,6 +27,7 @@
++ 
++ static const char *const dirpath1[] = {
++ 	"",
+++	"/etc/kbd/" KEYMAPDIR "/**",
++ 	DATADIR "/" KEYMAPDIR "/**",
++ 	KERNDIR "/",
++ 	NULL
++--- a/src/resizecons.c
+++++ b/src/resizecons.c
++@@ -104,6 +104,7 @@ static void vga_set_verticaldisplayend_lowbyte(int);
++ 
++ const char *const dirpath[]  = {
++ 	"",
+++	"/etc/kbd/" VIDEOMODEDIR "/",
++ 	DATADIR "/" VIDEOMODEDIR "/",
++ 	NULL
++ };
++--- a/src/setfont.c
+++++ b/src/setfont.c
++@@ -48,8 +48,8 @@ usage(void)
++ 	                    "    -v         Be verbose.\n"
++ 	                    "    -C <cons>  Indicate console device to be used.\n"
++ 	                    "    -V         Print version and exit.\n"
++-	                    "Files are loaded from the current directory or %s/*/.\n"),
++-	        DATADIR);
+++	                    "Files are loaded from the current directory or %s/*/ or %s/*/.\n"),
+++	        DATADIR, "/etc/kbd");
++ 	exit(EX_USAGE);
++ }
++ 
