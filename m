@@ -1,27 +1,23 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
-Date: Sat, 24 Jul 2021 17:03:50 +0000
-Message-ID: <119638.rc676022147@nixpkgs.nixlore.dev>
-In-Reply-To: <119638.rc624729323@nixpkgs.nixlore.dev>
-References: <119638@nixpkgs.nixlore.dev> <119638.rc624729323@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jul 2021 20:54:13 +0000
+Message-ID: <119638.rc676937310@nixpkgs.nixlore.dev>
+In-Reply-To: <119638.rc675471687@nixpkgs.nixlore.dev>
+References: <119638@nixpkgs.nixlore.dev> <119638.rc675471687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#discussion_r676022147
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#discussion_r676937310
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  '';
-> +
-> +  patches = patches;
-> +
-> +  installPhase = ''
-> +    tgr=$(dirname $(dirname $(find -path '*/appinfo/info.xml' | head -n 1)))
-> +
-> +    if [ \! -d $tgr ];
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -547,21 +560,32 @@ in {
+>              ''}
+>  
+>              ln -sf ${cfg.package}/apps ${cfg.home}/
+> +            rm -rf ${cfg.home}/nix-apps
+> +            mkdir -p ${cfg.home}/nix-apps
 
-no, it has been removed now
+Fair enough :+1:
