@@ -1,24 +1,55 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] opam: 2.0.8 -> 2.1.0
-Date: Mon, 26 Jul 2021 16:12:18 +0000
-Message-ID: <131572.c886838055@nixpkgs.nixlore.dev>
-In-Reply-To: <131572@nixpkgs.nixlore.dev>
-References: <131572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] Remove most python2 packages
+Date: Mon, 26 Jul 2021 16:12:21 +0000
+Message-ID: <131585.c886838084@nixpkgs.nixlore.dev>
+In-Reply-To: <131585@nixpkgs.nixlore.dev>
+References: <131585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131572#issuecomment-886838055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131585#issuecomment-886838084
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```
+error: undefined variable 'rpkg'
 
-  1 package failed to build:
+       at /home/siraben/.cache/nixpkgs-review/pr-131585/nixpkgs/pkgs/development/tools/fedpkg/default.nix:29:29:
 
-- dune-release
+           28|   patches = [ ./fix-paths.patch ];
+           29|   propagatedBuildInputs = [ rpkg offtrac urlgrabber fedora_cert ];
+             |                             ^
+           30|
 
-  2 packages built:
+       … while evaluating 'chooseDevOutputs'
 
-- opam
-- opam-installer
+       at /home/siraben/.cache/nixpkgs-review/pr-131585/nixpkgs/lib/attrsets.nix:497:22:
+
+          496|   /* Pick the outputs of packages to place in buildInputs */
+          497|   chooseDevOutputs = drvs: builtins.map getDev drvs;
+             |                      ^
+          498|
+
+       … from call site
+
+       … while evaluating the attribute 'propagatedBuildInputs' of the derivation 'fedpkg-1.29'
+
+       at /home/siraben/.cache/nixpkgs-review/pr-131585/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:203:11:
+
+          202|         // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          203|           name =
+             |           ^
+          204|             let
+
+       … while evaluating the attribute 'out.outPath'
+
+       at /home/siraben/.cache/nixpkgs-review/pr-131585/nixpkgs/lib/customisation.nix:156:13:
+
+          155|             drvPath = assert condition; drv.${outputName}.drvPath;
+          156|             outPath = assert condition; drv.${outputName}.outPath;
+             |             ^
+          157|           };
+
+       … while querying the derivation named 'fedpkg-1.29'
+```
