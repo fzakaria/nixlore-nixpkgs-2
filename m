@@ -1,35 +1,35 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brave: fix
-Date: Mon, 26 Jul 2021 10:18:14 +0000
-Message-ID: <131566.patch.c5486c53eba3@nixpkgs.nixlore.dev>
-In-Reply-To: <131566@nixpkgs.nixlore.dev>
-References: <131566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agdaPackages.agda-categories: 0.1.6 -> 0.1.7.1
+Date: Mon, 26 Jul 2021 10:18:40 +0000
+Message-ID: <131567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131566/commits/c5486c53eba34ea6850e6b00fa078a12ac69c790
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131567
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 43e62ea049ef..c45e5298dd13 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -124,9 +124,11 @@ stdenv.mkDerivation rec {
- 
-       ln -sf $BINARYWRAPPER $out/bin/brave
- 
-+      for exe in $out/opt/brave.com/brave/{brave,crashpad_handler}; do
-       patchelf \
-           --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--          --set-rpath "${rpath}" $out/opt/brave.com/brave/brave
-+          --set-rpath "${rpath}" $exe
-+      done
- 
-       # Fix paths
-       substituteInPlace $out/share/applications/brave-browser.desktop \
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@sternenseemann See https://github.com/NixOS/nixpkgs/pull/130424
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131567
+base-commit: 9d4867074b5d279bf0d2611f3005c50d6c7944f2
