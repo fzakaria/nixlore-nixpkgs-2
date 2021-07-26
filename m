@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index: Wrap an unwrapped derivation
-Date: Tue, 20 Jul 2021 22:12:11 +0000
-Message-ID: <106959.c883740750@nixpkgs.nixlore.dev>
-In-Reply-To: <106959@nixpkgs.nixlore.dev>
-References: <106959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PHP: Added SSH2 and msgpack extensions.
+Date: Mon, 26 Jul 2021 14:24:12 +0000
+Message-ID: <106867.c886749841@nixpkgs.nixlore.dev>
+In-Reply-To: <106867@nixpkgs.nixlore.dev>
+References: <106867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106959#issuecomment-883740750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106867#issuecomment-886749841
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
