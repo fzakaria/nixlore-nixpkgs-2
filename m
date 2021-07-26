@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-testing: 5.13-rc6 -> 5.14-rc3
-Date: Mon, 26 Jul 2021 22:13:57 +0000
-Message-ID: <131552.c887063302@nixpkgs.nixlore.dev>
-In-Reply-To: <131552@nixpkgs.nixlore.dev>
-References: <131552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] varnish: bump, add patches for CVE-2021-36740
+Date: Mon, 26 Jul 2021 22:32:12 +0000
+Message-ID: <131512.c887071607@nixpkgs.nixlore.dev>
+In-Reply-To: <131512@nixpkgs.nixlore.dev>
+References: <131512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131552#issuecomment-887063302
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131512#issuecomment-887071607
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should refuse to update hardened to 5.13 unless it is not dependent on linux_latest. It has been discussed many times how the hardened patches make everything less secure because of how long they take to fix known security vulnerabilities in order to provide mitigations for unknown security vulnerabilities.
+God, don't think I'll be doing that again.
