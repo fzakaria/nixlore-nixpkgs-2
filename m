@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.python-socketio_4: drop
-Date: Mon, 26 Jul 2021 07:16:14 +0000
-Message-ID: <127841.c886442630@nixpkgs.nixlore.dev>
-In-Reply-To: <127841@nixpkgs.nixlore.dev>
-References: <127841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: apply R_ARM_COPY.patch only when cross-compiling to armv7l
+Date: Mon, 26 Jul 2021 07:30:20 +0000
+Message-ID: <127875.c886451202@nixpkgs.nixlore.dev>
+In-Reply-To: <127875@nixpkgs.nixlore.dev>
+References: <127875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127841#issuecomment-886442630
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127875#issuecomment-886451202
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's a Python package that is supposed to be used through `import foobar`, then using a non-standard version of a dependency is not allowed. For applications, you can override the dependencies' versions with `packageOverrides` though.
+Successfully created backport PR #131554 for `release-21.05`.
