@@ -1,62 +1,90 @@
 From: "Lucas Ransan" <lucas@ransan.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ogre-caelum: init at unstable-2021-05-10
-Date: Mon, 26 Jul 2021 09:53:35 +0000
-Message-ID: <131564.patch.11bfb63a02f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ogre: 1.12.1 -> 1.12.12
+Date: Mon, 26 Jul 2021 09:53:36 +0000
+Message-ID: <131564.patch.0bdece261366@nixpkgs.nixlore.dev>
 In-Reply-To: <131564@nixpkgs.nixlore.dev>
 References: <131564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131564/commits/11bfb63a02f4fc4d92a7eb1ab679b57533194992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131564/commits/0bdece261366120e656e3d472a1a0821abe87285
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/ogre-caelum/default.nix         | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/libraries/ogre-caelum/default.nix
+ pkgs/development/libraries/ogre/default.nix | 39 ++++++++++++++++-----
+ 1 file changed, 30 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/ogre-caelum/default.nix b/pkgs/development/libraries/ogre-caelum/default.nix
-new file mode 100644
-index 000000000000..95b9b7aec3cd
---- /dev/null
-+++ b/pkgs/development/libraries/ogre-caelum/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, ogre }:
+diff --git a/pkgs/development/libraries/ogre/default.nix b/pkgs/development/libraries/ogre/default.nix
+index d097dc623e76..2a03ff5393d9 100644
+--- a/pkgs/development/libraries/ogre/default.nix
++++ b/pkgs/development/libraries/ogre/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, lib
++{ fetchFromGitHub, stdenv, lib
+ , cmake, libGLU, libGL
+ , freetype, freeimage, zziplib, xorgproto, libXrandr
+ , libXaw, freeglut, libXt, libpng, boost, ois
+@@ -7,19 +7,39 @@
+ , unzip
+ , libXrender
+ , SDL2
++, pugixml
+ , withNvidiaCg ? false, nvidia_cg_toolkit
+-, withSamples ? false }:
++, withSamples ? false
++, withImgui ? false
++}:
+ 
+-stdenv.mkDerivation rec {
++let
++  imgui = fetchFromGitHub {
++    owner = "ocornut";
++    repo = "imgui";
++    rev = "v1.79";
++    sha256 = "GIVhZ8Q7WebfHeKeJdVABXrTT26FOS7updncbv2LRnQ=";
++  };
 +
-+stdenv.mkDerivation rec {
-+  pname = "ogre-caelum";
-+  version = "unstable-2021-05-10";
-+
++in stdenv.mkDerivation rec {
+   pname = "ogre";
+-  version = "1.12.1";
++  version = "1.12.12";
+ 
+-  src = fetchurl {
+-     url = "https://github.com/OGRECave/ogre/archive/v${version}.zip";
+-     sha256 = "1iv6k0dwdzg5nnzw2mcgcl663q4f7p2kj7nhs8afnsikrzxxgsi4";
 +  src = fetchFromGitHub {
 +    owner = "OGRECave";
 +    repo = pname;
-+    rev = "94913d2040a41148c14001c33a0bdc0f100842f8";
-+    sha256 = "rNkBTbGztqW/9ROTLgJ1gsyQ0S+JNSRIL1ZWHLhw+MU=";
-+  };
++    rev = "v${version}";
++    sha256 = "1OyqOUaAxuHEE23Fu/Ngd06+IbPFaCQIMceirBOk/6c=";
+   };
+ 
+-  cmakeFlags = [ "-DOGRE_BUILD_DEPENDENCIES=OFF" "-DOGRE_BUILD_SAMPLES=${toString withSamples}" ]
++  preConfigure = lib.optionalString withImgui ''
++    mkdir build
++    cp -r ${imgui} build/imgui-1.79
++    chmod u+w -R build
++  '';
 +
-+  nativeBuildInputs = [ cmake pkg-config ];
-+  buildInputs = [ ogre ];
-+
-+  meta = with lib; {
-+    description = "Plugin for OGRE for rendering of dynamic and realistic skies";
-+    homepage = "https://wiki.ogre3d.org/Caelum";
-+    maintainers = with maintainers; [ luc65r ];
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 18e934c8b1e6..2aa524f3a6aa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17710,6 +17710,7 @@ in
-   ogre1_10 = callPackage ../development/libraries/ogre/1.10.x.nix {};
++  cmakeFlags = [ "-DOGRE_BUILD_DEPENDENCIES=OFF" "-DOGRE_BUILD_SAMPLES=${toString withSamples}"
++                  ]
+     ++ map (x: "-DOGRE_BUILD_PLUGIN_${x}=on")
+            ([ "BSP" "OCTREE" "PCZ" "PFX" ] ++ lib.optional withNvidiaCg "CG")
+     ++ map (x: "-DOGRE_BUILD_RENDERSYSTEM_${x}=on") [ "GL" ];
+@@ -34,12 +54,13 @@ stdenv.mkDerivation rec {
+      libXxf86vm libICE
+      libXrender
+      SDL2
++     pugixml
+    ] ++ lib.optional withNvidiaCg nvidia_cg_toolkit;
  
-   ogrepaged = callPackage ../development/libraries/ogrepaged { };
-+  ogre-caelum = callPackage ../development/libraries/ogre-caelum { };
- 
-   olm = callPackage ../development/libraries/olm { };
- 
+   meta = {
+     description = "A 3D engine";
+     homepage = "https://www.ogre3d.org/";
+-    maintainers = [ lib.maintainers.raskin ];
++    maintainers = [ lib.maintainers.raskin lib.maintainers.luc65r ];
+     platforms = lib.platforms.linux;
+     license = lib.licenses.mit;
+   };
