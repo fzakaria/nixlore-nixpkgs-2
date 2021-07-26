@@ -1,92 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble_overlay: remove phases
-Date: Mon, 26 Jul 2021 00:48:46 +0000
-Message-ID: <131409.c886291664@nixpkgs.nixlore.dev>
-In-Reply-To: <131409@nixpkgs.nixlore.dev>
-References: <131409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vulkan: 1.2.176 -> 1.2.182
+Date: Mon, 26 Jul 2021 00:55:37 +0000
+Message-ID: <131299.rc676230643@nixpkgs.nixlore.dev>
+In-Reply-To: <131299.rc675994262@nixpkgs.nixlore.dev>
+References: <131299@nixpkgs.nixlore.dev> <131299.rc675994262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131409#issuecomment-886291664
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131299#discussion_r676230643
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131409` at 04e16763 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+> @@ -1,23 +1,23 @@
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "KhronosGroup";
+> -    repo = "Vulkan-Loader";
+> -    rev = "sdk-${version}";
+> -    sha256 = "0w9i2pliw4ccmjyfzff4i2f3hxwsfd54jg7ahv2v634qmx59bsbi";
+> -  };
+> +  src = (assert version == vulkan-headers.version;
 
-  1 package built successfully:
-
-- mumble_overlay
-
-  3 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/mumble/overlay.nix:11:3:
-```
-   |
-11 |   installPhase = ''
-   |   ^
-```
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/applications/networking/mumble/overlay.nix:25:3:
-```
-   |
-25 |   meta = {
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/networking/mumble/overlay.nix:25:3:
-```
-   |
-25 |   meta = {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 131409` at 04e16763 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- mumble_overlay
-
-  3 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/mumble/overlay.nix:11:3:
-```
-   |
-11 |   installPhase = ''
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/networking/mumble/overlay.nix:25:3:
-```
-   |
-25 |   meta = {
-   |   ^
-```
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/applications/networking/mumble/overlay.nix:25:3:
-```
-   |
-25 |   meta = {
-   |   ^
-```
+Exactly, I'd rather get an assert explaining exactly what's up than a hash mismatch somewhere unexpected, or worse that nix keeps using the old source because some fixed output drv with that hash already exists.
