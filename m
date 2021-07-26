@@ -1,31 +1,35 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbonsai: fix cross-compilation
-Date: Mon, 26 Jul 2021 18:44:57 +0000
-Message-ID: <131599.patch.ee20f1abe983@nixpkgs.nixlore.dev>
-In-Reply-To: <131599@nixpkgs.nixlore.dev>
-References: <131599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apk-tools: 2.12.5 -> 2.12.6
+Date: Mon, 26 Jul 2021 18:45:51 +0000
+Message-ID: <131600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131599/commits/ee20f1abe983e6d594856c2706c265676fa627e3
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131600
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cbonsai/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Small bugfix release.
 
-diff --git a/pkgs/games/cbonsai/default.nix b/pkgs/games/cbonsai/default.nix
-index 98b55729f0e8..0425f4f56b3b 100644
---- a/pkgs/games/cbonsai/default.nix
-+++ b/pkgs/games/cbonsai/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ ncurses ];
-+
-+  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
-   installFlags = [ "PREFIX=$(out)" ];
- 
-   passthru.updateScript = nix-update-script { attrPath = pname; };
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131600
+base-commit: e1533b22aff443e2b021d6ac437f0d5dacf7a745
