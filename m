@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: 3.14.2 -> 3.14.3
-Date: Mon, 26 Jul 2021 14:24:13 +0000
-Message-ID: <110249.c886749858@nixpkgs.nixlore.dev>
-In-Reply-To: <110249@nixpkgs.nixlore.dev>
-References: <110249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rstcheck: init at 3.3.1
+Date: Mon, 26 Jul 2021 14:24:14 +0000
+Message-ID: <110553.c886749872@nixpkgs.nixlore.dev>
+In-Reply-To: <110553@nixpkgs.nixlore.dev>
+References: <110553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110249#issuecomment-886749858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110553#issuecomment-886749872
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
