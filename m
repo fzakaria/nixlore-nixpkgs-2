@@ -1,13 +1,13 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mc: add libX11 with patchelf to fix #130353
-Date: Mon, 26 Jul 2021 17:14:13 +0000
-Message-ID: <131002.rc676794610@nixpkgs.nixlore.dev>
-In-Reply-To: <131002.patch.cb0e81b5b6c6@nixpkgs.nixlore.dev>
-References: <131002@nixpkgs.nixlore.dev> <131002.patch.cb0e81b5b6c6@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jul 2021 17:27:22 +0000
+Message-ID: <131002.rc676803544@nixpkgs.nixlore.dev>
+In-Reply-To: <131002.rc676794610@nixpkgs.nixlore.dev>
+References: <131002@nixpkgs.nixlore.dev> <131002.rc676794610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131002#discussion_r676794610
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131002#discussion_r676803544
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # libX11.so is loaded dynamically so autopatch doesn't detect it
 > +    patchelf \
 
-This should be guarded to not run on macos. @Artturin can you open a PR or should I?
+i can
