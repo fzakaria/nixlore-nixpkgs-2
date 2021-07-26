@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/modules: improve errors for `options`/`config`-mixups
-Date: Mon, 26 Jul 2021 07:16:12 +0000
-Message-ID: <131205.c886442597@nixpkgs.nixlore.dev>
-In-Reply-To: <131205@nixpkgs.nixlore.dev>
-References: <131205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] hugo: 0.85.0 -> 0.86.0
+Date: Mon, 26 Jul 2021 07:16:20 +0000
+Message-ID: <131322.c886442695@nixpkgs.nixlore.dev>
+In-Reply-To: <131322@nixpkgs.nixlore.dev>
+References: <131322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131205#issuecomment-886442597
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131322#issuecomment-886442695
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, sorry, thanks for pointing this out!
+> Somebody with more `hugo` knowledge should check whether https://github.com/gohugoio/hugo/releases/tag/v0.86.0 contains actual breaking changes IMHO. Being on stable doesn't mean that I don't want to receive bugfixes though.
 
-I guess we have (more or less) the same opinion on this, so I'd say, let's wait for @Profpatsch to chime in and see if we can agree on something mergeable :)
+If they follow semantic versioning then there should not have any bc break. I upgraded my site on netlify and everything works perfectly, just like all the updates.
