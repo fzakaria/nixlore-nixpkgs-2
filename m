@@ -1,23 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: conservative undefined variables
-Date: Mon, 26 Jul 2021 15:00:10 +0000
-Message-ID: <130607.c886778847@nixpkgs.nixlore.dev>
-In-Reply-To: <130607@nixpkgs.nixlore.dev>
-References: <130607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mc: add libX11 with patchelf to fix #130353
+Date: Mon, 26 Jul 2021 15:06:19 +0000
+Message-ID: <131002.merged.1627311979@nixpkgs.nixlore.dev>
+In-Reply-To: <131002@nixpkgs.nixlore.dev>
+References: <131002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130607#issuecomment-886778847
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131002
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Thank you for the review!
-
-I also feel that the phases should all be arrays. It seems like such a big change from the existing as you mentioned, that I'm not sure even where to start.
-
-What should be the process moving forward? 
-Should we wait for a couple of PRs to be approved and ask for testing?
-Or should we merge first the ones that seem fine and test later?
-
-I don't know what the burden for testing is, I was thinking of testing them individually and merging, but maybe that is not convenient.
+Merged into master as 8eca793f8aa0ce9c378523c13e6d9b6741ca1361.
