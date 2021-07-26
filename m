@@ -1,36 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GoldsteinE" <GoldsteinE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql80: 8.0.25 -> 8.0.26
-Date: Mon, 26 Jul 2021 19:39:26 +0000
-Message-ID: <131606.patch.c3c2ca1ba0fa@nixpkgs.nixlore.dev>
-In-Reply-To: <131606@nixpkgs.nixlore.dev>
-References: <131606@nixpkgs.nixlore.dev>
+Subject: buku is broken on 756962e87f4b1fa6c954543abcca50051b38309a
+Date: Mon, 26 Jul 2021 20:00:29 +0000
+Message-ID: <131607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131606/commits/c3c2ca1ba0faeb486a9a5059d95f4de72e6c39b7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131607
+X-GitHub-Login: GoldsteinE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mysql/8.0.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Update in SQLAlchemy has broken flask-admin, which in turn breaks build of buku due to failing flask-admin test. Relevant issue:
+https://github.com/sqlalchemy/sqlalchemy/issues/6065
 
-diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
-index d5bc01716997..8e7c5a0425d3 100644
---- a/pkgs/servers/sql/mysql/8.0.x.nix
-+++ b/pkgs/servers/sql/mysql/8.0.x.nix
-@@ -6,11 +6,11 @@
- let
- self = stdenv.mkDerivation rec {
-   pname = "mysql";
--  version = "8.0.25";
-+  version = "8.0.26";
- 
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/MySQL-${self.mysqlVersion}/${pname}-${version}.tar.gz";
--    sha256 = "c16aa9cf621bc028efba2bb11f3c36a323b125fa0d108ff92fab60e46309206e";
-+    sha256 = "sha256-293Nx3L4BscRo3MTY6UPPTWeqsnF0UgAhHKKHCzl2k0=";
-   };
- 
-   patches = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Pin nixpkgs to 756962e87f4b1fa6c954543abcca50051b38309a
+2. Try to install buku
+
+### Expected behavior
+Buku is successfully installed
+
+### Notify maintainers
+@matthiasbeyer @Infinisil @Ma27 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+; nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.0, NixOS, 21.11.20210706.036dc0c (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
+ - channels(root): `"nixos-21.05pre291486.900115a4f7f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/131607
