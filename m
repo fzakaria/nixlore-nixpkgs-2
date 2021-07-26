@@ -1,24 +1,35 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "larsr" <larsr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Heroic Games Launcher init at 1.8.2
-Date: Mon, 26 Jul 2021 21:33:24 +0000
-Message-ID: <131620@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.corn:_8.12.0_=E2=86=92_8.13.0?=
+Date: Mon, 26 Jul 2021 21:34:37 +0000
+Message-ID: <131621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131620
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131621
+X-GitHub-Login: larsr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A Native GUI Epic Games Launcher for Linux, Windows and Mac. 
+###### Motivation for this change
 
-**Metadata**
+Coq 8.13 needs the latest patch in the CoRN repo to compile. It does not yet have a release number, so I used the git hash as version number. See https://github.com/coq-community/corn/issues/160
 
-* homepage URL: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher
-* source URL: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher.git
-* license: gpl3
-* platforms: windows, linux, darwin, ...
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/131620
+GitHub: https://github.com/NixOS/nixpkgs/pull/131621
+base-commit: a66d9f9b000f7ddf07d0a5ed1d729a1f36c179c6
