@@ -1,28 +1,35 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] opam: 2.0.8 -> 2.1.0
-Date: Mon, 26 Jul 2021 16:14:30 +0000
-Message-ID: <131572.c886839819@nixpkgs.nixlore.dev>
-In-Reply-To: <131572@nixpkgs.nixlore.dev>
-References: <131572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/filesystems: succeed mount-pstore.service without backend
+Date: Mon, 26 Jul 2021 16:16:04 +0000
+Message-ID: <131587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131572#issuecomment-886839819
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131587
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-131572]$ nix log /nix/store/7vsd8z0f3jzgv1kqj86fy5hn0qj1rshl-ocaml4.12.0-opam-repository-2.1.0.drv
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/47az795pg0k6mm127pxkj0n5lpdmjrrz-2.1.0.zip
-source root is opam-2.1.0
-setting SOURCE_DATE_EPOCH to timestamp 1626964667 of file opam-2.1.0/tests/reftests/var-option.test
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-applying patch /nix/store/59w8zqg7cqglx1y5ls35bkc2r2ivca82-download-tool.patch
-patching file src/repository/opamRepositoryConfig.ml
-Hunk #1 FAILED at 27.
-1 out of 1 hunk FAILED -- saving rejects to file src/repository/opamRepositoryConfig.ml.rej
-```
+###### Motivation for this change
+
+Unbreaks the `simple` test from `installer.nix`, which is currently blocking the `nixos-unstable` channel.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131587
+base-commit: 1b46288d70dc382a3bda15a15b4726889403d448
