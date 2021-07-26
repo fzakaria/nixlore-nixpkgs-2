@@ -1,52 +1,35 @@
-From: "happysalada" <raphael@megzari.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions: use sponge instead of mktemp
-Date: Mon, 26 Jul 2021 14:55:17 +0000
-Message-ID: <131580.patch.6d8dd7529d7d@nixpkgs.nixlore.dev>
-In-Reply-To: <131580@nixpkgs.nixlore.dev>
-References: <131580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telescope: 0.3.1 -> 0.4.1
+Date: Mon, 26 Jul 2021 15:00:16 +0000
+Message-ID: <131581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131580/commits/6d8dd7529d7de05f7ae6fadc13f96d0f74560e58
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131581
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 3f0498168c57..2941c95bb4e8 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -185,12 +185,10 @@ let
-           version = "0.0.1";
-           sha256 = "sha256-vz2kU36B1xkLci2QwLpl/SBEhfSWltIDJ1r7SorHcr8=";
-         };
--        nativeBuildInputs = [ jq ];
-+        nativeBuildInputs = [ jq moreutils ];
-         postInstall = ''
-           cd "$out/$installPrefix"
--          tmp_package_json=$(mktemp)
--          jq '.contributes.configuration.properties."nixpkgs-fmt.path".default = "${nixpkgs-fmt}/bin/nixpkgs-fmt"' package.json > "$tmp_package_json"
--          mv "$tmp_package_json" package.json
-+          jq '.contributes.configuration.properties."nixpkgs-fmt.path".default = "${nixpkgs-fmt}/bin/nixpkgs-fmt"' package.json | sponge package.json
-         '';
-         meta = with lib; {
-           license = licenses.mit;
-@@ -1342,12 +1340,10 @@ let
-           version = "0.14.4";
-           sha256 = "05z314sw9nqym3qlj7dcwm0fz1hb23xppzqn3nr2wcj17hs8zz4m";
-         };
--        nativeBuildInputs = [ jq ];
-+        nativeBuildInputs = [ jq moreutils ];
-         postInstall = ''
-           cd "$out/$installPrefix"
--          tmp_package_json=$(mktemp)
--          jq '.contributes.configuration.properties."shellcheck.executablePath".default = "${shellcheck}/bin/shellcheck"' package.json > "$tmp_package_json"
--          mv "$tmp_package_json" package.json
-+          jq '.contributes.configuration.properties."shellcheck.executablePath".default = "${shellcheck}/bin/shellcheck"' package.json | sponge package.json
-         '';
-         meta = {
-           license = lib.licenses.mit;
+update telescope
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131581
+base-commit: 5af97b01c25cc57c48b91a6c16a0d4475e70f7ca
