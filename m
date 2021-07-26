@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Evolution etesync
-Date: Mon, 26 Jul 2021 09:12:57 +0000
-Message-ID: <130686.rc676429215@nixpkgs.nixlore.dev>
-In-Reply-To: <130686.patch.7f4f37a0e2b4@nixpkgs.nixlore.dev>
-References: <130686@nixpkgs.nixlore.dev> <130686.patch.7f4f37a0e2b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 14.0.5 -> 14.1.0
+Date: Mon, 26 Jul 2021 13:41:39 +0000
+Message-ID: <131017.c886714161@nixpkgs.nixlore.dev>
+In-Reply-To: <131017@nixpkgs.nixlore.dev>
+References: <131017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130686#discussion_r676429215
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131017#issuecomment-886714161
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libetebase/default.nix b/pkgs/development/libraries/libetebase/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    cargoCheckHook
-> +  ];
-> +
-> +  installFlags = [ "PREFIX=$out" ];
-> +
-> +  postInstall = ''
-> +    # For references in evolution-etesync
-> +    ln -s $out/include/etebase/etebase.h $out/include/etebase.h
+What you're describing is _stale_, not _stable_. You're just locking in the bugs and issues that exist at a certain point, refusing to fix them. Stable should be usable in practice, not ignored. That might imply leaving many packages untouched, but GitLab should be kept up-to-date: firstly, the scenario you describe where no security issues arise in six months doesn't happen in practice and secondly, a slow trickle of updates is much easier to handle than jumping multiple versions all at once when the next version of NixOS comes around (if it's even possible to upgrade cleanly at that point).
 
-```
-ln: failed to create symbolic link '/nix/store/98mfn51flkabvhgyx4jph453adpag5mi-libetebase-0.5.0/include/etebase.h': No such file or directory
-```
+As stated earlier, major breaking changes should not be backported.
+
+If GitLab is not a leaf package in your setup, I'm not sure what you're doing, but it probably falls outside any usage we can reasonably account for.
