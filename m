@@ -1,33 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sof-firmware: remove not required with lib
-Date: Mon, 26 Jul 2021 14:11:36 +0000
-Message-ID: <131579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sof-firmware: remove not required with lib
+Date: Mon, 26 Jul 2021 14:11:37 +0000
+Message-ID: <131579.patch.74c85b1b595e@nixpkgs.nixlore.dev>
+In-Reply-To: <131579@nixpkgs.nixlore.dev>
+References: <131579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131579/commits/74c85b1b595e810001f5d34a75a3de7e72c5143e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131579
-base-commit: 52196d21ecdd88a4ea4056bccf46e9a11fada0ba
+ pkgs/os-specific/linux/firmware/sof-firmware/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
+index 5ee39c5bf331..2409d9b1aba1 100644
+--- a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv, fetchFromGitHub }:
+ 
+-with lib;
+ stdenv.mkDerivation rec {
+   pname = "sof-firmware";
+   version = "1.7";
