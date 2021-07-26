@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: conservative undefined variables
-Date: Mon, 26 Jul 2021 15:36:47 +0000
-Message-ID: <130607.c886810054@nixpkgs.nixlore.dev>
-In-Reply-To: <130607@nixpkgs.nixlore.dev>
-References: <130607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: 460.73.01 -> 470.57.02
+Date: Mon, 26 Jul 2021 16:41:45 +0000
+Message-ID: <130664.c886858587@nixpkgs.nixlore.dev>
+In-Reply-To: <130664@nixpkgs.nixlore.dev>
+References: <130664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130607#issuecomment-886810054
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130664#issuecomment-886858587
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it, thank you!
-Should I just tag the PRs that need to be tested ? Or should those PRs be merged to staging first? Or make a PR cherry-picking the commits that I think should be tested and then we test that PR ?
+this fixes https://github.com/NixOS/nixpkgs/issues/129233 for me
