@@ -1,27 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitter: init at unstable-2021-07-18
-Date: Mon, 26 Jul 2021 18:45:05 +0000
-Message-ID: <131255.rc676855670@nixpkgs.nixlore.dev>
-In-Reply-To: <131255.patch.534dbcb28f65@nixpkgs.nixlore.dev>
-References: <131255@nixpkgs.nixlore.dev> <131255.patch.534dbcb28f65@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: 0.10.0 -> 0.10.1
+Date: Mon, 26 Jul 2021 18:47:18 +0000
+Message-ID: <131536.r715173695@nixpkgs.nixlore.dev>
+In-Reply-To: <131536@nixpkgs.nixlore.dev>
+References: <131536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131255#discussion_r676855670
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131536#pullrequestreview-715173695
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nitter.nix b/nixos/modules/services/misc/nitter.nix
-> @@ -0,0 +1,282 @@
-> [...]
-> +          type = types.int;
-> +          default = 100;
-> +          description = "Maximum number of HTTP connections.";
-> +        };
-> +
-> +        staticDir = mkOption {
-> +          type = types.path;
-> +          default = "${pkgs.nitter}/share/nitter/public";
+Approved.
 
-you should set `defaultText =  "\${pkgs.nitter}/share/nitter/public"` as well otherwise the documentation depends on `nitter`
+Diff looks good.
+
+Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>
