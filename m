@@ -1,33 +1,40 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_xanmod: 5.13.4 -> 5.13.5
-Date: Mon, 26 Jul 2021 10:04:20 +0000
-Message-ID: <131565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_xanmod: 5.13.4 -> 5.13.5
+Date: Mon, 26 Jul 2021 10:04:21 +0000
+Message-ID: <131565.patch.7144f0c1411d@nixpkgs.nixlore.dev>
+In-Reply-To: <131565@nixpkgs.nixlore.dev>
+References: <131565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131565/commits/7144f0c1411d8340985b992812b3d06602aa86d0
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131565
-base-commit: d44743615c7d3ef3cb9a72e6a62b6c3ec0573111
+ pkgs/os-specific/linux/kernel/linux-xanmod.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+index 758f6fd998aa..701f5d3b1047 100644
+--- a/pkgs/os-specific/linux/kernel/linux-xanmod.nix
++++ b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, buildLinux, fetchFromGitHub, ... } @ args:
+ 
+ let
+-  version = "5.13.4";
++  version = "5.13.5";
+   suffix = "xanmod1-cacule";
+ in
+ buildLinux (args // rec {
+@@ -12,7 +12,7 @@ buildLinux (args // rec {
+     owner = "xanmod";
+     repo = "linux";
+     rev = modDirVersion;
+-    sha256 = "sha256-jSV5dL6myB4WeokYBwoBtQaOfLaUgvseYtReyjLGOhU=";
++    sha256 = "sha256-Vhshu3mNkQ58TEOUBOuF7jLBlablxg/BioUyd96lI5g=";
+   };
+ 
+   structuredExtraConfig = with lib.kernel; {
