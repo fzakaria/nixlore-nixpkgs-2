@@ -1,15 +1,15 @@
-From: "xavierzwirtz" <xavierzwirtz@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-rebuild.sh: Add --path-to-built-config
-Date: Wed, 21 Jul 2021 18:35:21 +0000
-Message-ID: <93863.closed.1626892521@nixpkgs.nixlore.dev>
-In-Reply-To: <93863@nixpkgs.nixlore.dev>
-References: <93863@nixpkgs.nixlore.dev>
+Subject: Re: firefox-devedition-bin app icons collide with firefox
+Date: Mon, 26 Jul 2021 14:25:01 +0000
+Message-ID: <93734.c886750535@nixpkgs.nixlore.dev>
+In-Reply-To: <93734@nixpkgs.nixlore.dev>
+References: <93734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93863
-X-GitHub-Login: xavierzwirtz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93734#issuecomment-886750535
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
