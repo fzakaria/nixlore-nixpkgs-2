@@ -1,35 +1,43 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-21.05] warzone2100: 4.0.1 -> 4.1.1, better fix for absolute bindir
-Date: Mon, 26 Jul 2021 07:23:40 +0000
-Message-ID: <131553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] warzone2100: better fix for absolute bindir
+Date: Mon, 26 Jul 2021 07:23:41 +0000
+Message-ID: <131553.patch.9e4f215465ec@nixpkgs.nixlore.dev>
+In-Reply-To: <131553@nixpkgs.nixlore.dev>
+References: <131553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131553/commits/9e4f215465ec50e9b2a9c68bc556a3850f5c22f1
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #129143, #129335, #131518
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b5b5dbb62d959e743742e75ef342ff9fca392ada)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131553
-base-commit: 91903ceb294dbe63a696759bfba3d23ee667f2dc
+ pkgs/games/warzone2100/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
+index 7f2ad875d8cf..c3eebf203cb8 100644
+--- a/pkgs/games/warzone2100/default.nix
++++ b/pkgs/games/warzone2100/default.nix
+@@ -84,10 +84,15 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DWZ_DISTRIBUTOR=NixOS"
+     # The cmake builder automatically sets CMAKE_INSTALL_BINDIR to an absolute
+-    # path, but this results in an error.
+-    # By resetting it, we let the CMakeLists set it to an accepted value
+-    # based on prefix.
+-    "-DCMAKE_INSTALL_BINDIR="
++    # path, but this results in an error:
++    #
++    # > An absolute CMAKE_INSTALL_BINDIR path cannot be used if the following
++    # > are not also absolute paths: WZ_DATADIR
++    #
++    # WZ_DATADIR is based on CMAKE_INSTALL_DATAROOTDIR, so we set that.
++    #
++    # Alternatively, we could have set CMAKE_INSTALL_BINDIR to "bin".
++    "-DCMAKE_INSTALL_DATAROOTDIR=${placeholder "out"}/share"
+   ];
+ 
+   postInstall = lib.optionalString withVideos ''
