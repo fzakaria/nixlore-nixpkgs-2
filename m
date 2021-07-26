@@ -1,39 +1,15 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] imagemagick: 7.1.0-2 -> 7.1.0-4
-Date: Mon, 26 Jul 2021 16:41:09 +0000
-Message-ID: <131588.patch.4e7285921e68@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] Merge #130529: llvmPackages_12: 12.0.0 -> 12.0.1
+Date: Mon, 26 Jul 2021 16:41:10 +0000
+Message-ID: <131588.patch.2e65ac66954c@nixpkgs.nixlore.dev>
 In-Reply-To: <131588@nixpkgs.nixlore.dev>
 References: <131588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131588/commits/4e7285921e683298e1c0ccd74410337507fc720d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131588/commits/2e65ac66954c84ee64ce1286a7d3b84b31f24728
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 937dae1dad9437d59c175d7c05f3e0bbc860bc41)
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index e9aaaa321017..5e0605bce9aa 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.1.0-2";
-+  version = "7.1.0-4";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    sha256 = "sha256-0nTz9UBspROrNj72amyZmFYK/y9Xg4+qNt4raZiK3AI=";
-+    sha256 = "sha256-CvrSeoKaTigR+4egelwLRr2++CQ5OWUePwX9e1/G1GM=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+[nixlore: commit 2e65ac66954c84ee64ce1286a7d3b84b31f24728 is a merge and has no patch of its own.]
