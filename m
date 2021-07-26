@@ -1,38 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 1.20.0 -> 1.20.1
-Date: Mon, 26 Jul 2021 23:33:31 +0000
-Message-ID: <131626.patch.a281876a05c8@nixpkgs.nixlore.dev>
-In-Reply-To: <131626@nixpkgs.nixlore.dev>
-References: <131626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccextractor: 0.90 -> 0.91
+Date: Mon, 26 Jul 2021 23:38:09 +0000
+Message-ID: <131622.c887099368@nixpkgs.nixlore.dev>
+In-Reply-To: <131622@nixpkgs.nixlore.dev>
+References: <131622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131626/commits/a281876a05c8d8b04cc9e7e49faf367ba9605169
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131622#issuecomment-887099368
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 131622` at 124dd7c2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 69a67a6e9181..c82782bae90a 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -16,13 +16,13 @@ let
- in
- with python.pkgs; buildPythonApplication rec {
-   pname = "esphome";
--  version = "1.20.0";
-+  version = "1.20.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-saLcTiWqpxnE+li9ojfrEAh/vjB1c3K4kQzkrBJW3t4=";
-+    sha256 = "sha256-uCMxtMEOWrlOpc8SXDzleLY5VfyizmSh1tWgxTLUjzg=";
-   };
- 
-   patches = [
+  1 package failed to build:
+
+- ccextractor <https://gist.github.com/1b600fa23cfa76fa1ed516015436d021>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 131622` at 124dd7c2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- ccextractor
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/video/ccextractor/default.nix:31:5:
+```
+   |
+31 |     license = licenses.gpl2;
+   |     ^
+```
