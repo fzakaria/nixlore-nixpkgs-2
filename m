@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gnat{6,9,10,11}: support building a cross-compiler
-Date: Mon, 26 Jul 2021 08:04:30 +0000
-Message-ID: <131136.rc676380832@nixpkgs.nixlore.dev>
-In-Reply-To: <131136@nixpkgs.nixlore.dev>
-References: <131136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpg-tui: 0.7.2 -> 0.7.3
+Date: Mon, 26 Jul 2021 08:15:27 +0000
+Message-ID: <131555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131136#discussion_r676380832
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131555
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gcc/libada/default.nix b/pkgs/development/libraries/gcc/libada/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    gnat
-> +  ];
-> +
-> +  preConfigure = ''
-> +    mkdir -p ../build
-> +    buildRoot="$(realpath ../build)"
-> +  '';
 
-Missing meta.
+###### Motivation for this change
+https://github.com/orhun/gpg-tui/blob/v0.7.3/CHANGELOG.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131555
+base-commit: 0802970566becac6d5123b0b88d093121a0a4080
