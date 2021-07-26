@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: split in multiple systemd services and harden them
-Date: Sat, 24 Jul 2021 20:08:43 +0000
-Message-ID: <98455.merged.1627157323@nixpkgs.nixlore.dev>
-In-Reply-To: <98455@nixpkgs.nixlore.dev>
-References: <98455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjson-rpc-cpp: 0.7.0 -> 1.3.0, fix build
+Date: Mon, 26 Jul 2021 16:35:22 +0000
+Message-ID: <98072.closed.1627317322@nixpkgs.nixlore.dev>
+In-Reply-To: <98072@nixpkgs.nixlore.dev>
+References: <98072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98455
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98072
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6984e68c51f504765c68fc9e88f4dc51d43bdb1d.
+Closed without merging.
