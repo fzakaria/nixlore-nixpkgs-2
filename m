@@ -1,27 +1,20 @@
-From: "NKJe" <NKJe@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsmixer: init at 0.5.5
-Date: Mon, 26 Jul 2021 07:25:01 +0000
-Message-ID: <131520.rc676355100@nixpkgs.nixlore.dev>
-In-Reply-To: <131520.rc676215739@nixpkgs.nixlore.dev>
-References: <131520@nixpkgs.nixlore.dev> <131520.rc676215739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] binutils: apply R_ARM_COPY.patch only when cross-compiling to armv7l
+Date: Mon, 26 Jul 2021 07:30:19 +0000
+Message-ID: <131554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131520#discussion_r676355100
-X-GitHub-Login: NKJe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131554
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/rsmixer/default.nix b/pkgs/applications/audio/rsmixer/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    owner = "jantap";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "HvmX3GCMExkQ74OGiYsDlsNfJk+i258A5seNy3e+wCw=";
-> +  };
-> +
-> +  cargoLock.lockFile = "${src}/Cargo.lock";
-> +
+Bot-based backport to `release-21.05`, triggered by a label in #127875.
 
-I don't believe this is the case. I tried to build the package without it, however it failed. I can change this to a cargoSha256. I think that the checks are failing because they do not fetch the src, and thus the lockFile is unavailable. That said, I don't see an obvious issue in setting the lockFile to the upstream lock.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131554
+base-commit: 91903ceb294dbe63a696759bfba3d23ee667f2dc
