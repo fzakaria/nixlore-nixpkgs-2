@@ -1,79 +1,35 @@
-From: "chekoopa" <chekoopa@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vlang 0.2.2 is broken
-Date: Mon, 26 Jul 2021 02:55:53 +0000
-Message-ID: <131539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddd: fix desktop icon
+Date: Mon, 26 Jul 2021 02:57:45 +0000
+Message-ID: <131540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131539
-X-GitHub-Login: chekoopa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131540
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-V toolchain (incl. REPL, new project, doctor, module management) doesn't work properly being installed from Nix, as tools folder is write-protected.
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. get nixpkgs at d8f8f31af9d77a48220e4e8a301d1e79774cb7d2
-2. get `vlang` from these nixpkgs
-3. try running `v`
+Fixes missing desktop icon for DDD
 
-### Expected behavior
-V utils such as REPL run properly.
+###### Things done
 
-### Screenshots
-```bash
-[nix-shell:~]$ LANG= v
-Welcome to the V REPL (for help with V itself, type `exit`, then run `v help`).
-failed    cmd: "/nix/store/9hlj0981a37a5npiy2ylqjs9y1fs524n-vlang-weekly.2021.25/lib/v" "/nix/store/9hlj0981a37a5npiy2ylqjs9y1fs524n-vlang-weekly.2021.25/lib/cmd/tools/vrepl.v"
-failed   code: 1
-V panic: builder error: folder `/nix/store/9hlj0981a37a5npiy2ylqjs9y1fs524n-vlang-weekly.2021.25/lib/cmd/tools` is not writable
-
-v hash: 19dca02
-addr2line: 'v': No such file
-v() [0x5c65a7]
-addr2line: 'v': No such file
-v() [0x512e8e]
-addr2line: 'v': No such file
-v() [0x40256e]
-                                                        | 0x7f8465ab2ded | /nix/store/wvgyhnd3rn6dhxzbr5r71gx2q9mhgshj-glibc-2.32-48/lib/libc.so.6(__libc_start_main+0xed) 
-addr2line: 'v': No such file
-v() [0x4025aa]
-
-[nix-shell:~]$ LANG= v new
-failed    cmd: "/nix/store/9hlj0981a37a5npiy2ylqjs9y1fs524n-vlang-weekly.2021.25/lib/v" "/nix/store/9hlj0981a37a5npiy2ylqjs9y1fs524n-vlang-weekly.2021.25/lib/cmd/tools/vcreate.v"
-failed   code: 1
-V panic: builder error: folder `/nix/store/9hlj0981a37a5npiy2ylqjs9y1fs524n-vlang-weekly.2021.25/lib/cmd/tools` is not writable
-
-<!-- same output down here-->
-```
-### Additional context
-The possible solution is to pre-compile utils somehow (but there are many of them).
-
-### Notify maintainers
-
-@chiiruno @nagy
-
-### Metadata
-```console
-[user@ckopo-nix:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.122, NixOS, 20.09.4346.d6a5be86b6a (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - channels(root): `"home-manager-20.09, nixos-20.09.4346.d6a5be86b6a"`
- - channels(user): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: 
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/131539
+GitHub: https://github.com/NixOS/nixpkgs/pull/131540
+base-commit: 32bfa39ab4508e201939888e10feeecd61c25108
