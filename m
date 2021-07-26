@@ -1,31 +1,19 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apktool: deprecate phases
-Date: Mon, 26 Jul 2021 18:59:06 +0000
-Message-ID: <131603.patch.4a046e04b6d7@nixpkgs.nixlore.dev>
-In-Reply-To: <131603@nixpkgs.nixlore.dev>
-References: <131603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mc: dont add libX11.so on darwin
+Date: Mon, 26 Jul 2021 18:59:59 +0000
+Message-ID: <131592.c886948854@nixpkgs.nixlore.dev>
+In-Reply-To: <131592@nixpkgs.nixlore.dev>
+References: <131592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131603/commits/4a046e04b6d7cd08dcddef2218507b4e7b522892
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131592#issuecomment-886948854
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/apktool/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 131592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/apktool/default.nix b/pkgs/development/tools/apktool/default.nix
-index a093dd31c109..cc991af145b3 100644
---- a/pkgs/development/tools/apktool/default.nix
-+++ b/pkgs/development/tools/apktool/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1r4z0z2c1drjd4ynpf36dklxs3hq1wdnzh63mk2yk4mmk75xg4mk";
-   };
- 
--  phases = [ "installPhase" ];
-+  dontUnpack = true;
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+  1 package built:
+
+- mc
