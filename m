@@ -1,54 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiowinreg: 0.0.5 -> 0.0.6
-Date: Mon, 26 Jul 2021 20:49:54 +0000
-Message-ID: <131613.patch.3c47d946980b@nixpkgs.nixlore.dev>
-In-Reply-To: <131613@nixpkgs.nixlore.dev>
-References: <131613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-tour: remove phases
+Date: Mon, 26 Jul 2021 20:50:55 +0000
+Message-ID: <131596.c887017380@nixpkgs.nixlore.dev>
+In-Reply-To: <131596@nixpkgs.nixlore.dev>
+References: <131596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131613/commits/3c47d946980b0dc86be1ec90d887f97127d77280
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131596#issuecomment-887017380
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiowinreg/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 131596` at c92c15be run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aiowinreg/default.nix b/pkgs/development/python-modules/aiowinreg/default.nix
-index 17d9160ce56b..3f9faad56e07 100644
---- a/pkgs/development/python-modules/aiowinreg/default.nix
-+++ b/pkgs/development/python-modules/aiowinreg/default.nix
-@@ -3,23 +3,28 @@
- , fetchPypi
- , pythonOlder
- , winacl
-+, prompt_toolkit
- }:
- 
- buildPythonPackage rec {
-   pname = "aiowinreg";
--  version = "0.0.5";
-+  version = "0.0.6";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "096663ec3db35fdc7ccc1c2d0d64a11cf64f4baa48955088e42b6a649ce418a5";
-+    sha256 = "0h0r9xrz1n8y75f2p21f7phqrlpsymyiipmgzr0lj591irzjmjjy";
-   };
- 
--  propagatedBuildInputs = [ winacl ];
-+  propagatedBuildInputs = [
-+    prompt_toolkit
-+    winacl
-+  ];
- 
-   # Project doesn't have tests
-   doCheck = false;
-+
-   pythonImportsCheck = [ "aiowinreg" ];
- 
-   meta = with lib; {
+  1 package built successfully:
+
+- nix-tour
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/nix-tour/default.nix:15:3:
+```
+   |
+15 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/misc/nix-tour/default.nix:29:5:
+```
+   |
+29 |     license = licenses.gpl2;
+   |     ^
+```
