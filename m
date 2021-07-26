@@ -1,24 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] tt-rss: 2021-01-29 -> 2021-06-23 and modules/tt-rss: updated config.php creation
-Date: Sun, 25 Jul 2021 23:11:27 +0000
-Message-ID: <128141.rc676215507@nixpkgs.nixlore.dev>
-In-Reply-To: <128141.patch.256af6b7422e@nixpkgs.nixlore.dev>
-References: <128141@nixpkgs.nixlore.dev> <128141.patch.256af6b7422e@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jul 2021 18:27:20 +0000
+Message-ID: <128141.rc676844047@nixpkgs.nixlore.dev>
+In-Reply-To: <128141.patch.7aa2bf302ae5@nixpkgs.nixlore.dev>
+References: <128141@nixpkgs.nixlore.dev> <128141.patch.7aa2bf302ae5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128141#discussion_r676215507
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128141#discussion_r676844047
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
-> @@ -604,6 +611,9 @@ let
->            ''}
->            ln -sf "${tt-rss-config}" "${cfg.root}/config.php"
->            chmod -R 755 "${cfg.root}"
-> +          chmod -R 777 "${cfg.root}/${lockDir}"
-> +          chmod -R 777 "${cfg.root}/${cacheDir}"
-> +          chmod -R 777 "${cfg.root}/${feedIconsDir}"
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+> @@ -555,6 +555,14 @@
+>            6.0.0 to 9.0.0
+>          </para>
+>        </listitem>
+> +      <listitem>
+> +        <para>
+> +          <literal>tt-rss</literal> was upgraded to the commit on
+> +          2021-06-21, which has breaking changes, see
+> +          <link xlink:href="https://community.tt-rss.org/t/rip-config-php-hello-classes-config-php/4337">this
 
-No, 777 is bad.
+It would be nice to be more specific about what adaptations must be done. I'm thinking about something like "If you use `services.ttrss.extraConfig` you should migrate to `putenv` style configuration. See this discourse post for details."
