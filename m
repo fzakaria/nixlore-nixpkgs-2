@@ -1,33 +1,38 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mosdepth: 0.3.1 -> 0.3.2
-Date: Mon, 26 Jul 2021 23:55:55 +0000
-Message-ID: <131627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mosdepth: 0.3.1 -> 0.3.2
+Date: Mon, 26 Jul 2021 23:55:56 +0000
+Message-ID: <131627.patch.d885373469da@nixpkgs.nixlore.dev>
+In-Reply-To: <131627@nixpkgs.nixlore.dev>
+References: <131627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131627/commits/d885373469da80d885d350806b7c4ece5138bfd5
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131627
-base-commit: 8c146d300628932e5d73e1a7033643b314eb7237
+ pkgs/applications/science/biology/mosdepth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/mosdepth/default.nix b/pkgs/applications/science/biology/mosdepth/default.nix
+index 4815ddf2f75c..715f2ea313b4 100644
+--- a/pkgs/applications/science/biology/mosdepth/default.nix
++++ b/pkgs/applications/science/biology/mosdepth/default.nix
+@@ -17,13 +17,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "mosdepth";
+-  version = "0.3.1";
++  version = "0.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "brentp";
+     repo = "mosdepth";
+     rev = "v${version}";
+-    sha256 = "1kcrvamrafz1m0s7mlbhaay8jyg97l1w37p6syl36r2m1plmwxjd";
++    sha256 = "sha256-uui4yC7ok+pvbXVKfBVsAarH40fnH4fnP8P4uzOqztQ=";
+   };
+ 
+   nativeBuildInputs = [ nim ];
