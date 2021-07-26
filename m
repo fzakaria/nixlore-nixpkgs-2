@@ -1,23 +1,36 @@
-From: "bavramor" <bavramor@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pgadmin -> PostgreSQL administration GUI tool
-Date: Mon, 26 Jul 2021 11:41:42 +0000
-Message-ID: <131571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] opam: 2.0.8 -> 2.1.0
+Date: Mon, 26 Jul 2021 12:09:30 +0000
+Message-ID: <131572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131571
-X-GitHub-Login: bavramor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131572
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://search.nixos.org/packages?channel=21.05&show=pgadmin&from=0&size=50&sort=relevance&query=pgadmin
-Very old version: Name: pgadmin3Version: 1.22.2
 
-Current version is 
-2021-07-15 - pgAdmin 4 v5.5 Released
+###### Motivation for this change
 
-I also get the following error message during installation:
-uilder for '/nix/store/174n3aap38677m5l7jzh32nbcrwchrip-pgadmin3-1.22.2.drv' failed with exit code 2
+https://github.com/ocaml/opam/releases/tag/2.1.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/131571
+GitHub: https://github.com/NixOS/nixpkgs/pull/131572
+base-commit: 7d189ad382a2d924ed04f3a7856a0ae0747a1187
