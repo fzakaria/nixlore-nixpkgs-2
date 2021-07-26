@@ -1,33 +1,38 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs-review: 2.6.1 -> 2.6.2
-Date: Mon, 26 Jul 2021 08:27:42 +0000
-Message-ID: <131556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs-review: 2.6.1 -> 2.6.2
+Date: Mon, 26 Jul 2021 08:27:43 +0000
+Message-ID: <131556.patch.a926cabc8bbf@nixpkgs.nixlore.dev>
+In-Reply-To: <131556@nixpkgs.nixlore.dev>
+References: <131556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131556/commits/a926cabc8bbf26ea3bd878b8256d1e108093ee29
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131556
-base-commit: 0802970566becac6d5123b0b88d093121a0a4080
+ pkgs/tools/package-management/nixpkgs-review/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nixpkgs-review/default.nix b/pkgs/tools/package-management/nixpkgs-review/default.nix
+index 35606a713476..20b1fe720d34 100644
+--- a/pkgs/tools/package-management/nixpkgs-review/default.nix
++++ b/pkgs/tools/package-management/nixpkgs-review/default.nix
+@@ -7,13 +7,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "nixpkgs-review";
+-  version = "2.6.1";
++  version = "2.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = "nixpkgs-review";
+     rev = version;
+-    sha256 = "sha256-wDGmkydBLb3Wij1hjWExgHxva/03vJFqAK5zGH9yUn4=";
++    sha256 = "0991jz2l834pyzwcrkvjf3wlp122fkkz6avs4j5n9idv549c5xc0";
+   };
+ 
+   makeWrapperArgs = [
