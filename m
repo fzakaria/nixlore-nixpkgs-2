@@ -1,58 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] varnish: bump, add patches for CVE-2021-36740
-Date: Mon, 26 Jul 2021 18:25:38 +0000
-Message-ID: <131512.c886928120@nixpkgs.nixlore.dev>
-In-Reply-To: <131512@nixpkgs.nixlore.dev>
-References: <131512@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_systemd:_remove_patchelf,_coreutils_from_native?= =?utf-8?q?BuildInputs_as_it_is_p=E2=80=A6?=
+Date: Mon, 26 Jul 2021 18:25:56 +0000
+Message-ID: <131482.c886928313@nixpkgs.nixlore.dev>
+In-Reply-To: <131482@nixpkgs.nixlore.dev>
+References: <131482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131512#issuecomment-886928120
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131482#issuecomment-886928313
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131512` at 289a7566 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+To add some clarification:
 
-  6 packages built successfully:
+This patch was initiated because specifying `patchelf` as a `nativeBuildInput` makes it impossible to use a `stdenv` which provides a custom patchelf.
+- For example, patchelf is currently [broken](https://github.com/NixOS/patchelf/pull/269) for PowerPC ELFs and requires a patched patchelf (for now).
+- My cross stdenv for PowerPC provides `patchelf-git` - by not overriding it globally this avoids a mass rebuild due to affecting the native stdenv as well.
+- In this case, systemd's explicit dependency pulls in the wrong patchelf, which is used instead of the stdenv provided executable.
+- I have no idea why it was listed in the first place.
 
-- collectd
-- collectd-data
-- prometheus-varnish-exporter
-- varnish (varnish63)
-- varnish60
-- varnish62
+The nixpkgs manual lists packages provided by stdenv: [6.2. Tools provided by stdenv](https://nixos.org/manual/nixpkgs/unstable/#sec-tools-of-stdenv) - `patchelf` and `coreutils` are part of stdenv.
 
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `extraNativeBuildInputs`.
-Near pkgs/servers/varnish/default.nix:5:31:
-```
-  |
-5 |   common = { version, sha256, extraNativeBuildInputs ? [], extraPatches ? [] }:
-  |                               ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/servers/varnish/default.nix:20:7:
-```
-   |
-20 |       buildInputs = [
-   |       ^
-```
---------
-
-Result of `nixpkgs-review pr 131512` at 289a7566 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- collectd
-- collectd-data
-- prometheus-varnish-exporter
-- varnish (varnish63)
-- varnish60
-- varnish62
+No specific reasoning for removing `coreutuils` (consider it collateral) other than that it appears redundant as well if its presence is implied by stdenv.
