@@ -1,23 +1,17 @@
 From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mc: dont add libX11.so on darwin
-Date: Mon, 26 Jul 2021 17:35:20 +0000
-Message-ID: <131592.rc676809018@nixpkgs.nixlore.dev>
-In-Reply-To: <131592.patch.9f7282c9f888@nixpkgs.nixlore.dev>
-References: <131592@nixpkgs.nixlore.dev> <131592.patch.9f7282c9f888@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jul 2021 17:35:23 +0000
+Message-ID: <131592.r715112698@nixpkgs.nixlore.dev>
+In-Reply-To: <131592@nixpkgs.nixlore.dev>
+References: <131592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131592#discussion_r676809018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131592#pullrequestreview-715112698
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mc/default.nix b/pkgs/tools/misc/mc/default.nix
-> @@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
->    postFixup = ''
->      # remove unwanted build-dependency references
->      sed -i -e "s!PKG_CONFIG_PATH=''${PKG_CONFIG_PATH}!PKG_CONFIG_PATH=$(echo "$PKG_CONFIG_PATH" | sed -e 's/./0/g')!" $out/bin/mc
-> -
-> +  '' + lib.optionalString (!stdenv.isDarwin) ''
+Approved.
 
-I don't know if it should be this or `stdenv.isLinux`, maybe somebody else could chime in.
+Reviewed-by: bobrik <bobrik@users.noreply.github.com>
