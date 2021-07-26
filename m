@@ -1,16 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "akho" <akho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vlang 0.2.2 is broken
-Date: Mon, 26 Jul 2021 06:10:32 +0000
-Message-ID: <131539.c886406543@nixpkgs.nixlore.dev>
-In-Reply-To: <131539@nixpkgs.nixlore.dev>
-References: <131539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xplugd: init at 1.4
+Date: Mon, 26 Jul 2021 06:17:50 +0000
+Message-ID: <131368.rc676319435@nixpkgs.nixlore.dev>
+In-Reply-To: <131368.rc676192156@nixpkgs.nixlore.dev>
+References: <131368@nixpkgs.nixlore.dev> <131368.rc676192156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131539#issuecomment-886406543
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131368#discussion_r676319435
+X-GitHub-Login: akho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-im going to try to fix this by compiling them during the build
-already got the v new to work
+> diff --git a/pkgs/tools/X11/xplugd/default.nix b/pkgs/tools/X11/xplugd/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    owner = "troglobit";
+> +    repo = "xplugd";
+> +    rev = "v${version}";
+> +    sha256 = "11vjr69prrs4ir9c267zwq4g9liipzrqi0kmw1zg95dbn7r7zmql";
+> +  };
+> +
+> +  nativeBuildInputs = with xorg; [ libX11 libXi libXrandr libXext ];
+> +  buildInputs = [ pkg-config autoreconfHook ];
+
+Thank you, done
