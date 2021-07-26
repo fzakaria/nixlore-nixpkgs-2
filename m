@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: Pin zeroconf dependency to 0.31
-Date: Mon, 26 Jul 2021 08:31:25 +0000
-Message-ID: <131477.r714579427@nixpkgs.nixlore.dev>
-In-Reply-To: <131477@nixpkgs.nixlore.dev>
-References: <131477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fldigi: 4.1.18 -> 4.1.19
+Date: Mon, 26 Jul 2021 08:34:35 +0000
+Message-ID: <131521.c886496918@nixpkgs.nixlore.dev>
+In-Reply-To: <131521@nixpkgs.nixlore.dev>
+References: <131521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131477#pullrequestreview-714579427
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131521#issuecomment-886496918
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+I've also rebased these changes ontop of your formatting fixups.  Thanks @SuperSandro2000!
