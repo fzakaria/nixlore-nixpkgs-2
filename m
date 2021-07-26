@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] digibyte: 7.17.2 -> 7.17.3
-Date: Mon, 26 Jul 2021 14:02:57 +0000
-Message-ID: <131007.rc676633577@nixpkgs.nixlore.dev>
-In-Reply-To: <131007.rc674597488@nixpkgs.nixlore.dev>
-References: <131007@nixpkgs.nixlore.dev> <131007.rc674597488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 1.7 -> 1.8
+Date: Mon, 26 Jul 2021 14:10:18 +0000
+Message-ID: <130884.rc676640156@nixpkgs.nixlore.dev>
+In-Reply-To: <130884.rc674536174@nixpkgs.nixlore.dev>
+References: <130884@nixpkgs.nixlore.dev> <130884.rc674536174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131007#discussion_r676633577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130884#discussion_r676640156
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/digibyte.nix b/pkgs/applications/blockchains/digibyte.nix
-> @@ -1,33 +1,21 @@
+> diff --git a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
+> @@ -3,18 +3,19 @@
 > [...]
-> -, zeromq
-> -, withGui
-> -, qtbase ? null
-> -, qttools ? null
-> -, wrapQtAppsHook ? null
-> +{ lib, stdenv, fetchFromGitHub, openssl, boost, libevent, autoreconfHook
-> +, db4, pkg-config, protobuf, hexdump, zeromq, withGui ? true, qtbase ? null
-> +, qttools ? null, wrapQtAppsHook ? null
+> -    sha256 = "sha256-Z0Z4HLsIIuW8E1kFNhAECmzj1HkJVfbEw13B8V7PZLk=";
+> +    sha256 = "sha256-NPbzDXZoZVWriV3klemX59ACnAlb357A5V/GbmzshyA=";
+>    };
+>  
+>    dontFixup = true; # binaries must not be stripped or patchelfed
+>  
+>    installPhase = ''
+> +    cd v${version}.x
 
-It cannot be null. The package is still defined. If that throws an eval error the package is wrong.
-
-Lets change the second callPackage to also use libsForQt.
+For copying two files the script is quite big and uses rsync which we don't need.
