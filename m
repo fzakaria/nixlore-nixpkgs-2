@@ -1,18 +1,19 @@
-From: "kuzzmi" <kuzzmi@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adds Rubik font v2.200
-Date: Sun, 25 Jul 2021 18:51:51 +0000
-Message-ID: <130217.c886242785@nixpkgs.nixlore.dev>
-In-Reply-To: <130217@nixpkgs.nixlore.dev>
-References: <130217@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate: nondeterministic across different values of NIX_BUILD_CORES
+Date: Mon, 26 Jul 2021 00:35:18 +0000
+Message-ID: <130309.c886287719@nixpkgs.nixlore.dev>
+In-Reply-To: <130309@nixpkgs.nixlore.dev>
+References: <130309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130217#issuecomment-886242785
-X-GitHub-Login: kuzzmi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130309#issuecomment-886287719
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 
+> Pull [#57936](https://github.com/NixOS/nixpkgs/pull/57936) changed buildRustCrate from using a fixed number of `codegen-units` to a variable number.
 
-I updated my commit with all three requested changes.  
-Also, I added the font package to `top-level/all-packages.nix`, not sure tho if that is the one I had to update.
+@lagoda-antithesis I suggest that the first thing to do is that you comment on that PR, so that the people that wrote it are made aware of this issue.
+
+(Github links this issue in there automatically, but in contrast to a proper post, it does not send a notification to the people subscribed there.)
