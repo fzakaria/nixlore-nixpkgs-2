@@ -1,31 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] libgcrypt: add meta.changelog
-Date: Mon, 26 Jul 2021 16:40:15 +0000
-Message-ID: <131588.patch.7cdd285163c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] Merge release-21.05 into staging-next-21.05
+Date: Mon, 26 Jul 2021 16:40:16 +0000
+Message-ID: <131588.patch.f97336e6d80d@nixpkgs.nixlore.dev>
 In-Reply-To: <131588@nixpkgs.nixlore.dev>
 References: <131588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131588/commits/7cdd285163c7cfe53e66f6c2a5f6da5ba34d9e8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131588/commits/f97336e6d80d50dcf5a7fe8e5cf51705fd6717a6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7bb9050610491bbe46959dbf9b52faef02e7ffdc)
----
- pkgs/development/libraries/libgcrypt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
-index d829329a12f3..506b1a5b25fb 100644
---- a/pkgs/development/libraries/libgcrypt/default.nix
-+++ b/pkgs/development/libraries/libgcrypt/default.nix
-@@ -58,6 +58,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     homepage = "https://www.gnu.org/software/libgcrypt/";
-+    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgcrypt.git;a=blob;f=NEWS;hb=refs/tags/${pname}-${version}";
-     description = "General-purpose cryptographic library";
-     license = licenses.lgpl2Plus;
-     platforms = platforms.all;
+[nixlore: commit f97336e6d80d50dcf5a7fe8e5cf51705fd6717a6 is a merge and has no patch of its own.]
