@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mc: add libX11 with patchelf to fix #130353
-Date: Mon, 26 Jul 2021 15:06:19 +0000
-Message-ID: <131002.merged.1627311979@nixpkgs.nixlore.dev>
-In-Reply-To: <131002@nixpkgs.nixlore.dev>
-References: <131002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: conservative undefined variables
+Date: Mon, 26 Jul 2021 15:14:11 +0000
+Message-ID: <130607.c886791431@nixpkgs.nixlore.dev>
+In-Reply-To: <130607@nixpkgs.nixlore.dev>
+References: <130607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131002
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130607#issuecomment-886791431
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8eca793f8aa0ce9c378523c13e6d9b6741ca1361.
+For the testing I had a full Hydra rebuild in mind (say, just for x86_64-linux).  That's quite expensive to do for every commit, so I'd optimistically try that at least in some batches.
