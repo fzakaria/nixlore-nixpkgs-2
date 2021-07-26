@@ -1,73 +1,35 @@
-From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nvidia-docker fails when intel-driver is used for xserver because libnvidia-ml.so.1 is not found
-Date: Mon, 26 Jul 2021 20:09:05 +0000
-Message-ID: <131608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aspell: fix buffer overflow in objstack
+Date: Mon, 26 Jul 2021 20:20:19 +0000
+Message-ID: <131609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131608
-X-GitHub-Login: moritzschaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131609
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
 
-I prefer to run linux/xserver with my integrated Intel GPU and only activate the Nvidia GPU for GPGPU computation tasks. This works fine, except when I try to run within docker:
+###### Motivation for this change
 
-Running `nvidia-docker run --gpus all <image> ` fails with error message.
-```
-docker: Error response from daemon: OCI runtime create failed: container_linux.go:370: starting container process caused: process_linux.go:459: container init caused: Running hook #0:: error running hook: exit status 1, stdout: , stderr: nvidia-container-cli: initialization error: driver error: failed to process request: unknown.
-ERRO[0000] error waiting for container: context canceled
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install nvidia drivers and nvidia-docker and use intel driver for graphical stuff
-  ```
-  services.xserver.videoDrivers = [ "intel" ];  # modesetting didn't help
-  hardware.nvidiaOptimus.disable = true;
-  boot.blacklistedKernelModules = [ "nouveau" "nvidia" ];  # bbswitch
-  environment.systemPackages = [ pkgs.linuxPackages.nvidia_x11 ];
-  virtualisation.docker.enable = true;
-  virtualisation.docker.enableNvidia = true;
-  hardware.opengl.driSupport32Bit = true;
-  ```
-2. Verify `nvidia-smi` works on the host
-3. Run nvidia-docker run --gpus all hello-world
+Fixes: CVE-2019-25051
+###### Things done
 
-### Expected behavior
-
-Docker container executes without errors.
-
-### Additional context
-
-- When running `nvidia-container-cli -k -d /dev/tty info` to get debugging information, the following error appears: **could not start driver service: load library failed: libnvidia-ml.so.1: cannot open shared object file: no such file or directory**
-- I enabled debugging in nvidia-docker by editiong config.toml (as described for example here https://github.com/NVIDIA/nvidia-container-toolkit/issues/183). The same error (missing libnvidia-ml.so.1) appears in the debug-log-file.
-  - This error persists, even when manually adding the library like so `LD_LIBRARY_PATH=/nix/store/1xc59wwa5l3sqhwm0399f0dax1csgmma-nvidia-x11-460.73.01-5.10.50/lib/ nvidia-docker run --gpus all hello-world`
-  - In contrast, adding the library manually to the nvidia-container-cli command, **does** rescue the call: `LD_LIBRARY_PATH=/nix/store/1xc59wwa5l3sqhwm0399f0dax1csgmma-nvidia-x11-460.73.01-5.10.50/lib/ nvidia-container-cli -k -d /dev/tty info` runs without errors.
-- nvidia-smi works well on the host, listing my GPU and the following versions: `| NVIDIA-SMI 460.73.01    Driver Version: 460.73.01    CUDA Version: 11.2     |`
-- `nixpkgs/pkgs/applications/virtualization/libnvidia-container/default.nix` uses version 450.57 for nvidia-modprobe, however my nvidia-driver (nvidia-smi) shows version 460.73.01. Might this be an issue?
-- A comment in `nixpkgs/pkgs/applications/virtualization/libnvidia-container/default.nix` states the following:
->     # locations of nvidia-driver libraries are not resolved via ldconfig which
->     # doesn't get used on NixOS. Additional support binaries like nvidia-smi
->     # are not resolved via the environment PATH but via the derivation output
->     # path.
-  which seems to be related to my issue. The patch-script (`Projects/nixpkgs/pkgs/applications/virtualization/libnvidia-container/libnvc-ldconfig-and-path-fixes.patch`) associated with the comment changes some paths to look for libraries, however these paths do not contain nvidia libraries on my system.
-
-### Notify maintainers
-
-@cpcloud might have more insights?
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[I] moritz@moxps ~> nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/wzach25vwapl3sa6f7gylqank3jhhsin-bash-interactive-4.4-p23-dev
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.50, NixOS, 21.05.20210721.63ee5cd (Okapi)`
- - multi-user?: `yes`
-```
-Note: nix-info does not terminate after printing these three lines. It is frozen..
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/131608
+GitHub: https://github.com/NixOS/nixpkgs/pull/131609
+base-commit: 742046f2c257e39b4080512b1749e972afa5eeb6
