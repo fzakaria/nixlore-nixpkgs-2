@@ -1,73 +1,52 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.magic-racket: fix homepage
-Date: Mon, 26 Jul 2021 14:55:16 +0000
-Message-ID: <131580.patch.2c5f7314938c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions: use sponge instead of mktemp
+Date: Mon, 26 Jul 2021 14:55:17 +0000
+Message-ID: <131580.patch.6d8dd7529d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <131580@nixpkgs.nixlore.dev>
 References: <131580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131580/commits/2c5f7314938c646f3e2e95187174b7ce009e6faa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131580/commits/6d8dd7529d7de05f7ae6fadc13f96d0f74560e58
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-move meta to the end
 ---
- pkgs/misc/vscode-extensions/default.nix | 32 +++++++++++++++++--------
- 1 file changed, 22 insertions(+), 10 deletions(-)
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 323359905343..3f0498168c57 100644
+index 3f0498168c57..2941c95bb4e8 100644
 --- a/pkgs/misc/vscode-extensions/default.nix
 +++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1,5 +1,18 @@
--{ config, lib, buildEnv, callPackage, vscode-utils, asciidoctor, nodePackages, jdk, llvmPackages_8, nixpkgs-fmt, jq
--, shellcheck, moreutils, racket-minimal, clojure-lsp
-+{ config
-+, lib
-+, buildEnv
-+, callPackage
-+, vscode-utils
-+, asciidoctor
-+, nodePackages
-+, jdk
-+, llvmPackages_8
-+, nixpkgs-fmt
-+, jq
-+, shellcheck
-+, moreutils
-+, racket-minimal
-+, clojure-lsp
- }:
- 
- let
-@@ -533,14 +546,6 @@ let
-       };
- 
-       eugleo.magic-racket = buildVscodeMarketplaceExtension {
--        meta = with lib; {
--          changelog = "https://marketplace.visualstudio.com/items/evzen-wybitul.magic-racket/changelog";
--          description = "The best coding experience for Racket in VS Code ";
--          downloadPage = "https://marketplace.visualstudio.com/items?itemName=evzen-wybitul.magic-racket";
--          homepage = "https://github.com/Eugleo/magic-raket";
--          license = licenses.agpl3Only;
--
--        };
-         mktplcRef = {
-           name = "magic-racket";
-           publisher = "evzen-wybitul";
-@@ -552,6 +557,13 @@ let
+@@ -185,12 +185,10 @@ let
+           version = "0.0.1";
+           sha256 = "sha256-vz2kU36B1xkLci2QwLpl/SBEhfSWltIDJ1r7SorHcr8=";
+         };
+-        nativeBuildInputs = [ jq ];
++        nativeBuildInputs = [ jq moreutils ];
+         postInstall = ''
            cd "$out/$installPrefix"
-           jq '.contributes.configuration.properties."magic-racket.general.racketPath".default = "${racket-minimal}/bin/racket"' package.json | sponge package.json
+-          tmp_package_json=$(mktemp)
+-          jq '.contributes.configuration.properties."nixpkgs-fmt.path".default = "${nixpkgs-fmt}/bin/nixpkgs-fmt"' package.json > "$tmp_package_json"
+-          mv "$tmp_package_json" package.json
++          jq '.contributes.configuration.properties."nixpkgs-fmt.path".default = "${nixpkgs-fmt}/bin/nixpkgs-fmt"' package.json | sponge package.json
          '';
-+        meta = with lib; {
-+          changelog = "https://marketplace.visualstudio.com/items/evzen-wybitul.magic-racket/changelog";
-+          description = "The best coding experience for Racket in VS Code ";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=evzen-wybitul.magic-racket";
-+          homepage = "https://github.com/Eugleo/magic-racket";
-+          license = licenses.agpl3Only;
-+        };
-       };
- 
-       file-icons.file-icons = buildVscodeMarketplaceExtension {
+         meta = with lib; {
+           license = licenses.mit;
+@@ -1342,12 +1340,10 @@ let
+           version = "0.14.4";
+           sha256 = "05z314sw9nqym3qlj7dcwm0fz1hb23xppzqn3nr2wcj17hs8zz4m";
+         };
+-        nativeBuildInputs = [ jq ];
++        nativeBuildInputs = [ jq moreutils ];
+         postInstall = ''
+           cd "$out/$installPrefix"
+-          tmp_package_json=$(mktemp)
+-          jq '.contributes.configuration.properties."shellcheck.executablePath".default = "${shellcheck}/bin/shellcheck"' package.json > "$tmp_package_json"
+-          mv "$tmp_package_json" package.json
++          jq '.contributes.configuration.properties."shellcheck.executablePath".default = "${shellcheck}/bin/shellcheck"' package.json | sponge package.json
+         '';
+         meta = {
+           license = lib.licenses.mit;
