@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sof-firmware: 1.7 -> 1.8
-Date: Mon, 26 Jul 2021 14:10:18 +0000
-Message-ID: <130884.rc676640156@nixpkgs.nixlore.dev>
-In-Reply-To: <130884.rc674536174@nixpkgs.nixlore.dev>
-References: <130884@nixpkgs.nixlore.dev> <130884.rc674536174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: conservative undefined variables
+Date: Mon, 26 Jul 2021 15:00:10 +0000
+Message-ID: <130607.c886778847@nixpkgs.nixlore.dev>
+In-Reply-To: <130607@nixpkgs.nixlore.dev>
+References: <130607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130884#discussion_r676640156
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130607#issuecomment-886778847
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
-> @@ -3,18 +3,19 @@
-> [...]
-> -    sha256 = "sha256-Z0Z4HLsIIuW8E1kFNhAECmzj1HkJVfbEw13B8V7PZLk=";
-> +    sha256 = "sha256-NPbzDXZoZVWriV3klemX59ACnAlb357A5V/GbmzshyA=";
->    };
->  
->    dontFixup = true; # binaries must not be stripped or patchelfed
->  
->    installPhase = ''
-> +    cd v${version}.x
+@vcunat Thank you for the review!
 
-For copying two files the script is quite big and uses rsync which we don't need.
+I also feel that the phases should all be arrays. It seems like such a big change from the existing as you mentioned, that I'm not sure even where to start.
+
+What should be the process moving forward? 
+Should we wait for a couple of PRs to be approved and ask for testing?
+Or should we merge first the ones that seem fine and test later?
+
+I don't know what the burden for testing is, I was thinking of testing them individually and merging, but maybe that is not convenient.
