@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] remctl: init at 3.17
-Date: Mon, 26 Jul 2021 14:24:23 +0000
-Message-ID: <110336.c886750016@nixpkgs.nixlore.dev>
-In-Reply-To: <110336@nixpkgs.nixlore.dev>
-References: <110336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procmail: Drop the package
+Date: Mon, 26 Jul 2021 18:05:20 +0000
+Message-ID: <110384.closed.1627322720@nixpkgs.nixlore.dev>
+In-Reply-To: <110384@nixpkgs.nixlore.dev>
+References: <110384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110336#issuecomment-886750016
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110384
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
