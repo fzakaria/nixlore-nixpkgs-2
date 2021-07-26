@@ -1,27 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.embrace: init at 4.0.0
-Date: Mon, 26 Jul 2021 19:05:49 +0000
-Message-ID: <131425.rc676869411@nixpkgs.nixlore.dev>
-In-Reply-To: <131425.patch.a76ce66131b0@nixpkgs.nixlore.dev>
-References: <131425@nixpkgs.nixlore.dev> <131425.patch.a76ce66131b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nitter: init at unstable-2021-07-18
+Date: Mon, 26 Jul 2021 19:16:20 +0000
+Message-ID: <131255.rc676876216@nixpkgs.nixlore.dev>
+In-Reply-To: <131255.patch.534dbcb28f65@nixpkgs.nixlore.dev>
+References: <131255@nixpkgs.nixlore.dev> <131255.patch.534dbcb28f65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131425#discussion_r676869411
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131255#discussion_r676876216
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/embrace/default.nix b/pkgs/development/python-modules/embrace/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/nixos/modules/services/misc/nitter.nix b/nixos/modules/services/misc/nitter.nix
+> @@ -0,0 +1,282 @@
 > [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-hKxXVwenf9EU6YUNS6xzSDW9VvVSlewakyd8Zse+kNs=";
 > +  };
 > +
-> +  # embrace does not include its tests in the pypi dist archive
-> +  doCheck = false;
+> +  config = mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion = cfg.config.hmacKey != "";
+> +        message = "services.nitter.config.hmacKey needs to be set to a random secure value.";
+> +      }
 
-The upstream source contain [tests](https://hg.sr.ht/~olly/embrace-sql/browse/tests?rev=tip). Consider using [`fetchFromSourcehut`](https://nixos.org/manual/nixpkgs/stable/#fetchfromsourcehut) to get the source.
+Since all values manipulated by nix are world readable in the store, I think it would be better to
+* have `preStart` on the systemd service that generates a secret key in `/var/lib/nitter/hmac` if it does not already exists
+* the nix-generated config file contains `@hmac@` instead of the secret
+* prestart copies the generated config from the store to /var/lib/nitter/config, replaces `@hmac@` in this config by the actual secret with the content of /var/lib/nitter/hmac
+* starts nitter with config /var/lib/nitter/confg
