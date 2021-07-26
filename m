@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] binutils: apply R_ARM_COPY.patch only when cross-compiling to armv7l
-Date: Mon, 26 Jul 2021 07:30:19 +0000
-Message-ID: <131554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils: apply R_ARM_COPY.patch only when cross-compiling to armv7l
+Date: Mon, 26 Jul 2021 07:30:20 +0000
+Message-ID: <131554.patch.fd5d487ef449@nixpkgs.nixlore.dev>
+In-Reply-To: <131554@nixpkgs.nixlore.dev>
+References: <131554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131554/commits/fd5d487ef4490d5ac9cdeed8130748ccc3b2bc2b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #127875.
+Applying R_ARM_COPY.patch when not cross-compiling breaks native armv7l builds.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 5aad70e8beb98a1c855facea5c9749f644e8b897)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131554
-base-commit: 91903ceb294dbe63a696759bfba3d23ee667f2dc
+ pkgs/development/tools/misc/binutils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 8042655a859d..a4233886a854 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -70,7 +70,7 @@ stdenv.mkDerivation {
+        # indeed GHC will refuse to compile with a binutils suffering from it. See
+        # this comment for more information:
+        # https://gitlab.haskell.org/ghc/ghc/issues/4210#note_78333
+-       lib.optional stdenv.targetPlatform.isAarch32 ./R_ARM_COPY.patch;
++       lib.optional (stdenv.targetPlatform.isAarch32 && stdenv.hostPlatform.system != stdenv.targetPlatform.system) ./R_ARM_COPY.patch;
+ 
+   outputs = [ "out" "info" "man" ];
+ 
