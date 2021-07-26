@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: 2.40.2 -> 2.40.3
-Date: Mon, 26 Jul 2021 01:36:17 +0000
-Message-ID: <131535.patch.f3861727159d@nixpkgs.nixlore.dev>
-In-Reply-To: <131535@nixpkgs.nixlore.dev>
-References: <131535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg: modernize
+Date: Mon, 26 Jul 2021 01:37:04 +0000
+Message-ID: <131530.rc676239226@nixpkgs.nixlore.dev>
+In-Reply-To: <131530.patch.6f8845d30dc8@nixpkgs.nixlore.dev>
+References: <131530@nixpkgs.nixlore.dev> <131530.patch.6f8845d30dc8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131535/commits/f3861727159d7a05ba46aa346f101389463f41e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131530#discussion_r676239226
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libjpeg/default.nix b/pkgs/development/libraries/libjpeg/default.nix
+> @@ -1,23 +1,34 @@
+> [...]
+> +    ln -s $libtool/bin/libtool .
+> +    cp $libtool/share/libtool/config.guess .
+> +    cp $libtool/share/libtool/config.sub .
+> +  '';
+> +
+> +  preInstall = ''
+> +    mkdir -p $out/bin $out/lib $out/include $out/man/man1
+> +  '';
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 515c60c985a7..8413ae597f77 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.40.2";
-+  version = "2.40.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "RNwXr5Q7D9GWxhweA7bBZpYDhcrpbMtelb3v/7aEn5g=";
-+    sha256 = "5Jg3wq0w1x4fKcqOCWilS5UDAnL3/0C4m0iWhlPzelw=";
-   };
- 
-   outputs = [ "out" "dev" ];
+builder.sh was never referenced by default.nix (https://github.com/NixOS/nixpkgs/blob/f1c8cbed524b756abd2cca366dbd06d9e224be77/pkgs/development/libraries/libjpeg/62.nix), why do you add this, it can't possibly work
