@@ -1,55 +1,37 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] Remove most python2 packages
-Date: Mon, 26 Jul 2021 16:12:21 +0000
-Message-ID: <131585.c886838084@nixpkgs.nixlore.dev>
-In-Reply-To: <131585@nixpkgs.nixlore.dev>
-References: <131585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] eduke32: 20200907 -> 20210722
+Date: Mon, 26 Jul 2021 16:13:51 +0000
+Message-ID: <131586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131585#issuecomment-886838084
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131586
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: undefined variable 'rpkg'
+(cherry picked from commit 94ac68c879f4b172ade9cd7fabca1b9ed85bcdd1)
 
-       at /home/siraben/.cache/nixpkgs-review/pr-131585/nixpkgs/pkgs/development/tools/fedpkg/default.nix:29:29:
+###### Motivation for this change
 
-           28|   patches = [ ./fix-paths.patch ];
-           29|   propagatedBuildInputs = [ rpkg offtrac urlgrabber fedora_cert ];
-             |                             ^
-           30|
+Backport of: https://github.com/NixOS/nixpkgs/pull/131513
 
-       … while evaluating 'chooseDevOutputs'
+###### Things done
 
-       at /home/siraben/.cache/nixpkgs-review/pr-131585/nixpkgs/lib/attrsets.nix:497:22:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-          496|   /* Pick the outputs of packages to place in buildInputs */
-          497|   chooseDevOutputs = drvs: builtins.map getDev drvs;
-             |                      ^
-          498|
-
-       … from call site
-
-       … while evaluating the attribute 'propagatedBuildInputs' of the derivation 'fedpkg-1.29'
-
-       at /home/siraben/.cache/nixpkgs-review/pr-131585/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:203:11:
-
-          202|         // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
-          203|           name =
-             |           ^
-          204|             let
-
-       … while evaluating the attribute 'out.outPath'
-
-       at /home/siraben/.cache/nixpkgs-review/pr-131585/nixpkgs/lib/customisation.nix:156:13:
-
-          155|             drvPath = assert condition; drv.${outputName}.drvPath;
-          156|             outPath = assert condition; drv.${outputName}.outPath;
-             |             ^
-          157|           };
-
-       … while querying the derivation named 'fedpkg-1.29'
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131586
+base-commit: c8569c32bac4bfa8539ef4360bb3b0bd2216bc39
