@@ -1,138 +1,63 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dragonfly: init at 0.32.0
-Date: Mon, 26 Jul 2021 02:46:59 +0000
-Message-ID: <131526.c886330375@nixpkgs.nixlore.dev>
-In-Reply-To: <131526@nixpkgs.nixlore.dev>
-References: <131526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ouch: init at 0.1.5
+Date: Mon, 26 Jul 2021 02:52:56 +0000
+Message-ID: <131538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131526#issuecomment-886330375
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131538
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131526` at c3c8ba42 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages skipped due to time constraints:
-
-- python38Packages.dragonfly
-- python38Packages.kaldi-active-grammar
-- python39Packages.dragonfly
-- python39Packages.kaldi-active-grammar
-
-  2 packages built successfully:
-
-- python38Packages.ush
-- python39Packages.ush
-
-  10 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/python-modules/kaldi-active-grammar/default.nix:37:5:
+Adds the ouch cli for easy compression and decompression of files. Tested it locally on a NixOS machine:
 ```
-   |
-37 |     ./0002-exec-path.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+$ /nix/store/bmsmpi9hzyjjhqvq4brbchh42j5rdffi-ouch-0.1.5/bin/ouch
+ouch - Obvious Unified Compression files Helper
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/python-modules/kaldi-active-grammar/default.nix:38:5:
-```
-   |
-38 |     (substituteAll {
-   |     ^
-```
-- warning: unused-argument
+USAGE:
+    ouch <files...>                        Decompresses files.
 
-Unused argument: `pytest`.
-Near pkgs/development/python-modules/kaldi-active-grammar/default.nix:4:3:
-```
-  |
-4 | , pytest
-  |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+    ouch compress <files...> OUTPUT.EXT    Compresses files into OUTPUT.EXT,
+                                           where EXT must be a supported format.
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/python-modules/kaldi-active-grammar/default.nix:36:5:
-```
-   |
-36 |     ./0001-stub.patch
-   |     ^
-```
-- warning: unused-argument
+FLAGS:
+    -h, --help    Display this help information.
+    -y, --yes     Skip overwrite questions.
+    -n, --no      Skip overwrite questions.
+    --version     Display version information.
 
-Unused argument: `python`.
-Near pkgs/development/python-modules/kaldi-active-grammar/default.nix:13:3:
+SPECIFIC FLAGS:
+    -o, --output FOLDER_PATH    When decompressing, to decompress files to
+                                another folder.
+
+Visit https://github.com/vrmiguel/ouch for more usage examples.
+$ /nix/store/bmsmpi9hzyjjhqvq4brbchh42j5rdffi-ouch-0.1.5/bin/ouch ~/Downloads/helm-v3.6.2-linux-amd64.tar.gz
+[INFO] "/home/sibi/Downloads/helm-v3.6.2-linux-amd64.tar.gz" extracted into memory (45.13 MB).
+[INFO] attempting to decompress "helm-v3.6.2-linux-amd64.tar"
+[INFO] "./linux-amd64/" extracted. (0 B)
+[INFO] "./linux-amd64/helm" extracted. (45.11 MB)
+[INFO] "./linux-amd64/LICENSE" extracted. (11.37 kB)
+[INFO] "./linux-amd64/README.md" extracted. (3.37 kB)
 ```
-   |
-13 | , python
-   |   ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+###### Things done
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Near pkgs/development/python-modules/dragonfly/default.nix:73:0:
-```
-   |
-73 |     description =
-   | ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/dragonfly/default.nix:76:5:
-```
-   |
-76 |     license = licenses.lgpl3;
-   |     ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/ush/default.nix:14:0:
-```
-   |
-14 |     description = "Powerful API for invoking with external commands";
-   | ^
-```
-- warning: unused-argument
-
-Unused argument: `pytestCheckHook`.
-Near pkgs/development/python-modules/dragonfly/default.nix:16:3:
-```
-   |
-16 | , pytestCheckHook
-   |   ^
-```
-- warning: unused-argument
-
-Unused argument: `tree`.
-Near pkgs/development/python-modules/kaldi-active-grammar/default.nix:11:3:
-```
-   |
-11 | , tree
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 131526` at 9f9b3568 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages skipped due to time constraints:
-
-- python38Packages.dragonfly
-- python38Packages.kaldi-active-grammar
-- python39Packages.dragonfly
-- python39Packages.kaldi-active-grammar
-
-  2 packages built successfully:
-
-- python38Packages.ush
-- python39Packages.ush
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131538
+base-commit: bed52081e58807a23fcb2df38a3f865a2f37834e
