@@ -1,35 +1,47 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cpcloud@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gast: 0.5.0 -> 0.5.1
-Date: Mon, 26 Jul 2021 15:42:21 +0000
-Message-ID: <131582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gast: 0.5.0 -> 0.5.1
+Date: Mon, 26 Jul 2021 15:42:22 +0000
+Message-ID: <131582.patch.f88cc5a3dc08@nixpkgs.nixlore.dev>
+In-Reply-To: <131582@nixpkgs.nixlore.dev>
+References: <131582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131582/commits/f88cc5a3dc089e482590e5ff12db6bc28f8a318c
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR bumps the gast Python package from 0.5.0 to 0.5.1 to pick up a bug fix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131582
-base-commit: 694492c912319e27bc102ab33585aa213db5345f
+ pkgs/development/python-modules/gast/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gast/default.nix b/pkgs/development/python-modules/gast/default.nix
+index 6d18a7ba6d11..4b4aa8c0bd34 100644
+--- a/pkgs/development/python-modules/gast/default.nix
++++ b/pkgs/development/python-modules/gast/default.nix
+@@ -7,22 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "gast";
+-  version = "0.5.0";
+-
+-  # TODO: remove this patch on the next release, this fixes a bug with parsing
+-  # assignment expressions e.g., `x := 1`.
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/serge-sans-paille/gast/commit/3cc9b4d05a80e4bb42882de00df314aaa1e6e591.patch";
+-      sha256 = "0ylpn0x0a4y6139vd048blsh77yd08npjcn4b5ydf89xnji5mlm1";
+-    })
+-  ];
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "serge-sans-paille";
+     repo = "gast";
+     rev = version;
+-    sha256 = "0qsg36knv0k2ppzbr5m4w6spxxw7a77lw88y8vjx7m176bajnsbw";
++    sha256 = "1gph45frnj47lfr6idiyxrb3gk7vzc9rni9cijmcyz10dyx5kgwa";
+   };
+ 
+   checkInputs = [ astunparse ];
