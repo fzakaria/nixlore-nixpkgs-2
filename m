@@ -1,37 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiowinreg: 0.0.5 -> 0.0.6
-Date: Tue, 27 Jul 2021 06:00:55 +0000
-Message-ID: <131613.c887233677@nixpkgs.nixlore.dev>
-In-Reply-To: <131613@nixpkgs.nixlore.dev>
-References: <131613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundler: 2.2.20 -> 2.2.24
+Date: Tue, 27 Jul 2021 06:05:47 +0000
+Message-ID: <131644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131613#issuecomment-887233677
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131644
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131613` at 3c47d946 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  6 packages built successfully:
+This fixes [a longstanding bug](https://github.com/rubygems/rubygems/issues/3358) that I care about.
 
-- python38Packages.aiowinreg
-- python38Packages.lsassy
-- python38Packages.pypykatz
-- python39Packages.aiowinreg
-- python39Packages.lsassy
-- python39Packages.pypykatz
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 131613` at 3c47d946 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- python38Packages.aiowinreg
-- python38Packages.lsassy
-- python38Packages.pypykatz
-- python39Packages.aiowinreg
-- python39Packages.lsassy
-- python39Packages.pypykatz
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131644
+base-commit: 1e4ce00a7d6f7723fb712b3faea898ff99a31068
