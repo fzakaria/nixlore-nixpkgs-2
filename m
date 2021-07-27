@@ -1,19 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] black: Disable failing tests on Darwin
-Date: Tue, 27 Jul 2021 08:47:37 +0000
-Message-ID: <130785.c887330882@nixpkgs.nixlore.dev>
-In-Reply-To: <130785@nixpkgs.nixlore.dev>
-References: <130785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] tor-browser-bundle-bin: 10.0.18 -> 10.5.2
+Date: Tue, 27 Jul 2021 09:02:33 +0000
+Message-ID: <130829.c887340567@nixpkgs.nixlore.dev>
+In-Reply-To: <130829@nixpkgs.nixlore.dev>
+References: <130829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130785#issuecomment-887330882
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130829#issuecomment-887340567
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce the original issue:
-```
-# nix-build channel:nixpkgs-unstable -A python3Packages.black
-/nix/store/7cmbqbckpi4y2j3m9zilan3h557q37yb-python3.9-black-21.7b0
-```
+@ofborg eval
