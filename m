@@ -1,44 +1,52 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Giulio De Pasquale" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] mysql 8.0.22 -> 8.0.26
-Date: Tue, 27 Jul 2021 15:26:47 +0000
-Message-ID: <131698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mysql 8.0.22 -> 8.0.25
+Date: Tue, 27 Jul 2021 15:26:48 +0000
+Message-ID: <131698.patch.457eb2fdb3d8@nixpkgs.nixlore.dev>
+In-Reply-To: <131698@nixpkgs.nixlore.dev>
+References: <131698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131698/commits/457eb2fdb3d85dcf16b56964f4c98828d85c8aff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To help with the large amounts of pull requests, we would appreciate your
-reviews of other pull requests, especially simple package updates. Just leave a
-comment describing what you have tested in the relevant package/service.
-Reviewing helps to reduce the average time-to-merge for everyone.
-Thanks a lot if you do!
-List of open PRs: https://github.com/NixOS/nixpkgs/pulls
-Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-contributions
--->
-
-###### Motivation for this change
-
-Backports  #131606 #129661
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit f6d3da9061a54576436906e201fa336f1fdda716)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131698
-base-commit: 39a99c37d285d167a20938c20a51be3bb5a6be78
+ pkgs/servers/sql/mysql/8.0.x.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
+index cdbfdaea7adf..d5bc01716997 100644
+--- a/pkgs/servers/sql/mysql/8.0.x.nix
++++ b/pkgs/servers/sql/mysql/8.0.x.nix
+@@ -1,16 +1,16 @@
+ { lib, stdenv, fetchurl, bison, cmake, pkg-config
+ , boost, icu, libedit, libevent, lz4, ncurses, openssl, protobuf, re2, readline, zlib, zstd
+-, numactl, perl, cctools, CoreServices, developer_cmds, libtirpc, rpcsvc-proto
++, numactl, perl, cctools, CoreServices, developer_cmds, libtirpc, rpcsvc-proto, curl
+ }:
+ 
+ let
+ self = stdenv.mkDerivation rec {
+   pname = "mysql";
+-  version = "8.0.22";
++  version = "8.0.25";
+ 
+   src = fetchurl {
+     url = "https://dev.mysql.com/get/Downloads/MySQL-${self.mysqlVersion}/${pname}-${version}.tar.gz";
+-    sha256 = "9fd85bb243940ef8234d21384ef421a0962fd4d13406fc1420efa902115ce17a";
++    sha256 = "c16aa9cf621bc028efba2bb11f3c36a323b125fa0d108ff92fab60e46309206e";
+   };
+ 
+   patches = [
+@@ -27,7 +27,7 @@ self = stdenv.mkDerivation rec {
+   '';
+ 
+   buildInputs = [
+-    boost icu libedit libevent lz4 ncurses openssl protobuf re2 readline zlib
++    boost curl icu libedit libevent lz4 ncurses openssl protobuf re2 readline zlib
+     zstd
+   ] ++ lib.optionals stdenv.isLinux [
+     numactl libtirpc
