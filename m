@@ -1,64 +1,109 @@
 From: "Vladimir Korolev" <balodja@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rpclib: init at 2.3.0
-Date: Tue, 27 Jul 2021 21:52:35 +0000
-Message-ID: <131741.patch.2772f60f0faa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] sundials: options controlling which solvers to build
+Date: Tue, 27 Jul 2021 21:52:36 +0000
+Message-ID: <131741.patch.ec6fa860a8f5@nixpkgs.nixlore.dev>
 In-Reply-To: <131741@nixpkgs.nixlore.dev>
 References: <131741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131741/commits/2772f60f0faa73fe0f81737b4f13be083c583b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131741/commits/ec6fa860a8f5f4185c6a9c51b9aa5e27a5c65733
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rpclib/default.nix | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/rpclib/default.nix
+ .../libraries/sundials/default.nix            | 54 ++++++++++++-------
+ 1 file changed, 35 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/libraries/rpclib/default.nix b/pkgs/development/libraries/rpclib/default.nix
-new file mode 100644
-index 000000000000..ddb0ccdac29d
---- /dev/null
-+++ b/pkgs/development/libraries/rpclib/default.nix
-@@ -0,0 +1,25 @@
+diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
+index 3536ebd586e4..3031c908d4f2 100644
+--- a/pkgs/development/libraries/sundials/default.nix
++++ b/pkgs/development/libraries/sundials/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
 +{ lib
 +, stdenv
-+, fetchFromGitHub
-+, cmake
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "rpclib";
-+  version = "2.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "rpclib";
-+    repo = "rpclib";
-+    rev = "v${version}";
-+    sha256 = "0dlbkl47zd2fkxwbn93w51wmvfr8ssp4zribn5wi4cpiky44a4g9";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with lib; {
-+    description = "RPC library for C++, providing both a client and server implementation";
-+    homepage = "https://github.com/rpclib/rpclib/";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ balodja ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75dc83b72562..ba8518ae91ea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17284,6 +17284,8 @@ in
+ , cmake
+ , fetchurl
+ , python
+@@ -8,6 +9,12 @@
+ , suitesparse
+ , lapackSupport ? true
+ , kluSupport ? true
++, enableCvode ? true
++, enableCvodes ? true
++, enableArkode ? true
++, enableIda ? true
++, enableIdas ? true
++, enableKinsol ? true
+ }:
  
-   ronn = callPackage ../development/tools/ronn { };
+ stdenv.mkDerivation rec {
+@@ -26,13 +33,15 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     python
+   ]
+-    ++ lib.optionals (lapackSupport)
++  ++ lib.optionals (lapackSupport)
+     # Check that the same index size is used for both libraries
+-    (assert (blas.isILP64 == lapack.isILP64); [
+-      gfortran
+-      blas
+-      lapack
+-    ])
++    (
++      assert (blas.isILP64 == lapack.isILP64); [
++        gfortran
++        blas
++        lapack
++      ]
++    )
+   # KLU support is based on Suitesparse.
+   # It is tested upstream according to the section 1.1.4 of
+   # [INSTALL_GUIDE.pdf](https://raw.githubusercontent.com/LLNL/sundials/master/INSTALL_GUIDE.pdf)
+@@ -49,15 +58,22 @@ stdenv.mkDerivation rec {
+     "-DENABLE_KLU=ON"
+     "-DKLU_INCLUDE_DIR=${suitesparse.dev}/include"
+     "-DKLU_LIBRARY_DIR=${suitesparse}/lib"
+-  ] ++ [(
+-    # Use the correct index type according to lapack and blas used. They are
+-    # already supposed to be compatible but we check both for extra safety. 64
+-    # should be the default but we prefer to be explicit, for extra safety.
+-    if blas.isILP64 then
+-      "-DSUNDIALS_INDEX_SIZE=64"
+-    else
+-      "-DSUNDIALS_INDEX_SIZE=32"
+-  )]
++  ] ++ [
++    (
++      # Use the correct index type according to lapack and blas used. They are
++      # already supposed to be compatible but we check both for extra safety. 64
++      # should be the default but we prefer to be explicit, for extra safety.
++      if blas.isILP64 then
++        "-DSUNDIALS_INDEX_SIZE=64"
++      else
++        "-DSUNDIALS_INDEX_SIZE=32"
++    )
++  ] ++ lib.optional (!enableCvode) "-DBUILD_CVODE=OFF"
++  ++ lib.optional (!enableCvodes) "-DBUILD_CVODES=OFF"
++  ++ lib.optional (!enableArkode) "-DBUILD_ARKODE=OFF"
++  ++ lib.optional (!enableIda) "-DBUILD_IDA=OFF"
++  ++ lib.optional (!enableIdas) "-DBUILD_IDAS=OFF"
++  ++ lib.optional (!enableKinsol) "-DBUILD_KINSOL=OFF"
+   ;
  
-+  rpclib = callPackage ../development/libraries/rpclib { };
-+
-   rshell = python3.pkgs.callPackage ../development/tools/rshell { };
+   doCheck = true;
+@@ -65,9 +81,9 @@ stdenv.mkDerivation rec {
  
-   rttr = callPackage ../development/libraries/rttr { };
+   meta = with lib; {
+     description = "Suite of nonlinear differential/algebraic equation solvers";
+-    homepage    = "https://computation.llnl.gov/projects/sundials";
+-    platforms   = platforms.all;
++    homepage = "https://computation.llnl.gov/projects/sundials";
++    platforms = platforms.all;
+     maintainers = with maintainers; [ idontgetoutmuch ];
+-    license     = licenses.bsd3;
++    license = licenses.bsd3;
+   };
+ }
