@@ -1,36 +1,76 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] programs/calls: init
-Date: Tue, 27 Jul 2021 15:15:16 +0000
-Message-ID: <131695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] programs/calls: init
+Date: Tue, 27 Jul 2021 15:15:17 +0000
+Message-ID: <131695.patch.5d0bd88cdd7a@nixpkgs.nixlore.dev>
+In-Reply-To: <131695@nixpkgs.nixlore.dev>
+References: <131695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131695/commits/5d0bd88cdd7a5a1499f83888001cdee3d2defc94
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Make it easier to correctly use `calls`. `calls` relies on `callaudiod` to select the right Pulseaudio profile.
-
-https://gitlab.gnome.org/GNOME/calls
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131695
-base-commit: d6732c5f6a90f8edfbc5304053c2e31cf73589f4
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/calls.nix              | 25 +++++++++++++++++++
+ .../applications/networking/calls/default.nix |  1 +
+ 3 files changed, 27 insertions(+)
+ create mode 100644 nixos/modules/programs/calls.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 4d1700ed99af..d184bec9d84c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -121,6 +121,7 @@
+   ./programs/bash-my-aws.nix
+   ./programs/bcc.nix
+   ./programs/browserpass.nix
++  ./programs/calls.nix
+   ./programs/captive-browser.nix
+   ./programs/ccache.nix
+   ./programs/cdemu.nix
+diff --git a/nixos/modules/programs/calls.nix b/nixos/modules/programs/calls.nix
+new file mode 100644
+index 000000000000..59961625e5d9
+--- /dev/null
++++ b/nixos/modules/programs/calls.nix
+@@ -0,0 +1,25 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.programs.calls;
++in {
++  options = {
++    programs.calls = {
++      enable = mkEnableOption ''
++        Whether to enable GNOME calls: a phone dialer and call handler.
++      '';
++    };
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [
++      pkgs.calls
++    ];
++
++    services.dbus.packages = [
++      pkgs.callaudiod
++    ];
++  };
++}
+diff --git a/pkgs/applications/networking/calls/default.nix b/pkgs/applications/networking/calls/default.nix
+index 52e1bc50601a..68ab73da01e3 100644
+--- a/pkgs/applications/networking/calls/default.nix
++++ b/pkgs/applications/networking/calls/default.nix
+@@ -94,6 +94,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A phone dialer and call handler";
++    longDescription = "GNOME Calls is a phone dialer and call handler. Setting NixOS option `programs.calls.enable = true` is recommended.";
+     homepage = "https://source.puri.sm/Librem5/calls";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ craigem lheckemann ];
