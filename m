@@ -1,17 +1,15 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] android-tools: use system fmt
-Date: Tue, 27 Jul 2021 18:05:02 +0000
-Message-ID: <131691.r716223645@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jul 2021 18:05:21 +0000
+Message-ID: <131691.c887720212@nixpkgs.nixlore.dev>
 In-Reply-To: <131691@nixpkgs.nixlore.dev>
 References: <131691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131691#pullrequestreview-716223645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131691#issuecomment-887720212
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+@musfay are you fine with this version?
