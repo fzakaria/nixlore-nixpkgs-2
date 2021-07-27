@@ -1,65 +1,36 @@
-From: "pb-" <pb-@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clj of pkgs.clojure broken?
-Date: Tue, 27 Jul 2021 17:20:16 +0000
-Message-ID: <131706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.emoji: 1.4.0 -> 1.4.1
+Date: Tue, 27 Jul 2021 17:22:17 +0000
+Message-ID: <131707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131706
-X-GitHub-Login: pb-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131707
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update to latest upstream release 1.4.1
 
-It seems to me that the `clj` command of the Clojure package is broken.
+Change log: https://github.com/carpedm20/emoji/releases/tag/v.1.4.1
 
-### Steps to reproduce
+###### Things done
 
-- Use NixOS 21.05
-- Install clojure
-- Run `clj`
-
-Expected result: a Clojure REPL wrapped in readline is launched.
-Actual result:
-```
-rlwrap: error: Cannot execute BINDIR/clojure: No such file or directory
-```
-
-
-## Technical details
-
-Looking at the wrapped `clj`script in `/nix/store/wh522kyqs0zbnzl5fqwizljmpbyck5b3-clojure-1.10.3.839/bin/.clj-wrapped`, it appears that `BINDIR` was not substituted:
-
-```sh
-#!/nix/store/xvvgw9sb8wk6d2c0j3ybn7sll67s3s4z-bash-4.4-p23/bin/bash
-
-bin_dir=BINDIR
-
-if type -p rlwrap >/dev/null 2>&1; then
-  exec rlwrap -r -q '\"' -b "(){}[],^%#@\";:'" "$bin_dir/clojure" "$@"
-else
-  echo "Please install rlwrap for command editing or use \"clojure\" instead."
-  exit 1
-fi
-```
-
-My understanding of reading the package code is that this [should have been substituted](https://github.com/NixOS/nixpkgs/blob/b4f26c949a6c3324abf9a9302800e108311a5c3e/pkgs/development/interpreters/clojure/default.nix#L37) during the derivation process.
-
-These commands work as expected and start a Clojure REPL:
-- `clojure`
-- `rlwrap clojure`
-
-Output of `nix-shell -p nix-info --run "nix-info -m"`:
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.12.17, NixOS, 21.05.1590.63ee5cd99a2 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/131706
+GitHub: https://github.com/NixOS/nixpkgs/pull/131707
+base-commit: 407ef1dc6f91f9ecf7f61e4dfaedcde052f2bd17
