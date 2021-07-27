@@ -1,32 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] facetimehd-firmware: deprecate phases
-Date: Tue, 27 Jul 2021 05:49:44 +0000
-Message-ID: <131594.c887229046@nixpkgs.nixlore.dev>
-In-Reply-To: <131594@nixpkgs.nixlore.dev>
-References: <131594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.53.1 -> 0.54.1
+Date: Tue, 27 Jul 2021 05:50:45 +0000
+Message-ID: <131597.c887229467@nixpkgs.nixlore.dev>
+In-Reply-To: <131597@nixpkgs.nixlore.dev>
+References: <131597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131594#issuecomment-887229046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131597#issuecomment-887229467
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131594` at da2d48a0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 131597` at cd17e5e6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- facetimehd-firmware
+- portfolio
 
   1 suggestion:
 
 - warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/os-specific/linux/firmware/facetimehd-firmware/default.nix:51:3:
+Near pkgs/applications/office/portfolio/default.nix:45:3:
 ```
    |
-51 |   buildPhase = ''
+45 |   installPhase = ''
    |   ^
 ```
