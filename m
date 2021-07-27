@@ -1,20 +1,34 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] mercurial: use working patch links
-Date: Tue, 27 Jul 2021 14:51:40 +0000
-Message-ID: <131689.c887579533@nixpkgs.nixlore.dev>
-In-Reply-To: <131689@nixpkgs.nixlore.dev>
-References: <131689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tools/{security/system}: replace name with pname&version
+Date: Tue, 27 Jul 2021 14:56:26 +0000
+Message-ID: <131693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131689#issuecomment-887579533
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131693
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should probably be a cherry-pick, per CONTRIBUTING.md?
+###### Motivation for this change
+#103997
 
-I wasn't quite sure in this case since there was more than one commit to arrive on the stable URLs.
-Let me try to pick the final commit and fix the merge conflict.
+###### Things done
 
-(Edit: success!)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131693
+base-commit: 5ecd15039104f7f91ac4f2eb2af93835df80b91e
