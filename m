@@ -1,41 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/47] hammer: clean up dependencies
-Date: Tue, 27 Jul 2021 18:37:39 +0000
-Message-ID: <131719.patch.ce7b1fcc6b95@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/47] coccinelle: change to python3
+Date: Tue, 27 Jul 2021 18:37:40 +0000
+Message-ID: <131719.patch.cf4f947faab1@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/ce7b1fcc6b95bdf837a545240026886f814e946c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/cf4f947faab19de21c38cf7c367d36824aa5a283
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/hammer/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/coccinelle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/hammer/default.nix b/pkgs/development/tools/parsing/hammer/default.nix
-index 0a9dfdec0163..402f83bea16b 100644
---- a/pkgs/development/tools/parsing/hammer/default.nix
-+++ b/pkgs/development/tools/parsing/hammer/default.nix
+diff --git a/pkgs/development/tools/misc/coccinelle/default.nix b/pkgs/development/tools/misc/coccinelle/default.nix
+index 8534f1e2d85a..2d9aa55ed050 100644
+--- a/pkgs/development/tools/misc/coccinelle/default.nix
++++ b/pkgs/development/tools/misc/coccinelle/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchgit, glib, pkg-config, python, scons }:
-+{ lib, stdenv, fetchgit, glib, pkg-config, scons }:
+-{ fetchurl, lib, stdenv, python, ncurses, ocamlPackages, pkg-config }:
++{ fetchurl, lib, stdenv, python3, ncurses, ocamlPackages, pkg-config }:
  
- stdenv.mkDerivation {
-   pname = "hammer";
-@@ -10,8 +10,10 @@ stdenv.mkDerivation {
-     rev = "47f34b81e4de834fd3537dd71928c4f3cdb7f533";
-   };
+ stdenv.mkDerivation rec {
+   pname = "coccinelle";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   buildInputs = with ocamlPackages; [
+     ocaml findlib menhir
+     ocaml_pcre parmap stdcompat
+-    python ncurses pkg-config
++    python3 ncurses pkg-config
+   ];
  
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ glib python scons ];
-+  nativeBuildInputs = [ pkg-config scons ];
-+  buildInputs = [ glib ];
-+
-+  strictDeps = true;
- 
-   meta = with lib; {
-     description = "A bit-oriented parser combinator library";
+   doCheck = false;
