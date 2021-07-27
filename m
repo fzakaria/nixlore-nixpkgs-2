@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add version 3.2.169 of jx
-Date: Tue, 27 Jul 2021 11:22:07 +0000
-Message-ID: <131664.c887430218@nixpkgs.nixlore.dev>
-In-Reply-To: <131664@nixpkgs.nixlore.dev>
-References: <131664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update Electron
+Date: Tue, 27 Jul 2021 11:23:57 +0000
+Message-ID: <131642.c887431266@nixpkgs.nixlore.dev>
+In-Reply-To: <131642@nixpkgs.nixlore.dev>
+References: <131642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131664#issuecomment-887430218
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131642#issuecomment-887431266
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131664` at be52aded run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- jx (jx_3)
-- jx_2
-
---------
-
-Result of `nixpkgs-review pr 131664` at be52aded run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- jx (jx_3)
-- jx_2
+In that case, let's update stable when there is a security update.
