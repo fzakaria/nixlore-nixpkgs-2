@@ -1,109 +1,189 @@
 From: "Vladimir Korolev" <balodja@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] sundials: options controlling which solvers to build
-Date: Tue, 27 Jul 2021 21:52:36 +0000
-Message-ID: <131741.patch.ec6fa860a8f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.fmpy: init at 0.3.1
+Date: Tue, 27 Jul 2021 21:52:37 +0000
+Message-ID: <131741.patch.6ff611ce4106@nixpkgs.nixlore.dev>
 In-Reply-To: <131741@nixpkgs.nixlore.dev>
 References: <131741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131741/commits/ec6fa860a8f5f4185c6a9c51b9aa5e27a5c65733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131741/commits/6ff611ce41067cc3db7047aaa4d63a59965841e8
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/sundials/default.nix            | 54 ++++++++++++-------
- 1 file changed, 35 insertions(+), 19 deletions(-)
+ .../python-modules/fmpy/default.nix           | 119 ++++++++++++++++++
+ .../python-modules/fmpy/libraries.py          |  11 ++
+ pkgs/top-level/python-packages.nix            |  14 +++
+ 3 files changed, 144 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fmpy/default.nix
+ create mode 100644 pkgs/development/python-modules/fmpy/libraries.py
 
-diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
-index 3536ebd586e4..3031c908d4f2 100644
---- a/pkgs/development/libraries/sundials/default.nix
-+++ b/pkgs/development/libraries/sundials/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
+diff --git a/pkgs/development/python-modules/fmpy/default.nix b/pkgs/development/python-modules/fmpy/default.nix
+new file mode 100644
+index 000000000000..0abda60d3d31
+--- /dev/null
++++ b/pkgs/development/python-modules/fmpy/default.nix
+@@ -0,0 +1,119 @@
 +{ lib
 +, stdenv
- , cmake
- , fetchurl
- , python
-@@ -8,6 +9,12 @@
- , suitesparse
- , lapackSupport ? true
- , kluSupport ? true
-+, enableCvode ? true
-+, enableCvodes ? true
-+, enableArkode ? true
-+, enableIda ? true
-+, enableIdas ? true
-+, enableKinsol ? true
- }:
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, cvode
++, cmake
++, attrs
++, lark-parser
++, lxml
++, rpclib
++, msgpack
++, numpy
++, scipy
++, pytz
++, dask
++, requests
++, matplotlib
++, pyqt5
++, pyqtgraph
++, notebook
++, plotly
++}:
++
++buildPythonPackage rec {
++  pname = "FMPy";
++  version = "0.3.1";
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "CATIA-Systems";
++    repo = "FMPy";
++    rev = "v${version}";
++    sha256 = "0ig08323id84nd9y272hyccky33my2nlhl44m41fxnkrg6xq7z3m";
++  };
++
++  nativeBuildInputs = [ cmake pyqt5 ];
++
++  propagatedBuildInputs = [
++    attrs
++    lark-parser
++    lxml
++    msgpack
++    numpy
++    scipy
++    pytz
++    dask
++    requests
++    matplotlib
++    pyqt5
++    pyqtgraph
++    notebook
++    plotly
++    rpclib
++    cvode
++  ];
++
++  dontUseCmakeConfigure = true;
++  dontUseCmakeBuildDir = true;
++
++  postPatch = ''
++    substitute ${./libraries.py} ./fmpy/sundials/libraries.py \
++        --subst-var-by cvode ${cvode}
++  '';
++
++  # Don't run upstream build scripts as they are too specialized.
++  # And don't build sundials because it is already built.
++  preBuild =
++    let
++      platform = if stdenv.isDarwin then "darwin" else "linux";
++    in
++    ''
++      # Don't reproduce the full build_cvode.py, just two items:
++      # 1. The cswrapper (Model Exchange -> Co-Simulation wrapper).
++      cmakeFlags="-DCVODE_INSTALL_DIR=${cvode} -S cswrapper -B cswrapper/build"
++      cmakeConfigurePhase
++      cmake --build cswrapper/build --config Release
++
++      # 2. fmpy logger.
++      cmakeFlags="-S fmpy/logging -B fmpy/logging/build"
++      cmakeConfigurePhase
++      cmake --build fmpy/logging/build --config Release
++
++      # The reproduction of build_fmucontainer.py:
++      cmakeFlags="-S fmpy/fmucontainer -B fmpy/fmucontainer/${platform}"
++      cmakeConfigurePhase
++      cmake --build fmpy/fmucontainer/${platform} --config Release
++    '' + lib.optionalString stdenv.isLinux ''
++      # The reproduction of build_remoting.py
++      cmakeFlags="-S remoting -B remoting/linux64 -D RPCLIB=${rpclib}"
++      cmakeConfigurePhase
++      cmake --build remoting/linux64 --config Release
++    '';
++
++  # Some of tests are supposed to be failing in upstream, so we don't use
++  # them for package verification at the moment.
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "fmpy"
++    "fmpy.cross_check"
++    "fmpy.cswrapper"
++    "fmpy.examples"
++    "fmpy.fmucontainer"
++    "fmpy.logging"
++    "fmpy.gui"
++    "fmpy.gui.generated"
++    "fmpy.ssp"
++    "fmpy.sundials"
++  ];
++
++  meta = with lib; {
++    description = "A free Python library to simulate Functional Mock-up Units (FMUs)";
++    homepage = "https://github.com/CATIA-Systems/FMPy";
++    license = with licenses; [ gpl3Only ];
++    maintainers = with maintainers; [ balodja ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++  };
++}
+diff --git a/pkgs/development/python-modules/fmpy/libraries.py b/pkgs/development/python-modules/fmpy/libraries.py
+new file mode 100644
+index 000000000000..7bed192e3b45
+--- /dev/null
++++ b/pkgs/development/python-modules/fmpy/libraries.py
+@@ -0,0 +1,11 @@
++from ctypes import cdll
++import os
++from fmpy import sharedLibraryExtension
++
++library_dir = '@cvode@'
++
++# load SUNDIALS shared libraries
++sundials_nvecserial     = cdll.LoadLibrary(os.path.join(library_dir, 'lib', 'libsundials_nvecserial'     + sharedLibraryExtension))
++sundials_sunmatrixdense = cdll.LoadLibrary(os.path.join(library_dir, 'lib', 'libsundials_sunmatrixdense' + sharedLibraryExtension))
++sundials_sunlinsoldense = cdll.LoadLibrary(os.path.join(library_dir, 'lib', 'libsundials_sunlinsoldense' + sharedLibraryExtension))
++sundials_cvode          = cdll.LoadLibrary(os.path.join(library_dir, 'lib', 'libsundials_cvode'          + sharedLibraryExtension))
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8169495a3e16..4176381bac07 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2559,6 +2559,20 @@ in {
  
- stdenv.mkDerivation rec {
-@@ -26,13 +33,15 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     python
-   ]
--    ++ lib.optionals (lapackSupport)
-+  ++ lib.optionals (lapackSupport)
-     # Check that the same index size is used for both libraries
--    (assert (blas.isILP64 == lapack.isILP64); [
--      gfortran
--      blas
--      lapack
--    ])
-+    (
-+      assert (blas.isILP64 == lapack.isILP64); [
-+        gfortran
-+        blas
-+        lapack
-+      ]
-+    )
-   # KLU support is based on Suitesparse.
-   # It is tested upstream according to the section 1.1.4 of
-   # [INSTALL_GUIDE.pdf](https://raw.githubusercontent.com/LLNL/sundials/master/INSTALL_GUIDE.pdf)
-@@ -49,15 +58,22 @@ stdenv.mkDerivation rec {
-     "-DENABLE_KLU=ON"
-     "-DKLU_INCLUDE_DIR=${suitesparse.dev}/include"
-     "-DKLU_LIBRARY_DIR=${suitesparse}/lib"
--  ] ++ [(
--    # Use the correct index type according to lapack and blas used. They are
--    # already supposed to be compatible but we check both for extra safety. 64
--    # should be the default but we prefer to be explicit, for extra safety.
--    if blas.isILP64 then
--      "-DSUNDIALS_INDEX_SIZE=64"
--    else
--      "-DSUNDIALS_INDEX_SIZE=32"
--  )]
-+  ] ++ [
-+    (
-+      # Use the correct index type according to lapack and blas used. They are
-+      # already supposed to be compatible but we check both for extra safety. 64
-+      # should be the default but we prefer to be explicit, for extra safety.
-+      if blas.isILP64 then
-+        "-DSUNDIALS_INDEX_SIZE=64"
-+      else
-+        "-DSUNDIALS_INDEX_SIZE=32"
-+    )
-+  ] ++ lib.optional (!enableCvode) "-DBUILD_CVODE=OFF"
-+  ++ lib.optional (!enableCvodes) "-DBUILD_CVODES=OFF"
-+  ++ lib.optional (!enableArkode) "-DBUILD_ARKODE=OFF"
-+  ++ lib.optional (!enableIda) "-DBUILD_IDA=OFF"
-+  ++ lib.optional (!enableIdas) "-DBUILD_IDAS=OFF"
-+  ++ lib.optional (!enableKinsol) "-DBUILD_KINSOL=OFF"
-   ;
+   flux-led = callPackage ../development/python-modules/flux-led { };
  
-   doCheck = true;
-@@ -65,9 +81,9 @@ stdenv.mkDerivation rec {
++  fmpy = callPackage ../development/python-modules/fmpy {
++    cvode = callPackage ../development/libraries/sundials rec {
++      lapackSupport = false;
++      lapack = { isILP64 = stdenv.hostPlatform.is64bit; };
++      blas = lapack;
++      kluSupport = false;
++      enableCvodes = false;
++      enableArkode = false;
++      enableIda = false;
++      enableIdas = false;
++      enableKinsol = false;
++    };
++  };
++
+   fn = callPackage ../development/python-modules/fn { };
  
-   meta = with lib; {
-     description = "Suite of nonlinear differential/algebraic equation solvers";
--    homepage    = "https://computation.llnl.gov/projects/sundials";
--    platforms   = platforms.all;
-+    homepage = "https://computation.llnl.gov/projects/sundials";
-+    platforms = platforms.all;
-     maintainers = with maintainers; [ idontgetoutmuch ];
--    license     = licenses.bsd3;
-+    license = licenses.bsd3;
-   };
- }
+   fnvhash = callPackage ../development/python-modules/fnvhash { };
