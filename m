@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.inotify-simple: 1.2.1 -> 1.3.5
-Date: Tue, 27 Jul 2021 09:02:37 +0000
-Message-ID: <131655.c887340614@nixpkgs.nixlore.dev>
-In-Reply-To: <131655@nixpkgs.nixlore.dev>
-References: <131655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angle-grinder: 0.16 -> 0.17.0
+Date: Tue, 27 Jul 2021 09:03:00 +0000
+Message-ID: <131650.merged.1627376580@nixpkgs.nixlore.dev>
+In-Reply-To: <131650@nixpkgs.nixlore.dev>
+References: <131650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131655#issuecomment-887340614
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131650
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131655` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- paperless
-- python38Packages.inotify-simple
-- python39Packages.inotify-simple
-- xkeysnail
+Merged into master as 76111e50e54ac3f5fbb89349fbd29f5807ef75b0.
