@@ -1,55 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tts: 0.1.2 -> 0.1.3
-Date: Tue, 27 Jul 2021 06:56:52 +0000
-Message-ID: <131598.rc677170497@nixpkgs.nixlore.dev>
-In-Reply-To: <131598.patch.b3cde793bf63@nixpkgs.nixlore.dev>
-References: <131598@nixpkgs.nixlore.dev> <131598.patch.b3cde793bf63@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Postfix 3.6.2
+Date: Tue, 27 Jul 2021 06:58:52 +0000
+Message-ID: <131649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131598#discussion_r677170497
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131649
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
-> @@ -11,25 +11,20 @@
-> [...]
-> +  version = "0.1.3";
->  
->    src = fetchFromGitHub {
->      owner = "coqui-ai";
->      repo = "TTS";
->      rev = "v${version}";
-> -    sha256 = "1qgiaqn7iqxyf54qgnpmli69nw9s3gmi9qv874jsgycykc10hjg4";
-> +    sha256 = "sha256-fl4nrBCznalzc8wu+30rgORID9TW7tvJikqik7TYjp4=";
+###### Motivation for this change
 
-```
-nix-shell:~/.cache/nixpkgs-review/pr-131598]$ nix-shell -p tts
-these 2 derivations will be built:
-  /nix/store/x1vbjrii5cj53bb6qyrs62v9ba521rdm-source.drv
-  /nix/store/77zlx3g5b7wifvkvy0g3vn7qaapyf0z8-tts-0.1.3.drv
-warning: unknown setting 'experimental-features'
-building '/nix/store/x1vbjrii5cj53bb6qyrs62v9ba521rdm-source.drv'...
+I new minor release has been published: http://www.postfix.org/announcements/postfix-3.6.2.html
 
+- I updated the source code url because the current one didn't work.
+- As a nixos-mailserver maintainer, I added myself as postfix maintainer to better follow nixpkgs updates.
 
-trying https://github.com/coqui-ai/TTS/archive/v0.1.3.tar.gz
-trying https://github.com/coqui-ai/TTS/archive/v0.1.3.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   120    0   120    0     0    446      0 --:--:-- --:--:-- --:--:--   444
-100   120    0   120    0     0    446      0 --:--:-- --:--:-- --:--:--   444
-100 13.9M    0 13.9M    0     0  9256k      0 --:--:--  0:00:01 --:--:-- 15.6M
-100 13.9M    0 13.9M    0     0  9256k      0 --:--:--  0:00:01 --:--:-- 15.6M
-unpacking source archive /build/v0.1.3.tar.gz
-unpacking source archive /build/v0.1.3.tar.gz
-hash mismatch in fixed-output derivation '/nix/store/0lwp3b1k7w00hk3kygf6mg1njkb85vrg-source':
-  wanted: sha256:17lfv2s978jaib4xpvnnsh7lir405dyznbncfdrsk7dk22n2fpky
-  got:    sha256:0akhiaaqz53bf5zyps3vgjifmgh5wvcc9r4lrq9hmj3dds03vkjq
-cannot build derivation '/nix/store/77zlx3g5b7wifvkvy0g3vn7qaapyf0z8-tts-0.1.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/77zlx3g5b7wifvkvy0g3vn7qaapyf0z8-tts-0.1.3.drv' failed
-```
+###### Things done
 
-Did they maybe changed the release again?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131649
+base-commit: 59297dde88aef30831b0200e181a32c7ff0f86c7
