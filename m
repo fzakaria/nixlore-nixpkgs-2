@@ -1,30 +1,31 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/47] opencv4: use python3
-Date: Tue, 27 Jul 2021 18:38:11 +0000
-Message-ID: <131719.patch.f16520b1d5c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/47] python interpreters: use correct python when
+Date: Tue, 27 Jul 2021 18:38:12 +0000
+Message-ID: <131719.patch.b3b31074b2ab@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/f16520b1d5c64acb1b899e77a1929b9c443ee607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/b3b31074b2ab37f5ed4d255e2cba9625a381003d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+calling pythonPackages.
 ---
- pkgs/top-level/all-packages.nix | 1 +
+ pkgs/development/interpreters/python/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8c2154bfa744..318b65ce49db 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17787,6 +17787,7 @@ in
- 
-   opencv4 = callPackage ../development/libraries/opencv/4.x.nix {
-     inherit (darwin.apple_sdk.frameworks) AVFoundation Cocoa VideoDecodeAcceleration CoreMedia MediaToolbox;
-+    pythonPackages = python3Packages;
-   };
- 
-   opencv = opencv4;
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index f1784c834c29..1b4dc22cbd60 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -85,6 +85,7 @@ with pkgs;
+           (lib.extends (lib.composeExtensions aliases extensions) pythonPackagesFun))
+         {
+           overrides = packageOverrides;
++          python = self;
+         };
+     in rec {
+         isPy27 = pythonVersion == "2.7";
