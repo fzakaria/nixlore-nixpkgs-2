@@ -1,25 +1,27 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mrbayes: modernize
-Date: Tue, 27 Jul 2021 11:23:14 +0000
-Message-ID: <131531.rc677356328@nixpkgs.nixlore.dev>
-In-Reply-To: <131531.rc677299788@nixpkgs.nixlore.dev>
-References: <131531@nixpkgs.nixlore.dev> <131531.rc677299788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtwebengine: 5.15.3 -> 5.15.5
+Date: Tue, 27 Jul 2021 11:25:54 +0000
+Message-ID: <131123.rc677358148@nixpkgs.nixlore.dev>
+In-Reply-To: <131123.rc675197574@nixpkgs.nixlore.dev>
+References: <131123@nixpkgs.nixlore.dev> <131123.rc675197574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131531#discussion_r677356328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131123#discussion_r677358148
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/mrbayes/default.nix b/pkgs/applications/science/biology/mrbayes/default.nix
-> @@ -1,18 +1,18 @@
-> -{lib, stdenv, fetchurl, readline}:
-> +{ lib, stdenv, fetchFromGitHub, readline }:
+> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+> @@ -49,21 +49,17 @@ let
+> [...]
+>        in
+>        {
+>          version = "${branchName}-${lib.substring 0 7 rev}";
 >  
->  stdenv.mkDerivation rec {
-> -  # FIXME: replace Makefile so we can build MPI & MAC support
-> +  pname = "mrbayes";
-> +  version = "3.2.7";
+>          src = fetchgit {
+>            url = "https://github.com/qt/qtwebengine.git";
+> -          sha256 = "1vdgxfbmx4z4qrm2g61dl64gqn3fv5f83jwpp7h1gyfx5z2qvfmv";
+> +          sha256 = "12wf30d34sgn82mbz91xybxyn3j1mhvxda452cfkxm232n1f2kjb";
 
-Why has this been resolved and merged without addressing the issue?
+I think we should try to fix the issue and not working it around by using fetchgit. But I agree this can be addressed in one of the future pull requests and not this one.
