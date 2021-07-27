@@ -1,32 +1,29 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.53.1 -> 0.54.1
-Date: Tue, 27 Jul 2021 05:50:45 +0000
-Message-ID: <131597.c887229467@nixpkgs.nixlore.dev>
-In-Reply-To: <131597@nixpkgs.nixlore.dev>
-References: <131597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mergerfs: 2.32.4 -> 2.32.6
+Date: Tue, 27 Jul 2021 05:51:50 +0000
+Message-ID: <131636.c887229878@nixpkgs.nixlore.dev>
+In-Reply-To: <131636@nixpkgs.nixlore.dev>
+References: <131636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131597#issuecomment-887229467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131636#issuecomment-887229878
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131597` at cd17e5e6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 131636` at 4e46968d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- portfolio
+- mergerfs
+- mergerfs-tools
 
-  1 suggestion:
+--------
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+Result of `nixpkgs-review pr 131636` at 4e46968d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+  2 packages built successfully:
 
-Near pkgs/applications/office/portfolio/default.nix:45:3:
-```
-   |
-45 |   installPhase = ''
-   |   ^
-```
+- mergerfs
+- mergerfs-tools
