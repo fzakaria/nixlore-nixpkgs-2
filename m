@@ -1,40 +1,52 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/47] em-modules: stay with python2
-Date: Tue, 27 Jul 2021 18:37:41 +0000
-Message-ID: <131719.patch.41faf39bf59c@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/47] k3d: stay with python2
+Date: Tue, 27 Jul 2021 18:37:42 +0000
+Message-ID: <131719.patch.9070c34cd1f2@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/41faf39bf59c599ba05e3484d963ce1e6ccb602c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/9070c34cd1f26a79faae3939e53cc966190d9628
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not tested whether it works with python3.
+not tested whether python3 works
 ---
- pkgs/development/em-modules/generic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/k3d/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix            | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/em-modules/generic/default.nix b/pkgs/development/em-modules/generic/default.nix
-index a260beb51044..8bfbf6ec3099 100644
---- a/pkgs/development/em-modules/generic/default.nix
-+++ b/pkgs/development/em-modules/generic/default.nix
-@@ -1,4 +1,4 @@
--{ pkgs, lib, emscripten, python }:
-+{ pkgs, lib, emscripten, python2 }:
+diff --git a/pkgs/applications/graphics/k3d/default.nix b/pkgs/applications/graphics/k3d/default.nix
+index 99e56738dbfa..68e28c5cc886 100644
+--- a/pkgs/applications/graphics/k3d/default.nix
++++ b/pkgs/applications/graphics/k3d/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, fetchpatch, ftgl, glew, asciidoc
+-, cmake, ninja, libGLU, libGL, zlib, python, expat, libxml2, libsigcxx, libuuid, freetype
++, cmake, ninja, libGLU, libGL, zlib, python2, expat, libxml2, libsigcxx, libuuid, freetype
+ , libpng, boost, doxygen, cairomm, pkg-config, libjpeg, libtiff
+ , gettext, intltool, perl, gtkmm2, glibmm, gtkglext, libXmu }:
  
- { buildInputs ? [], nativeBuildInputs ? []
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ninja gettext intltool doxygen pkg-config perl asciidoc ];
  
-@@ -12,8 +12,8 @@ pkgs.stdenv.mkDerivation (
- 
-   pname = "emscripten-${lib.getName args}";
-   version = lib.getVersion args;
--  buildInputs = [ emscripten python ] ++ buildInputs;
--  nativeBuildInputs = [ emscripten python ] ++ nativeBuildInputs;
-+  buildInputs = [ emscripten python2 ] ++ buildInputs;
-+  nativeBuildInputs = [ emscripten python2 ] ++ nativeBuildInputs;
- 
-   # fake conftest results with emscripten's python magic
-   EMCONFIGURE_JS=2;
+   buildInputs = [
+-     libGLU libGL zlib python expat libxml2 libsigcxx libuuid freetype libpng
++     libGLU libGL zlib python2 expat libxml2 libsigcxx libuuid freetype libpng
+      boost cairomm libjpeg libtiff
+      ftgl glew gtkmm2 glibmm gtkglext libXmu
+     ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ae759eea2bfe..ac848e602d36 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25150,6 +25150,7 @@ in
+     stdenv = gcc6Stdenv;
+     boost = boost155.override {
+       enablePython = true;
++      python = python2;
+       stdenv = gcc6Stdenv;
+       buildPackages = buildPackages // {
+         stdenv = gcc6Stdenv;
