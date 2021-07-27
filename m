@@ -1,64 +1,45 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/47] maxima: use strictDeps and python3
-Date: Tue, 27 Jul 2021 18:37:57 +0000
-Message-ID: <131719.patch.8f6b07c2236e@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/47] me_cleaner: stay with python2
+Date: Tue, 27 Jul 2021 18:37:58 +0000
+Message-ID: <131719.patch.6103f7841653@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/8f6b07c2236eb761279bbcbc70c312adb9ae08ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/6103f78416539ba2aee61e720ced39ba925bffca
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/maxima/default.nix           | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/me_cleaner/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix        | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/math/maxima/default.nix b/pkgs/applications/science/math/maxima/default.nix
-index 01f086c92c75..7edbeaee085c 100644
---- a/pkgs/applications/science/math/maxima/default.nix
-+++ b/pkgs/applications/science/math/maxima/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, sbcl, texinfo, perl, python, makeWrapper, autoreconfHook
-+{ lib, stdenv, fetchurl, fetchpatch, sbcl, texinfo, perl, python3, makeWrapper, autoreconfHook
- , rlwrap ? null, tk ? null, gnuplot ? null, ecl ? null, ecl-fasl ? false
- }:
+diff --git a/pkgs/tools/misc/me_cleaner/default.nix b/pkgs/tools/misc/me_cleaner/default.nix
+index 308b69c9d744..f5e8f1524737 100644
+--- a/pkgs/tools/misc/me_cleaner/default.nix
++++ b/pkgs/tools/misc/me_cleaner/default.nix
+@@ -1,6 +1,6 @@
+-{ lib, buildPythonPackage, fetchFromGitHub }:
++{ lib, python2, fetchFromGitHub }:
  
-@@ -6,9 +6,11 @@ let
-   name    = "maxima";
-   version = "5.44.0";
+-buildPythonPackage rec {
++python2.pkgs.buildPythonPackage rec {
+   pname = "me_cleaner";
+   version = "1.2";
  
-+  lisp-compiler = if ecl-fasl then ecl else sbcl;
-+
-   searchPath =
-     lib.makeBinPath
--      (lib.filter (x: x != null) [ sbcl ecl rlwrap tk gnuplot ]);
-+      (lib.filter (x: x != null) [ lisp-compiler rlwrap tk gnuplot ]);
- in
- stdenv.mkDerivation ({
-   inherit version;
-@@ -19,11 +21,18 @@ stdenv.mkDerivation ({
-     sha256 = "1v6jr5s6hhj6r18gfk6hgxk2qd6z1dxkrjq9ss2z1y6sqi45wgyr";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2b124b3398d..f82daacf7104 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12552,7 +12552,7 @@ in
+     stdenv = if stdenv.cc.isClang then llvmPackages_5.stdenv else stdenv;
    };
  
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    lisp-compiler
-+    makeWrapper
-+    python3
-+    texinfo
-+  ];
-+
-+  strictDeps = true;
+-  me_cleaner = pythonPackages.callPackage ../tools/misc/me_cleaner { };
++  me_cleaner = callPackage ../tools/misc/me_cleaner { };
  
--  buildInputs = lib.filter (x: x != null) [
--    sbcl ecl texinfo perl python makeWrapper
--    gnuplot   # required in the test suite
-+  checkInputs = [
-+    gnuplot
-   ];
+   mesos-dns = callPackage ../servers/mesos-dns { };
  
-   postPatch = ''
