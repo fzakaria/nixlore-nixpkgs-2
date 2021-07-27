@@ -1,34 +1,41 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libsigrokdecode: python3 -> python38
-Date: Tue, 27 Jul 2021 06:29:03 +0000
-Message-ID: <131646.patch.d3f9e450c45b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libsigrokdecode: enable check
+Date: Tue, 27 Jul 2021 06:29:04 +0000
+Message-ID: <131646.patch.1aa4a24e4730@nixpkgs.nixlore.dev>
 In-Reply-To: <131646@nixpkgs.nixlore.dev>
 References: <131646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131646/commits/d3f9e450c45bc8df0c24d699a6c3ff2cfe1733a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131646/commits/1aa4a24e473084a198fb650e19bb4685caeabb1b
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-latest release is close to 2 years old, fails to run with 3.9
+and remove libsigrok, they don't list it as a dependency
+  and sigrok-cli works without it it seems
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/tools/libsigrokdecode/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6be85174e287..9392e79d8251 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13455,7 +13455,9 @@ in
-     sha256 = "0l3h7zvn3w4c1b9dgvl3hirc4aj1csfkgbk87jkpl7bgl03nk4j3";
+diff --git a/pkgs/development/tools/libsigrokdecode/default.nix b/pkgs/development/tools/libsigrokdecode/default.nix
+index 7c8ad17c5a08..06b5f5c35bba 100644
+--- a/pkgs/development/tools/libsigrokdecode/default.nix
++++ b/pkgs/development/tools/libsigrokdecode/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, glib, python3, libsigrok, check }:
++{ lib, stdenv, fetchurl, pkg-config, glib, python3, check }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libsigrokdecode";
+@@ -10,7 +10,9 @@ stdenv.mkDerivation rec {
    };
  
--  libsigrokdecode = callPackage ../development/tools/libsigrokdecode { };
-+  libsigrokdecode = callPackage ../development/tools/libsigrokdecode {
-+    python3 = python38;
-+  };
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ glib python3 libsigrok check ];
++  buildInputs = [ glib python3 ];
++  checkInputs = [ check ];
++  doCheck = true;
  
-   # special forks used for dsview
-   libsigrok4dsl = callPackage ../applications/science/electronics/dsview/libsigrok4dsl.nix { };
+   meta = with lib; {
+     description = "Protocol decoding library for the sigrok signal analysis software suite";
