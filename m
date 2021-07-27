@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 0.11.0 -> 0.12.0
-Date: Tue, 27 Jul 2021 07:52:15 +0000
-Message-ID: <99083.closed.1627372335@nixpkgs.nixlore.dev>
-In-Reply-To: <99083@nixpkgs.nixlore.dev>
-References: <99083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msglint: init at 1.04
+Date: Tue, 27 Jul 2021 23:12:34 +0000
+Message-ID: <99319.c887893858@nixpkgs.nixlore.dev>
+In-Reply-To: <99319@nixpkgs.nixlore.dev>
+References: <99319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99083
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99319#issuecomment-887893858
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
