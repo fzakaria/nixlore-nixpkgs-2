@@ -1,40 +1,42 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/47] libsigrok-0-3-0 -> libsigrok_0_3
-Date: Tue, 27 Jul 2021 18:37:43 +0000
-Message-ID: <131719.patch.b793742a4ee0@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/47] libsigrok: python bindings need additional work so remove python
+Date: Tue, 27 Jul 2021 18:37:44 +0000
+Message-ID: <131719.patch.9695d86309eb@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/b793742a4ee059a3dd6c799dd67fc1158f882a0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/9695d86309ebb0371f8d6ca1d0f41055c5fd8487
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/libsigrok/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ac848e602d36..496746af33c2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3756,7 +3756,7 @@ in
-   convertlit = callPackage ../tools/text/convertlit { };
+diff --git a/pkgs/development/tools/libsigrok/default.nix b/pkgs/development/tools/libsigrok/default.nix
+index 7f32b0bd7162..7b9ebd57391a 100644
+--- a/pkgs/development/tools/libsigrok/default.nix
++++ b/pkgs/development/tools/libsigrok/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, pkg-config, libzip, glib, libusb1, libftdi1, check
+-, libserialport, librevisa, doxygen, glibmm, python
++, libserialport, librevisa, doxygen, glibmm
+ , version ? "0.5.1", sha256 ? "171b553dir5gn6w4f7n37waqk62nq2kf1jykx4ifjacdz5xdw3z4"
+ }:
  
-   collectd = callPackage ../tools/system/collectd {
--    libsigrok = libsigrok-0-3-0; # not compatible with >= 0.4.0 yet
-+    libsigrok = libsigrok_0_3; # not compatible with >= 0.4.0 yet
-     jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   };
+@@ -19,9 +19,11 @@ stdenv.mkDerivation rec {
  
-@@ -13454,7 +13454,7 @@ in
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libzip glib libusb1 libftdi1 check libserialport
+-    librevisa doxygen glibmm python
++    librevisa doxygen glibmm
+   ];
  
-   libsigrok = callPackage ../development/tools/libsigrok { };
-   # old version:
--  libsigrok-0-3-0 = libsigrok.override {
-+  libsigrok_0_3 = libsigrok.override {
-     version = "0.3.0";
-     sha256 = "0l3h7zvn3w4c1b9dgvl3hirc4aj1csfkgbk87jkpl7bgl03nk4j3";
-   };
++  strictDeps = true;
++
+   postInstall = ''
+     mkdir -p "$out/share/sigrok-firmware/"
+     tar --strip-components=1 -xvf "${firmware}" -C "$out/share/sigrok-firmware/"
