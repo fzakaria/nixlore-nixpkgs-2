@@ -1,37 +1,81 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aften: apple silicon support
-Date: Tue, 27 Jul 2021 10:25:35 +0000
-Message-ID: <131666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aften: apple silicon support
+Date: Tue, 27 Jul 2021 10:25:36 +0000
+Message-ID: <131666.patch.99717c1644e0@nixpkgs.nixlore.dev>
+In-Reply-To: <131666@nixpkgs.nixlore.dev>
+References: <131666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131666/commits/99717c1644e08b9d1da0536870fd989e954b3013
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Patches aften for Apple Silicon. aften is a dependency of jack2, and this allows jack to build on aarch64-darwin as well.
-
-This patch was found in [Homebrew](https://github.com/Homebrew/homebrew-core/blob/cad412c7fb4b64925f821fcc9ac5f16a2c40f32d/Formula/aften.rb)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131666
-base-commit: 44b130d392ac6391d801372fc2a8dbf8b655f9db
+ pkgs/development/libraries/aften/default.nix  | 13 +++++++---
+ .../libraries/aften/simd-fallback.patch       | 25 +++++++++++++++++++
+ 2 files changed, 35 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/aften/simd-fallback.patch
+
+diff --git a/pkgs/development/libraries/aften/default.nix b/pkgs/development/libraries/aften/default.nix
+index 1ae5ffb17ad3..488c5b6e729a 100644
+--- a/pkgs/development/libraries/aften/default.nix
++++ b/pkgs/development/libraries/aften/default.nix
+@@ -8,14 +8,21 @@ stdenv.mkDerivation rec {
+     sha256 = "02hc5x9vkgng1v9bzvza9985ifrjd7fjr7nlpvazp4mv6dr89k47";
+   };
+ 
++  patches = [
++    # Add fallback for missing SIMD functions on ARM
++    # Source https://github.com/Homebrew/homebrew-core/blob/cad412c7fb4b64925f821fcc9ac5f16a2c40f32d/Formula/aften.rb
++    ./simd-fallback.patch
++  ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [ "-DSHARED=ON" ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "An audio encoder which generates compressed audio streams based on ATSC A/52 specification";
+     homepage = "http://aften.sourceforge.net/";
+-    license = lib.licenses.lgpl2;
+-    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
++    license = licenses.lgpl21Only;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ angustrau ];
+   };
+ }
+diff --git a/pkgs/development/libraries/aften/simd-fallback.patch b/pkgs/development/libraries/aften/simd-fallback.patch
+new file mode 100644
+index 000000000000..cdc961a7f5df
+--- /dev/null
++++ b/pkgs/development/libraries/aften/simd-fallback.patch
+@@ -0,0 +1,25 @@
++From dca9c03930d669233258c114e914a01f7c0aeb05 Mon Sep 17 00:00:00 2001
++From: jbr79 <jbr79@ef0d8562-5c19-0410-972e-841db63a069c>
++Date: Wed, 24 Sep 2008 22:02:59 +0000
++Subject: [PATCH] add fallback function for apply_simd_restrictions() on
++ non-x86/ppc
++
++git-svn-id: https://aften.svn.sourceforge.net/svnroot/aften@766 ef0d8562-5c19-0410-972e-841db63a069c
++---
++ libaften/cpu_caps.h | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/libaften/cpu_caps.h b/libaften/cpu_caps.h
++index b7c6159..4db11f7 100644
++--- a/libaften/cpu_caps.h
+++++ b/libaften/cpu_caps.h
++@@ -26,6 +26,7 @@
++ #include "ppc_cpu_caps.h"
++ #else
++ static inline void cpu_caps_detect(void){}
+++static inline void apply_simd_restrictions(AftenSimdInstructions *simd_instructions){}
++ #endif
++
++ #endif /* CPU_CAPS_H */
++--
++2.24.3 (Apple Git-128)
+\ No newline at end of file
