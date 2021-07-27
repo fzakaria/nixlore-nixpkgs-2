@@ -1,17 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] grub2: 2.06-rc1 -> 2.06
-Date: Tue, 27 Jul 2021 20:18:18 +0000
-Message-ID: <131729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grub2: 2.06-rc1 -> 2.06
+Date: Tue, 27 Jul 2021 20:18:19 +0000
+Message-ID: <131729.patch.c6cfc6236c9b@nixpkgs.nixlore.dev>
+In-Reply-To: <131729@nixpkgs.nixlore.dev>
+References: <131729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131729/commits/c6cfc6236c9bba7713ce3fd81c52c889b1fb2792
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-backport #126585
 
 * GCC 10 support.
 * clang 10 support.
@@ -27,23 +26,29 @@ backport #126585
 * ...and tons of other fixes and cleanups...
 
 (cherry picked from commit 963b0a1dbf32b80eb6375973bff48af313c2a7c5)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131729
-base-commit: 39a99c37d285d167a20938c20a51be3bb5a6be78
+ pkgs/tools/misc/grub/2.0x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
+index fcf29beb1882..d9c4ceeca2c0 100644
+--- a/pkgs/tools/misc/grub/2.0x.nix
++++ b/pkgs/tools/misc/grub/2.0x.nix
+@@ -39,7 +39,7 @@ let
+   canEfi = any (system: stdenv.hostPlatform.system == system) (mapAttrsToList (name: _: name) efiSystemsBuild);
+   inPCSystems = any (system: stdenv.hostPlatform.system == system) (mapAttrsToList (name: _: name) pcSystems);
+ 
+-  version = "2.06-rc1";
++  version = "2.06";
+ 
+ in (
+ 
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+   src = fetchgit {
+     url = "git://git.savannah.gnu.org/grub.git";
+     rev = "${pname}-${version}";
+-    sha256 = "1ngc960g4w91rg13l724v6nlj6fq1adxp6is2mrq4bnp7sm9mysa";
++    sha256 = "1vkxr6b4p7h259vayjw8bfgqj57x68byy939y4bmyaz6g7fgrv0f";
+   };
+ 
+   patches = [
