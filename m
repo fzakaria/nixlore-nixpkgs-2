@@ -1,21 +1,15 @@
-From: "jgarte" <jgarte@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notmuch-bower: 0.12 -> 0.13
-Date: Tue, 27 Jul 2021 10:30:02 +0000
-Message-ID: <131648.c887399822@nixpkgs.nixlore.dev>
-In-Reply-To: <131648@nixpkgs.nixlore.dev>
-References: <131648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-07-24 -> 2021-07-27
+Date: Tue, 27 Jul 2021 10:37:27 +0000
+Message-ID: <131662.merged.1627382247@nixpkgs.nixlore.dev>
+In-Reply-To: <131662@nixpkgs.nixlore.dev>
+References: <131662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131648#issuecomment-887399822
-X-GitHub-Login: jgarte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131662
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jgarte Thanks! Would you be interested in taking maintainership from me for this package? I haven't used it for a long time.
-
-@r-rmcgibbo 
-
-I pushed again with all the suggestions from nixpkgs-review.
-
-@erictapen  Sure, I wouldn't mind doing that. Thanks for offering.
+Merged into master as d0b7c6d8b6341400dc5db53fc13fd24a200c9f46.
