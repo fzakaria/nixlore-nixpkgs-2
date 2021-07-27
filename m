@@ -1,35 +1,67 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "Tom Repetti" <trepetti@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lemon-graph: init at 1.3.1
-Date: Tue, 27 Jul 2021 21:12:59 +0000
-Message-ID: <131736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lemon-graph: init at 1.3.1
+Date: Tue, 27 Jul 2021 21:13:00 +0000
+Message-ID: <131736.patch.c925232e679c@nixpkgs.nixlore.dev>
+In-Reply-To: <131736@nixpkgs.nixlore.dev>
+References: <131736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131736/commits/c925232e679cd639fbb3185fee0d267365e99d39
 X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the LEMON graph library: "a C++ template library providing efficient implementations of common data structures and algorithms with focus on combinatorial optimization tasks connected mainly with graphs and networks".
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131736
-base-commit: 3669b12f35aa4cce673191e061349e70bb3d4ddd
+ .../libraries/lemon-graph/default.nix         | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/lemon-graph/default.nix
+
+diff --git a/pkgs/development/libraries/lemon-graph/default.nix b/pkgs/development/libraries/lemon-graph/default.nix
+new file mode 100644
+index 000000000000..04f0514781bf
+--- /dev/null
++++ b/pkgs/development/libraries/lemon-graph/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, stdenv
++, fetchurl
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lemon-graph";
++  version = "1.3.1";
++
++  src = fetchurl {
++    url = "https://lemon.cs.elte.hu/pub/sources/lemon-${version}.tar.gz";
++    sha256 = "1j6kp9axhgna47cfnmk1m7vnqn01hwh7pf1fp76aid60yhjwgdvi";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    homepage = "https://lemon.cs.elte.hu/trac/lemon";
++    description = "Efficient library for combinatorial optimization tasks on graphs and networks";
++    license = licenses.boost;
++    maintainers = with maintainers; [ trepetti ];
++    platforms = platforms.all;
++    broken = stdenv.isAarch64 || stdenv.isDarwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e9edbebedf8..9dc43e1dedc6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16109,6 +16109,8 @@ in
+ 
+   lmdbxx = callPackage ../development/libraries/lmdbxx { };
+ 
++  lemon-graph = callPackage ../development/libraries/lemon-graph { };
++
+   levmar = callPackage ../development/libraries/levmar { };
+ 
+   leptonica = callPackage ../development/libraries/leptonica { };
