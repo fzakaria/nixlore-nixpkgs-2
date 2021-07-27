@@ -1,17 +1,17 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] soapui: 5.5.0 -> 5.6.0
-Date: Tue, 27 Jul 2021 15:06:39 +0000
-Message-ID: <131307.r716041781@nixpkgs.nixlore.dev>
-In-Reply-To: <131307@nixpkgs.nixlore.dev>
-References: <131307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgrss: add patch for CVE-2016-20011
+Date: Tue, 27 Jul 2021 15:11:00 +0000
+Message-ID: <131478.r716047259@nixpkgs.nixlore.dev>
+In-Reply-To: <131478@nixpkgs.nixlore.dev>
+References: <131478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131307#pullrequestreview-716041781
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131478#pullrequestreview-716047259
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Gerschtli <Gerschtli@users.noreply.github.com>
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
