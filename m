@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nuclei: 2.4.0 -> 2.4.1
-Date: Tue, 27 Jul 2021 11:24:11 +0000
-Message-ID: <131671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nuclei: 2.4.0 -> 2.4.1
+Date: Tue, 27 Jul 2021 11:24:12 +0000
+Message-ID: <131671.patch.8dc0e39485a1@nixpkgs.nixlore.dev>
+In-Reply-To: <131671@nixpkgs.nixlore.dev>
+References: <131671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131671/commits/8dc0e39485a186fb2f104ab5d829a3c5b8759224
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.4.1
-
-Change log: https://github.com/projectdiscovery/nuclei/releases/tag/v2.4.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131671
-base-commit: a9f14fc1ad89696858837a873cd4c1ea61557676
+ pkgs/tools/security/nuclei/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
+index 3f674bef7bcb..3a205ebdb1e0 100644
+--- a/pkgs/tools/security/nuclei/default.nix
++++ b/pkgs/tools/security/nuclei/default.nix
+@@ -5,7 +5,7 @@
+ 
+ buildGoModule rec {
+   pname = "nuclei";
+-  version = "2.4.0";
++  version = "2.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+@@ -14,7 +14,7 @@ buildGoModule rec {
+     sha256 = "sha256-nmojx3xX5MZFfd1od2Aq3+dWmHCFgR7+q5C2FIUzq7A=";
+   };
+ 
+-  vendorSha256 = "sha256-Ok2VUwtqhlp6NwLbQX9KAaGiZtzmfWG0LcqtBBDk22A=";
++  vendorSha256 = "0q6vwh809bfa5ns62zg6vika588199zl3nq26xx5m1ka1d9rak9s";
+ 
+   modRoot = "./v2";
+   subPackages = [
