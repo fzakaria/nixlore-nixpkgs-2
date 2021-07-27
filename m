@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytile: 5.2.2 -> 5.2.3
-Date: Tue, 27 Jul 2021 15:39:50 +0000
-Message-ID: <131658.r716082369@nixpkgs.nixlore.dev>
-In-Reply-To: <131658@nixpkgs.nixlore.dev>
-References: <131658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecwolf: init at 1.3.3
+Date: Tue, 27 Jul 2021 15:46:57 +0000
+Message-ID: <131593.c887624971@nixpkgs.nixlore.dev>
+In-Reply-To: <131593@nixpkgs.nixlore.dev>
+References: <131593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131658#pullrequestreview-716082369
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131593#issuecomment-887624971
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 131658 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- home-assistant
-- python38Packages.pytile
-- python39Packages.pytile
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I've addressed the comments given so far. If there are no further comments, I'll merge tonight.
