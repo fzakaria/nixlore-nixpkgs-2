@@ -1,42 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] nuclei: 2.4.2 -> 2.4.3
-Date: Tue, 27 Jul 2021 12:42:12 +0000
-Message-ID: <131681.patch.22a46ba471b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] antsimulator: 1.2 -> 3.1
+Date: Tue, 27 Jul 2021 12:42:13 +0000
+Message-ID: <131681.patch.07ebaed9748f@nixpkgs.nixlore.dev>
 In-Reply-To: <131681@nixpkgs.nixlore.dev>
 References: <131681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681/commits/22a46ba471b89bf5536fbecc84f8639c335a67e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681/commits/07ebaed9748fa97ccf3784b88193076211d2c865
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/nuclei/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/antsimulator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
-index 24ab55900f97..04a0df6c7db6 100644
---- a/pkgs/tools/security/nuclei/default.nix
-+++ b/pkgs/tools/security/nuclei/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/games/antsimulator/default.nix b/pkgs/games/antsimulator/default.nix
+index b43b91d5cb99..bb17add2cc9d 100644
+--- a/pkgs/games/antsimulator/default.nix
++++ b/pkgs/games/antsimulator/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "nuclei";
--  version = "2.4.2";
-+  version = "2.4.3";
+ stdenv.mkDerivation rec {
+   pname = "antsimulator";
+-  version = "1.2";
++  version = "3.1";
  
    src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
+     owner = "johnBuffer";
+     repo = "AntSimulator";
      rev = "v${version}";
--    sha256 = "0qgpkxb3wm5lwg8kvhfnirw60l81nrs0qv4z07740amnqzd6by4b";
-+    sha256 = "1wg9kqwc2h2689xqb2m9fgxc4rhi3pnml08q3hg4fq6l31damaj5";
+-    sha256 = "0wz80971rf86kb7mcnxwrq75vriwhmyir5s5n3wzml12rzfnj5f1";
++    sha256 = "sha256-1KWoGbdjF8VI4th/ZjAzASgsLEuS3xiwObulzxQAppA=";
    };
  
--  vendorSha256 = "1ddr986rqmd57m8k4x78c4xkbja580ix6xdj5rbysfkr6g073qmq";
-+  vendorSha256 = "0pcxadyhppaf7iarl2y6f2crjzg85x4hrg1m1pg3mydqm4gvg5vx";
- 
-   modRoot = "./v2";
-   subPackages = [
+   nativeBuildInputs = [ cmake ];
