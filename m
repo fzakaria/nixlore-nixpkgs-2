@@ -1,33 +1,38 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudflared: 2021.7.0 -> 2021.7.2
-Date: Tue, 27 Jul 2021 17:00:30 +0000
-Message-ID: <131702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudflared: 2021.7.0 -> 2021.7.3
+Date: Tue, 27 Jul 2021 17:00:31 +0000
+Message-ID: <131702.patch.54fb628d7ce7@nixpkgs.nixlore.dev>
+In-Reply-To: <131702@nixpkgs.nixlore.dev>
+References: <131702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131702/commits/54fb628d7ce75e87cd6d68bab7c154771318998c
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131702
-base-commit: 5d2d601899ea33342147ad92a411a333b1600d48
+ pkgs/applications/networking/cloudflared/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
+index 374062f0d80b..b98f6a798220 100644
+--- a/pkgs/applications/networking/cloudflared/default.nix
++++ b/pkgs/applications/networking/cloudflared/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "cloudflared";
+-  version = "2021.7.0";
++  version = "2021.7.3";
+ 
+   src = fetchFromGitHub {
+     owner  = "cloudflare";
+     repo   = "cloudflared";
+     rev    = version;
+-    sha256 = "sha256-FQejuKBDUCCcEq9ZmSMigdvqowTurCYEhOiXQN7exIE=";
++    sha256 = "sha256-p9FNH5obQfEQZRoOr35ORH+6dwbcNgSXjARF9WA7t9E=";
+   };
+ 
+   vendorSha256 = null;
