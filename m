@@ -1,31 +1,15 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] ammonite: deprecate phases
-Date: Tue, 27 Jul 2021 12:43:08 +0000
-Message-ID: <131682.patch.02b4d1c91a95@nixpkgs.nixlore.dev>
-In-Reply-To: <131682@nixpkgs.nixlore.dev>
-References: <131682@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] Merge pull request #133388 from vcunat/p/tested-firefox-esr
+Date: Tue, 27 Jul 2021 12:43:09 +0000
+Message-ID: <131681.patch.e4aad33de179@nixpkgs.nixlore.dev>
+In-Reply-To: <131681@nixpkgs.nixlore.dev>
+References: <131681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131682/commits/02b4d1c91a9507fcd42eb4433ab1d4c1e2805fa5
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681/commits/e4aad33de179f1e8236188de8a54ee2dd087fc59
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ammonite/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
-index 680217acfbb8..ffd3b78cedd7 100644
---- a/pkgs/development/tools/ammonite/default.nix
-+++ b/pkgs/development/tools/ammonite/default.nix
-@@ -17,7 +17,7 @@ let
-         inherit sha256;
-       };
- 
--      phases = "installPhase";
-+      dontUnpack = true;
- 
-       installPhase = ''
-         install -Dm755 $src $out/bin/amm
+[nixlore: commit e4aad33de179f1e8236188de8a54ee2dd087fc59 is a merge and has no patch of its own.]
