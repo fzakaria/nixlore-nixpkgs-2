@@ -1,57 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.inotify-simple: 1.2.1 -> 1.3.5
-Date: Tue, 27 Jul 2021 01:54:35 +0000
-Message-ID: <131631.c887147523@nixpkgs.nixlore.dev>
-In-Reply-To: <131631@nixpkgs.nixlore.dev>
-References: <131631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mergerfs: 2.32.4 -> 2.32.6
+Date: Tue, 27 Jul 2021 01:54:41 +0000
+Message-ID: <131636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131631#issuecomment-887147523
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131636
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131631` at 6a125ca9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Have been running `mergerfs` for the past few days. Anything from `mergerfs-tools` though not really.
 
-  4 packages built successfully:
+###### Things done
 
-- paperless
-- python38Packages.inotify-simple
-- python39Packages.inotify-simple
-- xkeysnail
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/inotify-simple/default.nix:17:0:
-```
-   |
-17 |     description = "A simple Python wrapper around inotify";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 131631` at 6a125ca9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- python38Packages.inotify-simple
-- python39Packages.inotify-simple
-- xkeysnail
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/inotify-simple/default.nix:17:0:
-```
-   |
-17 |     description = "A simple Python wrapper around inotify";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131636
+base-commit: c033ff53bbf6d02fe6d5863260a752892c2f6216
