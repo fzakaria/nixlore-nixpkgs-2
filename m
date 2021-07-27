@@ -1,38 +1,40 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Postfix 3.6.2
-Date: Tue, 27 Jul 2021 06:58:52 +0000
-Message-ID: <131649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] postfix: 3.6.1 -> 3.6.2
+Date: Tue, 27 Jul 2021 06:58:53 +0000
+Message-ID: <131649.patch.9df6e2b1cd72@nixpkgs.nixlore.dev>
+In-Reply-To: <131649@nixpkgs.nixlore.dev>
+References: <131649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131649/commits/9df6e2b1cd72029d321d27bf8bf35f738910d1b3
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I new minor release has been published: http://www.postfix.org/announcements/postfix-3.6.2.html
-
-- I updated the source code url because the current one didn't work.
-- As a nixos-mailserver maintainer, I added myself as postfix maintainer to better follow nixpkgs updates.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The source url has also been updated to the "multiple
+locations (Europe)" url published on the
+http://www.postfix.org/download.html page.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131649
-base-commit: 59297dde88aef30831b0200e181a32c7ff0f86c7
+ pkgs/servers/mail/postfix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 16166b73f485..fb376d52b1dd 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -24,11 +24,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "postfix";
+-  version = "3.6.1";
++  version = "3.6.2";
+ 
+   src = fetchurl {
+-    url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-IKgFYlYB57lZiSIIMsj6FM43TwcR2gVBiPjOxqkv1xw=";
++    url = "http://cdn.postfix.johnriley.me/mirrors/postfix-release/official/${pname}-${version}.tar.gz";
++    sha256 = "sha256-UHMj0g17P3BfSc+MB9Q3xtgJC+0H4Vo8DsQF7a1Up9Q=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper m4 ];
