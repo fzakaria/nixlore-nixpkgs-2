@@ -1,35 +1,41 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ecwolf: fix compilation on darwin
-Date: Tue, 27 Jul 2021 21:12:57 +0000
-Message-ID: <131735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ecwolf: fix compilation on darwin
+Date: Tue, 27 Jul 2021 21:12:58 +0000
+Message-ID: <131735.patch.f65e1d8793c7@nixpkgs.nixlore.dev>
+In-Reply-To: <131735@nixpkgs.nixlore.dev>
+References: <131735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131735/commits/f65e1d8793c76766c45d04a507196dbff4a4e10f
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently, it does not cleanly install on darwin because it wants to construct an app bundle that fails. This step removes the bundle creation, because running the executable from the Nix store is only what we need.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131735
-base-commit: 16b7e4900ebb66db4414694f91a7c22214a16440
+ pkgs/games/ecwolf/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/ecwolf/default.nix b/pkgs/games/ecwolf/default.nix
+index 519398a738bf..b7bb382db835 100644
+--- a/pkgs/games/ecwolf/default.nix
++++ b/pkgs/games/ecwolf/default.nix
+@@ -33,6 +33,10 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+     sed -i -e "s|ecwolf.pk3|$out/share/ecwolf/ecwolf.pk3|" src/version.h
++  ''
++  # Disable app bundle creation on Darwin. It fails, and it is not needed to run it from the Nix store
++  + lib.optionalString (stdenv.isDarwin) ''
++    sed -i -e "s|include(\''${CMAKE_CURRENT_SOURCE_DIR}/macosx/install.txt)||" src/CMakeLists.txt
+   '';
+ 
+   # Install the required PK3 file in the required data directory
+@@ -46,7 +50,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://maniacsvault.net/ecwolf/";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ sander ];
+-    # Darwin is untested (supported by upstream)
+     platforms = platforms.all;
+   };
+ }
