@@ -1,15 +1,27 @@
 From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecwolf: init at 1.3.3
-Date: Tue, 27 Jul 2021 19:54:17 +0000
-Message-ID: <131593.merged.1627415657@nixpkgs.nixlore.dev>
-In-Reply-To: <131593@nixpkgs.nixlore.dev>
-References: <131593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tools/package-management: replace name with pname&version
+Date: Tue, 27 Jul 2021 19:55:37 +0000
+Message-ID: <131718.rc677755901@nixpkgs.nixlore.dev>
+In-Reply-To: <131718.patch.eb48ac909a5c@nixpkgs.nixlore.dev>
+References: <131718@nixpkgs.nixlore.dev> <131718.patch.eb48ac909a5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131718#discussion_r677755901
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9de184f9bcedf86d3fa6e4ed9195775d421e8973.
+> diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+> @@ -38,10 +38,11 @@ assert enableNginxWebApplication -> nginx != null;
+> [...]
+> -  name = "dysnomia-0.10.1";
+> +stdenv.mkDerivation rec {
+> +  pname = "dysnomia";
+> +  version = "0.10.1";
+>    src = fetchurl {
+> -    url = "https://github.com/svanderburg/dysnomia/releases/download/dysnomia-0.10.1/dysnomia-0.10.1.tar.gz";
+> +    url = "https://github.com/svanderburg/dysnomia/releases/download/dysnomia-${version}/dysnomia-${version}.tar.gz";
+>      sha256 = "0w9601g8zpaxrmynx6mh8zz85ldpb8psp7cc6ls8v3srjpj1l5n3";
+
+maybe you can also use `${pname}` in the URL?
