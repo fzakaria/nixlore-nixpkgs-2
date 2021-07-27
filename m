@@ -1,53 +1,54 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/47] blastem: stay with python2
-Date: Tue, 27 Jul 2021 18:37:27 +0000
-Message-ID: <131719.patch.d39767ea0f3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/47] appleseed: use python3
+Date: Tue, 27 Jul 2021 18:37:28 +0000
+Message-ID: <131719.patch.1079157175f5@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/d39767ea0f3b33f8a89f5dacd7fc80a211333b6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/1079157175f5f64eedd640d7604e8d6227287d9b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/blastem/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix         | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/tools/graphics/appleseed/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/emulators/blastem/default.nix b/pkgs/misc/emulators/blastem/default.nix
-index a2dc86449d9e..c96f5d9217c5 100644
---- a/pkgs/misc/emulators/blastem/default.nix
-+++ b/pkgs/misc/emulators/blastem/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchFromGitHub, pkg-config, SDL2, glew, xcftools, python, pillow, makeWrapper }:
-+{ lib, stdenv, fetchurl, fetchFromGitHub, pkg-config, SDL2, glew, xcftools, python2Packages, makeWrapper }:
+diff --git a/pkgs/tools/graphics/appleseed/default.nix b/pkgs/tools/graphics/appleseed/default.nix
+index 1436aacad099..efa46b3b608a 100644
+--- a/pkgs/tools/graphics/appleseed/default.nix
++++ b/pkgs/tools/graphics/appleseed/default.nix
+@@ -1,11 +1,12 @@
+ { lib, stdenv, fetchFromGitHub, cmake, boost165, pkg-config, guile,
+-eigen, libpng, python, libGLU, qt4, openexr, openimageio,
++eigen, libpng, python3, libGLU, qt4, openexr, openimageio,
+ opencolorio_1, xercesc, ilmbase, osl, seexpr, makeWrapper
+ }:
  
- let
-   vasm =
-@@ -26,7 +26,7 @@ stdenv.mkDerivation {
-     sha256 = "07wzbmzp0y8mh59jxg81q17gqagz3psxigxh8dmzsipgg68y6a8r";
+ let boost_static = boost165.override {
+   enableStatic = true;
+   enablePython = true;
++  python = python3;
+ };
+ in stdenv.mkDerivation rec {
+ 
+@@ -20,7 +21,7 @@ in stdenv.mkDerivation rec {
    };
-   nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ pkg-config SDL2 glew xcftools python pillow vasm ];
-+  buildInputs = [ pkg-config SDL2 glew xcftools python2Packages.python python2Packages.pillow vasm ];
-   preBuild = ''
-     patchShebangs img2tiles.py
+   nativeBuildInputs = [ cmake pkg-config makeWrapper ];
+   buildInputs = [
+-    boost_static guile eigen libpng python
++    boost_static guile eigen libpng python3
+     libGLU qt4 openexr openimageio opencolorio_1 xercesc
+     osl seexpr
+   ];
+@@ -59,7 +60,7 @@ in stdenv.mkDerivation rec {
+   # Work around a bug in the CMake build:
+   postInstall = ''
+     chmod a+x $out/bin/*
+-    wrapProgram $out/bin/appleseed.studio --set PYTHONHOME ${python}
++    wrapProgram $out/bin/appleseed.studio --set PYTHONHOME ${python3}
    '';
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 22403e10e2e3..ae759eea2bfe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3537,9 +3537,7 @@ in
-   birdfont = callPackage ../tools/misc/birdfont { };
-   xmlbird = callPackage ../tools/misc/birdfont/xmlbird.nix { stdenv = gccStdenv; };
- 
--  blastem = callPackage ../misc/emulators/blastem {
--    inherit (python27Packages) pillow;
--  };
-+  blastem = callPackage ../misc/emulators/blastem { };
- 
-   blueberry = callPackage ../tools/bluetooth/blueberry { };
+ }
  
