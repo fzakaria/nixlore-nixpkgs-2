@@ -1,29 +1,17 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: 2.3.56.5 -> 2.3.56.8
-Date: Tue, 27 Jul 2021 10:41:48 +0000
-Message-ID: <130028.rc677330319@nixpkgs.nixlore.dev>
-In-Reply-To: <130028.rc676881830@nixpkgs.nixlore.dev>
-References: <130028@nixpkgs.nixlore.dev> <130028.rc676881830@nixpkgs.nixlore.dev>
+Subject: Re: Oracle Cloud Image - tracking issue
+Date: Tue, 27 Jul 2021 13:22:23 +0000
+Message-ID: <129891.c887508232@nixpkgs.nixlore.dev>
+In-Reply-To: <129891@nixpkgs.nixlore.dev>
+References: <129891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130028#discussion_r677330319
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129891#issuecomment-887508232
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-> @@ -10,17 +10,20 @@ let
-> [...]
->      postInstall = null;
-> +    dontStrip = true;
-> +    separateDebugInfo = true;
->  
->      # See https://github.com/supermerill/SuperSlicer/issues/432
->      cmakeFlags = super.cmakeFlags ++ [
->        "-DSLIC3R_BUILD_TESTS=0"
-> +      "-DCMAKE_BUILD_TYPE=Debug"
+A friend and I have had success building an EFI qcow2 image with `make-disk-image.nix` and uploading it. Auto resizing etc works - I might have a go at porting the metadata SSH key grabber from one of the other image templates, and post an MVP.
 
-~~I've tried it, and there were no line info left.~~
-
-I think I've tried it with stripping enabled though. Will try again.
+I also emailed the person who is credited with posting the Kali Linux image, which is the only other free distro I can see in the marketplace, to ask about the transfer fee situation.
