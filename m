@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mrbayes: 3.2.7 -> 3.2.7a
-Date: Tue, 27 Jul 2021 12:55:57 +0000
-Message-ID: <131677.merged.1627390557@nixpkgs.nixlore.dev>
-In-Reply-To: <131677@nixpkgs.nixlore.dev>
-References: <131677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lisp-packages.nix: update Nyxt
+Date: Tue, 27 Jul 2021 12:56:45 +0000
+Message-ID: <131665.rc677422518@nixpkgs.nixlore.dev>
+In-Reply-To: <131665.rc677414128@nixpkgs.nixlore.dev>
+References: <131665@nixpkgs.nixlore.dev> <131665.rc677414128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131677
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131665#discussion_r677422518
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53b87bbae12098a2bf01125b0068c2ae394d2349.
+> diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
+> @@ -194,7 +194,7 @@ let lispPackages = rec {
+>        owner = "atlas-engineer";
+>        repo = "nyxt";
+>        rev = "${version}";
+> -      sha256 = "sha256-eSRNfzkAzGTorLjdHo1LQEKLx4ASdv3RGXIFZ5WFIXk=";
+> +      sha256 = "sha256:0kzm05swhyb197cjfd3iglf60b997sx7v95yxzyq483jxqbcxm0r";
+
+I think the long-term plan is SRI hashes everywhere, so moving away from SRI seems not necessary?.
