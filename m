@@ -1,27 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] nss: format, cleanup
-Date: Tue, 27 Jul 2021 12:42:09 +0000
-Message-ID: <131681.patch.4b84c7a0c814@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] nss: format, cleanup
+Date: Tue, 27 Jul 2021 12:42:10 +0000
+Message-ID: <131681.patch.d7a6dc0bb96b@nixpkgs.nixlore.dev>
 In-Reply-To: <131681@nixpkgs.nixlore.dev>
 References: <131681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681/commits/4b84c7a0c814f5a470f469e48c5237ddc9f8611e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681/commits/d7a6dc0bb96b6f879b2ad8e90772a66d3d3ba327
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nss/3.53.nix | 148 +++++++++++++-----------
- 1 file changed, 82 insertions(+), 66 deletions(-)
+ pkgs/development/libraries/nss/default.nix | 156 +++++++++++----------
+ 1 file changed, 85 insertions(+), 71 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/3.53.nix b/pkgs/development/libraries/nss/3.53.nix
-index 5d44a4d2469d..4d22e9a1a7cf 100644
---- a/pkgs/development/libraries/nss/3.53.nix
-+++ b/pkgs/development/libraries/nss/3.53.nix
-@@ -1,4 +1,14 @@
--{ lib, stdenv, fetchurl, nspr, perl, zlib, sqlite, darwin, fixDarwinDylibNames, buildPackages, ninja
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 1d38ed4531f7..2df6214ab091 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -1,7 +1,16 @@
+-{ lib, stdenv, fetchurl, nspr, perl, zlib
+-, sqlite, ninja
+-, darwin, fixDarwinDylibNames, buildPackages
+-, useP11kit ? true, p11-kit
 +{ lib
 +, stdenv
 +, fetchurl
@@ -29,24 +32,34 @@ index 5d44a4d2469d..4d22e9a1a7cf 100644
 +, perl
 +, zlib
 +, sqlite
++, ninja
 +, darwin
 +, fixDarwinDylibNames
 +, buildPackages
-+, ninja
++, useP11kit ? true
++, p11-kit
  , # allow FIPS mode. Note that this makes the output non-reproducible.
    # https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Tech_Notes/nss_tech_note6
    enableFIPS ? false
-@@ -9,7 +19,8 @@ let
-     url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
-     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-   };
+@@ -19,14 +28,14 @@ let
+   #       an update is required do the required changes to the expression.
+   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+   version = "3.68";
+-  underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+ 
 -in stdenv.mkDerivation rec {
 +in
 +stdenv.mkDerivation rec {
    pname = "nss";
-   version = "3.53.1";
+   inherit version;
  
-@@ -44,55 +55,58 @@ in stdenv.mkDerivation rec {
+   src = fetchurl {
+-    url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
++    url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings [ "." ] [ "_" ] version}_RTM/src/${pname}-${version}.tar.gz";
+     sha256 = "0nvj7h2brcw21p1z99nrsxka056d0r1yy9nqqg0lw0w3mhnb60n4";
+   };
+ 
+@@ -56,55 +65,58 @@ in stdenv.mkDerivation rec {
      substituteInPlace nss/coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
    '';
  
@@ -141,10 +154,10 @@ index 5d44a4d2469d..4d22e9a1a7cf 100644
 +      runHook postBuild
 +    '';
  
-   NIX_CFLAGS_COMPILE = "-Wno-error -DNIX_NSS_LIBDIR=\"${placeholder "out"}/lib/\"";
+   NIX_CFLAGS_COMPILE = "-Wno-error -DNIX_NSS_LIBDIR=\"${placeholder "out"}/lib/\" " + lib.optionalString stdenv.hostPlatform.is64bit "-DNSS_USE_64=1";
  
-@@ -130,36 +144,38 @@ in stdenv.mkDerivation rec {
-     chmod 0755 $out/bin/nss-config
+@@ -147,36 +159,38 @@ in stdenv.mkDerivation rec {
+     ln -sf ${p11-kit}/lib/pkcs11/p11-kit-trust.so $out/lib/libnssckbi.so
    '';
  
 -  postFixup = let
