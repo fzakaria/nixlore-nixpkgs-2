@@ -1,19 +1,25 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.functional-linear-algebra 0.3->0.4
-Date: Tue, 27 Jul 2021 14:26:03 +0000
-Message-ID: <131634.c887558937@nixpkgs.nixlore.dev>
-In-Reply-To: <131634@nixpkgs.nixlore.dev>
-References: <131634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tools/{X11/video/virtualization} replace name with pname&version
+Date: Tue, 27 Jul 2021 14:26:30 +0000
+Message-ID: <131688.rc677504208@nixpkgs.nixlore.dev>
+In-Reply-To: <131688.rc677497375@nixpkgs.nixlore.dev>
+References: <131688@nixpkgs.nixlore.dev> <131688.rc677497375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131634#issuecomment-887558937
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131688#discussion_r677504208
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131634` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/X11/keynav/default.nix b/pkgs/tools/X11/keynav/default.nix
+> @@ -1,9 +1,10 @@
+>  { lib, stdenv, fetchFromGitHub, pkg-config, libX11, xorgproto, libXtst, libXi, libXext
+>  , libXinerama, libXrandr, glib, cairo, xdotool }:
+>  
+> -let release = "20180821"; in
+> -stdenv.mkDerivation {
+> -  name = "keynav-0.${release}.0";
+> +stdenv.mkDerivation rec{
 
-  1 package built:
-
-- agdaPackages.functional-linear-algebra
+Still missing the whitespace and the rec is still there.
