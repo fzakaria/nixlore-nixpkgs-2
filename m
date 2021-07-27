@@ -1,32 +1,19 @@
 From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mercurial: use working patch links
-Date: Tue, 27 Jul 2021 13:52:09 +0000
-Message-ID: <127620.c887531514@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jul 2021 14:03:18 +0000
+Message-ID: <127620.c887540334@nixpkgs.nixlore.dev>
 In-Reply-To: <127620@nixpkgs.nixlore.dev>
 References: <127620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127620#issuecomment-887531514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127620#issuecomment-887540334
 X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this be backported to 21.05?
-I was just trying to package a nix release using:
+Actually, even with the patch applied, these URLs don't work anymore :)
 
-```
-nix-build release.nix -A binaryTarball.x86_64-darwin --arg nixpkgs 'fetchTarball channel:nixos-21.05'
-[...]
-building '/opt/facebook/nix/store/k9fb8y1xfpgbnbcms212dn9hr3hq32r7-D10638.diff.drv'...
+It was fixed in master in https://github.com/NixOS/nixpkgs/commit/67444f8a393846b1431cfeb936e83a9f24725e2d#diff-0b282ac9bfbff1b81087f6a14cc5a95f7a6abd32b1e87eeea7e168af2f12a418
 
-trying https://phab.mercurial-scm.org/file/data/l7p2r4zcctcr3pzlybv2/PHID-FILE-bwjzxlz6sbegk3s4irik/D10638.diff
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-error: cannot download D10638.diff from any mirror
-
-```
-
-and ran into this issue
+I'll attempt a backport to 21.05 (that being said: I don't know the release process well, so feel free to comment :) )
