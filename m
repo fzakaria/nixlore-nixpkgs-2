@@ -1,34 +1,55 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.anyio: 3.2.1 -> 3.3.0
-Date: Tue, 27 Jul 2021 09:07:38 +0000
-Message-ID: <131659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.anyio: 3.2.1 -> 3.3.0
+Date: Tue, 27 Jul 2021 09:07:39 +0000
+Message-ID: <131659.patch.d40a72a89271@nixpkgs.nixlore.dev>
+In-Reply-To: <131659@nixpkgs.nixlore.dev>
+References: <131659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131659/commits/d40a72a89271598ab767eee1bc9a713f7db9c96f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/agronholm/anyio/releases/tag/3.3.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131659
-base-commit: b6c1b33ef7be8cdf8a96ec233d1f431928f36df4
+ pkgs/development/python-modules/anyio/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+index 4c6a5e190788..ac34c336cad3 100644
+--- a/pkgs/development/python-modules/anyio/default.nix
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -19,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "anyio";
+-  version = "3.2.1";
++  version = "3.3.0";
+   format = "pyproject";
+   disabled = pythonOlder "3.7";
+ 
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "agronholm";
+     repo = pname;
+     rev = version;
+-    sha256 = "0fiqzsgr9c0yicsh1pwhyc6z4qyr2ng42dakyy4a81w9cff38had";
++    sha256 = "sha256-bMnAijFLXZSgTWsalT/J4sJ0Jrc1kFaQHJArwXnQFaQ=";
+   };
+ 
+   preBuild = ''
+@@ -57,8 +57,13 @@ buildPythonPackage rec {
+     mock
+   ];
+ 
++  disabledTests = [
++    # block devices access
++    "test_is_block_device"
++  ];
++
+   disabledTestPaths = [
+-     # lots of DNS lookups
++    # lots of DNS lookups
+     "tests/test_sockets.py"
+   ] ++ lib.optionals stdenv.isDarwin [
+     # darwin sandboxing limitations
