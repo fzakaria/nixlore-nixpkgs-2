@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgpgerror: fix cross-compilation
-Date: Tue, 27 Jul 2021 17:04:46 +0000
-Message-ID: <131653.c887680363@nixpkgs.nixlore.dev>
-In-Reply-To: <131653@nixpkgs.nixlore.dev>
-References: <131653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxify: 0.0.3 -> 0.0.4
+Date: Tue, 27 Jul 2021 17:06:27 +0000
+Message-ID: <131701.c887681462@nixpkgs.nixlore.dev>
+In-Reply-To: <131701@nixpkgs.nixlore.dev>
+References: <131701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131653#issuecomment-887680363
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131701#issuecomment-887681462
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was looking at this already yesterday, but didn't find the fix. Great job :+1: .
+Result of `nixpkgs-review pr 131701` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- proxify
