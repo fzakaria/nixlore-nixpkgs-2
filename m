@@ -1,15 +1,15 @@
-From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 4.8.0 -> 4.8.1
-Date: Tue, 27 Jul 2021 11:51:57 +0000
-Message-ID: <131506.c887447320@nixpkgs.nixlore.dev>
-In-Reply-To: <131506@nixpkgs.nixlore.dev>
-References: <131506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmware-guest: Use vmware-vmblock-fuse for drag-and-drop synchronization
+Date: Tue, 27 Jul 2021 11:59:23 +0000
+Message-ID: <131278.c887451803@nixpkgs.nixlore.dev>
+In-Reply-To: <131278@nixpkgs.nixlore.dev>
+References: <131278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131506#issuecomment-887447320
-X-GitHub-Login: mcmtroffaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131278#issuecomment-887451803
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR and for merging, and please accept my apologies for missing the window and not being faster about this!
+@jshholland Can I get a review please?
