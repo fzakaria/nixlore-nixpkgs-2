@@ -1,44 +1,47 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/47] neard: stay with python2
-Date: Tue, 27 Jul 2021 18:38:09 +0000
-Message-ID: <131719.patch.c7d03061da47@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/47] nano-wallet: use python3
+Date: Tue, 27 Jul 2021 18:38:10 +0000
+Message-ID: <131719.patch.80abab6fa835@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/c7d03061da47aa0c3febcd5adf8c87912190356e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/80abab6fa835584e439e5c136ae2a15cf7c23411
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not tested with python3.
 ---
- pkgs/servers/neard/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/applications/blockchains/nano-wallet/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/neard/default.nix b/pkgs/servers/neard/default.nix
-index a638c0638528..670806db17e8 100644
---- a/pkgs/servers/neard/default.nix
-+++ b/pkgs/servers/neard/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, systemd, glib, dbus, libnl, pythonPackages }:
-+{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, systemd, glib, dbus, libnl, python2Packages }:
+diff --git a/pkgs/applications/blockchains/nano-wallet/default.nix b/pkgs/applications/blockchains/nano-wallet/default.nix
+index 8e8d3da92bea..e13a77c7d241 100644
+--- a/pkgs/applications/blockchains/nano-wallet/default.nix
++++ b/pkgs/applications/blockchains/nano-wallet/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, cmake, pkg-config, wrapQtAppsHook, boost, libGL
+-, qtbase, python }:
++, qtbase, python3 }:
  
  stdenv.mkDerivation rec {
-   name = "neard-0.16";
-@@ -8,9 +8,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0bpdmyxvd3z54p95apz4bjb5jp8hbc04sicjapcryjwa8mh6pbil";
-   };
  
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
--  buildInputs = [ systemd glib dbus libnl pythonPackages.python pythonPackages.wrapPython ];
--  pythonPath = [ pythonPackages.pygobject2 pythonPackages.dbus-python pythonPackages.pygtk ];
-+  nativeBuildInputs = [ autoreconfHook pkg-config python2Packages.wrapPython ];
-+  buildInputs = [ systemd glib dbus libnl ] ++ (with python2Packages; [ python ]);
-+  pythonPath = with python2Packages; [ pygobject2 dbus-python pygtk ];
-+
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = let
+     options = {
+-      PYTHON_EXECUTABLE = "${python}/bin/python";
++      PYTHON_EXECUTABLE = "${python3.interpreter}";
+       NANO_SHARED_BOOST = "ON";
+       BOOST_ROOT = boost;
+       RAIBLOCKS_GUI = "ON";
+@@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
+   buildInputs = [ boost libGL qtbase ];
+ 
 +  strictDeps = true;
- 
-   configureFlags = [ "--disable-debug" "--enable-tools" "--enable-ese" "--with-systemdsystemunitdir=$out/lib/systemd/system" ];
- 
++
+   buildPhase = ''
+     runHook preBuild
+     make nano_wallet
