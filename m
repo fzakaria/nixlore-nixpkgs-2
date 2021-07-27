@@ -1,41 +1,49 @@
-From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
+From: "Ryan Orendorff" <12442942+ryanorendorff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agdaPackages.functional-linear-algebra 0.3->0.4
-Date: Tue, 27 Jul 2021 01:41:47 +0000
-Message-ID: <131634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agdaPackages.functional-linear-algebra 0.3->0.4
+Date: Tue, 27 Jul 2021 01:41:48 +0000
+Message-ID: <131634.patch.721475c83b81@nixpkgs.nixlore.dev>
+In-Reply-To: <131634@nixpkgs.nixlore.dev>
+References: <131634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131634/commits/721475c83b81ce66e50db714546c97041aca684f
 X-GitHub-Login: ryanorendorff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-agdaPackage.functional-linear-algebra was broken on master. Move from version 0.3 to 0.4 to unbreak (works with Agda stdlib 1.7).
-
-@turion Fixes https://github.com/ryanorendorff/functional-linear-algebra/issues/40
-
-###### Things done
-
-Tested with the following command
-```
-nix-build -E "with import ./default.nix {}; pkgs.agdaPackages.functional-linear-algebra"
-```
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`) (not applicable, no binary files)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131634
-base-commit: ec1551facfdd294098165207d43aea9e02362ec3
+ .../libraries/agda/functional-linear-algebra/default.nix    | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+index 0253df176edc..083741d58e94 100644
+--- a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
++++ b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+@@ -1,7 +1,7 @@
+ { fetchFromGitHub, lib, mkDerivation, standard-library }:
+ 
+ mkDerivation rec {
+-  version = "0.3";
++  version = "0.4";
+   pname = "functional-linear-algebra";
+ 
+   buildInputs = [ standard-library ];
+@@ -10,7 +10,7 @@ mkDerivation rec {
+     repo = "functional-linear-algebra";
+     owner = "ryanorendorff";
+     rev = "v${version}";
+-    sha256 = "032gl35x1qzaigc3hbg9dc40zr0nyjld175cb9m8b15rlz9xzjn2";
++    sha256 = "05jk3792k9xf8iiwzm2hwlvd25f2pqqr3gppmqjf8xb9199i8fk0";
+   };
+ 
+   preConfigure = ''
+@@ -18,8 +18,6 @@ mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    # Remove if a version compatible with agda 2.6.2 is made
+-    broken = true;
+     homepage = "https://github.com/ryanorendorff/functional-linear-algebra";
+     description = ''
+       Formalizing linear algebra in Agda by representing matrices as functions
