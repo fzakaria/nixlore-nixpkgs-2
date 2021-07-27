@@ -1,33 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] remove 3 builder.sh
-Date: Tue, 27 Jul 2021 09:56:27 +0000
-Message-ID: <131663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xorg-rgb: format, cleanup
+Date: Tue, 27 Jul 2021 09:56:28 +0000
+Message-ID: <131663.patch.02732ba0a48f@nixpkgs.nixlore.dev>
+In-Reply-To: <131663@nixpkgs.nixlore.dev>
+References: <131663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131663/commits/02732ba0a48f5164d6f99835a6ef91d3598ae3f3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131663
-base-commit: 43e463ba9571008b29292b998ce8e841b99dc558
+ pkgs/data/misc/xorg-rgb/default.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/data/misc/xorg-rgb/default.nix b/pkgs/data/misc/xorg-rgb/default.nix
+index 056c56b4118e..205fcabc7131 100644
+--- a/pkgs/data/misc/xorg-rgb/default.nix
++++ b/pkgs/data/misc/xorg-rgb/default.nix
+@@ -1,20 +1,22 @@
+-{lib, stdenv, fetchurl, pkg-config, xorgproto}:
++{ lib, stdenv, fetchurl, pkg-config, xorgproto }:
++
+ stdenv.mkDerivation rec {
+   pname = "rgb";
+   version = "1.0.6";
+ 
+   src = fetchurl {
+-    url = "http://xorg.freedesktop.org/archive/individual/app/rgb-${version}.tar.bz2";
++    url = "https://xorg.freedesktop.org/archive/individual/app/rgb-${version}.tar.bz2";
+     sha256 = "1c76zcjs39ljil6f6jpx1x17c8fnvwazz7zvl3vbjfcrlmm7rjmv";
+   };
+ 
+-  nativeBuildInputs = [pkg-config];
+-  buildInputs = [xorgproto];
+-  meta = {
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ xorgproto ];
++
++  meta = with lib; {
+     description = "X11 colorname to RGB mapping database";
+-    license = lib.licenses.mit;
+-    maintainers = [lib.maintainers.raskin];
+-    platforms = lib.platforms.linux;
+-    homepage = "http://xorg.freedesktop.org/";
++    license = licenses.mit;
++    maintainers = [ maintainers.raskin ];
++    platforms = platforms.linux;
++    homepage = "https://xorg.freedesktop.org/";
+   };
+ }
