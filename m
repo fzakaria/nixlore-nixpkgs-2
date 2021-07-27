@@ -1,37 +1,40 @@
-From: "remexre" <remexre@users.noreply.github.com>
+From: "Nathan Ringo" <nathan@remexre.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlc: add ncurses support
-Date: Tue, 27 Jul 2021 03:02:58 +0000
-Message-ID: <131639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlc: add ncurses support
+Date: Tue, 27 Jul 2021 03:02:59 +0000
+Message-ID: <131639.patch.72b73d392831@nixpkgs.nixlore.dev>
+In-Reply-To: <131639@nixpkgs.nixlore.dev>
+References: <131639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131639/commits/72b73d392831332b0b3eab6440ada74619c5696f
 X-GitHub-Login: remexre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This allows building the nvlc program, resolving #130119.
-
-###### Motivation for this change
-
-The nvlc wrapper is nice to have, and basically every distro packages it with vlc.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131639
-base-commit: 0ffdd74547be88eebd45ca6f3d5487b4a84ae232
+ pkgs/applications/video/vlc/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index 6098aeba0514..7aee50d5064c 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -8,6 +8,7 @@
+ , libmtp, unzip, taglib, libkate, libtiger, libv4l, samba, libssh2, liboggz
+ , libass, libva, libdvbpsi, libdc1394, libraw1394, libopus
+ , libvdpau, libsamplerate, live555, fluidsynth, wayland, wayland-protocols
++, ncurses
+ , onlyLibVLC ? false
+ , withQt5 ? true, qtbase, qtsvg, qtx11extras, wrapQtAppsHook
+ , jackSupport ? false
+@@ -42,7 +43,7 @@ stdenv.mkDerivation rec {
+     libkate libtiger libv4l samba libssh2 liboggz libass libdvbpsi libva
+     xorg.xlibsWrapper xorg.libXv xorg.libXvMC xorg.libXpm xorg.xcbutilkeysyms
+     libdc1394 libraw1394 libopus libebml libmatroska libvdpau libsamplerate
+-    fluidsynth wayland wayland-protocols
++    fluidsynth wayland wayland-protocols ncurses
+   ] ++ optional (!stdenv.hostPlatform.isAarch64) live555
+     ++ optionals withQt5    [ qtbase qtsvg qtx11extras ]
+     ++ optionals skins2Support (with xorg; [ libXpm freetype libXext libXinerama ])
