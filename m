@@ -1,32 +1,38 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] haskellPackages.chs-cabal: Fix build by overriding Cabal dep
-Date: Tue, 27 Jul 2021 12:42:29 +0000
-Message-ID: <131681.patch.50dc9c1b67f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] opensc: 0.21.0 -> 0.22.0
+Date: Tue, 27 Jul 2021 12:42:30 +0000
+Message-ID: <131681.patch.642b36cb7acc@nixpkgs.nixlore.dev>
 In-Reply-To: <131681@nixpkgs.nixlore.dev>
 References: <131681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681/commits/50dc9c1b67f7471e576cc10a4b30c7287da7a325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681/commits/642b36cb7acc925a72da48ae597c97dfb9198faa
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/security/opensc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f5c05c0c7162..6683dcc55bb1 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1937,4 +1937,9 @@ EOT
-     sha256 = "0l15ccfdys100jf50s9rr4p0d0ikn53bkh7a9qlk9i0y0z5jc6x1";
-   });
+diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
+index 51e0c1f58f93..c48d19fbe87d 100644
+--- a/pkgs/tools/security/opensc/default.nix
++++ b/pkgs/tools/security/opensc/default.nix
+@@ -7,13 +7,13 @@
  
-+  # Needs Cabal >= 3.4
-+  chs-cabal = super.chs-cabal.override {
-+    Cabal = self.Cabal_3_6_0_0;
-+  };
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+ stdenv.mkDerivation rec {
+   pname = "opensc";
+-  version = "0.21.0";
++  version = "0.22.0";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenSC";
+     repo = "OpenSC";
+     rev = version;
+-    sha256 = "sha256-OjOfA1pIu8NeN+hPuow5UVMKsg0PrsLojw5h05/Qm+o=";
++    sha256 = "sha256-0IFpiG1SJq4cpS5z6kwpWSPVWjO0q0SHs+doD2vbUKs=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
