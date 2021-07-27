@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: 2.40.2 -> 2.40.3
-Date: Tue, 27 Jul 2021 10:55:53 +0000
-Message-ID: <131669.patch.20ac2ef92b35@nixpkgs.nixlore.dev>
-In-Reply-To: <131669@nixpkgs.nixlore.dev>
-References: <131669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: succeed mount-pstore.service without backend
+Date: Tue, 27 Jul 2021 11:07:15 +0000
+Message-ID: <131587.c887421108@nixpkgs.nixlore.dev>
+In-Reply-To: <131587@nixpkgs.nixlore.dev>
+References: <131587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131669/commits/20ac2ef92b354bac268b5f7a357bb22f6566508d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131587#issuecomment-887421108
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I confirm I've been getting the following error in the last couple of days
+```
+89ji0y3y98aq4kppbfi01-mount-pstore.sh[3284118]: Persistent Storage backend was not registered in time.
+: mount-pstore.service: Main process exited, code=exited, status=1/FAILURE
+: mount-pstore.service: Failed with result 'exit-code'.
+: Failed to start mount-pstore.service.
+```
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 515c60c985a7..8413ae597f77 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.40.2";
-+  version = "2.40.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "RNwXr5Q7D9GWxhweA7bBZpYDhcrpbMtelb3v/7aEn5g=";
-+    sha256 = "5Jg3wq0w1x4fKcqOCWilS5UDAnL3/0C4m0iWhlPzelw=";
-   };
- 
-   outputs = [ "out" "dev" ];
+and this PR removes the ERROR.
