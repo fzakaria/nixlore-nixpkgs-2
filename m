@@ -1,40 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/47] mapnik: use python3 for tools
-Date: Tue, 27 Jul 2021 18:37:54 +0000
-Message-ID: <131719.patch.53d4f53a145f@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/47] matrix-appservice-discord: use python3
+Date: Tue, 27 Jul 2021 18:37:55 +0000
+Message-ID: <131719.patch.c8dc92278892@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/53d4f53a145f90ed043dc6ad41d6e18425dc9d5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/c8dc92278892a5461b037ab595398d14e265fc1e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-but use python for the bindings.
 ---
- pkgs/development/libraries/mapnik/default.nix | 4 ++--
+ pkgs/servers/matrix-appservice-discord/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mapnik/default.nix b/pkgs/development/libraries/mapnik/default.nix
-index 45d5e0a40eb0..191a741a9f13 100644
---- a/pkgs/development/libraries/mapnik/default.nix
-+++ b/pkgs/development/libraries/mapnik/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchzip
- , boost, cairo, freetype, gdal, harfbuzz, icu, libjpeg, libpng, libtiff
--, libwebp, libxml2, proj, python, sqlite, zlib
-+, libwebp, libxml2, proj, python3, python ? python3, sqlite, zlib
+diff --git a/pkgs/servers/matrix-appservice-discord/default.nix b/pkgs/servers/matrix-appservice-discord/default.nix
+index 7b7a67821f9e..5b0c8d10abb9 100644
+--- a/pkgs/servers/matrix-appservice-discord/default.nix
++++ b/pkgs/servers/matrix-appservice-discord/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, mkYarnPackage, fetchFromGitHub, runCommand, makeWrapper, python, nodejs }:
++{ lib, mkYarnPackage, fetchFromGitHub, runCommand, makeWrapper, python3, nodejs }:
  
- # supply a postgresql package to enable the PostGIS input plugin
- , postgresql ? null
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   # a distinct dev output makes python-mapnik fail
-   outputs = [ "out" ];
+ assert lib.versionAtLeast nodejs.version "12.0.0";
  
--  nativeBuildInputs = [ python ];
-+  nativeBuildInputs = [ python3 ];
+@@ -26,7 +26,7 @@ in mkYarnPackage rec {
  
-   buildInputs =
-     [ boost cairo freetype gdal harfbuzz icu libjpeg libpng libtiff
+   pkgConfig = {
+     better-sqlite3 = {
+-      buildInputs = [ python ];
++      buildInputs = [ python3 ];
+       postInstall = ''
+         # build native sqlite bindings
+         npm run build-release --offline --nodedir="${nodeSources}"
