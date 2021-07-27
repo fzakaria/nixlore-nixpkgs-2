@@ -1,29 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpodder: Crash and coredump when trying to import OPML file
-Date: Tue, 27 Jul 2021 17:19:01 +0000
-Message-ID: <131558.c887689884@nixpkgs.nixlore.dev>
-In-Reply-To: <131558@nixpkgs.nixlore.dev>
-References: <131558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cgit: support cross-compilation
+Date: Tue, 27 Jul 2021 17:20:00 +0000
+Message-ID: <131705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131558#issuecomment-887689884
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131705
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it is Python package, it needs strictDeps false
+asciidoc was in the incorrect location, and CC and AR must be set explictly.
 
-On Tue, 27 Jul 2021, 18:50 Jörg Thalheim, ***@***.***> wrote:
+###### Motivation for this change
 
-> Yeah but gtk3 is already in propagatedBuildInputs so something is off
-> here with wrapGAppsHook
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/131558#issuecomment-887670771>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEY66HPSWCGRLFA47W23TZ3PTVANCNFSM5A7URZJQ>
-> .
->
+Support cross-compilation for more packages.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS (on staging)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Building on master is broken due to zstd being broken, but it should work on staging or staging-next (tested on staging). Changes are simple so I don't know if this should target staging anyway or what is best practice.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131705
+base-commit: 407ef1dc6f91f9ecf7f61e4dfaedcde052f2bd17
