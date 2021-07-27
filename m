@@ -1,36 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at-spi2-core: 2.40.2 -> 2.40.3
-Date: Tue, 27 Jul 2021 06:42:36 +0000
-Message-ID: <131535.c887254568@nixpkgs.nixlore.dev>
-In-Reply-To: <131535@nixpkgs.nixlore.dev>
-References: <131535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nitter: init at unstable-2021-07-18
+Date: Tue, 27 Jul 2021 07:02:00 +0000
+Message-ID: <131255.rc677173449@nixpkgs.nixlore.dev>
+In-Reply-To: <131255.rc676862297@nixpkgs.nixlore.dev>
+References: <131255@nixpkgs.nixlore.dev> <131255.rc676862297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131535#issuecomment-887254568
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131255#discussion_r677173449
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
+> diff --git a/nixos/modules/services/misc/nitter.nix b/nixos/modules/services/misc/nitter.nix
+> @@ -0,0 +1,282 @@
+> [...]
+> +  configFile = pkgs.writeText "nitter.conf" ''
+> +    ${generators.toINI {} {
+> +      Server = cfg.server;
+> +      Cache = cfg.cache;
+> +      Config = cfg.config;
+> +      Preferences = cfg.preferences;
+> +    }}
+> +    ${cfg.extraConfig}
 
-On Mon, 26 Jul 2021, 21:43 maxine [they], ***@***.***> wrote:
-
-> ***@***.**** approved this pull request.
->
-> Changelog is rather innocous.
->
-> https://gitlab.gnome.org/GNOME/at-spi2-core/-/blob/AT_SPI2_CORE_2_40_3/NEWS
->
-> What's new in at-spi2-core 2.40.3:
->
-> * Use abstract sockets if libdbus is older than 1.12.0 (#37).
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/131535#pullrequestreview-715218027>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEY2VESOQPB5QOARGC53TZW3H7ANCNFSM5A7D5ENQ>
-> .
->
+Should I keep `extraConfig` if I implement `settings`?
