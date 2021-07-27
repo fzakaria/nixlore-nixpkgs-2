@@ -1,54 +1,41 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/47] appleseed: use python3
-Date: Tue, 27 Jul 2021 18:37:28 +0000
-Message-ID: <131719.patch.1079157175f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/47] cassandra: stay with python2
+Date: Tue, 27 Jul 2021 18:37:29 +0000
+Message-ID: <131719.patch.e029eba1cac4@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/1079157175f5f64eedd640d7604e8d6227287d9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/e029eba1cac43b58202f87b0ff35a35cf9534850
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Did not test with python3.
 ---
- pkgs/tools/graphics/appleseed/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/servers/nosql/cassandra/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/appleseed/default.nix b/pkgs/tools/graphics/appleseed/default.nix
-index 1436aacad099..efa46b3b608a 100644
---- a/pkgs/tools/graphics/appleseed/default.nix
-+++ b/pkgs/tools/graphics/appleseed/default.nix
-@@ -1,11 +1,12 @@
- { lib, stdenv, fetchFromGitHub, cmake, boost165, pkg-config, guile,
--eigen, libpng, python, libGLU, qt4, openexr, openimageio,
-+eigen, libpng, python3, libGLU, qt4, openexr, openimageio,
- opencolorio_1, xercesc, ilmbase, osl, seexpr, makeWrapper
- }:
+diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
+index cab21080a043..2d031ae9f5d2 100644
+--- a/pkgs/servers/nosql/cassandra/generic.nix
++++ b/pkgs/servers/nosql/cassandra/generic.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, python
++, python2
+ , makeWrapper
+ , gawk
+ , bash
+@@ -99,7 +99,7 @@ stdenv.mkDerivation rec {
+       fi
+     done
  
- let boost_static = boost165.override {
-   enableStatic = true;
-   enablePython = true;
-+  python = python3;
- };
- in stdenv.mkDerivation rec {
+-    wrapProgram $out/bin/cqlsh --prefix PATH : ${python}/bin
++    wrapProgram $out/bin/cqlsh --prefix PATH : ${python2}/bin
  
-@@ -20,7 +21,7 @@ in stdenv.mkDerivation rec {
-   };
-   nativeBuildInputs = [ cmake pkg-config makeWrapper ];
-   buildInputs = [
--    boost_static guile eigen libpng python
-+    boost_static guile eigen libpng python3
-     libGLU qt4 openexr openimageio opencolorio_1 xercesc
-     osl seexpr
-   ];
-@@ -59,7 +60,7 @@ in stdenv.mkDerivation rec {
-   # Work around a bug in the CMake build:
-   postInstall = ''
-     chmod a+x $out/bin/*
--    wrapProgram $out/bin/appleseed.studio --set PYTHONHOME ${python}
-+    wrapProgram $out/bin/appleseed.studio --set PYTHONHOME ${python3}
+     runHook postInstall
    '';
- }
- 
