@@ -1,34 +1,77 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tools/system: replace name with pname&version
-Date: Tue, 27 Jul 2021 17:39:39 +0000
-Message-ID: <131710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tools/system: replace name with pname&version
+Date: Tue, 27 Jul 2021 17:39:40 +0000
+Message-ID: <131710.patch.e170c652440d@nixpkgs.nixlore.dev>
+In-Reply-To: <131710@nixpkgs.nixlore.dev>
+References: <131710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131710/commits/e170c652440db5976bf44efe723c8e9e736a90ca
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#103997
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131710
-base-commit: 65584b6a0bbc82df63789b48570bb9e84d58dd29
+ pkgs/tools/system/stress/default.nix      | 5 +++--
+ pkgs/tools/system/ts/default.nix          | 6 +++---
+ pkgs/tools/system/undaemonize/default.nix | 4 +++-
+ 3 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/system/stress/default.nix b/pkgs/tools/system/stress/default.nix
+index 33fbd15c5e63..10aa285085f7 100644
+--- a/pkgs/tools/system/stress/default.nix
++++ b/pkgs/tools/system/stress/default.nix
+@@ -1,10 +1,11 @@
+ { lib, stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "stress-1.0.4";
++  pname = "stress";
++  version = "1.0.4";
+ 
+   src = fetchurl {
+-    url = "https://people.seas.harvard.edu/~apw/stress/${name}.tar.gz";
++    url = "https://people.seas.harvard.edu/~apw/stress/stress-${version}.tar.gz";
+     sha256 = "0nw210jajk38m3y7h8s130ps2qsbz7j75wab07hi2r3hlz14yzh5";
+   };
+ 
+diff --git a/pkgs/tools/system/ts/default.nix b/pkgs/tools/system/ts/default.nix
+index b954b1adc01f..df19955b6076 100644
+--- a/pkgs/tools/system/ts/default.nix
++++ b/pkgs/tools/system/ts/default.nix
+@@ -3,8 +3,8 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-
+-  name = "ts-1.0";
++  pname = "ts";
++  version = "1.0";
+ 
+   installPhase=''make install "PREFIX=$out"'';
+ 
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   src = fetchurl {
+-    url = "http://viric.name/~viric/soft/ts/${name}.tar.gz";
++    url = "https://viric.name/~viric/soft/ts/ts-${version}.tar.gz";
+     sha256 = "15dkzczx10fhl0zs9bmcgkxfbwq2znc7bpscljm4rchbzx7y6lsg";
+   };
+ 
+diff --git a/pkgs/tools/system/undaemonize/default.nix b/pkgs/tools/system/undaemonize/default.nix
+index 45e7a8d6d628..50ae366d10bd 100644
+--- a/pkgs/tools/system/undaemonize/default.nix
++++ b/pkgs/tools/system/undaemonize/default.nix
+@@ -1,7 +1,9 @@
+ { lib, stdenv, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation {
+-  name = "undaemonize-2017-07-11";
++  pname = "undaemonize";
++  version = "unstable-2017-07-11";
++
+   src = fetchFromGitHub {
+     repo = "undaemonize";
+     owner = "nickstenning";
