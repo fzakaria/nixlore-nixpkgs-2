@@ -1,34 +1,104 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Vanilla" <neko@hydev.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtscrcpy: init at 1.7.0
-Date: Tue, 27 Jul 2021 11:51:41 +0000
-Message-ID: <131674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtscrcpy: init at 1.7.0
+Date: Tue, 27 Jul 2021 11:51:42 +0000
+Message-ID: <131674.patch.d896f0d8e02d@nixpkgs.nixlore.dev>
+In-Reply-To: <131674@nixpkgs.nixlore.dev>
+References: <131674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131674/commits/d896f0d8e02d3a251e595761807eb9656a221685
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Android real-time display control software.
-(GUI front end of [scrcpy](https://github.com/NixOS/nixpkgs/blob/nixos-21.05/pkgs/misc/scrcpy/default.nix#L58))
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131674
-base-commit: 743a80755051680d4b305d52809e7b8cc71630d2
+ pkgs/misc/qtscrcpy/default.nix  | 65 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/misc/qtscrcpy/default.nix
+
+diff --git a/pkgs/misc/qtscrcpy/default.nix b/pkgs/misc/qtscrcpy/default.nix
+new file mode 100644
+index 000000000000..efd7b1083d86
+--- /dev/null
++++ b/pkgs/misc/qtscrcpy/default.nix
+@@ -0,0 +1,65 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, qttools
++, qtx11extras
++, ffmpeg
++, wrapQtAppsHook
++, copyDesktopItems
++, android-tools
++, makeDesktopItem
++, lib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "qtscrcpy";
++  version = "1.7.0";
++
++  src = fetchFromGitHub {
++    owner = "barry-ran";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-2d7AIUra7Uc/N0Ako8JYo07GUTPNgorxl2hmeDJOGPU=";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook copyDesktopItems ];
++  buildInputs = [ qttools qtx11extras ffmpeg ];
++
++  postPatch = ''
++    substituteInPlace ./QtScrcpy/main.cpp \
++      --replace "../../../third_party/adb/linux/adb" "${android-tools.out}/bin/adb" \
++      --replace "../../../third_party/scrcpy-server" "$out/scrcpy-server"
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin/
++    cp ../output/linux/release/QtScrcpy $out/bin/
++    cp ${src}/third_party/scrcpy-server $out/
++    mkdir -p $out/share/pixmaps/
++    cp ${src}/backup/logo.png $out/share/pixmaps/${pname}.png
++    runHook postInstall
++  '';
++
++  # https://aur.archlinux.org/cgit/aur.git/tree/qtscrcpy.desktop?h=qtscrcpy
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      type = "Application";
++      icon = pname;
++      desktopName = "QtScrcpy";
++      exec = "QtScrcpy";
++      terminal = false;
++      categories = "Development;Utility";
++      comment = "Android real-time screencast control tool";
++    })
++  ];
++
++  meta = with lib; {
++    description = "Android real-time display control software";
++    homepage = "https://github.com/barry-ran/QtScrcpy";
++    license = licenses.asl20;
++    maintainers = [ maintainers.vanilla ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92d65da09785..8353878d20bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26052,6 +26052,8 @@ in
+ 
+   qemacs = callPackage ../applications/editors/qemacs { };
+ 
++  qtscrcpy = libsForQt5.callPackage ../misc/qtscrcpy { };
++
+   rssguard = libsForQt5.callPackage ../applications/networking/feedreaders/rssguard { };
+ 
+   scudcloud = callPackage ../applications/networking/instant-messengers/scudcloud { };
