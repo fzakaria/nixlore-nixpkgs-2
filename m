@@ -1,38 +1,31 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/47] seexpr: stay with python2
-Date: Tue, 27 Jul 2021 18:37:33 +0000
-Message-ID: <131719.patch.95cdecf2c2dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/47] gdcm: python is only used when called from python-packages.nix
+Date: Tue, 27 Jul 2021 18:37:34 +0000
+Message-ID: <131719.patch.8fab49cd7bbc@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/95cdecf2c2ddd45fac5682bb925c238c98fd5c34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/8fab49cd7bbcf3b7db5aa37ca7a75d87285584b2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/seexpr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gdcm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/seexpr/default.nix b/pkgs/development/compilers/seexpr/default.nix
-index 7fc1fc7b1b6d..5dfa08c45727 100644
---- a/pkgs/development/compilers/seexpr/default.nix
-+++ b/pkgs/development/compilers/seexpr/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, cmake, libpng, zlib, qt4,
--bison, flex, libGLU, pythonPackages
-+bison, flex, libGLU, python2Packages
+diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
+index 86d80a529d59..af4a5a38f7eb 100644
+--- a/pkgs/development/libraries/gdcm/default.nix
++++ b/pkgs/development/libraries/gdcm/default.nix
+@@ -7,7 +7,7 @@
+ , ApplicationServices
+ , Cocoa
+ , enablePython ? false
+-, python
++, python ? null
+ , swig
  }:
  
- stdenv.mkDerivation {
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
-   };
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ libGLU libpng zlib qt4 pythonPackages.pyqt4 bison flex ];
-+  buildInputs = [ libGLU libpng zlib qt4 python2Packages.pyqt4 bison flex ];
-   meta = with lib; {
-     description = "Embeddable expression evaluation engine from Disney Animation";
-     homepage = "https://www.disneyanimation.com/technology/seexpr.html";
