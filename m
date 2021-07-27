@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-storage-blob: 12.7.1 -> 12.8.0
+Subject: Re: [PATCH 0/1] python38Packages.blessed: 1.17.12 -> 1.18.0
 Date: Tue, 27 Jul 2021 05:56:42 +0000
-Message-ID: <115749.closed.1627365402@nixpkgs.nixlore.dev>
-In-Reply-To: <115749@nixpkgs.nixlore.dev>
-References: <115749@nixpkgs.nixlore.dev>
+Message-ID: <115765.closed.1627365402@nixpkgs.nixlore.dev>
+In-Reply-To: <115765@nixpkgs.nixlore.dev>
+References: <115765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115765
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
