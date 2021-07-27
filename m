@@ -1,46 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/47] lyx: use python3
-Date: Tue, 27 Jul 2021 18:37:52 +0000
-Message-ID: <131719.patch.fce33c36b10d@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/47] llvmPackages_rocm: use python3
+Date: Tue, 27 Jul 2021 18:37:53 +0000
+Message-ID: <131719.patch.e95ca01176da@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/fce33c36b10d70368d541b4f52d51c1d3034f08f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/e95ca01176dadd1d5fe4b98876ba6ab43df12d8c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/lyx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/llvm/rocm/clang.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/lyx/default.nix b/pkgs/applications/misc/lyx/default.nix
-index 7cab86df9671..e736c235c457 100644
---- a/pkgs/applications/misc/lyx/default.nix
-+++ b/pkgs/applications/misc/lyx/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, lib, mkDerivation, pkg-config, python, file, bc
-+{ fetchurl, lib, mkDerivation, pkg-config, python3, file, bc
- , qtbase, qtsvg, hunspell, makeWrapper #, mythes, boost
- }:
+diff --git a/pkgs/development/compilers/llvm/rocm/clang.nix b/pkgs/development/compilers/llvm/rocm/clang.nix
+index 45c0bfda1922..d6bfd07d444e 100644
+--- a/pkgs/development/compilers/llvm/rocm/clang.nix
++++ b/pkgs/development/compilers/llvm/rocm/clang.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv
+ , fetchFromGitHub
+ , cmake
+-, python
++, python3
+ , llvm
+ , clang-tools-extra_src ? null
+ , lld
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
  
-@@ -14,7 +14,7 @@ mkDerivation rec {
-   # LaTeX is used from $PATH, as people often want to have it with extra pkgs
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
--    qtbase qtsvg python file/*for libmagic*/ bc
-+    qtbase qtsvg python3 file/*for libmagic*/ bc
-     hunspell makeWrapper # enchant
-   ];
+   pname = "clang";
  
-@@ -31,7 +31,7 @@ mkDerivation rec {
+-  nativeBuildInputs = [ cmake python ];
++  nativeBuildInputs = [ cmake python3 ];
  
-   # python is run during runtime to do various tasks
-   qtWrapperArgs = [
--    " --prefix PATH : ${python}/bin"
-+    " --prefix PATH : ${python3}/bin"
-   ];
+   buildInputs = [ llvm ];
  
-   meta = with lib; {
