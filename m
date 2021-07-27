@@ -1,39 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] blockchains.bitcoin-abc: cleanup, format
-Date: Tue, 27 Jul 2021 13:36:59 +0000
-Message-ID: <131686.patch.9f6f2ea74e70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] blockchains: format, cleanup
+Date: Tue, 27 Jul 2021 13:37:00 +0000
+Message-ID: <131686.patch.abce989b6c9a@nixpkgs.nixlore.dev>
 In-Reply-To: <131686@nixpkgs.nixlore.dev>
 References: <131686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131686/commits/9f6f2ea74e70874c4a95e79990810bc34006515f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131686/commits/abce989b6c9a5ce4fa2951e821978b84efd7d018
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/bitcoin-abc.nix | 52 ++++++++++++++-----
- 1 file changed, 39 insertions(+), 13 deletions(-)
+ .../blockchains/bitcoin-classic.nix           | 50 +++++++++++++------
+ 1 file changed, 35 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/bitcoin-abc.nix b/pkgs/applications/blockchains/bitcoin-abc.nix
-index 446aafab8cee..6f1734bbc135 100644
---- a/pkgs/applications/blockchains/bitcoin-abc.nix
-+++ b/pkgs/applications/blockchains/bitcoin-abc.nix
-@@ -1,12 +1,28 @@
--{ lib, stdenv, mkDerivation, fetchFromGitHub, pkg-config, cmake, openssl, db53, boost
--, zlib, miniupnpc, qtbase ? null , qttools ? null, util-linux, protobuf, qrencode, libevent
--, withGui, python3, jemalloc, zeromq4 }:
+diff --git a/pkgs/applications/blockchains/bitcoin-classic.nix b/pkgs/applications/blockchains/bitcoin-classic.nix
+index f578313323c0..533e3c7dca6e 100644
+--- a/pkgs/applications/blockchains/bitcoin-classic.nix
++++ b/pkgs/applications/blockchains/bitcoin-classic.nix
+@@ -1,12 +1,24 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook, openssl, db48, boost
+-, zlib, miniupnpc, qtbase ? null, qttools ? null, util-linux, protobuf, qrencode, libevent
+-, withGui }:
 -
 -with lib;
 +{ lib
 +, stdenv
-+, mkDerivation
 +, fetchFromGitHub
 +, pkg-config
-+, cmake
++, autoreconfHook
 +, openssl
-+, db53
++, db48
 +, boost
 +, zlib
 +, miniupnpc
@@ -44,53 +43,51 @@ index 446aafab8cee..6f1734bbc135 100644
 +, qrencode
 +, libevent
 +, withGui
-+, python3
-+, jemalloc
-+, zeromq4
 +}:
  
- mkDerivation rec {
+ stdenv.mkDerivation rec {
 -
--  name = "bitcoin" + (toString (optional (!withGui) "d")) + "-abc-" + version;
-+  pname = "bitcoin" + lib.optionalString (!withGui) "d" + "-abc";
-   version = "0.21.13";
+-  name = "bitcoin" + (toString (optional (!withGui) "d")) + "-classic-" + version;
++  pname = "bitcoin" + lib.optionalString (!withGui) "d" + "-classic";
+   version = "1.3.8uahf";
  
    src = fetchFromGitHub {
-@@ -19,11 +35,21 @@ mkDerivation rec {
-   patches = [ ./fix-bitcoin-qt-build.patch ];
+@@ -17,22 +29,30 @@ stdenv.mkDerivation rec {
+   };
  
-   nativeBuildInputs = [ pkg-config cmake ];
--  buildInputs = [ openssl db53 boost zlib python3 jemalloc zeromq4
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+-  buildInputs = [ openssl db48 boost zlib
 -                  miniupnpc util-linux protobuf libevent ]
 -                  ++ optionals withGui [ qtbase qttools qrencode ];
 +  buildInputs = [
 +    openssl
-+    db53
++    db48
 +    boost
 +    zlib
-+    python3
-+    jemalloc
-+    zeromq4
 +    miniupnpc
 +    util-linux
 +    protobuf
 +    libevent
 +  ] ++ lib.optionals withGui [ qtbase qttools qrencode ];
  
--  cmakeFlags = optionals (!withGui) [
-+  cmakeFlags = lib.optionals (!withGui) [
-     "-DBUILD_BITCOIN_QT=OFF"
-   ];
+   configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
+-                     ++ optionals withGui [ "--with-gui=qt5"
+-                                            "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
+-                                          ];
++    ++ lib.optionals withGui [
++    "--with-gui=qt5"
++    "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
++  ];
  
-@@ -32,9 +58,9 @@ mkDerivation rec {
-     find ./. -type f -iname "*.sh" -exec chmod +x {} \;
-   '';
+   enableParallelBuilding = true;
+ 
+   dontWrapQtApps = true;
  
 -  meta = {
 +  meta = with lib; {
-     description = "Peer-to-peer electronic cash system (Cash client)";
+     description = "Peer-to-peer electronic cash system (Classic client)";
 -    longDescription= ''
 +    longDescription = ''
-       Bitcoin ABC is the name of open source software which enables the use of Bitcoin.
-       It is designed to facilite a hard fork to increase Bitcoin's block size limit.
-       "ABC" stands for "Adjustable Blocksize Cap".
+       Bitcoin is a free open source peer-to-peer electronic cash system that is
+       completely decentralized, without the need for a central server or trusted
+       parties. Users hold the crypto keys to their own money and transact directly
