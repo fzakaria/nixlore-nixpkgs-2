@@ -1,17 +1,33 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "edlimerkaj" <edlimerkaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgpgerror: fix cross-compilation
-Date: Tue, 27 Jul 2021 10:11:17 +0000
-Message-ID: <131653.c887387449@nixpkgs.nixlore.dev>
-In-Reply-To: <131653@nixpkgs.nixlore.dev>
-References: <131653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add version 3.2.169 of jx
+Date: Tue, 27 Jul 2021 10:12:56 +0000
+Message-ID: <131664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131653#issuecomment-887387449
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131664
+X-GitHub-Login: edlimerkaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made it unconditional as requested.
+###### Motivation for this change
 
-@ofborg build libgpgerror pkgsCross.aarch64-multiplatform.libgpgerror
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131664
+base-commit: d52c2a7cd4399fff81d129fb887f6388948c118d
