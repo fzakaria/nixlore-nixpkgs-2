@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiorpcx: 0.18.7 -> 0.22.1
-Date: Tue, 27 Jul 2021 17:55:29 +0000
-Message-ID: <131704.c887713527@nixpkgs.nixlore.dev>
-In-Reply-To: <131704@nixpkgs.nixlore.dev>
-References: <131704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgit: support cross-compilation
+Date: Tue, 27 Jul 2021 17:55:48 +0000
+Message-ID: <131705.r716215292@nixpkgs.nixlore.dev>
+In-Reply-To: <131705@nixpkgs.nixlore.dev>
+References: <131705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131704#issuecomment-887713527
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131705#pullrequestreview-716215292
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131704` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- charge-lnd
-- python38Packages.aiorpcx
-- python39Packages.aiorpcx
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
