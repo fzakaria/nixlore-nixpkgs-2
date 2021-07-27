@@ -1,42 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/47] libsigrok: python bindings need additional work so remove python
-Date: Tue, 27 Jul 2021 18:37:44 +0000
-Message-ID: <131719.patch.9695d86309eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/47] libsystemtap: python2 is needed
+Date: Tue, 27 Jul 2021 18:37:45 +0000
+Message-ID: <131719.patch.f9697608d7ef@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/9695d86309ebb0371f8d6ca1d0f41055c5fd8487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/f9697608d7ef3708dd740b3e313861f7764f4958
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/libsigrok/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libsystemtap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/libsigrok/default.nix b/pkgs/development/tools/libsigrok/default.nix
-index 7f32b0bd7162..7b9ebd57391a 100644
---- a/pkgs/development/tools/libsigrok/default.nix
-+++ b/pkgs/development/tools/libsigrok/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, pkg-config, libzip, glib, libusb1, libftdi1, check
--, libserialport, librevisa, doxygen, glibmm, python
-+, libserialport, librevisa, doxygen, glibmm
- , version ? "0.5.1", sha256 ? "171b553dir5gn6w4f7n37waqk62nq2kf1jykx4ifjacdz5xdw3z4"
- }:
+diff --git a/pkgs/development/libraries/libsystemtap/default.nix b/pkgs/development/libraries/libsystemtap/default.nix
+index 1ce7ef58c886..17ac533732f9 100644
+--- a/pkgs/development/libraries/libsystemtap/default.nix
++++ b/pkgs/development/libraries/libsystemtap/default.nix
+@@ -1,4 +1,4 @@
+-{lib, stdenv, fetchgit, gettext, python, elfutils}:
++{lib, stdenv, fetchgit, gettext, python2, elfutils}:
  
-@@ -19,9 +19,11 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation {
+   pname = "libsystemtap";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation {
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libzip glib libusb1 libftdi1 check libserialport
--    librevisa doxygen glibmm python
-+    librevisa doxygen glibmm
-   ];
+   dontBuild = true;
  
-+  strictDeps = true;
-+
-   postInstall = ''
-     mkdir -p "$out/share/sigrok-firmware/"
-     tar --strip-components=1 -xvf "${firmware}" -C "$out/share/sigrok-firmware/"
+-  nativeBuildInputs = [ gettext python elfutils ];
++  nativeBuildInputs = [ gettext python2 elfutils ];
+ 
+   installPhase = ''
+     mkdir -p $out/include
