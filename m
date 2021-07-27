@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] systemd v249
-Date: Tue, 27 Jul 2021 05:46:54 +0000
-Message-ID: <131618.rc677136043@nixpkgs.nixlore.dev>
-In-Reply-To: <131618.patch.64556974b667@nixpkgs.nixlore.dev>
-References: <131618@nixpkgs.nixlore.dev> <131618.patch.64556974b667@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jul 2021 05:48:04 +0000
+Message-ID: <131618.rc677136562@nixpkgs.nixlore.dev>
+In-Reply-To: <131618.rc677136043@nixpkgs.nixlore.dev>
+References: <131618@nixpkgs.nixlore.dev> <131618.rc677136043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#discussion_r677136043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#discussion_r677136562
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ./0020-core-respect-install_sysconfdir_samples-in-meson-fil.patch
 > +    ./0021-login-respect-install_sysconfdir_samples-in-meson-fi.patch
 
-Did you forgot to add these patches?
+You can also use fetchpatch with a commit, it won't change on rebase of your pr.
