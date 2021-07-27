@@ -1,70 +1,34 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corepaint: init at 4.2.0
-Date: Tue, 27 Jul 2021 18:34:29 +0000
-Message-ID: <131717.patch.2fdb952876dc@nixpkgs.nixlore.dev>
-In-Reply-To: <131717@nixpkgs.nixlore.dev>
-References: <131717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tools/package-management: replace name with pname&version
+Date: Tue, 27 Jul 2021 18:36:38 +0000
+Message-ID: <131718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131717/commits/2fdb952876dcc9af5f8b0f1e6b54791450c919c7
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131718
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/corepaint/default.nix            | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/graphics/corepaint/default.nix
+###### Motivation for this change
+#103997
 
-diff --git a/pkgs/applications/graphics/corepaint/default.nix b/pkgs/applications/graphics/corepaint/default.nix
-new file mode 100644
-index 000000000000..5c709cff5e90
---- /dev/null
-+++ b/pkgs/applications/graphics/corepaint/default.nix
-@@ -0,0 +1,31 @@
-+{ mkDerivation, lib, fetchFromGitLab, qtbase, libcprime, cmake, ninja }:
-+
-+mkDerivation rec {
-+  pname = "corepaint";
-+  version = "4.2.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "cubocore/coreapps";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-nATraYm7FZEXoNWgXt1G86KdrAvRgM358F+YdfWcnkg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    libcprime
-+  ];
-+
-+  meta = with lib; {
-+    description = "A paint app from the C Suite";
-+    homepage = "https://gitlab.com/cubocore/coreapps/corepaint";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ dan4ik605743 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ab47db86f9e..5ae89d7c3b73 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3914,6 +3914,8 @@ in
- 
-   corehunt = libsForQt5.callPackage ../applications/misc/corehunt { };
- 
-+  corepaint = libsForQt5.callPackage ../applications/graphics/corepaint { };
-+
-   certstrap = callPackage ../tools/security/certstrap { };
- 
-   cfssl = callPackage ../tools/security/cfssl { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131718
+base-commit: d0796a6c6779bda9addfccc07f00565e8c9a897c
