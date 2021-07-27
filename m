@@ -1,49 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.async-dns: 1.1.10 -> 2.0.0
-Date: Tue, 27 Jul 2021 12:41:00 +0000
-Message-ID: <131680.patch.053e4d104a66@nixpkgs.nixlore.dev>
-In-Reply-To: <131680@nixpkgs.nixlore.dev>
-References: <131680@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] bash: default to 5
+Date: Tue, 27 Jul 2021 12:41:53 +0000
+Message-ID: <131681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131680/commits/053e4d104a665be901a67f1d0874b7e7948c81a3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/async-dns/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/async-dns/default.nix b/pkgs/development/python-modules/async-dns/default.nix
-index 3067269aac9f..375e72d24fdd 100644
---- a/pkgs/development/python-modules/async-dns/default.nix
-+++ b/pkgs/development/python-modules/async-dns/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "async-dns";
--  version = "1.1.10";
-+  version = "2.0.0";
-   disabled = pythonOlder "3.6";
-   format = "pyproject";
- 
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "gera2ld";
-     repo = "async_dns";
-     rev = "v${version}";
--    sha256 = "1yxmdlf2n66kp2mprsd4bvfsf63l4c4cfkjm2rm063pmlifz2fvj";
-+    sha256 = "0vn7hxvpzikd7q61a27fwzal4lwsra2063awyr6fjpy6lh3cjdwf";
-   };
- 
-   nativeBuildInputs = [
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   checkPhase = ''
-     export HOME=$TMPDIR
-     # Test needs network access
--    rm tests/test_resolver.py
-+    rm -r tests/resolver
-     ${python.interpreter} -m unittest
-   '';
- 
+This is just a test to see if defaulting to bash 5 and removing old bash 4.4 works properly.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131681
+base-commit: 47da9ffbd3864f1559f11bbc4e0830b57926d97b
