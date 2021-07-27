@@ -1,73 +1,33 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corekeyboard: init at 4.2.0
-Date: Tue, 27 Jul 2021 18:18:26 +0000
-Message-ID: <131713.patch.503821e3a00e@nixpkgs.nixlore.dev>
-In-Reply-To: <131713@nixpkgs.nixlore.dev>
-References: <131713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumDev: 93.0.4577.8 -> 93.0.4577.15
+Date: Tue, 27 Jul 2021 18:24:02 +0000
+Message-ID: <131714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131713/commits/503821e3a00e016621773f2fc78ef83c538fdb67
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131714
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/corekeyboard/default.nix             | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/applications/misc/corekeyboard/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/corekeyboard/default.nix b/pkgs/applications/misc/corekeyboard/default.nix
-new file mode 100644
-index 000000000000..e88969ec2b14
---- /dev/null
-+++ b/pkgs/applications/misc/corekeyboard/default.nix
-@@ -0,0 +1,34 @@
-+{ mkDerivation, lib, fetchFromGitLab, qtbase, qtx11extras, libcprime, xorg, cmake, ninja }:
-+
-+mkDerivation rec {
-+  pname = "corekeyboard";
-+  version = "4.2.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "cubocore/coreapps";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-0CbQ43BN4ORvtxs6FwNkgk/0jcVdFJq/tqvjUGYanM4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    qtx11extras
-+    xorg.libXtst
-+    xorg.libX11
-+    libcprime
-+  ];
-+
-+  meta = with lib; {
-+    description = "A virtual keyboard for X11 from the C Suite";
-+    homepage = "https://gitlab.com/cubocore/coreapps/corekeyboard";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ dan4ik605743 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ab47db86f9e..67d877a63237 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3914,6 +3914,8 @@ in
- 
-   corehunt = libsForQt5.callPackage ../applications/misc/corehunt { };
- 
-+  corekeyboard = libsForQt5.callPackage ../applications/misc/corekeyboard { };
-+
-   certstrap = callPackage ../tools/security/certstrap { };
- 
-   cfssl = callPackage ../tools/security/cfssl { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131714
+base-commit: d71d1915bf40fc6f81ed4f80618613f59b84c9a9
