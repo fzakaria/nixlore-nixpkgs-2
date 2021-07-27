@@ -1,45 +1,42 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] nwjs: remove phases
-Date: Tue, 27 Jul 2021 12:43:02 +0000
-Message-ID: <131682.patch.768623e437fc@nixpkgs.nixlore.dev>
-In-Reply-To: <131682@nixpkgs.nixlore.dev>
-References: <131682@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] findomain: 4.3.0 -> 5.0.0
+Date: Tue, 27 Jul 2021 12:43:03 +0000
+Message-ID: <131681.patch.4abb57f19bcf@nixpkgs.nixlore.dev>
+In-Reply-To: <131681@nixpkgs.nixlore.dev>
+References: <131681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131682/commits/768623e437fc37fb7f6d6b8afefea5e09c98d931
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681/commits/4abb57f19bcf2e58a9852c54501a4c6424e1f8da
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/node-webkit/nw12.nix | 2 --
- pkgs/development/tools/nwjs/default.nix     | 2 --
- 2 files changed, 4 deletions(-)
+ pkgs/tools/networking/findomain/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/node-webkit/nw12.nix b/pkgs/development/tools/node-webkit/nw12.nix
-index f5276510e612..da85be926715 100644
---- a/pkgs/development/tools/node-webkit/nw12.nix
-+++ b/pkgs/development/tools/node-webkit/nw12.nix
-@@ -30,8 +30,6 @@ in stdenv.mkDerivation rec {
-       "117gx6yjbcya64yg2vybcfyp591sid209pg8a33k9afbsmgz684c";
+diff --git a/pkgs/tools/networking/findomain/default.nix b/pkgs/tools/networking/findomain/default.nix
+index 018a210e4aa2..37499757e757 100644
+--- a/pkgs/tools/networking/findomain/default.nix
++++ b/pkgs/tools/networking/findomain/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "findomain";
+-  version = "4.3.0";
++  version = "5.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Edu4rdSHL";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-UC70XmhAVf2a2QO9bkIRE5vEsWyIA0DudZfKraNffGY=";
++    sha256 = "sha256-xuabmlpejQVN8pYCNa97aL2IJUAgV7zLXpkEIp9SZRI=";
    };
  
--  phases = [ "unpackPhase" "installPhase" ];
--
-   installPhase = ''
-     mkdir -p $out/share/nwjs
-     cp -R * $out/share/nwjs
-diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
-index 7d0175ac912a..2ca79410b85b 100644
---- a/pkgs/development/tools/nwjs/default.nix
-+++ b/pkgs/development/tools/nwjs/default.nix
-@@ -47,8 +47,6 @@ in stdenv.mkDerivation rec {
-       "0nlpdz76k1p1pq4xygfr2an91m0d7p5fjyg2xhiggyy8b7sp4964";
-   };
+-  cargoSha256 = "sha256-Cdfh3smX6UjiG29L9hG22bOQQIjaNrv+okl153mIiso=";
++  cargoSha256 = "sha256-hrgTWB5D0eKmfuR+lrMN4mx6yGomHe/jUJxw2uyrjHg=";
  
--  phases = [ "unpackPhase" "installPhase" ];
--
-   # we have runtime deps like sqlite3 that should remain
-   dontPatchELF = true;
- 
+   nativeBuildInputs = [ installShellFiles perl ];
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
