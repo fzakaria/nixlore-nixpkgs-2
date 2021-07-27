@@ -1,36 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.emoji: 1.4.0 -> 1.4.1
-Date: Tue, 27 Jul 2021 17:22:17 +0000
-Message-ID: <131707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.emoji: 1.4.0 -> 1.4.1
+Date: Tue, 27 Jul 2021 17:22:18 +0000
+Message-ID: <131707.patch.6b892752a0ae@nixpkgs.nixlore.dev>
+In-Reply-To: <131707@nixpkgs.nixlore.dev>
+References: <131707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131707/commits/6b892752a0aeeb8fb89d8f86921367d0e93a53e9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.4.1
-
-Change log: https://github.com/carpedm20/emoji/releases/tag/v.1.4.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131707
-base-commit: 407ef1dc6f91f9ecf7f61e4dfaedcde052f2bd17
+ pkgs/development/python-modules/emoji/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/emoji/default.nix b/pkgs/development/python-modules/emoji/default.nix
+index 67c9c7a1abd0..97a969abf16f 100644
+--- a/pkgs/development/python-modules/emoji/default.nix
++++ b/pkgs/development/python-modules/emoji/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "emoji";
+-  version = "1.4.0";
++  version = "1.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "carpedm20";
+     repo = pname;
+     rev = "v.${version}";
+-    sha256 = "0xksxdld20sh3c2s6pry1fm2br9xq8ypdq5pf971fpg5pk2f4iy9";
++    sha256 = "0gakvh8hfmfdjyp46bl18b2zm3grm3k5shiqrpzqlipbaxb7ifrk";
+   };
+ 
+   checkInputs = [
