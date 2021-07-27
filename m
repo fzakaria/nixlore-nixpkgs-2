@@ -1,23 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lisp-packages.nix: update Nyxt
-Date: Tue, 27 Jul 2021 12:56:45 +0000
-Message-ID: <131665.rc677422518@nixpkgs.nixlore.dev>
-In-Reply-To: <131665.rc677414128@nixpkgs.nixlore.dev>
-References: <131665@nixpkgs.nixlore.dev> <131665.rc677414128@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jul 2021 12:58:22 +0000
+Message-ID: <131665.c887489904@nixpkgs.nixlore.dev>
+In-Reply-To: <131665@nixpkgs.nixlore.dev>
+References: <131665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131665#discussion_r677422518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131665#issuecomment-887489904
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
-> @@ -194,7 +194,7 @@ let lispPackages = rec {
->        owner = "atlas-engineer";
->        repo = "nyxt";
->        rev = "${version}";
-> -      sha256 = "sha256-eSRNfzkAzGTorLjdHo1LQEKLx4ASdv3RGXIFZ5WFIXk=";
-> +      sha256 = "sha256:0kzm05swhyb197cjfd3iglf60b997sx7v95yxzyq483jxqbcxm0r";
-
-I think the long-term plan is SRI hashes everywhere, so moving away from SRI seems not necessary?.
+I am not exactly eager to edit generated files, and putting the real version into overrides sounds «update-forgetting-prone»… So I guess globally the way to go is to add cl-webkit2-nyxt in lispPackages that overrides the Quicklisp-converted version.
