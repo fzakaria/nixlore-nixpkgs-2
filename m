@@ -1,35 +1,49 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dbus-next: 0.2.2 -> 0.2.3
-Date: Tue, 27 Jul 2021 20:03:02 +0000
-Message-ID: <131728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dbus-next: 0.2.2 -> 0.2.3
+Date: Tue, 27 Jul 2021 20:03:03 +0000
+Message-ID: <131728.patch.1b924f3de758@nixpkgs.nixlore.dev>
+In-Reply-To: <131728@nixpkgs.nixlore.dev>
+References: <131728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131728/commits/1b924f3de758c81f3c86e89cd01742fadfdf1da8
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131728
-base-commit: 16b7e4900ebb66db4414694f91a7c22214a16440
+ pkgs/development/python-modules/dbus-next/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dbus-next/default.nix b/pkgs/development/python-modules/dbus-next/default.nix
+index ba27b633fefd..4786d8af0ddc 100644
+--- a/pkgs/development/python-modules/dbus-next/default.nix
++++ b/pkgs/development/python-modules/dbus-next/default.nix
+@@ -2,23 +2,22 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , python
+-, dbus, dbus-python, pytest, pytest-cov, pytest-asyncio, pytest-timeout
++, dbus, pytest, pytest-cov, pytest-asyncio, pytest-timeout
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dbus-next";
+-  version = "0.2.2";
++  version = "0.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "altdesktop";
+     repo = "python-dbus-next";
+     rev = "v${version}";
+-    sha256 = "0x78ghkci4las13gwbrm8fzg671lx1q2cn8h0f64ki8yag1myia1";
++    sha256 = "sha256-EKEQZFRUe+E65Z6DNCJFL5uCI5kbXrN7Tzd4O0X5Cqo=";
+   };
+ 
+   checkInputs = [
+     dbus
+-    dbus-python
+     pytest
+     pytest-cov
+     pytest-asyncio
