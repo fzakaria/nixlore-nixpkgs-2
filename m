@@ -1,42 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "remexre" <remexre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 0.173.2 -> 0.174.1
-Date: Tue, 27 Jul 2021 02:42:18 +0000
-Message-ID: <131638.patch.38c9692f9a47@nixpkgs.nixlore.dev>
-In-Reply-To: <131638@nixpkgs.nixlore.dev>
-References: <131638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vlc: add ncurses support
+Date: Tue, 27 Jul 2021 03:02:58 +0000
+Message-ID: <131639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131638/commits/38c9692f9a476091f590cb8ca07c1af30e809293
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131639
+X-GitHub-Login: remexre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goreleaser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This allows building the nvlc program, resolving #130119.
 
-diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-index 5e805920b68a..d2446829b289 100644
---- a/pkgs/tools/misc/goreleaser/default.nix
-+++ b/pkgs/tools/misc/goreleaser/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "goreleaser";
--  version = "0.173.2";
-+  version = "0.174.1";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-X7Tj50A0CwkGUyKGsCj6LBAlNZwMhFk/gDEgG1KNjx0=";
-+    sha256 = "sha256-oHH5/w1G0xlhmnUe6/qS0++qtBdDd6dUw6JfWYAWIh8=";
-   };
- 
--  vendorSha256 = "sha256-yX8Ffdzq22JHA2owtHurH8AEgqPgPjz+N06oD5ZiZmM=";
-+  vendorSha256 = "sha256-P91wi2Fqo9+Yccqoqmsx0IbjSGUpiKIh7uOsgsR9c+0=";
- 
-   buildFlagsArray = [
-     "-ldflags="
+###### Motivation for this change
+
+The nvlc wrapper is nice to have, and basically every distro packages it with vlc.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131639
+base-commit: 0ffdd74547be88eebd45ca6f3d5487b4a84ae232
