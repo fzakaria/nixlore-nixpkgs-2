@@ -1,43 +1,46 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] mercurial: use working patch links
-Date: Tue, 27 Jul 2021 14:14:38 +0000
-Message-ID: <131689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mercurial: fix patch links again
+Date: Tue, 27 Jul 2021 14:14:39 +0000
+Message-ID: <131689.patch.5ea98b810c0c@nixpkgs.nixlore.dev>
+In-Reply-To: <131689@nixpkgs.nixlore.dev>
+References: <131689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131689/commits/5ea98b810c0c28e86403ca28319fd355c0339f18
 X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was originally fixed in:
-https://github.com/NixOS/nixpkgs/pull/127620
+The conclusion is that Phabricator does not, in fact, generate stable
+patch links. In any case, these have landed, so we can just use the
+patches from Mercurial's hgweb instance instead, which should be more
+stable.
 
-Then we found out that phabricator apparently doesn't generate stable URLs, so it was fixed again in:
-https://github.com/NixOS/nixpkgs/commit/67444f8a393846b1431cfeb936e83a9f24725e2d
-
-It seems that these are the final stable links that can also be found in master.
-
-###### Motivation for this change
-
-mercurial can't be build without these correct links.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 67444f8a393846b1431cfeb936e83a9f24725e2d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131689
-base-commit: 0a532d8b2231d7d02700af4c4385e299508aa3fe
+ .../applications/version-management/mercurial/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+index 3caf499d31ac..492f8e46ebeb 100644
+--- a/pkgs/applications/version-management/mercurial/default.nix
++++ b/pkgs/applications/version-management/mercurial/default.nix
+@@ -20,13 +20,13 @@ in python3Packages.buildPythonApplication rec {
+   patches = [
+     # https://phab.mercurial-scm.org/D10638, needed for below patch to apply
+     (fetchpatch {
+-      url = "https://phab.mercurial-scm.org/file/data/oymk4awh2dd7q6cwjbzu/PHID-FILE-bfcr7qrp5spg42wspxpd/D10638.diff";
+-      sha256 = "0mfi324is02l7cnd3j0gbmg5rpyyqn3afg3f73flnfwmz5njqa5f";
++      url = "https://www.mercurial-scm.org/repo/hg/raw-rev/c365850b611490a5fdb235eb1cea310a542c2f84";
++      sha256 = "1gn3xvahbjdhbglffqpmj559w1bkqqsk70wqcanwv7nh972aqy9g";
+     })
+     # https://phab.mercurial-scm.org/D10639, fixes https://bz.mercurial-scm.org/show_bug.cgi?id=6514
+     (fetchpatch {
+-      url = "https://phab.mercurial-scm.org/file/data/re4uqdhtknjiacx2ogwu/PHID-FILE-4m26id65dno5gzix2ngh/D10639.diff";
+-      sha256 = "0h5ilrd2x1789fr6sf4k1mcvxdh0xdyr94yawdacw87v3x12c8cb";
++      url = "https://www.mercurial-scm.org/repo/hg/raw-rev/c8f62920f07a40af3403ba9aefa1dac8a97d53ea";
++      sha256 = "1kw0xjg2c4jby0ncarjvpa5qafsyl1wzbk6jxls4hnxlxdl53nmn";
+     })
+   ];
+ 
