@@ -1,37 +1,34 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mirage-crypto*: 0.10.2 -> 0.10.3
-Date: Tue, 27 Jul 2021 11:44:01 +0000
-Message-ID: <131673.patch.9090628f97d0@nixpkgs.nixlore.dev>
-In-Reply-To: <131673@nixpkgs.nixlore.dev>
-References: <131673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtscrcpy: init at 1.7.0
+Date: Tue, 27 Jul 2021 11:51:41 +0000
+Message-ID: <131674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131673/commits/9090628f97d0bf27a51142223d289b0a4dad20ac
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131674
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mirage/mirage-crypto/releases/tag/v0.10.3
----
- pkgs/development/ocaml-modules/mirage-crypto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Android real-time display control software.
+(GUI front end of [scrcpy](https://github.com/NixOS/nixpkgs/blob/nixos-21.05/pkgs/misc/scrcpy/default.nix#L58))
 
-diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-index b35d7cc910cb..f1ca1fef7028 100644
---- a/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-@@ -7,11 +7,11 @@ buildDunePackage rec {
-   minimumOCamlVersion = "4.08";
- 
-   pname = "mirage-crypto";
--  version = "0.10.2";
-+  version = "0.10.3";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-crypto/releases/download/v${version}/mirage-crypto-v${version}.tbz";
--    sha256 = "96c4826fa3532c9d2ba21cd5fa25df003be3df20b2cc01068b60d59e0222d906";
-+    sha256 = "a27910365d59b02c3f0e8a40d93a5b81835acf832e1ffa596ee772b41e8a900b";
-   };
- 
-   useDune2 = true;
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131674
+base-commit: 743a80755051680d4b305d52809e7b8cc71630d2
