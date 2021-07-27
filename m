@@ -1,27 +1,15 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "pb-" <pb-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecwolf: init at 1.3.3
-Date: Tue, 27 Jul 2021 20:20:25 +0000
-Message-ID: <131593.rc677771202@nixpkgs.nixlore.dev>
-In-Reply-To: <131593.rc677770102@nixpkgs.nixlore.dev>
-References: <131593@nixpkgs.nixlore.dev> <131593.rc677770102@nixpkgs.nixlore.dev>
+Subject: Re: clj of pkgs.clojure broken?
+Date: Tue, 27 Jul 2021 20:35:21 +0000
+Message-ID: <131706.c887816717@nixpkgs.nixlore.dev>
+In-Reply-To: <131706@nixpkgs.nixlore.dev>
+References: <131706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131593#discussion_r677771202
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131706#issuecomment-887816717
+X-GitHub-Login: pb-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ecwolf/default.nix b/pkgs/games/ecwolf/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Enhanched SDL-based port of Wolfenstein 3D for various platforms";
-> +    homepage = "https://maniacsvault.net/ecwolf/";
-> +    license = licenses.gpl2Plus;
-> +    maintainers = with maintainers; [ sander ];
-> +    # Darwin is untested (supported by upstream)
-> +    platforms = platforms.all;
-
-yes maybe that's better. I'll see if I can make a fix myself by trying it on my mac machine, or disable it
+I just realized this got fixed with https://github.com/NixOS/nixpkgs/commit/b38eb1b34caa474b7a16a2e61d6aaeab244696ef#diff-e64695726be3ad4e346713f7f4a0d75a2118129b1fe7f8e0f632dc2e62e1022bR37.
