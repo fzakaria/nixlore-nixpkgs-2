@@ -1,42 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxify: 0.0.3 -> 0.0.4
-Date: Tue, 27 Jul 2021 16:56:01 +0000
-Message-ID: <131701.patch.c626fec9e8db@nixpkgs.nixlore.dev>
-In-Reply-To: <131701@nixpkgs.nixlore.dev>
-References: <131701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudflared: 2021.7.0 -> 2021.7.2
+Date: Tue, 27 Jul 2021 17:00:30 +0000
+Message-ID: <131702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131701/commits/c626fec9e8db78e254bddd103fcf2b313999e72e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131702
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/proxify/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/proxify/default.nix b/pkgs/tools/networking/proxify/default.nix
-index 6a0bfcc6ee22..47e36df3ac64 100644
---- a/pkgs/tools/networking/proxify/default.nix
-+++ b/pkgs/tools/networking/proxify/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "proxify";
--  version = "0.0.3";
-+  version = "0.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "proxify";
-     rev = "v${version}";
--    sha256 = "15j2q9zrs8bdf72jgldkai3xbi4irk69wyjzv48r74rdgf2k49gn";
-+    sha256 = "0qhr51naa7ad80fsr12ka432071mfb1zq2wd852p1lyvy0mdf52s";
-   };
- 
--  vendorSha256 = "1x78n88ri8kph827k03x1q06zpbbbp7793xsvc376ljda5n6bqig";
-+  vendorSha256 = "0dynyhqh8jzmljqng1yh07r6k6zfzlsgh36rlynbdgcvjl7jdhnx";
- 
-   meta = with lib; {
-     description = "Proxy tool for HTTP/HTTPS traffic capture";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131702
+base-commit: 5d2d601899ea33342147ad92a411a333b1600d48
