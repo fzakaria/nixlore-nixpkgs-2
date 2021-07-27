@@ -1,37 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.prawcore: 2.2.0 -> 2.3.0
-Date: Tue, 27 Jul 2021 08:49:00 +0000
-Message-ID: <131656.patch.a12a482755e3@nixpkgs.nixlore.dev>
-In-Reply-To: <131656@nixpkgs.nixlore.dev>
-References: <131656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update Electron
+Date: Tue, 27 Jul 2021 08:50:26 +0000
+Message-ID: <131642.c887332763@nixpkgs.nixlore.dev>
+In-Reply-To: <131642@nixpkgs.nixlore.dev>
+References: <131642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131656/commits/a12a482755e3d333c034e9e3a37a7b7a968e033c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131642#issuecomment-887332763
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/prawcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/prawcore/default.nix b/pkgs/development/python-modules/prawcore/default.nix
-index cb72e69af77d..a115d42472a6 100644
---- a/pkgs/development/python-modules/prawcore/default.nix
-+++ b/pkgs/development/python-modules/prawcore/default.nix
-@@ -14,12 +14,12 @@
- 
- buildPythonPackage rec {
-   pname = "prawcore";
--  version = "2.2.0";
-+  version = "2.3.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bde42fad459c4dcfe0f22a18921ef4981ee7cd286ea1de3eb697ba91838c9123";
-+    sha256 = "0vgmhjddqxnz5vy70dyqvakak51fg1nk6j3xavkc83d8nzacrwfs";
-   };
- 
-   propagatedBuildInputs = [
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-131642-to-release-21.05 origin/release-21.05
+cd .worktree/backport-131642-to-release-21.05
+git checkout -b backport-131642-to-release-21.05
+ancref=$(git merge-base 69c886888368c123cf582e9343b241847e63be39 5da8361b48f4caab7995f166b7aeb3009ff33a7b)
+git cherry-pick -x $ancref..5da8361b48f4caab7995f166b7aeb3009ff33a7b
+```
