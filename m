@@ -1,34 +1,38 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mergerfs: 2.32.4 -> 2.32.6
-Date: Tue, 27 Jul 2021 01:54:41 +0000
-Message-ID: <131636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mergerfs: 2.32.4 -> 2.32.6
+Date: Tue, 27 Jul 2021 01:54:42 +0000
+Message-ID: <131636.patch.f74cb3283918@nixpkgs.nixlore.dev>
+In-Reply-To: <131636@nixpkgs.nixlore.dev>
+References: <131636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131636/commits/f74cb3283918b616c0f5b04e618619a110774f9d
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Have been running `mergerfs` for the past few days. Anything from `mergerfs-tools` though not really.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131636
-base-commit: c033ff53bbf6d02fe6d5863260a752892c2f6216
+ pkgs/tools/filesystems/mergerfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/mergerfs/default.nix b/pkgs/tools/filesystems/mergerfs/default.nix
+index 6f0a40d76afe..5af94e2efc7a 100644
+--- a/pkgs/tools/filesystems/mergerfs/default.nix
++++ b/pkgs/tools/filesystems/mergerfs/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mergerfs";
+-  version = "2.32.4";
++  version = "2.32.6";
+ 
+   src = fetchFromGitHub {
+     owner = "trapexit";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-VTnAAJWya1JLZA0gjzpUsdnO5XQP8sJzEP8qHBH+t5k=";
++    sha256 = "sha256-45KZbQuYnPbrcct5Uxo9WW3iwq5+bQKSynMarb5lkyY=";
+   };
+ 
+   nativeBuildInputs = [
