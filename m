@@ -1,38 +1,64 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/47] openjfx11: stay with python2
-Date: Tue, 27 Jul 2021 18:37:56 +0000
-Message-ID: <131719.patch.196d3b8291a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/47] maxima: use strictDeps and python3
+Date: Tue, 27 Jul 2021 18:37:57 +0000
+Message-ID: <131719.patch.8f6b07c2236e@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/196d3b8291a4dc27dc2cc789c4b4942083f885b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/8f6b07c2236eb761279bbcbc70c312adb9ae08ae
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/openjfx/11.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../science/math/maxima/default.nix           | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
-index 228dbf9b14e9..1d741fd8be2d 100644
---- a/pkgs/development/compilers/openjdk/openjfx/11.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, writeText, gradleGen, pkg-config, perl, cmake
--, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib, ffmpeg, python, ruby
-+, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib, ffmpeg, python2, ruby
- , openjdk11-bootstrap }:
+diff --git a/pkgs/applications/science/math/maxima/default.nix b/pkgs/applications/science/math/maxima/default.nix
+index 01f086c92c75..7edbeaee085c 100644
+--- a/pkgs/applications/science/math/maxima/default.nix
++++ b/pkgs/applications/science/math/maxima/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, sbcl, texinfo, perl, python, makeWrapper, autoreconfHook
++{ lib, stdenv, fetchurl, fetchpatch, sbcl, texinfo, perl, python3, makeWrapper, autoreconfHook
+ , rlwrap ? null, tk ? null, gnuplot ? null, ecl ? null, ecl-fasl ? false
+ }:
  
- let
-@@ -20,7 +20,7 @@ let
-     };
+@@ -6,9 +6,11 @@ let
+   name    = "maxima";
+   version = "5.44.0";
  
-     buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg ];
--    nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python ruby ];
-+    nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python2 ruby ];
++  lisp-compiler = if ecl-fasl then ecl else sbcl;
++
+   searchPath =
+     lib.makeBinPath
+-      (lib.filter (x: x != null) [ sbcl ecl rlwrap tk gnuplot ]);
++      (lib.filter (x: x != null) [ lisp-compiler rlwrap tk gnuplot ]);
+ in
+ stdenv.mkDerivation ({
+   inherit version;
+@@ -19,11 +21,18 @@ stdenv.mkDerivation ({
+     sha256 = "1v6jr5s6hhj6r18gfk6hgxk2qd6z1dxkrjq9ss2z1y6sqi45wgyr";
+   };
  
-     dontUseCmakeConfigure = true;
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [
++    autoreconfHook
++    lisp-compiler
++    makeWrapper
++    python3
++    texinfo
++  ];
++
++  strictDeps = true;
  
+-  buildInputs = lib.filter (x: x != null) [
+-    sbcl ecl texinfo perl python makeWrapper
+-    gnuplot   # required in the test suite
++  checkInputs = [
++    gnuplot
+   ];
+ 
+   postPatch = ''
