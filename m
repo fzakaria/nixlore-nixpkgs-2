@@ -1,40 +1,73 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] zsh-fzf-tab: unstable-2021-04-01 -> unstable-2021-08-05
-Date: Tue, 27 Jul 2021 12:42:15 +0000
-Message-ID: <131681.patch.e2b0f0ea710e@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] home-assistant: 2021.8.4 -> 2021.8.5
+Date: Tue, 27 Jul 2021 12:42:16 +0000
+Message-ID: <131681.patch.4ccee1f01274@nixpkgs.nixlore.dev>
 In-Reply-To: <131681@nixpkgs.nixlore.dev>
 References: <131681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681/commits/e2b0f0ea710e484b001fb92ab9874ac88d1fab4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681/commits/4ccee1f01274bc8b4150b2f4e272f665a2ceeec0
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bug fix
 ---
- pkgs/shells/zsh/zsh-fzf-tab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ pkgs/servers/home-assistant/frontend.nix           | 4 ++--
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-index ee0f702780f3..ccf60e6d76af 100644
---- a/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-+++ b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-@@ -4,13 +4,13 @@ let
-   INSTALL_PATH="${placeholder "out"}/share/fzf-tab";
- in stdenv.mkDerivation rec {
-   pname = "zsh-fzf-tab";
--  version = "unstable-2021-04-01";
-+  version = "unstable-2021-08-05";
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 717f83d54870..6677be105bb9 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
-   src = fetchFromGitHub {
-     owner = "Aloxaf";
-     repo = "fzf-tab";
--    rev = "0c36bdcf6a80ec009280897f07f56969f94d377e";
--    sha256 = "0ymp9ky0jlkx9b63jajvpac5g3ll8snkf8q081g0yw42b9hwpiid";
-+    rev = "89a33154707c09789177a893e5a8ebbb131d5d3d";
-+    sha256 = "1g8011ldrghbw5ibchsp0p93r31cwyx2r1z5xplksd779jw79wdx";
+ {
+-  version = "2021.8.4";
++  version = "2021.8.5";
+   components = {
+     "abode" = ps: with ps; [ abodepy ];
+     "accuweather" = ps: with ps; [ accuweather ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 87dcd3f545d0..384766852c2e 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -138,7 +138,7 @@ let
+   extraBuildInputs = extraPackages py.pkgs;
+ 
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2021.8.4";
++  hassVersion = "2021.8.5";
+ 
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -155,7 +155,7 @@ in with py.pkgs; buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    sha256 = "0xnw6a1wfk0br0lyplhbp64fqbywa3ld3ggj0czyi1c0n8pqx7cq";
++    sha256 = "0alyr87vm0szljw1lgdsv7085rl0m9r16nwdprwskhcjlwllk1bh";
    };
  
-   buildInputs = [ ncurses ];
+   # leave this in, so users don't have to constantly update their downstream patch handling
+diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
+index 72e48629a6d2..926cb48ce30e 100644
+--- a/pkgs/servers/home-assistant/frontend.nix
++++ b/pkgs/servers/home-assistant/frontend.nix
+@@ -4,11 +4,11 @@ buildPythonPackage rec {
+   # the frontend version corresponding to a specific home-assistant version can be found here
+   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
+   pname = "home-assistant-frontend";
+-  version = "20210804.0";
++  version = "20210809.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-0VCukSHI4PXAecxHc1DJSQ1GrErenNb0K4OhSIgkQbs=";
++    sha256 = "sha256-5NWNDhQ7XKK9/tC+SbpwOm2MSA2VGHLcE1ggyl6vPkc=";
+   };
+ 
+   # there is nothing to strip in this package
