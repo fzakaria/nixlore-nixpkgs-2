@@ -1,16 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemon-graph: init at 1.3.1
-Date: Tue, 27 Jul 2021 21:13:16 +0000
-Message-ID: <131736.c887838876@nixpkgs.nixlore.dev>
-In-Reply-To: <131736@nixpkgs.nixlore.dev>
-References: <131736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecwolf: init at 1.3.3
+Date: Tue, 27 Jul 2021 21:13:46 +0000
+Message-ID: <131593.rc677804728@nixpkgs.nixlore.dev>
+In-Reply-To: <131593.rc677770102@nixpkgs.nixlore.dev>
+References: <131593@nixpkgs.nixlore.dev> <131593.rc677770102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131736#issuecomment-887838876
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131593#discussion_r677804728
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/games/ecwolf/default.nix b/pkgs/games/ecwolf/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Enhanched SDL-based port of Wolfenstein 3D for various platforms";
+> +    homepage = "https://maniacsvault.net/ecwolf/";
+> +    license = licenses.gpl2Plus;
+> +    maintainers = with maintainers; [ sander ];
+> +    # Darwin is untested (supported by upstream)
+> +    platforms = platforms.all;
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+@vcunat I've managed to make it work on darwin and run it (not on the latest macOS though). Pull request here: https://github.com/NixOS/nixpkgs/pull/131735
