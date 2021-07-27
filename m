@@ -1,33 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Remove aliases
-Date: Tue, 27 Jul 2021 12:53:43 +0000
-Message-ID: <131683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] citrix-workspace: remove alias
+Date: Tue, 27 Jul 2021 12:53:44 +0000
+Message-ID: <131683.patch.2c3f2e83bf23@nixpkgs.nixlore.dev>
+In-Reply-To: <131683@nixpkgs.nixlore.dev>
+References: <131683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131683/commits/2c3f2e83bf236e93b6c00578e0847636743bae3f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131683
-base-commit: 9f87e8ff74e006f7a9270555ffec883a30247a76
+ .../networking/remote/citrix-workspace/generic.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+index 506f129d3596..8159ae251672 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/generic.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, requireFile, makeWrapper, autoPatchelfHook, wrapGAppsHook, which, more
+-, file, atk, alsa-lib, cairo, fontconfig, gdk-pixbuf, glib, gnome, gtk2-x11, gtk3
++, file, atk, alsa-lib, cairo, fontconfig, gdk-pixbuf, glib, webkitgtk, gtk2-x11, gtk3
+ , heimdal, krb5, libsoup, libvorbis, speex, openssl, zlib, xorg, pango, gtk2
+ , gnome2, mesa, nss, nspr, gtk_engines, freetype, dconf, libpng12, libxml2
+ , libjpeg, libredirect, tzdata, cacert, systemd, libcxxabi, libcxx, e2fsprogs, symlinkJoin
+@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
+     freetype
+     gdk-pixbuf
+     gnome2.gtkglext
+-    gnome.webkitgtk
++    webkitgtk
+     gtk2
+     gtk2-x11
+     gtk3
