@@ -1,33 +1,88 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "Lucas Ransan" <lucas@ransan.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] c3c: init at unstable-2021-07-30
-Date: Tue, 27 Jul 2021 17:37:17 +0000
-Message-ID: <131708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] c3c: init at unstable-2021-07-30
+Date: Tue, 27 Jul 2021 17:37:18 +0000
+Message-ID: <131708.patch.fe6caae93df3@nixpkgs.nixlore.dev>
+In-Reply-To: <131708@nixpkgs.nixlore.dev>
+References: <131708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131708/commits/fe6caae93df3e26a623cc36d547269ed1626a887
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131708
-base-commit: 0df319a820f2bbd34a5d5a67e9f4d91545de5e20
+ pkgs/development/compilers/c3c/default.nix | 47 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  4 ++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/compilers/c3c/default.nix
+
+diff --git a/pkgs/development/compilers/c3c/default.nix b/pkgs/development/compilers/c3c/default.nix
+new file mode 100644
+index 000000000000..2fa280fc898c
+--- /dev/null
++++ b/pkgs/development/compilers/c3c/default.nix
+@@ -0,0 +1,47 @@
++{ llvmPackages
++, lib
++, fetchFromGitHub
++, cmake
++, python3
++}:
++
++llvmPackages.stdenv.mkDerivation rec {
++  pname = "c3c";
++  version = "unstable-2021-07-30";
++
++  src = fetchFromGitHub {
++    owner = "c3lang";
++    repo = pname;
++    rev = "2246b641b16e581aec9059c8358858e10a548d94";
++    sha256 = "VdMKdQsedDQCnsmTxO4HnBj5GH/EThspnotvrAscSqE=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    llvmPackages.llvm
++    llvmPackages.lld
++  ];
++
++  checkInputs = [ python3 ];
++
++  doCheck = true;
++
++  checkPhase = ''
++    ( cd ../resources/testproject; ../../build/c3c build )
++    ( cd ../test; python src/tester.py ../build/c3c test_suite )
++  '';
++
++  installPhase = ''
++    install -Dm755 c3c $out/bin/c3c
++    cp -r lib $out
++  '';
++
++  meta = with lib; {
++    description = "Compiler for the C3 language";
++    homepage = "https://github.com/c3lang/c3c";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ luc65r ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 107722e6e102..a197e9e57763 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14337,6 +14337,10 @@ in
+ 
+   c2ffi = callPackage ../development/tools/misc/c2ffi { };
+ 
++  c3c = callPackage ../development/compilers/c3c {
++    llvmPackages = llvmPackages_11;
++  };
++
+   swfmill = callPackage ../tools/video/swfmill { };
+ 
+   swftools = callPackage ../tools/video/swftools {
