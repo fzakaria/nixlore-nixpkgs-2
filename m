@@ -1,32 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/47] menumaker: stay with python2
-Date: Tue, 27 Jul 2021 18:37:59 +0000
-Message-ID: <131719.patch.405307cf668e@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/47] mergerfs-tools: use python3 version of xattr
+Date: Tue, 27 Jul 2021 18:38:00 +0000
+Message-ID: <131719.patch.a6284f721df4@nixpkgs.nixlore.dev>
 In-Reply-To: <131719@nixpkgs.nixlore.dev>
 References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/405307cf668eb948323c1299f0433507e07f8d29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719/commits/a6284f721df4c7399bb1aebb12f5f97e1d9ed017
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-might work with 3, not tested.
 ---
- pkgs/applications/misc/menumaker/default.nix | 4 ++--
+ pkgs/tools/filesystems/mergerfs/tools.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/menumaker/default.nix b/pkgs/applications/misc/menumaker/default.nix
-index 086db35a5ad5..8d018a67d371 100644
---- a/pkgs/applications/misc/menumaker/default.nix
-+++ b/pkgs/applications/misc/menumaker/default.nix
-@@ -1,6 +1,6 @@
--{ lib, fetchurl, pythonPackages }:
-+{ lib, fetchurl, python2Packages }:
+diff --git a/pkgs/tools/filesystems/mergerfs/tools.nix b/pkgs/tools/filesystems/mergerfs/tools.nix
+index e559fd9d4cd0..6e11c6513dad 100644
+--- a/pkgs/tools/filesystems/mergerfs/tools.nix
++++ b/pkgs/tools/filesystems/mergerfs/tools.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, coreutils, makeWrapper
+-, rsync, python3, pythonPackages }:
++, rsync, python3 }:
  
--pythonPackages.buildPythonApplication rec {
-+python2Packages.buildPythonApplication rec {
-   pname = "menumaker";
-   version = "0.99.12";
+ stdenv.mkDerivation rec {
+   pname = "mergerfs-tools";
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   postInstall = with lib; ''
+     wrapProgram $out/bin/mergerfs.balance --prefix PATH : ${makeBinPath [ rsync ]}
+     wrapProgram $out/bin/mergerfs.dup --prefix PATH : ${makeBinPath [ rsync ]}
+-    wrapProgram $out/bin/mergerfs.mktrash --prefix PATH : ${makeBinPath [ pythonPackages.xattr ]}
++    wrapProgram $out/bin/mergerfs.mktrash --prefix PATH : ${makeBinPath [ python3.pkgs.xattr ]}
+   '';
  
+   meta = with lib; {
