@@ -1,44 +1,30 @@
 From: "Phillip Cloud" <cpcloud@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] google-compute-engine: use boto3 unconditionally
-Date: Wed, 28 Jul 2021 01:14:07 +0000
-Message-ID: <131756.patch.bf79bba342e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] google-compute-engine: disable for pythons < 3.6
+Date: Wed, 28 Jul 2021 01:14:08 +0000
+Message-ID: <131756.patch.4ea539c3817d@nixpkgs.nixlore.dev>
 In-Reply-To: <131756@nixpkgs.nixlore.dev>
 References: <131756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131756/commits/bf79bba342e381082b38e8e080e3cb1433e71346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131756/commits/4ea539c3817d325cf41cab9a202b270781ead26e
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/google-compute-engine/default.nix      | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/tools/virtualization/google-compute-engine/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/virtualization/google-compute-engine/default.nix b/pkgs/tools/virtualization/google-compute-engine/default.nix
-index 83251f771447..c0bcf4f6de34 100644
+index c0bcf4f6de34..adca4ce13f0e 100644
 --- a/pkgs/tools/virtualization/google-compute-engine/default.nix
 +++ b/pkgs/tools/virtualization/google-compute-engine/default.nix
-@@ -5,7 +5,6 @@
- , bashInteractive
- , systemd
- , util-linux
--, boto
- , boto3
- , setuptools
- , distro
-@@ -24,12 +23,7 @@ buildPythonPackage rec {
-   };
+@@ -14,6 +14,7 @@
+ buildPythonPackage rec {
+   pname = "google-compute-engine";
+   version = "20190124";
++  disabled = pythonOlder "3.6";
  
-   buildInputs = [ bash ];
--  propagatedBuildInputs = [
--    setuptools
--    distro
--    # boto isn't compatible with python3.9, but boto3 is
--    (if pythonOlder "3.9" then boto else boto3)
--  ];
-+  propagatedBuildInputs = [ boto3 setuptools distro ];
- 
-   postPatch = ''
-     for file in $(find google_compute_engine -type f); do
+   src = fetchFromGitHub {
+     owner = "GoogleCloudPlatform";
