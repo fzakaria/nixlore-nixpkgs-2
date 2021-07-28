@@ -1,21 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enforce that package argument defaults are applied, cleans up optional dependency convention
-Date: Wed, 28 Jul 2021 07:44:25 +0000
-Message-ID: <131271.rc678056220@nixpkgs.nixlore.dev>
-In-Reply-To: <131271.patch.17db5e42f5d2@nixpkgs.nixlore.dev>
-References: <131271@nixpkgs.nixlore.dev> <131271.patch.17db5e42f5d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vulkan: 1.2.176 -> 1.2.182
+Date: Wed, 28 Jul 2021 08:08:15 +0000
+Message-ID: <131299.rc678072928@nixpkgs.nixlore.dev>
+In-Reply-To: <131299.rc675994262@nixpkgs.nixlore.dev>
+References: <131299@nixpkgs.nixlore.dev> <131299.rc675994262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131271#discussion_r678056220
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131299#discussion_r678072928
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/duperemove/default.nix b/pkgs/tools/filesystems/duperemove/default.nix
-> @@ -1,5 +1,5 @@
->  { lib, stdenv, fetchFromGitHub, libgcrypt
-> -, pkg-config, glib, linuxHeaders ? stdenv.cc.libc.linuxHeaders, sqlite }:
-> +, pkg-config, glib, linuxHeaders, sqlite }:
+> diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+> @@ -1,23 +1,23 @@
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "KhronosGroup";
+> -    repo = "Vulkan-Loader";
+> -    rev = "sdk-${version}";
+> -    sha256 = "0w9i2pliw4ccmjyfzff4i2f3hxwsfd54jg7ahv2v634qmx59bsbi";
+> -  };
+> +  src = (assert version == vulkan-headers.version;
 
-Does that work?
+@SuperSandro2000 what do you think?
