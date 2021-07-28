@@ -1,71 +1,33 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreshot: init at 4.2.0
-Date: Wed, 28 Jul 2021 05:51:52 +0000
-Message-ID: <131774.patch.ea34e42b6545@nixpkgs.nixlore.dev>
-In-Reply-To: <131774@nixpkgs.nixlore.dev>
-References: <131774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corerenamer: init at 4.2.0
+Date: Wed, 28 Jul 2021 05:52:11 +0000
+Message-ID: <131775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131774/commits/ea34e42b6545f2d91f55856ccb48e263612744bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131775
 X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreshot/default.nix | 32 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/misc/coreshot/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/coreshot/default.nix b/pkgs/tools/misc/coreshot/default.nix
-new file mode 100644
-index 000000000000..bb2404b1ed52
---- /dev/null
-+++ b/pkgs/tools/misc/coreshot/default.nix
-@@ -0,0 +1,32 @@
-+{ mkDerivation, lib, fetchFromGitLab, qtbase, qtx11extras, libcprime, cmake, ninja }:
-+
-+mkDerivation rec {
-+  pname = "coreshot";
-+  version = "4.2.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "cubocore/coreapps";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-HKgGeuM3CKGXwnFwSw6a0AB0klZKY5YS9C4q2UT6TN8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    qtx11extras
-+    libcprime
-+  ];
-+
-+  meta = with lib; {
-+    description = "A screen capture utility from the C Suite";
-+    homepage = "https://gitlab.com/cubocore/coreapps/coreshot";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ dan4ik605743 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ab47db86f9e..e49fd5dfa637 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3910,6 +3910,8 @@ in
- 
-   coregarage = libsForQt5.callPackage ../applications/misc/coregarage { };
- 
-+  coreshot = libsForQt5.callPackage ../tools/misc/coreshot { };
-+
-   c14 = callPackage ../applications/networking/c14 { };
- 
-   corehunt = libsForQt5.callPackage ../applications/misc/corehunt { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131775
+base-commit: b4b29c1c7b7c03e14d1d7b54fac702bc005753e9
