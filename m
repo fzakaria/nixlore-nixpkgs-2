@@ -1,53 +1,108 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] crystal_0_36: add a binary bootstrap variant fixes crystal on darwin
-Date: Wed, 28 Jul 2021 12:16:09 +0000
-Message-ID: <131808.patch.6900e4773d27@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] crystal: increase build cores
+Date: Wed, 28 Jul 2021 12:16:10 +0000
+Message-ID: <131808.patch.51e3c659a08a@nixpkgs.nixlore.dev>
 In-Reply-To: <131808@nixpkgs.nixlore.dev>
 References: <131808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131808/commits/6900e4773d270b8ba37a5088dd71e05f9acf2cbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131808/commits/51e3c659a08a742c1ce83f955cd039b02eb293b3
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+crystal: remove obsolete substituteInPlace
+
+crystal: patchShebangs in genericBinary
+
+crystal: use mktemp
 ---
- pkgs/development/compilers/crystal/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ .../development/compilers/crystal/default.nix | 36 +++++++++----------
+ 1 file changed, 17 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index 8fc4a15efced..3cbf0bb1ba5a 100644
+index 3cbf0bb1ba5a..0edb38db92ca 100644
 --- a/pkgs/development/compilers/crystal/default.nix
 +++ b/pkgs/development/compilers/crystal/default.nix
-@@ -214,8 +214,7 @@ let
-         license = licenses.asl20;
-         maintainers = with maintainers; [ david50407 fabianhjr manveru peterhoeg ];
-         platforms = builtins.attrNames archs;
--        # Error running at_exit handler: Nil assertion failed
--        broken = lib.versions.minor version == "32" && stdenv.isDarwin;
-+        broken = lib.versionOlder version "0.36.1" && stdenv.isDarwin;
-       };
-     })
-   );
-@@ -264,10 +263,19 @@ rec {
-     extraBuildInputs = [ git ];
-   };
+@@ -56,6 +56,7 @@ let
+       buildCommand = ''
+         mkdir -p $out
+         tar --strip-components=1 -C $out -xf ${src}
++        patchShebangs $out/bin/crystal
+       '';
+     };
  
-+  binaryCrystal_0_36 = genericBinary {
-+    version = "0.36.1";
-+    sha256s = {
-+      x86_64-linux = "065vzq34g7hgzl2mrzy9gwwsfikc78nj7xxsbrk67r6rz0a7bk1q";
-+      i686-linux = "18m4b1lnd682i5ygbg6cljqjny60nn2mlrzrk765h2ip6fljqbm1";
-+      x86_64-darwin = "0xggayk92zh64pb5sz77n12hkcd1hg8kw90z7gb18594q551sf1v";
-+    };
-+  };
+@@ -93,6 +94,10 @@ let
+       outputs = [ "out" "lib" "bin" ];
+ 
+       postPatch = ''
++        export TMP=$(mktemp -d)
++        export HOME=$TMP
++        mkdir -p $HOME/test
 +
-   crystal_0_36 = generic {
-     version = "0.36.1";
-     sha256 = "sha256-5rjrvwZKM4lHpmxLyUVbi0Zw98xT+iJKonxwfUwS/Wk=";
--    binary = crystal_0_35;
-+    binary = binaryCrystal_0_36;
-   };
+         # Add dependency of crystal to docs to avoid issue on flag changes between releases
+         # https://github.com/crystal-lang/crystal/pull/8792#issuecomment-614004782
+         substituteInPlace Makefile \
+@@ -103,39 +108,35 @@ let
  
-   crystal_1_0 = generic {
+         ln -sf spec/compiler spec/std
+ 
+-        # Dirty fix for when no sandboxing is enabled
+-        rm -rf /tmp/crystal
+-        mkdir -p /tmp/crystal
++        mkdir -p $TMP/crystal
+ 
+         substituteInPlace spec/std/file_spec.cr \
+           --replace '/bin/ls' '${coreutils}/bin/ls' \
+-          --replace '/usr/share' '/tmp/crystal' \
+-          --replace '/usr' '/tmp'
++          --replace '/usr/share' "$TMP/crystal" \
++          --replace '/usr' "$TMP" \
++          --replace '/tmp' "$TMP"
+ 
+         substituteInPlace spec/std/process_spec.cr \
+           --replace '/bin/cat' '${coreutils}/bin/cat' \
+           --replace '/bin/ls' '${coreutils}/bin/ls' \
+           --replace '/usr/bin/env' '${coreutils}/bin/env' \
+           --replace '"env"' '"${coreutils}/bin/env"' \
+-          --replace '"/usr"' '"/tmp"'
+-
+-        substituteInPlace spec/std/socket/tcp_server_spec.cr \
+-          --replace '{% if flag?(:gnu) %}"listen: "{% else %}"bind: "{% end %}' '"bind: "'
++          --replace '/usr' "$TMP" \
++          --replace '/tmp' "$TMP"
+ 
+         substituteInPlace spec/std/system_spec.cr \
+           --replace '`hostname`' '`${hostname}/bin/hostname`'
+ 
+-        # See https://github.com/crystal-lang/crystal/pull/8640
+-        substituteInPlace spec/std/http/cookie_spec.cr \
+-          --replace '01 Jan 2020' '01 Jan #{Time.utc.year + 2}'
+-
+         # See https://github.com/crystal-lang/crystal/issues/8629
+         substituteInPlace spec/std/socket/udp_socket_spec.cr \
+           --replace 'it "joins and transmits to multicast groups"' 'pending "joins and transmits to multicast groups"'
++      '';
+ 
+-        # See https://github.com/crystal-lang/crystal/pull/8699
+-        substituteInPlace spec/std/xml/xml_spec.cr \
+-          --replace 'it "handles errors"' 'pending "handles errors"'
++      # Defaults are 4
++      preBuild = ''
++        export CRYSTAL_WORKERS=$NIX_BUILD_CORES
++        export threads=$NIX_BUILD_CORES
++        export CRYSTAL_CACHE_DIR=$TMP
+       '';
+ 
+       buildInputs = commonBuildInputs extraBuildInputs;
+@@ -197,9 +198,6 @@ let
+       checkTarget = "compiler_spec";
+ 
+       preCheck = ''
+-        export HOME=/tmp
+-        mkdir -p $HOME/test
+-
+         export LIBRARY_PATH=${lib.makeLibraryPath checkInputs}:$LIBRARY_PATH
+         export PATH=${lib.makeBinPath checkInputs}:$PATH
+       '';
