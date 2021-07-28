@@ -1,13 +1,13 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: normalize the python entrypoint
-Date: Wed, 28 Jul 2021 11:18:58 +0000
-Message-ID: <125979.rc678207911@nixpkgs.nixlore.dev>
-In-Reply-To: <125979.patch.926fb9396881@nixpkgs.nixlore.dev>
-References: <125979@nixpkgs.nixlore.dev> <125979.patch.926fb9396881@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jul 2021 12:21:13 +0000
+Message-ID: <125979.rc678247935@nixpkgs.nixlore.dev>
+In-Reply-To: <125979.rc678207911@nixpkgs.nixlore.dev>
+References: <125979@nixpkgs.nixlore.dev> <125979.rc678207911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125979#discussion_r678207911
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125979#discussion_r678247935
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "--vlans",
 > +        metavat="VLAN",
 
-did you test the code? i just tried to run a test and got the python parser choke on `metavat`.
+Damn it, a dumb typo. I'd have hoped the CI test had catched it. A bit overconfident. Sry.
