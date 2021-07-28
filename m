@@ -1,35 +1,160 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c3c: init at unstable-2021-07-30
-Date: Wed, 28 Jul 2021 03:25:03 +0000
-Message-ID: <131708.c887980469@nixpkgs.nixlore.dev>
-In-Reply-To: <131708@nixpkgs.nixlore.dev>
-References: <131708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tools/system: replace name with pname&version
+Date: Wed, 28 Jul 2021 03:34:10 +0000
+Message-ID: <131710.c887983218@nixpkgs.nixlore.dev>
+In-Reply-To: <131710@nixpkgs.nixlore.dev>
+References: <131710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131708#issuecomment-887980469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131710#issuecomment-887983218
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131708` at f5ea63d0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 131710` at eeedd512 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  3 packages built successfully:
 
-- c3c <https://gist.github.com/4299d37036052d32bff729f7c3cf6e13>
+- stress
+- ts
+- undaemonize
 
-  1 package built successfully:
+  6 suggestions:
 
-- c2c
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
+Near pkgs/tools/system/ts/default.nix:9:3:
+```
+  |
+9 |   installPhase=''make install "PREFIX=$out"'';
+  |   ^
+```
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/tools/system/ts/default.nix:11:3:
+```
+   |
+11 |   patchPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/system/undaemonize/default.nix:13:3:
+```
+   |
+13 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/system/stress/default.nix:14:5:
+```
+   |
+14 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/system/stress/default.nix:12:3:
+```
+   |
+12 |   meta = with lib; {
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/system/ts/default.nix:23:5:
+```
+   |
+23 |     license = licenses.gpl2;
+   |     ^
+```
 --------
 
-Result of `nixpkgs-review pr 131708` at f5ea63d0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 131710` at eeedd512 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package skipped due to time constraints:
 
-- c2c
-- c3c
+- houdini
+
+  3 packages built successfully:
+
+- stress
+- ts
+- undaemonize
+
+  6 suggestions:
+
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/tools/system/ts/default.nix:11:3:
+```
+   |
+11 |   patchPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/system/ts/default.nix:23:5:
+```
+   |
+23 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/system/stress/default.nix:12:3:
+```
+   |
+12 |   meta = with lib; {
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/system/stress/default.nix:14:5:
+```
+   |
+14 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/system/undaemonize/default.nix:13:3:
+```
+   |
+13 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/system/ts/default.nix:9:3:
+```
+  |
+9 |   installPhase=''make install "PREFIX=$out"'';
+  |   ^
+```
