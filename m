@@ -1,27 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: preload sqlcipher library from nixpkgs
-Date: Wed, 28 Jul 2021 19:12:06 +0000
-Message-ID: <131843.rc678582481@nixpkgs.nixlore.dev>
-In-Reply-To: <131843.patch.7fac5898af6a@nixpkgs.nixlore.dev>
-References: <131843@nixpkgs.nixlore.dev> <131843.patch.7fac5898af6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virt-what: 1.20 -> 1.21
+Date: Wed, 28 Jul 2021 19:13:59 +0000
+Message-ID: <131858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131843#discussion_r678582481
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131858
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-> @@ -120,12 +120,8 @@ in stdenv.mkDerivation rec {
-> [...]
->  
-> -  # Required for $SQLCIPHER_LIB which contains "/build/" inside the path:
-> -  noAuditTmpdir = true;
-> -
->    preFixup = ''
-> -    export SQLCIPHER_LIB="$out/lib/Signal/resources/app.asar.unpacked/node_modules/better-sqlite3/build/Release/better_sqlite3.node"
-> -    test -x "$SQLCIPHER_LIB" # To ensure the location hasn't changed
-> +    export SQLCIPHER_LIB="${sqlcipher}/lib/libsqlcipher.so"
+###### Motivation for this change
 
-We can also drop `$SQLCIPHER_LIB` then (was only a dirty "hack" for the test).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131858
+base-commit: 9e555289408f61be91f0250f7c84d808003e0504
