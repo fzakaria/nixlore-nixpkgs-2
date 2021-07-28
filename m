@@ -1,33 +1,17 @@
-From: "Angus Trau" <me@angus.ws>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-vscode-remote.remote-ssh: 0.50.0 -> 0.65.7
-Date: Wed, 28 Jul 2021 06:55:17 +0000
-Message-ID: <131782.patch.0cefe482ddbd@nixpkgs.nixlore.dev>
-In-Reply-To: <131782@nixpkgs.nixlore.dev>
-References: <131782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: enable passthru tests
+Date: Wed, 28 Jul 2021 06:58:38 +0000
+Message-ID: <131694.r716644447@nixpkgs.nixlore.dev>
+In-Reply-To: <131694@nixpkgs.nixlore.dev>
+References: <131694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131782/commits/0cefe482ddbded05c7b483b5c3a005a3a48ad209
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131694#pullrequestreview-716644447
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/remote-ssh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/misc/vscode-extensions/remote-ssh/default.nix b/pkgs/misc/vscode-extensions/remote-ssh/default.nix
-index 29ca973a0aae..ab59527d82bc 100644
---- a/pkgs/misc/vscode-extensions/remote-ssh/default.nix
-+++ b/pkgs/misc/vscode-extensions/remote-ssh/default.nix
-@@ -36,8 +36,8 @@ in
-     mktplcRef = {
-       name = "remote-ssh";
-       publisher = "ms-vscode-remote";
--      version = "0.50.0";
--      sha256 = "01pyd6759p5nkjhjy3iplrl748xblr54l1jphk2g02s1n5ds2qb9";
-+      version = "0.65.7";
-+      sha256 = "ae86c4be79fc5af747bb1f1aa5841221af80ee7476cc2f1c9ac277fa2fa1d683";
-     };
- 
-     postPatch = ''
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
