@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] evcc: init at 0.107.0; nixos/evcc: init; nixos/tests/evcc: init
-Date: Wed, 28 Jul 2021 11:19:53 +0000
-Message-ID: <131475.rc678208428@nixpkgs.nixlore.dev>
-In-Reply-To: <131475.patch.005233baa29a@nixpkgs.nixlore.dev>
-References: <131475@nixpkgs.nixlore.dev> <131475.patch.005233baa29a@nixpkgs.nixlore.dev>
+Subject: Re: Crystal broken on darwin/macOS (not just 0.32.x)
+Date: Wed, 28 Jul 2021 11:26:00 +0000
+Message-ID: <131268.c888233466@nixpkgs.nixlore.dev>
+In-Reply-To: <131268@nixpkgs.nixlore.dev>
+References: <131268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475#discussion_r678208428
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131268#issuecomment-888233466
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +      coreutils
-> +      curl
-> +      git
-> +      jq
-> +      nix-prefetch-git
-> +      nix-update
-> +      nodePackages.node2nix
-> +    ]}
-
-This could be done with nix-shell.
+I think the problem is that all the crystal packages bootstrap off of the previous crystal ver until they reach crystal 0_31 so 0_32 breaks the chain
