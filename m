@@ -1,21 +1,17 @@
-From: "sweber83" <sweber83@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.16.2 -> 1.20.0
-Date: Wed, 28 Jul 2021 19:31:43 +0000
-Message-ID: <131623.r717391078@nixpkgs.nixlore.dev>
-In-Reply-To: <131623@nixpkgs.nixlore.dev>
-References: <131623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgit: fix regression where cgi script was not installed anymore
+Date: Wed, 28 Jul 2021 19:32:19 +0000
+Message-ID: <131842.r717391559@nixpkgs.nixlore.dev>
+In-Reply-To: <131842@nixpkgs.nixlore.dev>
+References: <131842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131623#pullrequestreview-717391078
-X-GitHub-Login: sweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131842#pullrequestreview-717391559
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@mweinelt 
-Your PR is running on my raspi since yesterday.
-Working fine so far!
-
-Reviewed-by: sweber83 <sweber83@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
