@@ -1,20 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nitsky" <nitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos-rebuild: Set inherit_errexit
-Date: Wed, 28 Jul 2021 18:05:48 +0000
-Message-ID: <131837.c888512552@nixpkgs.nixlore.dev>
-In-Reply-To: <131837@nixpkgs.nixlore.dev>
-References: <131837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mold: 0.9.2 -> 0.9.3, apply patch: "Intercept all invocations of ld, ld.gold or ld.lld"
+Date: Wed, 28 Jul 2021 18:12:30 +0000
+Message-ID: <131830.r717325244@nixpkgs.nixlore.dev>
+In-Reply-To: <131830@nixpkgs.nixlore.dev>
+References: <131830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131837#issuecomment-888512552
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131830#pullrequestreview-717325244
+X-GitHub-Login: nitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131837` at 8f5794cb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
-
-- nixos-rebuild
-- tests.trivial
+Reviewed-by: nitsky <nitsky@users.noreply.github.com>
