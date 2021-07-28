@@ -1,12 +1,12 @@
 From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corepad: init at 4.2.0
-Date: Wed, 28 Jul 2021 12:58:21 +0000
-Message-ID: <131715.closed.1627477101@nixpkgs.nixlore.dev>
-In-Reply-To: <131715@nixpkgs.nixlore.dev>
-References: <131715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corepaint: init at 4.2.0
+Date: Wed, 28 Jul 2021 12:58:27 +0000
+Message-ID: <131717.closed.1627477107@nixpkgs.nixlore.dev>
+In-Reply-To: <131717@nixpkgs.nixlore.dev>
+References: <131717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131717
 X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
