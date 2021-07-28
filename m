@@ -1,36 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fmpy: init at 0.3.1
-Date: Wed, 28 Jul 2021 11:45:33 +0000
-Message-ID: <131741.rc678224018@nixpkgs.nixlore.dev>
-In-Reply-To: <131741.patch.6ff611ce4106@nixpkgs.nixlore.dev>
-References: <131741@nixpkgs.nixlore.dev> <131741.patch.6ff611ce4106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcprime: fix application dirs
+Date: Wed, 28 Jul 2021 11:45:54 +0000
+Message-ID: <131748.rc678224228@nixpkgs.nixlore.dev>
+In-Reply-To: <131748.rc678211293@nixpkgs.nixlore.dev>
+References: <131748@nixpkgs.nixlore.dev> <131748.rc678211293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131741#discussion_r678224018
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131748#discussion_r678224228
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fmpy/default.nix b/pkgs/development/python-modules/fmpy/default.nix
-> @@ -0,0 +1,153 @@
+> diff --git a/pkgs/development/libraries/libcprime/0001-fix-application-dirs.patch b/pkgs/development/libraries/libcprime/0001-fix-application-dirs.patch
+> @@ -0,0 +1,28 @@
 > [...]
-> +  cvode = stdenv.mkDerivation {
-> +    pname = "cvode";
-> +    version = "5.3.0";
+> + SystemXdgMime::SystemXdgMime() {
 > +
-> +    src = fetchFromGitHub {
-> +      owner = "LLNL";
-> +      repo = "sundials";
-> +      rev = "v5.3.0";
+> + 	appsDirs << QDir::home().filePath( ".local/share/applications/" );
+> +-	appsDirs << "/usr/local/share/applications/" << "/usr/share/applications/";
+> +-	appsDirs << "/usr/share/applications/kde4/" << "/usr/share/gnome/applications/";
+> ++	appsDirs << "/run/current-system/sw/share/applications/";
+> ++	appsDirs << "/run/current-system/sw/share/applications/kde4/";
+> ++	appsDirs << "/run/current-system/sw/share/gnome/applications/";
 
-```suggestion
-  cvode = stdenv.mkDerivation rec {
-    pname = "cvode";
-    version = "5.3.0";
-
-    src = fetchFromGitHub {
-      owner = "LLNL";
-      repo = "sundials";
-      rev = "v${version}";
-```
+We can add `QDir::home().filePath( ".nix-profile/share/applications/" );` to support GUI applications installed via Nix but I think we shouldn't import host applications located at `/usr`.
