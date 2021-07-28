@@ -1,20 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vyper: 0.2.11 -> 0.2.15
-Date: Wed, 28 Jul 2021 14:03:49 +0000
-Message-ID: <131823.c888335872@nixpkgs.nixlore.dev>
-In-Reply-To: <131823@nixpkgs.nixlore.dev>
-References: <131823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CuboCore.packages: added
+Date: Wed, 28 Jul 2021 14:05:34 +0000
+Message-ID: <131825.c888337346@nixpkgs.nixlore.dev>
+In-Reply-To: <131825@nixpkgs.nixlore.dev>
+References: <131825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131823#issuecomment-888335872
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131825#issuecomment-888337346
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131823` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.vyper
-- vyper (python39Packages.vyper)
+@SuperSandro2000 Well, something like this.
