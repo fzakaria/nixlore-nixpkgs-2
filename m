@@ -1,23 +1,22 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GHC-8.6.5 bootstrap binary installation segfault on musl
-Date: Wed, 28 Jul 2021 12:21:41 +0000
-Message-ID: <118731.c888264519@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jul 2021 12:23:31 +0000
+Message-ID: <118731.c888265595@nixpkgs.nixlore.dev>
 In-Reply-To: <118731@nixpkgs.nixlore.dev>
 References: <118731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118731#issuecomment-888264519
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118731#issuecomment-888265595
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying nixpkgs post this commit, I get 
+This is known, but unrelated to our GHC derivation, see <https://github.com/NixOS/nixpkgs/issues/131557>. It fails while building `python3`, not GHC.
 
+One workaround could be to build with an overlay like this for now:
 ```
-ln: failed to access 'libpython3.9.so.1.0': No such file or directory
+self: super: {
+  python3 = super.python3.override { enableLTO = false; };
+}
 ```
-
-GHC 8.10 uses Python as a library, which fails to build (libpython apparently is being built statically). More context here: https://github.com/srid/neuron/issues/626#issuecomment-885089407
-
-Not sure what I'm missing ... is there anything in particular to do here?
