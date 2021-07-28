@@ -1,73 +1,38 @@
-From: "loucass003" <loucass003@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] chataigne: init at 1.8.0
+Subject: [PATCH 1/1] nuspell: 4.2.0 -> 5.0.0
 Date: Wed, 28 Jul 2021 20:22:39 +0000
-Message-ID: <131872.patch.c8c72c535d10@nixpkgs.nixlore.dev>
-In-Reply-To: <131872@nixpkgs.nixlore.dev>
-References: <131872@nixpkgs.nixlore.dev>
+Message-ID: <131873.patch.ebfa909dd1e7@nixpkgs.nixlore.dev>
+In-Reply-To: <131873@nixpkgs.nixlore.dev>
+References: <131873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131872/commits/c8c72c535d10b154e8570ffdb67df6b6a1ee9bb7
-X-GitHub-Login: loucass003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131873/commits/ebfa909dd1e7738ffb227cc0ce877014ed589f0c
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/chataigne/default.nix | 34 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/applications/misc/chataigne/default.nix
+ pkgs/development/libraries/nuspell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/chataigne/default.nix b/pkgs/applications/misc/chataigne/default.nix
-new file mode 100644
-index 000000000000..43d0ba0493de
---- /dev/null
-+++ b/pkgs/applications/misc/chataigne/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, fetchurl, appimageTools, pkgs }:
-+
-+let
-+  pname = "chataigne";
-+  version = "1.8.0";
-+  name = "${pname}-${version}";
-+  src = fetchurl {
-+    url = "https://benjamin.kuperberg.fr/chataigne/user/data/Chataigne-linux-x64-1.8.0.AppImage";
-+    name="${pname}-${version}.AppImage";
-+    sha512 = "aHo+8U0jRczJHQwMMmvNYpWdamensO5hpIIHgaayvvI+NFoN4Hb9VhVY9vJgv5OkzktjhfTs4WsB+SHUDjQF2Q==";
-+  };
-+  curlWithGnutls = pkgs.curl.override { gnutlsSupport = true; sslSupport = false; };
-+in
-+appimageTools.wrapType2 {
-+  inherit name src;
-+
-+  extraPkgs = pkgs: with pkgs; [
-+    bluez avahi curlWithGnutls libjack2 gtk3 SDL2 fuse libusb1 hidapi
-+    xorg.libX11 xorg.libXinerama xorg.xrandr xorg.libXcursor xorg.libXcomposite
-+    mesa alsaLib
-+  ];
-+
-+  extraInstallCommands = ''
-+    mv $out/bin/{${name},${pname}}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Artist-friendly Modular Machine for Art and Technology";
-+    homepage = "https://benjamin.kuperberg.fr/chataigne";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ llelievr ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2a13a4706685..167b2bf30d5e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1289,6 +1289,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security;
+diff --git a/pkgs/development/libraries/nuspell/default.nix b/pkgs/development/libraries/nuspell/default.nix
+index c16305018d71..b7f438e9d072 100644
+--- a/pkgs/development/libraries/nuspell/default.nix
++++ b/pkgs/development/libraries/nuspell/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nuspell";
+-  version = "4.2.0";
++  version = "5.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nuspell";
+     repo = "nuspell";
+     rev = "v${version}";
+-    sha256 = "sha256-sQ3Q2+FOf2bXCKcgd6XvEb+QZzzDccs/4+CpJbEd1PQ=";
++    sha256 = "039ryhwfbbrrhavzyr999kngj10nk9n81i6qigxj6igfl4fzjy87";
    };
  
-+  chataigne = callPackage ../applications/misc/chataigne { };
-+
-   ec2_api_tools = callPackage ../tools/virtualization/ec2-api-tools { };
- 
-   ec2_ami_tools = callPackage ../tools/virtualization/ec2-ami-tools { };
+   nativeBuildInputs = [ cmake pkg-config pandoc ];
