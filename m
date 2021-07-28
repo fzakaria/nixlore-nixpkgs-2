@@ -1,15 +1,35 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] qutebrowser: 2.3.0 -> 2.3.1
-Date: Wed, 28 Jul 2021 17:27:28 +0000
-Message-ID: <131841.closed.1627493248@nixpkgs.nixlore.dev>
-In-Reply-To: <131841@nixpkgs.nixlore.dev>
-References: <131841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cgit: fix regression where cgi script was not installed anymore
+Date: Wed, 28 Jul 2021 17:31:29 +0000
+Message-ID: <131842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131841
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131842
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Related to https://github.com/NixOS/nixpkgs/pull/131705.
+
+###### Motivation for this change
+
+The package regressed due to incorrect escaping. This solves it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`) -> tested cgit/cgit.cgi
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @bjornfor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131842
+base-commit: 917ed386fda1a6c3c452308a67789612964f64e8
