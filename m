@@ -1,61 +1,35 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "dcbaker" <dcbaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scipy: fix build on aarch64-darwin
-Date: Wed, 28 Jul 2021 21:54:51 +0000
-Message-ID: <131894.patch.dd615c6a82ff@nixpkgs.nixlore.dev>
-In-Reply-To: <131894@nixpkgs.nixlore.dev>
-References: <131894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makemkv: Install .desktop file and icons
+Date: Wed, 28 Jul 2021 21:58:03 +0000
+Message-ID: <131895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131894/commits/dd615c6a82ff8901e9864e7113934d02fa30e7f8
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131895
+X-GitHub-Login: dcbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by disabling stack-protector
+###### Motivation for this change
 
-essentially the same fix as we used for openmpi in
-https://github.com/NixOS/nixpkgs/pull/128606
+This allows makemkv to be launched from a desktop manager.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/scipy/default.nix          | 24 ++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 19fa8e507281..7a9643aa7d24 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -1,4 +1,15 @@
--{lib, fetchPypi, python, buildPythonPackage, gfortran, nose, pytest, pytest-xdist, numpy, pybind11 }:
-+{ lib
-+, stdenv
-+, fetchPypi
-+, python
-+, buildPythonPackage
-+, gfortran
-+, nose
-+, pytest
-+, pytest-xdist
-+, numpy
-+, pybind11
-+}:
- 
- buildPythonPackage rec {
-   pname = "scipy";
-@@ -30,6 +41,17 @@ buildPythonPackage rec {
-     ln -s ${numpy.cfg} site.cfg
-   '';
- 
-+
-+  # disable stackprotector on aarch64-darwin for now
-+  #
-+  # build error:
-+  #
-+  # /private/tmp/nix-build-python3.9-scipy-1.6.3.drv-0/ccDEsw5U.s:109:15: error: index must be an integer in range [-256, 255].
-+  #
-+  #         ldr     x0, [x0, ___stack_chk_guard];momd
-+  #
-+  hardeningDisable = lib.optionals (stdenv.isAarch64 && stdenv.isDarwin) [ "stackprotector" ];
-+
-   checkPhase = ''
-     runHook preCheck
-     pushd dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/131895
+base-commit: e31fedf65cf977b404618a8adadefb08cc792868
