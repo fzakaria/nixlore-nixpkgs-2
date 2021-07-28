@@ -1,37 +1,34 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stretchly: 1.6.0 -> 1.7.0
+Subject: [PATCH 0/1] Darwin Application Launcher creation expression
 Date: Wed, 28 Jul 2021 21:49:04 +0000
-Message-ID: <131890@nixpkgs.nixlore.dev>
+Message-ID: <131891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131890
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
+##### Motivation for this change
+Most applications in `nixpkgs` seem to lack nice application launchers for Darwin users.  This is an attempt to create a nix expression that facilitates easy Darwin application launcher (DAL) creation.  Hopefully this  will encourage `nixpkgs` contributes to create more DALs.
 
-It is important since it contains a bug fix for electron process leak on every break. The leak made long-time running actually impossible for 1.6.0.
-it should also be backported to stable.
+Still things to do, so marked as draft for now to gain some initial feedback.
 
-###### Things done
+##### Prior Art
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+This is mainly based upon two pieces of work: [the `make-desktopitem` nix expression](https://github.com/NixOS/nixpkgs/tree/master/pkgs/build-support/make-desktopitem) and [MacPorts' `pkg` module](https://github.com/macports/macports-ports/blob/master/_resources/port1.0/group/app-1.0.tcl).
+
+###### Things done / todo
+
+- [x] Package up `makeicns` that allows creation of Apple `icns` files from other image files.
+- [x] Create a basic application launcher expression
+- [x] Test with a simple package (I've used `element-desktop`).
+- [x] Use `makeicns` in the `make-darwin-application` expression to create icons from other files. The precedent seems to be that applications themselves need to run any programs for icon conversion; therefore leave that task to each package. 
+- [x] Ensure that `make-darwin-application` only executes on Darwin systems. Since this expression produces a list of commands, they can be optionally added by packages with: `lib.optionalString stdenv.isDarwin darwinAppCmds`, see example usage.
+- [x] Add example usage.  This PR includes example usage for adding a Darwin launcher to the `element-desktop` package.
+- [ ] Address any comments/feedback.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131890
-base-commit: e31fedf65cf977b404618a8adadefb08cc792868
+GitHub: https://github.com/NixOS/nixpkgs/pull/131891
+base-commit: 18c9cc40903731f16b3b27e2b972fe3d64be2d38
