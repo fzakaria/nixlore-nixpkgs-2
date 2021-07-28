@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmap: 7.80 -> 7.91
-Date: Wed, 28 Jul 2021 19:50:03 +0000
-Message-ID: <131861.c888576591@nixpkgs.nixlore.dev>
-In-Reply-To: <131861@nixpkgs.nixlore.dev>
-References: <131861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: preload sqlcipher library from nixpkgs
+Date: Wed, 28 Jul 2021 19:50:23 +0000
+Message-ID: <131843.rc678606226@nixpkgs.nixlore.dev>
+In-Reply-To: <131843.rc678582481@nixpkgs.nixlore.dev>
+References: <131843@nixpkgs.nixlore.dev> <131843.rc678582481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131861#issuecomment-888576591
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131843#discussion_r678606226
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI `nmap-unfree` is at 7.91 because of some licensing stuff. Not sure about the current state though. If we want to update `pkgs.nmap` we should get rid of the `nmap-unfree` expression IMHO.
+> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+> @@ -120,12 +120,8 @@ in stdenv.mkDerivation rec {
+> [...]
+>  
+> -  # Required for $SQLCIPHER_LIB which contains "/build/" inside the path:
+> -  noAuditTmpdir = true;
+> -
+>    preFixup = ''
+> -    export SQLCIPHER_LIB="$out/lib/Signal/resources/app.asar.unpacked/node_modules/better-sqlite3/build/Release/better_sqlite3.node"
+> -    test -x "$SQLCIPHER_LIB" # To ensure the location hasn't changed
+> +    export SQLCIPHER_LIB="${sqlcipher}/lib/libsqlcipher.so"
 
-EDIT: full-service link: https://github.com/NixOS/nixpkgs/pull/113381
+Done.
