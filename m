@@ -1,35 +1,43 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia_x11: fix suspend script paths since 470.57.02
-Date: Wed, 28 Jul 2021 16:45:16 +0000
-Message-ID: <131838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia_x11: fix suspend script paths since 470.57.02
+Date: Wed, 28 Jul 2021 16:45:17 +0000
+Message-ID: <131838.patch.0d145696cdd8@nixpkgs.nixlore.dev>
+In-Reply-To: <131838@nixpkgs.nixlore.dev>
+References: <131838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131838/commits/0d145696cdd8e16e8bd8781360e8cd05c4edc474
 X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-`nvidia 470.57.02` (#130664) changed the path of `nvidia-sleep.sh` and systemd scripts, making `builder.sh` miss them and suspend-to-ram on systems where `hardware.nvidia.powerManagement.enable = true` is set to fail.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nvidia 470.57.02 changed the path of `nvidia-sleep.sh` and systemd
+scripts, making `builder.sh` miss them and suspend-to-ram on systems
+where `hardware.nvidia.powerManagement.enable = true` is set fail.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131838
-base-commit: 1d541dc5da0f71b8661e160d2f088280cf76dfc4
+ pkgs/os-specific/linux/nvidia-x11/builder.sh | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index e6ad62b1128d..448e91986fc6 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -46,11 +46,17 @@ installPhase() {
+     fi
+ 
+     # Install systemd power management executables
++    if [ -e systemd/nvidia-sleep.sh ]; then
++        mv systemd/nvidia-sleep.sh ./
++    fi
+     if [ -e nvidia-sleep.sh ]; then
+         sed -E 's#(PATH=).*#\1"$PATH"#' nvidia-sleep.sh > nvidia-sleep.sh.fixed
+         install -Dm755 nvidia-sleep.sh.fixed $out/bin/nvidia-sleep.sh
+     fi
+ 
++    if [ -e systemd/system-sleep/nvidia ]; then
++        mv systemd/system-sleep/nvidia ./
++    fi
+     if [ -e nvidia ]; then
+         sed -E "s#/usr(/bin/nvidia-sleep.sh)#$out\\1#" nvidia > nvidia.fixed
+         install -Dm755 nvidia.fixed $out/lib/systemd/system-sleep/nvidia
