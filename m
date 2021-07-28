@@ -1,38 +1,30 @@
-From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-docker fails when intel-driver is used for xserver because libnvidia-ml.so.1 is not found
-Date: Wed, 28 Jul 2021 22:32:42 +0000
-Message-ID: <131608.c888663749@nixpkgs.nixlore.dev>
-In-Reply-To: <131608@nixpkgs.nixlore.dev>
-References: <131608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-autoar: 0.3.2 -> 0.3.3
+Date: Wed, 28 Jul 2021 22:37:50 +0000
+Message-ID: <131888.c888665654@nixpkgs.nixlore.dev>
+In-Reply-To: <131888@nixpkgs.nixlore.dev>
+References: <131888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131608#issuecomment-888663749
-X-GitHub-Login: moritzschaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131888#issuecomment-888665654
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UPDATE: Got it working by post-patching libnvidia-container (https://github.com/NixOS/nixpkgs/pull/132655)
+/approve
 
-While this is not merged, the following overlay can pull the modified libnvidia-container code into your configuration:
+On Thu, 29 Jul 2021, 00:00 ofborg[bot], ***@***.***> wrote:
 
-```
-    mkNvidiaContainerPkg = { name, containerRuntimePath, configTemplate, additionalPaths ? [] }:
-      let
-        nvidia-container-runtime = pkgs.callPackage "${inputs.nixpkgs}/pkgs/applications/virtualization/nvidia-container-runtime" {
-          inherit containerRuntimePath configTemplate;
-        };
-      in pkgs.symlinkJoin {
-        inherit name;
-        paths = [
-          # (callPackage ../applications/virtualization/libnvidia-container { })
-          (pkgs.callPackage "${inputs.nixpkgs-local}/pkgs/applications/virtualization/libnvidia-container" { })  # this is the patched version
-          nvidia-container-runtime
-          (pkgs.callPackage "${inputs.nixpkgs}/pkgs/applications/virtualization/nvidia-container-toolkit" {
-            inherit nvidia-container-runtime;
-          })
-        ] ++ additionalPaths;
-      };
-```
-
-I compiled all the required steps for getting nvidia-docker to run on an eGPU on NixOS, while running X-server on Intel: https://www.moritzs.de/biology/deeplearning/nixos-egpu-nvidia-docker/
+> @ofborg <https://github.com/ofborg>[bot] requested your review on: #131888
+> <https://github.com/NixOS/nixpkgs/pull/131888> gnome.gnome-autoar: 0.3.2
+> -> 0.3.3.
+>
+> —
+> You are receiving this because your review was requested.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/131888#event-5082718689>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAFMEY4UC47ZMBVP3HMBMVLT2B4YLANCNFSM5BFGKKJQ>
+> .
+>
