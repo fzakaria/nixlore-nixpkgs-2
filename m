@@ -1,20 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knightos-scas: fix cross compilation and enable documentation
-Date: Wed, 28 Jul 2021 15:58:42 +0000
-Message-ID: <131826.c888427333@nixpkgs.nixlore.dev>
-In-Reply-To: <131826@nixpkgs.nixlore.dev>
-References: <131826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgit: support cross-compilation
+Date: Wed, 28 Jul 2021 16:00:13 +0000
+Message-ID: <131705.c888428432@nixpkgs.nixlore.dev>
+In-Reply-To: <131705@nixpkgs.nixlore.dev>
+References: <131705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131826#issuecomment-888427333
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131705#issuecomment-888428432
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131826` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- knightos-scas
-- knightos-z80e
+Uh oh, I thought I checked that that gave a reasonable result in the script. I guess it needs some escaping then?
