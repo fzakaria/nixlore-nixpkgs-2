@@ -1,15 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreuniverse: init at 4.2.0
-Date: Wed, 28 Jul 2021 12:24:30 +0000
-Message-ID: <131789.c888266195@nixpkgs.nixlore.dev>
-In-Reply-To: <131789@nixpkgs.nixlore.dev>
-References: <131789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbsdmux: 0.2.0 -> 0.2.1
+Date: Wed, 28 Jul 2021 12:25:24 +0000
+Message-ID: <131773.merged.1627475124@nixpkgs.nixlore.dev>
+In-Reply-To: <131773@nixpkgs.nixlore.dev>
+References: <131773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131789#issuecomment-888266195
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131773
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok
+Merged into master as c8da2dee299d8d7507e901f5498f4c814b0a4093.
