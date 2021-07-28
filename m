@@ -1,63 +1,70 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knightos-scas: fix cross compilation and enable documentation
-Date: Wed, 28 Jul 2021 16:37:20 +0000
-Message-ID: <131826.c888454748@nixpkgs.nixlore.dev>
-In-Reply-To: <131826@nixpkgs.nixlore.dev>
-References: <131826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vyper: 0.2.11 -> 0.2.15
+Date: Wed, 28 Jul 2021 16:44:13 +0000
+Message-ID: <131823.c888459205@nixpkgs.nixlore.dev>
+In-Reply-To: <131823@nixpkgs.nixlore.dev>
+References: <131823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131826#issuecomment-888454748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131823#issuecomment-888459205
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131826` at 2be222ca run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 131823` at 63510151 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  2 packages built successfully:
 
-- knightos-z80e <https://gist.github.com/4ad7b9edc539d5688e8799d72ec17fdb>
+- python38Packages.vyper
+- vyper (python39Packages.vyper)
 
-  1 package built successfully:
+  2 suggestions:
 
-- knightos-scas
+- warning: unused-argument
 
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/tools/knightos/scas/default.nix:23:15:
+Unused argument: `pytest-xdist`.
+Near pkgs/development/compilers/vyper/default.nix:2:17:
 ```
-   |
-23 |   patches = [ ./cross.patch ];
-   |               ^
+  |
+2 | , pycryptodome, pytest-xdist, pytest-cov, recommonmark, semantic-version, sphinx
+  |                 ^
 ```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- warning: unused-argument
 
+Unused argument: `pytest-cov`.
+Near pkgs/development/compilers/vyper/default.nix:2:31:
+```
+  |
+2 | , pycryptodome, pytest-xdist, pytest-cov, recommonmark, semantic-version, sphinx
+  |                               ^
+```
 --------
 
-Result of `nixpkgs-review pr 131826` at 2be222ca run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 131823` at 63510151 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  2 packages built successfully:
 
-- knightos-z80e <https://gist.github.com/78083360c5c098e617eafe2b1c0cbc2e>
+- python38Packages.vyper
+- vyper (python39Packages.vyper)
 
-  1 package built successfully:
+  2 suggestions:
 
-- knightos-scas
+- warning: unused-argument
 
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/tools/knightos/scas/default.nix:23:15:
+Unused argument: `pytest-xdist`.
+Near pkgs/development/compilers/vyper/default.nix:2:17:
 ```
-   |
-23 |   patches = [ ./cross.patch ];
-   |               ^
+  |
+2 | , pycryptodome, pytest-xdist, pytest-cov, recommonmark, semantic-version, sphinx
+  |                 ^
 ```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- warning: unused-argument
+
+Unused argument: `pytest-cov`.
+Near pkgs/development/compilers/vyper/default.nix:2:31:
+```
+  |
+2 | , pycryptodome, pytest-xdist, pytest-cov, recommonmark, semantic-version, sphinx
+  |                               ^
+```
