@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at-spi2-core: 2.40.2 -> 2.40.3
-Date: Wed, 28 Jul 2021 11:18:52 +0000
-Message-ID: <131793.closed.1627471132@nixpkgs.nixlore.dev>
-In-Reply-To: <131793@nixpkgs.nixlore.dev>
-References: <131793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lisp-packages.nix: update Nyxt
+Date: Wed, 28 Jul 2021 11:21:02 +0000
+Message-ID: <131665.rc678209129@nixpkgs.nixlore.dev>
+In-Reply-To: <131665.rc677414128@nixpkgs.nixlore.dev>
+References: <131665@nixpkgs.nixlore.dev> <131665.rc677414128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131665#discussion_r678209129
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
+> @@ -194,7 +194,7 @@ let lispPackages = rec {
+>        owner = "atlas-engineer";
+>        repo = "nyxt";
+>        rev = "${version}";
+> -      sha256 = "sha256-eSRNfzkAzGTorLjdHo1LQEKLx4ASdv3RGXIFZ5WFIXk=";
+> +      sha256 = "sha256:0kzm05swhyb197cjfd3iglf60b997sx7v95yxzyq483jxqbcxm0r";
+
+None sri hashes should not have the prefix. SRI hashes are allowed to have them.
