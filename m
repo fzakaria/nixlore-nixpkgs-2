@@ -1,37 +1,49 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtdutils: 2.1.2 -> 2.1.3
-Date: Wed, 28 Jul 2021 15:36:06 +0000
-Message-ID: <131835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtdutils: 2.1.2 -> 2.1.3
+Date: Wed, 28 Jul 2021 15:36:07 +0000
+Message-ID: <131835.patch.95e04538a16c@nixpkgs.nixlore.dev>
+In-Reply-To: <131835@nixpkgs.nixlore.dev>
+References: <131835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131835/commits/95e04538a16c3aa66f7408f7d42bd05864354c1f
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mtdutils: 2.1.2 -> 2.1.3
-
-A new release is available on Git repository but not on FTP. Is it a good idea to use Git instead? @viric Thoughts?
-
-`mtd-utils` on repology: https://repology.org/project/mtd-utils/versions
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131835
-base-commit: 65584b6a0bbc82df63789b48570bb9e84d58dd29
+ pkgs/tools/filesystems/mtdutils/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/mtdutils/default.nix b/pkgs/tools/filesystems/mtdutils/default.nix
+index cb40e72c30be..c4bf545a7d52 100644
+--- a/pkgs/tools/filesystems/mtdutils/default.nix
++++ b/pkgs/tools/filesystems/mtdutils/default.nix
+@@ -1,12 +1,13 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, cmocka, acl, libuuid, lzo, zlib, zstd }:
++{ lib, stdenv, fetchgit, autoreconfHook, pkg-config, cmocka, acl, libuuid, lzo, zlib, zstd }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mtd-utils";
+-  version = "2.1.2";
++  version = "2.1.3";
+ 
+-  src = fetchurl {
+-    url = "ftp://ftp.infradead.org/pub/${pname}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-itTF80cW1AZGqihySi9WFtMlpvEZJU+RTiaXbx926dY=";
++  src = fetchgit {
++    url = "git://git.infradead.org/mtd-utils.git";
++    rev = "v${version}";
++    sha256 = "sha256-w20Zp1G0WbNvEJwqpLw2f8VvmW8ZBEL0GSHze8qpPWg";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ] ++ lib.optional doCheck cmocka;
+@@ -21,6 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Tools for MTD filesystems";
++    downloadPage = "https://git.infradead.org/mtd-utils.git";
+     license = licenses.gpl2Plus;
+     homepage = "http://www.linux-mtd.infradead.org/";
+     maintainers = with maintainers; [ viric superherointj ];
