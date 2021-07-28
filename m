@@ -1,27 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosdepth: 0.3.1 -> 0.3.2
-Date: Wed, 28 Jul 2021 21:31:35 +0000
-Message-ID: <131627.rc678666541@nixpkgs.nixlore.dev>
-In-Reply-To: <131627.patch.d885373469da@nixpkgs.nixlore.dev>
-References: <131627@nixpkgs.nixlore.dev> <131627.patch.d885373469da@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yabar: support cross-compilation, format
+Date: Wed, 28 Jul 2021 21:33:56 +0000
+Message-ID: <131886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131627#discussion_r678666541
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131886
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/mosdepth/default.nix b/pkgs/applications/science/biology/mosdepth/default.nix
-> @@ -17,13 +17,13 @@ let
-> [...]
-> +  version = "0.3.2";
->  
->    src = fetchFromGitHub {
->      owner = "brentp";
->      repo = "mosdepth";
->      rev = "v${version}";
-> -    sha256 = "1kcrvamrafz1m0s7mlbhaay8jyg97l1w37p6syl36r2m1plmwxjd";
-> +    sha256 = "sha256-uui4yC7ok+pvbXVKfBVsAarH40fnH4fnP8P4uzOqztQ=";
+###### Motivation for this change
 
-This is the backwards compatible way of using a new format I think we're transitioning to.
+More cross-compilation support!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I've also diffed the output for native using diffoscope (before and after this change), the only difference is the order of paths embedded in the executable.
+
+Note: targeting staging due to zstd cross-compilation being broken in master (https://github.com/NixOS/nixpkgs/pull/129873 fixes this). It's impossible to check compilation on master, on staging it's at least _possible_.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131886
+base-commit: eec0175f9e8c66e1b61b6d239726d700490dc498
