@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] evcc: init at 0.107.0; nixos/evcc: init; nixos/tests/evcc: init
-Date: Wed, 28 Jul 2021 10:22:22 +0000
-Message-ID: <131475.rc678171475@nixpkgs.nixlore.dev>
-In-Reply-To: <131475.rc677526822@nixpkgs.nixlore.dev>
-References: <131475@nixpkgs.nixlore.dev> <131475.rc677526822@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Morgen (calendar)
+Date: Wed, 28 Jul 2021 10:36:45 +0000
+Message-ID: <131496.c888205124@nixpkgs.nixlore.dev>
+In-Reply-To: <131496@nixpkgs.nixlore.dev>
+References: <131496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475#discussion_r678171475
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131496#issuecomment-888205124
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/evcc.nix b/nixos/tests/evcc.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    machine.wait_for_open_port(7070)
-> +
-> +    machine.succeed(
-> +        "curl --fail http://localhost:7070"
-> +    )
-> +
-> +    with subtest("Check systemd hardening"):
-> +        output = machine.execute("systemd-analyze security evcc.service | grep -v '✓'")[1]
-
-Never mind! I got that wrong.
+They provide `.deb`s too, so that's probably the easiest.
