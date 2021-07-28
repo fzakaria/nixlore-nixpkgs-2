@@ -1,22 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildGoModule: add proxyVendor
-Date: Wed, 28 Jul 2021 10:17:37 +0000
-Message-ID: <131452.rc678168311@nixpkgs.nixlore.dev>
-In-Reply-To: <131452.rc676192521@nixpkgs.nixlore.dev>
-References: <131452@nixpkgs.nixlore.dev> <131452.rc676192521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] evcc: init at 0.107.0; nixos/evcc: init; nixos/tests/evcc: init
+Date: Wed, 28 Jul 2021 10:20:26 +0000
+Message-ID: <131475.rc678170179@nixpkgs.nixlore.dev>
+In-Reply-To: <131475.rc677526822@nixpkgs.nixlore.dev>
+References: <131475@nixpkgs.nixlore.dev> <131475.rc677526822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131452#discussion_r678168311
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475#discussion_r678170179
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-> @@ -13,6 +13,7 @@ In the following is an example expression using `buildGoModule`, the following a
->  
->  - `vendorSha256`: is the hash of the output of the intermediate fetcher derivation. `vendorSha256` can also take `null` as an input. When `null` is used as a value, rather than fetching the dependencies and vendoring them, we use the vendoring included within the source repo. If you'd like to not have to update this field on dependency changes, run `go mod vendor` in your source repo and set `vendorSha256 = null;`
->  - `runVend`: runs the vend command to generate the vendor directory. This is useful if your code depends on c code and go mod tidy does not include the needed sources to build.
-> +- `proxyVendor`: Fetches (go mod download) and proxies the vendor directory. This is useful if any dependency has case-insensitive conflicts.
+> diff --git a/nixos/tests/evcc.nix b/nixos/tests/evcc.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    machine.wait_for_open_port(7070)
+> +
+> +    machine.succeed(
+> +        "curl --fail http://localhost:7070"
+> +    )
+> +
+> +    with subtest("Check systemd hardening"):
+> +        output = machine.execute("systemd-analyze security evcc.service | grep -v '✓'")[1]
 
-But still if we would have it by default would it not remove a footgun? We often do not run builds on macOS hence it would be hard to detect this issue.
+Why is machine.execute and issue then? It is allowed to fail if I don't misunderstand it.
