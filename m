@@ -1,45 +1,33 @@
-From: "Vincenzo Mantova" <xworld21@users.sf.net>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.DevelNYTProf: 6.06 -> 6.10
-Date: Wed, 28 Jul 2021 19:26:45 +0000
-Message-ID: <131862.patch.ca501b305c85@nixpkgs.nixlore.dev>
-In-Reply-To: <131862@nixpkgs.nixlore.dev>
-References: <131862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbpf: 0.1.1 -> 0.4.0
+Date: Wed, 28 Jul 2021 19:27:31 +0000
+Message-ID: <131863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131862/commits/ca501b305c85eb2ac9fcee1a7d2e5d767bc89a66
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131863
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**DO NOT MERGE** Haven't run nixpkgs-review yet
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6124fc5859ec..ac31e7081865 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -6231,10 +6231,10 @@ let
- 
-   DevelNYTProf = buildPerlPackage {
-     pname = "Devel-NYTProf";
--    version = "6.06";
-+    version = "6.10";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TI/TIMB/Devel-NYTProf-6.06.tar.gz";
--      sha256 = "a14227ca79f1750b92cc7b8b0a5806c92abc4964a21a7fb100bd4907d6c4be55";
-+      url = "mirror://cpan/authors/id/J/JK/JKEENAN/Devel-NYTProf-6.10.tar.gz";
-+      sha256 = "24ac4174f1f01322063fa4e119b247d371d3260ddca6e778c6c1a0e3f905f58e";
-     };
-     propagatedBuildInputs = [ FileWhich JSONMaybeXS ];
-     meta = {
-@@ -6242,7 +6242,7 @@ let
-       description = "Powerful fast feature-rich Perl source code profiler";
-       license = with lib.licenses; [ artistic1 gpl1Plus ];
-     };
--    buildInputs = [ TestDifferences ];
-+    buildInputs = [ CaptureTiny TestDifferences ];
-     nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
-     postInstall = lib.optionalString stdenv.isDarwin ''
-       shortenPerlShebang $out/bin/*
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131863
+base-commit: bbb988a5c66a42f5155f914d43aab7ea676de4d0
