@@ -1,59 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Elixir update
-Date: Wed, 28 Jul 2021 10:21:03 +0000
-Message-ID: <131769.c888195730@nixpkgs.nixlore.dev>
-In-Reply-To: <131769@nixpkgs.nixlore.dev>
-References: <131769@nixpkgs.nixlore.dev>
+Subject: win-spice out of date, (qxlwddm: 0.11 -> 0.21) (usbdk: 1.0.4 -> 1.0.22) (vdagent: 0.7.3 -> 0.10.0)
+Date: Wed, 28 Jul 2021 10:21:58 +0000
+Message-ID: <131796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131769#issuecomment-888195730
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131796
+X-GitHub-Login: eliasvasylenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131769` at 4dd2c465 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Checklist
 
-  1 package failed to build:
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-- pleroma <https://gist.github.com/3fa36eca9705ae78bb26541c1829ce7c>
+###### Project name
+`nix search` name: win-spice
 
-  3 packages built successfully:
+current version: 0.11
+desired version: 0.21
 
-- elixir (elixir_1_12)
-- elixir_ls
-- plausible
+Note that this is a collection of components with separate version numbers, the package version is taken only from one of them. The following updates also should be made:
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+qxlwddm: 0.11 -> 0.21
+usbdk: 1.0.4 -> 1.0.22
+vdagent: 0.7.3 -> 0.10.0
 
---------
+###### Notify maintainers
 
-Result of `nixpkgs-review pr 131769` at 3db38f72 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+maintainers: @fortuneteller2k
 
-  5 packages built successfully:
+###### Note for maintainers
 
-- elixir (elixir_1_12)
-- elixir_ls
-- mix2nix
-- plausible
-- pleroma
+Hi Fortune, the original maintainer---Thomas Strobel---appears to be unavailable on GH, so I just tagged you since you fixed the 7z issue recently. I'll submit a PR for this myself though.
 
-  1 suggestion:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/interpreters/elixir/generic-builder.nix:28:3:
-```
-   |
-28 |   name = "${baseName}-${version}";
-   |   ^
-```
-Near pkgs/development/interpreters/elixir/generic-builder.nix:30:10:
-```
-   |
-30 |   inherit src version debugInfo;
-   |          ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/131796
