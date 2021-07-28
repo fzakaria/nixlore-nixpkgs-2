@@ -1,17 +1,33 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: force root fs type
-Date: Wed, 28 Jul 2021 14:29:10 +0000
-Message-ID: <131760.c888356178@nixpkgs.nixlore.dev>
-In-Reply-To: <131760@nixpkgs.nixlore.dev>
-References: <131760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] knightos-scas: fix cross compilation and enable documentation
+Date: Wed, 28 Jul 2021 14:33:21 +0000
+Message-ID: <131826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131760#issuecomment-888356178
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131826
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But you can always mkOverride an mkForce with a value below 50, can't you?
+###### Motivation for this change
 
-Afaik, this is true. I interpreted the comment in the way that `mkForce` usually means "ultima ratio". So, as an internal value, we should not take that place, just short of being the "ultima ratio" here and leave that spot open for the end user.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131826
+base-commit: 15f5ec53d3a33a6d45c502fd8bae7e397fd1d3f6
