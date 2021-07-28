@@ -1,35 +1,77 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {lib,}fprint: version bumps
-Date: Wed, 28 Jul 2021 02:42:46 +0000
-Message-ID: <131762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libfprint: 1.90.7 -> 1.92.1
+Date: Wed, 28 Jul 2021 02:42:47 +0000
+Message-ID: <131762.patch.6f0fc1c9b803@nixpkgs.nixlore.dev>
+In-Reply-To: <131762@nixpkgs.nixlore.dev>
+References: <131762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131762/commits/6f0fc1c9b8037add881d77846aa69362c6bbf437
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Brings support for more fingerprint sensors, in particular the Framework laptop uses a 27c6:609c Goodix sensor.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131762
-base-commit: 0efb458bc1d1c5d4f36e55ae3c513d5dec615d46
+ pkgs/development/libraries/libfprint/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
+index 979ba7eea539..42e308f41a9e 100644
+--- a/pkgs/development/libraries/libfprint/default.nix
++++ b/pkgs/development/libraries/libfprint/default.nix
+@@ -10,6 +10,8 @@
+ , nss
+ , gobject-introspection
+ , coreutils
++, cairo
++, libgudev
+ , gtk-doc
+ , docbook-xsl-nons
+ , docbook_xml_dtd_43
+@@ -17,7 +19,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libfprint";
+-  version = "1.90.7";
++  version = "1.92.1";
+   outputs = [ "out" "devdoc" ];
+ 
+   src = fetchFromGitLab {
+@@ -25,7 +27,7 @@ stdenv.mkDerivation rec {
+     owner = "libfprint";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-g/yczzCZEzUKV2uFl1MAPL1H/R2QJSwxgppI2ftt9QI=";
++    sha256 = "0dpwzmwl9jjpaz44znvy3v8s9sln0c71b756rs1knk0zx8sa1qbc";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,6 +45,8 @@ stdenv.mkDerivation rec {
+     pixman
+     glib
+     nss
++    cairo
++    libgudev
+   ];
+ 
+   checkInputs = [
+@@ -53,6 +57,7 @@ stdenv.mkDerivation rec {
+     "-Dudev_rules_dir=${placeholder "out"}/lib/udev/rules.d"
+     # Include virtual drivers for fprintd tests
+     "-Ddrivers=all"
++    "-Dudev_hwdb_dir=${placeholder "out"}/lib/udev/hwdb.d"
+   ];
+ 
+   doCheck = true;
+@@ -61,7 +66,9 @@ stdenv.mkDerivation rec {
+     patchShebangs \
+       tests/test-runner.sh \
+       tests/unittest_inspector.py \
+-      tests/virtual-image.py
++      tests/virtual-image.py \
++      tests/umockdev-test.py \
++      tests/test-generated-hwdb.sh
+   '';
+ 
+   meta = with lib; {
