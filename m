@@ -1,30 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfakewebcam: init at 0.1.0
-Date: Wed, 28 Jul 2021 05:07:50 +0000
-Message-ID: <131617.rc677976374@nixpkgs.nixlore.dev>
-In-Reply-To: <131617.patch.656524c41608@nixpkgs.nixlore.dev>
-References: <131617@nixpkgs.nixlore.dev> <131617.patch.656524c41608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slack: 4.17.0 -> 4.18.0
+Date: Wed, 28 Jul 2021 05:13:04 +0000
+Message-ID: <131772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131617#discussion_r677976374
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131772
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyfakewebcam/default.nix b/pkgs/development/python-modules/pyfakewebcam/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  propagatedBuildInputs = [ numpy opencv4 ];
-> +
-> +  # No tests are available
-> +  doCheck = false;
-> +  pythonImportsCheck = [ "pyfakewebcam" ];
-> +
-> +  meta = with lib; {
-> +    description = "A library for writing RGB frames to a fake webcam device on Linux";
+###### Motivation for this change
 
-if this is only relevant to linux, do you mind adding:
-```
-    platforms = platforms.linux;
-```
+Update Slack to latest release 4.18.0. Updated using `update.sh` script.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131772
+base-commit: 8dcfe523f716282c48311989fe028a4baa9ce7e2
