@@ -1,15 +1,282 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cliff: 3.6.0 -> 3.7.0
-Date: Tue, 27 Jul 2021 05:53:45 +0000
-Message-ID: <113514.closed.1627365225@nixpkgs.nixlore.dev>
-In-Reply-To: <113514@nixpkgs.nixlore.dev>
-References: <113514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] samba: fix cross-compilation
+Date: Wed, 28 Jul 2021 18:41:52 +0000
+Message-ID: <113263.c888535187@nixpkgs.nixlore.dev>
+In-Reply-To: <113263@nixpkgs.nixlore.dev>
+References: <113263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113263#issuecomment-888535187
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 113263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  19 packages marked as broken and skipped:
+
+- bareos
+- gnome.gnome-documents
+- libsForQt512.elisa
+- libsForQt512.kdenetwork-filesharing
+- libsForQt512.kdenlive
+- libsForQt512.kio-extras
+- libsForQt512.phonon-backend-vlc
+- libsForQt512.soundkonverter
+- libsForQt514.elisa
+- libsForQt514.kdenlive
+- libsForQt514.kio-extras
+- libsForQt514.soundkonverter
+- libvirt_5_9_0
+- pbis-open
+- perl530Packages.SysVirt
+- python38Packages.rl-coach
+- python39Packages.rl-coach
+- tribler
+- xmonad_log_applet
+
+  25 packages failed to build:
+
+- aerc
+- afew
+- alot (python39Packages.alot)
+- astroid
+- citrix_workspace
+- citrix_workspace_20_04_0
+- citrix_workspace_20_06_0
+- citrix_workspace_20_09_0
+- citrix_workspace_20_10_0
+- citrix_workspace_20_12_0
+- citrix_workspace_21_01_0
+- citrix_workspace_21_03_0
+- haskellPackages.notmuch
+- i3status-rust
+- lieer
+- meli
+- muchsync
+- neomutt
+- notmuch
+- notmuch-addrlookup
+- python38Packages.alot
+- python38Packages.notmuch
+- python38Packages.notmuch2
+- python39Packages.notmuch
+- python39Packages.notmuch2
+
+  214 packages built:
+
+- MIDIVisualizer
+- adapta-gtk-theme
+- almanah
+- autofs5
+- bubblemail
+- calls
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- chrome-gnome-shell
+- cifs-utils
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- clementine
+- clementineUnfree
+- collectd
+- collectd-data
+- diffoscope
+- docker-machine-kvm
+- docker-machine-kvm2
+- dropbox
+- dropbox-cli
+- easysnap
+- elementary-planner
+- empathy (gnome.empathy)
+- enum4linux
+- enum4linux-ng
+- evolution
+- evolution-data-server (gnome.evolution-data-server ,gnome.evolution_data_server)
+- evolution-ews
+- evolutionWithPlugins
+- far2l
+- fdm
+- feedreader
+- ffmpeg-full
+- firefox-beta-bin-unwrapped
+- firefox-bin-unwrapped
+- firefox-devedition-bin-unwrapped
+- folks (gnome.folks)
+- freeradius
+- gemrb
+- gfbgraph (gnome.gfbgraph)
+- gnome-online-accounts (gnome.gnome-online-accounts ,gnome.gnome_online_accounts)
+- gnome-photos (gnome.gnome-photos)
+- gnome-recipes
+- gnome.bijiben (gnome.gnome-notes)
+- gnome.cheese
+- gnome.file-roller
+- gnome.geary
+- gnome.gnome-applets
+- gnome.gnome-books
+- gnome.gnome-boxes
+- gnome.gnome-calendar
+- gnome.gnome-contacts
+- gnome.gnome-control-center (gnome.gnome_control_center)
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-maps
+- gnome.gnome-music
+- gnome.gnome-online-miners
+- gnome.gnome-panel
+- gnome.gnome-session (gnome.gnome_session)
+- gnome.gnome-shell (gnome.gnome_shell)
+- gnome.gnome-software
+- gnome.gnome-terminal (gnome.gnome_terminal)
+- gnome.gnome-todo
+- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
+- gnome.gnome-user-share
+- grilo-plugins (gnome.grilo-plugins)
+- gnome.gvfs
+- libgdata (gnome.libgdata)
+- libzapojit (gnome.libzapojit)
+- gnome.nautilus
+- gnome.nautilus-python
+- gnome.pomodoro
+- rhythmbox (gnome.rhythmbox)
+- shotwell (gnome.shotwell)
+- gnome.totem
+- tracker-miners (gnome.tracker-miners)
+- gvfs (gnome2.gvfs)
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- handbrake
+- haruna
+- haskellPackages.libvirt-hs
+- haskellPackages.libzfs
+- heimdal (libheimdal)
+- imagination
+- kgx
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.netflix
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-sftp
+- ldb
+- libceph
+- libchop
+- libguestfs
+- libosmocore
+- libsForQt5.elisa (libsForQt515.elisa ,plasma5Packages.elisa)
+- libsForQt5.kdenetwork-filesharing (libsForQt515.kdenetwork-filesharing ,plasma5Packages.kdenetwork-filesharing)
+- libsForQt5.kdenlive (libsForQt515.kdenlive ,plasma5Packages.kdenlive)
+- libsForQt5.kio-extras (libsForQt515.kio-extras ,plasma5Packages.kio-extras)
+- libsForQt5.phonon-backend-vlc (libsForQt515.phonon-backend-vlc ,plasma5Packages.phonon-backend-vlc)
+- soundkonverter (libsForQt5.soundkonverter)
+- libsForQt514.kdenetwork-filesharing
+- libsForQt514.phonon-backend-vlc
+- libvirt
+- libvirt-glib
+- libvlc
+- libvmi
+- liquidsoap
+- lutris
+- lutris-free
+- mailnagWithPlugins
+- manim
+- mate.caja-dropbox
+- megaglest
+- minikube
+- minishift
+- minitube
+- mpd
+- nixopsUnstable
+- obs-studio
+- olive-editor
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.extra-elementary-contracts
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- partition-manager
+- perl532Packages.SysVirt
+- phosh
+- php74Extensions.smbclient
+- php80Extensions.smbclient
+- pipelight
+- playonlinux
+- printrun
+- proot
+- pulseaudio-hsphfpd
+- pympress
+- python38Packages.baselines
+- python38Packages.guestfs
+- python38Packages.gym
+- python38Packages.libvirt
+- python38Packages.moderngl-window
+- python38Packages.pydub
+- python38Packages.pyglet
+- python38Packages.pysmbc
+- python38Packages.python-vlc
+- python38Packages.pytmx
+- python38Packages.roboschool
+- python39Packages.baselines
+- python39Packages.guestfs
+- python39Packages.gym
+- python39Packages.libvirt
+- python39Packages.moderngl-window
+- python39Packages.pydub
+- python39Packages.pyglet
+- python39Packages.pysmbc
+- python39Packages.python-vlc
+- python39Packages.pytmx
+- python39Packages.roboschool
+- qemu_full
+- rabbitvcs
+- reaper
+- restream
+- rmount
+- roon-server
+- rubyPackages.ruby-libvirt (rubyPackages_2_7.ruby-libvirt)
+- rubyPackages_2_6.ruby-libvirt
+- rubyPackages_3_0.ruby-libvirt
+- samba (samba4)
+- sambaFull (samba4Full)
+- sanoid
+- smbnetfs
+- sssd
+- strawberry
+- system-config-printer
+- talloc
+- tdb
+- terraform-full
+- terraform-providers.libvirt
+- tevent
+- vagrant
+- virt-manager
+- virt-manager-qt
+- virt-top
+- virt-viewer
+- virtlyst
+- vlc (vlc_qt5)
+- webcamoid
+- wine (winePackages.full)
+- wine-staging
+- wineWowPackages.full
+- winetricks
+- zfs (zfsStable ,zfsUnstable)
+- zfstools
