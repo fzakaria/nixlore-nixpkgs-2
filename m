@@ -1,33 +1,31 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libaom: support cross-compilation by setting AS
-Date: Wed, 28 Jul 2021 21:53:34 +0000
-Message-ID: <131893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libaom: support cross-compilation by setting AS
+Date: Wed, 28 Jul 2021 21:53:35 +0000
+Message-ID: <131893.patch.acf77c298e0f@nixpkgs.nixlore.dev>
+In-Reply-To: <131893@nixpkgs.nixlore.dev>
+References: <131893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131893/commits/acf77c298e0fcc0bcc3ddcdcd2bce80c41a3b43d
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation. This is a dependency for gtk4.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Targetting staging because cross-compilation is broken on master due to zstd having been broken for just long enough. In theory, staging-next is also possible.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131893
-base-commit: eec0175f9e8c66e1b61b6d239726d700490dc498
+ pkgs/development/libraries/libaom/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
+index 4a78f3c5e51d..83bfffe6b975 100644
+--- a/pkgs/development/libraries/libaom/default.nix
++++ b/pkgs/development/libraries/libaom/default.nix
+@@ -35,6 +35,8 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+     # CPU detection isn't supported on Darwin and breaks the aarch64-darwin build:
+     "-DCONFIG_RUNTIME_CPU_DETECT=0"
++  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "-DAS_EXECUTABLE=${stdenv.cc.targetPrefix}as"
+   ];
+ 
+   postFixup = ''
