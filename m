@@ -1,23 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebengine: 5.15.3 -> 5.15.5
-Date: Wed, 28 Jul 2021 12:34:39 +0000
-Message-ID: <131123.c888272271@nixpkgs.nixlore.dev>
-In-Reply-To: <131123@nixpkgs.nixlore.dev>
-References: <131123@nixpkgs.nixlore.dev>
+Subject: Re: Crystal broken on darwin/macOS (not just 0.32.x)
+Date: Wed, 28 Jul 2021 12:35:37 +0000
+Message-ID: <131268.c888272786@nixpkgs.nixlore.dev>
+In-Reply-To: <131268@nixpkgs.nixlore.dev>
+References: <131268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131123#issuecomment-888272271
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131268#issuecomment-888272786
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed again with the latest commit:
-```
-[yuka@pi:~]$ nix-build "<nixpkgs>" -I nixpkgs=https://github.com/yu-re-ka/nixpkgs/archive/feature/qtwebengine-5-15-5.tar.gz -A qt5.qtwebengine
-[...]
-/nix/store/6mkrlj25q6g1b8f4bp8pxdmy5dk5294d-qtwebengine-5.15.5-v5.15.5-bin
+> or `nixpkgs-review pr 131808` if that program works on darwin
 
-[yuka@pi:~]$
-```
-I have been using this on my machines since a few days now (with qutebrowser) and didn't notice any issues.
+it should.
