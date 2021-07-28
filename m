@@ -1,35 +1,32 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cgit: fix regression where cgi script was not installed anymore
-Date: Wed, 28 Jul 2021 17:31:29 +0000
-Message-ID: <131842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cgit: fix regression where cgi script was not installed anymore
+Date: Wed, 28 Jul 2021 17:31:30 +0000
+Message-ID: <131842.patch.d8b40aed87f6@nixpkgs.nixlore.dev>
+In-Reply-To: <131842@nixpkgs.nixlore.dev>
+References: <131842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131842/commits/d8b40aed87f62a46de7f98d00f9f25ca6524fb1d
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Related to https://github.com/NixOS/nixpkgs/pull/131705.
-
-###### Motivation for this change
-
-The package regressed due to incorrect escaping. This solves it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`) -> tested cgit/cgit.cgi
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @bjornfor
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131842
-base-commit: 917ed386fda1a6c3c452308a67789612964f64e8
+ .../version-management/git-and-tools/cgit/default.nix           | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/cgit/default.nix b/pkgs/applications/version-management/git-and-tools/cgit/default.nix
+index a38055d9b219..b8f7cee7358c 100644
+--- a/pkgs/applications/version-management/git-and-tools/cgit/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/cgit/default.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "prefix=$(out)"
+-    "CGIT_SCRIPT_PATH=$out/cgit/"
++    "CGIT_SCRIPT_PATH=$(out)/cgit/"
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "AR=${stdenv.cc.targetPrefix}ar"
+   ];
