@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger2beancount: 2.5 -> 2.6
-Date: Wed, 28 Jul 2021 17:18:03 +0000
-Message-ID: <131788.c888481719@nixpkgs.nixlore.dev>
-In-Reply-To: <131788@nixpkgs.nixlore.dev>
-References: <131788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.17.0 -> 4.18.0
+Date: Wed, 28 Jul 2021 17:19:16 +0000
+Message-ID: <131772.c888482504@nixpkgs.nixlore.dev>
+In-Reply-To: <131772@nixpkgs.nixlore.dev>
+References: <131772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131788#issuecomment-888481719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131772#issuecomment-888482504
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131788` at 666c2058 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 131772` at e9febc31 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- ledger2beancount
+- slack
 
   1 suggestion:
 
@@ -24,9 +24,9 @@ Result of `nixpkgs-review pr 131788` at 666c2058 run on x86_64-linux [1](https:/
 
 `installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/tools/text/ledger2beancount/default.nix:37:3:
+Near pkgs/applications/networking/instant-messengers/slack/default.nix:149:5:
 ```
-   |
-37 |   installPhase = ''
-   |   ^
+    |
+149 |     installPhase = ''
+    |     ^
 ```
