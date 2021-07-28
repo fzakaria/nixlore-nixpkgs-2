@@ -1,39 +1,47 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cpcloud@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] google-compute-engine: use boto3 with python >= 3.9
-Date: Wed, 28 Jul 2021 01:14:05 +0000
-Message-ID: <131756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] google-compute-engine: use boto3 with python >= 3.9
+Date: Wed, 28 Jul 2021 01:14:06 +0000
+Message-ID: <131756.patch.bb7bb6a826d1@nixpkgs.nixlore.dev>
+In-Reply-To: <131756@nixpkgs.nixlore.dev>
+References: <131756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131756/commits/bb7bb6a826d19501c669e6b0dd7d598902727868
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-GCE images weren't building because the `boto` package isn't compatible
-with Python >= 3.9.
-
-`boto3` supports Python 3.9, so we branch using `pythonOlder` at build time
-to determine which version of boto to depend on.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131756
-base-commit: 0efb458bc1d1c5d4f36e55ae3c513d5dec615d46
+ .../virtualization/google-compute-engine/default.nix     | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/virtualization/google-compute-engine/default.nix b/pkgs/tools/virtualization/google-compute-engine/default.nix
+index ad187544aea2..83251f771447 100644
+--- a/pkgs/tools/virtualization/google-compute-engine/default.nix
++++ b/pkgs/tools/virtualization/google-compute-engine/default.nix
+@@ -6,8 +6,10 @@
+ , systemd
+ , util-linux
+ , boto
++, boto3
+ , setuptools
+ , distro
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,7 +24,12 @@ buildPythonPackage rec {
+   };
+ 
+   buildInputs = [ bash ];
+-  propagatedBuildInputs = [ boto setuptools distro ];
++  propagatedBuildInputs = [
++    setuptools
++    distro
++    # boto isn't compatible with python3.9, but boto3 is
++    (if pythonOlder "3.9" then boto else boto3)
++  ];
+ 
+   postPatch = ''
+     for file in $(find google_compute_engine -type f); do
