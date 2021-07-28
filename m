@@ -1,37 +1,37 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qutebrowser: 2.3.0 -> 2.3.1
-Date: Wed, 28 Jul 2021 12:48:32 +0000
-Message-ID: <131813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: 2.3.0 -> 2.3.1
+Date: Wed, 28 Jul 2021 12:48:33 +0000
+Message-ID: <131813.patch.0cdf7b5da94f@nixpkgs.nixlore.dev>
+In-Reply-To: <131813@nixpkgs.nixlore.dev>
+References: <131813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131813/commits/0cdf7b5da94f37c13c6c2366bf84c8ac779b8212
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-###### Things done
-
-Tested execution, browsed around a bit.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131813
-base-commit: 042180c8a08aa169d204a0a7ff5095c5d687b15a
+ pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 9e8dec561791..d245e7035a46 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -31,12 +31,12 @@ let
+ 
+ in mkDerivationWith python3Packages.buildPythonApplication rec {
+   pname = "qutebrowser";
+-  version = "2.3.0";
++  version = "2.3.1";
+ 
+   # the release tarballs are different from the git checkout!
+   src = fetchurl {
+     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "09fz6rd0laisq7pqf9nrllcx58yb129fc05kdk45zrwwggq03b8h";
++    sha256 = "05n64mw9lzzxpxr7lhakbkm9ir3x8p0rwk6vbbg01aqg5iaanyj0";
+   };
+ 
+   # Needs tox
