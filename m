@@ -1,44 +1,35 @@
-From: "jakobrs" <jakobrs100@gmail.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mold: apply patch: "Intercept all invocations of ld, ld.gold or ld.lld"
-Date: Wed, 28 Jul 2021 15:14:48 +0000
-Message-ID: <131830.patch.550230b08ee2@nixpkgs.nixlore.dev>
-In-Reply-To: <131830@nixpkgs.nixlore.dev>
-References: <131830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: Set inherit_errexit
+Date: Wed, 28 Jul 2021 15:15:06 +0000
+Message-ID: <131831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131830/commits/550230b08ee2373d4165b09d9174d3da313e1b5b
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131831
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mold/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Without this, failure of `nixBuild()` and `nixFlakeBuild()` was ignored (since bash doesn't inherit `set -e` in subshells by default), so the script would proceed with a bogus `./result` link, e.g. 
 
-diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
-index 8a8d2ac531da..87cb582417a2 100644
---- a/pkgs/development/tools/mold/default.nix
-+++ b/pkgs/development/tools/mold/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchFromGitHub
-+, fetchpatch
- , lib
- , autoPatchelfHook
- , cmake
-@@ -20,6 +21,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256:1z9i8nvdl9h0zydh1gd9244q96n9x1gh5y90m71bghnh7nws0zmd";
-   };
- 
-+  patches = [
-+    # Intercept all invocations of ld, ld.gold or ld.lld
-+    (fetchpatch {
-+      url = "https://github.com/rui314/mold/commit/d25c2553ad3cfa39d99043927db1af2c028b5acf.patch";
-+      sha256 = "1ic1dyvjcrj6834n6mw9id50l6nymrfn6hws6pjpy8gjk6mqfvnk";
-+    })
-+  ];
-+
-   buildInputs = [ zlib openssl ];
-   nativeBuildInputs = [ autoPatchelfHook cmake xxHash ];
- 
+```
+++ readlink -f /tmp/nixos-rebuild.NfHKxx/result
++ pathToConfig='/nix/store/m7dvk6an18cpr95qn5wnig2600qhv6w7-nix-2.4pre20210727_706777a/bin/nix
+/tmp/nixos-rebuild.NfHKxx/result'
++ '[' test = switch -o test = boot ']'
++ copyToTarget '/nix/store/m7dvk6an18cpr95qn5wnig2600qhv6w7-nix-2.4pre20210727_706777a/bin/nix
+/tmp/nixos-rebuild.NfHKxx/result'
++ '[' '' = '' ']'
++ '[' test = switch -o test = boot -o test = test -o test = dry-activate ']'
++ targetHostCmd /nix/store/m7dvk6an18cpr95qn5wnig2600qhv6w7-nix-2.4pre20210727_706777a/bin/nix /tmp/nixos-rebuild.NfHKxx/result/bin/switch-to-configuration test
++ '[' -z '' ']'
++ sudo -- /nix/store/m7dvk6an18cpr95qn5wnig2600qhv6w7-nix-2.4pre20210727_706777a/bin/nix /tmp/nixos-rebuild.NfHKxx/result/bin/switch-to-configuration test
+error: '/tmp/nixos-rebuild.NfHKxx/result/bin/switch-to-configuration' is not a recognised command
+Try '/nix/store/m7dvk6an18cpr95qn5wnig2600qhv6w7-nix-2.4pre20210727_706777a/bin/nix --help' for more information.
++ echo 'warning: error(s) occurred while switching to the new configuration'
+warning: error(s) occurred while switching to the new configuration
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131831
+base-commit: 65584b6a0bbc82df63789b48570bb9e84d58dd29
