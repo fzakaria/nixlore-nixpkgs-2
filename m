@@ -1,40 +1,37 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fprintd: 1.90.9 -> 1.92.0
-Date: Wed, 28 Jul 2021 02:42:48 +0000
-Message-ID: <131762.patch.0a002b6b6cd5@nixpkgs.nixlore.dev>
-In-Reply-To: <131762@nixpkgs.nixlore.dev>
-References: <131762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vector: 0.15.0 -> 0.15.1
+Date: Wed, 28 Jul 2021 02:59:04 +0000
+Message-ID: <131763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131762/commits/0a002b6b6cd5d317ae51d943602e318afb3efd57
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131763
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/fprintd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/fprintd/default.nix b/pkgs/tools/security/fprintd/default.nix
-index 0ae04ddb30f2..1340ec26ca29 100644
---- a/pkgs/tools/security/fprintd/default.nix
-+++ b/pkgs/tools/security/fprintd/default.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fprintd";
--  version = "1.90.9";
-+  version = "1.92.0";
-   outputs = [ "out" "devdoc" ];
- 
-   src = fetchFromGitLab {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-     owner = "libfprint";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "rOTVThHOY/Q2IIu2RGiv26UE2V/JFfWWnfKZQfKl5Mg=";
-+    sha256 = "0bqzxxb5iq3pdwdv1k8wsx3alirbjla6zgcki55b5p6mzrvk781x";
-   };
- 
-   nativeBuildInputs = [
+Just a regular update.
+It's a good sign that it took no efforts at all.
+Leaving this one day open in case anybody wants to have a look at it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131763
+base-commit: 0efb458bc1d1c5d4f36e55ae3c513d5dec615d46
