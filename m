@@ -1,69 +1,94 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {lib,}fprint: version bumps
-Date: Wed, 28 Jul 2021 10:05:26 +0000
-Message-ID: <131762.c888182314@nixpkgs.nixlore.dev>
-In-Reply-To: <131762@nixpkgs.nixlore.dev>
-References: <131762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecracker: 0.24.4 -> 0.24.5
+Date: Wed, 28 Jul 2021 10:07:44 +0000
+Message-ID: <131747.c888183942@nixpkgs.nixlore.dev>
+In-Reply-To: <131747@nixpkgs.nixlore.dev>
+References: <131747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131762#issuecomment-888182314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131747#issuecomment-888183942
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131762` at 0a002b6b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 131747` at 4cce7f46 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  2 packages built successfully:
 
-- fprintd-tod <https://gist.github.com/55fcbce996a9d7c7006d61590164820f>
-- libfprint-2-tod1-goodix <https://gist.github.com/2fc9c36bfc8923ebb37e6863d0ce3d19>
+- firecracker
+- ignite
 
-  4 packages built successfully:
+  3 suggestions:
 
-- fprintd
-- libfprint
-- libfprint-2-tod1-vfs0090
-- libfprint-tod
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
 
---------
-
-Result of `nixpkgs-review pr 131762` at 0a002b6b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- fprintd-tod <https://gist.github.com/1d6248fd56d5354cd52e79609f7000fa>
-
-  5 packages built successfully:
-
-- fprintd
-- libfprint
-- libfprint-2-tod1-goodix
-- libfprint-2-tod1-vfs0090
-- libfprint-tod
-
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `cairo`.
-Near pkgs/tools/security/fprintd/default.nix:9:3:
-```
-  |
-9 | , cairo
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `coreutils`.
-Near pkgs/development/libraries/libfprint/default.nix:12:3:
+Near pkgs/applications/virtualization/firecracker/default.nix:31:3:
 ```
    |
-12 | , coreutils
+31 |   buildPhase = ''
    |   ^
 ```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/virtualization/firecracker/default.nix:43:3:
+```
+   |
+43 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/applications/virtualization/firecracker/default.nix:38:3:
+```
+   |
+38 |   checkPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 131747` at 4cce7f46 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- firecracker
+- ignite
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/virtualization/firecracker/default.nix:31:3:
+```
+   |
+31 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/applications/virtualization/firecracker/default.nix:38:3:
+```
+   |
+38 |   checkPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/virtualization/firecracker/default.nix:43:3:
+```
+   |
+43 |   installPhase = ''
+   |   ^
+```
