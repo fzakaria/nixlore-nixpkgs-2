@@ -1,35 +1,97 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rott: init at 1.1.2
-Date: Wed, 28 Jul 2021 19:31:14 +0000
-Message-ID: <131864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rott: init at 1.1.2
+Date: Wed, 28 Jul 2021 19:31:15 +0000
+Message-ID: <131864.patch.946ad968ffcb@nixpkgs.nixlore.dev>
+In-Reply-To: <131864@nixpkgs.nixlore.dev>
+References: <131864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131864/commits/946ad968ffcb623d6473228c4390bf4262024e91
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds an SDL port of the Rise of the Triad: The HUNT begins (shareware episode) and Rise of The Triad: Dark War (full version) games
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131864
-base-commit: dab0baaad17f7850a8ecc8f083952bdd5649cea0
+ pkgs/games/rott/default.nix     | 54 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  6 ++++
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/games/rott/default.nix
+
+diff --git a/pkgs/games/rott/default.nix b/pkgs/games/rott/default.nix
+new file mode 100644
+index 000000000000..cac357faf2e0
+--- /dev/null
++++ b/pkgs/games/rott/default.nix
+@@ -0,0 +1,54 @@
++{stdenv, lib, fetchurl, SDL, SDL_mixer, makeDesktopItem, copyDesktopItems, runtimeShell, buildShareware ? false}:
++
++stdenv.mkDerivation rec {
++  pname = "rott";
++  version = "1.1.2";
++
++  src = fetchurl {
++    url = "https://icculus.org/rott/releases/${pname}-${version}.tar.gz";
++    sha256 = "1zr7v5dv2iqx40gzxbg8mhac7fxz3kqf28y6ysxv1xhjqgl1c98h";
++  };
++
++  nativeBuildInputs = [ copyDesktopItems ];
++  buildInputs = [ SDL SDL_mixer ];
++
++  preBuild = ''
++    cd rott
++    make clean
++    make SHAREWARE=${if buildShareware then "1" else "0"}
++  '';
++
++  # Include a wrapper script to allow the game to be launched from a user's PATH and load the game data from the user's home directory.
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp rott $out/bin
++
++    cat > $out/bin/launch-rott <<EOF
++    #! ${runtimeShell} -e
++    cd ~/.rott/data
++    exec $out/bin/rott
++    EOF
++
++    chmod +x $out/bin/launch-rott
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "rott";
++      exec = "launch-rott";
++      desktopName = "Rise of the Triad: ${if buildShareware then "The HUNT Begins" else "Dark War"}";
++      categories = "Game;";
++    })
++  ];
++
++  meta = with lib; {
++    description = "SDL port of Rise of the Triad";
++    homepage = "https://icculus.org/rott/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ sander ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3be8bcac730a..4626d533e5ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29471,6 +29471,12 @@ in
+ 
+   rocksndiamonds = callPackage ../games/rocksndiamonds { };
+ 
++  rott = callPackage ../games/rott { };
++
++  rott-shareware = rott.override {
++    buildShareware = true;
++  };
++
+   rrootage = callPackage ../games/rrootage { };
+ 
+   saga = libsForQt5.callPackage ../applications/gis/saga {
