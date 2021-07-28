@@ -1,15 +1,15 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.10.2 -> 1.12.0
-Date: Wed, 28 Jul 2021 04:50:54 +0000
-Message-ID: <131739.c888007885@nixpkgs.nixlore.dev>
-In-Reply-To: <131739@nixpkgs.nixlore.dev>
-References: <131739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agi: 1.1.0-dev-20210521 -> 2.1.0-dev-20210726
+Date: Wed, 28 Jul 2021 04:51:27 +0000
+Message-ID: <131759.merged.1627447887@nixpkgs.nixlore.dev>
+In-Reply-To: <131759@nixpkgs.nixlore.dev>
+References: <131759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131739#issuecomment-888007885
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131759
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.12.1 fixes a fairly severe DNS bug, but affecting a small number of people. I would abort backporting 1.12.0 and do 1.12.1 instead.
+Merged into master as 21aa54ea8d60f845ea6b11c03d932f6dd335c0c3.
