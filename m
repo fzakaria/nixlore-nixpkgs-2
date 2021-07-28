@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildGoModule: add proxyVendor
-Date: Wed, 28 Jul 2021 11:16:53 +0000
-Message-ID: <131452.rc678206655@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jul 2021 11:17:34 +0000
+Message-ID: <131452.rc678207032@nixpkgs.nixlore.dev>
 In-Reply-To: <131452.rc676192521@nixpkgs.nixlore.dev>
 References: <131452@nixpkgs.nixlore.dev> <131452.rc676192521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131452#discussion_r678206655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131452#discussion_r678207032
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  - `runVend`: runs the vend command to generate the vendor directory. This is useful if your code depends on c code and go mod tidy does not include the needed sources to build.
 > +- `proxyVendor`: Fetches (go mod download) and proxies the vendor directory. This is useful if any dependency has case-insensitive conflicts.
 
-This happens a lot more often than you think but it is usually ignored because most people don't care enough about darwin.
+Also I think we should add that you should try to set this when you get a vendor hash mismatch on darwin.
