@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Elixir update
-Date: Wed, 28 Jul 2021 11:18:28 +0000
-Message-ID: <131769.rc678207568@nixpkgs.nixlore.dev>
-In-Reply-To: <131769.patch.66a063d4ab80@nixpkgs.nixlore.dev>
-References: <131769@nixpkgs.nixlore.dev> <131769.patch.66a063d4ab80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 0.2.0 -> 0.3.0
+Date: Wed, 28 Jul 2021 11:18:44 +0000
+Message-ID: <131798.merged.1627471124@nixpkgs.nixlore.dev>
+In-Reply-To: <131798@nixpkgs.nixlore.dev>
+References: <131798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131769#discussion_r678207568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131798
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
-> @@ -58,6 +58,20 @@ stdenv.mkDerivation (overridable // {
-> [...]
-> +        dest=$(basename $dir | cut -d '-' -f1)
-> +        echo "Linking $dir to _build/$MIX_ENV/lib/$dest"
-> +        # Symlink libs to _build so that mix can find them when compiling.
-> +        # This is what allows mix to compile the package without searching
-> +        # for dependencies over the network.
-> +        ln -s $dir _build/$MIX_ENV/lib/$dest
-> +      done
-> +    done <<< "$ERL_LIBS:"
-
-Not sure if we want to do something about this code duplication.
+Merged into master as f1f98ba4cb7e8b5a872ba50e026bc07a00b1e07e.
