@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coqPackages.VST lacks IO theories
-Date: Wed, 28 Jul 2021 14:57:25 +0000
-Message-ID: <131203.c888379964@nixpkgs.nixlore.dev>
-In-Reply-To: <131203@nixpkgs.nixlore.dev>
-References: <131203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] varnish: update & fix
+Date: Wed, 28 Jul 2021 16:36:45 +0000
+Message-ID: <131537.r717230618@nixpkgs.nixlore.dev>
+In-Reply-To: <131537@nixpkgs.nixlore.dev>
+References: <131537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131203#issuecomment-888379964
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131537#pullrequestreview-717230618
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See proposed fix: #131828
+Approved.
+
+Thanks! IMHO we can also backport this like it is to 21.05 due to the security implications. But the release notes changes should be for 21.05 then. What do you think?
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
