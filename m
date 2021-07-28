@@ -1,25 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: uniform extension naming convention
-Date: Wed, 28 Jul 2021 12:29:34 +0000
-Message-ID: <131589.rc678253698@nixpkgs.nixlore.dev>
-In-Reply-To: <131589.patch.3ed37d70f57d@nixpkgs.nixlore.dev>
-References: <131589@nixpkgs.nixlore.dev> <131589.patch.3ed37d70f57d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-compute-engine: 20190124 -> 20200113.0
+Date: Wed, 28 Jul 2021 12:31:36 +0000
+Message-ID: <131761.c888270345@nixpkgs.nixlore.dev>
+In-Reply-To: <131761@nixpkgs.nixlore.dev>
+References: <131761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131589#discussion_r678253698
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131761#issuecomment-888270345
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-> @@ -142,6 +142,11 @@ pt-services.clipcat.enable).
->  
->  - the `mingw-64` package has been upgraded from 6.0.0 to 9.0.0
->  
-> +- The following Visual Studio Code extensions were renamed to keep the naming convention uniform.
-> +  - `bbenoist.Nix` -> `bbenoist.nix`
-> +  - `CoenraadS.bracket-pair-colorizer` -> `coenraads.bracket-pair-colorizer`
-> +  - `golang.Go` -> `golang.go`
+Result of `nixpkgs-review pr 131761` at 8068d94d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is a useless release note. Just add aliases for them.
+  2 packages built successfully:
+
+- google-compute-engine (python39Packages.google-compute-engine)
+- python38Packages.google-compute-engine
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `systemd`.
+Near pkgs/tools/virtualization/google-compute-engine/default.nix:6:3:
+```
+  |
+6 | , systemd
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 131761` at 52eaee68 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- google-cloud-sdk-gce
+- google-compute-engine (python39Packages.google-compute-engine)
+- python38Packages.google-compute-engine
