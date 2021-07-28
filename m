@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fmpy: init at 0.3.1
-Date: Wed, 28 Jul 2021 20:53:27 +0000
-Message-ID: <131741.rc678644370@nixpkgs.nixlore.dev>
-In-Reply-To: <131741.rc677972678@nixpkgs.nixlore.dev>
-References: <131741@nixpkgs.nixlore.dev> <131741.rc677972678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos-rebuild: Set inherit_errexit
+Date: Wed, 28 Jul 2021 20:53:44 +0000
+Message-ID: <131837.merged.1627505624@nixpkgs.nixlore.dev>
+In-Reply-To: <131837@nixpkgs.nixlore.dev>
+References: <131837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131741#discussion_r678644370
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131837
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fmpy/default.nix b/pkgs/development/python-modules/fmpy/default.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +      # The reproduction of build_remoting.py
-> +      cmake -S remoting -B remoting/linux64 -D RPCLIB=${rpclib}
-> +      cmake --build remoting/linux64 --config Release
-> +    '';
-> +
-> +  # Some of tests are supposed to be failing in upstream, so we don't use
-> +  # them for package verification at the moment.
-> +  doCheck = false;
-
-You can also omit certain tests quite easily if that's better.
+Merged into release-21.05 as 5092dae98d0b22b7de48c7ad478059801bfe988a.
