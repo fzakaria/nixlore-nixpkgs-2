@@ -1,70 +1,33 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corerenamer: init at 4.2.0
-Date: Wed, 28 Jul 2021 05:52:12 +0000
-Message-ID: <131775.patch.17ba2a8f6f9f@nixpkgs.nixlore.dev>
-In-Reply-To: <131775@nixpkgs.nixlore.dev>
-References: <131775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corepins: init at 4.2.0
+Date: Wed, 28 Jul 2021 05:52:34 +0000
+Message-ID: <131776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131775/commits/17ba2a8f6f9fc7805761896dac2b135eba4f4399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131776
 X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/misc/corerenamer/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/misc/corerenamer/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/corerenamer/default.nix b/pkgs/applications/misc/corerenamer/default.nix
-new file mode 100644
-index 000000000000..6ca02bd8502d
---- /dev/null
-+++ b/pkgs/applications/misc/corerenamer/default.nix
-@@ -0,0 +1,31 @@
-+{ mkDerivation, lib, fetchFromGitLab, qtbase, libcprime, cmake, ninja }:
-+
-+mkDerivation rec {
-+  pname = "corerenamer";
-+  version = "4.2.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "cubocore/coreapps";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-OI7M7vV0CA42J5cWCqgGKEzUUHSgIJCWRTXmKRD6Jb0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    libcprime
-+  ];
-+
-+  meta = with lib; {
-+    description = "A batch file renamer from the C Suite";
-+    homepage = "https://gitlab.com/cubocore/coreapps/corerenamer";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ dan4ik605743 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ab47db86f9e..30b0f04b124b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3914,6 +3914,8 @@ in
- 
-   corehunt = libsForQt5.callPackage ../applications/misc/corehunt { };
- 
-+  corerenamer = libsForQt5.callPackage ../applications/misc/corerenamer { };
-+
-   certstrap = callPackage ../tools/security/certstrap { };
- 
-   cfssl = callPackage ../tools/security/cfssl { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131776
+base-commit: b4b29c1c7b7c03e14d1d7b54fac702bc005753e9
