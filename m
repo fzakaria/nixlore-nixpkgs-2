@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 5.13.5 -> 5.13.6
-Date: Wed, 28 Jul 2021 18:15:51 +0000
-Message-ID: <131819.c888518897@nixpkgs.nixlore.dev>
-In-Reply-To: <131819@nixpkgs.nixlore.dev>
-References: <131819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] linux: 5.13.5 -> 5.13.6
+Date: Wed, 28 Jul 2021 18:15:52 +0000
+Message-ID: <131850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131819#issuecomment-888518897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131850
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Bot-based backport to `release-21.05`, triggered by a label in #131819.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131850
+base-commit: 084d0a9dcec17bc4a9c4c7ef0c5f997da076310c
