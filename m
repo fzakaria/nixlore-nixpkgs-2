@@ -1,19 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes.addons.dns: make corefile configurable
-Date: Wed, 28 Jul 2021 14:18:36 +0000
-Message-ID: <128886.c888347838@nixpkgs.nixlore.dev>
-In-Reply-To: <128886@nixpkgs.nixlore.dev>
-References: <128886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mold: init at 0.9.2
+Date: Wed, 28 Jul 2021 15:15:56 +0000
+Message-ID: <128889.c888394775@nixpkgs.nixlore.dev>
+In-Reply-To: <128889@nixpkgs.nixlore.dev>
+References: <128889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128886#issuecomment-888347838
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#issuecomment-888394775
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why on this PR I get
-
-> warning: ignoring the user-specified setting 'restrict-eval', because it is a restricted setting and you are not a trusted user
-
-usually I can start tests without problems.
+I bumped the version of mold, applied the patch, and created a PR: #131830
