@@ -1,33 +1,38 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaru-theme: 21.04.1 -> 21.10.1
-Date: Wed, 28 Jul 2021 12:33:01 +0000
-Message-ID: <131810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaru-theme: 21.04.1 -> 21.10.1
+Date: Wed, 28 Jul 2021 12:33:02 +0000
+Message-ID: <131810.patch.9dbf1b3e1012@nixpkgs.nixlore.dev>
+In-Reply-To: <131810@nixpkgs.nixlore.dev>
+References: <131810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131810/commits/9dbf1b3e1012eb2ed13b639c190e1397cb67023e
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131810
-base-commit: 5d6ceb534e5f6fa7b38ac0fa68e1d811b570abaa
+ pkgs/data/themes/yaru/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/yaru/default.nix b/pkgs/data/themes/yaru/default.nix
+index 40cfaee17dfc..05ddd5ad15d9 100644
+--- a/pkgs/data/themes/yaru/default.nix
++++ b/pkgs/data/themes/yaru/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "yaru";
+-  version = "21.04.1";
++  version = "21.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ubuntu";
+     repo = "yaru";
+     rev = version;
+-    sha256 = "0z6k8q9b5xjx6xwirqbsqq5jjxw79ar2d61r7cgipqmbjdsjfgjz";
++    sha256 = "sha256-VcuH/lEnSeOYGFXr3OPw9PRUwHOVx4RjUQXblv6jdD8=";
+   };
+ 
+   nativeBuildInputs = [ meson sassc pkg-config glib ninja python3 ];
