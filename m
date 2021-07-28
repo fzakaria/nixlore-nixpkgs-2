@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildGoModule: add proxyVendor
-Date: Wed, 28 Jul 2021 10:16:49 +0000
-Message-ID: <131452.rc678167804@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jul 2021 10:17:37 +0000
+Message-ID: <131452.rc678168311@nixpkgs.nixlore.dev>
 In-Reply-To: <131452.rc676192521@nixpkgs.nixlore.dev>
 References: <131452@nixpkgs.nixlore.dev> <131452.rc676192521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131452#discussion_r678167804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131452#discussion_r678168311
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  - `runVend`: runs the vend command to generate the vendor directory. This is useful if your code depends on c code and go mod tidy does not include the needed sources to build.
 > +- `proxyVendor`: Fetches (go mod download) and proxies the vendor directory. This is useful if any dependency has case-insensitive conflicts.
 
-Yeah. That sounds like a good idea.
+But still if we would have it by default would it not remove a footgun? We often do not run builds on macOS hence it would be hard to detect this issue.
