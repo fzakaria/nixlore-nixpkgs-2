@@ -1,17 +1,20 @@
-From: "nitsky" <nitsky@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mold: 0.9.2 -> 0.9.3, apply patch: "Intercept all invocations of ld, ld.gold or ld.lld"
-Date: Wed, 28 Jul 2021 16:30:34 +0000
-Message-ID: <131830.r717224590@nixpkgs.nixlore.dev>
-In-Reply-To: <131830@nixpkgs.nixlore.dev>
-References: <131830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] nixos-rebuild: Set inherit_errexit
+Date: Wed, 28 Jul 2021 16:33:01 +0000
+Message-ID: <131837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131830#pullrequestreview-717224590
-X-GitHub-Login: nitsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131837
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.05`, triggered by a label in #131831.
 
-Reviewed-by: nitsky <nitsky@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131837
+base-commit: ccd782596c1fdd82ec79ed16707bb117cd9d5d11
