@@ -1,46 +1,69 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlc: add srt support
-Date: Wed, 28 Jul 2021 19:39:04 +0000
-Message-ID: <131866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlc: add srt support
+Date: Wed, 28 Jul 2021 19:39:05 +0000
+Message-ID: <131866.patch.bf0a098d5b94@nixpkgs.nixlore.dev>
+In-Reply-To: <131866@nixpkgs.nixlore.dev>
+References: <131866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131866/commits/bf0a098d5b947ffa4987d2c54424b96dc426e7d1
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 This enables the protocol `srt://` for vlc and downstream packages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-```
-4 packages marked as broken and skipped:
-libsForQt512.elisa libsForQt512.phonon-backend-vlc libsForQt514.elisa tribler
-
-1 package failed to build:
-obs-studio-plugins.obs-ndi # Depends on non-distributable file and need manual `nix-prefetch-url`.
-
-26 packages built:
-arcan.arcan arcan.arcan-wrapped arcan.durden-wrapped arcan.everyone-wrapped arcan.pipeworld-wrapped arcan.prio-wrapped arcan.xarcan elisa libsForQt5.phonon-backend-vlc libsForQt514.phonon-backend-vlc libvlc megaglest minitube obs-studio obs-studio-plugins.looking-glass-obs obs-studio-plugins.obs-gstreamer obs-studio-plugins.obs-move-transition obs-studio-plugins.obs-multi-rtmp obs-studio-plugins.wlrobs openlpFull pympress python38Packages.python-vlc python39Packages.python-vlc reaper strawberry vlc
-```
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131866
-base-commit: 8dcfe523f716282c48311989fe028a4baa9ce7e2
+ pkgs/applications/video/vlc/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index 7aee50d5064c..46669dff5306 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, autoreconfHook
++{ lib, stdenv, fetchurl, autoreconfHook, fetchpatch
+ , libarchive, perl, xorg, libdvdnav, libbluray
+ , zlib, a52dec, libmad, faad2, ffmpeg, alsa-lib
+ , pkg-config, dbus, fribidi, freefont_ttf, libebml, libmatroska
+@@ -8,7 +8,7 @@
+ , libmtp, unzip, taglib, libkate, libtiger, libv4l, samba, libssh2, liboggz
+ , libass, libva, libdvbpsi, libdc1394, libraw1394, libopus
+ , libvdpau, libsamplerate, live555, fluidsynth, wayland, wayland-protocols
+-, ncurses
++, ncurses, srt
+ , onlyLibVLC ? false
+ , withQt5 ? true, qtbase, qtsvg, qtx11extras, wrapQtAppsHook
+ , jackSupport ? false
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+     libkate libtiger libv4l samba libssh2 liboggz libass libdvbpsi libva
+     xorg.xlibsWrapper xorg.libXv xorg.libXvMC xorg.libXpm xorg.xcbutilkeysyms
+     libdc1394 libraw1394 libopus libebml libmatroska libvdpau libsamplerate
+-    fluidsynth wayland wayland-protocols ncurses
++    fluidsynth wayland wayland-protocols ncurses srt
+   ] ++ optional (!stdenv.hostPlatform.isAarch64) live555
+     ++ optionals withQt5    [ qtbase qtsvg qtx11extras ]
+     ++ optionals skins2Support (with xorg; [ libXpm freetype libXext libXinerama ])
+@@ -61,6 +61,13 @@ stdenv.mkDerivation rec {
+   # set the path to the compiler
+   BUILDCC = "${stdenv.cc}/bin/gcc";
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/4250fe8f28c220d883db454cec2b2c76a07473eb/trunk/vlc-3.0.11.1-srt_1.4.2.patch";
++      sha256 = "53poWjZfwq/6l316sqiCp0AtcGweyXBntcLDFPSokHQ=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace modules/text_renderer/freetype/platform_fonts.h --replace \
+       /usr/share/fonts/truetype/freefont ${freefont_ttf}/share/fonts/truetype
+@@ -80,6 +87,7 @@ stdenv.mkDerivation rec {
+   # "--enable-foo" flags here
+   configureFlags = [
+     "--with-kde-solid=$out/share/apps/solid/actions"
++    "--enable-srt" # Explicit enable srt to ensure the patch is applied.
+   ] ++ optional onlyLibVLC "--disable-vlc"
+     ++ optional skins2Support "--enable-skins2"
+     ++ optionals chromecastSupport [
