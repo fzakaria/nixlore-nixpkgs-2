@@ -1,33 +1,47 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vyper: 0.2.11 -> 0.2.15
-Date: Wed, 28 Jul 2021 13:49:33 +0000
-Message-ID: <131823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vyper: 0.2.11 -> 0.2.15
+Date: Wed, 28 Jul 2021 13:49:34 +0000
+Message-ID: <131823.patch.63510151a859@nixpkgs.nixlore.dev>
+In-Reply-To: <131823@nixpkgs.nixlore.dev>
+References: <131823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131823/commits/63510151a8590a55efa6ef3984b6f7f62cc6d5c9
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131823
-base-commit: 4bfc320c9a53496645c35ac4f4dae15223302e78
+ pkgs/development/compilers/vyper/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
+index 74c2503523e8..6d1f7a374dae 100644
+--- a/pkgs/development/compilers/vyper/default.nix
++++ b/pkgs/development/compilers/vyper/default.nix
+@@ -14,20 +14,21 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "vyper";
+-  version = "0.2.11";
++  version = "0.2.15";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e763561a161c35c03b92a0c176096dd9b4c78ab003c2f08324d443f459b3de84";
++    sha256 = "sha256-cNnKHVKwIx0miC2VhGYBzcSckTnyWYmjNzW0bEzP4bU=";
+   };
+ 
+   nativeBuildInputs = [ pytest-runner ];
+ 
++  # Replace the dynamic commit hash lookup with the hash from the tag
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace 'asttokens==' 'asttokens>=' \
+       --replace 'subprocess.check_output("git rev-parse HEAD".split())' "' '" \
+-      --replace 'commithash.decode("utf-8").strip()' "'069936fa3fee8646ff362145593128d7ef07da38'"
++      --replace 'commithash.decode("utf-8").strip()' "'6e7dba7a8b5f29762d3470da4f44634b819c808d'"
+   '';
+ 
+   propagatedBuildInputs = [
