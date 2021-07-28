@@ -1,19 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mc: move signature breaking sed from post to pre fixup
-Date: Wed, 28 Jul 2021 18:02:17 +0000
-Message-ID: <131846.r717316220@nixpkgs.nixlore.dev>
-In-Reply-To: <131846@nixpkgs.nixlore.dev>
-References: <131846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knightos-scas: fix cross compilation and enable documentation
+Date: Wed, 28 Jul 2021 18:03:20 +0000
+Message-ID: <131826.c888511098@nixpkgs.nixlore.dev>
+In-Reply-To: <131826@nixpkgs.nixlore.dev>
+References: <131826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131846#pullrequestreview-717316220
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131826#issuecomment-888511098
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+LGTM in general, but indeed knightos-z80e is broken on x86. I'm looking into it, but I'll have to build some stuff first due to the zstd brokenness on master.
 
-output of ldd is identical to before on linux
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+This PR also enables documentation, might be good to note in the commit message too.
