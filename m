@@ -1,42 +1,17 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: 5.13.5 -> 5.13.6
-Date: Wed, 28 Jul 2021 13:18:32 +0000
-Message-ID: <131819.patch.b167e087810d@nixpkgs.nixlore.dev>
-In-Reply-To: <131819@nixpkgs.nixlore.dev>
-References: <131819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcab/msitools: enable build on darwin
+Date: Wed, 28 Jul 2021 13:22:24 +0000
+Message-ID: <131812.r716992844@nixpkgs.nixlore.dev>
+In-Reply-To: <131812@nixpkgs.nixlore.dev>
+References: <131812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131819/commits/b167e087810dce6f0298f078b0ad621e4bdaaf7f
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131812#pullrequestreview-716992844
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-5.13.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.13.nix b/pkgs/os-specific/linux/kernel/linux-5.13.nix
-index dd97944de787..bece15821a89 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.13.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.13.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.13.5";
-+  version = "5.13.6";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,9 +13,8 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0lqh7krxxnbrvr3w1kag92z9r4n9436fr6answjkjfbvw0z7q74m";
-+    sha256 = "0xjjl8dmilp425b1cp977v26qxlg1147gh54kni949pzxwh1fb56";
-   };
- 
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_13 ];
- } // (args.argsOverride or { }))
--
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
