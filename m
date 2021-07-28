@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kwaerner" <kwaerner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Implement GRUB_SAVEDEFAULT and GRUB_DEFAULT=saved options
-Date: Wed, 28 Jul 2021 06:42:01 +0000
-Message-ID: <108206.c888054273@nixpkgs.nixlore.dev>
-In-Reply-To: <108206@nixpkgs.nixlore.dev>
-References: <108206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba4: Properly use Python 3 and fix PYTHONPATH
+Date: Wed, 28 Jul 2021 21:12:51 +0000
+Message-ID: <108177.c888625074@nixpkgs.nixlore.dev>
+In-Reply-To: <108177@nixpkgs.nixlore.dev>
+References: <108177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108206#issuecomment-888054273
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108177#issuecomment-888625074
+X-GitHub-Login: kwaerner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/569
+@dasJ Did you find another way to do this? I tried your solution in [#105486 (comment)](https://github.com/NixOS/nixpkgs/pull/105486#issuecomment-748497131) and it works, but I am running on ARM and recompiling on every new Samba version is not feasible. Since samba-tool crashes without these changes, I think something needs fixing in the package right?
