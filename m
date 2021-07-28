@@ -1,35 +1,36 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.metal: 2.1.0 -> 3.0.0
-Date: Wed, 28 Jul 2021 12:07:44 +0000
-Message-ID: <131807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.metal: 2.1.0 -> 3.0.0
+Date: Wed, 28 Jul 2021 12:07:45 +0000
+Message-ID: <131807.patch.0ed460f15cb7@nixpkgs.nixlore.dev>
+In-Reply-To: <131807@nixpkgs.nixlore.dev>
+References: <131807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131807/commits/0ed460f15cb738f9b6548c60c926447f190ea366
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131807
-base-commit: 20329b8934a9d7209b0993d2b02b53b88f227e1a
+ .../networking/cluster/terraform-providers/providers.json  | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 232ba03040a5..7569f572b60d 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -634,9 +634,10 @@
+     "owner": "equinix",
+     "provider-source-address": "registry.terraform.io/equinix/metal",
+     "repo": "terraform-provider-metal",
+-    "rev": "v2.1.0",
+-    "sha256": "06i3rj6ig8hxbncdpa8b11v8pr3zhi90ppmf77jjin1114ikd172",
+-    "version": "2.1.0"
++    "rev": "v3.0.0",
++    "sha256": "08h1h0rpaxpidhslpq1i4bmc6i48rwcg7fsvwgqc202l5m7yk3wd",
++    "vendorSha256": null,
++    "version": "3.0.0"
+   },
+   "metalcloud": {
+     "owner": "terraform-providers",
