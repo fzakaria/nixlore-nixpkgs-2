@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "nitsky" <nitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: Set inherit_errexit
-Date: Wed, 28 Jul 2021 16:29:32 +0000
-Message-ID: <131831.merged.1627489772@nixpkgs.nixlore.dev>
-In-Reply-To: <131831@nixpkgs.nixlore.dev>
-References: <131831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mold: 0.9.2 -> 0.9.3, apply patch: "Intercept all invocations of ld, ld.gold or ld.lld"
+Date: Wed, 28 Jul 2021 16:30:34 +0000
+Message-ID: <131830.r717224590@nixpkgs.nixlore.dev>
+In-Reply-To: <131830@nixpkgs.nixlore.dev>
+References: <131830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131831
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131830#pullrequestreview-717224590
+X-GitHub-Login: nitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e121833089fa77eefb6cf14f1408203d54c4e0b.
+Approved.
+
+Reviewed-by: nitsky <nitsky@users.noreply.github.com>
