@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icingaweb2-ipl: 0.6.0 -> 0.6.1
-Date: Wed, 28 Jul 2021 06:52:43 +0000
-Message-ID: <131780.patch.8c34740d33e7@nixpkgs.nixlore.dev>
-In-Reply-To: <131780@nixpkgs.nixlore.dev>
-References: <131780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coretime: init at 4.2.0
+Date: Wed, 28 Jul 2021 06:53:22 +0000
+Message-ID: <131781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131780/commits/8c34740d33e7b7d400263bde0e0352736044f35b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131781
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/icingaweb2/ipl.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/icingaweb2/ipl.nix b/pkgs/servers/icingaweb2/ipl.nix
-index 35b9357009c4..20b29962b7c6 100644
---- a/pkgs/servers/icingaweb2/ipl.nix
-+++ b/pkgs/servers/icingaweb2/ipl.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "icingaweb2-ipl";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "Icinga";
-     repo = "icinga-php-library";
-     rev = "v${version}";
--    sha256 = "0nzvd84r9f1mypfhq4p37hsvkrbd5wzgs1m9qhj45ncvf5rq49f1";
-+    sha256 = "sha256-5xlvwB1o6d3mWd0TSybQW9s88q6A7KrledY1L8xaxLU=";
-   };
- 
-   installPhase = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131781
+base-commit: b4b29c1c7b7c03e14d1d7b54fac702bc005753e9
