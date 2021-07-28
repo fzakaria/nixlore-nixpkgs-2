@@ -1,15 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mc: move signature breaking sed from post to pre fixup
-Date: Wed, 28 Jul 2021 18:41:55 +0000
-Message-ID: <131846.merged.1627497715@nixpkgs.nixlore.dev>
-In-Reply-To: <131846@nixpkgs.nixlore.dev>
-References: <131846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-agent: 0.1.4 -> 0.1.5
+Date: Wed, 28 Jul 2021 18:49:24 +0000
+Message-ID: <131844.merged.1627498164@nixpkgs.nixlore.dev>
+In-Reply-To: <131844@nixpkgs.nixlore.dev>
+References: <131844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131844
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcc1017b9c2c9267f5a70a4b745edb8816067b23.
+Merged into master as 65bff33ad9b508d8232dad4b35a377d32065505e.
