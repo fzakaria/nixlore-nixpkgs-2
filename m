@@ -1,41 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google-compute-engine: 20190124 -> 20200113.0
-Date: Wed, 28 Jul 2021 12:31:36 +0000
-Message-ID: <131761.c888270345@nixpkgs.nixlore.dev>
-In-Reply-To: <131761@nixpkgs.nixlore.dev>
-References: <131761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mlvwm: init at 0.9.3
+Date: Wed, 28 Jul 2021 12:31:58 +0000
+Message-ID: <131576.rc678255541@nixpkgs.nixlore.dev>
+In-Reply-To: <131576.patch.39f65ee33dd0@nixpkgs.nixlore.dev>
+References: <131576@nixpkgs.nixlore.dev> <131576.patch.39f65ee33dd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131761#issuecomment-888270345
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131576#discussion_r678255541
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131761` at 8068d94d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/window-managers/mlvwm/default.nix b/pkgs/applications/window-managers/mlvwm/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ gccmakedep libX11 libXext libXpm imake ];
+> +
+> +  buildPhase = ''
+> +    cd man && xmkmf && cd -
+> +    cd sample_rc && xmkmf && cd -
+> +    cd mlvwm && xmkmf && cd -
 
-  2 packages built successfully:
-
-- google-compute-engine (python39Packages.google-compute-engine)
-- python38Packages.google-compute-engine
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `systemd`.
-Near pkgs/tools/virtualization/google-compute-engine/default.nix:6:3:
+```suggestion
+    (cd man && xmkmf)
+    (cd sample_rc && xmkmf)
+    (cd mlvwm && xmkmf)
 ```
-  |
-6 | , systemd
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 131761` at 52eaee68 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- google-cloud-sdk-gce
-- google-compute-engine (python39Packages.google-compute-engine)
-- python38Packages.google-compute-engine
