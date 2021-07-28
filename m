@@ -1,17 +1,20 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knightos-scas: fix cross compilation and enable documentation
-Date: Wed, 28 Jul 2021 18:03:20 +0000
-Message-ID: <131826.c888511098@nixpkgs.nixlore.dev>
-In-Reply-To: <131826@nixpkgs.nixlore.dev>
-References: <131826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos-rebuild: Set inherit_errexit
+Date: Wed, 28 Jul 2021 18:05:48 +0000
+Message-ID: <131837.c888512552@nixpkgs.nixlore.dev>
+In-Reply-To: <131837@nixpkgs.nixlore.dev>
+References: <131837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131826#issuecomment-888511098
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131837#issuecomment-888512552
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM in general, but indeed knightos-z80e is broken on x86. I'm looking into it, but I'll have to build some stuff first due to the zstd brokenness on master.
+Result of `nixpkgs-review pr 131837` at 8f5794cb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This PR also enables documentation, might be good to note in the commit message too.
+  2 packages built successfully:
+
+- nixos-rebuild
+- tests.trivial
