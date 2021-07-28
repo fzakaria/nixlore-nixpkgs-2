@@ -1,32 +1,32 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] msitools: disable tests on darwin
-Date: Wed, 28 Jul 2021 12:46:39 +0000
-Message-ID: <131812.patch.37e24aecea22@nixpkgs.nixlore.dev>
-In-Reply-To: <131812@nixpkgs.nixlore.dev>
-References: <131812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mergerfs: 2.32.4 -> 2.32.6
+Date: Wed, 28 Jul 2021 12:47:56 +0000
+Message-ID: <131636.rc678267625@nixpkgs.nixlore.dev>
+In-Reply-To: <131636.patch.4b282cb759a4@nixpkgs.nixlore.dev>
+References: <131636@nixpkgs.nixlore.dev> <131636.patch.4b282cb759a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131812/commits/37e24aecea229e8befcf7fcef64055765673dbf4
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131636#discussion_r678267625
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/msitools/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/filesystems/mergerfs/tools.nix b/pkgs/tools/filesystems/mergerfs/tools.nix
+> @@ -20,11 +20,17 @@ stdenv.mkDerivation rec {
+> [...]
+> +      binPath = lib.makeBinPath [
+> +        rsync
+> +        python3.pkgs.xattr
+> +      ];
+> +    in ''
+> +      for program in $out/bin/mergerfs.*; do
+> +        wrapProgram "$program" --prefix PATH: ${binPath}
+> +      done
 
-diff --git a/pkgs/development/tools/misc/msitools/default.nix b/pkgs/development/tools/misc/msitools/default.nix
-index ab196ebc5b34..84a9a1135b51 100644
---- a/pkgs/development/tools/misc/msitools/default.nix
-+++ b/pkgs/development/tools/misc/msitools/default.nix
-@@ -59,7 +59,8 @@ stdenv.mkDerivation rec {
-     bzip2
-   ];
- 
--  doCheck = true;
-+  # WiX tests fail on darwin
-+  doCheck = !stdenv.isDarwin;
- 
-   postPatch = ''
-     patchShebangs subprojects/bats-core/{bin,libexec}
+```suggestion
+  postInstall = ''
+      for program in $out/bin/mergerfs.*; do
+        wrapProgram "$program" --prefix PATH: ${lib.makeBinPath [ rsync python3.pkgs.xattr ]}
+      done
+```
