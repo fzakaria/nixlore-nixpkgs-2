@@ -1,32 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/audio/gpodder/default.nix
-Date: Wed, 28 Jul 2021 03:21:09 +0000
-Message-ID: <131765.patch.0f2685217c74@nixpkgs.nixlore.dev>
-In-Reply-To: <131765@nixpkgs.nixlore.dev>
-References: <131765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpodder: fix gtk3 wrapping
+Date: Wed, 28 Jul 2021 03:22:12 +0000
+Message-ID: <131765.rc677943964@nixpkgs.nixlore.dev>
+In-Reply-To: <131765.patch.0f2685217c74@nixpkgs.nixlore.dev>
+References: <131765@nixpkgs.nixlore.dev> <131765.patch.0f2685217c74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131765/commits/0f2685217c7402175988cbb2c525ab072da41904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131765#discussion_r677943964
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/gpodder/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/applications/audio/gpodder/default.nix b/pkgs/applications/audio/gpodder/default.nix
+> @@ -29,8 +29,11 @@ python3Packages.buildPythonApplication rec {
+>      glibcLocales
+>    ];
+>  
+> +  strictDeps = false;
 
-diff --git a/pkgs/applications/audio/gpodder/default.nix b/pkgs/applications/audio/gpodder/default.nix
-index 7696858ef506..cd5e476b8845 100644
---- a/pkgs/applications/audio/gpodder/default.nix
-+++ b/pkgs/applications/audio/gpodder/default.nix
-@@ -29,6 +29,9 @@ python3Packages.buildPythonApplication rec {
-     glibcLocales
-   ];
- 
-+  # as of 2021-07, the gobject-introspection setup hook does not
-+  # work with `strictDeps` enabled, thus for proper `wrapGAppsHook`
-+  # it needs to be disabled explicitly. https://github.com/NixOS/nixpkgs/issues/56943
-   strictDeps = false;
- 
-   buildInputs = [
+```suggestion
+  # as of 2021-07, the gobject-introspection setup hook does not
+  # work with `strictDeps` enabled, thus for proper `wrapGAppsHook`
+  # it needs to be disabled explicitly. https://github.com/NixOS/nixpkgs/issues/56943
+  strictDeps = false;
+```
