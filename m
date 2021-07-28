@@ -1,57 +1,31 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs service
-Date: Wed, 28 Jul 2021 04:54:29 +0000
-Message-ID: <131771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fmpy: init at 0.3.1
+Date: Wed, 28 Jul 2021 04:55:26 +0000
+Message-ID: <131741.rc677972182@nixpkgs.nixlore.dev>
+In-Reply-To: <131741.patch.5d00a94575be@nixpkgs.nixlore.dev>
+References: <131741@nixpkgs.nixlore.dev> <131741.patch.5d00a94575be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131771
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131741#discussion_r677972182
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After updating glibc > 2.33. Emacs has no service. Although service.emacs.enable = true;
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1124,6 +1124,12 @@
+> [...]
+>      name = "Balaji Sivaraman";
+>    };
+> +  balodja = {
+> +    email = "balodja@gmail.com";
+> +    github = "balodja";
+> +    githubId = 294444;
+> +    name = "Vladimir Korolev";
+> +  };
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. emacs.service.enable = true;
-2. systemctl --user restart emacs.service
-3. systemctl --user start emacs.service
+Please make this into a separate commit:
 
-### Expected behavior
-Failed to restart emacs.service: Unit emacs.service not found
-Failed to start emacs.service: Unit emacs.service not found.
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/86075850/127265718-1f007ef6-8531-4e85-b400-b58566ea1d2c.png)
-![image](https://user-images.githubusercontent.com/86075850/127265755-dbfa9f40-e769-4e77-8e99-7e399a9642bf.png)
-
-### Additional context
-Before updating GLIBC-2.33, the module worked properly. I tried without install = true; No effect. And without package. The same..
-
-### Notify maintainers
-@lovek323 @peti @jwiegley @adisbladis
-
-### Metadata
-```console
-λ ~ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.134, NixOS, 21.11.20210724.dd14e5d (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
- - channels(root): `"nixos-21.11pre299299.3a8d7958a61"`
- - nixpkgs: `/nix/store/3iw3gnv08yaz0v5qjhmv6g4dlj7pirfz-source`
 ```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: emacs
-# a list of nixos modules affected by the problem
-module: services.emacs
+maintainers: add balodja
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/131771
