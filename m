@@ -1,23 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lisp-packages.nix: update Nyxt
-Date: Wed, 28 Jul 2021 12:44:54 +0000
-Message-ID: <131665.rc678265171@nixpkgs.nixlore.dev>
-In-Reply-To: <131665.rc677414128@nixpkgs.nixlore.dev>
-References: <131665@nixpkgs.nixlore.dev> <131665.rc677414128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-compute-engine: 20190124 -> 20200113.0
+Date: Wed, 28 Jul 2021 12:45:08 +0000
+Message-ID: <131761.rc678265333@nixpkgs.nixlore.dev>
+In-Reply-To: <131761.patch.52eaee68afb2@nixpkgs.nixlore.dev>
+References: <131761@nixpkgs.nixlore.dev> <131761.patch.52eaee68afb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131665#discussion_r678265171
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131761#discussion_r678265333
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
-> @@ -194,7 +194,7 @@ let lispPackages = rec {
->        owner = "atlas-engineer";
->        repo = "nyxt";
->        rev = "${version}";
-> -      sha256 = "sha256-eSRNfzkAzGTorLjdHo1LQEKLx4ASdv3RGXIFZ5WFIXk=";
-> +      sha256 = "sha256:0kzm05swhyb197cjfd3iglf60b997sx7v95yxzyq483jxqbcxm0r";
+> diff --git a/pkgs/tools/virtualization/google-compute-engine/default.nix b/pkgs/tools/virtualization/google-compute-engine/default.nix
+> @@ -8,21 +8,81 @@
+> [...]
+> +  guest-configs = stdenv.mkDerivation {
+> +    pname = "guest-configs";
+> +    version = "20210702.00";
+> +
+> +    src = fetchFromGitHub {
+> +      owner = "GoogleCloudPlatform";
+> +      repo = "guest-configs";
+> +      rev = "20210702.00";
 
-Wait, what is «allowed» here? They won't work without it if you mean `hash = `, and they won't be in SRI format without prefix in `sha256 =` case
+```suggestion
+  guest-configs = stdenv.mkDerivation rec {
+    pname = "guest-configs";
+    version = "20210702.00";
+
+    src = fetchFromGitHub {
+      owner = "GoogleCloudPlatform";
+      repo = "guest-configs";
+      rev = version;
+```
