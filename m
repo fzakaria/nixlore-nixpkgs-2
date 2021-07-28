@@ -1,15 +1,18 @@
-From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: win-virtio out of date (0.1.141-1 -> 0.1.204-1)
-Date: Wed, 28 Jul 2021 15:51:05 +0000
-Message-ID: <131797.c888421492@nixpkgs.nixlore.dev>
-In-Reply-To: <131797@nixpkgs.nixlore.dev>
-References: <131797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knightos-scas: fix cross compilation and enable documentation
+Date: Wed, 28 Jul 2021 15:54:23 +0000
+Message-ID: <131826.c888424013@nixpkgs.nixlore.dev>
+In-Reply-To: <131826@nixpkgs.nixlore.dev>
+References: <131826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131797#issuecomment-888421492
-X-GitHub-Login: eliasvasylenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131826#issuecomment-888424013
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point. Using stable seems sensible in this case, it looks like very little time has elapsed between them anyway so I doubt there's much value in bumping to latest. I'll stick with that if there's no objection.
+Not the cleanest fix, but that's because
+
+- the make-based build fails on darwin (except when cross compiling)
+- I can only fix cross compilation when using the make-based build
