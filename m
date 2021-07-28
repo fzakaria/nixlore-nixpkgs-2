@@ -1,45 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgrss: add patch for CVE-2016-20011
-Date: Wed, 28 Jul 2021 17:49:25 +0000
-Message-ID: <131847.patch.e3ebd9cdb7ee@nixpkgs.nixlore.dev>
-In-Reply-To: <131847@nixpkgs.nixlore.dev>
-References: <131847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.VST: also build and install floyd.io_events
+Date: Wed, 28 Jul 2021 17:52:16 +0000
+Message-ID: <131828.c888504297@nixpkgs.nixlore.dev>
+In-Reply-To: <131828@nixpkgs.nixlore.dev>
+References: <131828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131847/commits/e3ebd9cdb7ee73378db5e9398db9c0fa403dbd21
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131828#issuecomment-888504297
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b50d7d0683d61bf00a101ce7b67c7b0f065d7ff6)
----
- pkgs/development/libraries/libgrss/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+```
+[nix-shell:~/nixpkgs]$ echo $COQPATH
+/nix/store/sjj4yqvvzy2y21ix5wcsk6m66ql8xq4v-coq8.13-VST-2.8/lib/coq/8.13/user-contrib/:/nix/store/dmhi46x30zhj08fwgrw73bkfqa0cb35w-coq8.13-flocq-3.3.1/lib/coq/8.13/user-contrib/:/nix/store/d7zwlc270j1xw7hyyl3fn5pgig9gahwk-coq8.13-compcert-3.9-lib/lib/coq/8.13/user-contrib/
 
-diff --git a/pkgs/development/libraries/libgrss/default.nix b/pkgs/development/libraries/libgrss/default.nix
-index 8c5ea73af0b9..5e1c2b17858d 100644
---- a/pkgs/development/libraries/libgrss/default.nix
-+++ b/pkgs/development/libraries/libgrss/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, vala, gobject-introspection, gtk-doc, docbook_xsl, docbook_xml_dtd_412, glib, libxml2, libsoup, gnome }:
-+{ lib, stdenv, fetchurl, fetchpatch, pkg-config, vala, gobject-introspection, gtk-doc, docbook_xsl, docbook_xml_dtd_412, glib, libxml2, libsoup, gnome }:
- 
- let
-   version = "0.7.0";
-@@ -14,6 +14,15 @@ stdenv.mkDerivation {
-     sha256 = "1nalslgyglvhpva3px06fj6lv5zgfg0qmj0sbxyyl5d963vc02b7";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2016-20011.patch";
-+      # https://gitlab.gnome.org/GNOME/libgrss/-/merge_requests/7, not yet merged!
-+      url = "https://gitlab.gnome.org/GNOME/libgrss/-/commit/2c6ea642663e2a44efc8583fae7c54b7b98f72b3.patch";
-+      sha256 = "1ijvq2jl97vphcvrbrqxvszdmv6yyjfygdca9vyaijpafwyzzb18";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkg-config vala gobject-introspection gtk-doc docbook_xsl docbook_xml_dtd_412 ];
-   buildInputs = [ glib libxml2 libsoup ];
- 
+[nix-shell:~/nixpkgs]$ coqtop
+Welcome to Coq 8.13.2 (January 1980)
+
+Coq < Require Import VST.floyd.io_events.
+Toplevel input, characters 0-35:
+> Require Import VST.floyd.io_events.
+> ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error: Cannot load ExtLib.Core.Any: no physical path bound to ExtLib.Core
+```
