@@ -1,29 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] protonvpn-gui, protonvpn-cli: init at 1.0.1, 3.7.2
-Date: Sun, 25 Jul 2021 23:31:20 +0000
-Message-ID: <129333.rc676217886@nixpkgs.nixlore.dev>
-In-Reply-To: <129333.patch.ce1fba349ac0@nixpkgs.nixlore.dev>
-References: <129333@nixpkgs.nixlore.dev> <129333.patch.ce1fba349ac0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: 1.12.1 -> 1.12.2
+Date: Wed, 28 Jul 2021 05:48:46 +0000
+Message-ID: <129094.c888029049@nixpkgs.nixlore.dev>
+In-Reply-To: <129094@nixpkgs.nixlore.dev>
+References: <129094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129333#discussion_r676217886
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129094#issuecomment-888029049
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/protonvpn-gui-official/default.nix b/pkgs/applications/networking/protonvpn-gui-official/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "081f7bdbi1j3nkm0kf3flpaj0xvfwgnn0svbqpqgnqc1bjycag5y";
-> +  };
-> +
-> +  nativeBuildInputs = [ wrapGAppsHook gobject-introspection imagemagick ];
-> +
-> +  buildInputs = [ gtk3 ]
-> +    ++ lib.optional withIndicator [ libappindicator-gtk3 ];
+I have made and tested a PR with an app I am managing
+https://github.com/NixOS/nixpkgs/pull/131769
+happy to leave this open until next monday.
 
-```suggestion
-    ++ lib.optionals withIndicator [ libappindicator-gtk3 ];
-```
+I've opened a conversation on the elixir mailing list
+https://groups.google.com/g/elixir-lang-core/c/CZIna-YXHNc
+Just in case there is feedback.
