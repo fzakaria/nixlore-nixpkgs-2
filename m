@@ -1,33 +1,73 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "loucass003" <loucass003@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nuspell: 4.2.0 -> 5.0.0
-Date: Wed, 28 Jul 2021 20:22:38 +0000
-Message-ID: <131873@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] chataigne: init at 1.8.0
+Date: Wed, 28 Jul 2021 20:22:39 +0000
+Message-ID: <131872.patch.c8c72c535d10@nixpkgs.nixlore.dev>
+In-Reply-To: <131872@nixpkgs.nixlore.dev>
+References: <131872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131873
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131872/commits/c8c72c535d10b154e8570ffdb67df6b6a1ee9bb7
+X-GitHub-Login: loucass003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131873
-base-commit: d54f3bba7c2153a879753c733f641c85956095f7
+ pkgs/applications/misc/chataigne/default.nix | 34 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/misc/chataigne/default.nix
+
+diff --git a/pkgs/applications/misc/chataigne/default.nix b/pkgs/applications/misc/chataigne/default.nix
+new file mode 100644
+index 000000000000..43d0ba0493de
+--- /dev/null
++++ b/pkgs/applications/misc/chataigne/default.nix
+@@ -0,0 +1,34 @@
++{ lib, fetchurl, appimageTools, pkgs }:
++
++let
++  pname = "chataigne";
++  version = "1.8.0";
++  name = "${pname}-${version}";
++  src = fetchurl {
++    url = "https://benjamin.kuperberg.fr/chataigne/user/data/Chataigne-linux-x64-1.8.0.AppImage";
++    name="${pname}-${version}.AppImage";
++    sha512 = "aHo+8U0jRczJHQwMMmvNYpWdamensO5hpIIHgaayvvI+NFoN4Hb9VhVY9vJgv5OkzktjhfTs4WsB+SHUDjQF2Q==";
++  };
++  curlWithGnutls = pkgs.curl.override { gnutlsSupport = true; sslSupport = false; };
++in
++appimageTools.wrapType2 {
++  inherit name src;
++
++  extraPkgs = pkgs: with pkgs; [
++    bluez avahi curlWithGnutls libjack2 gtk3 SDL2 fuse libusb1 hidapi
++    xorg.libX11 xorg.libXinerama xorg.xrandr xorg.libXcursor xorg.libXcomposite
++    mesa alsaLib
++  ];
++
++  extraInstallCommands = ''
++    mv $out/bin/{${name},${pname}}
++  '';
++
++  meta = with lib; {
++    description = "Artist-friendly Modular Machine for Art and Technology";
++    homepage = "https://benjamin.kuperberg.fr/chataigne";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ llelievr ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a13a4706685..167b2bf30d5e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1289,6 +1289,8 @@ in
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  chataigne = callPackage ../applications/misc/chataigne { };
++
+   ec2_api_tools = callPackage ../tools/virtualization/ec2-api-tools { };
+ 
+   ec2_ami_tools = callPackage ../tools/virtualization/ec2-ami-tools { };
