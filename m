@@ -1,27 +1,27 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rott: init at 1.1.2
-Date: Wed, 28 Jul 2021 20:52:10 +0000
-Message-ID: <131864.rc678643595@nixpkgs.nixlore.dev>
-In-Reply-To: <131864.rc678636172@nixpkgs.nixlore.dev>
-References: <131864@nixpkgs.nixlore.dev> <131864.rc678636172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fmpy: init at 0.3.1
+Date: Wed, 28 Jul 2021 20:53:27 +0000
+Message-ID: <131741.rc678644370@nixpkgs.nixlore.dev>
+In-Reply-To: <131741.rc677972678@nixpkgs.nixlore.dev>
+References: <131741@nixpkgs.nixlore.dev> <131741.rc677972678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131864#discussion_r678643595
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131741#discussion_r678644370
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/rott/default.nix b/pkgs/games/rott/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/development/python-modules/fmpy/default.nix b/pkgs/development/python-modules/fmpy/default.nix
+> @@ -0,0 +1,141 @@
 > [...]
-> +  version = "1.1.2";
+> +      # The reproduction of build_remoting.py
+> +      cmake -S remoting -B remoting/linux64 -D RPCLIB=${rpclib}
+> +      cmake --build remoting/linux64 --config Release
+> +    '';
 > +
-> +  src = fetchurl {
-> +    url = "https://icculus.org/rott/releases/${pname}-${version}.tar.gz";
-> +    sha256 = "1zr7v5dv2iqx40gzxbg8mhac7fxz3kqf28y6ysxv1xhjqgl1c98h";
-> +  };
-> +
-> +  buildInputs = [ SDL SDL_mixer copyDesktopItems ];
+> +  # Some of tests are supposed to be failing in upstream, so we don't use
+> +  # them for package verification at the moment.
+> +  doCheck = false;
 
-ah good catch, I just fixed it
+You can also omit certain tests quite easily if that's better.
