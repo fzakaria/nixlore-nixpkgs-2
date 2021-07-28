@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mozlz4a: remove alias
-Date: Wed, 28 Jul 2021 11:28:27 +0000
-Message-ID: <131799.merged.1627471707@nixpkgs.nixlore.dev>
-In-Reply-To: <131799@nixpkgs.nixlore.dev>
-References: <131799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: fix alias
+Date: Wed, 28 Jul 2021 11:28:39 +0000
+Message-ID: <131800.merged.1627471719@nixpkgs.nixlore.dev>
+In-Reply-To: <131800@nixpkgs.nixlore.dev>
+References: <131800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131800
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c640d6bc3fad32168dc81eb6a8197c1af3e853d4.
+Merged into master as 3f022691365ed7ef4f1a5092a8478470873b1916.
