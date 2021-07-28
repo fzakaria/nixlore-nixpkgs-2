@@ -1,8 +1,8 @@
 From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coreuniverse: init at 4.2.0
-Date: Wed, 28 Jul 2021 12:53:27 +0000
-Message-ID: <131789.closed.1627476807@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jul 2021 12:53:32 +0000
+Message-ID: <131789.reopened.1627476812@nixpkgs.nixlore.dev>
 In-Reply-To: <131789@nixpkgs.nixlore.dev>
 References: <131789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
