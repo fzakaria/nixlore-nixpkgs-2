@@ -1,15 +1,17 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcprime: fix application dirs
-Date: Wed, 28 Jul 2021 12:49:48 +0000
-Message-ID: <131748.c888281679@nixpkgs.nixlore.dev>
-In-Reply-To: <131748@nixpkgs.nixlore.dev>
-References: <131748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreuniverse: init at 4.2.0
+Date: Wed, 28 Jul 2021 12:51:30 +0000
+Message-ID: <131789.c888283126@nixpkgs.nixlore.dev>
+In-Reply-To: <131789@nixpkgs.nixlore.dev>
+References: <131789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131748#issuecomment-888281679
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131789#issuecomment-888283126
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to delete a directory with everything related to Cubocore and make Scoop with all this.
+> @SuperSandro2000 I want to make SCOOP from these packages. It will be easier for me now closed all PR and remove measured packages. And make PR immediately with SCOOP.
+
+I think so, too.
