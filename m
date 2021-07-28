@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lisp-packages.nix: update Nyxt
-Date: Wed, 28 Jul 2021 08:34:44 +0000
-Message-ID: <131665.c888123365@nixpkgs.nixlore.dev>
-In-Reply-To: <131665@nixpkgs.nixlore.dev>
-References: <131665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ack: 3.4.0 -> 3.5.0
+Date: Wed, 28 Jul 2021 08:39:33 +0000
+Message-ID: <131768.merged.1627461573@nixpkgs.nixlore.dev>
+In-Reply-To: <131768@nixpkgs.nixlore.dev>
+References: <131768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131665#issuecomment-888123365
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131768
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131665` at c74db90f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- lispPackages.cl-webkit2
-- lispPackages.nyxt
-- nyxt
-
---------
-
-Result of `nixpkgs-review pr 131665` at c74db90f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- nyxt
+Merged into master as bef9615b6165dcaa0a99ef354740be43713c306c.
