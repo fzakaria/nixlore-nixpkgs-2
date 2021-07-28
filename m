@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rui314" <rui314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Wed, 28 Jul 2021 11:35:19 +0000
-Message-ID: <128749.c888238329@nixpkgs.nixlore.dev>
-In-Reply-To: <128749@nixpkgs.nixlore.dev>
-References: <128749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mold: init at 0.9.2
+Date: Wed, 28 Jul 2021 13:14:21 +0000
+Message-ID: <128889.c888299548@nixpkgs.nixlore.dev>
+In-Reply-To: <128889@nixpkgs.nixlore.dev>
+References: <128889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-888238329
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128889#issuecomment-888299548
+X-GitHub-Login: rui314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps we shouldn't add any of those packages to Nixpkgs then. Probably super unpopular opinion but even without flakes we have great mechanism for composition.
-
-And what do we do with the packages we already have that do this?
-
-Also this doesn't solve the problem.
-
-> We already had enough trouble in the Go and Rust world due to these issues.
-
-Do we? The only problem I know of is when the hash generation changes when the go/rust are updated. Otherwise those packages are a lot easier to use than having to use node2nix.
-
-Edit: and that go has sometimes problems with case insensitive file systems.
+@jakobrs I created a bug for mold to keep track of the issue: https://github.com/rui314/mold/issues/101
