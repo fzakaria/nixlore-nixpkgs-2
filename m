@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] evcc: init at 0.107.0; nixos/evcc: init; nixos/tests/evcc: init
-Date: Wed, 28 Jul 2021 10:20:26 +0000
-Message-ID: <131475.rc678170179@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jul 2021 10:22:22 +0000
+Message-ID: <131475.rc678171475@nixpkgs.nixlore.dev>
 In-Reply-To: <131475.rc677526822@nixpkgs.nixlore.dev>
 References: <131475@nixpkgs.nixlore.dev> <131475.rc677526822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475#discussion_r678170179
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475#discussion_r678171475
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    with subtest("Check systemd hardening"):
 > +        output = machine.execute("systemd-analyze security evcc.service | grep -v '✓'")[1]
 
-Why is machine.execute and issue then? It is allowed to fail if I don't misunderstand it.
+Never mind! I got that wrong.
