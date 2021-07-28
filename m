@@ -1,37 +1,15 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: 2.3.0 -> 2.3.1
-Date: Wed, 28 Jul 2021 12:48:33 +0000
-Message-ID: <131813.patch.0cdf7b5da94f@nixpkgs.nixlore.dev>
-In-Reply-To: <131813@nixpkgs.nixlore.dev>
-References: <131813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcprime: fix application dirs
+Date: Wed, 28 Jul 2021 12:49:48 +0000
+Message-ID: <131748.c888281679@nixpkgs.nixlore.dev>
+In-Reply-To: <131748@nixpkgs.nixlore.dev>
+References: <131748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131813/commits/0cdf7b5da94f37c13c6c2366bf84c8ac779b8212
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131748#issuecomment-888281679
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 9e8dec561791..d245e7035a46 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -31,12 +31,12 @@ let
- 
- in mkDerivationWith python3Packages.buildPythonApplication rec {
-   pname = "qutebrowser";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   # the release tarballs are different from the git checkout!
-   src = fetchurl {
-     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "09fz6rd0laisq7pqf9nrllcx58yb129fc05kdk45zrwwggq03b8h";
-+    sha256 = "05n64mw9lzzxpxr7lhakbkm9ir3x8p0rwk6vbbg01aqg5iaanyj0";
-   };
- 
-   # Needs tox
+I'm going to delete a directory with everything related to Cubocore and make Scoop with all this.
