@@ -1,35 +1,33 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.ms-vscode-remote.remote-ssh: 0.50.0 -> 0.65.7
-Date: Wed, 28 Jul 2021 06:55:16 +0000
-Message-ID: <131782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.ms-vscode-remote.remote-ssh: 0.50.0 -> 0.65.7
+Date: Wed, 28 Jul 2021 06:55:17 +0000
+Message-ID: <131782.patch.0cefe482ddbd@nixpkgs.nixlore.dev>
+In-Reply-To: <131782@nixpkgs.nixlore.dev>
+References: <131782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131782/commits/0cefe482ddbded05c7b483b5c3a005a3a48ad209
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The VSCode remote SSH extension appears to be broken for me under NixOS (unable to start remote server). Bumping the version seems to have fixed it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131782
-base-commit: b4b29c1c7b7c03e14d1d7b54fac702bc005753e9
+ pkgs/misc/vscode-extensions/remote-ssh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/remote-ssh/default.nix b/pkgs/misc/vscode-extensions/remote-ssh/default.nix
+index 29ca973a0aae..ab59527d82bc 100644
+--- a/pkgs/misc/vscode-extensions/remote-ssh/default.nix
++++ b/pkgs/misc/vscode-extensions/remote-ssh/default.nix
+@@ -36,8 +36,8 @@ in
+     mktplcRef = {
+       name = "remote-ssh";
+       publisher = "ms-vscode-remote";
+-      version = "0.50.0";
+-      sha256 = "01pyd6759p5nkjhjy3iplrl748xblr54l1jphk2g02s1n5ds2qb9";
++      version = "0.65.7";
++      sha256 = "ae86c4be79fc5af747bb1f1aa5841221af80ee7476cc2f1c9ac277fa2fa1d683";
+     };
+ 
+     postPatch = ''
