@@ -1,10 +1,12 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluent-bit: 1.8.9 -> 1.8.11
-Date: Wed, 28 Jul 2021 19:11:26 +0000
-Message-ID: <131857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluent-bit: 1.8.9 -> 1.8.11
+Date: Wed, 28 Jul 2021 19:11:27 +0000
+Message-ID: <131857.patch.99dad34bf7ea@nixpkgs.nixlore.dev>
+In-Reply-To: <131857@nixpkgs.nixlore.dev>
+References: <131857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131857/commits/99dad34bf7eab888bb4f23cece2f2cb2eeb80dcf
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Added openssl to deps since it yields better performance. Unfortunately
 mbedtls is still being built (but that's apparently intended).
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131857
-base-commit: 4c6f9a4ad8a2e8345af0ffa80df0975f1767767d
+ pkgs/tools/misc/fluent-bit/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
+index f6dd32396d84..d860fe8cf365 100644
+--- a/pkgs/tools/misc/fluent-bit/default.nix
++++ b/pkgs/tools/misc/fluent-bit/default.nix
+@@ -1,14 +1,14 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, flex, bison, systemd }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, flex, bison, systemd, openssl }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fluent-bit";
+-  version = "1.8.9";
++  version = "1.8.11";
+ 
+   src = fetchFromGitHub {
+     owner = "fluent";
+     repo = "fluent-bit";
+     rev = "v${version}";
+-    sha256 = "sha256-b+MZuZQB/sl0HcioU1KCxH3TNiXYSPBfC9dBKqCVeXk=";
++    sha256 = "sha256-DULXfkddBdCvTWkuWXjSTEujRZ3mVVzy//qeB3j0Vz8=";
+   };
+ 
+   patches = lib.optionals stdenv.isDarwin [
+@@ -32,7 +32,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake flex bison ];
+ 
+-  buildInputs = lib.optionals stdenv.isLinux [ systemd ];
++  buildInputs = [ openssl ]
++    ++ lib.optionals stdenv.isLinux [ systemd ];
+ 
+   cmakeFlags = [ "-DFLB_METRICS=ON" "-DFLB_HTTP_SERVER=ON" ];
+ 
