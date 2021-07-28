@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: fix functionArgs for functors
-Date: Wed, 28 Jul 2021 01:59:31 +0000
-Message-ID: <131267.c887950687@nixpkgs.nixlore.dev>
-In-Reply-To: <131267@nixpkgs.nixlore.dev>
-References: <131267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.luddite: init at 1.0.2
+Date: Wed, 28 Jul 2021 05:06:46 +0000
+Message-ID: <131182.r716583718@nixpkgs.nixlore.dev>
+In-Reply-To: <131182@nixpkgs.nixlore.dev>
+References: <131182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131267#issuecomment-887950687
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131182#pullrequestreview-716583718
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/568
+LGTM
+
+Result of nixpkgs-review pr 131182 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- luddite (python39Packages.luddite)
+- python38Packages.luddite
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
