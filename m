@@ -1,30 +1,35 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgit: support cross-compilation
-Date: Wed, 28 Jul 2021 13:51:32 +0000
-Message-ID: <131705.c888326293@nixpkgs.nixlore.dev>
-In-Reply-To: <131705@nixpkgs.nixlore.dev>
-References: <131705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chia: fix farming with a pool
+Date: Wed, 28 Jul 2021 13:53:00 +0000
+Message-ID: <131824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131705#issuecomment-888326293
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131824
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately this broke the cgit package, because the cgit.cgi script is no longer installed in `$out`. (I bisected it with `nix-build -A cgit && test -f ./result/cgit/cgit.cgi`).
+###### Motivation for this change
+#131809
 
-Looking at the build log, it seems the new way of setting CGIT_SCRIPT_PATH does not work:
+###### Things done
+Fetch submodules. This appears to be sufficient, my production setup is fixed.
 
-```
-installing                                                                                                                                                                                                         
-install flags: SHELL=/nix/store/b45zavallnsvqwjs9wg9xw167jcs0935-bash-4.4-p23/bin/bash prefix=\$\(out\) CGIT_SCRIPT_PATH=\$out/cgit/ CC=cc AR=ar install                                                           
-    SUBDIR git                                                                                                                                                                                                     
-install -m 0755 -d ut/cgit/                                                                                                                                                                                        
-install -m 0755 cgit ut/cgit//cgit.cgi                                                                                                                                                                             
-install -m 0755 -d ut/cgit/                                                                                                                                                                                        
-install -m 0644 cgit.css ut/cgit//cgit.css                                                                                                                                                                         
-install -m 0644 cgit.png ut/cgit//cgit.png                                                                                                                                                                         
-install -m 0644 favicon.ico ut/cgit//favicon.ico                                                                                                                                                                   
-install -m 0644 robots.txt ut/cgit//robots.txt 
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131824
+base-commit: 633a5a6af95e2e41710a68e44dbf0a6f05c7ec75
