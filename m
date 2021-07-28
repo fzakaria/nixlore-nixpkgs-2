@@ -1,31 +1,38 @@
-From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] step-ca: make reproducible
-Date: Wed, 28 Jul 2021 13:43:58 +0000
-Message-ID: <131821.patch.5f645dd53617@nixpkgs.nixlore.dev>
-In-Reply-To: <131821@nixpkgs.nixlore.dev>
-References: <131821@nixpkgs.nixlore.dev>
+Subject: emacsPackages.elpaPackages,{wisi, ada-mode}: release URLs are dead
+Date: Wed, 28 Jul 2021 13:44:45 +0000
+Message-ID: <131822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131821/commits/5f645dd536171d09496f6c723c7b93d3618ea2b3
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131822
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/step-ca/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Describe the bug
+```
+nix-build -A emacsPackages.elpaPackages.ada-mode
+these derivations will be built:
+  /nix/store/gvi60w59pjb9mimdfvqrgzw5phwm82rv-ada-mode-7.1.4.tar.drv
+  /nix/store/yp1bsx5s97blz52fi9jf2m7qjdvmnjwa-emacs-ada-mode-7.1.4.drv
+building '/nix/store/gvi60w59pjb9mimdfvqrgzw5phwm82rv-ada-mode-7.1.4.tar.drv'...
 
-diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
-index d733d12a480a..127e7e9805e6 100644
---- a/pkgs/tools/security/step-ca/default.nix
-+++ b/pkgs/tools/security/step-ca/default.nix
-@@ -22,6 +22,8 @@ buildGoModule rec {
- 
-   vendorSha256 = "sha256-q5hwgx54ca9SwQfkLB5NKvon9o1Djb1Y5rXPKx3HQDU=";
- 
-+  buildFlagsArray = [ "-ldflags=-buildid=" ];
-+
-   nativeBuildInputs = lib.optionals hsmSupport [ pkg-config ];
- 
-   buildInputs =
+trying https://elpa.gnu.org/packages/ada-mode-7.1.4.tar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0   275    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download ada-mode-7.1.4.tar from any mirror
+builder for '/nix/store/gvi60w59pjb9mimdfvqrgzw5phwm82rv-ada-mode-7.1.4.tar.drv' failed with exit code 1
+cannot build derivation '/nix/store/yp1bsx5s97blz52fi9jf2m7qjdvmnjwa-emacs-ada-mode-7.1.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/yp1bsx5s97blz52fi9jf2m7qjdvmnjwa-emacs-ada-mode-7.1.4.drv' failed
+```
+Seems like ELPA is compressing files using `lz` and subsequently moving everything from `$file` to `$file.lz`, since I've seen similar problems elsewhere. The nix-community `emacs-overlay` seems to not suffer from these issues, but running `update-elpa` didn't solve the issues here in `nixpkgs`.
+
+### Notify maintainers
+
+cc @adisbladis
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/131822
