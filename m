@@ -1,34 +1,42 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: 5.13.5 -> 5.13.6
-Date: Wed, 28 Jul 2021 13:18:31 +0000
-Message-ID: <131819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: 5.13.5 -> 5.13.6
+Date: Wed, 28 Jul 2021 13:18:32 +0000
+Message-ID: <131819.patch.b167e087810d@nixpkgs.nixlore.dev>
+In-Reply-To: <131819@nixpkgs.nixlore.dev>
+References: <131819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131819/commits/b167e087810dce6f0298f078b0ad621e4bdaaf7f
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Fix the webcam on my X13 AMD](https://www.spinics.net/lists/linux-usb/msg214806.html) ;-)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131819
-base-commit: d905ae22c60cafa7f94938c639d4518e1ddddcfa
+ pkgs/os-specific/linux/kernel/linux-5.13.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.13.nix b/pkgs/os-specific/linux/kernel/linux-5.13.nix
+index dd97944de787..bece15821a89 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.13.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.13.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.13.5";
++  version = "5.13.6";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,9 +13,8 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "0lqh7krxxnbrvr3w1kag92z9r4n9436fr6answjkjfbvw0z7q74m";
++    sha256 = "0xjjl8dmilp425b1cp977v26qxlg1147gh54kni949pzxwh1fb56";
+   };
+ 
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_13 ];
+ } // (args.argsOverride or { }))
+-
