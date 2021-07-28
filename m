@@ -1,41 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchmail: 6.4.16 -> 6.4.20
-Date: Wed, 28 Jul 2021 22:02:40 +0000
-Message-ID: <131898.patch.975a9d2e4b14@nixpkgs.nixlore.dev>
-In-Reply-To: <131898@nixpkgs.nixlore.dev>
-References: <131898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powertop: 2.13 -> 2.14
+Date: Wed, 28 Jul 2021 22:02:54 +0000
+Message-ID: <131871.merged.1627509774@nixpkgs.nixlore.dev>
+In-Reply-To: <131871@nixpkgs.nixlore.dev>
+References: <131871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131898/commits/975a9d2e4b14574ba1ec80c46acc6b4c471f3a70
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131871
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2021-36386
----
- pkgs/applications/misc/fetchmail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/fetchmail/default.nix b/pkgs/applications/misc/fetchmail/default.nix
-index d1659822bb2d..18ed79c99d64 100644
---- a/pkgs/applications/misc/fetchmail/default.nix
-+++ b/pkgs/applications/misc/fetchmail/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, openssl }:
- 
- let
--  version = "6.4.16";
-+  version = "6.4.20";
- in
- stdenv.mkDerivation {
-   pname = "fetchmail";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/fetchmail/fetchmail-${version}.tar.xz";
--    sha256 = "sha256-BEuaCsA6+653RJed7+Pi4y45FBvKaP0Mje2i7UCIT7k=";
-+    sha256 = "0xk171sbxcwjh1ibpipryw5sv4sy7jjfvhn5n373j04g5sp428f8";
-   };
- 
-   buildInputs = [ openssl ];
+Merged into master as 5424be125e68a0692221441abca08530156d66fc.
