@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Wed, 28 Jul 2021 08:29:14 +0000
-Message-ID: <128749.c888119933@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jul 2021 09:08:18 +0000
+Message-ID: <128749.c888145727@nixpkgs.nixlore.dev>
 In-Reply-To: <128749@nixpkgs.nixlore.dev>
 References: <128749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-888119933
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-888145727
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Perhaps we shouldn't add any of those packages to Nixpkgs then. Probably super unpopular opinion but even without flakes we have great mechanism for composition.
 
-https://discourse.nixos.org/t/future-of-npm-packages-in-nixpkgs/14285/1
+If we remove all existing ones, I 100% agree on that. The [NUR](https://github.com/nix-community/NUR) is a better place for them.
