@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockatrice: 2020-08-23-Release-2.7.5 -> 2021-01-26-Release-2.8.0
-Date: Tue, 27 Jul 2021 05:44:07 +0000
-Message-ID: <111074.closed.1627364647@nixpkgs.nixlore.dev>
-In-Reply-To: <111074@nixpkgs.nixlore.dev>
-References: <111074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrome-token-signing: 1.1.2-1 -> 1.1.3
+Date: Wed, 28 Jul 2021 03:43:21 +0000
+Message-ID: <111070.c887985832@nixpkgs.nixlore.dev>
+In-Reply-To: <111070@nixpkgs.nixlore.dev>
+References: <111070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111074
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111070#issuecomment-887985832
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
