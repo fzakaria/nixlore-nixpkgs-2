@@ -1,37 +1,42 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vector: 0.15.0 -> 0.15.1
-Date: Wed, 28 Jul 2021 02:59:04 +0000
-Message-ID: <131763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vector: 0.15.0 -> 0.15.1
+Date: Wed, 28 Jul 2021 02:59:05 +0000
+Message-ID: <131763.patch.68716baaacd7@nixpkgs.nixlore.dev>
+In-Reply-To: <131763@nixpkgs.nixlore.dev>
+References: <131763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131763/commits/68716baaacd7cc42e3be930531f63383e7281dff
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Just a regular update.
-It's a good sign that it took no efforts at all.
-Leaving this one day open in case anybody wants to have a look at it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131763
-base-commit: 0efb458bc1d1c5d4f36e55ae3c513d5dec615d46
+ pkgs/tools/misc/vector/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+index d9e454d4ab81..71f2ad3e9553 100644
+--- a/pkgs/tools/misc/vector/default.nix
++++ b/pkgs/tools/misc/vector/default.nix
+@@ -28,16 +28,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "vector";
+-  version = "0.15.0";
++  version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "timberio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-8ZsZyV6zlMiNTVYPwqQi7F1OJ4hV33IqrrGkvUb8JaY=";
++    sha256 = "sha256-9Q0jRh8nlgiWslmlFAth8eff+hir5gIT8YL898FMSqk=";
+   };
+ 
+-  cargoSha256 = "sha256-t6KeyBwIfCQTfaennFiFX3K+8unFOsduBP7nRbAo9wI=";
++  cargoSha256 = "sha256-DFFA6t+ZgpGieq5kT80PW5ZSByIp54ia2UvcBYY2+Lg=";
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ oniguruma openssl protobuf rdkafka zstd ]
+     ++ lib.optional stdenv.isDarwin [ Security libiconv coreutils CoreServices ];
