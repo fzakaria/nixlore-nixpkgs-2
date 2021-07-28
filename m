@@ -1,74 +1,51 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corestuff: init at 4.2.0
-Date: Wed, 28 Jul 2021 06:38:49 +0000
-Message-ID: <131778.patch.b1ae696c43a7@nixpkgs.nixlore.dev>
-In-Reply-To: <131778@nixpkgs.nixlore.dev>
-References: <131778@nixpkgs.nixlore.dev>
+Subject: Re: haskell-updates: package cryptonite breaks with static RTS
+Date: Wed, 28 Jul 2021 06:43:35 +0000
+Message-ID: <131652.c888055012@nixpkgs.nixlore.dev>
+In-Reply-To: <131652@nixpkgs.nixlore.dev>
+References: <131652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131778/commits/b1ae696c43a77bb9a4f369f3f7321f93fd7e998f
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131652#issuecomment-888055012
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/corestuff/default.nix | 35 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/misc/corestuff/default.nix
+To be precise this is the overlay I'm using:
 
-diff --git a/pkgs/applications/misc/corestuff/default.nix b/pkgs/applications/misc/corestuff/default.nix
-new file mode 100644
-index 000000000000..576ba14f9ad4
---- /dev/null
-+++ b/pkgs/applications/misc/corestuff/default.nix
-@@ -0,0 +1,35 @@
-+{ mkDerivation, lib, fetchFromGitLab, qtbase, qtx11extras, kglobalaccel, libcprime, libcsys, xorg, cmake, ninja }:
-+
-+mkDerivation rec {
-+  pname = "corestuff";
-+  version = "4.2.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "cubocore/coreapps";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-/mmCIHZXn/Jpjr37neI6owWuU1VO6o7wmRj6ZH8tUbo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    qtx11extras
-+    kglobalaccel
-+    libcprime
-+    libcsys
-+    xorg.libXcomposite
-+  ];
-+
-+  meta = with lib; {
-+    description = "An activity viewer from the C Suite";
-+    homepage = "https://gitlab.com/cubocore/coreapps/corestuff";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ dan4ik605743 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ab47db86f9e..95eac8095de1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3914,6 +3914,8 @@ in
- 
-   corehunt = libsForQt5.callPackage ../applications/misc/corehunt { };
- 
-+  corestuff = libsForQt5.callPackage ../applications/misc/corestuff { };
-+
-   certstrap = callPackage ../tools/security/certstrap { };
- 
-   cfssl = callPackage ../tools/security/cfssl { };
+```nix
+self: super: {
+    haskell = self.lib.recursiveUpdate super.haskell
+     { compiler.ghc884 =
+       (super.haskell.compiler.ghc884.override
+         { enableRelocatedStaticLibs = true;
+           enableIntegerSimple = true;
+           enableShared = false;
+         }).overrideAttrs (old:
+         { preConfigure = ''
+             ${old.preConfigure or ""}
+             echo "GhcLibHcOpts += -fPIC -fexternal-dynamic-refs" >> mk/build.mk
+             echo "GhcRtsHcOpts += -fPIC -fexternal-dynamic-refs" >> mk/build.mk
+           '';
+         });
+
+      packages.ghc884 =
+       (super.haskell.packages.ghc884.override
+         (old: { overrides = super.lib.composeExtensions (old.overrides or (_: _: {})) (hself: hsuper: rec {
+          mkDerivation = args: hsuper.mkDerivation (args // {
+            doCheck = false;
+            doHaddock = false;
+           enableLibraryProfiling = false;
+        });
+          });
+       }));
+      };
+  }
+```
+
+> 
+> When building cryptonite (used by neuron) with ghc884
+> Note that my overlay is overriding GHC 8.10, so it won't have any effect here. I've tried to build it using GHC 8.8.4 on both on NixOS 21.05 and unstable and see no error: $ nix build -f channel:nixos-unstable haskell.packages.ghc884.cryptonite result → /nix/store/saxm51gx0vqjmzx1rk1xdmvqs9zqmwcg-cryptonite-0.28 $ nix build -f channel:nixos-21.05 haskell.packages.ghc884.cryptonite result → /nix/store/r8sk1m71b5g3jgvglp3x8pdgc0w21bw0-cryptonite-0.29
+
+The issue is on a different end then so I'm preparing a minimal example of my environment. Thanks so far.
