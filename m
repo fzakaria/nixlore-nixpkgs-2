@@ -1,31 +1,19 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages: fix alias
-Date: Wed, 28 Jul 2021 11:02:40 +0000
-Message-ID: <131800.patch.3dbfb638b3ec@nixpkgs.nixlore.dev>
-In-Reply-To: <131800@nixpkgs.nixlore.dev>
-References: <131800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: enable passthru tests
+Date: Wed, 28 Jul 2021 11:02:50 +0000
+Message-ID: <131694.c888219089@nixpkgs.nixlore.dev>
+In-Reply-To: <131694@nixpkgs.nixlore.dev>
+References: <131694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131800/commits/3dbfb638b3ecb9b39f79d379412abc16a2eba9d9
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131694#issuecomment-888219089
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is ready for review now.  We can see the tests actually ran here: https://github.com/NixOS/nixpkgs/pull/131694/checks?check_run_id=3181050402
 
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 1726c3798e2f..637e249b13a0 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -61,7 +61,7 @@ mapAliases ({
-   pytestquickcheck = pytest-quickcheck; # added 2021-07-20
-   pytestrunner = pytest-runner; # added 2021-01-04
-   python-lz4 = lz4; # added 2018-06-01
--  python-pam = pam; # added 2020-09-07.
-+  pam = python-pam; # added 2020-09-07.
-   pytest_xdist = pytest-xdist; # added 2021-01-04
-   python_simple_hipchat = python-simple-hipchat; # added 2021-07-21
-   qasm2image = throw "qasm2image is no longer maintained (since November 2018), and is not compatible with the latest pythonPackages.qiskit versions."; # added 2020-12-09
+TIL In order for the `passthru.tests` to run, [*both*](https://github.com/NixOS/ofborg/blob/26330ecb99e8c9f20a33986d931e3c979f644ef7/ofborg/src/tasks/eval/nixpkgs.rs#L315) of the following conditions need to be met:
+  - the commit message must be properly formatted like `<pkg1>, <pkg2>: <text>` ([nixpkgs.rs:384](https://github.com/NixOS/ofborg/blob/26330ecb99e8c9f20a33986d931e3c979f644ef7/ofborg/src/tasks/eval/nixpkgs.rs#L384)), AND
+  - the output paths of the packages listed in the commit message must have changed ([nixenv.rs:36](https://github.com/NixOS/ofborg/blob/26330ecb99e8c9f20a33986d931e3c979f644ef7/ofborg/src/nixenv.rs#L36)).
