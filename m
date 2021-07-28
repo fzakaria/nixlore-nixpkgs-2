@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.12.0 -> 1.12.1
-Date: Wed, 28 Jul 2021 07:15:41 +0000
-Message-ID: <131779.merged.1627456541@nixpkgs.nixlore.dev>
-In-Reply-To: <131779@nixpkgs.nixlore.dev>
-References: <131779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtscrcpy: init at 1.7.0
+Date: Wed, 28 Jul 2021 07:31:06 +0000
+Message-ID: <131674.rc678046902@nixpkgs.nixlore.dev>
+In-Reply-To: <131674.patch.d896f0d8e02d@nixpkgs.nixlore.dev>
+References: <131674@nixpkgs.nixlore.dev> <131674.patch.d896f0d8e02d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131779
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131674#discussion_r678046902
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1c93d30c7515fe3d98b3be0db333570a64e0ab3.
+> diff --git a/pkgs/misc/qtscrcpy/default.nix b/pkgs/misc/qtscrcpy/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    owner = "barry-ran";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-2d7AIUra7Uc/N0Ako8JYo07GUTPNgorxl2hmeDJOGPU=";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake libsForQt5.wrapQtAppsHook copyDesktopItems ];
+> +  buildInputs = with libsForQt5.qt5 ;[ qttools.dev qtx11extras.dev ];
+
+```suggestion
+  buildInputs = with libsForQt5.qt5; [ qttools.dev qtx11extras.dev ];
+```
