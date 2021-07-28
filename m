@@ -1,35 +1,42 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gpodder: fix gtk3 wrapping
-Date: Wed, 28 Jul 2021 03:21:07 +0000
-Message-ID: <131765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpodder: fix gtk3 wrapping
+Date: Wed, 28 Jul 2021 03:21:08 +0000
+Message-ID: <131765.patch.7355b2bc3d7c@nixpkgs.nixlore.dev>
+In-Reply-To: <131765@nixpkgs.nixlore.dev>
+References: <131765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131765/commits/7355b2bc3d7cb11bd8764a99f31f098ef1849143
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes https://github.com/NixOS/nixpkgs/issues/131558
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131765
-base-commit: 9ee8bd188933750be0584f285daf9a295d0c8930
+ pkgs/applications/audio/gpodder/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/gpodder/default.nix b/pkgs/applications/audio/gpodder/default.nix
+index 681c6ffe2810..7696858ef506 100644
+--- a/pkgs/applications/audio/gpodder/default.nix
++++ b/pkgs/applications/audio/gpodder/default.nix
+@@ -29,8 +29,11 @@ python3Packages.buildPythonApplication rec {
+     glibcLocales
+   ];
+ 
++  strictDeps = false;
++
+   buildInputs = [
+     python3
++    gtk3
+     gobject-introspection
+     gnome.adwaita-icon-theme
+   ];
+@@ -49,7 +52,6 @@ python3Packages.buildPythonApplication rec {
+     eyeD3
+     podcastparser
+     html5lib
+-    gtk3
+   ];
+ 
+   makeFlags = [
