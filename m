@@ -1,35 +1,17 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-fallback-paths.nix: Update to 2.3.15
-Date: Wed, 28 Jul 2021 20:46:54 +0000
-Message-ID: <131877.patch.512ee6db3997@nixpkgs.nixlore.dev>
-In-Reply-To: <131877@nixpkgs.nixlore.dev>
-References: <131877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-21.05] poppler: 21.05.0 -> 21.06.01
+Date: Wed, 28 Jul 2021 20:47:05 +0000
+Message-ID: <131806.c888610287@nixpkgs.nixlore.dev>
+In-Reply-To: <131806@nixpkgs.nixlore.dev>
+References: <131806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131877/commits/512ee6db3997920c51b2a15c3510683aac934b31
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131806#issuecomment-888610287
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/tools/nix-fallback-paths.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+There's quite a bit of stuff on staging-21.05 at the moment - might it be worth merging that first as this might take a while to stabilize?
 
-diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
-index e3576074a5b7..15c76287e34e 100644
---- a/nixos/modules/installer/tools/nix-fallback-paths.nix
-+++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
-@@ -1,7 +1,7 @@
- {
--  x86_64-linux = "/nix/store/qsgz2hhn6mzlzp53a7pwf9z2pq3l5z6h-nix-2.3.14";
--  i686-linux = "/nix/store/1yw40bj04lykisw2jilq06lir3k9ga4a-nix-2.3.14";
--  aarch64-linux = "/nix/store/32yzwmynmjxfrkb6y6l55liaqdrgkj4a-nix-2.3.14";
--  x86_64-darwin = "/nix/store/06j0vi2d13w4l0p3jsigq7lk4x6gkycj-nix-2.3.14";
--  aarch64-darwin = "/nix/store/77wi7vpbrghw5rgws25w30bwb8yggnk9-nix-2.3.14";
-+  x86_64-linux = "/nix/store/jhbxh1jwjc3hjhzs9y2hifdn0rmnfwaj-nix-2.3.15";
-+  i686-linux = "/nix/store/9pspwnkdrgzma1l4xlv7arhwa56y16di-nix-2.3.15";
-+  aarch64-linux = "/nix/store/72aqi5g7f4fhgvgafbcqwcpqjgnczj48-nix-2.3.15";
-+  x86_64-darwin = "/nix/store/6p6qwp73dgfkqhynmxrzbx1lcfgfpqal-nix-2.3.15";
-+  aarch64-darwin = "/nix/store/dmq2vksdhssgfl822shd0ky3x5x0klh4-nix-2.3.15";
- }
+Edit: actually it only goes back two or three weeks so maybe it's not that bad.
