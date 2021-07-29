@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: make versions in /etc/os-release less verbose
-Date: Thu, 29 Jul 2021 15:28:45 +0000
-Message-ID: <131967.c889242754@nixpkgs.nixlore.dev>
-In-Reply-To: <131967@nixpkgs.nixlore.dev>
-References: <131967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualisation/containerd: do not wipe runtime directory on restart or stop
+Date: Thu, 29 Jul 2021 15:41:02 +0000
+Message-ID: <131966.c889253110@nixpkgs.nixlore.dev>
+In-Reply-To: <131966@nixpkgs.nixlore.dev>
+References: <131966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131967#issuecomment-889242754
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131966#issuecomment-889253110
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose very few things can be affected by this, so my testing (on 21.05) doesn't really matter much.
+i'm building a VM to test it
