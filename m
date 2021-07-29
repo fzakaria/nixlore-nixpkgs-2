@@ -1,16 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsMusl.python*: disable LTO
-Date: Thu, 29 Jul 2021 13:17:30 +0000
-Message-ID: <131951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.python*: disable LTO
+Date: Thu, 29 Jul 2021 13:17:31 +0000
+Message-ID: <131951.patch.351f14183c56@nixpkgs.nixlore.dev>
+In-Reply-To: <131951@nixpkgs.nixlore.dev>
+References: <131951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131951/commits/351f14183c56a2b70313d59c76aaf53cab62f3d1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 LTO fails to build with musl with the following linker error:
+
 ```
 rm -f libpython3.9.a
 if test libpython3.9.so.1.0 != libpython3.9.so; then \
@@ -32,29 +35,27 @@ Python/compile.c:5671: warning: writing 1 byte into a region of size 0 [8;;https
 collect2: error: ld returned 1 exit status
 ln: failed to access 'libpython3.9.so.1.0': No such file or directory
 ```
+
 This should be investigated (since it should be possible), but disabling it for
 now seems better than having a significant percentage of pkgsMusl broken.
 
 Ref https://github.com/NixOS/nixpkgs/issues/131557.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131951
-base-commit: 925953db858fa23317efd7397adf8a616599efaf
+ pkgs/development/interpreters/python/cpython/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index f52255f4748b..5b5060b58842 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -45,7 +45,9 @@
+ # enableLTO is a subset of the enableOptimizations flag that doesn't harm reproducibility.
+ # enabling LTO on 32bit arch causes downstream packages to fail when linking
+ # enabling LTO on *-darwin causes python3 to fail when linking.
+-, enableLTO ? stdenv.is64bit && stdenv.isLinux
++# enabling LTO with musl and dynamic linking fails with a linker error although it should
++# be possible as alpine is doing it: https://github.com/alpinelinux/aports/blob/a8ccb04668c7729e0f0db6c6ff5f25d7519e779b/main/python3/APKBUILD#L82
++, enableLTO ? stdenv.is64bit && stdenv.isLinux && !(stdenv.hostPlatform.isMusl && !stdenv.hostPlatform.isStatic)
+ , reproducibleBuild ? true
+ , pythonAttr ? "python${sourceVersion.major}${sourceVersion.minor}"
+ }:
