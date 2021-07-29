@@ -1,15 +1,16 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trezor: 0.12.2 -> 0.12.3
-Date: Thu, 29 Jul 2021 14:23:18 +0000
-Message-ID: <131954.merged.1627568598@nixpkgs.nixlore.dev>
-In-Reply-To: <131954@nixpkgs.nixlore.dev>
-References: <131954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Thu, 29 Jul 2021 14:24:03 +0000
+Message-ID: <131928.c889189537@nixpkgs.nixlore.dev>
+In-Reply-To: <131928@nixpkgs.nixlore.dev>
+References: <131928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131954
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928#issuecomment-889189537
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9978f777fce61f6a053027d54388caed7ebb7a42.
+cmake boot fails to build on darwin (both aarch64 and x86_64) https://github.com/NixOS/nixpkgs/pull/130849#issuecomment-889189251
+Potential fix https://github.com/NixOS/nixpkgs/pull/131969
