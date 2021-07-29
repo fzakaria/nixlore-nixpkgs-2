@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libaom: support cross-compilation by setting AS
-Date: Thu, 29 Jul 2021 13:10:08 +0000
-Message-ID: <131893.rc679135355@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jul 2021 13:10:38 +0000
+Message-ID: <131893.rc679135747@nixpkgs.nixlore.dev>
 In-Reply-To: <131893.rc679087051@nixpkgs.nixlore.dev>
 References: <131893@nixpkgs.nixlore.dev> <131893.rc679087051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131893#discussion_r679135355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131893#discussion_r679135747
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
 > +    "-DAS_EXECUTABLE=${stdenv.cc.targetPrefix}as"
 
-not really.
+I though we could do something like https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/mailreaders/mmh/default.nix#L15
