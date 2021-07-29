@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-bin: correct wrapping arguments
-Date: Thu, 29 Jul 2021 13:57:43 +0000
-Message-ID: <131883.merged.1627567063@nixpkgs.nixlore.dev>
-In-Reply-To: <131883@nixpkgs.nixlore.dev>
-References: <131883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] vagrant: 2.2.17 -> 2.2.18
+Date: Thu, 29 Jul 2021 14:00:24 +0000
+Message-ID: <131957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131883
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131957
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 086775bef3bb712ae21a4b9f78114bc234c31d83.
+Bot-based backport to `release-21.05`, triggered by a label in #131879.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131957
+base-commit: f90d817036015164f606b0dd9a9fbbcdd90c9b38
