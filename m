@@ -1,34 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esphome: 1.20.1 -> 1.20.2
-Date: Thu, 29 Jul 2021 09:07:58 +0000
-Message-ID: <131929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] esphome: 1.20.1 -> 1.20.2
+Date: Thu, 29 Jul 2021 09:07:59 +0000
+Message-ID: <131929.patch.6a0d5d8dd22d@nixpkgs.nixlore.dev>
+In-Reply-To: <131929@nixpkgs.nixlore.dev>
+References: <131929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131929/commits/6a0d5d8dd22db6086472bf519e1d33cf5c959f02
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/esphome/esphome/releases/tag/v1.20.2
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131929
-base-commit: 8dcfe523f716282c48311989fe028a4baa9ce7e2
+ pkgs/tools/misc/esphome/dashboard.nix | 4 ++--
+ pkgs/tools/misc/esphome/default.nix   | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/esphome/dashboard.nix b/pkgs/tools/misc/esphome/dashboard.nix
+index beaffadab97e..777415de5800 100644
+--- a/pkgs/tools/misc/esphome/dashboard.nix
++++ b/pkgs/tools/misc/esphome/dashboard.nix
+@@ -4,11 +4,11 @@
+ 
+ with python3.pkgs; buildPythonPackage rec {
+   pname = "esphome-dashboard";
+-  version = "20210719.0";
++  version = "20210728.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-gUZut9FsFHZ0zcTg+QDIdsM3EMvNFBawgBnt/Ia1BIc=";
++    sha256 = "sha256-OmlMrPLFMIV0Nu3aEKFotFXCZ2RKH9wYaev0SKvMBfQ=";
+   };
+ 
+   # no tests
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index c82782bae90a..48c656acf4bf 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -16,13 +16,13 @@ let
+ in
+ with python.pkgs; buildPythonApplication rec {
+   pname = "esphome";
+-  version = "1.20.1";
++  version = "1.20.2";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-uCMxtMEOWrlOpc8SXDzleLY5VfyizmSh1tWgxTLUjzg=";
++    sha256 = "sha256-th0UJsLTJ8fAgiIv3HvNrbigFwoJO7gEXObYFV3c3WA=";
+   };
+ 
+   patches = [
