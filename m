@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwuzla: init at unstable-2021-07-01
-Date: Thu, 29 Jul 2021 12:54:58 +0000
-Message-ID: <130663.rc679123278@nixpkgs.nixlore.dev>
-In-Reply-To: <130663.rc673053528@nixpkgs.nixlore.dev>
-References: <130663@nixpkgs.nixlore.dev> <130663.rc673053528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] convos: 6.24 -> 6.26
+Date: Thu, 29 Jul 2021 12:56:45 +0000
+Message-ID: <130833.merged.1627563405@nixpkgs.nixlore.dev>
+In-Reply-To: <130833@nixpkgs.nixlore.dev>
+References: <130833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130663#discussion_r679123278
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130833
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/bitwuzla/default.nix b/pkgs/applications/science/logic/bitwuzla/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  doCheck = true;
-> +  preCheck = let
-> +    var = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
-> +  in
-> +    ''
-> +      export ${var}=$(readlink -f lib)
-> +      patchShebangs ..
-> +    '';
-
-Nothing is in circles here. patchShebangs points to the source checkout which also contains the build artifacts which means patchShebangs is slower. Just point it to the files that need patching. I am pretty sure the answer is some directory of files or a few files and not everything.
+Merged into master as 9b52ff96cd715feda749c3fa6bd93f19c131624f.
