@@ -1,40 +1,66 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] taplo: init
-Date: Thu, 29 Jul 2021 01:39:36 +0000
-Message-ID: <131909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] taplo-cli: init at 0.4.0
+Date: Thu, 29 Jul 2021 01:39:37 +0000
+Message-ID: <131909.patch.4301e4eaa869@nixpkgs.nixlore.dev>
+In-Reply-To: <131909@nixpkgs.nixlore.dev>
+References: <131909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131909/commits/4301e4eaa869c00fc00ec9a39c3c94788f141178
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This pr adds taplo-cli and taplo-lsp
-
-taplo is a TOML toolkit written in Rust
-
-https://taplo.tamasfe.dev/
-https://github.com/tamasfe/taplo
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131909
-base-commit: dab0baaad17f7850a8ecc8f083952bdd5649cea0
+ pkgs/development/tools/taplo-cli/default.nix | 25 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 ++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/tools/taplo-cli/default.nix
+
+diff --git a/pkgs/development/tools/taplo-cli/default.nix b/pkgs/development/tools/taplo-cli/default.nix
+new file mode 100644
+index 000000000000..3145131005db
+--- /dev/null
++++ b/pkgs/development/tools/taplo-cli/default.nix
+@@ -0,0 +1,25 @@
++{ fetchCrate, lib, openssl, pkg-config, rustPlatform, stdenv, Security }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "taplo-cli";
++  version = "0.4.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "0hh9l83z7qymakyf7ka756gwxpzirgdhf6kpzh89bcmpdfz70005";
++  };
++
++  cargoSha256 = "0bkpcnbrrfv07czs1gy8r9q1cp6fdfz2vmlfk9lsg3iapvyi5s1c";
++
++  nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
++
++  buildInputs = lib.optional stdenv.isLinux openssl
++    ++ lib.optional stdenv.isDarwin Security;
++
++  meta = with lib; {
++    description = "A TOML toolkit written in Rust";
++    homepage = "https://taplo.tamasfe.dev";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a4b8dbf0af09..5de318c88739 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14396,6 +14396,10 @@ in
+     stdenv = gccStdenv;
+   };
+ 
++  taplo-cli = callPackage ../development/tools/taplo-cli {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   tcptrack = callPackage ../development/tools/misc/tcptrack { };
+ 
+   teensyduino = arduino-core.override { withGui = true; withTeensyduino = true; };
