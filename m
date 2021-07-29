@@ -1,15 +1,25 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gawk: format, cleanup
-Date: Thu, 29 Jul 2021 09:30:45 +0000
-Message-ID: <131925.merged.1627551045@nixpkgs.nixlore.dev>
-In-Reply-To: <131925@nixpkgs.nixlore.dev>
-References: <131925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update win-spice / win-virtio
+Date: Thu, 29 Jul 2021 09:32:07 +0000
+Message-ID: <131865.rc678987514@nixpkgs.nixlore.dev>
+In-Reply-To: <131865.rc678930370@nixpkgs.nixlore.dev>
+References: <131865@nixpkgs.nixlore.dev> <131865.rc678930370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131925
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131865#discussion_r678987514
+X-GitHub-Login: eliasvasylenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d94ad6531f5de916e549f243049655502a755cfd.
+> diff --git a/pkgs/applications/virtualization/driver/win-virtio/default.nix b/pkgs/applications/virtualization/driver/win-virtio/default.nix
+> @@ -1,18 +1,20 @@
+>  { lib, stdenv, fetchurl, p7zip }:
+>  stdenv.mkDerivation rec {
+>    pname = "win-virtio";
+> -  version = "0.1.141-1";
+> +  version = "0.1.196-1";
+>  
+>    phases = [ "buildPhase" "installPhase" ];
+
+Okay, I've replaced packagePhase instead. Not sure if the prePackage/postPackage hooks are necessary though since it's a noop.
