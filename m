@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c3c: init at unstable-2021-07-30
-Date: Thu, 29 Jul 2021 10:59:19 +0000
-Message-ID: <131708.rc679048002@nixpkgs.nixlore.dev>
-In-Reply-To: <131708.rc678260971@nixpkgs.nixlore.dev>
-References: <131708@nixpkgs.nixlore.dev> <131708.rc678260971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.10.0 -> 5.11.0
+Date: Thu, 29 Jul 2021 11:05:42 +0000
+Message-ID: <131932.merged.1627556742@nixpkgs.nixlore.dev>
+In-Reply-To: <131932@nixpkgs.nixlore.dev>
+References: <131932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131708#discussion_r679048002
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131932
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/c3c/default.nix b/pkgs/development/compilers/c3c/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Compiler for the C3 language";
-> +    homepage = "https://github.com/c3lang/c3c";
-> +    license = licenses.lgpl3Only;
-> +    maintainers = with maintainers; [ luc65r ];
-> +    platforms = platforms.all;
-
-There's still this https://github.com/c3lang/c3c/issues/257 but the hello world example builds
+Merged into master as 4e7c45b182ce74f1d4dfe3dd41cdece88c3e6220.
