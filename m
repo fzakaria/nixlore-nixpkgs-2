@@ -1,79 +1,36 @@
-From: "quantmint" <quantmint@protonmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networkd: add DNSOverTLS option
-Date: Thu, 29 Jul 2021 13:48:35 +0000
-Message-ID: <131953.patch.12cb05aa9813@nixpkgs.nixlore.dev>
-In-Reply-To: <131953@nixpkgs.nixlore.dev>
-References: <131953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.trezor: 0.12.2 -> 0.12.3
+Date: Thu, 29 Jul 2021 13:49:14 +0000
+Message-ID: <131954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131953/commits/12cb05aa98130cddd459dfc5c54a5719c03bdd34
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131954
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/resolved.nix | 43 ++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-index a6fc07da0abb..36f3c369f6f9 100644
---- a/nixos/modules/system/boot/resolved.nix
-+++ b/nixos/modules/system/boot/resolved.nix
-@@ -118,6 +118,48 @@ in
-       '';
-     };
- 
-+    services.resolved.dnsovertls = mkOption {
-+      default = "false";
-+      example = "true";
-+      type = types.enum [ "true" "opportunistic" "false" ];
-+      description = ''
-+        If set to
-+        <variablelist>
-+        <varlistentry>
-+          <term><literal>"true"</literal></term>
-+          <listitem><para>
-+            all connections to the server will be encrypted.
-+            Note that this mode requires a DNS server that supports
-+            DNS-over-TLS and has a valid certificate. If the hostname
-+            was specified using the format "address#server_name"
-+            it is used to validate its certificate and also to enable
-+            Server Name Indication (SNI) when opening a TLS connection.
-+            Otherwise the certificate is checked against the server's
-+            IP. If the DNS server does not support DNS-over-TLS all
-+            DNS requests will fail.
-+          </para></listitem>
-+        </varlistentry>
-+        <varlistentry>
-+          <term><literal>"opportunistic"</literal></term>
-+          <listitem><para>
-+            DNS request are attempted to send encrypted with DNS-over-TLS.
-+            If the DNS server does not support TLS, DNS-over-TLS is disabled.
-+            Note that this mode makes DNS-over-TLS vulnerable to "downgrade"
-+            attacks, where an attacker might be able to trigger a downgrade
-+            to non-encrypted mode by synthesizing a response that suggests
-+            DNS-over-TLS was not supported.
-+            </para></listitem>
-+        </varlistentry>
-+        <varlistentry>
-+          <term><literal>"false"</literal></term>
-+          <listitem><para>
-+            DNS lookups are send over UDP.
-+          </para></listitem>
-+        </varlistentry>
-+        </variablelist>
-+      '';
-+    };
-+
-     services.resolved.extraConfig = mkOption {
-       default = "";
-       type = types.lines;
-@@ -164,6 +206,7 @@ in
-           "Domains=${concatStringsSep " " cfg.domains}"}
-         LLMNR=${cfg.llmnr}
-         DNSSEC=${cfg.dnssec}
-+        DNSOverTLS=${cfg.dnsovertls}
-         ${config.services.resolved.extraConfig}
-       '';
- 
+- version update
+- remove no longer necessary `postPatch`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131954
+base-commit: 729042fae8e631ec8fc11f631591a1b0de9bd130
