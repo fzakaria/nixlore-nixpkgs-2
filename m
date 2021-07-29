@@ -1,34 +1,43 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] python3Packages.tensorflow: 2.4.0 -> 2.4.2
-Date: Thu, 29 Jul 2021 18:26:11 +0000
-Message-ID: <131984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tensorflow: 2.4.0 -> 2.4.1
+Date: Thu, 29 Jul 2021 18:26:12 +0000
+Message-ID: <131984.patch.7cb947ef5443@nixpkgs.nixlore.dev>
+In-Reply-To: <131984@nixpkgs.nixlore.dev>
+References: <131984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131984/commits/7cb947ef5443709f4fc7a13cce55ce6b0befeeef
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #131144 with previous minor bump, addressing numerous CVEs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog:
+https://github.com/tensorflow/tensorflow/releases/tag/v2.4.1
+(cherry picked from commit ef3322507a8523eb487dd31e4d1b30e05db36363)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131984
-base-commit: 15379213a4bd7f91605418f0b9d74653ee4cea10
+ pkgs/development/python-modules/tensorflow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index 0216c05eeacf..522fd7301271 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -72,7 +72,7 @@ let
+ 
+   tfFeature = x: if x then "1" else "0";
+ 
+-  version = "2.4.0";
++  version = "2.4.1";
+   variant = if cudaSupport then "-gpu" else "";
+   pname = "tensorflow${variant}";
+ 
+@@ -110,7 +110,7 @@ let
+       owner = "tensorflow";
+       repo = "tensorflow";
+       rev = "v${version}";
+-      sha256 = "0yl06aypfxrcs35828xf04mkidz1x0j89v0q5h4d2xps1cb5rv3f";
++      sha256 = "sha256-J62QfP45g5nxN9Nqa1tAGyc4vD2JKh50ddHLrd6/qsY=";
+     };
+ 
+     patches = [
