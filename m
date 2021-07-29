@@ -1,37 +1,36 @@
-From: "Joerie de Gram" <j.de.gram@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] libffi: 3.3 -> 3.4.2
-Date: Thu, 29 Jul 2021 09:00:26 +0000
-Message-ID: <131928.patch.d4aeb9634a64@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] libidn: 1.37 -> 1.38
+Date: Thu, 29 Jul 2021 09:00:27 +0000
+Message-ID: <131928.patch.ea0b0b7d1261@nixpkgs.nixlore.dev>
 In-Reply-To: <131928@nixpkgs.nixlore.dev>
 References: <131928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/d4aeb9634a64be5979422c9add366fc648d04f83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/ea0b0b7d1261929faeecd68da1cfa6fb4cd81702
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libffi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libidn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
-index 48611dffb069..7909b7abc4ff 100644
---- a/pkgs/development/libraries/libffi/default.nix
-+++ b/pkgs/development/libraries/libffi/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/libraries/libidn/default.nix b/pkgs/development/libraries/libidn/default.nix
+index 15d7ca33025d..e47bb070a36e 100644
+--- a/pkgs/development/libraries/libidn/default.nix
++++ b/pkgs/development/libraries/libidn/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "libffi";
--  version = "3.3";
-+  version = "3.4.2";
+   pname = "libidn";
+-  version = "1.37";
++  version = "1.38";
  
    src = fetchurl {
--    url = "https://sourceware.org/pub/libffi/${pname}-${version}.tar.gz";
--    sha256 = "0mi0cpf8aa40ljjmzxb7im6dbj45bb0kllcd09xgmp834y9agyvj";
-+    url = "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
-+    sha256 = "081nx7wpzds168jbr59m34n6s3lyiq6r8zggvqxvlslsc4hvf3sl";
+     url = "mirror://gnu/libidn/${pname}-${version}.tar.gz";
+-    sha256 = "1hljls9rkilh04dwiwg388wk8djkac8idijrdysqq2nqbh6rg3iw";
++    sha256 = "sha256-3gC4QPdXzTuxTdmiDVk2RzI13cugbUvC2oBGVLi78PY=";
    };
  
-   patches = [];
+   outputs = [ "bin" "dev" "out" "info" "devdoc" ];
