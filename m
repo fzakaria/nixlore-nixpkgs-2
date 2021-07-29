@@ -1,51 +1,40 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ccextractor: enable ocr and hardsub support
-Date: Thu, 29 Jul 2021 01:31:29 +0000
-Message-ID: <131849.c888730231@nixpkgs.nixlore.dev>
-In-Reply-To: <131849@nixpkgs.nixlore.dev>
-References: <131849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] taplo: init
+Date: Thu, 29 Jul 2021 01:39:36 +0000
+Message-ID: <131909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131849#issuecomment-888730231
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131909
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131849` at e0ff2d02 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+This pr adds taplo-cli and taplo-lsp
 
-- ccextractor
+taplo is a TOML toolkit written in Rust
 
-  2 suggestions:
+https://taplo.tamasfe.dev/
+https://github.com/tamasfe/taplo
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+###### Things done
 
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Near pkgs/applications/video/ccextractor/default.nix:58:5:
-```
-   |
-58 |     license = licenses.gpl2;
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `lepton`.
-Near pkgs/applications/video/ccextractor/default.nix:12:3:
-```
-   |
-12 | , lepton
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 131849` at e0ff2d02 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- ccextractor <https://gist.github.com/a83285b2b3bfc4652da1938531d584e5>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131909
+base-commit: dab0baaad17f7850a8ecc8f083952bdd5649cea0
