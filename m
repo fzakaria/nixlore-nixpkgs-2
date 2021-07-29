@@ -1,21 +1,33 @@
-From: "Forkk" <Forkk@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MultiMC package violates trademark requirements
-Date: Thu, 29 Jul 2021 18:40:13 +0000
-Message-ID: <131983.c889372747@nixpkgs.nixlore.dev>
-In-Reply-To: <131983@nixpkgs.nixlore.dev>
-References: <131983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] srtp: support cross, switch to cmake, enable tests
+Date: Thu, 29 Jul 2021 18:47:59 +0000
+Message-ID: <131986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131983#issuecomment-889372747
-X-GitHub-Login: Forkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131986
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not so sure this technically counts as redistribution (apart from Hydra caching) given Nix's package system doesn't require Nix to redistribute the actual source code, and just downloads it from GitHub. Regardless, I do have concerns about this package.
+###### Motivation for this change
 
-Minecraft is subject to frequent changes made by the developer, and sometimes these changes need to be implemented quickly to avoid a flood of users complaining that their launcher has suddenly broken. This package was updated only a month ago, and is already outdated, as the latest versions of the game require a newer version of Java.
+Support cross-compilation. srtp is a dependency of gstreamer-bad.
 
-Because of these frequent changes, the upstream binaries have an automatic updater, which allows things to be patched quickly when sudden changes are made. Source-based packages like this which have to disable the auto-updater prevent this from happening, and they usually don't get updated frequently enough to keep up with the constant changes necessary to keep this software working.
+###### Things done
 
-This is the main reason we prefer the branding to be changed. We don't want to support modified or outdated versions of the software. As far as I know work is actively being done to make it easier to change the branding at build time, but I think the ideal solution for most users who just want a package that always works is to do what I did on NixOS and just run the official binary releases in an FHS-compatible chroot, so they can be auto updated as normal.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I also tested natively compiling asterisk, which depends on srtp.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131986
+base-commit: a90105414ae03a29fbd8d6e7094bb69f90252660
