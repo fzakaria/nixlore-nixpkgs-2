@@ -1,37 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] pythonPackages.python-dateutil: 2.8.1 -> 2.8.2
-Date: Thu, 29 Jul 2021 08:59:48 +0000
-Message-ID: <131928.patch.8dfa2b2ef165@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] bctoolbox: 4.5.20 -> 5.0.0
+Date: Thu, 29 Jul 2021 08:59:49 +0000
+Message-ID: <131928.patch.135fa1bce1bc@nixpkgs.nixlore.dev>
 In-Reply-To: <131928@nixpkgs.nixlore.dev>
 References: <131928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/8dfa2b2ef165901ca8da8bbacb16ac15320a6675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/135fa1bce1bcfe44a565bf51b74a6ac89d9f4238
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dateutil/dateutil/releases/tag/2.8.2
 ---
- pkgs/development/python-modules/dateutil/default.nix | 4 ++--
+ pkgs/development/libraries/bctoolbox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dateutil/default.nix b/pkgs/development/python-modules/dateutil/default.nix
-index e71a532a806d..d263414b4a26 100644
---- a/pkgs/development/python-modules/dateutil/default.nix
-+++ b/pkgs/development/python-modules/dateutil/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/libraries/bctoolbox/default.nix b/pkgs/development/libraries/bctoolbox/default.nix
+index 1a42211b9393..c1d2813a4f2a 100644
+--- a/pkgs/development/libraries/bctoolbox/default.nix
++++ b/pkgs/development/libraries/bctoolbox/default.nix
+@@ -7,7 +7,7 @@
  
- buildPythonPackage rec {
-   pname = "python-dateutil";
--  version = "2.8.1";
-+  version = "2.8.2";
+ stdenv.mkDerivation rec {
+   pname = "bctoolbox";
+-  version = "4.5.20";
++  version = "5.0.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "73ebfe9dbf22e832286dafa60473e4cd239f8592f699aa5adaf10050e6e1823c";
-+    sha256 = "sha256-ASPKzBYnrhnd88J6XeW9Z+5FhvvdZEDZdI+Ku0g9PoY=";
+   nativeBuildInputs = [ cmake bcunit ];
+   buildInputs = [ mbedtls ];
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     group = "BC";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-n/S0G7dGaDWWsvOITceITmWUNpebcHMedkLTklxGjQg=";
++    sha256 = "sha256-/jv59ZeELfP7PokzthvZNL4FS3tyzRmCHp4I/Lp8BJM=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   # Do not build static libraries
