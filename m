@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lerno" <lerno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clojure out-of-date (1.10.3.855 -> 1.10.3.933)
-Date: Thu, 29 Jul 2021 14:20:31 +0000
-Message-ID: <131959.c889186709@nixpkgs.nixlore.dev>
-In-Reply-To: <131959@nixpkgs.nixlore.dev>
-References: <131959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: init at unstable-2021-07-30
+Date: Thu, 29 Jul 2021 14:21:44 +0000
+Message-ID: <131708.rc679198102@nixpkgs.nixlore.dev>
+In-Reply-To: <131708.rc678260971@nixpkgs.nixlore.dev>
+References: <131708@nixpkgs.nixlore.dev> <131708.rc678260971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131959#issuecomment-889186709
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131708#discussion_r679198102
+X-GitHub-Login: lerno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened a PR: https://github.com/NixOS/nixpkgs/pull/131960
+> diff --git a/pkgs/development/compilers/c3c/default.nix b/pkgs/development/compilers/c3c/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Compiler for the C3 language";
+> +    homepage = "https://github.com/c3lang/c3c";
+> +    license = licenses.lgpl3Only;
+> +    maintainers = with maintainers; [ luc65r ];
+> +    platforms = platforms.all;
+
+I am doing all my dev on Intel Darwin if that helps.
