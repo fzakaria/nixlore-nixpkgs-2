@@ -1,33 +1,39 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dav1d: 0.9.0 -> 0.9.1
-Date: Thu, 29 Jul 2021 09:32:19 +0000
-Message-ID: <131931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dav1d: 0.9.0 -> 0.9.1
+Date: Thu, 29 Jul 2021 09:32:20 +0000
+Message-ID: <131931.patch.d540e306be8a@nixpkgs.nixlore.dev>
+In-Reply-To: <131931@nixpkgs.nixlore.dev>
+References: <131931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131931/commits/d540e306be8aabd95ecd2206bb3439605d7d9716
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131931
-base-commit: d94ad6531f5de916e549f243049655502a755cfd
+ pkgs/development/libraries/dav1d/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/dav1d/default.nix b/pkgs/development/libraries/dav1d/default.nix
+index fe6926fe809a..c85e14257885 100644
+--- a/pkgs/development/libraries/dav1d/default.nix
++++ b/pkgs/development/libraries/dav1d/default.nix
+@@ -10,14 +10,14 @@ assert useVulkan -> withExamples;
+ 
+ stdenv.mkDerivation rec {
+   pname = "dav1d";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   src = fetchFromGitLab {
+     domain = "code.videolan.org";
+     owner = "videolan";
+     repo = pname;
+     rev = version;
+-    sha256 = "0ki3wlyaqr80gl1srbbd18dd5bs1sl9icxym8ar62abpvgzxl5yk";
++    sha256 = "15ngaqyjbwkj0rd9mvxaqf3i9vzsnlrqgr50cnxxjqnpf7xdmslj";
+   };
+ 
+   nativeBuildInputs = [ meson ninja nasm pkg-config ];
