@@ -1,19 +1,23 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] github-runner: 2.278.0 -> 2.279.0
-Date: Thu, 29 Jul 2021 13:06:27 +0000
-Message-ID: <131936.r718068101@nixpkgs.nixlore.dev>
-In-Reply-To: <131936@nixpkgs.nixlore.dev>
-References: <131936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: support cross-compilation by setting AS
+Date: Thu, 29 Jul 2021 13:10:08 +0000
+Message-ID: <131893.rc679135355@nixpkgs.nixlore.dev>
+In-Reply-To: <131893.rc679087051@nixpkgs.nixlore.dev>
+References: <131893@nixpkgs.nixlore.dev> <131893.rc679087051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131936#pullrequestreview-718068101
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131893#discussion_r679135355
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
+> @@ -35,6 +35,8 @@ stdenv.mkDerivation rec {
+>    ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+>      # CPU detection isn't supported on Darwin and breaks the aarch64-darwin build:
+>      "-DCONFIG_RUNTIME_CPU_DETECT=0"
+> +  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+> +    "-DAS_EXECUTABLE=${stdenv.cc.targetPrefix}as"
 
-LGTM, thanks!
-
-Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
+not really.
