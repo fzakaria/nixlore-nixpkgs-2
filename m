@@ -1,25 +1,26 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "locallycompact" <locallycompact@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaom: support cross-compilation by setting AS
+Subject: installed package ghc-9.0.1 is broken due to missing package exceptions-0.10.4
 Date: Thu, 29 Jul 2021 12:25:48 +0000
-Message-ID: <131893.rc679102206@nixpkgs.nixlore.dev>
-In-Reply-To: <131893.rc679087051@nixpkgs.nixlore.dev>
-References: <131893@nixpkgs.nixlore.dev> <131893.rc679087051@nixpkgs.nixlore.dev>
+Message-ID: <131946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131893#discussion_r679102206
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131946
+X-GitHub-Login: locallycompact
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
-> @@ -35,6 +35,8 @@ stdenv.mkDerivation rec {
->    ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
->      # CPU detection isn't supported on Darwin and breaks the aarch64-darwin build:
->      "-DCONFIG_RUNTIME_CPU_DETECT=0"
-> +  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-> +    "-DAS_EXECUTABLE=${stdenv.cc.targetPrefix}as"
+Hi, I encountered this while converting a stack project via haskell.nix that used ghc-tcplugins-extra, and it seems due to the dependency on ghc-9.0.1. This seems due to upstream nixpkgs, but I could be wrong of course.
 
-It doesn't, unfortunately. But we could give a full path here, that should work.
+```
+Error:
+    The following packages are broken because other packages they depend on are missing. These broken packages must be rebuilt before they can be used.
+installed package ghc-9.0.1 is broken due to missing package exceptions-0.10.4
+```
 
-Is that a better approach?
+Here is a repo reproducing the behaviour.
+
+https://github.com/locallycompact/haskell-nix-ghc-bug
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/131946
