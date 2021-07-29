@@ -1,40 +1,138 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nomad_1_1: 1.1.2 -> 1.1.3, nomad_0_12: drop
-Date: Thu, 29 Jul 2021 17:11:40 +0000
-Message-ID: <131981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nomad_1_1: 1.1.2 -> 1.1.3
+Date: Thu, 29 Jul 2021 17:11:41 +0000
+Message-ID: <131981.patch.c59201d8fbe2@nixpkgs.nixlore.dev>
+In-Reply-To: <131981@nixpkgs.nixlore.dev>
+References: <131981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131981/commits/c59201d8fbe220b6510aa4f3397ee2a493015b5e
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/hashicorp/nomad/blob/v1.1.3/CHANGELOG.md
-
-Switches to buildGoModule (for 1.1.x) as it's no longer an option not to. Also defaults to Nomad 1.1.x from now on.
-
-See #131980 for 1.0.9 bump, opened separately to make backports easier (we do not want to drop 0.12 in 21.05).
-
-cc @endocrimes for reviewing.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131981
-base-commit: 3bb2af26e857a2b3a5adedb5744ec701b51a14d7
+ .../networking/cluster/nomad/1.1.nix          | 11 ++--
+ .../networking/cluster/nomad/generic.nix      |  3 --
+ .../cluster/nomad/genericModule.nix           | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 61 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/applications/networking/cluster/nomad/genericModule.nix
+
+diff --git a/pkgs/applications/networking/cluster/nomad/1.1.nix b/pkgs/applications/networking/cluster/nomad/1.1.nix
+index cfc38c2f59ea..e9c4ff8c9679 100644
+--- a/pkgs/applications/networking/cluster/nomad/1.1.nix
++++ b/pkgs/applications/networking/cluster/nomad/1.1.nix
+@@ -1,11 +1,12 @@
+ { callPackage
+-, buildGoPackage
++, buildGoModule
+ , nvidia_x11
+ , nvidiaGpuSupport
+ }:
+ 
+-callPackage ./generic.nix {
+-  inherit buildGoPackage nvidia_x11 nvidiaGpuSupport;
+-  version = "1.1.2";
+-  sha256 = "08ynfr2lqzv66ymj37qbc72lf2iq41kf94n76pdvynymk4dq98nq";
++callPackage ./genericModule.nix {
++  inherit buildGoModule nvidia_x11 nvidiaGpuSupport;
++  version = "1.1.3";
++  sha256 = "0jpc8ff56k9q2kv9l86y3p8h3gqbvx6amvs0cw8sp4i7dqd2ihz2";
++  vendorSha256 = "0az4gr7292lfr5wrwbkdknrigqm15lkbnf5mh517hl3yzv4pb8yr";
+ }
+diff --git a/pkgs/applications/networking/cluster/nomad/generic.nix b/pkgs/applications/networking/cluster/nomad/generic.nix
+index 99a2585272c8..586308dd424f 100644
+--- a/pkgs/applications/networking/cluster/nomad/generic.nix
++++ b/pkgs/applications/networking/cluster/nomad/generic.nix
+@@ -6,7 +6,6 @@
+ , nvidiaGpuSupport
+ , patchelf
+ , nvidia_x11
+-, nixosTests
+ }:
+ 
+ buildGoPackage rec {
+@@ -40,8 +39,6 @@ buildGoPackage rec {
+     done
+   '';
+ 
+-  passthru.tests.nomad = nixosTests.nomad;
+-
+   meta = with lib; {
+     homepage = "https://www.nomadproject.io/";
+     description = "A Distributed, Highly Available, Datacenter-Aware Scheduler";
+diff --git a/pkgs/applications/networking/cluster/nomad/genericModule.nix b/pkgs/applications/networking/cluster/nomad/genericModule.nix
+new file mode 100644
+index 000000000000..c2e657317533
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/nomad/genericModule.nix
+@@ -0,0 +1,54 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, version
++, sha256
++, vendorSha256
++, nvidiaGpuSupport
++, patchelf
++, nvidia_x11
++, nixosTests
++}:
++
++buildGoModule rec {
++  pname = "nomad";
++  inherit version;
++
++  subPackages = [ "." ];
++
++  src = fetchFromGitHub {
++    owner = "hashicorp";
++    repo = pname;
++    rev = "v${version}";
++    inherit sha256;
++  };
++
++  inherit vendorSha256;
++
++  nativeBuildInputs = lib.optionals nvidiaGpuSupport [
++    patchelf
++  ];
++
++  # ui:
++  #  Nomad release commits include the compiled version of the UI, but the file
++  #  is only included if we build with the ui tag.
++  tags = [ "ui" ] ++ lib.optional (!nvidiaGpuSupport) "nonvidia";
++
++  # The dependency on NVML isn't explicit. We have to make it so otherwise the
++  # binary will not know where to look for the relevant symbols.
++  postFixup = lib.optionalString nvidiaGpuSupport ''
++    for bin in $out/bin/*; do
++      patchelf --add-needed "${nvidia_x11}/lib/libnvidia-ml.so" "$bin"
++    done
++  '';
++
++  passthru.tests.nomad = nixosTests.nomad;
++
++  meta = with lib; {
++    homepage = "https://www.nomadproject.io/";
++    description = "A Distributed, Highly Available, Datacenter-Aware Scheduler";
++    platforms = platforms.unix;
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ rushmorem pradeepchhetri endocrimes maxeaubrey ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0b3823351c4a..b81987922a7d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7454,7 +7454,7 @@ with pkgs;
+     nvidiaGpuSupport = config.cudaSupport or false;
+   };
+   nomad_1_1 = callPackage ../applications/networking/cluster/nomad/1.1.nix {
+-    buildGoPackage = buildGo116Package;
++    buildGoModule = buildGo116Module;
+     inherit (linuxPackages) nvidia_x11;
+     nvidiaGpuSupport = config.cudaSupport or false;
+   };
