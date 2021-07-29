@@ -1,79 +1,28 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.palace: init at 0.2.5
-Date: Thu, 29 Jul 2021 16:07:15 +0000
-Message-ID: <131973.patch.9ce1327fdaea@nixpkgs.nixlore.dev>
-In-Reply-To: <131973@nixpkgs.nixlore.dev>
-References: <131973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rott: init at 1.1.2
+Date: Thu, 29 Jul 2021 16:10:02 +0000
+Message-ID: <131864.rc679293487@nixpkgs.nixlore.dev>
+In-Reply-To: <131864.rc678923204@nixpkgs.nixlore.dev>
+References: <131864@nixpkgs.nixlore.dev> <131864.rc678923204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131973/commits/9ce1327fdaea6e0d5bbc256cd897620baca7f138
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131864#discussion_r679293487
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/palace/default.nix         | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/palace/default.nix
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29471,6 +29471,12 @@ in
+>  
+>    rocksndiamonds = callPackage ../games/rocksndiamonds { };
+>  
+> +  rott = callPackage ../games/rott { };
+> +
+> +  rott-shareware = callPackage ../games/rott {
+> +    buildShareware = true;
+> +  };
 
-diff --git a/pkgs/development/python-modules/palace/default.nix b/pkgs/development/python-modules/palace/default.nix
-new file mode 100644
-index 000000000000..60d73bca09f6
---- /dev/null
-+++ b/pkgs/development/python-modules/palace/default.nix
-@@ -0,0 +1,40 @@
-+{ lib, buildPythonPackage, fetchFromSourcehut, pythonOlder
-+, cmake, cython, alure2, typing-extensions
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "palace";
-+  version = "0.2.5";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~cnx";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1z0m35y4v1bg6vz680pwdicm9ssryl0q6dm9hfpb8hnifmridpcj";
-+  };
-+
-+  # Nix uses Release CMake configuration instead of what is assumed by palace.
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace IMPORTED_LOCATION_NOCONFIG IMPORTED_LOCATION_RELEASE
-+  '';
-+
-+  dontUseCmakeConfigure = true;
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ cython ];
-+  propagatedBuildInputs = [ alure2 ] ++ lib.optionals (pythonOlder "3.8") [
-+    typing-extensions
-+  ];
-+
-+  doCheck = false; # FIXME: tests need an audio device
-+  pythonImportsCheck = [ "palace" ];
-+
-+  meta = with lib; {
-+    description = "Pythonic Audio Library and Codecs Environment";
-+    homepage = "https://mcsinyx.gitlab.io/palace";
-+    license = licenses.lgpl3Plus;
-+    maintainers = [ maintainers.McSinyx ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9708579cabc8..1674c487ce1b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5083,6 +5083,8 @@ in {
- 
-   paho-mqtt = callPackage ../development/python-modules/paho-mqtt { };
- 
-+  palace = callPackage ../development/python-modules/palace { };
-+
-   palettable = callPackage ../development/python-modules/palettable { };
- 
-   # Alias. Added 2020-09-07.
+Well both approaches seems to have their pros and cons -- with an override you don't have to refer to the same file multiple times, but we introduce a memory leak, and with a function invocation we prevent a memory leak but we need to update two files.
+
+I'll change this into an override, because I guess since this is used more often, it has become the established practice. I still prefer the other solution, but I guess we can always change this into something better when the memory leaks have been sorted out.
