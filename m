@@ -1,43 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsigrok: fix c++ bindings
-Date: Thu, 29 Jul 2021 21:16:36 +0000
-Message-ID: <131998.c889465215@nixpkgs.nixlore.dev>
-In-Reply-To: <131998@nixpkgs.nixlore.dev>
-References: <131998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.38.1 -> 1.39.0
+Date: Thu, 29 Jul 2021 21:16:39 +0000
+Message-ID: <132002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131998#issuecomment-889465215
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132002
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131998` at 6a9f8681 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+(cherry picked from commit 2044dcf1bb36206027624f7531cfe45545e4f36c)
 
-  6 packages built successfully:
+###### Motivation for this change
 
-- collectd
-- collectd-data
-- libsigrok
-- libsigrok_0_3
-- pulseview
-- sigrok-cli
+Backport of https://github.com/NixOS/nixpkgs/pull/130808
 
---------
+Did not backport the maintainer list change
 
-Result of `nixpkgs-review pr 131998` at 62470c23 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  3 packages failed to build:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- collectd <https://gist.github.com/32d9f35f3a8558314e42704b7288a10c>
-- collectd-data <https://gist.github.com/2b6dcc576edcf9f461edbca963ab165d>
-- libsigrok_0_3 <https://gist.github.com/0770b462821e9a14b20155e5bcabcd48>
-
-  3 packages built successfully:
-
-- libsigrok
-- pulseview
-- sigrok-cli
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132002
+base-commit: c74bb01278ddd7a9cabeff678ee157c628a4762d
