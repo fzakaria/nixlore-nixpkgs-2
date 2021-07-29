@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsMusl.python*: disable LTO
-Date: Thu, 29 Jul 2021 16:19:28 +0000
-Message-ID: <131951.rc679300754@nixpkgs.nixlore.dev>
-In-Reply-To: <131951.rc679150770@nixpkgs.nixlore.dev>
-References: <131951@nixpkgs.nixlore.dev> <131951.rc679150770@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jul 2021 16:20:23 +0000
+Message-ID: <131951.rc679301439@nixpkgs.nixlore.dev>
+In-Reply-To: <131951.rc679151998@nixpkgs.nixlore.dev>
+References: <131951@nixpkgs.nixlore.dev> <131951.rc679151998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131951#discussion_r679300754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131951#discussion_r679301439
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +# as alpine is doing it: https://github.com/alpinelinux/aports/blob/a8ccb04668c7729e0f0db6c6ff5f25d7519e779b/main/python3/APKBUILD#L82
 > +, enableLTO ? stdenv.is64bit && stdenv.isLinux && stdenv.hostPlatform.libc == "glibc"
 
-No, what would clang have to do with that?
+Done
