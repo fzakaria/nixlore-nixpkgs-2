@@ -1,13 +1,13 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] diffsitter: init at 0.7.1
-Date: Thu, 29 Jul 2021 10:56:43 +0000
-Message-ID: <130835.rc679046453@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jul 2021 11:26:17 +0000
+Message-ID: <130835.rc679064335@nixpkgs.nixlore.dev>
 In-Reply-To: <130835.rc673877969@nixpkgs.nixlore.dev>
 References: <130835@nixpkgs.nixlore.dev> <130835.rc673877969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#discussion_r679046453
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#discussion_r679064335
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-I4DruNglY8iok+UN/nvlKoqQJgL+F9O+9S0+64lk7OE=";
 > +    fetchSubmodules = true;
 
-If that is the case I am fine merging with it vendored. However it would nice to leave a comment explaining that it fetches its own treesitter and doesn't support an out-of-tree version. Ideally including a link to an upstream issue.
+Can we symlink the sources from nixpkgs instead?
