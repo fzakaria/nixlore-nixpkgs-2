@@ -1,50 +1,37 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "EggBaconAndSpam" <EggBaconAndSpam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: provision a systemd-coredump user
-Date: Thu, 29 Jul 2021 12:58:36 +0000
-Message-ID: <131948.patch.72934892883e@nixpkgs.nixlore.dev>
-In-Reply-To: <131948@nixpkgs.nixlore.dev>
-References: <131948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cairo: apply patch for CVE-2020-35492
+Date: Thu, 29 Jul 2021 13:00:03 +0000
+Message-ID: <131949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131948/commits/72934892883ee5a37643f8ea02838fdd61fe4153
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131949
+X-GitHub-Login: EggBaconAndSpam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd-coredump tries to drop privileges to a systemd-coredump user if
-present (and falls back to the root user if it's not available).
+Fixes CVE-2020-35492; see https://github.com/NixOS/nixpkgs/issues/120364.
+CVE information: https://nvd.nist.gov/vuln/detail/CVE-2020-35492
+Upstream PR: https://gitlab.freedesktop.org/cairo/cairo/merge_requests/85
 
-Create that user, and recycle uid 151 for it. We don't really care about
-the gid.
+Note that `fetchpatch` messes up the full patch (which also adds a new file containing a regression test), which I worked around by only including the actual bugfix to `src/cairo-image-compositor.c`.
 
-Fixes https://github.com/NixOS/nixpkgs/issues/120803.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/misc/ids.nix            | 1 +
- nixos/modules/system/boot/systemd.nix | 1 +
- 2 files changed, 2 insertions(+)
-
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 858c7ee53dbb..a7a31ba85768 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -187,6 +187,7 @@ in
-       #seeks = 148; # removed 2020-06-21
-       prosody = 149;
-       i2pd = 150;
-+      systemd-coredump = 151;
-       systemd-network = 152;
-       systemd-resolve = 153;
-       systemd-timesync = 154;
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 58064e5de865..b8dab27a3932 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -1053,6 +1053,7 @@ in
- 
-     services.dbus.enable = true;
- 
-+    users.users.systemd-coredump.uid = config.ids.uids.systemd-coredump;
-     users.users.systemd-network.uid = config.ids.uids.systemd-network;
-     users.groups.systemd-network.gid = config.ids.gids.systemd-network;
-     users.users.systemd-resolve.uid = config.ids.uids.systemd-resolve;
+GitHub: https://github.com/NixOS/nixpkgs/pull/131949
+base-commit: bd7b0441f7d076e920ad70fe127a5a06c24f009d
