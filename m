@@ -1,23 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tools/system: replace name with pname&version
-Date: Thu, 29 Jul 2021 11:46:13 +0000
-Message-ID: <131710.rc679076333@nixpkgs.nixlore.dev>
-In-Reply-To: <131710.rc678618346@nixpkgs.nixlore.dev>
-References: <131710@nixpkgs.nixlore.dev> <131710.rc678618346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rott: init at 1.1.2
+Date: Thu, 29 Jul 2021 11:49:58 +0000
+Message-ID: <131864.rc679078876@nixpkgs.nixlore.dev>
+In-Reply-To: <131864.rc678923204@nixpkgs.nixlore.dev>
+References: <131864@nixpkgs.nixlore.dev> <131864.rc678923204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131710#discussion_r679076333
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131864#discussion_r679078876
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/ts/default.nix b/pkgs/tools/system/ts/default.nix
-> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
->    '';
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29471,6 +29471,12 @@ in
 >  
->    src = fetchurl {
-> -    url = "http://viric.name/~viric/soft/ts/${name}.tar.gz";
-> +    url = "https://viric.name/~viric/soft/ts/ts-${version}.tar.gz";
+>    rocksndiamonds = callPackage ../games/rocksndiamonds { };
+>  
+> +  rott = callPackage ../games/rott { };
+> +
+> +  rott-shareware = callPackage ../games/rott {
+> +    buildShareware = true;
+> +  };
 
-We shouldn't do this all over the place because there is no logical connection between the two values. They are just the same by coincidence and substituting parts of the URL just because we have some variable with the same content is annoying and unnecessary.
+I've manually scanned the `all-packages.nix` file and it seems that we're using both strategies, but the `override` strategy seems to be far more common.  For example, `logstash` is still a package that uses a function invocation to compose variants rather than overrides.
+
+Not sure, how this strategy came to be and if there's another reason that I may have missed. Maybe overlays require them?
+
+I'm of course willing to change this to an override, since that's more common, although I still think a different function invocation is better.
+
+Not sure if @edolstra has an opinion about this with regards to memory usage.
