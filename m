@@ -1,35 +1,37 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clojure: 1.10.3.855 -> 1.10.3.933
-Date: Thu, 29 Jul 2021 14:20:09 +0000
-Message-ID: <131960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clojure: 1.10.3.855 -> 1.10.3.933
+Date: Thu, 29 Jul 2021 14:20:10 +0000
+Message-ID: <131960.patch.fea6b0e497fb@nixpkgs.nixlore.dev>
+In-Reply-To: <131960@nixpkgs.nixlore.dev>
+References: <131960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131960/commits/fea6b0e497fbda44ad1afd66286dde8e2151f0d7
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes https://github.com/NixOS/nixpkgs/issues/131959
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131960
-base-commit: 4d4aa14a3e72c6a15895bc03f274be7f240d044a
+ pkgs/development/interpreters/clojure/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+index 9ae94f0a2487..77ec74e8c3f5 100644
+--- a/pkgs/development/interpreters/clojure/default.nix
++++ b/pkgs/development/interpreters/clojure/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clojure";
+-  version = "1.10.3.855";
++  version = "1.10.3.933";
+ 
+   src = fetchurl {
+     # https://clojure.org/releases/tools
+     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
+-    sha256 = "sha256-y2PuOBRq5kZlTpPV8NwkWhspQKlNxwjl+k/Drwixk4Q=";
++    sha256 = "sha256-xsm0/HNWr8a/7iLQVC9TbUkASWvw/EI3bD0dMDhLZXA=";
+   };
+ 
+   nativeBuildInputs = [
