@@ -1,30 +1,37 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MultiMC package violates trademark requirements
-Date: Thu, 29 Jul 2021 23:52:28 +0000
-Message-ID: <131983.c889531419@nixpkgs.nixlore.dev>
-In-Reply-To: <131983@nixpkgs.nixlore.dev>
-References: <131983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openafs: 1.8.7 -> 1.8.8
+Date: Thu, 29 Jul 2021 23:53:15 +0000
+Message-ID: <132007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131983#issuecomment-889531419
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132007
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leo60228 @legendofmiracles packaging Minecraft directly with Nix is outside the scope of this discussion.
+This still needs some testing.
 
-@Forkk 
-> You cannot pin Minecraft, or Forge, or Fabric, and so you cannot prevent them from changing and breaking this software you have pinned at a specific version. By doing so, you are only making it less reliable, which is counter to one of Nix's core goals.
+###### Motivation for this change
 
-I think this is acceptable. If it were possible to (with ease) completely declaratively describe a Minecraft installation, we wouldn't even need MultiMC in the first place!
+https://openafs.org/dl/openafs/1.8.8/RELNOTES-1.8.8
 
-> I think the ideal solution for most users who just want a package that always works is to do what I did on NixOS and just run the official binary releases in an FHS-compatible chroot, so they can be auto updated as normal.
+###### Things done
 
-As you say, this is entirely possible and users who would like to bypass the purity and immutability provided by Nix package installations are welcome to do so, keeping this package in its current form in nixpkgs isn't stopping anyone from doing it. 
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The barrier to entry for NixOS and Nix in general is pretty high and I expect anyone using nixpkgs to understand the implications of pinned software versions. There will never be an auto-updater for MultiMC here. I don't agree that MultiMC is being made less reliable by being slightly out of date. Sure, future versions of Minecraft aren't guaranteed to work until the software is updated but _previous_ versions of the game will always keep running which I think is a more important point on the reliability front. This package has maintainers (like me) who play Minecraft regularly and will update the package swiftly if something stops working. There isn't even anything stopping you from submitting a PR to update MultiMC if you notice that something's wrong and that no one else has done it.
-
-> Work is already underway to make this easier, so if this is the way you'd like to proceed, hopefully it will be made easy soon.
-
-Honestly, I'd love to not even have to mess with branding at all, but I am willing to work with you to re-brand (when it is feasible) since it is apparent that the risk of getting support requests originating from this package is too high for the project. I also think that using the Apache 2.0 license to gate-keep the distribution of binaries is uncalled for since you're still calling for a re-brand even if we stop distributing our own MultiMC binaries.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132007
+base-commit: 34b37ad59c46fa273a03944c3f10e269f3984852
