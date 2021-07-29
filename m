@@ -1,40 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aspell: fix buffer overflow in objstack
-Date: Thu, 29 Jul 2021 08:54:17 +0000
-Message-ID: <131926.patch.abc2a76cb581@nixpkgs.nixlore.dev>
-In-Reply-To: <131926@nixpkgs.nixlore.dev>
-References: <131926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: 21.1.5 -> 21.1.6
+Date: Thu, 29 Jul 2021 08:56:47 +0000
+Message-ID: <131927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131926/commits/abc2a76cb5814ae090fcec996ba06cfdc6e1106a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131927
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2019-25051
-(cherry picked from commit 000fe8c92ccbf44c91d48235bd5ecb9773b223ed)
----
- pkgs/development/libraries/aspell/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
-index 01acced98f6f..777bad1e5a53 100644
---- a/pkgs/development/libraries/aspell/default.nix
-+++ b/pkgs/development/libraries/aspell/default.nix
-@@ -23,7 +23,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1wi60ankalmh8ds7nplz434jd7j94gdvbahdwsr539rlad8pxdzr";
-   };
- 
--  patches = lib.optional searchNixProfiles ./data-dirs-from-nix-profiles.patch;
-+  patches = [
-+    (fetchpatch {
-+      #  objstack: assert that the alloc size will fit within a chunk
-+      name = "CVE-2019-25051.patch";
-+      url = "https://github.com/gnuaspell/aspell/commit/0718b375425aad8e54e1150313b862e4c6fd324a.patch";
-+      sha256 = "03z259xrk41x3j190gaprf3mqysyfgh3a04rjmch3h625vj95x39";
-+    })
-+  ] ++ lib.optional searchNixProfiles ./data-dirs-from-nix-profiles.patch;
- 
-   postPatch = ''
-     patch interfaces/cc/aspell.h < ${./clang.patch}
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131927
+base-commit: 36f70c96379856a37de23a7ffa51eac40f12706e
