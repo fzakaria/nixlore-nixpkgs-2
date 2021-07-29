@@ -1,19 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
-Date: Tue, 27 Jul 2021 18:29:03 +0000
-Message-ID: <126141.c887735974@nixpkgs.nixlore.dev>
-In-Reply-To: <126141@nixpkgs.nixlore.dev>
-References: <126141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p11-kit: 0.23.22 -> 0.24.0
+Date: Thu, 29 Jul 2021 08:55:31 +0000
+Message-ID: <126081.merged.1627548931@nixpkgs.nixlore.dev>
+In-Reply-To: <126081@nixpkgs.nixlore.dev>
+References: <126081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-887735974
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126081
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra will a Nix 2.3.15 release be made soon enough? (before the end of the week)
-
-Or should the patch be applied on 2.3.14 until then?
-
-Given that this is a major blocker and tarnishes experience for new users, I think we should land a fix for this before the end of the week.
+Merged into staging as af1211ebc2d0ace416412c1aca5ba9ef030ba866.
