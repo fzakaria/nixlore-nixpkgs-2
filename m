@@ -1,76 +1,28 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx: add listenAddresses
-Date: Thu, 29 Jul 2021 14:30:49 +0000
-Message-ID: <131962.patch.a4ca45acd7e4@nixpkgs.nixlore.dev>
-In-Reply-To: <131962@nixpkgs.nixlore.dev>
-References: <131962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taplo: init
+Date: Thu, 29 Jul 2021 14:35:36 +0000
+Message-ID: <131909.rc679210954@nixpkgs.nixlore.dev>
+In-Reply-To: <131909.rc678995093@nixpkgs.nixlore.dev>
+References: <131909@nixpkgs.nixlore.dev> <131909.rc678995093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131962/commits/a4ca45acd7e4fe6fb65e2c32e8961a6e24ac7b47
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131909#discussion_r679210954
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the user to manually specify the addresses nginx shoud
-listen on, while still having the convinience to use the *SSL options
-and have the ports automatically applied
----
- .../services/web-servers/nginx/default.nix      | 14 +++++++-------
- .../web-servers/nginx/vhost-options.nix         | 17 +++++++++++++++++
- 2 files changed, 24 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/tools/taplo/cli.nix b/pkgs/development/tools/taplo/cli.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    sha256 = "0hh9l83z7qymakyf7ka756gwxpzirgdhf6kpzh89bcmpdfz70005";
+> +  };
+> +
+> +  cargoSha256 = "0bkpcnbrrfv07czs1gy8r9q1cp6fdfz2vmlfk9lsg3iapvyi5s1c";
+> +
+> +  nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
+> +
+> +  buildInputs = lib.optional stdenv.isLinux openssl;
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index ebb3c38d6c25..72e7aa5b8eb0 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -230,13 +230,13 @@ let
- 
-         defaultListen =
-           if vhost.listen != [] then vhost.listen
--          else optionals (hasSSL || vhost.rejectSSL) (
--            singleton { addr = "0.0.0.0"; port = 443; ssl = true; }
--            ++ optional enableIPv6 { addr = "[::]"; port = 443; ssl = true; }
--          ) ++ optionals (!onlySSL) (
--            singleton { addr = "0.0.0.0"; port = 80; ssl = false; }
--            ++ optional enableIPv6 { addr = "[::]"; port = 80; ssl = false; }
--          );
-+          else
-+            let addrs = if vhost.listenAddresses != [] then vhost.listenAddreses else (
-+              [ "0.0.0.0" ] ++ optional enableIPv6 "[::0]"
-+            );
-+            in
-+          optionals (hasSSL || vhost.rejectSSL) (map (addr: { inherit addr; port = 443; ssl = true; }) addrs)
-+          ++ optionals (!onlySSL) (map (addr: { inherit addr; port = 80; ssl = false; }) addrs);
- 
-         hostListen =
-           if vhost.forceSSL
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index bc18bcaa7b34..77610a5732a1 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -43,7 +43,24 @@ with lib;
-         IPv6 addresses must be enclosed in square brackets.
-         Note: this option overrides <literal>addSSL</literal>
-         and <literal>onlySSL</literal>.
-+
-+        If you only want to set the addresses manually and not
-+        the ports, take a look at <literal>listenAddresses</literal>
-+      '';
-+    };
-+
-+    listenAddresses = mkOption {
-+      type = with types; listOf str;
-+
-+      description = ''
-+        Listen addresses for this virtual host.
-+        Compared to <literal>listen</literal> this only sets the addreses
-+        and the ports are choosen automatically.
-+
-+        Note: This option overrides <literal>enableIPv6</literal>
-       '';
-+      default = [];
-+      example = [ "127.0.0.1" "::1" ];
-     };
- 
-     enableACME = mkOption {
+It's not tested on darwin, but the dependency only require openssl on linux
+https://github.com/seanmonstar/reqwest#requirements
