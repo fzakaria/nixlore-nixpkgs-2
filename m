@@ -1,27 +1,15 @@
-From: "lerno" <lerno@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c3c: init at unstable-2021-07-30
-Date: Thu, 29 Jul 2021 14:21:44 +0000
-Message-ID: <131708.rc679198102@nixpkgs.nixlore.dev>
-In-Reply-To: <131708.rc678260971@nixpkgs.nixlore.dev>
-References: <131708@nixpkgs.nixlore.dev> <131708.rc678260971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trezor: 0.12.2 -> 0.12.3
+Date: Thu, 29 Jul 2021 14:23:18 +0000
+Message-ID: <131954.merged.1627568598@nixpkgs.nixlore.dev>
+In-Reply-To: <131954@nixpkgs.nixlore.dev>
+References: <131954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131708#discussion_r679198102
-X-GitHub-Login: lerno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131954
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/c3c/default.nix b/pkgs/development/compilers/c3c/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Compiler for the C3 language";
-> +    homepage = "https://github.com/c3lang/c3c";
-> +    license = licenses.lgpl3Only;
-> +    maintainers = with maintainers; [ luc65r ];
-> +    platforms = platforms.all;
-
-I am doing all my dev on Intel Darwin if that helps.
+Merged into master as 9978f777fce61f6a053027d54388caed7ebb7a42.
