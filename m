@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jeremy Kolb" <kjeremy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] git-chglog: 0.14.2 -> 0.15.0
-Date: Thu, 29 Jul 2021 08:59:34 +0000
-Message-ID: <131928.patch.615f760af5c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] kernel: enable MOUSE_PS2_VMMOUSE
+Date: Thu, 29 Jul 2021 08:59:35 +0000
+Message-ID: <131928.patch.1207e7581f7b@nixpkgs.nixlore.dev>
 In-Reply-To: <131928@nixpkgs.nixlore.dev>
 References: <131928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/615f760af5c1e2def83b14b8be19de93eb897cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/1207e7581f7bb863d0789c980930464d92d221cb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-chglog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Turns VMware guest mouse support on in the kernel. This is needed for running Wayland and non-root X in a VMWare guest. In a pre-Wayland world the `xf86-input-vmmouse` userspace driver would have handled this for us. This allows the mouse to properly work in a vmware guest (for example it can now leave the vmware window).
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-chglog/default.nix b/pkgs/applications/version-management/git-and-tools/git-chglog/default.nix
-index 8ec57f2e69e8..19de4b28bfea 100644
---- a/pkgs/applications/version-management/git-and-tools/git-chglog/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-chglog/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "git-chglog";
--  version = "0.14.2";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "git-chglog";
-     repo = "git-chglog";
-     rev = "v${version}";
--    sha256 = "124bqywkj37gv61fswgrg528bf3rjqms1664x22lkn0sqh22zyv1";
-+    sha256 = "sha256-BiTnPCgymfpPxuy0i8u7JbpbEBeaSIJaikjwsPSA3qc=";
-   };
- 
--  vendorSha256 = "09zjypmcc3ra7sw81q1pbbrlpxxp4k00p1cfkrrih8wvb25z89h5";
-+  vendorSha256 = "sha256-jIq+oacyT71m78iMZwWOBsBVAY/WxgyH9zRr8GiMGTU=";
- 
-   buildFlagsArray = [ "-ldflags= -s -w -X=main.Version=v${version}" ];
- 
+See: https://github.com/vmware/open-vm-tools/issues/528
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 355e653c8eae..74aca29c9a3d 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -790,6 +790,7 @@ let
+       MODVERSIONS        = whenOlder "4.9" yes;
+       MOUSE_ELAN_I2C_SMBUS = yes;
+       MOUSE_PS2_ELANTECH = yes; # Elantech PS/2 protocol extension
++      MOUSE_PS2_VMMOUSE  = yes;
+       MTRR_SANITIZER     = yes;
+       NET_FC             = yes; # Fibre Channel driver support
+       # GPIO on Intel Bay Trail, for some Chromebook internal eMMC disks
