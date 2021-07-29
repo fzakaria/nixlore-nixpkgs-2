@@ -1,42 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsirec: init at unstable-2019-03-03
-Date: Thu, 29 Jul 2021 20:47:36 +0000
-Message-ID: <131995.c889444647@nixpkgs.nixlore.dev>
-In-Reply-To: <131995@nixpkgs.nixlore.dev>
-References: <131995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsigrok: fix c++ bindings
+Date: Thu, 29 Jul 2021 20:50:05 +0000
+Message-ID: <131998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131995#issuecomment-889444647
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131998
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131995` at 577faa45 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Doxygen and Python are needed as `nativeBuildInputs` (according to this project's `configure`).
 
-  1 package failed to build:
+Add a tiny `installCheck` for this.
 
-- lsirec <https://gist.github.com/a0b0273a79dd119f079373a5433045a1>
+###### Motivation for this change
 
-  1 suggestion:
+`pulseview` is broken because of missing C++ headers.
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+###### Things done
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Near pkgs/os-specific/linux/lsirec/default.nix:23:3:
-```
-   |
-23 |   installPhase = ''
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 131995` at 5412555b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- lsirec
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131998
+base-commit: bbb988a5c66a42f5155f914d43aab7ea676de4d0
