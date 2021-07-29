@@ -1,31 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] flow: remove spurious dependency on ppx_tools_versioned
-Date: Thu, 29 Jul 2021 03:20:11 +0000
-Message-ID: <131917.patch.80dabbba2a07@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flow: build with OCaml 4.10
+Date: Thu, 29 Jul 2021 03:20:12 +0000
+Message-ID: <131917.patch.66c9b6d407f4@nixpkgs.nixlore.dev>
 In-Reply-To: <131917@nixpkgs.nixlore.dev>
 References: <131917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131917/commits/80dabbba2a07fcbd62326c8bf90cee91ef71a029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131917/commits/66c9b6d407f4d9847eeae1d300fe96d70a3a021c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/flow/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index abd6a1b691ed..af45487a86a8 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     install -Dm644 resources/shell/bash-completion $out/share/bash-completion/completions/flow
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 66e5491deab0..80cd22875154 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13641,7 +13641,7 @@ in
+   ffuf = callPackage ../tools/security/ffuf { };
  
--  buildInputs = (with ocamlPackages; [ ocaml findlib ocamlbuild ocaml-migrate-parsetree-2 dtoa core_kernel sedlex_2 ocaml_lwt lwt_log lwt_ppx ppx_deriving ppx_gen_rec ppx_tools_versioned visitors wtf8 ])
-+  buildInputs = (with ocamlPackages; [ ocaml findlib ocamlbuild ocaml-migrate-parsetree-2 dtoa core_kernel sedlex_2 ocaml_lwt lwt_log lwt_ppx ppx_deriving ppx_gen_rec visitors wtf8 ])
-     ++ lib.optionals stdenv.isDarwin [ CoreServices ];
+   flow = callPackage ../development/tools/analysis/flow {
+-    ocamlPackages = ocaml-ng.ocamlPackages_4_09;
++    ocamlPackages = ocaml-ng.ocamlPackages_4_10;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
  
-   meta = with lib; {
