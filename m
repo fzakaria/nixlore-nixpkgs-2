@@ -1,31 +1,46 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newt: support cross-compilation
-Date: Thu, 29 Jul 2021 19:18:34 +0000
-Message-ID: <131991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newt: support cross-compilation
+Date: Thu, 29 Jul 2021 19:18:35 +0000
+Message-ID: <131991.patch.ec09608853af@nixpkgs.nixlore.dev>
+In-Reply-To: <131991@nixpkgs.nixlore.dev>
+References: <131991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131991/commits/ec09608853affe510eb370967d57b6b1aa090059
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation for newt, a dependency of e.g. networkmanager.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131991
-base-commit: bd7b0441f7d076e920ad70fe127a5a06c24f009d
+ pkgs/development/libraries/newt/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/newt/default.nix b/pkgs/development/libraries/newt/default.nix
+index dc6b604bd8e2..7b5316b144a2 100644
+--- a/pkgs/development/libraries/newt/default.nix
++++ b/pkgs/development/libraries/newt/default.nix
+@@ -12,16 +12,21 @@ stdenv.mkDerivation rec {
+     sha256 = "0cdvbancr7y4nrj8257y5n45hmhizr8isynagy4fpsnpammv8pi6";
+   };
+ 
+-  patchPhase = ''
++  postPatch = ''
+     sed -i -e s,/usr/bin/install,install, -e s,-I/usr/include/slang,, Makefile.in po/Makefile
+ 
+     substituteInPlace configure \
+       --replace "/usr/include/python" "${pythonIncludePath}"
+     substituteInPlace configure.ac \
+       --replace "/usr/include/python" "${pythonIncludePath}"
++
++    substituteInPlace Makefile.in \
++      --replace "ar rv" "${stdenv.cc.targetPrefix}ar rv"
+   '';
+ 
+-  buildInputs = [ slang popt python ];
++  strictDeps = true;
++  nativeBuildInputs = [ python ];
++  buildInputs = [ slang popt ];
+ 
+   NIX_LDFLAGS = "-lncurses";
+ 
