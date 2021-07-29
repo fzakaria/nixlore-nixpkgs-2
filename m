@@ -1,45 +1,62 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.trezor: 0.12.2 -> 0.12.3
-Date: Thu, 29 Jul 2021 13:49:15 +0000
-Message-ID: <131954.patch.f2821e16ace3@nixpkgs.nixlore.dev>
-In-Reply-To: <131954@nixpkgs.nixlore.dev>
-References: <131954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvarlink: init at 22
+Date: Thu, 29 Jul 2021 13:49:47 +0000
+Message-ID: <131955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131954/commits/f2821e16ace335fc99172540968e438360d26bc8
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131955
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trezor/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Closes #131750
 
-diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
-index 546989ef349d..3015e8d7ebb9 100644
---- a/pkgs/development/python-modules/trezor/default.nix
-+++ b/pkgs/development/python-modules/trezor/default.nix
-@@ -24,20 +24,15 @@
- 
- buildPythonPackage rec {
-   pname = "trezor";
--  version = "0.12.2";
-+  version = "0.12.3";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0r0j0y0ii62ppawc8qqjyaq0fkmmb0zk1xb3f9navxp556w2dljv";
-+    sha256 = "02c39c333435b8f6dc62cc79bb5bf35fc7f0eb144a1a748be3b7c065ee3e85ae";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace 'click>=7,<8' 'click>=7,<9'
--  '';
--
-   nativeBuildInputs = [ installShellFiles ];
- 
-   propagatedBuildInputs = [
+###### Things done
+
+Should i mess with `outputs`?
+Package structure
+```tree
+ tree result
+result
+├── bin
+│   └── varlink
+├── include
+│   └── varlink.h
+├── lib
+│   ├── libvarlink.so -> libvarlink.so.0
+│   ├── libvarlink.so.0
+│   └── pkgconfig
+│       └── libvarlink.pc
+└── share
+    ├── bash-completion
+    │   └── completions
+    │       └── varlink
+    └── vim
+        └── vimfiles
+            └── after
+                ├── ftdetect
+                │   └── varlink.vim
+                ├── ftplugin
+                │   └── varlink.vim
+                └── syntax
+                    └── varlink.vim
+```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131955
+base-commit: 729042fae8e631ec8fc11f631591a1b0de9bd130
