@@ -1,54 +1,31 @@
-From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
+From: =?utf-8?q?Vin=C3=ADcius_M=C3=BCller?= <vinigm.nho@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins.gruvbox-material: init at 2021-07-29
-Date: Thu, 29 Jul 2021 19:28:23 +0000
-Message-ID: <131992.patch.505ab92e5967@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.vim-clap: Update cargo sha256
+Date: Thu, 29 Jul 2021 19:28:24 +0000
+Message-ID: <131992.patch.1eaf23263a09@nixpkgs.nixlore.dev>
 In-Reply-To: <131992@nixpkgs.nixlore.dev>
 References: <131992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131992/commits/505ab92e5967cf0ec871e6558c3c21aabb01d2d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131992/commits/1eaf23263a09843f778721a7d6ec377c6daebfdc
 X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ pkgs/misc/vim-plugins/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 13caad4b8ada..0b80612a248f 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2001,6 +2001,18 @@ final: prev:
-     meta.homepage = "https://github.com/eddyekofo94/gruvbox-flat.nvim/";
-   };
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 60bd11803cad..be0968f6f6ff 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -643,7 +643,7 @@ self: super: {
+             libiconv
+           ];
  
-+  gruvbox-material = buildVimPluginFrom2Nix {
-+    pname = "gruvbox-material";
-+    version = "2021-07-29";
-+    src = fetchFromGitHub {
-+      owner = "sainnhe";
-+      repo = "gruvbox-material";
-+      rev = "7a1d276a3d938d488d2d592fbb52ecec642268fc";
-+      sha256 = "1pvdlci25qr122gzrb661bpl62sfz81vxsbyzwwnf16b18qsxi5r";
-+    };
-+    meta.homepage = "https://github.com/sainnhe/gruvbox-material/";
-+  };
-+
-   gruvbox-nvim = buildVimPluginFrom2Nix {
-     pname = "gruvbox-nvim";
-     version = "2021-07-26";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index fc699509360f..b730476a5644 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -595,6 +595,7 @@ rust-lang/rust.vim
- ryanoasis/vim-devicons
- ryvnf/readline.vim
- sainnhe/edge
-+sainnhe/gruvbox-material
- sainnhe/sonokai
- sakhnik/nvim-gdb
- saltstack/salt-vim
+-          cargoSha256 = "sha256-J5BCLcwOPB+EfOmdITCHgec9XDkm2oCGfRo/sKjEOIg=";
++          cargoSha256 = "sha256-E16fwBb9ZDRrcs+rZVKG0UESDqrVIcybr+kbFIxrS1o=";
+         };
+       in
+       ''
