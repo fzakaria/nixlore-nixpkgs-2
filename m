@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] gpxsee: 9.2 -> 9.3
-Date: Thu, 29 Jul 2021 08:59:36 +0000
-Message-ID: <131928.patch.ccd81415321f@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] qt5: don't use dontUseXcbuild in qtwebengine
+Date: Thu, 29 Jul 2021 08:59:37 +0000
+Message-ID: <131928.patch.afb3563bdcdd@nixpkgs.nixlore.dev>
 In-Reply-To: <131928@nixpkgs.nixlore.dev>
 References: <131928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/ccd81415321f84f67c145b11bd8848aaf5ba6df5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/afb3563bdcdd0654ebcabd2046b0c82ef19a2783
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+dontUseXcbuild was dropped in 0534ceac816cb708434b126e38e98b925516498a
 ---
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index a2280e8bb012..0803fadc2a41 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 729c5f388f99..e60ae2082f4a 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -220,7 +220,6 @@ qtModule {
  
- mkDerivation rec {
-   pname = "gpxsee";
--  version = "9.2";
-+  version = "9.3";
+   dontUseNinjaBuild = true;
+   dontUseNinjaInstall = true;
+-  dontUseXcbuild = true;
  
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = version;
--    sha256 = "sha256-pU02Eaq6tB7X6EPOo8YAyryJRbSV3KebQv8VELxXaBw=";
-+    sha256 = "sha256-h/OWYzZkouhTC7j8HIOt94DHwNyhbkYGoy3wUYrh0O8=";
-   };
- 
-   patches = (substituteAll {
+   postInstall = lib.optionalString stdenv.isLinux ''
+     cat > $out/libexec/qt.conf <<EOF
