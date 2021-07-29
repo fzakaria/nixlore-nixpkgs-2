@@ -1,33 +1,40 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-mail: 6.0.0 -> 6.1.0
-Date: Thu, 29 Jul 2021 21:57:49 +0000
-Message-ID: <132003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-mail: 6.0.0 -> 6.1.0
+Date: Thu, 29 Jul 2021 21:57:50 +0000
+Message-ID: <132003.patch.0756961c3e3f@nixpkgs.nixlore.dev>
+In-Reply-To: <132003@nixpkgs.nixlore.dev>
+References: <132003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132003/commits/0756961c3e3fafee64347454a819080e90048792
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132003
-base-commit: 1642ca5a777aff0da46156d8ce5557419322248d
+ pkgs/desktops/pantheon/apps/elementary-mail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+index c990ecb24d6b..d844e093f557 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+@@ -25,7 +25,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-mail";
+-  version = "6.0.0";
++  version = "6.1.0";
+ 
+   repoName = "mail";
+ 
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     owner = "elementary";
+     repo = repoName;
+     rev = version;
+-    sha256 = "07iiipl0nsp63g5bn1y2hg6bmgj6i9cxqcfpd7q3vmldnkijvaxs";
++    sha256 = "I+EIXX6P2yX6khr+Nv/IjsGyW4qVuUdkqTsiXgMoBCU=";
+   };
+ 
+   passthru = {
