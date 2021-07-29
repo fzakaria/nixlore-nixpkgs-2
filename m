@@ -1,35 +1,78 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab: 14.1.0 -> 14.1.1
-Date: Thu, 29 Jul 2021 13:24:00 +0000
-Message-ID: <131952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab: 14.1.0 -> 14.1.1
+Date: Thu, 29 Jul 2021 13:24:01 +0000
+Message-ID: <131952.patch.5a69fb930d76@nixpkgs.nixlore.dev>
+In-Reply-To: <131952@nixpkgs.nixlore.dev>
+References: <131952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131952/commits/5a69fb930d7621376a17fb144ba57da99e2814a9
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://about.gitlab.com/releases/2021/07/28/gitlab-14-1-1-released/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131952
-base-commit: 76522ad63464d1dbcd3e8686a4074f8cec31f5eb
+ pkgs/applications/version-management/gitlab/data.json  | 10 +++++-----
+ .../version-management/gitlab/gitaly/default.nix       |  4 ++--
+ .../gitlab/gitlab-workhorse/default.nix                |  2 +-
+ 3 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index c46aaffbbd21..ec91ef3ccc66 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,13 +1,13 @@
+ {
+-  "version": "14.1.0",
+-  "repo_hash": "1a61jc8rsbdbyh891nwygl7qlsj0lm8v59s66hn22csg0dvn6qk6",
++  "version": "14.1.1",
++  "repo_hash": "1cygdllhqxah7d8lmx4hcx880wijwfvbbs6dfkdzcn0cd3czpcv8",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v14.1.0-ee",
++  "rev": "v14.1.1-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "14.1.0",
++    "GITALY_SERVER_VERSION": "14.1.1",
+     "GITLAB_PAGES_VERSION": "1.41.0",
+     "GITLAB_SHELL_VERSION": "13.19.0",
+-    "GITLAB_WORKHORSE_VERSION": "14.1.0"
++    "GITLAB_WORKHORSE_VERSION": "14.1.1"
+   }
+ }
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index bdc5eb922499..87f200a20fc5 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -21,14 +21,14 @@ let
+       };
+   };
+ in buildGoModule rec {
+-  version = "14.1.0";
++  version = "14.1.1";
+   pname = "gitaly";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitaly";
+     rev = "v${version}";
+-    sha256 = "sha256-k9Vz/b5ZKz93/7nzEA5mnQI8U++CB3E9b8gJBefl2b0=";
++    sha256 = "sha256-UCWN9TXbfysNLMOU8bDcjrwYtz7+kTCDQmRAl84ysWU=";
+   };
+ 
+   vendorSha256 = "sha256-/SZJGRUg0qV7RYCUSGDE/HL9CmzGVffhL6BmZ316tU0=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+index 39bb89722e50..beee2c2c894c 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+@@ -5,7 +5,7 @@ in
+ buildGoModule rec {
+   pname = "gitlab-workhorse";
+ 
+-  version = "14.1.0";
++  version = "14.1.1";
+ 
+   src = fetchFromGitLab {
+     owner = data.owner;
