@@ -1,15 +1,20 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.10.0 -> 5.11.0
-Date: Thu, 29 Jul 2021 11:05:42 +0000
-Message-ID: <131932.merged.1627556742@nixpkgs.nixlore.dev>
-In-Reply-To: <131932@nixpkgs.nixlore.dev>
-References: <131932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] signal-desktop: 5.10.0 -> 5.11.0
+Date: Thu, 29 Jul 2021 11:10:27 +0000
+Message-ID: <131941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131932
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131941
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e7c45b182ce74f1d4dfe3dd41cdece88c3e6220.
+Bot-based backport to `release-21.05`, triggered by a label in #131932.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131941
+base-commit: f90d817036015164f606b0dd9a9fbbcdd90c9b38
