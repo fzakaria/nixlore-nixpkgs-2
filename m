@@ -1,31 +1,69 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brutalmaze: init at 1.1.1
-Date: Thu, 29 Jul 2021 16:38:10 +0000
-Message-ID: <131976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brutalmaze: init at 1.1.1
+Date: Thu, 29 Jul 2021 16:38:11 +0000
+Message-ID: <131976.patch.8096436f2863@nixpkgs.nixlore.dev>
+In-Reply-To: <131976@nixpkgs.nixlore.dev>
+References: <131976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131976/commits/8096436f28630702b3e7fc9746b00da3223e387f
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131976
-base-commit: 53bd44342d22b53677b245c15de6e8f8a37718d0
+ pkgs/games/brutalmaze/default.nix | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/games/brutalmaze/default.nix
+
+diff --git a/pkgs/games/brutalmaze/default.nix b/pkgs/games/brutalmaze/default.nix
+new file mode 100644
+index 000000000000..d9c904d99a3b
+--- /dev/null
++++ b/pkgs/games/brutalmaze/default.nix
+@@ -0,0 +1,30 @@
++{ lib, fetchFromSourcehut, python3Packages }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "brutalmaze";
++  version = "1.1.1";
++  format = "flit";
++  disabled = python3Packages.pythonOlder "3.7";
++
++  src = fetchFromSourcehut {
++    owner = "~cnx";
++    repo = pname;
++    rev = version;
++    sha256 = "1m105iq378mypj64syw59aldbm6bj4ma4ynhc50gafl656fabg4y";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    loca
++    palace
++    pygame
++  ];
++
++  doCheck = false; # there's no test
++
++  meta = with lib; {
++    description = "Minimalist thrilling shoot 'em up game";
++    homepage = "https://brutalmaze.rtfd.io";
++    license = licenses.agpl3Plus;
++    maintainers = [ maintainers.McSinyx ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0c1e8404fc65..7c21809328af 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29059,6 +29059,8 @@ with pkgs;
+ 
+   brogue = callPackage ../games/brogue { };
+ 
++  brutalmaze = callPackage ../games/brutalmaze { };
++
+   bsdgames = callPackage ../games/bsdgames { };
+ 
+   btanks = callPackage ../games/btanks { };
