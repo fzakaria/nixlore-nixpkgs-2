@@ -1,64 +1,88 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.odoc-parser: init at 0.9.0
-Date: Thu, 29 Jul 2021 02:37:48 +0000
-Message-ID: <131913.patch.7beaf715c96e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlformat: 0.18.0 -> 0.19.0
+Date: Thu, 29 Jul 2021 02:37:49 +0000
+Message-ID: <131913.patch.dd1cd382536e@nixpkgs.nixlore.dev>
 In-Reply-To: <131913@nixpkgs.nixlore.dev>
 References: <131913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131913/commits/7beaf715c96e7a70622f135ba401aea6156c5ae8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131913/commits/dd1cd382536e7613089d28b5543117296adf4937
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/ocaml-ppx/ocamlformat/releases/tag/0.19.0
 ---
- .../ocaml-modules/odoc-parser/default.nix     | 25 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/odoc-parser/default.nix
+ .../tools/ocaml/ocamlformat/default.nix       |  6 +++++-
+ .../tools/ocaml/ocamlformat/generic.nix       | 20 ++++++++++++++++++-
+ pkgs/top-level/all-packages.nix               |  3 ++-
+ 3 files changed, 26 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/odoc-parser/default.nix b/pkgs/development/ocaml-modules/odoc-parser/default.nix
-new file mode 100644
-index 000000000000..a8e6bd2599c3
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/odoc-parser/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchurl, buildDunePackage, astring, result }:
-+
-+buildDunePackage rec {
-+  pname = "odoc-parser";
-+  version = "0.9.0";
-+
-+  minimumOCamlVersion = "4.02";
-+
-+  src = fetchurl {
-+    url = "https://github.com/ocaml-doc/odoc-parser/releases/download/0.9.0/odoc-parser-0.9.0.tbz";
-+    sha256 = "0ydxy2sj2w9i4vvyjnxplgmp5gbkp5ilnv36pvk4vgrrmldss3fz";
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+index 4c8a4b9e9d0c..24d94fbcf249 100644
+--- a/pkgs/development/tools/ocaml/ocamlformat/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+@@ -56,5 +56,9 @@ rec {
+     version = "0.18.0";
+   };
+ 
+-  ocamlformat = ocamlformat_0_18_0;
++  ocamlformat_0_19_0 = mkOCamlformat {
++    version = "0.19.0";
 +  };
 +
-+  useDune2 = true;
-+
-+  buildInputs = [ astring result ];
-+
-+  meta = {
-+    description = "Parser for Ocaml documentation comments";
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.marsam ];
-+    homepage = "https://github.com/ocaml-doc/odoc-parser";
-+    changelog = "https://github.com/ocaml-doc/odoc-parser/raw/${version}/CHANGES.md";
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 8eb8a3944f9c..776f9134bca1 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -934,6 +934,8 @@ let
++  ocamlformat = ocamlformat_0_19_0;
+ }
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/generic.nix b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
+index 536fcd4acb16..afd7ae8807ba 100644
+--- a/pkgs/development/tools/ocaml/ocamlformat/generic.nix
++++ b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
+@@ -22,6 +22,7 @@ let src =
+       "0.16.0" = "1vwjvvwha0ljc014v8jp8snki5zsqxlwd7x0dl0rg2i9kcmwc4mr";
+       "0.17.0" = "0f1lxp697yq61z8gqxjjaqd2ns8fd1vjfggn55x0gh9dx098p138";
+       "0.18.0" = "0571kzmb1h03qj74090n3mg8wfbh29qqrkdjkai6rnl5chll86lq";
++      "0.19.0" = "0ihgwl7d489g938m1jvgx8azdgq9f5np5mzqwwya797hx2m4dz32";
+     }."${version}";
+   };
+   ocamlPackages =
+@@ -46,7 +47,24 @@ buildDunePackage {
+   useDune2 = true;
  
-     odoc = callPackage ../development/ocaml-modules/odoc { };
+   buildInputs =
+-    if lib.versionAtLeast version "0.18.0"
++    if lib.versionAtLeast version "0.19.0"
++    then [
++      base
++      cmdliner
++      fpath
++      re
++      stdio
++      uuseg
++      uutf
++      fix
++      menhir
++      menhirLib
++      menhirSdk
++      ocp-indent
++      dune-build-info
++      odoc-parser
++    ]
++    else if lib.versionAtLeast version "0.18.0"
+     then [
+       base
+       cmdliner
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a4b8dbf0af09..66e5491deab0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11947,7 +11947,8 @@ in
+     ocamlformat # latest version
+     ocamlformat_0_11_0 ocamlformat_0_12 ocamlformat_0_13_0 ocamlformat_0_14_0
+     ocamlformat_0_14_1 ocamlformat_0_14_2 ocamlformat_0_14_3 ocamlformat_0_15_0
+-    ocamlformat_0_15_1 ocamlformat_0_16_0 ocamlformat_0_17_0 ocamlformat_0_18_0;
++    ocamlformat_0_15_1 ocamlformat_0_16_0 ocamlformat_0_17_0 ocamlformat_0_18_0
++    ocamlformat_0_19_0;
  
-+    odoc-parser = callPackage ../development/ocaml-modules/odoc-parser { };
-+
-     omd = callPackage ../development/ocaml-modules/omd { };
+   orc = callPackage ../development/compilers/orc { };
  
-     opam-core = callPackage ../development/ocaml-modules/opam-core {
