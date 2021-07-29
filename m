@@ -1,31 +1,28 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/misc/vim-plugins/overrides.nix
-Date: Thu, 29 Jul 2021 18:50:21 +0000
-Message-ID: <131987.patch.51e5beafb163@nixpkgs.nixlore.dev>
-In-Reply-To: <131987@nixpkgs.nixlore.dev>
-References: <131987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.palace: init at 0.2.5
+Date: Thu, 29 Jul 2021 18:51:52 +0000
+Message-ID: <131973.rc679406206@nixpkgs.nixlore.dev>
+In-Reply-To: <131973.patch.9ce1327fdaea@nixpkgs.nixlore.dev>
+References: <131973@nixpkgs.nixlore.dev> <131973.patch.9ce1327fdaea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131987/commits/51e5beafb163ebad44740cd5e225efd591487bdc
-X-GitHub-Login: viniciusmuller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131973#discussion_r679406206
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/palace/default.nix b/pkgs/development/python-modules/palace/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ cython ];
+> +  propagatedBuildInputs = [ alure2 ] ++ lib.optionals (pythonOlder "3.8") [
+> +    typing-extensions
+> +  ];
+> +
+> +  doCheck = false; # FIXME: tests need an audio device
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 2377ace3fbd2..de1789ca3475 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -434,7 +434,7 @@ self: super: {
-   });
- 
-   onedark-nvim = super.onedark-nvim.overrideAttrs (old: {
--    dependencies = with super; [ lush-nvim ];
-+    dependencies = with self; [ lush-nvim ];
-   });
- 
-   onehalf = super.onehalf.overrideAttrs (old: {
+1. Do _all_ tests need an audio device or is there a sensible subset you could enable?
+2. If we're not having any tests enabled, could we at least have `pythonImportsCheck`?
