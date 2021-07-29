@@ -1,43 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyiqvia: 1.0.0 -> 1.0.1
-Date: Thu, 29 Jul 2021 11:50:02 +0000
-Message-ID: <131884.c889051565@nixpkgs.nixlore.dev>
-In-Reply-To: <131884@nixpkgs.nixlore.dev>
-References: <131884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knightos-scas: fix cross compilation and enable documentation
+Date: Thu, 29 Jul 2021 11:50:28 +0000
+Message-ID: <131826.c889051859@nixpkgs.nixlore.dev>
+In-Reply-To: <131826@nixpkgs.nixlore.dev>
+References: <131826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131884#issuecomment-889051565
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131826#issuecomment-889051859
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131884` at 388cece8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We cannot do that when building it this way. We could move it to a different output though, like 'dev'. Since cmake doesn't know the concept of building for the 'build' system, we're now using the built tool from the 'native' built version for cross-compilation.
 
-  1 package failed to build:
+With make you could indeed build it during the cross-compilation, not depending on the 'native' version first. But in that case some more fixes are probably needed to the makefile.
 
-- home-assistant <https://gist.github.com/6763f2be505eb3a7730849ed37f17602>
+With cmake I don't think there are any great solutions, it just doesn't have a concept for this otherwise. Meson and make do support it though.
 
-  2 packages built successfully:
-
-- python38Packages.pyiqvia
-- python39Packages.pyiqvia
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 131884` at 388cece8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant <https://gist.github.com/db2891d9654c683fb12793e44cb4db77>
-
-  2 packages built successfully:
-
-- python38Packages.pyiqvia
-- python39Packages.pyiqvia
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Maybe it's best to figure out what the other issues are with the makefile and use that anyway? Then it's more upstreamable.
