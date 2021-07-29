@@ -1,15 +1,17 @@
-From: "chuahou" <chuahou@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 0.10.0 -> 0.10.1
-Date: Thu, 29 Jul 2021 00:27:06 +0000
-Message-ID: <131536.c888707228@nixpkgs.nixlore.dev>
-In-Reply-To: <131536@nixpkgs.nixlore.dev>
-References: <131536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: make config path configurable
+Date: Thu, 29 Jul 2021 00:34:09 +0000
+Message-ID: <131356.c888709870@nixpkgs.nixlore.dev>
+In-Reply-To: <131356@nixpkgs.nixlore.dev>
+References: <131356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131536#issuecomment-888707228
-X-GitHub-Login: chuahou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131356#issuecomment-888709870
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope asking this isn't out of line—are there any more changes or things I could do to try and get this merged faster? Currently both 0.9.0 and 0.10.0 (on nixos-21.05 and nixpkgs-unstable respectively) are pretty critically broken, so I'd hope to merge this and then begin backporting to 21.05 sooner rather than later.
+@rhoriguchi there are a number of ways you can take care of this. Copy the config file in the `preStart` script, `tmpfiles`, etc... this is fine for you to do because you understand and know what you're doing.
+
+We wouldn't want to give less experienced users the false impression that NixOS manages configuration, so we *probably* shouldn't add an option.
