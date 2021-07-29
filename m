@@ -1,59 +1,27 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc: add srt support
-Date: Thu, 29 Jul 2021 10:55:43 +0000
-Message-ID: <131866.c889018145@nixpkgs.nixlore.dev>
-In-Reply-To: <131866@nixpkgs.nixlore.dev>
-References: <131866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: init at unstable-2021-07-30
+Date: Thu, 29 Jul 2021 10:59:19 +0000
+Message-ID: <131708.rc679048002@nixpkgs.nixlore.dev>
+In-Reply-To: <131708.rc678260971@nixpkgs.nixlore.dev>
+References: <131708@nixpkgs.nixlore.dev> <131708.rc678260971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131866#issuecomment-889018145
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131708#discussion_r679048002
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM although my review is weak as I'm a beginner in Nix.
-Enabling SRT support in VLC is nice-to-have, especially for people that needs an equivalent to RTMP which has limitations.
+> diff --git a/pkgs/development/compilers/c3c/default.nix b/pkgs/development/compilers/c3c/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Compiler for the C3 language";
+> +    homepage = "https://github.com/c3lang/c3c";
+> +    license = licenses.lgpl3Only;
+> +    maintainers = with maintainers; [ luc65r ];
+> +    platforms = platforms.all;
 
----
-
-Result of `nixpkgs-review pr 131866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- libsForQt512.elisa
-- libsForQt512.phonon-backend-vlc
-- libsForQt514.elisa
-- tribler
-
-  1 package failed to build:
-
-- obs-studio-plugins.obs-ndi
-
-  25 packages built:
-
-- arcan.arcan
-- arcan.arcan-wrapped
-- arcan.durden-wrapped
-- arcan.everyone-wrapped
-- arcan.pipeworld-wrapped
-- arcan.prio-wrapped
-- arcan.xarcan
-- libsForQt5.elisa (libsForQt515.elisa ,plasma5Packages.elisa)
-- libsForQt5.phonon-backend-vlc (libsForQt515.phonon-backend-vlc ,plasma5Packages.phonon-backend-vlc)
-- libsForQt514.phonon-backend-vlc
-- libvlc
-- megaglest
-- minitube
-- obs-studio
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.wlrobs
-- pympress
-- python38Packages.python-vlc
-- python39Packages.python-vlc
-- reaper
-- strawberry
-- vlc (vlc_qt5)
+There's still this https://github.com/c3lang/c3c/issues/257 but the hello world example builds
