@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] diffsitter: init at 0.7.1
-Date: Thu, 29 Jul 2021 11:26:17 +0000
-Message-ID: <130835.rc679064335@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jul 2021 11:41:34 +0000
+Message-ID: <130835.rc679073509@nixpkgs.nixlore.dev>
 In-Reply-To: <130835.rc673877969@nixpkgs.nixlore.dev>
 References: <130835@nixpkgs.nixlore.dev> <130835.rc673877969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#discussion_r679064335
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#discussion_r679073509
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-I4DruNglY8iok+UN/nvlKoqQJgL+F9O+9S0+64lk7OE=";
 > +    fetchSubmodules = true;
 
-Can we symlink the sources from nixpkgs instead?
+symlinking just the source seems like a very minor benefit as people overriding would expect to override the source of just that package and probably wouldn't end up changing this package anyways. Plus any build changes wouldn't be preserved. I think if we can't link the built result into there there isn't much point.
