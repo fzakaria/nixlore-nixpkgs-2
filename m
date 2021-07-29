@@ -1,33 +1,48 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] overpass: 3.0.4 -> 3.0.5
-Date: Thu, 29 Jul 2021 03:09:13 +0000
-Message-ID: <131916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] overpass: 3.0.4 -> 3.0.5
+Date: Thu, 29 Jul 2021 03:09:14 +0000
+Message-ID: <131916.patch.2451e7b2471a@nixpkgs.nixlore.dev>
+In-Reply-To: <131916@nixpkgs.nixlore.dev>
+References: <131916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131916/commits/2451e7b2471ae4862f062bf212da03e027df3994
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131916
-base-commit: 707f6106fe970598ddaf54b5612e0483dd788624
+ pkgs/data/fonts/overpass/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/data/fonts/overpass/default.nix b/pkgs/data/fonts/overpass/default.nix
+index 1d0cf04d7569..120098fd67f0 100644
+--- a/pkgs/data/fonts/overpass/default.nix
++++ b/pkgs/data/fonts/overpass/default.nix
+@@ -1,18 +1,20 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "3.0.4";
++  version = "3.0.5";
+ in fetchzip rec {
+   name = "overpass-${version}";
+ 
+-  url = "https://github.com/RedHatBrand/Overpass/archive/${version}.zip";
++  url = "https://github.com/RedHatOfficial/Overpass/releases/download/v${version}/overpass-${version}.zip";
+ 
+   postFetch = ''
+-    mkdir -p $out/share/fonts/opentype ; unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
+-    mkdir -p $out/share/doc/${name}    ; unzip -j $downloadedFile \*.md  -d $out/share/doc/${name}
++    mkdir -p $out/share/fonts $out/share/doc
++    unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
++    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
++    unzip -j $downloadedFile \*.md  -d $out/share/doc/${name}
+   '';
+ 
+-  sha256 = "13b4yam0nycclccxidzj2fa3nwms5qji7gfkixdnl4ybf0f56b64";
++  sha256 = "1fpyhd6x3i3g0xxjmyfnjsri1kkvci15fv7jp1bnza7k0hz0bnha";
+ 
+   meta = with lib; {
+     homepage = "https://overpassfont.org/";
