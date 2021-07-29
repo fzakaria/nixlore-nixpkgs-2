@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytenable: 1.3.2 -> 1.3.3
-Date: Thu, 29 Jul 2021 08:10:47 +0000
-Message-ID: <131878.c888900374@nixpkgs.nixlore.dev>
-In-Reply-To: <131878@nixpkgs.nixlore.dev>
-References: <131878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knightos-scas: fix cross compilation and enable documentation
+Date: Thu, 29 Jul 2021 08:11:03 +0000
+Message-ID: <131826.rc678925261@nixpkgs.nixlore.dev>
+In-Reply-To: <131826.patch.26d078be2c84@nixpkgs.nixlore.dev>
+References: <131826@nixpkgs.nixlore.dev> <131826.patch.26d078be2c84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131878#issuecomment-888900374
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131826#discussion_r678925261
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131878` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/knightos/scas/default.nix b/pkgs/development/tools/knightos/scas/default.nix
+> @@ -12,10 +16,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace "TARGETS scas scdump scwrap" "TARGETS scas scdump scwrap generate_tables"
+> +  '';
+>    strictDeps = true;
+>  
+> -  nativeBuildInputs = [ cmake ];
+> +  depsBuildBuild = lib.optionals isCrossCompiling [ buildPackages.knightos-scas ];
+> +  nativeBuildInputs = [ asciidoc libxslt.bin cmake ];
 
-  2 packages built:
-
-- python38Packages.pytenable
-- python39Packages.pytenable
+Do we need libxslt and asciidoc all the time or just for cross?
