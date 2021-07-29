@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvim-treesitter, nvim-treesitter-textobjects: use 0.5-compat branch
-Date: Thu, 29 Jul 2021 22:09:32 +0000
-Message-ID: <131569.merged.1627596572@nixpkgs.nixlore.dev>
-In-Reply-To: <131569@nixpkgs.nixlore.dev>
-References: <131569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: init at unstable-2021-07-30
+Date: Thu, 29 Jul 2021 22:26:45 +0000
+Message-ID: <131708.rc679524997@nixpkgs.nixlore.dev>
+In-Reply-To: <131708.rc678260971@nixpkgs.nixlore.dev>
+References: <131708@nixpkgs.nixlore.dev> <131708.rc678260971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131569
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131708#discussion_r679524997
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 668031e2cfea48d4078c345fc9c8f427bb1c1d16.
+> diff --git a/pkgs/development/compilers/c3c/default.nix b/pkgs/development/compilers/c3c/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Compiler for the C3 language";
+> +    homepage = "https://github.com/c3lang/c3c";
+> +    license = licenses.lgpl3Only;
+> +    maintainers = with maintainers; [ luc65r ];
+> +    platforms = platforms.all;
+
+there's no need to remove `test_suite/assert/global_static_assert_not_constant.c3` anymore, @lerno fixed it
