@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nathanruiz" <nathanruiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison: add desktop file
-Date: Thu, 29 Jul 2021 12:12:27 +0000
-Message-ID: <131413.rc679093260@nixpkgs.nixlore.dev>
-In-Reply-To: <131413.patch.7b95bd01c1a9@nixpkgs.nixlore.dev>
-References: <131413@nixpkgs.nixlore.dev> <131413.patch.7b95bd01c1a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.environmental-override: init at 0.1.2
+Date: Thu, 29 Jul 2021 12:18:56 +0000
+Message-ID: <131300.rc679097639@nixpkgs.nixlore.dev>
+In-Reply-To: <131300.rc678215140@nixpkgs.nixlore.dev>
+References: <131300@nixpkgs.nixlore.dev> <131300.rc678215140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131413#discussion_r679093260
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131300#discussion_r679097639
+X-GitHub-Login: nathanruiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/unison/default.nix b/pkgs/applications/networking/sync/unison/default.nix
-> @@ -14,7 +14,7 @@ stdenv.mkDerivation (rec {
->      sha256 = "sha256-42hmdMwOYSWGiDCmhuqtpCWtvtyD2l+kA/bhHD/Qh5Y=";
->    };
->  
-> -  nativeBuildInputs = [ makeWrapper ];
-> +  nativeBuildInputs = [ makeWrapper ] ++ (lib.lists.optional enableX11 copyDesktopItems);
+> diff --git a/pkgs/development/python-modules/environmental-override/default.nix b/pkgs/development/python-modules/environmental-override/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "1vhd37i6f8xh6kd61yxc2ynzgcln7v2p7fyzjmhbkdnws6gwfs6s";
+> +  };
+> +
+> +  meta = {
+> +    description = "Easily configure apps using simple environmental overrides";
+> +    homepage = "https://github.com/coddingtonbear/environmental-override";
+> +    license = lib.licenses.mit;
 
-We don't need the () and lib.optional is normally used instead.
+I've added myself as the maintainer
