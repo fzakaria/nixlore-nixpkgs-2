@@ -1,29 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roon-{bridge,server}: 1.8-806 -> 1.8-814
-Date: Thu, 29 Jul 2021 16:53:10 +0000
-Message-ID: <131972.c889305991@nixpkgs.nixlore.dev>
-In-Reply-To: <131972@nixpkgs.nixlore.dev>
-References: <131972@nixpkgs.nixlore.dev>
+Subject: Packaging Request: DeepL Translator CLI (deepl-translator-cli)
+Date: Thu, 29 Jul 2021 16:54:12 +0000
+Message-ID: <131978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131972#issuecomment-889305991
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131978
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131972` at 8d773966 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+deepl-translator-cli delivers text translation capabilities to your console, powered by DeepL.
 
-  2 packages built successfully:
+**Metadata**
 
-- roon-bridge
-- roon-server
+* homepage URL: https://www.deepl.com/translator
+* source URL: https://github.com/vsetka/deepl-translator-cli
+* license: mit
+* platforms: linux*
 
---------
+\* It (most likely) runs on many platforms, but I am specifically interested in linux support.
 
-Result of `nixpkgs-review pr 131972` at 8d773966 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- roon-bridge
-- roon-server
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/131978
