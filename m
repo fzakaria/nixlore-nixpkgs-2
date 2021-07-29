@@ -1,25 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.python*: disable LTO
-Date: Thu, 29 Jul 2021 13:28:52 +0000
-Message-ID: <131951.rc679150770@nixpkgs.nixlore.dev>
-In-Reply-To: <131951.patch.351f14183c56@nixpkgs.nixlore.dev>
-References: <131951@nixpkgs.nixlore.dev> <131951.patch.351f14183c56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] gitlab: 14.0.5 -> 14.1.0
+Date: Thu, 29 Jul 2021 13:29:44 +0000
+Message-ID: <131939.r718094457@nixpkgs.nixlore.dev>
+In-Reply-To: <131939@nixpkgs.nixlore.dev>
+References: <131939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131951#discussion_r679150770
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131939#pullrequestreview-718094457
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -45,7 +45,9 @@
->  # enableLTO is a subset of the enableOptimizations flag that doesn't harm reproducibility.
->  # enabling LTO on 32bit arch causes downstream packages to fail when linking
->  # enabling LTO on *-darwin causes python3 to fail when linking.
-> -, enableLTO ? stdenv.is64bit && stdenv.isLinux
-> +# enabling LTO with musl fails with a linker error although it should be possible
-> +# as alpine is doing it: https://github.com/alpinelinux/aports/blob/a8ccb04668c7729e0f0db6c6ff5f25d7519e779b/main/python3/APKBUILD#L82
-> +, enableLTO ? stdenv.is64bit && stdenv.isLinux && stdenv.hostPlatform.libc == "glibc"
+Approved.
 
-Would this exclude clang by accident?
+It's pretty clear to me that this should be backported since it falls under the categories "Version updates which include new functionality (but no breaking changes)" and "Security critical applications" of the guidelines.
+
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
