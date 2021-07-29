@@ -1,53 +1,48 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] mbox: cleanup
-Date: Thu, 29 Jul 2021 12:45:50 +0000
-Message-ID: <131947.patch.371ebd83c8db@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] meo: cleanup
+Date: Thu, 29 Jul 2021 12:45:51 +0000
+Message-ID: <131947.patch.61f5b6271d23@nixpkgs.nixlore.dev>
 In-Reply-To: <131947@nixpkgs.nixlore.dev>
 References: <131947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131947/commits/371ebd83c8dbc75bdffba0860827fa301f4506d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131947/commits/61f5b6271d23a9b70e3917585990a846d57a25c9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/mbox/default.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/tools/security/meo/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/security/mbox/default.nix b/pkgs/tools/security/mbox/default.nix
-index d7a303a3672f..a39d226aac57 100644
---- a/pkgs/tools/security/mbox/default.nix
-+++ b/pkgs/tools/security/mbox/default.nix
+diff --git a/pkgs/tools/security/meo/default.nix b/pkgs/tools/security/meo/default.nix
+index 4b96f2b42c23..491bef3e0543 100644
+--- a/pkgs/tools/security/meo/default.nix
++++ b/pkgs/tools/security/meo/default.nix
 @@ -2,7 +2,7 @@
  
  stdenv.mkDerivation {
-   pname = "mbox";
--  version = "20140526";
-+  version = "unstable-2014-05-26";
+   pname = "meo";
+-  version = "20121113";
++  version = "unstable-2012-11-13";
  
-   src = fetchFromGitHub {
-     owner = "tsgates";
-@@ -28,13 +28,12 @@ stdenv.mkDerivation {
-     ./testall.sh
+   src = fetchhg {
+     url = "http://oss.stamfest.net/hg/meo";
+@@ -25,12 +25,12 @@ stdenv.mkDerivation {
+     cp meo-gui/meo-gui $out/bin
    '';
  
--  meta = with lib;
--    { description = "Lightweight sandboxing mechanism that any user can use without special privileges";
--      homepage = "http://pdos.csail.mit.edu/mbox/";
--      maintainers = with maintainers; [ ehmry ];
--      license = licenses.bsd3;
--      platforms = [ "x86_64-linux" ];
--      broken = true;
--    };
--
-+  meta = with lib;    {
-+    description = "Lightweight sandboxing mechanism that any user can use without special privileges";
-+    homepage = "http://pdos.csail.mit.edu/mbox/";
-+    maintainers = with maintainers; [ ehmry ];
-+    license = licenses.bsd3;
-+    platforms = [ "x86_64-linux" ];
-+    broken = true;
-+  };
+-  meta = {
++  meta = with lib; {
+     homepage = "http://oss.stamfest.net/wordpress/meo-multiple-eyepairs-only";
+     description = "Tools to use cryptography for things like four-eyes principles";
+-    license = lib.licenses.agpl3Plus;
+-    maintainers = with lib.maintainers; [viric];
+-    platforms = with lib.platforms; linux;
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ viric ];
++    platforms = platforms.linux;
+     broken = true;
+   };
  }
