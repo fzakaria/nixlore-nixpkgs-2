@@ -1,25 +1,53 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yalexs: 1.1.12 -> 1.1.13
-Date: Thu, 29 Jul 2021 05:54:58 +0000
-Message-ID: <131881.r717696065@nixpkgs.nixlore.dev>
-In-Reply-To: <131881@nixpkgs.nixlore.dev>
-References: <131881@nixpkgs.nixlore.dev>
+Subject: Latest stable and unstable sees sporadic reboots with watchdog enabled
+Date: Thu, 29 Jul 2021 06:21:25 +0000
+Message-ID: <131920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131881#pullrequestreview-717696065
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131920
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
 
-LGTM
+For the longest time we've been running both physical and virtual instances with the systemd watchdog enabled
 
-Result of nixpkgs-review pr 131881 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+```
+  systemd.extraConfig = ''
+    RuntimeWatchdogSec=1m
+    ShutdownWatchdogSec=1m
+  '';
+```
 
-- home-assistant
-- python38Packages.yalexs
-- python39Packages.yalexs
+*However*, since b361dcf0bd3610d1fea6b44d72404add188da51d was merged and made it into both unstable as well as 21.05 through a subsequent backport, *something* goes wrong with systemd that makes it not send the watchdog keep-alives and the machines as a consequence get force rebooted after a period of time.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Without the mentioned commit on both unstable and 21.05, the configuration above works as expected.
+
+*With* the commit and the watchdog enabled, machines will reboot anywhere between after 2 and 8 minutes after boot.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run latest 21.05 or unstable
+2. Activate the `RuntimeWatchdog`
+3. Reboot
+4. Wait a few minutes for the machine to force reboot
+
+We *really* should pin this issue.
+
+### Notify maintainers
+@dasJ @eelco @andir @flokli @kloenk
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - systemd
+# a list of nixos modules affected by the problem
+module:
+ - systemd
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/131920
