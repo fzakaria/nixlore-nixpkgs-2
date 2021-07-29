@@ -1,33 +1,50 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Elisp packages updates
-Date: Thu, 29 Jul 2021 22:31:10 +0000
-Message-ID: <132005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] org-packages 2021-07-29
+Date: Thu, 29 Jul 2021 22:31:11 +0000
+Message-ID: <132005.patch.7b83ef98fd0e@nixpkgs.nixlore.dev>
+In-Reply-To: <132005@nixpkgs.nixlore.dev>
+References: <132005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132005/commits/7b83ef98fd0e8b4634ac2e1093a1d53dbc0d2127
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132005
-base-commit: bb8f08db94d633534908ec591fbfcae324f60961
+ .../editors/emacs/elisp-packages/org-generated.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+index 4dbf968ee26a..6bfe29fc2e7d 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+@@ -4,10 +4,10 @@
+       elpaBuild {
+         pname = "org";
+         ename = "org";
+-        version = "20210719";
++        version = "20210726";
+         src = fetchurl {
+-          url = "https://orgmode.org/elpa/org-20210719.tar";
+-          sha256 = "1aravj0krdi8bnfinfj1d92vq3g06djxcnpipibkrw9ggk0d01d6";
++          url = "https://orgmode.org/elpa/org-20210726.tar";
++          sha256 = "0bz5dwnknxb5mwb3rk6ckwq8a5imd2cjsx40ql9p9vc0c8rirqd4";
+         };
+         packageRequires = [];
+         meta = {
+@@ -19,10 +19,10 @@
+       elpaBuild {
+         pname = "org-plus-contrib";
+         ename = "org-plus-contrib";
+-        version = "20210719";
++        version = "20210726";
+         src = fetchurl {
+-          url = "https://orgmode.org/elpa/org-plus-contrib-20210719.tar";
+-          sha256 = "1knjkf365cnjd8sdhaisjx0n6n0l2zfpql1b2gzw0gj62kbpl476";
++          url = "https://orgmode.org/elpa/org-plus-contrib-20210726.tar";
++          sha256 = "0fxjmb1773skyq76qmgx1jqfcglxrxxxqysqiirm48cc6yf13kp7";
+         };
+         packageRequires = [];
+         meta = {
