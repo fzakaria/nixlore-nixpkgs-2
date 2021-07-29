@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update win-spice / win-virtio
-Date: Thu, 29 Jul 2021 08:18:40 +0000
-Message-ID: <131865.rc678931068@nixpkgs.nixlore.dev>
-In-Reply-To: <131865.patch.4e992dcdfc0c@nixpkgs.nixlore.dev>
-References: <131865@nixpkgs.nixlore.dev> <131865.patch.4e992dcdfc0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemon-graph: init at 1.3.1
+Date: Thu, 29 Jul 2021 08:19:29 +0000
+Message-ID: <131736.rc678931649@nixpkgs.nixlore.dev>
+In-Reply-To: <131736.patch.c925232e679c@nixpkgs.nixlore.dev>
+References: <131736@nixpkgs.nixlore.dev> <131736.patch.c925232e679c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131865#discussion_r678931068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131736#discussion_r678931649
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/driver/win-spice/default.nix b/pkgs/applications/virtualization/driver/win-spice/default.nix
-> @@ -2,50 +2,56 @@
+> diff --git a/pkgs/development/libraries/lemon-graph/default.nix b/pkgs/development/libraries/lemon-graph/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +    sha256 = "19b64jv6pfimd54y0pphbs1xh25z41bbblz64ih6ag71w6azdxli";
->    };
->  
->    src_qxlwddm = fetchurl {
-> -    url = "https://people.redhat.com/~vrozenfe/qxlwddm/qxlwddm-0.11.zip";
-> -    sha256 = "082zdpbh9i3bq2ds8g33rcbcw390jsm7cqf46rrlx02x8r03dm98";
-> +    url = "https://www.spice-space.org/download/windows/qxl-wddm-dod/qxl-wddm-dod-0.21/spice-qxl-wddm-dod-0.21.zip";
-> +    sha256 = "0yjq54gxw3lcfghsfs4fzwipa9sgx5b1sn3fss6r5dm7pdvjp20q";
+> +
+> +  meta = with lib; {
+> +    homepage = "https://lemon.cs.elte.hu/trac/lemon";
+> +    description = "efficient library for combinatorial optimization tasks on graphs and networks";
+> +    license = licenses.boost;
+> +    maintainers = with maintainers; [ trepetti ];
+> +    platforms = platforms.all;
+> +    broken = stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isDarwin;
 
-It wouldn't hurt if we would substitute those version numbers, too.
+```suggestion
+    broken = stdenv.isAarch64 || stdenv.isDarwin;
+```
