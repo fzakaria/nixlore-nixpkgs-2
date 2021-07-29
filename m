@@ -1,42 +1,76 @@
-From: "ajs124" <git@ajs124.de>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] p11-kit: 0.23.22 -> 0.24.0
-Date: Thu, 29 Jul 2021 09:00:31 +0000
-Message-ID: <131928.patch.af1211ebc2d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] lvm2: Remove dependency on thin-provisioning-tools
+Date: Thu, 29 Jul 2021 09:00:32 +0000
+Message-ID: <131928.patch.d5fde7feb6a9@nixpkgs.nixlore.dev>
 In-Reply-To: <131928@nixpkgs.nixlore.dev>
 References: <131928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/af1211ebc2d0ace416412c1aca5ba9ef030ba866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/d5fde7feb6a9f9eec920d2926d6acc5587225fb5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/p11-kit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+thin-provisioning-tools has a _huge_ closure size (hundreds of
+megabytes) and the only reference in the output of the lvm2 package is a
+_comment_ in the etc/lvm.conf
 
-diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
-index 5e99c644ebef..681b60e16de4 100644
---- a/pkgs/development/libraries/p11-kit/default.nix
-+++ b/pkgs/development/libraries/p11-kit/default.nix
-@@ -1,16 +1,16 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, which
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, which
- , gettext, libffi, libiconv, libtasn1
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "p11-kit";
--  version = "0.23.22";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "p11-glue";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-erWqElJr0iESNUk9EZiJRmSMYhns8GxuFLNw7mIIIWs=";
-+    sha256 = "sha256-jvUzOhMvbq05SxQ+kjKQHDDMzNwo4U6nFHu3JjygJHw=";
+The lvm2 package thus does not seem to depend on thin-provisoning-tools
+in any way.
+
+Reverts 9326a89910434f96b3af4dd7758614e0143735e2
+
+thin provisoning is broken with or without this change:
+https://github.com/NixOS/nixpkgs/issues/15516
+
+A proper fix is here:
+https://github.com/NixOS/nixpkgs/pull/46541
+
+References:
+
+$ nix why-depends nixpkgs#lvm2 nixpkgs#thin-provisioning-tools
+/nix/store/n7zwwxi0ihjks7qk9bq5lbkniligfcqc-lvm2-2.03.11
+└───etc/lvm.conf: …_check_executable = "/nix/store/w5an38q6byfr1sihks66srbqdii9hnsd-thin-prov>
+    → /nix/store/w5an38q6byfr1sihks66srbqdii9hnsd-thin-provisioning-tools-0.9.0
+
+$ ag thin-provisioning-tools --search-binary
+etc/lvm.conf
+1093:	# (See package device-mapper-persistent-data or thin-provisioning-tools)
+1095:	# thin_check_executable = "/nix/store/w5an38q6byfr1sihks66srbqdii9hnsd-thin-provisioning-tools-0.9.0/bin/thin_check"
+1100:	# (See package device-mapper-persistent-data or thin-provisioning-tools)
+1102:	# thin_dump_executable = "/nix/store/w5an38q6byfr1sihks66srbqdii9hnsd-thin-provisioning-tools-0.9.0/bin/thin_dump"
+1108:	# (See package device-mapper-persistent-data or thin-provisioning-tools)
+1110:	# thin_repair_executable = "/nix/store/w5an38q6byfr1sihks66srbqdii9hnsd-thin-provisioning-tools-0.9.0/bin/thin_repair"
+1155:	# (See package device-mapper-persistent-data or thin-provisioning-tools)
+1157:	# cache_check_executable = "/nix/store/w5an38q6byfr1sihks66srbqdii9hnsd-thin-provisioning-tools-0.9.0/bin/cache_check"
+1162:	# (See package device-mapper-persistent-data or thin-provisioning-tools)
+1164:	# cache_dump_executable = "/nix/store/w5an38q6byfr1sihks66srbqdii9hnsd-thin-provisioning-tools-0.9.0/bin/cache_dump"
+1170:	# (See package device-mapper-persistent-data or thin-provisioning-tools)
+1172:	# cache_repair_executable = "/nix/store/w5an38q6byfr1sihks66srbqdii9hnsd-thin-provisioning-tools-0.9.0/bin/cache_repair"
+---
+ pkgs/os-specific/linux/lvm2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
+index d822ceed714c..2e52e49639e2 100644
+--- a/pkgs/os-specific/linux/lvm2/default.nix
++++ b/pkgs/os-specific/linux/lvm2/default.nix
+@@ -4,7 +4,7 @@
+ , pkg-config
+ , util-linux
+ , libuuid
+-, thin-provisioning-tools, libaio
++, libaio
+ , enableCmdlib ? false
+ , enableDmeventd ? false
+ , udev ? null
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
    };
  
-   outputs = [ "out" "dev"];
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ udev libuuid thin-provisioning-tools libaio ];
++  buildInputs = [ udev libuuid libaio ];
+ 
+   configureFlags = [
+     "--disable-readline"
