@@ -1,34 +1,33 @@
-From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
+From: =?utf-8?q?Vin=C3=ADcius_M=C3=BCller?= <vinigm.nho@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.onedark-nvim: Add lush-nvim dependency
-Date: Thu, 29 Jul 2021 18:50:19 +0000
-Message-ID: <131987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.onedark-nvim: Add lush-nvim dependency
+Date: Thu, 29 Jul 2021 18:50:20 +0000
+Message-ID: <131987.patch.2665b142e1a9@nixpkgs.nixlore.dev>
+In-Reply-To: <131987@nixpkgs.nixlore.dev>
+References: <131987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131987/commits/2665b142e1a9f464693f6f5054e57a16e797c688
 X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently onedark-nvim gives an error on startup complaining about it requires lush-nvim, this PR adds this dependency to the plugin.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131987
-base-commit: dab0baaad17f7850a8ecc8f083952bdd5649cea0
+ pkgs/misc/vim-plugins/overrides.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 60bd11803cad..2377ace3fbd2 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -433,6 +433,10 @@ self: super: {
+       });
+   });
+ 
++  onedark-nvim = super.onedark-nvim.overrideAttrs (old: {
++    dependencies = with super; [ lush-nvim ];
++  });
++
+   onehalf = super.onehalf.overrideAttrs (old: {
+     configurePhase = "cd vim";
+   });
