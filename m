@@ -1,15 +1,27 @@
-From: "smaximov" <smaximov@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Elixir LS is being built with incorrect OTP version when overriding elixir input
-Date: Thu, 29 Jul 2021 10:37:48 +0000
-Message-ID: <131815.c889006952@nixpkgs.nixlore.dev>
-In-Reply-To: <131815@nixpkgs.nixlore.dev>
-References: <131815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: init at unstable-2021-07-30
+Date: Thu, 29 Jul 2021 10:39:00 +0000
+Message-ID: <131708.rc679035381@nixpkgs.nixlore.dev>
+In-Reply-To: <131708.rc678260971@nixpkgs.nixlore.dev>
+References: <131708@nixpkgs.nixlore.dev> <131708.rc678260971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131815#issuecomment-889006952
-X-GitHub-Login: smaximov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131708#discussion_r679035381
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'll have a stab at this during the weekend.
+> diff --git a/pkgs/development/compilers/c3c/default.nix b/pkgs/development/compilers/c3c/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Compiler for the C3 language";
+> +    homepage = "https://github.com/c3lang/c3c";
+> +    license = licenses.lgpl3Only;
+> +    maintainers = with maintainers; [ luc65r ];
+> +    platforms = platforms.all;
+
+Thanks @Artturin
