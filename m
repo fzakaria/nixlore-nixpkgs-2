@@ -1,40 +1,42 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] mesa: 21.1.5 -> 21.1.6
-Date: Thu, 29 Jul 2021 09:00:30 +0000
-Message-ID: <131928.patch.364bb239ab41@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] p11-kit: 0.23.22 -> 0.24.0
+Date: Thu, 29 Jul 2021 09:00:31 +0000
+Message-ID: <131928.patch.af1211ebc2d0@nixpkgs.nixlore.dev>
 In-Reply-To: <131928@nixpkgs.nixlore.dev>
 References: <131928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/364bb239ab417d7b06556812643e265fc5fe81fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/af1211ebc2d0ace416412c1aca5ba9ef030ba866
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/p11-kit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index a23d02c29e4b..fad8050e9752 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -31,7 +31,7 @@ with lib;
- let
-   # Release calendar: https://www.mesa3d.org/release-calendar.html
-   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
--  version = "21.1.5";
-+  version = "21.1.6";
-   branch  = versions.major version;
+diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+index 5e99c644ebef..681b60e16de4 100644
+--- a/pkgs/development/libraries/p11-kit/default.nix
++++ b/pkgs/development/libraries/p11-kit/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, which
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, which
+ , gettext, libffi, libiconv, libtasn1
+ }:
  
- self = stdenv.mkDerivation {
-@@ -45,7 +45,7 @@ self = stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-     ];
--    sha256 = "0vbn40azh7izrxvb15c51z3lfcb9zas2v1wc4z9cxvja0y9p4b02";
-+    sha256 = "0dwyk7cxlwna24ap23i8i92a2qcc6xhp16i03zzakpqiz4i03jxi";
+ stdenv.mkDerivation rec {
+   pname = "p11-kit";
+-  version = "0.23.22";
++  version = "0.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "p11-glue";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-erWqElJr0iESNUk9EZiJRmSMYhns8GxuFLNw7mIIIWs=";
++    sha256 = "sha256-jvUzOhMvbq05SxQ+kjKQHDDMzNwo4U6nFHu3JjygJHw=";
    };
  
-   prePatch = "patchShebangs .";
+   outputs = [ "out" "dev"];
