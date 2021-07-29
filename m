@@ -1,27 +1,27 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c3c: init at unstable-2021-07-30
-Date: Thu, 29 Jul 2021 14:48:50 +0000
-Message-ID: <131708.rc679223403@nixpkgs.nixlore.dev>
-In-Reply-To: <131708.rc678260971@nixpkgs.nixlore.dev>
-References: <131708@nixpkgs.nixlore.dev> <131708.rc678260971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taplo: init
+Date: Thu, 29 Jul 2021 14:49:00 +0000
+Message-ID: <131909.rc679223542@nixpkgs.nixlore.dev>
+In-Reply-To: <131909.rc678995093@nixpkgs.nixlore.dev>
+References: <131909@nixpkgs.nixlore.dev> <131909.rc678995093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131708#discussion_r679223403
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131909#discussion_r679223542
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/c3c/default.nix b/pkgs/development/compilers/c3c/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/tools/taplo/cli.nix b/pkgs/development/tools/taplo/cli.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +  ];
+> +    sha256 = "0hh9l83z7qymakyf7ka756gwxpzirgdhf6kpzh89bcmpdfz70005";
+> +  };
 > +
-> +  meta = with lib; {
-> +    description = "Compiler for the C3 language";
-> +    homepage = "https://github.com/c3lang/c3c";
-> +    license = licenses.lgpl3Only;
-> +    maintainers = with maintainers; [ luc65r ];
-> +    platforms = platforms.all;
+> +  cargoSha256 = "0bkpcnbrrfv07czs1gy8r9q1cp6fdfz2vmlfk9lsg3iapvyi5s1c";
+> +
+> +  nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
+> +
+> +  buildInputs = lib.optional stdenv.isLinux openssl;
 
-OfBorg will check, if we are patient
+if it doesn't build on darwin i'll make a patch
