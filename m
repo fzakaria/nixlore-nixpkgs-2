@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rott: init at 1.1.2
-Date: Thu, 29 Jul 2021 08:09:42 +0000
-Message-ID: <131864.r717794045@nixpkgs.nixlore.dev>
-In-Reply-To: <131864@nixpkgs.nixlore.dev>
-References: <131864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytenable: 1.3.2 -> 1.3.3
+Date: Thu, 29 Jul 2021 08:10:47 +0000
+Message-ID: <131878.c888900374@nixpkgs.nixlore.dev>
+In-Reply-To: <131878@nixpkgs.nixlore.dev>
+References: <131878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131864#pullrequestreview-717794045
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131878#issuecomment-888900374
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 131878` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.pytenable
+- python39Packages.pytenable
