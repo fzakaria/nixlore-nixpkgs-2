@@ -1,20 +1,25 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-21.05] step-ca: 0.15.15 -> 0.16.0
-Date: Thu, 29 Jul 2021 14:01:49 +0000
-Message-ID: <131958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-bin: correct wrapping arguments
+Date: Thu, 29 Jul 2021 14:01:50 +0000
+Message-ID: <131883.c889170682@nixpkgs.nixlore.dev>
+In-Reply-To: <131883@nixpkgs.nixlore.dev>
+References: <131883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131883#issuecomment-889170682
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #131821.
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/131958
-base-commit: f90d817036015164f606b0dd9a9fbbcdd90c9b38
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-131883-to-release-21.05 origin/release-21.05
+cd .worktree/backport-131883-to-release-21.05
+git checkout -b backport-131883-to-release-21.05
+ancref=$(git merge-base 3cc3160fe6cb3b85ac9b8f77b4c5d3b68f9c2962 68c4a69a9601c91badee451a7d816b53fc689e61)
+git cherry-pick -x $ancref..68c4a69a9601c91badee451a7d816b53fc689e61
+```
