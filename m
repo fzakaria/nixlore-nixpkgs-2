@@ -1,58 +1,40 @@
-From: "Jason Felice" <jason.m.felice@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault, vault-bin: fix build for darwin
-Date: Thu, 29 Jul 2021 16:45:43 +0000
-Message-ID: <131977.patch.8cee48a0b2ba@nixpkgs.nixlore.dev>
-In-Reply-To: <131977@nixpkgs.nixlore.dev>
-References: <131977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.brotlicffi: init at 1.0.9.2
+Date: Thu, 29 Jul 2021 16:50:40 +0000
+Message-ID: <131896.c889304387@nixpkgs.nixlore.dev>
+In-Reply-To: <131896@nixpkgs.nixlore.dev>
+References: <131896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131977/commits/8cee48a0b2ba28aed9032ebfcb5df439e77b2047
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131896#issuecomment-889304387
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #129443
+Result of `nixpkgs-review pr 131896` at 4194c0e3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit e0cda3708af3a38397f4f0f1c3d8a3fbad222c48)
----
- pkgs/tools/security/vault/default.nix   | 4 ++--
- pkgs/tools/security/vault/vault-bin.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+  2 packages built successfully:
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index f00136d041f3..3a661d31acd1 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildGoPackage, installShellFiles, nixosTests
-+{ stdenv, lib, fetchFromGitHub, buildGoPackage, installShellFiles, nixosTests
- , makeWrapper
- , gawk
- , glibc
-@@ -26,7 +26,7 @@ buildGoPackage rec {
-   postInstall = ''
-     echo "complete -C $out/bin/vault vault" > vault.bash
-     installShellCompletion vault.bash
--
-+  '' + lib.optionalString stdenv.isLinux ''
-     wrapProgram $out/bin/vault \
-       --prefix PATH ${lib.makeBinPath [ gawk glibc ]}
-   '';
-diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
-index 8d82061c0616..a247b711b718 100644
---- a/pkgs/tools/security/vault/vault-bin.nix
-+++ b/pkgs/tools/security/vault/vault-bin.nix
-@@ -40,10 +40,10 @@ in stdenv.mkDerivation {
-     mkdir -p $out/bin $out/share/bash-completion/completions
-     mv vault $out/bin
-     echo "complete -C $out/bin/vault vault" > $out/share/bash-completion/completions/vault
--
-+  '' + lib.optionalString stdenv.isLinux ''
-     wrapProgram $out/bin/vault \
-       --prefix PATH ${lib.makeBinPath [ gawk glibc ]}
--
-+  '' + ''
-     runHook postInstall
-   '';
- 
+- python38Packages.brotlicffi
+- python39Packages.brotlicffi
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `pytestCheckHook`.
+Near pkgs/development/python-modules/brotlicffi/default.nix:7:3:
+```
+  |
+7 | , pytestCheckHook
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 131896` at 7ac716fa run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.brotlicffi
+- python39Packages.brotlicffi
