@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.8.121 -> 1.8.130
-Date: Thu, 29 Jul 2021 08:26:34 +0000
-Message-ID: <111135.c888912552@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jul 2021 09:34:11 +0000
+Message-ID: <111135.c888963955@nixpkgs.nixlore.dev>
 In-Reply-To: <111135@nixpkgs.nixlore.dev>
 References: <111135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111135#issuecomment-888912552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111135#issuecomment-888963955
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+@jonringer do you think we can merge this update?
