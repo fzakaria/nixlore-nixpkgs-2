@@ -1,15 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlformat: 0.18.0 -> 0.19.0
-Date: Thu, 29 Jul 2021 03:00:19 +0000
-Message-ID: <131913.merged.1627527619@nixpkgs.nixlore.dev>
-In-Reply-To: <131913@nixpkgs.nixlore.dev>
-References: <131913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: 1.4.15 -> 1.6.0
+Date: Thu, 29 Jul 2021 03:00:54 +0000
+Message-ID: <131745.c888762050@nixpkgs.nixlore.dev>
+In-Reply-To: <131745@nixpkgs.nixlore.dev>
+References: <131745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131913
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131745#issuecomment-888762050
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 707f6106fe970598ddaf54b5612e0483dd788624.
+
+FYI, 1.6 isn't compatible with the mu4e module in doom emacs.
