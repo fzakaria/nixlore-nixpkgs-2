@@ -1,107 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc: add srt support
-Date: Thu, 29 Jul 2021 04:01:11 +0000
-Message-ID: <131866.c888782153@nixpkgs.nixlore.dev>
-In-Reply-To: <131866@nixpkgs.nixlore.dev>
-References: <131866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] b3sum: 0.3.8 -> 1.0.0
+Date: Thu, 29 Jul 2021 04:02:47 +0000
+Message-ID: <131854.closed.1627531367@nixpkgs.nixlore.dev>
+In-Reply-To: <131854@nixpkgs.nixlore.dev>
+References: <131854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131866#issuecomment-888782153
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131854
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 131866` at b39c2d0e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- obs-studio-plugins.obs-ndi
-
-  2 packages failed to build:
-
-- libsForQt514.elisa <https://gist.github.com/7d65f283aebb56b085d25a1c81394adc>
-- tribler <https://gist.github.com/05ccb8b3782155c10d8f8f9345df5a86>
-
-  2 packages skipped due to time constraints:
-
-- libsForQt512.elisa
-- strawberry
-
-  14 packages built successfully:
-
-- arcan.arcan
-- arcan.xarcan
-- libsForQt5.elisa (libsForQt515.elisa ,plasma5Packages.elisa)
-- libsForQt5.phonon-backend-vlc (libsForQt515.phonon-backend-vlc ,plasma5Packages.phonon-backend-vlc)
-- libsForQt512.phonon-backend-vlc
-- libsForQt514.phonon-backend-vlc
-- libvlc
-- megaglest
-- minitube
-- pympress
-- python38Packages.python-vlc
-- python39Packages.python-vlc
-- reaper
-- vlc (vlc_qt5)
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 131866` at bf0a098d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- libsForQt514.elisa <https://gist.github.com/dd117ece1a4e9bc6a44495a6b3da4d46>
-- obs-studio-plugins.obs-ndi <https://gist.github.com/7fa1b0a38d8be6ce62929aa1025914ee>
-
-  2 packages skipped due to time constraints:
-
-- libsForQt512.elisa
-- strawberry
-
-  26 packages built successfully:
-
-- arcan.arcan
-- arcan.arcan-wrapped
-- arcan.durden-wrapped
-- arcan.everyone-wrapped
-- arcan.pipeworld-wrapped
-- arcan.prio-wrapped
-- arcan.xarcan
-- libsForQt5.elisa (libsForQt515.elisa ,plasma5Packages.elisa)
-- libsForQt5.phonon-backend-vlc (libsForQt515.phonon-backend-vlc ,plasma5Packages.phonon-backend-vlc)
-- libsForQt512.phonon-backend-vlc
-- libsForQt514.phonon-backend-vlc
-- libvlc
-- megaglest
-- minitube
-- obs-studio
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.wlrobs
-- pympress
-- python38Packages.python-vlc
-- python39Packages.python-vlc
-- reaper
-- tribler
-- vlc (vlc_qt5)
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/video/vlc/default.nix:104:3:
-```
-    |
-104 |   meta = with lib; {
-    |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Closed without merging.
