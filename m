@@ -1,35 +1,84 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] szyszka: init at 2.0.0
-Date: Thu, 29 Jul 2021 15:41:26 +0000
-Message-ID: <131968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] szyszka: init at 2.0.0
+Date: Thu, 29 Jul 2021 15:41:27 +0000
+Message-ID: <131968.patch.12326791a7ee@nixpkgs.nixlore.dev>
+In-Reply-To: <131968@nixpkgs.nixlore.dev>
+References: <131968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131968/commits/12326791a7ee715eaedaaa9523138b18da842f9d
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added a bulk  file renamer written in rust.
-
-see: https://github.com/qarmin/szyszka
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/131968
-base-commit: 5e5e7444496a3cf47e8aa5844ef10bee9a0a627d
+ pkgs/tools/misc/szyszka/default.nix | 45 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100755 pkgs/tools/misc/szyszka/default.nix
+
+diff --git a/pkgs/tools/misc/szyszka/default.nix b/pkgs/tools/misc/szyszka/default.nix
+new file mode 100755
+index 000000000000..61bc41b269ba
+--- /dev/null
++++ b/pkgs/tools/misc/szyszka/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, glib
++, cairo
++, pango
++, atk
++, gdk-pixbuf
++, gtk3
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "szyszka";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "qarmin";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-TQwDvkWWlk09kVVaVI56isJi+X9UXWnoz+2PVyK9BGc=";
++  };
++
++  cargoSha256 = "sha256-2uyMA2nIOPkc5+qImFn3eUVq2AxHu3Xj91TpkKswjao=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    glib
++    cairo
++    pango
++    atk
++    gdk-pixbuf
++    gtk3
++  ];
++
++  meta = with lib; {
++    description = "A simple but powerful and fast bulk file renamer";
++    homepage = "https://github.com/qarmin/szyszka";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ kranzes ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9f8cf013ab8a..5bd2be57d685 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14472,6 +14472,8 @@ in
+     stdenv = gccStdenv;
+   };
+ 
++  szyszka = callPackage ../tools/misc/szyszka { };
++
+   taplo-cli = callPackage ../development/tools/taplo-cli {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
