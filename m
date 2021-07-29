@@ -1,17 +1,20 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: uniform extension naming convention
-Date: Thu, 29 Jul 2021 14:25:01 +0000
-Message-ID: <131589.c889190418@nixpkgs.nixlore.dev>
-In-Reply-To: <131589@nixpkgs.nixlore.dev>
-References: <131589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] python3Packages.trezor: 0.12.2 -> 0.12.3
+Date: Thu, 29 Jul 2021 14:26:53 +0000
+Message-ID: <131961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131589#issuecomment-889190418
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131961
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> "bbenoist.Nix" is mentioned in the comment in pkgs/applications/editors/vscode/with-extensions.nix, which should also be fixed, I think.
+Bot-based backport to `release-21.05`, triggered by a label in #131954.
 
-I'll try to add an alias and fix the other issues mentioned in this PR.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/131961
+base-commit: f90d817036015164f606b0dd9a9fbbcdd90c9b38
