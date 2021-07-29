@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diff-so-fancy: 1.4.2 -> 1.4.3
-Date: Thu, 29 Jul 2021 16:19:02 +0000
-Message-ID: <131974.patch.d542ab83c6cb@nixpkgs.nixlore.dev>
-In-Reply-To: <131974@nixpkgs.nixlore.dev>
-References: <131974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.python*: disable LTO
+Date: Thu, 29 Jul 2021 16:19:28 +0000
+Message-ID: <131951.rc679300754@nixpkgs.nixlore.dev>
+In-Reply-To: <131951.rc679150770@nixpkgs.nixlore.dev>
+References: <131951@nixpkgs.nixlore.dev> <131951.rc679150770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131974/commits/d542ab83c6cb04b8c4aaf0ac27035c67c5c68fed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131951#discussion_r679300754
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/diff-so-fancy/default.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -45,7 +45,9 @@
+>  # enableLTO is a subset of the enableOptimizations flag that doesn't harm reproducibility.
+>  # enabling LTO on 32bit arch causes downstream packages to fail when linking
+>  # enabling LTO on *-darwin causes python3 to fail when linking.
+> -, enableLTO ? stdenv.is64bit && stdenv.isLinux
+> +# enabling LTO with musl fails with a linker error although it should be possible
+> +# as alpine is doing it: https://github.com/alpinelinux/aports/blob/a8ccb04668c7729e0f0db6c6ff5f25d7519e779b/main/python3/APKBUILD#L82
+> +, enableLTO ? stdenv.is64bit && stdenv.isLinux && stdenv.hostPlatform.libc == "glibc"
 
-diff --git a/pkgs/applications/version-management/git-and-tools/diff-so-fancy/default.nix b/pkgs/applications/version-management/git-and-tools/diff-so-fancy/default.nix
-index 95060714c24e..0d346e3598d4 100644
---- a/pkgs/applications/version-management/git-and-tools/diff-so-fancy/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/diff-so-fancy/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "diff-so-fancy";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "so-fancy";
-     repo = "diff-so-fancy";
-     rev = "v${version}";
--    sha256 = "sha256-1kBarsRiuB8fv7VLlWfpotPfHeMrfmIXHXTFu8TzC2A=";
-+    sha256 = "sha256-/xdBvq2u1s5/yzjwr3MLxpaD1CNktcPijXJTKW3Bc4c=";
-   };
- 
-   nativeBuildInputs = [
+No, what would clang have to do with that?
