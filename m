@@ -1,38 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwinfo: 21.75 -> 21.76
-Date: Thu, 29 Jul 2021 18:54:30 +0000
-Message-ID: <131988.patch.aa0011881bab@nixpkgs.nixlore.dev>
-In-Reply-To: <131988@nixpkgs.nixlore.dev>
-References: <131988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] cmake: Fix embedded curl on darwin
+Date: Thu, 29 Jul 2021 18:58:14 +0000
+Message-ID: <131969.rc679410710@nixpkgs.nixlore.dev>
+In-Reply-To: <131969.rc679286421@nixpkgs.nixlore.dev>
+References: <131969@nixpkgs.nixlore.dev> <131969.rc679286421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131988/commits/aa0011881bab9e743cb77b49f23d793bc5460bec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131969#discussion_r679410710
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/hwinfo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+> @@ -51,7 +52,8 @@ stdenv.mkDerivation rec {
+>      ++ lib.optionals useSharedLibraries [ bzip2 curlMinimal expat libarchive xz zlib libuv rhash ]
+>      ++ lib.optional useOpenSSL openssl
+>      ++ lib.optional useNcurses ncurses
+> -    ++ lib.optional withQt5 qtbase;
+> +    ++ lib.optional withQt5 qtbase
+> +    ++ lib.optionsl stdenv.isDarwin SystemConfiguration;
 
-diff --git a/pkgs/tools/system/hwinfo/default.nix b/pkgs/tools/system/hwinfo/default.nix
-index 9ee77bfc6d3d..bf9e5cd9438b 100644
---- a/pkgs/tools/system/hwinfo/default.nix
-+++ b/pkgs/tools/system/hwinfo/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hwinfo";
--  version = "21.75";
-+  version = "21.76";
- 
-   src = fetchFromGitHub {
-     owner = "opensuse";
-     repo = "hwinfo";
-     rev = version;
--    sha256 = "sha256-w2Lb+4FvPXw2uFqwsmzVdKIXY8IXV/TAb8FHFPl/K40=";
-+    sha256 = "sha256-C0aYEgJC+ITxWcYBLPehNz9J1Y25gS1+UDVc3+7nIKQ=";
-   };
- 
-   postPatch = ''
+Thanks, fixed.
