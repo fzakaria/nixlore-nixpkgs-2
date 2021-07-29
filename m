@@ -1,17 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flow: remove spurious dependency & build with a more recent OCaml
-Date: Thu, 29 Jul 2021 04:27:33 +0000
-Message-ID: <131917.r717655649@nixpkgs.nixlore.dev>
-In-Reply-To: <131917@nixpkgs.nixlore.dev>
-References: <131917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: 1.21.0 -> 1.22.0
+Date: Thu, 29 Jul 2021 04:29:55 +0000
+Message-ID: <131906.merged.1627532995@nixpkgs.nixlore.dev>
+In-Reply-To: <131906@nixpkgs.nixlore.dev>
+References: <131906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131917#pullrequestreview-717655649
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131906
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+Merged into master as 60e09601df751cbb01e0e0db87d103608889c7b1.
