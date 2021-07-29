@@ -1,40 +1,27 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.10.0 -> 5.11.0
-Date: Thu, 29 Jul 2021 09:34:48 +0000
-Message-ID: <131932.patch.ce6a51bd14f3@nixpkgs.nixlore.dev>
-In-Reply-To: <131932@nixpkgs.nixlore.dev>
-References: <131932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkice: 1.3 -> 1.4
+Date: Thu, 29 Jul 2021 09:37:04 +0000
+Message-ID: <131853.rc678991318@nixpkgs.nixlore.dev>
+In-Reply-To: <131853.patch.2e7a38fdac15@nixpkgs.nixlore.dev>
+References: <131853@nixpkgs.nixlore.dev> <131853.patch.2e7a38fdac15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131932/commits/ce6a51bd14f3585b5ad63b672019bc8d6cf47ae9
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131853#discussion_r678991318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/audio/darkice/default.nix b/pkgs/tools/audio/darkice/default.nix
+> @@ -5,11 +5,11 @@
+> [...]
+>    pname = "darkice";
+> -  version = "1.3";
+> +  version = "1.4";
+>  
+>    src = fetchurl {
+> -    url = "mirror://sourceforge/darkice/${version}/darkice-${version}.tar.gz";
+> -    sha256 = "1rlxds7ssq7nk2in4s46xws7xy9ylxsqgcz85hxjgh17lsm0y39c";
+> +    url = "https://github.com/rafael2k/darkice/releases/download/v${version}/darkice-${version}.tar.gz";
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index a46649acb182..dbd2c7b3ec7b 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -28,7 +28,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.10.0"; # Please backport all updates to the stable channel.
-+  version = "5.11.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -38,7 +38,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "049i4nypqr6lx8f3w32pia6cfb3pmqmvasxjb5zhp6mxb3vn7wz3";
-+    sha256 = "17r7apmsz5bvcfnf81m6jjsj17a4h7bhgy1vllwyyvaa585nspmp";
-   };
- 
-   nativeBuildInputs = [
+Why are we not fetching the source archive?
