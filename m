@@ -1,36 +1,100 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python_magic: 0.4.22 -> 0.4.24
-Date: Thu, 29 Jul 2021 20:59:14 +0000
-Message-ID: <132000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python_magic: 0.4.22 -> 0.4.24
+Date: Thu, 29 Jul 2021 20:59:15 +0000
+Message-ID: <132000.patch.d653ff37b306@nixpkgs.nixlore.dev>
+In-Reply-To: <132000@nixpkgs.nixlore.dev>
+References: <132000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132000/commits/d653ff37b3061075afca7de3078c13227cf39e27
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.4.24
-
-Change log: https://github.com/ahupp/python-magic/blob/master/CHANGELOG
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132000
-base-commit: 84a314ee9c81b3346af722752ec9c90b1143bedc
+ .../python-modules/python-magic/default.nix   |  9 ++--
+ .../python-magic/libmagic-path.patch          | 41 ++++++++++++-------
+ 2 files changed, 31 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-magic/default.nix b/pkgs/development/python-modules/python-magic/default.nix
+index 6737f1260733..02f1cc691522 100644
+--- a/pkgs/development/python-modules/python-magic/default.nix
++++ b/pkgs/development/python-modules/python-magic/default.nix
+@@ -10,13 +10,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-magic";
+-  version = "0.4.22";
++  version = "0.4.24";
+ 
+   src = fetchFromGitHub {
+     owner = "ahupp";
+     repo = "python-magic";
+     rev = version;
+-    sha256 = "0zbdjr5shijs0jayz7gycpx0kn6v2bh83dpanyajk2vmy47jvbd6";
++    sha256 = "17jalhjbfd600lzfz296m0nvgp6c7vx1mgz82jbzn8hgdzknf4w0";
+   };
+ 
+   patches = [
+@@ -32,9 +32,10 @@ buildPythonPackage rec {
+     LC_ALL="en_US.UTF-8" ${python.interpreter} test/test.py
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A python interface to the libmagic file type identification library";
+     homepage = "https://github.com/ahupp/python-magic";
+-    license = lib.licenses.mit;
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/python-magic/libmagic-path.patch b/pkgs/development/python-modules/python-magic/libmagic-path.patch
+index 5a1dbec7d51b..e9530d6ddf75 100644
+--- a/pkgs/development/python-modules/python-magic/libmagic-path.patch
++++ b/pkgs/development/python-modules/python-magic/libmagic-path.patch
+@@ -1,17 +1,28 @@
+-diff --git a/magic/loader.py b/magic/loader.py
+-index 6b2bfcb..69778af 100644
+---- a/magic/loader.py
+-+++ b/magic/loader.py
+-@@ -5,11 +5,7 @@ import glob
++diff --git i/magic/loader.py w/magic/loader.py
++index 931f161..b8096d1 100644
++--- i/magic/loader.py
+++++ w/magic/loader.py
++@@ -35,16 +35,12 @@ def _lib_candidates():
++ 
++ 
+  def load_lib():
+-   libmagic = None
+-   # Let's try to find magic or magic1
+--  dll = ctypes.util.find_library('magic') \
+--        or ctypes.util.find_library('magic1') \
+--        or ctypes.util.find_library('cygmagic-1') \
+--        or ctypes.util.find_library('libmagic-1') \
+--        or ctypes.util.find_library('msys-magic-1')  # for MSYS2
+-+  dll = '@libmagic@'
+++  lib = '@libmagic@'
++ 
++-  for lib in _lib_candidates():
++-    # find_library returns None when lib not found
++-    if lib is None:
++-      continue
++-    try:
++-      return ctypes.CDLL(lib)
++-    except OSError:
++-      pass
++-  else:
++-    # It is better to raise an ImportError since we are importing magic module
++-    raise ImportError('failed to find libmagic.  Check your installation')
+++  try:
+++    return ctypes.CDLL(lib)
+++  except OSError:
+++    pass
+  
+-   # necessary because find_library returns None if it doesn't find the library
+-   if dll:
+++  # It is better to raise an ImportError since we are importing magic module
+++  raise ImportError('failed to find libmagic.  Check your installation')
