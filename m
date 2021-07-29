@@ -1,55 +1,31 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [21.05] nixos-install-scripts: nixos-install ignores -I nixos-config=
-Date: Thu, 29 Jul 2021 16:37:48 +0000
-Message-ID: <131975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brutalmaze: init at 1.1.1
+Date: Thu, 29 Jul 2021 16:38:10 +0000
+Message-ID: <131976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131975
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131976
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-While reinstalling my system I discovered a bug where `nixos-install` ignores anything you set behind the `-I nixos-config=` flag.
+###### Things done
 
-This is due to a hard-coded [if-condition that only takes the NIXOS_CONFIG variable into consideration](https://github.com/NixOS/nixpkgs/blob/c3141f24f0e01eb9b9c2d99b4436b1d9966de24d/nixos/modules/installer/tools/nixos-install.sh#L131).
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Move or remove `/mnt/etc/nixos/configuration.nix`
-2. Run `nixos-install -I nixos-config=/path/to/your/configuration.nix`
-3. `nixos-install` fails with `configuration file /mnt/etc/nixos/configuration.nix doesn't exist`
-
-### Expected behavior
-`nixos-install` installs a NixOS system with `/path/to/your/configuration.nix` as configuration entry point.
-
-### Workaround
-- Prepend `NIXOS_CONFIG=/path/to/your/configuration.nix` to the `nixos-install` command
-
-### Notify maintainers
-
-@ju1m @edolstra
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.52-1-lts, NixOS, 21.05.1790.382039c05a1 (Okapi)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.14`
- - channels(root): `"nixos-21.05.1790.382039c05a1"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nixos-install-tools
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/131975
+GitHub: https://github.com/NixOS/nixpkgs/pull/131976
+base-commit: 53bd44342d22b53677b245c15de6e8f8a37718d0
