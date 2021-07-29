@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] taplo: init
-Date: Thu, 29 Jul 2021 09:41:42 +0000
-Message-ID: <131909.rc678994905@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jul 2021 09:41:56 +0000
+Message-ID: <131909.rc678995093@nixpkgs.nixlore.dev>
 In-Reply-To: <131909.r717886837@nixpkgs.nixlore.dev>
 References: <131909@nixpkgs.nixlore.dev> <131909.r717886837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131909#discussion_r678994905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131909#discussion_r678995093
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/taplo/lsp.nix b/pkgs/development/tools/taplo/lsp.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/tools/taplo/cli.nix b/pkgs/development/tools/taplo/cli.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +  cargoSha256 = "0ak70cwxcviv86b4zrcgqaxhdm6fxsji03mnacvp4pwlwv84ikkc";
+> +    sha256 = "0hh9l83z7qymakyf7ka756gwxpzirgdhf6kpzh89bcmpdfz70005";
+> +  };
 > +
-> +  # excludes test_tcp since it fails
-> +  cargoTestFlags = [ "test_stdio" ];
+> +  cargoSha256 = "0bkpcnbrrfv07czs1gy8r9q1cp6fdfz2vmlfk9lsg3iapvyi5s1c";
 > +
 > +  nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
 > +
 > +  buildInputs = lib.optional stdenv.isLinux openssl;
 
-Do you know if it build on darwin?
+Do you know if it builds on darwin?
