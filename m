@@ -1,36 +1,15 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] gawk: replace name with pname&version
-Date: Thu, 29 Jul 2021 09:00:12 +0000
-Message-ID: <131928.patch.9857ee54713d@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] Merge staging-next into staging
+Date: Thu, 29 Jul 2021 09:00:13 +0000
+Message-ID: <131928.patch.6e67353aa037@nixpkgs.nixlore.dev>
 In-Reply-To: <131928@nixpkgs.nixlore.dev>
 References: <131928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/9857ee54713d950a7d863518a3061dfb3230e994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928/commits/6e67353aa0377dfb5fd1460884724048c81895d6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/gawk/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
-index b7eb00ee5944..fd746ca117e8 100644
---- a/pkgs/tools/text/gawk/default.nix
-+++ b/pkgs/tools/text/gawk/default.nix
-@@ -19,10 +19,11 @@ let
-   inherit (lib) optional;
- in
- stdenv.mkDerivation rec {
--  name = "gawk-5.1.0";
-+  pname = "gawk";
-+  version = "5.1.0";
- 
-   src = fetchurl {
--    url = "mirror://gnu/gawk/${name}.tar.xz";
-+    url = "mirror://gnu/gawk/gawk-${version}.tar.xz";
-     sha256 = "1gc2cccqy1x1bf6rhwlmd8q7dz7gnam6nwgl38bxapv6qm5flpyg";
-   };
- 
+[nixlore: commit 6e67353aa0377dfb5fd1460884724048c81895d6 is a merge and has no patch of its own.]
