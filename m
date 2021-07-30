@@ -1,33 +1,61 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Vanilla" <neko@hydev.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v2ray: 4.41.0 -> 4.41.1
-Date: Fri, 30 Jul 2021 14:02:45 +0000
-Message-ID: <132076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v2ray: 4.41.0 -> 4.41.1
+Date: Fri, 30 Jul 2021 14:02:46 +0000
+Message-ID: <132076.patch.0ebd70f713a3@nixpkgs.nixlore.dev>
+In-Reply-To: <132076@nixpkgs.nixlore.dev>
+References: <132076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132076/commits/0ebd70f713a3e359e6895dbbb70046f3ecf157a8
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132076
-base-commit: 8575d242979c1a0e71bd19481e770517e8fd9d9e
+ pkgs/tools/networking/v2ray/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/networking/v2ray/default.nix b/pkgs/tools/networking/v2ray/default.nix
+index 8c82c379c38a..33fbd5bc92f5 100644
+--- a/pkgs/tools/networking/v2ray/default.nix
++++ b/pkgs/tools/networking/v2ray/default.nix
+@@ -3,22 +3,22 @@
+ }:
+ 
+ let
+-  version = "4.41.0";
++  version = "4.41.1";
+ 
+   src = fetchFromGitHub {
+     owner = "v2fly";
+     repo = "v2ray-core";
+     rev = "v${version}";
+-    sha256 = "1300gl6y94i1488ja6kic0m5fa2qxakbdc06qd0lgkg6inzbm6gz";
++    sha256 = "14zqvmf7xa4knmc57ck1ns0i0va0223qdp64qmm3q2w82dh9mnb8";
+   };
+ 
+-  vendorSha256 = "sha256-oHKXDzufvTzOzBqFjBzu3vCwTF/FJMomopY3cUktwiM=";
++  vendorSha256 = "sha256-K8gFF9TbhVgNOySz7nhPFIdSNWNYKUyFD0LIk6acnkc=";
+ 
+   assets = {
+     # MIT licensed
+     "geoip.dat" = let
+-      geoipRev = "202106240309";
+-      geoipSha256 = "0ypydpgvizf9pfdxna3f6fqn1svsrkac0p3j9s63y55gbqpglacq";
++      geoipRev = "202107290023";
++      geoipSha256 = "14xgy0bsamj2k4knfs1r453yp27wq8qmjqifq63zbp4lb9v8xnjy";
+     in fetchurl {
+       url = "https://github.com/v2fly/geoip/releases/download/${geoipRev}/geoip.dat";
+       sha256 = geoipSha256;
+@@ -26,8 +26,8 @@ let
+ 
+     # MIT licensed
+     "geosite.dat" = let
+-      geositeRev = "20210626145509";
+-      geositeSha256 = "0skhwwlzlyh8rvzyblg1l2xw1bawqs12i6zw5sv3d55pnw7wmf2z";
++      geositeRev = "20210727125446";
++      geositeSha256 = "14z1419dkbippm12z6gvwh3q1wd6x1p4sk6zp2i4qa408i1gc81c";
+     in fetchurl {
+       url = "https://github.com/v2fly/domain-list-community/releases/download/${geositeRev}/dlc.dat";
+       sha256 = geositeSha256;
