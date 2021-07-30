@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.19.7 -> 3.21.0
-Date: Fri, 30 Jul 2021 08:23:01 +0000
-Message-ID: <130849.c889727313@nixpkgs.nixlore.dev>
-In-Reply-To: <130849@nixpkgs.nixlore.dev>
-References: <130849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bitstring: 3.1.7 -> 3.1.9
+Date: Fri, 30 Jul 2021 09:13:48 +0000
+Message-ID: <130863.c889757621@nixpkgs.nixlore.dev>
+In-Reply-To: <130863@nixpkgs.nixlore.dev>
+References: <130863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130849#issuecomment-889727313
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130863#issuecomment-889757621
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reverted in bd57a30d1ba907783e73fe1d887bf62b8a7c1760
+#132041 solves the `pyvex` build failure.
