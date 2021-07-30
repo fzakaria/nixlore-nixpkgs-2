@@ -1,15 +1,19 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: DeepL Translator CLI (deepl-translator-cli)
-Date: Fri, 30 Jul 2021 13:31:56 +0000
-Message-ID: <131978.c889895697@nixpkgs.nixlore.dev>
-In-Reply-To: <131978@nixpkgs.nixlore.dev>
-References: <131978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs: 1.8.7 -> 1.8.8
+Date: Fri, 30 Jul 2021 13:34:49 +0000
+Message-ID: <132007.r719083756@nixpkgs.nixlore.dev>
+In-Reply-To: <132007@nixpkgs.nixlore.dev>
+References: <132007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131978#issuecomment-889895697
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132007#pullrequestreview-719083756
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh. Thanks for pointing me to that. I did actually try packaging this with node2nix but I ran into precisely that bug. Being new to nix I presumed I made a mistake somewhere in the process.
+Approved.
+
+Looking good! Thanks!
+
+Reviewed-by: spacefrogg <spacefrogg@users.noreply.github.com>
