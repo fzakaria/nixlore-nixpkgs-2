@@ -1,29 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyupgrade: 2.23.0 -> 2.23.1
-Date: Fri, 30 Jul 2021 08:54:57 +0000
-Message-ID: <132038.c889745700@nixpkgs.nixlore.dev>
-In-Reply-To: <132038@nixpkgs.nixlore.dev>
-References: <132038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.9166 -> 9.0.9297
+Date: Fri, 30 Jul 2021 08:55:49 +0000
+Message-ID: <132041.c889746208@nixpkgs.nixlore.dev>
+In-Reply-To: <132041@nixpkgs.nixlore.dev>
+References: <132041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132038#issuecomment-889745700
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132041#issuecomment-889746208
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132038` at b5e7e053 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  14 packages built:
 
-- python38Packages.pyupgrade
-- pyupgrade (python39Packages.pyupgrade)
-
---------
-
-Result of `nixpkgs-review pr 132038` at b5e7e053 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pyupgrade
-- pyupgrade (python39Packages.pyupgrade)
+- python38Packages.ailment
+- python38Packages.angr
+- python38Packages.angrop
+- python38Packages.archinfo
+- python38Packages.claripy
+- python38Packages.cle
+- python38Packages.pyvex
+- python39Packages.ailment
+- python39Packages.angr
+- python39Packages.angrop
+- python39Packages.archinfo
+- python39Packages.claripy
+- python39Packages.cle
+- python39Packages.pyvex
