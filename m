@@ -1,35 +1,40 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spotdl: 3.6.3 -> 3.7.2
-Date: Fri, 30 Jul 2021 04:28:36 +0000
-Message-ID: <132018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pytube: 10.9.0 -> 10.9.3
+Date: Fri, 30 Jul 2021 04:28:37 +0000
+Message-ID: <132018.patch.a83ee450bbff@nixpkgs.nixlore.dev>
+In-Reply-To: <132018@nixpkgs.nixlore.dev>
+References: <132018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132018/commits/a83ee450bbffa61cfe027c4f10e9d4f81a7041e5
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The old spotdl version stopped working for me and instead started throwing a bunch of 404s. This may need a backport.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132018
-base-commit: 8575d242979c1a0e71bd19481e770517e8fd9d9e
+ pkgs/development/python-modules/pytube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytube/default.nix b/pkgs/development/python-modules/pytube/default.nix
+index 62824354c670..93ff39360830 100644
+--- a/pkgs/development/python-modules/pytube/default.nix
++++ b/pkgs/development/python-modules/pytube/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytube";
+-  version = "10.9.0";
++  version = "10.9.3";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     owner = "pytube";
+     repo = "pytube";
+     rev = "v${version}";
+-    sha256 = "sha256-9kKazy0Fg3YcNIkzgVFQ46Ipn3Dngfnh5DjwRP/fZGg=";
++    sha256 = "sha256-x4u68O9dNhDZ+1Q+S4ou6zPqoR2/Yn5lcKgR2kyM/uo=";
+   };
+ 
+   checkInputs = [
