@@ -1,41 +1,63 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] octoprint: 1.5.3 -> 1.6.1
-Date: Fri, 30 Jul 2021 20:13:42 +0000
-Message-ID: <132164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.zipstream-new: init at 1.1.8
+Date: Fri, 30 Jul 2021 20:13:43 +0000
+Message-ID: <132164.patch.11c9e2b985d6@nixpkgs.nixlore.dev>
+In-Reply-To: <132164@nixpkgs.nixlore.dev>
+References: <132164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132164/commits/11c9e2b985d6db942ce22f4b865c26bb26420314
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates OctoPrint to the latest version.
-
-OctoPrints pins a lot of its dependencies to older versions, causing it to often fail to build when packages are updated in nixpkgs. Recently, the Pallets Projects (Flask, Werkzeug, Click, etc.) all released new major versions, which are not officially supported by OctoPrint. Most of the version restrictions appear to exist not for any specific reason, but just to avoid any potential breakages that might occur when upgrading to an new major version. A few other dependencies are pinned to keep support for Python 2, which is not relevant to us.
-
-In this PR, I chose to be fairly aggressive about removing the version pinning and have not run into any problems as a result. All the unit tests pass, and I've printed with it without issue.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @abbradar @gebner @WhittlesJr @lovesegfault
-
+This is a dependency of octoprint.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132164
-base-commit: 1c145df9ae6f06d96e1e3127011ec3513b09dd3e
+ .../python-modules/zipstream-new/default.nix  | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zipstream-new/default.nix
+
+diff --git a/pkgs/development/python-modules/zipstream-new/default.nix b/pkgs/development/python-modules/zipstream-new/default.nix
+new file mode 100644
+index 000000000000..2083a4a319dd
+--- /dev/null
++++ b/pkgs/development/python-modules/zipstream-new/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "zipstream-new";
++  version = "1.1.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0xhw24zhibmyypcdbmvql02jcf3npisb29lx71w1drcl3ccgwcdh";
++  };
++
++  # No tests in PyPI archive
++  doCheck = false;
++
++  pythonImportsCheck = [ "zipstream" ];
++
++  meta = with lib; {
++    description = "A zip archive generator";
++    homepage = "https://github.com/arjan-s/python-zipstream";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ lopsided98 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ced481b704ce..ed65b2bd1696 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9550,6 +9550,8 @@ in {
+ 
+   zipstream = callPackage ../development/python-modules/zipstream { };
+ 
++  zipstream-new = callPackage ../development/python-modules/zipstream-new { };
++
+   zm-py = callPackage ../development/python-modules/zm-py { };
+ 
+   zodb = callPackage ../development/python-modules/zodb { };
