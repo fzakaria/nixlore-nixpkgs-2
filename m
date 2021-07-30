@@ -1,17 +1,36 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "pmenke-de" <pmenke-de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: fix flaky test and run tests as group
-Date: Fri, 30 Jul 2021 16:24:50 +0000
-Message-ID: <132087.c890003443@nixpkgs.nixlore.dev>
-In-Reply-To: <132087@nixpkgs.nixlore.dev>
-References: <132087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] soapysdr: 0.8.0 -> 0.8.1
+Date: Fri, 30 Jul 2021 16:27:03 +0000
+Message-ID: <132090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132087#issuecomment-890003443
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132090
+X-GitHub-Login: pmenke-de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's see if orborg can now run all the tests without having to list them:
+###### Motivation for this change
+Upstream fixed the `CMAKE_INSTALL_LIBDIR` behaviour discussed in #129576
 
-@ofborg test kubernetes
+https://github.com/pothosware/SoapySDR/blob/master/Changelog.txt
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132090
+base-commit: 00486ec99e7b5692d3b0cf554097f5e482d163bf
