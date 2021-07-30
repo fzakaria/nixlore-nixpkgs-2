@@ -1,41 +1,17 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "0-x-2-2" <0-x-2-2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openafs: 1.8.7 -> 1.8.8
-Date: Fri, 30 Jul 2021 00:37:23 +0000
-Message-ID: <132007.c889546302@nixpkgs.nixlore.dev>
-In-Reply-To: <132007@nixpkgs.nixlore.dev>
-References: <132007@nixpkgs.nixlore.dev>
+Subject: Re: MultiMC package violates trademark requirements
+Date: Fri, 30 Jul 2021 00:39:51 +0000
+Message-ID: <131983.c889547155@nixpkgs.nixlore.dev>
+In-Reply-To: <131983@nixpkgs.nixlore.dev>
+References: <131983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132007#issuecomment-889546302
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131983#issuecomment-889547155
+X-GitHub-Login: 0-x-2-2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132007` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> MultiMC will require OAuth credentials in the future and they're reluctant to give distributions permission to use them.
 
-  4 packages marked as broken and skipped:
-
-- linuxPackages-libre.openafs
-- linuxPackages_hardened.openafs
-- linuxPackages_latest-libre.openafs
-- linuxPackages_latest_hardened.openafs
-
-  1 package failed to build:
-
-- linuxPackages_testing_bcachefs.openafs
-
-  12 packages built:
-
-- linuxPackages.openafs
-- linuxPackages_4_14.openafs
-- linuxPackages_4_19.openafs
-- linuxPackages_4_4.openafs
-- linuxPackages_4_9.openafs
-- linuxPackages_5_12.openafs
-- linuxPackages_5_13.openafs
-- linuxPackages_5_4.openafs
-- linuxPackages_lqx.openafs
-- linuxPackages_xanmod.openafs
-- linuxPackages_zen.openafs
-- openafs
+Why would/should this not be on the MultiMC git repo? It can just be extracted easily... they are not special "secrets".
