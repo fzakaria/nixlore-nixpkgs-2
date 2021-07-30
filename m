@@ -1,96 +1,120 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] upgrade msbuild and fix omnisharp-roslyn
-Date: Fri, 30 Jul 2021 20:45:37 +0000
-Message-ID: <132165.c890144610@nixpkgs.nixlore.dev>
-In-Reply-To: <132165@nixpkgs.nixlore.dev>
-References: <132165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] octoprint: 1.5.3 -> 1.6.1
+Date: Fri, 30 Jul 2021 20:47:58 +0000
+Message-ID: <132164.c890145647@nixpkgs.nixlore.dev>
+In-Reply-To: <132164@nixpkgs.nixlore.dev>
+References: <132164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132165#issuecomment-890144610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132164#issuecomment-890145647
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132165` at 415bef17 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132164` at 125a29b5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  5 packages built successfully:
 
-- msbuild <https://gist.github.com/5199ffee7ea2f55f5d1f09604b2fc4c9>
-- omnisharp-roslyn <https://gist.github.com/0b03c1538b2f0fe7f851e324da425623>
+- octoprint
+- python38Packages.immutabledict
+- python38Packages.zipstream-new
+- python39Packages.immutabledict
+- python39Packages.zipstream-new
 
-  1 suggestion:
+  4 suggestions:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/development/tools/omnisharp-roslyn/default.nix:94:3:
+Near pkgs/development/python-modules/immutabledict/default.nix:15:3:
 ```
    |
-94 |   installPhase = ''
+15 |   meta = with lib; {
    |   ^
 ```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/zipstream-new/default.nix:15:3:
+```
+   |
+15 |   meta = with lib; {
+   |   ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/immutabledict/default.nix:16:0:
+```
+   |
+16 |     description = "A fork of frozendict, an immutable wrapper around dictionaries.";
+   | ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/zipstream-new/default.nix:16:0:
+```
+   |
+16 |     description = "A zip archive generator";
+   | ^
+```
 --------
 
-Result of `nixpkgs-review pr 132165` at 415bef17 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132164` at 125a29b5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  5 packages built successfully:
 
-- msbuild
-- omnisharp-roslyn
+- octoprint
+- python38Packages.immutabledict
+- python38Packages.zipstream-new
+- python39Packages.immutabledict
+- python39Packages.zipstream-new
 
-  5 suggestions:
+  4 suggestions:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-Near pkgs/development/tools/build-managers/msbuild/default.nix:63:3:
+Near pkgs/development/python-modules/zipstream-new/default.nix:16:0:
 ```
    |
-63 |   buildPhase = ''
-   |   ^
+16 |     description = "A zip archive generator";
+   | ^
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/development/tools/omnisharp-roslyn/default.nix:94:3:
+Near pkgs/development/python-modules/zipstream-new/default.nix:15:3:
 ```
    |
-94 |   installPhase = ''
+15 |   meta = with lib; {
    |   ^
 ```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/development/tools/build-managers/msbuild/default.nix:39:3:
+Near pkgs/development/python-modules/immutabledict/default.nix:15:3:
 ```
    |
-39 |   buildInputs = [
+15 |   meta = with lib; {
    |   ^
 ```
-- warning: unused-argument
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-Unused argument: `fetchpatch`.
-Near pkgs/development/tools/build-managers/msbuild/default.nix:1:26:
-```
-  |
-1 | { lib, stdenv, fetchurl, fetchpatch, makeWrapper, glibcLocales, mono, dotnetPackages, unzip, dotnet-sdk, writeText, roslyn }:
-  |                          ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/tools/build-managers/msbuild/default.nix:94:3:
+Near pkgs/development/python-modules/immutabledict/default.nix:16:0:
 ```
    |
-94 |   installPhase = ''
-   |   ^
+16 |     description = "A fork of frozendict, an immutable wrapper around dictionaries.";
+   | ^
 ```
