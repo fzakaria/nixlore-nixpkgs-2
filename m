@@ -1,10 +1,12 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sane: Add support for the unfree Fujitsu ScanSnap drivers
-Date: Fri, 30 Jul 2021 13:19:17 +0000
-Message-ID: <132074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sane: Add support for the unfree Fujitsu ScanSnap drivers
+Date: Fri, 30 Jul 2021 13:19:18 +0000
+Message-ID: <132074.patch.64752dcbacce@nixpkgs.nixlore.dev>
+In-Reply-To: <132074@nixpkgs.nixlore.dev>
+References: <132074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132074/commits/64752dcbaccea1571fc8d462c3d7b8279a75b9e6
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,125 @@ Inspiration was taken from the following sources:
 https://www.josharcher.uk/code/install-scansnap-s1300-drivers-linux/
 https://ubuntuforums.org/archive/index.php/t-1461915.html
 https://github.com/stevleibelt/scansnap-firmware
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132074
-base-commit: 8575d242979c1a0e71bd19481e770517e8fd9d9e
+ nixos/modules/services/hardware/sane.nix      | 27 ++++++++++++++++++-
+ .../graphics/sane/backends/default.nix        | 13 ++++++++-
+ pkgs/applications/graphics/sane/drivers.nix   | 13 +++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 4 files changed, 53 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/graphics/sane/drivers.nix
+
+diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
+index 8c1bde7b4158..ccf726bd182b 100644
+--- a/nixos/modules/services/hardware/sane.nix
++++ b/nixos/modules/services/hardware/sane.nix
+@@ -4,7 +4,10 @@ with lib;
+ 
+ let
+ 
+-  pkg = pkgs.sane-backends;
++  pkg = pkgs.sane-backends.override {
++    scanSnapDriversUnfree = config.hardware.sane.drivers.scanSnap.enable;
++    scanSnapDriversPackage = config.hardware.sane.drivers.scanSnap.package;
++  };
+ 
+   sanedConf = pkgs.writeTextFile {
+     name = "saned.conf";
+@@ -98,6 +101,28 @@ in
+       '';
+     };
+ 
++    hardware.sane.drivers.scanSnap.enable = mkOption {
++      type = types.bool;
++      default = false;
++      example = true;
++      description = ''
++        Whether to enable drivers for the Fujitsu ScanSnap scanners.
++
++        The driver files are unfree and extracted from the Windows driver image.
++      '';
++    };
++
++    hardware.sane.drivers.scanSnap.package = mkOption {
++      type = types.package;
++      default = pkgs.sane-drivers.epjitsu;
++      description = ''
++        Epjitsu driver package to use. Useful if you want to extract the driver files yourself.
++
++        The process is described in the <literal>/etc/sane.d/epjitsu.conf</literal> file in
++        the <literal>sane-backends</literal> package.
++      '';
++    };
++
+     services.saned.enable = mkOption {
+       type = types.bool;
+       default = false;
+diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
+index 821a97e35871..3d3c752dcdef 100644
+--- a/pkgs/applications/graphics/sane/backends/default.nix
++++ b/pkgs/applications/graphics/sane/backends/default.nix
+@@ -2,12 +2,16 @@
+ , gettext, pkg-config, python3
+ , avahi, libgphoto2, libieee1284, libjpeg, libpng, libtiff, libusb1, libv4l, net-snmp
+ , curl, systemd, libxml2, poppler
++, sane-drivers
+ 
+ # List of { src name backend } attibute sets - see installFirmware below:
+ , extraFirmware ? []
+ 
+ # For backwards compatibility with older setups; use extraFirmware instead:
+ , gt68xxFirmware ? null, snapscanFirmware ? null
++
++# Not included by default, scan snap drivers require fetching of unfree binaries.
++, scanSnapDriversUnfree ? false, scanSnapDriversPackage ? sane-drivers.epjitsu
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -88,7 +92,14 @@ stdenv.mkDerivation {
+ 
+     # net.conf conflicts with the file generated by the nixos module
+     rm $out/etc/sane.d/net.conf
+-  '' + lib.concatStrings (builtins.map installFirmware compatFirmware);
++
++  ''
++  + lib.optionalString scanSnapDriversUnfree ''
++    # the ScanSnap drivers live under the epjitsu subdirectory, which was already created by the build but is empty.
++    rmdir $out/share/sane/epjitsu
++    ln -svT ${scanSnapDriversPackage} $out/share/sane/epjitsu
++  ''
++  + lib.concatStrings (builtins.map installFirmware compatFirmware);
+ 
+   meta = with lib; {
+     description = "SANE (Scanner Access Now Easy) backends";
+diff --git a/pkgs/applications/graphics/sane/drivers.nix b/pkgs/applications/graphics/sane/drivers.nix
+new file mode 100644
+index 000000000000..9f1a644f4fac
+--- /dev/null
++++ b/pkgs/applications/graphics/sane/drivers.nix
+@@ -0,0 +1,13 @@
++{ lib, fetchFromGitHub }:
++
++{
++  # Fujitsu ScanSnap
++  epjitsu = fetchFromGitHub {
++    name = "scansnap-firmware";
++    owner = "stevleibelt";
++    repo = "scansnap-firmware";
++    rev = "96c3a8b2a4e4f1ccc4e5827c5eb5598084fd17c8";
++    sha256 = "1inchnvaqyw9d0skpg8hp5rpn27c09q58lsr42by4bahpbx5qday";
++    meta.license = lib.licenses.unfree;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d8cb59cd9ab..62b67bbfc385 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31822,6 +31822,8 @@ in
+ 
+   sane-backends = callPackage ../applications/graphics/sane/backends (config.sane or {});
+ 
++  sane-drivers = callPackage ../applications/graphics/sane/drivers.nix {};
++
+   senv = callPackage ../applications/misc/senv { };
+ 
+   brlaser = callPackage ../misc/cups/drivers/brlaser { };
