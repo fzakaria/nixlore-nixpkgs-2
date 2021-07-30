@@ -1,39 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyanrip: init at 0.7.0
-Date: Fri, 30 Jul 2021 13:21:37 +0000
-Message-ID: <132071.c889889778@nixpkgs.nixlore.dev>
-In-Reply-To: <132071@nixpkgs.nixlore.dev>
-References: <132071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sane: Add support for the unfree Fujitsu ScanSnap drivers
+Date: Fri, 30 Jul 2021 13:25:31 +0000
+Message-ID: <132074.rc679922946@nixpkgs.nixlore.dev>
+In-Reply-To: <132074.patch.64752dcbacce@nixpkgs.nixlore.dev>
+References: <132074@nixpkgs.nixlore.dev> <132074.patch.64752dcbacce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132071#issuecomment-889889778
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132074#discussion_r679922946
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132071` at f9b4c9a3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
+> @@ -98,6 +102,34 @@ in
+>        '';
+>      };
+>  
+> +    hardware.sane.drivers.scanSnap = mkOption {
+> +      type = types.submodule ({ config, ... }: {
 
-  1 package built successfully:
-
-- cyanrip
-
-  1 suggestion:
-
-- warning: meson-cmake <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md>
-
-Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
-
-Near pkgs/applications/audio/cyanrip/default.nix:25:3:
-```
-   |
-25 |   nativeBuildInputs = [ meson ninja pkg-config cmake ];
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 132071` at f9b4c9a3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- cyanrip
+Why are you using a submodule here?
