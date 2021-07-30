@@ -1,37 +1,31 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 104: consul-1.9.7: 2 advisories [7.5]
-Date: Fri, 30 Jul 2021 19:27:12 +0000
-Message-ID: <132110@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 104: containerd-1.5.2: 1 advisory [6.3]
+Date: Fri, 30 Jul 2021 19:27:13 +0000
+Message-ID: <132111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132111
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=consul&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=consul+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=containerd&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=containerd+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-32574](https://nvd.nist.gov/vuln/detail/CVE-2021-32574) CVSSv3=7.5 (nixos-unstable)
-* [ ] [CVE-2021-36213](https://nvd.nist.gov/vuln/detail/CVE-2021-36213) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2021-32760](https://nvd.nist.gov/vuln/detail/CVE-2021-32760) CVSSv3=6.3 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-32574
+### CVE-2021-32760
 
-HashiCorp Consul and Consul Enterprise 1.3.0 through 1.10.0 Envoy proxy TLS configuration does not validate destination service identity in the encoded subject alternative name. Fixed in 1.8.14, 1.9.8, and 1.10.1.
-
-### CVE-2021-36213
-
-HashiCorp Consul and Consul Enterprise 1.9.0 through 1.10.0 default deny policy with a single L7 application-aware intention deny action cancels out, causing the intention to incorrectly fail open, allowing L4 traffic. Fixed in 1.9.8 and 1.10.1.
+containerd is a container runtime. A bug was found in containerd versions prior to 1.4.8 and 1.5.4 where pulling and extracting a specially-crafted container image can result in Unix file permission changes for existing files in the host’s filesystem. Changes to file permissions can deny access to the expected owner of the file, widen access to others, or set extended bits like setuid, setgid, and sticky. This bug does not directly allow files to be read, modified, or executed without an additional cooperating process. This bug has been fixed in containerd 1.5.4 and 1.4.8. As a workaround, ensure that users only pull images from trusted sources. Linux security modules (LSMs) like SELinux and AppArmor can limit the files potentially affected by this bug through policies and profiles that prevent containerd from interacting with specific files.
 
 -----
-Scanned versions: nixos-unstable: 1905f5f2e55.
+Scanned versions: nixos-21.05: 2262d7863a6; nixos-unstable: 1905f5f2e55.
 
 Cc @kalbasit
-Cc @nh2
-Cc @pradeepchhetri
+Cc @offlinehacker
 Cc @vdemeester
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132110
+GitHub: https://github.com/NixOS/nixpkgs/issues/132111
