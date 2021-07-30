@@ -1,35 +1,36 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "kolaente" <k@knt.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cypress: 8.0.0 -> 8.1.0
-Date: Fri, 30 Jul 2021 10:06:34 +0000
-Message-ID: <132054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cypress: 8.0.0 -> 8.1.0
+Date: Fri, 30 Jul 2021 10:06:35 +0000
+Message-ID: <132054.patch.70af7d12dca1@nixpkgs.nixlore.dev>
+In-Reply-To: <132054@nixpkgs.nixlore.dev>
+References: <132054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132054/commits/70af7d12dca1b78c1d6a4a8d166f0153ddbeeb9f
 X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cypress major update to 8.1.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132054
-base-commit: bed52081e58807a23fcb2df38a3f865a2f37834e
+ pkgs/development/web/cypress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
+index ff673658272e..0e1715a4c12d 100644
+--- a/pkgs/development/web/cypress/default.nix
++++ b/pkgs/development/web/cypress/default.nix
+@@ -17,11 +17,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cypress";
+-  version = "8.0.0";
++  version = "8.1.0";
+ 
+   src = fetchzip {
+     url = "https://cdn.cypress.io/desktop/${version}/linux-x64/cypress.zip";
+-    sha256 = "144mz37xhk7gkwhmf67q1h07f2biy5nnw78yb2syc7w28v48ng0z";
++    sha256 = "17cq88qrq3dshgfaycb77xbkzr9drw7fvw0xqijlxivvmnbvwi6i";
+   };
+ 
+   # don't remove runtime deps
