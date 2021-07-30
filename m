@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapysdr: fix CMAKE_INSTALL_LIBDIR for runtime module loading
-Date: Fri, 30 Jul 2021 20:13:13 +0000
-Message-ID: <129576.c890129675@nixpkgs.nixlore.dev>
-In-Reply-To: <129576@nixpkgs.nixlore.dev>
-References: <129576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: fix overrideScope' examples
+Date: Fri, 30 Jul 2021 21:57:30 +0000
+Message-ID: <130021.r719487734@nixpkgs.nixlore.dev>
+In-Reply-To: <130021@nixpkgs.nixlore.dev>
+References: <130021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129576#issuecomment-890129675
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130021#pullrequestreview-719487734
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting the problem upstream.
+Approved.
+
+Reviewed-by: jwiegley <jwiegley@users.noreply.github.com>
