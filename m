@@ -1,27 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 104: putty-0.75: 1 advisory [8.1]
-Date: Fri, 30 Jul 2021 19:34:26 +0000
-Message-ID: <132154@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 104: racket-8.0: 1 advisory [7.5]
+Date: Fri, 30 Jul 2021 19:34:27 +0000
+Message-ID: <132155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132155
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=putty&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=putty+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=racket&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=racket+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-36367](https://nvd.nist.gov/vuln/detail/CVE-2021-36367) CVSSv3=8.1 (nixos-21.05)
+* [ ] [CVE-2021-32773](https://nvd.nist.gov/vuln/detail/CVE-2021-32773) CVSSv3=7.5 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-36367
+### CVE-2021-32773
 
-PuTTY through 0.75 proceeds with establishing an SSH session even if it has never sent a substantive authentication response. This makes it easier for an attacker-controlled SSH server to present a later spoofed authentication prompt (that the attacker can use to capture credential data, and use that data for purposes that are undesired by the client user).
+Racket is a general-purpose programming language and an ecosystem for language-oriented programming. In versions prior to 8.2, code evaluated using the Racket sandbox could cause system modules to incorrectly use attacker-created modules instead of their intended dependencies. This could allow system functions to be controlled by the attacker, giving access to facilities intended to be restricted. This problem is fixed in Racket version 8.2. A workaround is available, depending on system settings. For systems that provide arbitrary Racket evaluation, external sandboxing such as containers limit the impact of the problem. For multi-user evaluation systems, such as the `handin-server` system, it is not possible to work around this problem and upgrading is required.
 
 -----
 Scanned versions: nixos-21.05: 2262d7863a6.
 
+Cc @henrytill
+Cc @vrthra
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132154
+GitHub: https://github.com/NixOS/nixpkgs/issues/132155
