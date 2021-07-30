@@ -1,43 +1,49 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "Harrison Houghton" <hora.rhino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkcl: fix
-Date: Fri, 30 Jul 2021 02:19:08 +0000
-Message-ID: <132014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkcl: fix
+Date: Fri, 30 Jul 2021 02:19:09 +0000
+Message-ID: <132014.patch.1060845f5654@nixpkgs.nixlore.dev>
+In-Reply-To: <132014@nixpkgs.nixlore.dev>
+References: <132014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132014/commits/1060845f565425109efa12629c367e76595375bd
 X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 A recent glibc update removed the deprecated/non-standard
-```c++
   const char *const sys_siglist[];
-```
 array which contained textual descriptions of the various signal codes.
 
 The attached patch is merged to master but has not yet been released.
-
-###### Motivation for this change
-
-`mkcl` is broken.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132014
-base-commit: 839c8785bae8bc1bde8eadddfe252947f11e2095
+ pkgs/development/compilers/mkcl/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/mkcl/default.nix b/pkgs/development/compilers/mkcl/default.nix
+index 3656f1e0dd82..181c75c81b01 100644
+--- a/pkgs/development/compilers/mkcl/default.nix
++++ b/pkgs/development/compilers/mkcl/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper, gmp, gcc }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, makeWrapper, gmp, gcc }:
+ 
+ with lib; stdenv.mkDerivation rec {
+   pname = "mkcl";
+@@ -11,6 +11,15 @@ with lib; stdenv.mkDerivation rec {
+     sha256 = "0i2bfkda20lfypis6i4m7srfz6miyf66d8knp693d6sms73m2l26";
+   };
+ 
++  patches = [
++    # "Array sys_siglist[] never was part of the public interface. Replace it with calls to psiginfo()."
++    (fetchpatch {
++      name = "sys_siglist.patch";
++      url = "https://github.com/jcbeaudoin/MKCL/commit/0777dd08254c88676f4f101117b10786b22111d6.patch";
++      sha256 = "1dnr1jzha77nrxs22mclrcqyqvxxn6q1sfn35qjs77fi3jcinjsc";
++    })
++  ];
++
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   propagatedBuildInputs = [ gmp ];
