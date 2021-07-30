@@ -1,34 +1,73 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cyanrip: init at 0.7.0
-Date: Fri, 30 Jul 2021 12:36:08 +0000
-Message-ID: <132071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cyanrip: init at 0.7.0
+Date: Fri, 30 Jul 2021 12:36:09 +0000
+Message-ID: <132071.patch.919b0810d619@nixpkgs.nixlore.dev>
+In-Reply-To: <132071@nixpkgs.nixlore.dev>
+References: <132071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132071/commits/919b0810d6195d8be2a8ea55e1a3d4fd16f51bfa
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-cyanrip: init at 0.7.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132071
-base-commit: 44b0d80303d55c38210785a474e92a7e01e133c3
+ pkgs/applications/audio/cyanrip/default.nix | 34 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/audio/cyanrip/default.nix
+
+diff --git a/pkgs/applications/audio/cyanrip/default.nix b/pkgs/applications/audio/cyanrip/default.nix
+new file mode 100644
+index 000000000000..3338fe40bf17
+--- /dev/null
++++ b/pkgs/applications/audio/cyanrip/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, ffmpeg
++, libcdio
++, libcdio-paranoia
++, libmusicbrainz5
++, curl
++}:
++stdenv.mkDerivation rec {
++  pname = "cyanrip";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "cyanreg";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0lgb92sfpf4w3nj5vlj6j7931mj2q3cmcx1app9snf853jk9ahmw";
++  };
++
++  nativeBuildInputs = [ meson ninja pkg-config ];
++  buildInputs = [ ffmpeg libcdio libcdio-paranoia libmusicbrainz5 curl ];
++
++  meta = with lib; {
++    homepage = "https://github.com/cyanreg/cyanrip";
++    description = "Bule-ish CD ripper";
++    license = licenses.lgpl3Plus;
++    platforms = platforms.all;
++    maintainers = [ maintainers.zane ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 212e50831607..aa86c714ff33 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23457,6 +23457,8 @@ in
+     inherit (darwin.apple_sdk.frameworks) Carbon;
+   };
+ 
++  cyanrip = callPackage ../applications/audio/cyanrip { };
++
+   centerim = callPackage ../applications/networking/instant-messengers/centerim { };
+ 
+   cgit = callPackage ../applications/version-management/git-and-tools/cgit {
