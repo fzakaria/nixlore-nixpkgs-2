@@ -1,33 +1,47 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-fhs-userenv: fix defaults on aarch64
-Date: Fri, 30 Jul 2021 09:24:48 +0000
-Message-ID: <132047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-fhs-userenv: fix defaults on aarch64
+Date: Fri, 30 Jul 2021 09:24:49 +0000
+Message-ID: <132047.patch.c145ac7eabd6@nixpkgs.nixlore.dev>
+In-Reply-To: <132047@nixpkgs.nixlore.dev>
+References: <132047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132047/commits/c145ac7eabd6bae0f4d85002ab5e2079b2d9621a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132047
-base-commit: bed52081e58807a23fcb2df38a3f865a2f37834e
+ pkgs/build-support/build-fhs-userenv/env.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/build-fhs-userenv/env.nix b/pkgs/build-support/build-fhs-userenv/env.nix
+index 226904f311b6..da4521b4de3b 100644
+--- a/pkgs/build-support/build-fhs-userenv/env.nix
++++ b/pkgs/build-support/build-fhs-userenv/env.nix
+@@ -1,8 +1,11 @@
+ { stdenv, buildEnv, writeText, pkgs, pkgsi686Linux }:
+ 
+-{ name, profile ? ""
+-, targetPkgs ? pkgs: [], multiPkgs ? pkgs: []
+-, extraBuildCommands ? "", extraBuildCommandsMulti ? ""
++{ name
++, profile ? ""
++, targetPkgs ? pkgs: []
++, multiPkgs ? pkgs: []
++, extraBuildCommands ? ""
++, extraBuildCommandsMulti ? ""
+ , extraOutputsToInstall ? []
+ }:
+ 
+@@ -23,7 +26,8 @@
+ 
+ let
+   is64Bit = stdenv.hostPlatform.parsed.cpu.bits == 64;
+-  isMultiBuild  = multiPkgs != null && is64Bit;
++  # multi-lib glibc is only supported on x86_64
++  isMultiBuild  = multiPkgs != null && stdenv.hostPlatform.system == "x86_64-linux";
+   isTargetBuild = !isMultiBuild;
+ 
+   # list of packages (usually programs) which are only be installed for the
