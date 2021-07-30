@@ -1,38 +1,31 @@
-From: "mm--" <mm--@users.noreply.github.com>
+From: "Josh Moller-Mara" <jmm@cns.nyu.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.obs-websocket: fix attribute name
-Date: Fri, 30 Jul 2021 21:48:50 +0000
-Message-ID: <132173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio-plugins.obs-websocket: fix attribute name
+Date: Fri, 30 Jul 2021 21:48:51 +0000
+Message-ID: <132173.patch.20da7e698283@nixpkgs.nixlore.dev>
+In-Reply-To: <132173@nixpkgs.nixlore.dev>
+References: <132173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132173/commits/20da7e698283cb15f02ce9d4ad724ad6ee64ea0f
 X-GitHub-Login: mm--
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a trivial fix.
-
-`obs-websocket.nix` already existed, but no attribute was made for it.
-This puts it under `obs-studio-plugins.obs-websocket`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+obs-websocket.nix existed, but no attribute was made for it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132173
-base-commit: 59b5408b331bb03ecef36201283b297519fee0d3
+ pkgs/applications/video/obs-studio/plugins/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
+index ef360487a6b1..67425e2fee04 100644
+--- a/pkgs/applications/video/obs-studio/plugins/default.nix
++++ b/pkgs/applications/video/obs-studio/plugins/default.nix
+@@ -5,6 +5,7 @@
+   obs-move-transition = callPackage ./obs-move-transition.nix {};
+   obs-multi-rtmp = libsForQt5.callPackage ./obs-multi-rtmp.nix {};
+   obs-ndi = libsForQt5.callPackage ./obs-ndi.nix {};
++  obs-websocket = libsForQt5.callPackage ./obs-websocket.nix {};
+   wlrobs = callPackage ./wlrobs.nix {};
+   looking-glass-obs = callPackage ./looking-glass-obs.nix {};
+ }
