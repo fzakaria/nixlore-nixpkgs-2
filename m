@@ -1,36 +1,36 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] filezilla: 3.53.1 -> 3.55.0
-Date: Fri, 30 Jul 2021 23:32:29 +0000
-Message-ID: <132179.patch.55c1dc095e8d@nixpkgs.nixlore.dev>
-In-Reply-To: <132179@nixpkgs.nixlore.dev>
-References: <132179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jitsi-meet-electron: 2.8.8 -> 2.8.9
+Date: Fri, 30 Jul 2021 23:42:36 +0000
+Message-ID: <132180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132179/commits/55c1dc095e8d551c889bc8a4f72abca29468e89b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132180
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ftp/filezilla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Updated the package to the latest version at the time of making this PR.
 
-diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
-index 5472782758cb..56dd02e9786f 100644
---- a/pkgs/applications/networking/ftp/filezilla/default.nix
-+++ b/pkgs/applications/networking/ftp/filezilla/default.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "filezilla";
--  version = "3.53.1";
-+  version = "3.55.0";
- 
-   src = fetchurl {
-     url = "https://download.filezilla-project.org/client/FileZilla_${version}_src.tar.bz2";
--    sha256 = "sha256-ZWh08ursVGcscvQepeoUnFAZfFDeXWdIu0HXIr/D93k=";
-+    sha256 = "sha256-rnDrQYDRNr4pu61vzdGI5JfiBfxBbqPkE9znzYyrnII=";
-   };
- 
-   # https://www.linuxquestions.org/questions/slackware-14/trouble-building-filezilla-3-47-2-1-current-4175671182/#post6099769
+Release notes at: https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2.8.9
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132180
+base-commit: ecc968543c6d2911303f32ad92b354661a0663d9
