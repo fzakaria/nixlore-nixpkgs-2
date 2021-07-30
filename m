@@ -1,37 +1,50 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rpiboot: stabilize
-Date: Fri, 30 Jul 2021 23:51:08 +0000
-Message-ID: <132181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rpiboot-unstable: unstable-2020-10-20 -> 2021.07.01
+Date: Fri, 30 Jul 2021 23:51:09 +0000
+Message-ID: <132181.patch.79bb3ad90479@nixpkgs.nixlore.dev>
+In-Reply-To: <132181@nixpkgs.nixlore.dev>
+References: <132181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132181/commits/79bb3ad9047901e121669ac95172546bafbca543
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Needed for RPi CM4
-
-###### Things done
-
-- rpiboot-unstable: unstable-2020-10-20 -> 2021.07.01
-- rpiboot-unstable -> rpiboot
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132181
-base-commit: ecc968543c6d2911303f32ad92b354661a0663d9
+ pkgs/development/misc/rpiboot/unstable.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/misc/rpiboot/unstable.nix b/pkgs/development/misc/rpiboot/unstable.nix
+index d0cb663fb74b..941c7ce904ef 100644
+--- a/pkgs/development/misc/rpiboot/unstable.nix
++++ b/pkgs/development/misc/rpiboot/unstable.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, libusb1 }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "rpiboot";
+-  version = "unstable-2020-10-20";
++  version = "2021.07.01";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "usbboot";
+-    rev = "d3760e119385a179765f43a50a8e051a44127c25";
+-    sha256 = "0vygzh2h27xplqp1x4isj6kgrgmvmvc1mr3ghmsi98kzp91w772r";
++    rev = "v${version}";
++    sha256 = "sha256-BkNyYCrasfiRs7CbJa7tCo2k70TLGcXkOX+zGPyZGGE=";
+   };
+ 
+   nativeBuildInputs = [ libusb1 ];
+@@ -26,7 +26,7 @@ stdenv.mkDerivation {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/raspberrypi/usbboot";
+-    description = "Utility to boot a Raspberry Pi CM/CM3/Zero over USB";
++    description = "Utility to boot a Raspberry Pi CM/CM3/CM4/Zero over USB";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ cartr ];
+     platforms = [ "aarch64-linux" "armv7l-linux" "armv6l-linux" "x86_64-linux" ];
