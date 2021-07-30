@@ -1,46 +1,27 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-07-29 -> 2021-07-30
-Date: Fri, 30 Jul 2021 09:42:50 +0000
-Message-ID: <132051.patch.63c36ec2658f@nixpkgs.nixlore.dev>
-In-Reply-To: <132051@nixpkgs.nixlore.dev>
-References: <132051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsirec: init at unstable-2019-03-03
+Date: Fri, 30 Jul 2021 09:48:29 +0000
+Message-ID: <131995.rc679798781@nixpkgs.nixlore.dev>
+In-Reply-To: <131995.rc679575118@nixpkgs.nixlore.dev>
+References: <131995@nixpkgs.nixlore.dev> <131995.rc679575118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132051/commits/63c36ec2658f461ecd07704b5bc85d09ff4888dd
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131995#discussion_r679798781
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/lsirec/default.nix b/pkgs/os-specific/linux/lsirec/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    owner = "marcan";
+> +    repo = "lsirec";
+> +    rev = "2dfb6dc92649feb01a3ddcfd117d4a99098084f2";
+> +    sha256 = "sha256-8v+KKjAJlJNpUT0poedRTQfPiDiwahrosXD35Bmh3jM=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace sbrtool.py \
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 8fdf5ec0d780..9abc01aa4b9c 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,19 +2,21 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-07-29";
-+  version = "2021-07-30";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-/ZNQcfDHFFiI3BFyUTcwDUnhbCdxA4GrS8EIjgYgKw8=";
-+    sha256 = "sha256-7gMhp5MR4RFPv8Ob9SR3XvapPIt5llf3CspW4Yu7Puo=";
-   };
- 
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/bin
-     cp --recursive ./* $out/bin
-     cp ./.searchsploit_rc $out/bin
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+I just tried that but it doesn't work. The shebang stays at /usr/bin/python3. I even tried installing first to add the executable bit but that didn't change anything either. I'll just keep using the `substituteInPlace` function.
