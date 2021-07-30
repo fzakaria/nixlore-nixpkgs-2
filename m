@@ -1,40 +1,46 @@
 From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pytube: 10.9.0 -> 10.9.3
-Date: Fri, 30 Jul 2021 04:28:37 +0000
-Message-ID: <132018.patch.a83ee450bbff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spotdl: 3.6.3 -> 3.7.2
+Date: Fri, 30 Jul 2021 04:28:38 +0000
+Message-ID: <132018.patch.aee760c185ef@nixpkgs.nixlore.dev>
 In-Reply-To: <132018@nixpkgs.nixlore.dev>
 References: <132018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132018/commits/a83ee450bbffa61cfe027c4f10e9d4f81a7041e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132018/commits/aee760c185efdcaf43fb0721bdcae36d44eb729d
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/audio/spotdl/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytube/default.nix b/pkgs/development/python-modules/pytube/default.nix
-index 62824354c670..93ff39360830 100644
---- a/pkgs/development/python-modules/pytube/default.nix
-+++ b/pkgs/development/python-modules/pytube/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
+index 71e8615a114f..2ecfba8772f6 100644
+--- a/pkgs/tools/audio/spotdl/default.nix
++++ b/pkgs/tools/audio/spotdl/default.nix
+@@ -6,13 +6,13 @@
  
- buildPythonPackage rec {
-   pname = "pytube";
--  version = "10.9.0";
-+  version = "10.9.3";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "spotdl";
+-  version = "3.6.3";
++  version = "3.7.2";
  
-   disabled = pythonOlder "3.6";
- 
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = "pytube";
-     repo = "pytube";
+   src = fetchFromGitHub {
+     owner = "spotDL";
+     repo = "spotify-downloader";
      rev = "v${version}";
--    sha256 = "sha256-9kKazy0Fg3YcNIkzgVFQ46Ipn3Dngfnh5DjwRP/fZGg=";
-+    sha256 = "sha256-x4u68O9dNhDZ+1Q+S4ou6zPqoR2/Yn5lcKgR2kyM/uo=";
+-    sha256 = "sha256-Ok8DOw+Joy35IqN7sNOQcUWYJS8tqBeQ5/I8fUSly7Q=";
++    sha256 = "sha256-ftSnlruSv+RtvjTpZPYg9Z2EK4th8NbDhVlG2eIc87s=";
    };
  
-   checkInputs = [
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -26,6 +26,7 @@ python3.pkgs.buildPythonApplication rec {
+     beautifulsoup4
+     requests
+     unidecode
++    youtube-dl
+   ];
+ 
+   checkInputs = with python3.pkgs; [
