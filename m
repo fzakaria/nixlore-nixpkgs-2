@@ -1,28 +1,37 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Options declared under a freeformType don't have declaration locations
-Date: Fri, 30 Jul 2021 15:44:19 +0000
-Message-ID: <132085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heisenbridge: 0.99.1 -> 0.99.8
+Date: Fri, 30 Jul 2021 15:52:34 +0000
+Message-ID: <132086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132085
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132086
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-See the [unstable manual](https://nixos.org/manual/nixos/unstable/options.html#opt-services.wordpress._name_.package): the `services.wordpress.<name>.*` options aren't declared by any file (it's actually `<unknown-file>`, but that's stripped at some point).
+https://github.com/hifi/heisenbridge/releases/tag/v0.99.8
 
-I think this is most likely because they are declared inside a `freeformType`:
-https://github.com/NixOS/nixpkgs/blob/44b0d80303d55c38210785a474e92a7e01e133c3/nixos/modules/services/web-apps/wordpress.nix#L271
-but I don't know the module system well enough to troubleshoot this.
+###### Things done
 
-### Additional context
-This was causing the https://search.nixos.org unstable channel import to [fail](https://github.com/NixOS/nixos-search/runs/3176800851?check_suite_focus=true#step:12:304) because of an `IndexError` which should be fixed by https://github.com/NixOS/nixos-search/pull/330.
+Running this on my server and seems to work.
 
-### Notify maintainers
-This is an issue of the module system, so pinging @Infinisil @nbp @edolstra
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132085
+GitHub: https://github.com/NixOS/nixpkgs/pull/132086
+base-commit: 44b0d80303d55c38210785a474e92a7e01e133c3
