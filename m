@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: fix flaky test and run tests as group
-Date: Fri, 30 Jul 2021 19:47:34 +0000
-Message-ID: <132087.c890116565@nixpkgs.nixlore.dev>
-In-Reply-To: <132087@nixpkgs.nixlore.dev>
-References: <132087@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 104: gitlab-13.12.4: 12 advisories [7.5]
+Date: Fri, 30 Jul 2021 19:48:41 +0000
+Message-ID: <132119.c890117203@nixpkgs.nixlore.dev>
+In-Reply-To: <132119@nixpkgs.nixlore.dev>
+References: <132119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132087#issuecomment-890116565
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132119#issuecomment-890117203
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No critique of the approach itself but someone should really fix the dependencies so this doesn't rely on crashing. I have tried running the kubernetes module in the past and it failed somewhere. But this made it impossible to investigate as there where lots of spurious crashes/restarts.
+The versions currently in nixos-21.05 (14.0.5) and nixos-unstable (14.1.0) are not affected by any of the CVEs listed above.
