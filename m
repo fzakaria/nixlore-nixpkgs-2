@@ -1,42 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-msrv: 0.7.0 -> 0.8.0
-Date: Fri, 30 Jul 2021 06:25:15 +0000
-Message-ID: <132025.patch.0b0ebd4c3326@nixpkgs.nixlore.dev>
-In-Reply-To: <132025@nixpkgs.nixlore.dev>
-References: <132025@nixpkgs.nixlore.dev>
+Subject: Re: Python application spends 5s on importing modules: it doesn't attempt to load pyc files
+Date: Fri, 30 Jul 2021 06:28:49 +0000
+Message-ID: <132023.c889662522@nixpkgs.nixlore.dev>
+In-Reply-To: <132023@nixpkgs.nixlore.dev>
+References: <132023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132025/commits/0b0ebd4c3326b84dbe47730d0bafb5b826cf5a7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132023#issuecomment-889662522
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-msrv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I executed this via strace, and observed that the program:
+* looks for pyc files
+* doesn't use the pyc file that exists
+* attempts to write a pyc file (which fails, since /nix/store is read-only)
 
-diff --git a/pkgs/development/tools/rust/cargo-msrv/default.nix b/pkgs/development/tools/rust/cargo-msrv/default.nix
-index 216e83622158..6cc10418fc0c 100644
---- a/pkgs/development/tools/rust/cargo-msrv/default.nix
-+++ b/pkgs/development/tools/rust/cargo-msrv/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-msrv";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "foresterre";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-yTUYMLVjzbuHqQxW68snxQ0CzoOwEBGXWFR/4yfDZ34=";
-+    sha256 = "sha256-TqrbkTij+XCousADorrzsVVNVYOUEyl5+nhMn4IgaIY=";
-   };
- 
--  cargoSha256 = "sha256-WXvl+Xbu/oGTEFhbn6GuLoiNX+DxwhtT6cuucCOQsC4=";
-+  cargoSha256 = "sha256-cA4a7lqzOXkNZ7ehM/gCqtTyAaY2TH+23bITHBId8wQ=";
- 
-   passthru = {
-     updateScript = nix-update-script {
+Here's a smaller demo:
+
+```
+$ strace python3 -m datetime
+[...]
+newfstatat(AT_FDCWD, "/nix/store/irfgaf0cnavd1j1g3l3w37ykd7nwp2r4-python3-3.9.5/lib/python3.9/datetime.py", {st_mode=S_IFREG|0444, st_size=89150, ...}, 0) = 0
+newfstatat(AT_FDCWD, "/nix/store/irfgaf0cnavd1j1g3l3w37ykd7nwp2r4-python3-3.9.5/lib/python3.9/datetime.py", {st_mode=S_IFREG|0444, st_size=89150, ...}, 0) = 0
+openat(AT_FDCWD, "/nix/store/irfgaf0cnavd1j1g3l3w37ykd7nwp2r4-python3-3.9.5/lib/python3.9/__pycache__/datetime.cpython-39.pyc", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/irfgaf0cnavd1j1g3l3w37ykd7nwp2r4-python3-3.9.5/lib/python3.9/datetime.py", O_RDONLY|O_CLOEXEC) = 3
+[...]
+
+$ ls -lh /nix/store/irfgaf0cnavd1j1g3l3w37ykd7nwp2r4-python3-3.9.5/lib/python3.9/__pycache__/*datetime*
+-r--r--r-- 1 root root 56K Jan  1  1970 /nix/store/irfgaf0cnavd1j1g3l3w37ykd7nwp2r4-python3-3.9.5/lib/python3.9/__pycache__/datetime.cpython-39.opt-1.pyc
+-r--r--r-- 1 root root 48K Jan  1  1970 /nix/store/irfgaf0cnavd1j1g3l3w37ykd7nwp2r4-python3-3.9.5/lib/python3.9/__pycache__/datetime.cpython-39.opt-2.pyc
+```
+
+It looks like Python is unaware of the pyc files in `/nix/store`.
