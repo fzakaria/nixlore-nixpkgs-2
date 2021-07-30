@@ -1,168 +1,69 @@
-From: "Alexandru Scvortov" <code@scvalex.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: fix flaky test and run tests as group
-Date: Fri, 30 Jul 2021 15:53:21 +0000
-Message-ID: <132087.patch.8afd31c625f7@nixpkgs.nixlore.dev>
-In-Reply-To: <132087@nixpkgs.nixlore.dev>
-References: <132087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: 581.2 -> 590
+Date: Fri, 30 Jul 2021 15:53:27 +0000
+Message-ID: <132081.c889984888@nixpkgs.nixlore.dev>
+In-Reply-To: <132081@nixpkgs.nixlore.dev>
+References: <132081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132087/commits/8afd31c625f7278237ed4622b4e3f8d449a55894
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132081#issuecomment-889984888
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/kubernetes/addon-manager.nix       |  3 +++
- .../services/cluster/kubernetes/apiserver.nix  |  4 ++++
- .../cluster/kubernetes/controller-manager.nix  |  3 +++
- .../services/cluster/kubernetes/kubelet.nix    |  3 +++
- .../services/cluster/kubernetes/proxy.nix      |  3 +++
- .../services/cluster/kubernetes/scheduler.nix  |  3 +++
- nixos/tests/all-tests.nix                      |  5 +----
- nixos/tests/kubernetes/default.nix             | 18 +++++++++++++-----
- .../networking/cluster/kubernetes/default.nix  |  7 +------
- 9 files changed, 34 insertions(+), 15 deletions(-)
+Result of `nixpkgs-review pr 132081` at d4c1ebec run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/cluster/kubernetes/addon-manager.nix b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-index 1378b5ccfb7a..821f1aa54604 100644
---- a/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-+++ b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-@@ -84,6 +84,9 @@ in
-         Restart = "on-failure";
-         RestartSec = 10;
-       };
-+      unitConfig = {
-+        StartLimitIntervalSec = 0;
-+      };
-     };
- 
-     services.kubernetes.addonManager.bootstrapAddons = mkIf isRBACEnabled
-diff --git a/nixos/modules/services/cluster/kubernetes/apiserver.nix b/nixos/modules/services/cluster/kubernetes/apiserver.nix
-index f842f784b349..2c89310beb5a 100644
---- a/nixos/modules/services/cluster/kubernetes/apiserver.nix
-+++ b/nixos/modules/services/cluster/kubernetes/apiserver.nix
-@@ -398,6 +398,10 @@ in
-             Restart = "on-failure";
-             RestartSec = 5;
-           };
-+
-+          unitConfig = {
-+            StartLimitIntervalSec = 0;
-+          };
-         };
- 
-         services.etcd = {
-diff --git a/nixos/modules/services/cluster/kubernetes/controller-manager.nix b/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-index 0c81fa9ae492..7128b5f70b1a 100644
---- a/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-+++ b/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-@@ -146,6 +146,9 @@ in
-         User = "kubernetes";
-         Group = "kubernetes";
-       };
-+      unitConfig = {
-+        StartLimitIntervalSec = 0;
-+      };
-       path = top.path;
-     };
- 
-diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-index fcfcc8435477..08f5cdfdf334 100644
---- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
-+++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-@@ -337,6 +337,9 @@ in
-           '';
-           WorkingDirectory = top.dataDir;
-         };
-+        unitConfig = {
-+          StartLimitIntervalSec = 0;
-+        };
-       };
- 
-       # Allways include cni plugins
-diff --git a/nixos/modules/services/cluster/kubernetes/proxy.nix b/nixos/modules/services/cluster/kubernetes/proxy.nix
-index 42729f54643b..a92043d52597 100644
---- a/nixos/modules/services/cluster/kubernetes/proxy.nix
-+++ b/nixos/modules/services/cluster/kubernetes/proxy.nix
-@@ -77,6 +77,9 @@ in
-         Restart = "on-failure";
-         RestartSec = 5;
-       };
-+      unitConfig = {
-+        StartLimitIntervalSec = 0;
-+      };
-     };
- 
-     services.kubernetes.proxy.hostname = with config.networking; mkDefault hostName;
-diff --git a/nixos/modules/services/cluster/kubernetes/scheduler.nix b/nixos/modules/services/cluster/kubernetes/scheduler.nix
-index 454c689759df..1b0c22a11426 100644
---- a/nixos/modules/services/cluster/kubernetes/scheduler.nix
-+++ b/nixos/modules/services/cluster/kubernetes/scheduler.nix
-@@ -79,6 +79,9 @@ in
-         Restart = "on-failure";
-         RestartSec = 5;
-       };
-+      unitConfig = {
-+        StartLimitIntervalSec = 0;
-+      };
-     };
- 
-     services.kubernetes.pki.certs = {
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index b1c3ccf782d1..40e87bdd6ce3 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -220,10 +220,7 @@ in
-   knot = handleTest ./knot.nix {};
-   krb5 = discoverTests (import ./krb5 {});
-   ksm = handleTest ./ksm.nix {};
--  kubernetes.dns = handleTestOn ["x86_64-linux"] ./kubernetes/dns.nix {};
--  # kubernetes.e2e should eventually replace kubernetes.rbac when it works
--  #kubernetes.e2e = handleTestOn ["x86_64-linux"] ./kubernetes/e2e.nix {};
--  kubernetes.rbac = handleTestOn ["x86_64-linux"] ./kubernetes/rbac.nix {};
-+  kubernetes = handleTestOn ["x86_64-linux"] ./kubernetes {};
-   latestKernel.hardened = handleTest ./hardened.nix { latestKernel = true; };
-   latestKernel.login = handleTest ./login.nix { latestKernel = true; };
-   leaps = handleTest ./leaps.nix {};
-diff --git a/nixos/tests/kubernetes/default.nix b/nixos/tests/kubernetes/default.nix
-index a801759bf582..90b73c68a76d 100644
---- a/nixos/tests/kubernetes/default.nix
-+++ b/nixos/tests/kubernetes/default.nix
-@@ -1,7 +1,15 @@
--{ system ? builtins.currentSystem }:
-+{ system ? builtins.currentSystem
-+, pkgs ? import <nixpkgs> { inherit system; }
-+}:
-+let
-+  dns = import ./dns.nix { inherit system pkgs; };
-+  rbac = import ./rbac.nix { inherit system pkgs; };
-+  # TODO kubernetes.e2e should eventually replace kubernetes.rbac when it works
-+  # e2e = import ./e2e.nix { inherit system pkgs; };
-+in
- {
--  dns = import ./dns.nix { inherit system; };
--  # e2e = import ./e2e.nix { inherit system; };  # TODO: make it pass
--  # the following test(s) can be removed when e2e is working:
--  rbac = import ./rbac.nix { inherit system; };
-+  dns-single-node = dns.singlenode.test;
-+  dns-multi-node = dns.multinode.test;
-+  rbac-single-node = rbac.singlenode.test;
-+  rbac-multi-node = rbac.multinode.test;
- }
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index b59a5549b72d..7c1d366a4b62 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -97,10 +97,5 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-   };
- 
--  passthru.tests = with nixosTests.kubernetes; {
--    dns-single-node = dns.singlenode;
--    dns-multi-node = dns.multinode;
--    rbac-single-node = rbac.singlenode;
--    rbac-multi-node = rbac.multinode;
--  };
-+  passthru.tests = nixosTests.kubernetes;
- }
+  2 packages marked as broken and skipped:
+
+- ovftool
+- spark
+
+  17 packages failed to build:
+
+- awscli <https://gist.github.com/be55ee421332f36a2905547ffb901609>
+- bash-my-aws <https://gist.github.com/9cccbbec5f036b1d70e304c2849da626>
+- flutter <https://gist.github.com/658b25db6552bfc0454e9a3f576bb2f0> (flutterPackages.stable)
+- git-recent <https://gist.github.com/4b14b4226f398d2edb8371c2c8703785>
+- git-remote-codecommit <https://gist.github.com/9e36748871f2bad129dd498b768485e7>
+- gitRepo <https://gist.github.com/89155c2663e4d8e0afe27a348209e8f7>
+- home-manager <https://gist.github.com/2bb943aa1b535df4ea4fbba4ddbe56ae>
+- iceshelf <https://gist.github.com/8429b2ff3e92d0d774bdd122de2613a4>
+- less <https://gist.github.com/77b9bfe4059e22f860bfb5145cf75e2c>
+- nimbo <https://gist.github.com/933259ee3f89db357d5af809fbeea425>
+- powershell <https://gist.github.com/6258d2d281a10a949883ffb053a02a11>
+- python38Packages.ydiff <https://gist.github.com/38036adac199b3ee839549358f7fcec1>
+- ydiff <https://gist.github.com/5f360dceab14f520db5bf8482517f621> (python39Packages.ydiff)
+- ranger <https://gist.github.com/9166921a318da953ba158ca954dbfefd>
+- ssm-session-manager-plugin <https://gist.github.com/aa727122c8bc335b31c1f2b1d7351041>
+- steam <https://gist.github.com/73a24657caacf1e4f63d163c83900604>
+- unison-ucm <https://gist.github.com/6ad837b3c68e3598dfa9a91733aecc5a>
+
+  243 packages skipped due to time constraints:
+
+- R
+- Sylk
+- altair
+- android-studio (androidStudioPackages.stable)
+- androidStudioPackages.beta
+- androidStudioPackages.canary
+- androidStudioPackages.dev
+- anki-bin
+- appimage-run
+- apple-music-electron
+- ...
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/misc/less/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
