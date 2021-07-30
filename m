@@ -1,38 +1,84 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-agent: 3.31.0 -> 3.32.0
-Date: Fri, 30 Jul 2021 06:03:39 +0000
-Message-ID: <132022.patch.3d806e6b074e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.31.0 -> 3.32.0
+Date: Fri, 30 Jul 2021 06:20:32 +0000
+Message-ID: <132022.c889659296@nixpkgs.nixlore.dev>
 In-Reply-To: <132022@nixpkgs.nixlore.dev>
 References: <132022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132022/commits/3d806e6b074ef5d1336d1fefae2fa3b88c48f104
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132022#issuecomment-889659296
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/buildkite-agent/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 132022` at 3d806e6b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-index b32eed9a1662..3b98a7a7775e 100644
---- a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-+++ b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-@@ -3,13 +3,13 @@
-   nixosTests }:
- buildGoModule rec {
-   name = "buildkite-agent-${version}";
--  version = "3.31.0";
-+  version = "3.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "agent";
-     rev = "v${version}";
--    sha256 = "sha256-Rot5A2zSEleTifadHEvAlydchzCdDo/VPZELostDfng=";
-+    sha256 = "sha256-wgIqsOqdwnKL1mWD1CR1ru2erc9iSZoDXxeOtobeAQQ=";
-   };
- 
-   vendorSha256 = "sha256-n3XRxpEKjHf7L7fcGscWTVKBtot9waZbLoS9cG0kHfI=";
+  1 package built successfully:
+
+- buildkite-agent
+
+  2 suggestions:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/tools/continuous-integration/buildkite-agent/default.nix:5:3:
+```
+  |
+5 |   name = "buildkite-agent-${version}";
+  |   ^
+```
+Near pkgs/development/tools/continuous-integration/buildkite-agent/default.nix:6:3:
+```
+  |
+6 |   version = "3.32.0";
+  |   ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'bootstrap/shell/shell.go'
+Near pkgs/development/tools/continuous-integration/buildkite-agent/default.nix:39:0:
+```
+   |
+39 |     description = "Build runner for buildkite.com";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 132022` at 3d806e6b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- buildkite-agent
+
+  2 suggestions:
+
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'bootstrap/shell/shell.go'
+Near pkgs/development/tools/continuous-integration/buildkite-agent/default.nix:39:0:
+```
+   |
+39 |     description = "Build runner for buildkite.com";
+   | ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/tools/continuous-integration/buildkite-agent/default.nix:5:3:
+```
+  |
+5 |   name = "buildkite-agent-${version}";
+  |   ^
+```
+Near pkgs/development/tools/continuous-integration/buildkite-agent/default.nix:6:3:
+```
+  |
+6 |   version = "3.32.0";
+  |   ^
+```
