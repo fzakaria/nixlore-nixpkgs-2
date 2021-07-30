@@ -1,17 +1,22 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Crystal broken on darwin/macOS (not just 0.32.x)
-Date: Fri, 30 Jul 2021 16:26:41 +0000
-Message-ID: <131268.c890004537@nixpkgs.nixlore.dev>
-In-Reply-To: <131268@nixpkgs.nixlore.dev>
-References: <131268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vbox-image: add new option to set free space in image
+Date: Fri, 30 Jul 2021 17:58:21 +0000
+Message-ID: <131312.rc680127402@nixpkgs.nixlore.dev>
+In-Reply-To: <131312.rc678627105@nixpkgs.nixlore.dev>
+References: <131312@nixpkgs.nixlore.dev> <131312.rc678627105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131268#issuecomment-890004537
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131312#discussion_r680127402
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i dont think ameba is failing, thats just the install test it just runs `cmd --help`
+> diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
+> @@ -18,6 +18,13 @@ in {
+>            The size of the VirtualBox base image in MiB.
+>          '';
+>        };
+> +      baseImageFreeSpace = mkOption {
 
-check if you can see binaries in `./result/`
+Oh I misread, right, `"auto"` is the default, not 50GiB
