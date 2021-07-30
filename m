@@ -1,35 +1,46 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exploitdb: 2021-07-29 -> 2021-07-30
-Date: Fri, 30 Jul 2021 09:42:49 +0000
-Message-ID: <132051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exploitdb: 2021-07-29 -> 2021-07-30
+Date: Fri, 30 Jul 2021 09:42:50 +0000
+Message-ID: <132051.patch.63c36ec2658f@nixpkgs.nixlore.dev>
+In-Reply-To: <132051@nixpkgs.nixlore.dev>
+References: <132051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132051/commits/63c36ec2658f461ecd07704b5bc85d09ff4888dd
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update to 2021-07-30
-add runHook s.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132051
-base-commit: bed52081e58807a23fcb2df38a3f865a2f37834e
+ pkgs/tools/security/exploitdb/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
+index 8fdf5ec0d780..9abc01aa4b9c 100644
+--- a/pkgs/tools/security/exploitdb/default.nix
++++ b/pkgs/tools/security/exploitdb/default.nix
+@@ -2,19 +2,21 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "exploitdb";
+-  version = "2021-07-29";
++  version = "2021-07-30";
+ 
+   src = fetchFromGitHub {
+     owner = "offensive-security";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-/ZNQcfDHFFiI3BFyUTcwDUnhbCdxA4GrS8EIjgYgKw8=";
++    sha256 = "sha256-7gMhp5MR4RFPv8Ob9SR3XvapPIt5llf3CspW4Yu7Puo=";
+   };
+ 
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin
+     cp --recursive ./* $out/bin
+     cp ./.searchsploit_rc $out/bin
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
