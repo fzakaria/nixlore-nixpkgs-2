@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 104: ant-1.10.9: 2 advisories [5.5]
-Date: Fri, 30 Jul 2021 19:27:03 +0000
-Message-ID: <132102@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 104: ant-1.9.15: 2 advisories [5.5]
+Date: Fri, 30 Jul 2021 19:27:04 +0000
+Message-ID: <132103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132103
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,4 +31,4 @@ Scanned versions: nixos-21.05: 2262d7863a6; nixos-unstable: 1905f5f2e55.
 Cc @edolstra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132102
+GitHub: https://github.com/NixOS/nixpkgs/issues/132103
