@@ -1,19 +1,15 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openafs: 1.8.7 -> 1.8.8
-Date: Fri, 30 Jul 2021 13:34:49 +0000
-Message-ID: <132007.r719083756@nixpkgs.nixlore.dev>
-In-Reply-To: <132007@nixpkgs.nixlore.dev>
-References: <132007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.31.0 -> 3.32.0
+Date: Fri, 30 Jul 2021 13:37:13 +0000
+Message-ID: <132022.merged.1627652233@nixpkgs.nixlore.dev>
+In-Reply-To: <132022@nixpkgs.nixlore.dev>
+References: <132022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132007#pullrequestreview-719083756
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132022
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looking good! Thanks!
-
-Reviewed-by: spacefrogg <spacefrogg@users.noreply.github.com>
+Merged into master as 8575d242979c1a0e71bd19481e770517e8fd9d9e.
