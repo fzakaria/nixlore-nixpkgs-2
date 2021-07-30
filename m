@@ -1,29 +1,33 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-mail: 6.0.0 -> 6.1.0
-Date: Fri, 30 Jul 2021 00:55:23 +0000
-Message-ID: <132003.c889552094@nixpkgs.nixlore.dev>
-In-Reply-To: <132003@nixpkgs.nixlore.dev>
-References: <132003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xplr: 0.14.4 -> 0.14.5
+Date: Fri, 30 Jul 2021 00:55:40 +0000
+Message-ID: <132009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132003#issuecomment-889552094
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132009
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am using this with #130380 and find that when a Email account is set up, `elementary-mail` 6.1.0 stuck as it tries to load gravatar after selecting a email, can you reproduce this (probably will need the Pantheon 6 update as I haven't test it with Pantheon 5.x yet)?
+###### Motivation for this change
 
-1. Open the mail app, click "Online Accounts" - "Add Account", then set up a email account.
-1. Reopen the mail app, wait for the list of mails to be loaded.
-1. Select one of the mails on the list.
-1. The app stuck (and is not responding in at least 2 minutes).
+###### Things done
 
-```
-(io.elementary.mail:3465): dconf-DEBUG: 03:31:15.121: watch_fast: "/io/elementary/mail/" (establishing: 0, active: 4)
-(io.elementary.mail:3465): GLib-DEBUG: 03:31:15.130: posix_spawn avoided (child_setup specified) 
-(process:3492): GLib-GIO-DEBUG: 03:31:15.166: Failed to initialize portal (GNetworkMonitorPortal) for gio-network-monitor: Not using portals
-(process:3492): GLib-GIO-DEBUG: 03:31:15.171: _g_io_module_get_default: Found default implementation networkmanager (GNetworkMonitorNM) for ?gio-network-monitor?
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Here is my workaround https://github.com/NixOS/nixpkgs/pull/130380/commits/b31302fa6784c0da04a99690d04afabb32553b55, however it will be okay to merge things here if the app works, as `elementary-mail` is not shipped as default in Pantheon before 2612355082da972d15481e8a85a11752e376f6f7 is merged and I am not the maintainer of this package :-)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132009
+base-commit: 34b37ad59c46fa273a03944c3f10e269f3984852
