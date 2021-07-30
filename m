@@ -1,34 +1,38 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] easyeffects: 6.0.0 -> 6.0.3
-Date: Fri, 30 Jul 2021 23:05:53 +0000
-Message-ID: <132178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easyeffects: 6.0.0 -> 6.0.3
+Date: Fri, 30 Jul 2021 23:05:54 +0000
+Message-ID: <132178.patch.bc32030066d0@nixpkgs.nixlore.dev>
+In-Reply-To: <132178@nixpkgs.nixlore.dev>
+References: <132178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132178/commits/bc32030066d09589203afa751cfe23d4a81e4eab
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updated the package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132178
-base-commit: ecc968543c6d2911303f32ad92b354661a0663d9
+ pkgs/applications/audio/easyeffects/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
+index ee4d16d6b36d..1e85d57c3f79 100644
+--- a/pkgs/applications/audio/easyeffects/default.nix
++++ b/pkgs/applications/audio/easyeffects/default.nix
+@@ -32,13 +32,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "easyeffects";
+-  version = "6.0.0";
++  version = "6.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "wwmm";
+     repo = "easyeffects";
+     rev = "v${version}";
+-    hash = "sha256:1m3jamnhgpx3z51nfc8xg7adhf5x7dirvw0wf129hzxx4fjl7rch";
++    sha256 = "sha256-GzqPC/m/HMthLMamhJ4EXX6fxZYscdX1QmXgqHOPEcg=";
+   };
+ 
+   nativeBuildInputs = [
