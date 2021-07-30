@@ -1,17 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] stretchly: 1.6.0 -> 1.7.0
-Date: Fri, 30 Jul 2021 13:26:45 +0000
-Message-ID: <131933.r719075899@nixpkgs.nixlore.dev>
-In-Reply-To: <131933@nixpkgs.nixlore.dev>
-References: <131933@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: DeepL Translator CLI (deepl-translator-cli)
+Date: Fri, 30 Jul 2021 13:31:56 +0000
+Message-ID: <131978.c889895697@nixpkgs.nixlore.dev>
+In-Reply-To: <131978@nixpkgs.nixlore.dev>
+References: <131978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131933#pullrequestreview-719075899
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131978#issuecomment-889895697
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+Oh. Thanks for pointing me to that. I did actually try packaging this with node2nix but I ran into precisely that bug. Being new to nix I presumed I made a mistake somewhere in the process.
