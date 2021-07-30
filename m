@@ -1,17 +1,35 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 4.0.3 -> 4.0.5
-Date: Fri, 30 Jul 2021 23:29:46 +0000
-Message-ID: <132177.c890252182@nixpkgs.nixlore.dev>
-In-Reply-To: <132177@nixpkgs.nixlore.dev>
-References: <132177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] filezilla: 3.53.1 -> 3.55.0
+Date: Fri, 30 Jul 2021 23:32:27 +0000
+Message-ID: <132179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132177#issuecomment-890252182
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132179
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 4 packages failed to build:
+###### Motivation for this change
+Updated Filezilla to the latest version at the time of making this PR.
+Note: libfilezilla required an update as well in order for Filezilla to build successfully.
 
-Somehow I got the sha256 wrong, now fixed.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132179
+base-commit: ecc968543c6d2911303f32ad92b354661a0663d9
