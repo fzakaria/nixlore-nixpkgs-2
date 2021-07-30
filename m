@@ -1,42 +1,32 @@
-From: "Arijit Basu" <sayanarijit@gmail.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xplr: 0.14.4 -> 0.14.5
-Date: Fri, 30 Jul 2021 00:55:41 +0000
-Message-ID: <132009.patch.c914d8bf3e8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.14.4 -> 0.14.5
+Date: Fri, 30 Jul 2021 01:08:44 +0000
+Message-ID: <132009.c889556601@nixpkgs.nixlore.dev>
 In-Reply-To: <132009@nixpkgs.nixlore.dev>
 References: <132009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132009/commits/c914d8bf3e8f331e4a5b45223f1585cfd88e768c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132009#issuecomment-889556601
 X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xplr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/xplr/default.nix b/pkgs/applications/misc/xplr/default.nix
-index 3ee90dce51c4..b84da33df40d 100644
---- a/pkgs/applications/misc/xplr/default.nix
-+++ b/pkgs/applications/misc/xplr/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "xplr";
--  version = "0.14.4";
-+  version = "0.14.5";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "1jfclwpip4xvwkvz5g0fb3v04pdnk3ddvkdll0yr7wm0g6p44xfd";
-+    sha256 = "00kgxc4pn07p335dl3d53shiyw4f4anw64qc8axz9nspdq734nj5";
-   };
- 
-   buildInputs = lib.optional stdenv.isDarwin libiconv;
- 
--  cargoSha256 = "06iwx3s7h6l9kvd17hx0ihy6zrz4jbfjmdlkyij2fs0fhvas110x";
-+  cargoSha256 = "1wmc4frjllj8dgcg4yw4cigm4mhq807pmp3l3ysi70q490g24gwh";
- 
-   meta = with lib; {
-     description = "A hackable, minimal, fast TUI file explorer";
+```
+$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/sayanarijit/.cache/nixpkgs-review/pr-132009/build.nix
+error: builder for '/nix/store/sfy037q4k3q407gx93wrhbg0x526pfh6-xplr-0.14.5.drv' failed with exit code 101;
+       last 10 log lines:
+       >    Compiling mlua v0.6.2
+       >    Compiling tinytemplate v1.2.1
+       >    Compiling ansi-to-tui v0.3.0
+       >    Compiling criterion v0.3.5
+       >    Compiling xplr v0.14.5 (/build/xplr-0.14.5.tar.gz)
+       > error: failed to write /build/rustc6F2hzc/lib.rmeta: No space left on device (os error 28)
+       >
+       > error: could not compile `xplr`
+       >
+       > To learn more, run the command again with --verbose.
+       For full logs, run 'nix log /nix/store/sfy037q4k3q407gx93wrhbg0x526pfh6-xplr-0.14.5.drv'.
+       note: build failure may have been caused by lack of free disk space
+error: 1 dependencies of derivation '/nix/store/kgyjg99a5n0bxipvq1y2b7b3vlmxv96l-review-shell.drv' failed to build
+```
