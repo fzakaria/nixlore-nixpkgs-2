@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundlerEnv: ignore bundler configuration file
-Date: Thu, 29 Jul 2021 11:57:21 +0000
-Message-ID: <110703.c889055724@nixpkgs.nixlore.dev>
-In-Reply-To: <110703@nixpkgs.nixlore.dev>
-References: <110703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plover: add dev-with-plugins
+Date: Fri, 30 Jul 2021 02:08:43 +0000
+Message-ID: <110658.c889575489@nixpkgs.nixlore.dev>
+In-Reply-To: <110658@nixpkgs.nixlore.dev>
+References: <110658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110703#issuecomment-889055724
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110658#issuecomment-889575489
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, it should.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
