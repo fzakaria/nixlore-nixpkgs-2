@@ -1,43 +1,24 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python application spends 5s on importing modules: it doesn't attempt to load pyc files
-Date: Fri, 30 Jul 2021 07:04:38 +0000
-Message-ID: <132023.c889678165@nixpkgs.nixlore.dev>
-In-Reply-To: <132023@nixpkgs.nixlore.dev>
-References: <132023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: add PYTHONPATH
+Date: Fri, 30 Jul 2021 07:14:09 +0000
+Message-ID: <132012.rc679704521@nixpkgs.nixlore.dev>
+In-Reply-To: <132012.patch.53e85e512bb0@nixpkgs.nixlore.dev>
+References: <132012@nixpkgs.nixlore.dev> <132012.patch.53e85e512bb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132023#issuecomment-889678165
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132012#discussion_r679704521
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have applied https://github.com/NixOS/nixpkgs/pull/120858 locally and observe loading python/datetime is 4x faster:
+> diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
+> @@ -29,6 +29,19 @@ python3Packages.buildPythonApplication rec {
+>      find scripts -name 'xonsh*' -exec sed -i -e "s|env -S|env|" {} \;
+>      find -name "*.xsh" | xargs sed -ie 's|/usr/bin/env|${coreutils}/bin/env|'
+>      patchShebangs .
+> +
+> +    substituteInPlace scripts/xon.sh \
+> +      --replace 'python' "${python3Packages.python}/bin/python"
 
-```
-$ time python -m datetime
-
-real	0m1.355s
-user	0m1.218s
-sys	0m0.072s
-
-$ time python -m datetime
-
-real	0m1.360s
-user	0m1.256s
-sys	0m0.064s
-
-$ time /nix/store/fh9ryynx60szqb5ws8rl2hsq6q040i53-python3-3.9.5/bin/python3.9 -m datetime
-
-real	0m0.352s
-user	0m0.299s
-sys	0m0.036s
-
-$ time /nix/store/fh9ryynx60szqb5ws8rl2hsq6q040i53-python3-3.9.5/bin/python3.9 -m datetime
-
-real	0m0.356s
-user	0m0.287s
-sys	0m0.053s
-```
-
-The absolute path python is the one that uses optimisations.
+${python.interpreter}
