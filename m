@@ -1,25 +1,36 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.onedark-nvim: Add lush-nvim dependency
-Date: Fri, 30 Jul 2021 13:02:36 +0000
-Message-ID: <131987.rc679907691@nixpkgs.nixlore.dev>
-In-Reply-To: <131987.patch.51e5beafb163@nixpkgs.nixlore.dev>
-References: <131987@nixpkgs.nixlore.dev> <131987.patch.51e5beafb163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nomad_1_1: 1.1.2 -> 1.1.3, nomad_0_12: drop
+Date: Fri, 30 Jul 2021 13:03:56 +0000
+Message-ID: <131981.rc679908463@nixpkgs.nixlore.dev>
+In-Reply-To: <131981.patch.c59201d8fbe2@nixpkgs.nixlore.dev>
+References: <131981@nixpkgs.nixlore.dev> <131981.patch.c59201d8fbe2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131987#discussion_r679907691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131981#discussion_r679908463
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -433,6 +433,10 @@ self: super: {
->        });
->    });
->  
-> +  onedark-nvim = super.onedark-nvim.overrideAttrs (old: {
-> +    dependencies = with super; [ lush-nvim ];
+> diff --git a/pkgs/applications/networking/cluster/nomad/genericModule.nix b/pkgs/applications/networking/cluster/nomad/genericModule.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  rev = "v${version}";
+> +
+> +  subPackages = [ "." ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "hashicorp";
+> +    repo = pname;
+> +    inherit rev sha256;
 
 ```suggestion
-    dependencies = with self; [ lush-nvim ];
+
+  subPackages = [ "." ];
+
+  src = fetchFromGitHub {
+    owner = "hashicorp";
+    repo = pname;
+    rev = "v${version}";
+    inherit sha256;
 ```
