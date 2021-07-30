@@ -1,38 +1,43 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] algol68g: init at 2.8.4
-Date: Fri, 30 Jul 2021 06:56:50 +0000
-Message-ID: <132024.c889674424@nixpkgs.nixlore.dev>
-In-Reply-To: <132024@nixpkgs.nixlore.dev>
-References: <132024@nixpkgs.nixlore.dev>
+Subject: Re: Python application spends 5s on importing modules: it doesn't attempt to load pyc files
+Date: Fri, 30 Jul 2021 07:04:38 +0000
+Message-ID: <132023.c889678165@nixpkgs.nixlore.dev>
+In-Reply-To: <132023@nixpkgs.nixlore.dev>
+References: <132023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132024#issuecomment-889674424
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132023#issuecomment-889678165
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132024` at e2ec1754 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I have applied https://github.com/NixOS/nixpkgs/pull/120858 locally and observe loading python/datetime is 4x faster:
 
-  1 package built successfully:
-
-- algol68g
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/compilers/algol68g/default.nix:19:5:
 ```
-   |
-19 |     ./0001-plotutils-png-support.diff
-   |     ^
+$ time python -m datetime
+
+real	0m1.355s
+user	0m1.218s
+sys	0m0.072s
+
+$ time python -m datetime
+
+real	0m1.360s
+user	0m1.256s
+sys	0m0.064s
+
+$ time /nix/store/fh9ryynx60szqb5ws8rl2hsq6q040i53-python3-3.9.5/bin/python3.9 -m datetime
+
+real	0m0.352s
+user	0m0.299s
+sys	0m0.036s
+
+$ time /nix/store/fh9ryynx60szqb5ws8rl2hsq6q040i53-python3-3.9.5/bin/python3.9 -m datetime
+
+real	0m0.356s
+user	0m0.287s
+sys	0m0.053s
 ```
---------
 
-Result of `nixpkgs-review pr 132024` at 2833fb0e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- algol68g
+The absolute path python is the one that uses optimisations.
