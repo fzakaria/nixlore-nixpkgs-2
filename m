@@ -1,22 +1,29 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: provision a systemd-coredump user
-Date: Fri, 30 Jul 2021 17:23:54 +0000
-Message-ID: <131948.rc680107522@nixpkgs.nixlore.dev>
-In-Reply-To: <131948.patch.72934892883e@nixpkgs.nixlore.dev>
-References: <131948@nixpkgs.nixlore.dev> <131948.patch.72934892883e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 1.8.9 -> 1.8.11
+Date: Fri, 30 Jul 2021 18:36:29 +0000
+Message-ID: <131857.rc680147476@nixpkgs.nixlore.dev>
+In-Reply-To: <131857.rc679065567@nixpkgs.nixlore.dev>
+References: <131857@nixpkgs.nixlore.dev> <131857.rc679065567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131948#discussion_r680107522
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131857#discussion_r680147476
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -187,6 +187,7 @@ in
->        #seeks = 148; # removed 2020-06-21
->        prosody = 149;
->        i2pd = 150;
-> +      systemd-coredump = 151;
+> diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
+> @@ -1,26 +1,33 @@
+> [...]
+> +    sha256 = "1hayis4rncfs7jh5qz7q92kcivfvqsp3i98529i1vmc8yxv694r0";
+>    };
+>  
+> -  nativeBuildInputs = [ cmake flex bison ];
+> +  nativeBuildInputs = [ cmake flex bison pkgconfig ];
+>  
+> -  buildInputs = lib.optionals stdenv.isLinux [ systemd ];
+> +  buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [ systemd ];
 
-What was uid 151 before?
+I don't have access to a darwin machine to test. It should at least build. I don't see code for Apple's Secure Transport: https://github.com/fluent/fluent-bit/tree/master/src/tls
+
+We could restrict it to Linux since nobody is probably using this on Darwin anyway. :smiley:
