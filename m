@@ -1,39 +1,34 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jetbrains: Check for 64 bit specific fsnotifier
-Date: Fri, 30 Jul 2021 08:59:40 +0000
-Message-ID: <132043.patch.147d36b4748f@nixpkgs.nixlore.dev>
-In-Reply-To: <132043@nixpkgs.nixlore.dev>
-References: <132043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vial: 0.4 -> 0.4.1
+Date: Fri, 30 Jul 2021 09:00:53 +0000
+Message-ID: <132044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132043/commits/147d36b4748f58d06bb813bd98f7287de82f92e2
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132044
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In April, 2021, Jetbrains announced the end of support for 32-bit OS
-IntelliJ-based IDEs[1]:
+###### Motivation for this change
+Updated package version and set the correct gpl2 license.
 
-> The final major version that will be guaranteed to run on a 32-bit OS will be
-> v2021.1 for all IntelliJ-based IDEs, including AppCode, Clion, DataGrip, GoLand,
-> IntelliJ IDEA, PhpStorm, PyCharm, Rider, RubyMine, and WebStorm.
+###### Things done
 
-[1]: https://blog.jetbrains.com/idea/2021/04/end-of-support-for-32-bit-operating-systems-in-intellij-based-ides/
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/editors/jetbrains/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/jetbrains/common.nix b/pkgs/applications/editors/jetbrains/common.nix
-index 2e244364dc7e..985c36ee052a 100644
---- a/pkgs/applications/editors/jetbrains/common.nix
-+++ b/pkgs/applications/editors/jetbrains/common.nix
-@@ -52,7 +52,7 @@ with stdenv; lib.makeOverridable mkDerivation rec {
-       }
- 
-       interpreter=$(echo ${stdenv.glibc.out}/lib/ld-linux*.so.2)
--      if [ "${stdenv.hostPlatform.system}" == "x86_64-linux" ]; then
-+      if [[ "${stdenv.hostPlatform.system}" == "x86_64-linux" && -e bin/fsnotifier64 ]]; then
-         target_size=$(get_file_size bin/fsnotifier64)
-         patchelf --set-interpreter "$interpreter" bin/fsnotifier64
-         munge_size_hack bin/fsnotifier64 $target_size
+GitHub: https://github.com/NixOS/nixpkgs/pull/132044
+base-commit: 5eb192b1d4807f457c7ce10cef0474b3ce8fc5ee
