@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: add randomizedDelaySec and persistent options
-Date: Fri, 30 Jul 2021 19:08:44 +0000
-Message-ID: <111458.c890097236@nixpkgs.nixlore.dev>
-In-Reply-To: <111458@nixpkgs.nixlore.dev>
-References: <111458@nixpkgs.nixlore.dev>
+Subject: Re: dmd keeps references to boostrap compiler
+Date: Fri, 30 Jul 2021 19:08:48 +0000
+Message-ID: <111475.c890097269@nixpkgs.nixlore.dev>
+In-Reply-To: <111475@nixpkgs.nixlore.dev>
+References: <111475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111458#issuecomment-890097236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111475#issuecomment-890097269
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
