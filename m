@@ -1,29 +1,49 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 104: discourse-2.7.5: 1 advisory [5.4]
-Date: Fri, 30 Jul 2021 19:27:15 +0000
-Message-ID: <132113@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 104: djvulibre-3.5.28: 5 advisories [7.8]
+Date: Fri, 30 Jul 2021 19:27:16 +0000
+Message-ID: <132114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132114
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=discourse&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=discourse+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=djvulibre&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=djvulibre+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-32764](https://nvd.nist.gov/vuln/detail/CVE-2021-32764) CVSSv3=5.4 (nixos-21.05)
+* [ ] [CVE-2021-3500](https://nvd.nist.gov/vuln/detail/CVE-2021-3500) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32490](https://nvd.nist.gov/vuln/detail/CVE-2021-32490) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32491](https://nvd.nist.gov/vuln/detail/CVE-2021-32491) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32492](https://nvd.nist.gov/vuln/detail/CVE-2021-32492) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32493](https://nvd.nist.gov/vuln/detail/CVE-2021-32493) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-32764
+### CVE-2021-3500
 
-Discourse is an open-source discussion platform. In Discourse versions 2.7.5 and prior, parsing and rendering of YouTube Oneboxes can be susceptible to XSS attacks. This vulnerability only affects sites which have modified or disabled Discourse's default Content Security Policy. The issue is patched in `stable` version 2.7.6, `beta` version 2.8.0.beta3, and `tests-passed` version 2.8.0.beta3. As a workaround, ensure that the Content Security Policy is enabled, and has not been modified in a way which would make it more vulnerable to XSS attacks.
+A flaw was found in djvulibre-3.5.28 and earlier. A Stack overflow in function DJVU::DjVuDocument::get_djvu_file() via crafted djvu file may lead to application crash and other consequences.
+
+### CVE-2021-32490
+
+A flaw was found in djvulibre-3.5.28 and earlier. An out of bounds write in function DJVU::filter_bv() via crafted djvu file may lead to application crash and other consequences.
+
+### CVE-2021-32491
+
+A flaw was found in djvulibre-3.5.28 and earlier. An integer overflow in function render() in tools/ddjvu via crafted djvu file may lead to application crash and other consequences.
+
+### CVE-2021-32492
+
+A flaw was found in djvulibre-3.5.28 and earlier. An out of bounds read in function DJVU::DataPool::has_data() via crafted djvu file may lead to application crash and other consequences.
+
+### CVE-2021-32493
+
+A flaw was found in djvulibre-3.5.28 and earlier. A heap buffer overflow in function DJVU::GBitmap::decode() via crafted djvu file may lead to application crash and other consequences.
 
 -----
-Scanned versions: nixos-21.05: 2262d7863a6.
+Scanned versions: nixos-21.05: 2262d7863a6; nixos-unstable: 1905f5f2e55.
 
-Cc @talyz
+Cc @Anton-Latukha
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132113
+GitHub: https://github.com/NixOS/nixpkgs/issues/132114
