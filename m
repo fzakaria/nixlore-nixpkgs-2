@@ -1,35 +1,28 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just: fix aarch64 build
-Date: Fri, 30 Jul 2021 10:19:34 +0000
-Message-ID: <132055.patch.2ec9af0f0e88@nixpkgs.nixlore.dev>
-In-Reply-To: <132055@nixpkgs.nixlore.dev>
-References: <132055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhs-userenv: fix defaults on aarch64
+Date: Fri, 30 Jul 2021 10:24:20 +0000
+Message-ID: <132047.c889797803@nixpkgs.nixlore.dev>
+In-Reply-To: <132047@nixpkgs.nixlore.dev>
+References: <132047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132055/commits/2ec9af0f0e8817da55cb040ce2d1c1a0bb2f2c9f
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132047#issuecomment-889797803
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/just/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 132047` at c145ac7e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-index d7a2e7338592..cad2c7e1a18a 100644
---- a/pkgs/development/tools/just/default.nix
-+++ b/pkgs/development/tools/just/default.nix
-@@ -16,6 +16,12 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
- 
-+  postPatch = ''
-+    # this hard codes the compiler, which breaks the aarch64 in particular
-+    # we rather want to set the compiler ourself
-+    rm .cargo/config
-+  '';
-+
-   postInstall = ''
-     installManPage man/just.1
- 
+  1 package skipped due to time constraints:
+
+- plex
+
+  6 packages built successfully:
+
+- arduino-ci
+- arduino-cli
+- conda
+- esphome
+- platformio
+- shticker-book-unwritten
