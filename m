@@ -1,34 +1,37 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vial: 0.4 -> 0.4.1
-Date: Fri, 30 Jul 2021 09:00:53 +0000
-Message-ID: <132044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vial: 0.4 -> 0.4.1
+Date: Fri, 30 Jul 2021 09:00:54 +0000
+Message-ID: <132044.patch.235da6347623@nixpkgs.nixlore.dev>
+In-Reply-To: <132044@nixpkgs.nixlore.dev>
+References: <132044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132044/commits/235da63476237992738b9a8ac42b7d5ae15606e1
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updated package version and set the correct gpl2 license.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132044
-base-commit: 5eb192b1d4807f457c7ce10cef0474b3ce8fc5ee
+ pkgs/tools/misc/vial/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/vial/default.nix b/pkgs/tools/misc/vial/default.nix
+index c8d38d826d1f..f1295e2b9dc5 100644
+--- a/pkgs/tools/misc/vial/default.nix
++++ b/pkgs/tools/misc/vial/default.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchurl, appimageTools }:
+ let
+   name = "vial-${version}";
+-  version = "0.4";
++  version = "0.4.1";
+   pname = "Vial";
+ 
+   src = fetchurl {
+     url = "https://github.com/vial-kb/vial-gui/releases/download/v${version}/${pname}-v${version}-x86_64.AppImage";
+-    sha256 = "sha256-4EDEVSqjQ6Ybqx4BoNwE4pT5yFLYM05FBHc5deQU9f8=";
++    sha256 = "sha256-aN0wvgahWPNSXP/JmV1JWaEnARIOTyRdz1ko6eC7Y5s=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 { inherit name src; };
