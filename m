@@ -1,35 +1,49 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubikey-manager: 4.0.3 -> 4.0.5
-Date: Fri, 30 Jul 2021 23:01:59 +0000
-Message-ID: <132177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubikey-manager: 4.0.3 -> 4.0.5
+Date: Fri, 30 Jul 2021 23:02:00 +0000
+Message-ID: <132177.patch.fea6f5cd1907@nixpkgs.nixlore.dev>
+In-Reply-To: <132177@nixpkgs.nixlore.dev>
+References: <132177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132177/commits/fea6f5cd190790dbc2c77f65582e4b0e3385178a
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I also decided to grab the source from the github repository at https://github.com/Yubico/yubikey-manager, since this more easily lets users override the derivation to use their own versions or bump before things are moved up in nixpkgs. @benley @Mic92 Is there a reason were were pulling the source from https://developers.yubico.com/ instead? Is that preferred?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132177
-base-commit: ecc968543c6d2911303f32ad92b354661a0663d9
+ pkgs/tools/misc/yubikey-manager/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
+index ed4f76fa6270..cf2226cad54c 100644
+--- a/pkgs/tools/misc/yubikey-manager/default.nix
++++ b/pkgs/tools/misc/yubikey-manager/default.nix
+@@ -1,15 +1,20 @@
+-{ python3Packages, fetchurl, lib,
+-  yubikey-personalization, libu2f-host, libusb1 }:
++{ python3Packages, fetchFromGitHub, lib, yubikey-personalization, libu2f-host, libusb1 }:
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "yubikey-manager";
+-  version = "4.0.3";
++  version = "4.0.5";
+ 
+-  srcs = fetchurl {
+-    url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
+-    hash = "sha256-p7tv/bj6PMCnCU5j8Vhi60LxLiPmR1Cuf8xVdDVtZvQ=";
++  src = fetchFromGitHub {
++    repo = "yubikey-manager";
++    rev = version;
++    owner = "Yubico";
++    sha256 = "sha256:0ycp7k6lkxzqwkc16fifhyqaqi7hl3351pwddsn18r5l83jnzdn2";
+   };
+ 
++  format = "pyproject";
++
++  nativeBuildInputs = with python3Packages; [ poetry-core ];
++
+   propagatedBuildInputs =
+     with python3Packages; [
+       click
