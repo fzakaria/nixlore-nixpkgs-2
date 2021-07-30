@@ -1,42 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 104: tor-0.4.5.7: 3 advisories [7.5]
-Date: Fri, 30 Jul 2021 19:34:32 +0000
-Message-ID: <132160@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 104: wolfssl-4.7.0: 1 advisory [9.8]
+Date: Fri, 30 Jul 2021 19:34:33 +0000
+Message-ID: <132161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132161
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=tor&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=tor+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=wolfssl&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=wolfssl+in%3Apath&type=Code)
 
-* [x] [CVE-2021-34548](https://nvd.nist.gov/vuln/detail/CVE-2021-34548) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
-* [x] [CVE-2021-34549](https://nvd.nist.gov/vuln/detail/CVE-2021-34549) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
-* [x] [CVE-2021-34550](https://nvd.nist.gov/vuln/detail/CVE-2021-34550) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-37155](https://nvd.nist.gov/vuln/detail/CVE-2021-37155) CVSSv3=9.8 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-34548
+### CVE-2021-37155
 
-An issue was discovered in Tor before 0.4.6.5, aka TROVE-2021-003. An attacker can forge RELAY_END or RELAY_RESOLVED to bypass the intended access control for ending a stream.
-
-### CVE-2021-34549
-
-An issue was discovered in Tor before 0.4.6.5, aka TROVE-2021-005. Hashing is mishandled for certain retrieval of circuit data. Consequently. an attacker can trigger the use of an attacker-chosen circuit ID to cause algorithm inefficiency.
-
-### CVE-2021-34550
-
-An issue was discovered in Tor before 0.4.6.5, aka TROVE-2021-006. The v3 onion service descriptor parsing allows out-of-bounds memory access, and a client crash, via a crafted onion service descriptor
+wolfSSL 4.6.x through 4.7.x before 4.8.0 does not produce a failure outcome when the serial number in an OCSP request differs from the serial number in the OCSP response.
 
 -----
 Scanned versions: nixos-21.05: 2262d7863a6; nixos-unstable: 1905f5f2e55.
 
-Cc @joachifm
-Cc @phreedom
-Cc @prusnak
-Cc @thoughtpolice
+Cc @mcmtroffaes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132160
+GitHub: https://github.com/NixOS/nixpkgs/issues/132161
