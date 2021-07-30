@@ -1,151 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nix(Stable): 2.3.14 -> 2.3.15
-Date: Fri, 30 Jul 2021 15:03:44 +0000
-Message-ID: <132073.c889953442@nixpkgs.nixlore.dev>
-In-Reply-To: <132073@nixpkgs.nixlore.dev>
-References: <132073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] less: 581.2 -> 590
+Date: Fri, 30 Jul 2021 15:25:13 +0000
+Message-ID: <132081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132073#issuecomment-889953442
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132081
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132073` at de3a5732 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package marked as broken and skipped:
+https://www.greenwoodsoftware.com/less/news.590.html
 
-- nixui
+###### Things done
 
-  1 package failed to build:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- nix-exec <https://gist.github.com/b18b01712875d82f2ffea19b5a258260>
-
-  4 packages skipped due to time constraints:
-
-- haskellPackages.hercules-ci-agent
-- hercules-ci-agent
-- nix-index
-- nixos-install-tools
-
-  43 packages built successfully:
-
-- bundix
-- cabal2nix
-- cachix
-- crate2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- go2nix
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.nix-paths
-- haskellPackages.update-nix-fetchgit
-- libnixxml
-- nix (nixStable)
-- nix-bundle
-- nix-direnv
-- nix-doc
-- nix-du
-- nix-pin
-- nix-plugins
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-update
-- nix-update-source
-- nixStatic
-- nixos-generators
-- nixos-shell
-- python38Packages.nix-kernel
-- python38Packages.nixpkgs
-- python38Packages.pythonix
-- python39Packages.nix-kernel
-- python39Packages.nixpkgs
-- python39Packages.pythonix
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 132073` at de3a5732 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- nix-exec <https://gist.github.com/68ff8892213d70b41b0cce4d4f4e831d>
-
-  1 package skipped due to time constraints:
-
-- tests.trivial
-
-  54 packages built successfully:
-
-- bundix
-- cabal2nix
-- cachix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- go2nix
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.nix-paths
-- haskellPackages.update-nix-fetchgit
-- hercules-ci-agent
-- libnixxml
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- nix (nixStable)
-- nix-bundle
-- nix-direnv
-- nix-doc
-- nix-du
-- nix-index
-- nix-pin
-- nix-plugins
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-update
-- nix-update-source
-- nixStatic
-- nixos-generators
-- nixos-install-tools
-- nixos-rebuild
-- nixos-shell
-- nixui
-- python38Packages.nix-kernel
-- python38Packages.nixpkgs
-- python38Packages.pythonix
-- python39Packages.nix-kernel
-- python39Packages.nixpkgs
-- python39Packages.pythonix
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132081
+base-commit: b3ca5f904aa0f3341413f14e3bd8303a6acd39de
