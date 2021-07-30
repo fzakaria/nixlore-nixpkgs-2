@@ -1,35 +1,36 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] filezilla: 3.53.1 -> 3.55.0
-Date: Fri, 30 Jul 2021 23:32:27 +0000
-Message-ID: <132179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libfilezilla: 0.27.0 -> 0.30.0
+Date: Fri, 30 Jul 2021 23:32:28 +0000
+Message-ID: <132179.patch.a7f41de6bafc@nixpkgs.nixlore.dev>
+In-Reply-To: <132179@nixpkgs.nixlore.dev>
+References: <132179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132179/commits/a7f41de6bafc95088f8e5cc4d5ec872cffea5d10
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updated Filezilla to the latest version at the time of making this PR.
-Note: libfilezilla required an update as well in order for Filezilla to build successfully.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132179
-base-commit: ecc968543c6d2911303f32ad92b354661a0663d9
+ pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
+index c7d84d9d8af6..8107ff3c98ec 100644
+--- a/pkgs/development/libraries/libfilezilla/default.nix
++++ b/pkgs/development/libraries/libfilezilla/default.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libfilezilla";
+-  version = "0.27.0";
++  version = "0.30.0";
+ 
+   src = fetchurl {
+     url = "https://download.filezilla-project.org/${pname}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-c3ClGHyrNgqhubLA2njRrebjupN1tIKniF3OBNZJqXs=";
++    sha256 = "sha256-wW322s2y3tT24FFBtGge2pGloboFKQCiSp+E5lpQ3EA=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
