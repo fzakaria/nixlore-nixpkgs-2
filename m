@@ -1,27 +1,27 @@
-From: "juliosueiras" <juliosueiras@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Add NordVPN Package and Module
-Date: Fri, 30 Jul 2021 19:24:24 +0000
-Message-ID: <132082.rc680172291@nixpkgs.nixlore.dev>
-In-Reply-To: <132082.rc680116480@nixpkgs.nixlore.dev>
-References: <132082@nixpkgs.nixlore.dev> <132082.rc680116480@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.5.2_=E2=86=92_1.6.2?=
+Date: Fri, 30 Jul 2021 19:25:34 +0000
+Message-ID: <132060.rc680172844@nixpkgs.nixlore.dev>
+In-Reply-To: <132060.rc679899030@nixpkgs.nixlore.dev>
+References: <132060@nixpkgs.nixlore.dev> <132060.rc679899030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132082#discussion_r680172291
-X-GitHub-Login: juliosueiras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132060#discussion_r680172844
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nordvpn.nix b/nixos/modules/services/networking/nordvpn.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+> @@ -15,23 +17,28 @@
 > [...]
-> +        ExecStart = "${cfg.package}/bin/nordvpnd";
-> +        NonBlocking = "true";
-> +        KillMode = "process";
-> +        Restart = "on-failure";
-> +        RestartSec = "5";
-> +        Group = "nordvpn";
-> +      };
-> +    };
+>    src = fetchFromGitHub {
+>      owner = "skyjake";
+>      repo = "lagrange";
+>      rev = "v${version}";
+> -    sha256 = "sha256-NjiTjY2YuxUs/Wny7aDqHGw/2ML1fenjHrl089rLXFI=";
+> +    sha256 = "sha256-WBG9xmkBdycKR6Eg6ljH0/JK2jxL+37oycvkM3L34wU=";
+>      fetchSubmodules = true;
+>    };
 
-using something like lndir?
+Imagine he's just suggesting a belt-and-braces approach.
