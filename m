@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libffcall: 2.1 -> 2.2
-Date: Thu, 29 Jul 2021 13:52:21 +0000
-Message-ID: <111207.merged.1627566741@nixpkgs.nixlore.dev>
-In-Reply-To: <111207@nixpkgs.nixlore.dev>
-References: <111207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findutils: 4.7.0 -> 4.8.0
+Date: Fri, 30 Jul 2021 02:08:43 +0000
+Message-ID: <111205.c889575499@nixpkgs.nixlore.dev>
+In-Reply-To: <111205@nixpkgs.nixlore.dev>
+References: <111205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111207
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111205#issuecomment-889575499
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0c3961c544b9d8a7ae16c6d20ff22ad39a78da5.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
