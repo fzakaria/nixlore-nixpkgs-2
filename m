@@ -1,38 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 1.20.2 -> 1.20.3
-Date: Fri, 30 Jul 2021 08:14:50 +0000
-Message-ID: <132036.patch.6660b6b8cc1a@nixpkgs.nixlore.dev>
-In-Reply-To: <132036@nixpkgs.nixlore.dev>
-References: <132036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] cmake: Fix embedded curl on darwin
+Date: Fri, 30 Jul 2021 08:15:02 +0000
+Message-ID: <131969.rc679739424@nixpkgs.nixlore.dev>
+In-Reply-To: <131969.rc679724170@nixpkgs.nixlore.dev>
+References: <131969@nixpkgs.nixlore.dev> <131969.rc679724170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132036/commits/6660b6b8cc1a8393073b2a3f43eac77e5495e687
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131969#discussion_r679739424
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+> @@ -51,7 +52,8 @@ stdenv.mkDerivation rec {
+>      ++ lib.optionals useSharedLibraries [ bzip2 curlMinimal expat libarchive xz zlib libuv rhash ]
+>      ++ lib.optional useOpenSSL openssl
+>      ++ lib.optional useNcurses ncurses
+> -    ++ lib.optional withQt5 qtbase;
+> +    ++ lib.optional withQt5 qtbase
+> +    ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.SystemConfiguration;
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 48c656acf4bf..e38f0d48b9b7 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -16,13 +16,13 @@ let
- in
- with python.pkgs; buildPythonApplication rec {
-   pname = "esphome";
--  version = "1.20.2";
-+  version = "1.20.3";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-th0UJsLTJ8fAgiIv3HvNrbigFwoJO7gEXObYFV3c3WA=";
-+    sha256 = "1sx2ky7860d8rjfxpbwb176n33icz6q82w4wgd5qr3ldrfjn58vn";
-   };
- 
-   patches = [
+You need to add something like to https://github.com/NixOS/nixpkgs/blob/9811793e37e41b267a2c2bc2f8315e8d4910ecb3/pkgs/build-support/rust/default-crate-overrides.nix#L7 to all-packages.
