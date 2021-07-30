@@ -1,32 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.9166 -> 9.0.9297
-Date: Fri, 30 Jul 2021 08:55:49 +0000
-Message-ID: <132041.c889746208@nixpkgs.nixlore.dev>
-In-Reply-To: <132041@nixpkgs.nixlore.dev>
-References: <132041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 1.20.2 -> 1.20.3
+Date: Fri, 30 Jul 2021 08:59:05 +0000
+Message-ID: <132036.merged.1627635545@nixpkgs.nixlore.dev>
+In-Reply-To: <132036@nixpkgs.nixlore.dev>
+References: <132036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132041#issuecomment-889746208
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132036
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- python38Packages.ailment
-- python38Packages.angr
-- python38Packages.angrop
-- python38Packages.archinfo
-- python38Packages.claripy
-- python38Packages.cle
-- python38Packages.pyvex
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.angrop
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
+Merged into master as 5eb192b1d4807f457c7ce10cef0474b3ce8fc5ee.
