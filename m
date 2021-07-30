@@ -1,35 +1,45 @@
-From: "kidonng" <kidonng@users.noreply.github.com>
+From: "Kid" <44045911+kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] less: 581.2 -> 590
-Date: Fri, 30 Jul 2021 15:25:13 +0000
-Message-ID: <132081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] less: 581.2 -> 590
+Date: Fri, 30 Jul 2021 15:25:14 +0000
+Message-ID: <132081.patch.89e43d4739cb@nixpkgs.nixlore.dev>
+In-Reply-To: <132081@nixpkgs.nixlore.dev>
+References: <132081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132081/commits/89e43d4739cb7d6a302631132135acb1fa631852
 X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.greenwoodsoftware.com/less/news.590.html
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132081
-base-commit: b3ca5f904aa0f3341413f14e3bd8303a6acd39de
+ pkgs/tools/misc/less/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/less/default.nix b/pkgs/tools/misc/less/default.nix
+index d63861ace331..9c5a4b1568be 100644
+--- a/pkgs/tools/misc/less/default.nix
++++ b/pkgs/tools/misc/less/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "less";
+-  version = "581.2";
++  version = "590";
+ 
+   src = fetchurl {
+     url = "https://www.greenwoodsoftware.com/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "0fyqslvrasv19qjvqrwfwz2n7mnm93y61x9bcx09ga90mxyb8d6f";
++    sha256 = "044fl3izmsi8n1vqzsqdp65q0qyyn5kmsg4sk7id0mxzx15zbbba";
+   };
+ 
+   configureFlags = [ "--sysconfdir=/etc" ] # Look for ‘sysless’ in /etc.
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.greenwoodsoftware.com/less/";
+     description = "A more advanced file pager than ‘more’";
+     platforms = platforms.unix;
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ eelco dtzWill ];
+   };
+ }
