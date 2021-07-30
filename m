@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] droidcam: 1.7.3 -> 1.8.0
-Date: Fri, 30 Jul 2021 07:46:53 +0000
-Message-ID: <132033.patch.6eade3f79291@nixpkgs.nixlore.dev>
-In-Reply-To: <132033@nixpkgs.nixlore.dev>
-References: <132033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] cmake: Fix embedded curl on darwin
+Date: Fri, 30 Jul 2021 07:49:26 +0000
+Message-ID: <131969.rc679724170@nixpkgs.nixlore.dev>
+In-Reply-To: <131969.patch.40f6c13c6869@nixpkgs.nixlore.dev>
+References: <131969@nixpkgs.nixlore.dev> <131969.patch.40f6c13c6869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132033/commits/6eade3f79291ad582a055f92fc1748dc56be86d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131969#discussion_r679724170
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/droidcam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+> @@ -51,7 +52,8 @@ stdenv.mkDerivation rec {
+>      ++ lib.optionals useSharedLibraries [ bzip2 curlMinimal expat libarchive xz zlib libuv rhash ]
+>      ++ lib.optional useOpenSSL openssl
+>      ++ lib.optional useNcurses ncurses
+> -    ++ lib.optional withQt5 qtbase;
+> +    ++ lib.optional withQt5 qtbase
+> +    ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.SystemConfiguration;
 
-diff --git a/pkgs/applications/video/droidcam/default.nix b/pkgs/applications/video/droidcam/default.nix
-index 38d3d6304c68..4284d6dbf9f6 100644
---- a/pkgs/applications/video/droidcam/default.nix
-+++ b/pkgs/applications/video/droidcam/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "droidcam";
--  version = "1.7.3";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "aramg";
-     repo = "droidcam";
-     rev = "v${version}";
--    sha256 = "sha256-Ok8FJweSzmewjYzfBJQ28xGHKK/Y32ng1hOCPVwc8eU=";
-+    sha256 = "sha256-A8FHTAeDFaSDp5Bnfv5NmCC7xIFAw3IcHSD4hZp4vwU=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    ++ lib.optional stdenv.isDarwin SystemConfiguration;
+```
+We don't use darwin as an input for frameworks.
