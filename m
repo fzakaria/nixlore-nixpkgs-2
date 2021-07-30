@@ -1,33 +1,31 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] algol68g: Trivial fix in patch
-Date: Fri, 30 Jul 2021 17:36:08 +0000
-Message-ID: <132093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] algol68g: Trivial fix in patch
+Date: Fri, 30 Jul 2021 17:36:09 +0000
+Message-ID: <132093.patch.0ddbf92e95b7@nixpkgs.nixlore.dev>
+In-Reply-To: <132093@nixpkgs.nixlore.dev>
+References: <132093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132093/commits/0ddbf92e95b705633d8edc577e019febb130a4d8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132093
-base-commit: 0c093cc4284bba91bfed58fba6706b77f2b875cf
+ .../compilers/algol68g/0001-plotutils-png-support.diff          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/algol68g/0001-plotutils-png-support.diff b/pkgs/development/compilers/algol68g/0001-plotutils-png-support.diff
+index beb3cb1c8bbe..14e7ccd56244 100644
+--- a/pkgs/development/compilers/algol68g/0001-plotutils-png-support.diff
++++ b/pkgs/development/compilers/algol68g/0001-plotutils-png-support.diff
+@@ -9,7 +9,7 @@ diff -Naur algol68g-2.8.4-old/source/plotutils.c algol68g-2.8.4-new/source/plotu
+ -/*------------------------------------+
+ -| Supported plotter type - pseudo GIF |
+ -+------------------------------------*/
+-+  } else if (!strcmp (device_type, "gif") || !strcmp (device_type, "gif")) {
+++  } else if (!strcmp (device_type, "gif") || !strcmp (device_type, "png")) {
+ +/*-------------------------------------------+
+ +| Supported plotter type - pseudo GIF or PNG |
+ ++-------------------------------------------*/
