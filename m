@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: rust: add missing semicolon
-Date: Fri, 30 Jul 2021 12:59:31 +0000
-Message-ID: <132039.merged.1627649971@nixpkgs.nixlore.dev>
-In-Reply-To: <132039@nixpkgs.nixlore.dev>
-References: <132039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: Fix update.pl script for MPS and update
+Date: Fri, 30 Jul 2021 13:00:50 +0000
+Message-ID: <132043.rc679906565@nixpkgs.nixlore.dev>
+In-Reply-To: <132043.rc679896099@nixpkgs.nixlore.dev>
+References: <132043@nixpkgs.nixlore.dev> <132043.rc679896099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132039
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132043#discussion_r679906565
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 540377bc134ef1975ac56d6ad7565bd3e362a1ef.
+> diff --git a/pkgs/applications/editors/jetbrains/common.nix b/pkgs/applications/editors/jetbrains/common.nix
+> @@ -52,7 +52,7 @@ with stdenv; lib.makeOverridable mkDerivation rec {
+>        }
+>  
+>        interpreter=$(echo ${stdenv.glibc.out}/lib/ld-linux*.so.2)
+> -      if [ "${stdenv.hostPlatform.system}" == "x86_64-linux" ]; then
+> +      if [ "${stdenv.hostPlatform.system}" == "x86_64-linux" -a -e bin/fsnotifier64 ]; then
+
+applied.
