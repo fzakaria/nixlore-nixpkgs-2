@@ -1,15 +1,21 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove thin provisioning tools dependency from lvm2
-Date: Thu, 29 Jul 2021 09:02:46 +0000
-Message-ID: <121389.c888940530@nixpkgs.nixlore.dev>
-In-Reply-To: <121389@nixpkgs.nixlore.dev>
-References: <121389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
+Date: Fri, 30 Jul 2021 08:19:56 +0000
+Message-ID: <121518.c889725460@nixpkgs.nixlore.dev>
+In-Reply-To: <121518@nixpkgs.nixlore.dev>
+References: <121518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121389#issuecomment-888940530
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-889725460
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would have been nice to have the adjusted commit message, because as is, it might mislead people.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
