@@ -1,57 +1,35 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 104: gitlab-14.0.5: 6 advisories [7.5]
-Date: Fri, 30 Jul 2021 19:27:24 +0000
-Message-ID: <132120@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 104: glibc-2.32-48: 2 advisories [9.8]
+Date: Fri, 30 Jul 2021 19:27:25 +0000
+Message-ID: <132121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132121
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=gitlab&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gitlab+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=glibc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=glibc+in%3Apath&type=Code)
 
-* [x] [CVE-2021-22200](https://nvd.nist.gov/vuln/detail/CVE-2021-22200) CVSSv3=7.5 (nixos-21.05)
-* [x] [CVE-2021-22201](https://nvd.nist.gov/vuln/detail/CVE-2021-22201) CVSSv3=6.5 (nixos-21.05)
-* [x] [CVE-2021-22196](https://nvd.nist.gov/vuln/detail/CVE-2021-22196) CVSSv3=5.4 (nixos-21.05)
-* [x] [CVE-2021-22197](https://nvd.nist.gov/vuln/detail/CVE-2021-22197) CVSSv3=4.3 (nixos-21.05)
-* [x] [CVE-2021-22198](https://nvd.nist.gov/vuln/detail/CVE-2021-22198) CVSSv3=4.3 (nixos-21.05)
-* [x] [CVE-2021-32823](https://nvd.nist.gov/vuln/detail/CVE-2021-32823) CVSSv3=3.7 (nixos-21.05)
+* [x] [CVE-2021-33574](https://nvd.nist.gov/vuln/detail/CVE-2021-33574) CVSSv3=9.8 (nixos-21.05)
+* [x] [CVE-2021-27645](https://nvd.nist.gov/vuln/detail/CVE-2021-27645) CVSSv3=2.5 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-22200
+### CVE-2021-33574
 
-An issue has been discovered in GitLab CE/EE affecting all versions starting with 12.6. Under a special condition it was possible to access data of an internal repository through a public project fork as an anonymous user.
+The mq_notify function in the GNU C Library (aka glibc) versions 2.32 and 2.33 has a use-after-free. It may use the notification thread attributes object (passed through its struct sigevent parameter) after it has been freed by the caller, leading to a denial of service (application crash) or possibly unspecified other impact.
 
-### CVE-2021-22201
+### CVE-2021-27645
 
-An issue has been discovered in GitLab CE/EE affecting all versions starting from 13.9. A specially crafted import file could read files on the server.
-
-### CVE-2021-22196
-
-An issue has been discovered in GitLab CE/EE affecting all versions starting from 13.4. It was possible to exploit a stored cross-site-scripting in merge request via a specifically crafted branch name.
-
-### CVE-2021-22197
-
-An issue has been discovered in GitLab CE/EE affecting all versions starting from 10.6 where an infinite loop exist when an authenticated user with specific rights access a MR having source and target branch pointing to each other
-
-### CVE-2021-22198
-
-An issue has been discovered in GitLab CE/EE affecting all versions from 13.8 and above allowing an authenticated user to delete incident metric images of public projects.
-
-### CVE-2021-32823
-
-In the bindata RubyGem before version 2.4.10 there is a potential denial-of-service vulnerability. In affected versions it is very slow for certain classes in BinData to be created. For example BinData::Bit100000, BinData::Bit100001, BinData::Bit100002, BinData::Bit<N>. In combination with <user_input>.constantize there is a potential for a CPU-based DoS. In version 2.4.10 bindata improved the creation time of Bits and Integers.
+The nameserver caching daemon (nscd) in the GNU C Library (aka glibc or libc6) 2.29 through 2.33, when processing a request for netgroup lookup, may crash due to a double-free, potentially resulting in degraded service or Denial of Service on the local system. This is related to netgroupcache.c.
 
 -----
 Scanned versions: nixos-21.05: 2262d7863a6.
 
-Cc @fpletz
-Cc @globin
-Cc @krav
-Cc @talyz
+Cc @edolstra
+Cc @ma27
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132120
+GitHub: https://github.com/NixOS/nixpkgs/issues/132121
