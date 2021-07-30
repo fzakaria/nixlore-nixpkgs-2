@@ -1,73 +1,33 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_lagrange:_1.5.2_=E2=86=92_1.6.2?=
-Date: Fri, 30 Jul 2021 11:12:14 +0000
-Message-ID: <132060.patch.f8634b5d9527@nixpkgs.nixlore.dev>
-In-Reply-To: <132060@nixpkgs.nixlore.dev>
-References: <132060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cone: init at unstable-2021-07-25
+Date: Fri, 30 Jul 2021 11:36:24 +0000
+Message-ID: <132061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132060/commits/f8634b5d952787f395def53353c51a01329e80f3
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132061
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/lagrange/default.nix  | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
-index f15cf6c81b46..9f3a27e22b5a 100644
---- a/pkgs/applications/networking/browsers/lagrange/default.nix
-+++ b/pkgs/applications/networking/browsers/lagrange/default.nix
-@@ -4,6 +4,8 @@
- , nix-update-script
- , cmake
- , pkg-config
-+, fribidi
-+, harfbuzz
- , libunistring
- , mpg123
- , openssl
-@@ -15,27 +17,36 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lagrange";
--  version = "1.5.2";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "skyjake";
-     repo = "lagrange";
-     rev = "v${version}";
--    sha256 = "sha256-NjiTjY2YuxUs/Wny7aDqHGw/2ML1fenjHrl089rLXFI=";
-+    sha256 = "sha256-YTWVBQt0X12UDFJv/rPBqlIBC4iXSvpdYi/HIl+BPxc=";
-     fetchSubmodules = true;
-   };
- 
-+  postPatch = ''
-+    rm -r lib/fribidi lib/harfbuzz
-+  '';
-+
-   nativeBuildInputs = [ cmake pkg-config ];
- 
--  buildInputs = [ libunistring mpg123 openssl pcre SDL2 zlib ]
-+  buildInputs = [ fribidi harfbuzz libunistring mpg123 openssl pcre SDL2 zlib ]
-     ++ lib.optional stdenv.isDarwin AppKit;
- 
-   hardeningDisable = lib.optional (!stdenv.cc.isClang) "format";
- 
--  installPhase = if stdenv.isDarwin then ''
-+  cmakeFlags = [
-+    "-DENABLE_HARFBUZZ_MINIMAL:BOOL=OFF"
-+    "-DENABLE_FRIBIDI_BUILD:BOOL=OFF"
-+  ];
-+
-+  installPhase = lib.optionalString stdenv.isDarwin ''
-     mkdir -p $out/Applications
-     mv Lagrange.app $out/Applications
--  '' else null;
-+  '';
- 
-   passthru = {
-     updateScript = nix-update-script {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132061
+base-commit: bed52081e58807a23fcb2df38a3f865a2f37834e
