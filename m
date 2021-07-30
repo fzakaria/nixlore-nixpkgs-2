@@ -1,35 +1,151 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.QuickChick: add optional version parameter
-Date: Fri, 30 Jul 2021 15:03:03 +0000
-Message-ID: <132080.patch.b8315c660b09@nixpkgs.nixlore.dev>
-In-Reply-To: <132080@nixpkgs.nixlore.dev>
-References: <132080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nix(Stable): 2.3.14 -> 2.3.15
+Date: Fri, 30 Jul 2021 15:03:44 +0000
+Message-ID: <132073.c889953442@nixpkgs.nixlore.dev>
+In-Reply-To: <132073@nixpkgs.nixlore.dev>
+References: <132073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132080/commits/b8315c660b0973ce4d036cb5ce1a2bf419bf5463
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132073#issuecomment-889953442
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the only package in coqPackages for which it was forgotten.
----
- pkgs/development/coq-modules/QuickChick/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 132073` at de3a5732 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/coq-modules/QuickChick/default.nix b/pkgs/development/coq-modules/QuickChick/default.nix
-index 6490391eb636..3a629421d6b6 100644
---- a/pkgs/development/coq-modules/QuickChick/default.nix
-+++ b/pkgs/development/coq-modules/QuickChick/default.nix
-@@ -1,9 +1,10 @@
--{ lib, mkCoqDerivation, coq, ssreflect, coq-ext-lib, simple-io }:
-+{ lib, mkCoqDerivation, coq, ssreflect, coq-ext-lib, simple-io, version ? null }:
- with lib;
- let recent = versions.isGe "8.7" coq.coq-version; in
- mkCoqDerivation {
-   pname = "QuickChick";
-   owner = "QuickChick";
-+  inherit version;
-   defaultVersion = with versions; switch [ coq.coq-version ssreflect.version ] [
-       { cases = [ "8.13" pred.true  ]; out = "1.5.0"; }
-       { cases = [ "8.12" pred.true  ]; out = "1.4.0"; }
+  1 package marked as broken and skipped:
+
+- nixui
+
+  1 package failed to build:
+
+- nix-exec <https://gist.github.com/b18b01712875d82f2ffea19b5a258260>
+
+  4 packages skipped due to time constraints:
+
+- haskellPackages.hercules-ci-agent
+- hercules-ci-agent
+- nix-index
+- nixos-install-tools
+
+  43 packages built successfully:
+
+- bundix
+- cabal2nix
+- cachix
+- crate2nix
+- dep2nix
+- dydisnix
+- fusionInventory
+- go2nix
+- haskellPackages.cachix
+- haskellPackages.hercules-ci-cnix-expr
+- haskellPackages.hercules-ci-cnix-store
+- haskellPackages.nix-paths
+- haskellPackages.update-nix-fetchgit
+- libnixxml
+- nix (nixStable)
+- nix-bundle
+- nix-direnv
+- nix-doc
+- nix-du
+- nix-pin
+- nix-plugins
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-serve
+- nix-update
+- nix-update-source
+- nixStatic
+- nixos-generators
+- nixos-shell
+- python38Packages.nix-kernel
+- python38Packages.nixpkgs
+- python38Packages.pythonix
+- python39Packages.nix-kernel
+- python39Packages.nixpkgs
+- python39Packages.pythonix
+- update-nix-fetchgit
+- vgo2nix
+- vulnix
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 132073` at de3a5732 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- nix-exec <https://gist.github.com/68ff8892213d70b41b0cce4d4f4e831d>
+
+  1 package skipped due to time constraints:
+
+- tests.trivial
+
+  54 packages built successfully:
+
+- bundix
+- cabal2nix
+- cachix
+- common-updater-scripts
+- crate2nix
+- crystal2nix
+- dep2nix
+- dydisnix
+- fusionInventory
+- go2nix
+- haskellPackages.cachix
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-cnix-expr
+- haskellPackages.hercules-ci-cnix-store
+- haskellPackages.nix-paths
+- haskellPackages.update-nix-fetchgit
+- hercules-ci-agent
+- libnixxml
+- lispPackages.quicklisp-to-nix
+- lispPackages.quicklisp-to-nix-system-info
+- nix (nixStable)
+- nix-bundle
+- nix-direnv
+- nix-doc
+- nix-du
+- nix-index
+- nix-pin
+- nix-plugins
+- nix-prefetch
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-serve
+- nix-update
+- nix-update-source
+- nixStatic
+- nixos-generators
+- nixos-install-tools
+- nixos-rebuild
+- nixos-shell
+- nixui
+- python38Packages.nix-kernel
+- python38Packages.nixpkgs
+- python38Packages.pythonix
+- python39Packages.nix-kernel
+- python39Packages.nixpkgs
+- python39Packages.pythonix
+- update-nix-fetchgit
+- vgo2nix
+- vulnix
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
