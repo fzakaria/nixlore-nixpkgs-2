@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minecraft-server: add ops (operators) option
-Date: Fri, 30 Jul 2021 02:08:46 +0000
-Message-ID: <107308.c889575512@nixpkgs.nixlore.dev>
-In-Reply-To: <107308@nixpkgs.nixlore.dev>
-References: <107308@nixpkgs.nixlore.dev>
+Subject: Re: Fractal broken on darwin
+Date: Fri, 30 Jul 2021 05:08:44 +0000
+Message-ID: <107463.c889631799@nixpkgs.nixlore.dev>
+In-Reply-To: <107463@nixpkgs.nixlore.dev>
+References: <107463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107308#issuecomment-889575512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107463#issuecomment-889631799
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
