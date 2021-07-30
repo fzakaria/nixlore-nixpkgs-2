@@ -1,15 +1,15 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openafs: 1.8.7 -> 1.8.8
-Date: Fri, 30 Jul 2021 16:07:44 +0000
-Message-ID: <132007.c889993623@nixpkgs.nixlore.dev>
-In-Reply-To: <132007@nixpkgs.nixlore.dev>
-References: <132007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rott: init at 1.1.2
+Date: Fri, 30 Jul 2021 16:09:43 +0000
+Message-ID: <131864.merged.1627661383@nixpkgs.nixlore.dev>
+In-Reply-To: <131864@nixpkgs.nixlore.dev>
+References: <131864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132007#issuecomment-889993623
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131864
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested the client on a 5.10.37 kernel, it works.
+Merged into master as 00486ec99e7b5692d3b0cf554097f5e482d163bf.
