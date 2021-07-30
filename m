@@ -1,31 +1,33 @@
 From: "Tristan Gosselin-Hane" <starcraft66@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] multimc: change license to asl20
-Date: Fri, 30 Jul 2021 00:22:26 +0000
-Message-ID: <132008.patch.9a8f5b712fa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] multimc: don't re-distribute package
+Date: Fri, 30 Jul 2021 00:22:27 +0000
+Message-ID: <132008.patch.8dfddb341eba@nixpkgs.nixlore.dev>
 In-Reply-To: <132008@nixpkgs.nixlore.dev>
 References: <132008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132008/commits/9a8f5b712fa5beb86659dd1f2d0a830c16f4cfc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132008/commits/8dfddb341ebaf718904722692dbbcd1d5d9d5e12
 X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes NixOS#131983
 ---
- pkgs/games/multimc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/multimc/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
-index aa32efaa9402..7ccafd2b8600 100644
+index 7ccafd2b8600..8e72b9588561 100644
 --- a/pkgs/games/multimc/default.nix
 +++ b/pkgs/games/multimc/default.nix
-@@ -43,7 +43,7 @@ in mkDerivation rec {
-       Allows you to have multiple, separate instances of Minecraft (each with their own mods, texture packs, saves, etc) and helps you manage them and their associated options with a simple interface.
+@@ -44,6 +44,9 @@ in mkDerivation rec {
      '';
      platforms = platforms.linux;
--    license = licenses.lgpl21Plus;
-+    license = licenses.asl20;
+     license = licenses.asl20;
++    # upstream don't want us to re-distribute this application:
++    # https://github.com/NixOS/nixpkgs/issues/131983
++    hydraPlatforms = [];
      maintainers = with maintainers; [ cleverca22 starcraft66 ];
    };
  }
