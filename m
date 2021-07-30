@@ -1,27 +1,41 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-grpc-web: init at 1.2.1
-Date: Fri, 30 Jul 2021 18:57:09 +0000
-Message-ID: <132095.rc680158057@nixpkgs.nixlore.dev>
-In-Reply-To: <132095.patch.970b2d4c1052@nixpkgs.nixlore.dev>
-References: <132095@nixpkgs.nixlore.dev> <132095.patch.970b2d4c1052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/systems/platforms: armv7l-hf-multiplatform: fix kernel build
+Date: Fri, 30 Jul 2021 18:57:31 +0000
+Message-ID: <132096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132095#discussion_r680158057
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132096
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/protoc-gen-grpc-web/default.nix b/pkgs/development/tools/protoc-gen-grpc-web/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +      name = "add-prefix";
-> +      url = "https://patch-diff.githubusercontent.com/raw/grpc/grpc-web/pull/1107.patch";
-> +      sha256 = "sha256-RNrg/ltdu9whAdfBrObiKvL8ebv22SkT/9HspHL940U=";
-> +    })
-> +  ];
-> +
-> +  postPatch = ''
-> +    cd ./javascript/net/grpc/web/
+###### Motivation for this change
 
-Is there a better way to change dir or to have `fetchFromGithub` only keep the `./javascript/net/grpc/web/` subdir?
+`autoModules` triggers a build system bug where `ks8851_mll` needs to be built-in if `ks8851` is also built-in, otherwise the build fails with:
+```
+/nix/store/1h06pyav8h6vf3gvycmw8h5r1w7vk5nv-armv7l-unknown-linux-gnueabihf-binutils-2.35.1/bin/armv7l-unknown-linux-gnueabihf-ld: drivers/net/ethernet/micrel/ks8851_common.o: in function `ks8851_probe_common':
+ks8851_common.c:(.text+0x16d0): undefined reference to `__this_module'
+/nix/store/1h06pyav8h6vf3gvycmw8h5r1w7vk5nv-armv7l-unknown-linux-gnueabihf-binutils-2.35.1/bin/armv7l-unknown-linux-gnueabihf-ld: ks8851_common.c:(.text+0x16d4): undefined reference to `__this_module'
+```
+There was a [patch](https://lore.kernel.org/netdev/20210116164828.40545-1-marex@denx.de/T/) proposed to fix this a while ago, but it has not been accepted.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132096
+base-commit: 40c20baacdbda70e7ac34f108634d4476010b2ee
