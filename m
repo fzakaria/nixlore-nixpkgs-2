@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] nixos/bird: fix bird/bird6 description
-Date: Fri, 30 Jul 2021 06:44:42 +0000
-Message-ID: <132028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bird: fix bird/bird6 description
+Date: Fri, 30 Jul 2021 06:44:43 +0000
+Message-ID: <132011.c889669075@nixpkgs.nixlore.dev>
+In-Reply-To: <132011@nixpkgs.nixlore.dev>
+References: <132011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132011#issuecomment-889669075
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #132011.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/132028
-base-commit: 15379213a4bd7f91605418f0b9d74653ee4cea10
+Successfully created backport PR #132028 for `release-21.05`.
