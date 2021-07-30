@@ -1,15 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent: 3.31.0 -> 3.32.0
-Date: Fri, 30 Jul 2021 13:37:13 +0000
-Message-ID: <132022.merged.1627652233@nixpkgs.nixlore.dev>
-In-Reply-To: <132022@nixpkgs.nixlore.dev>
-References: <132022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.12.16 -> 0.12.17
+Date: Fri, 30 Jul 2021 14:07:02 +0000
+Message-ID: <132035.c889917112@nixpkgs.nixlore.dev>
+In-Reply-To: <132035@nixpkgs.nixlore.dev>
+References: <132035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132022
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132035#issuecomment-889917112
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8575d242979c1a0e71bd19481e770517e8fd9d9e.
+Result of `nixpkgs-review pr 132035` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- esbuild
+- netlify-cli
