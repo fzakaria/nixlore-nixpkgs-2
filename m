@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Fri, 30 Jul 2021 08:27:15 +0000
-Message-ID: <131928.c889729836@nixpkgs.nixlore.dev>
-In-Reply-To: <131928@nixpkgs.nixlore.dev>
-References: <131928@nixpkgs.nixlore.dev>
+Subject: python: generate reproducible .pyc files
+Date: Fri, 30 Jul 2021 08:27:37 +0000
+Message-ID: <132037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928#issuecomment-889729836
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132037
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted the cmake update, cancelled jobs, and started new evaluation.
+When https://nixpk.gs/pr-tracker.html?pr=120858 makes it to nixos-unstable, we expect the python3 package might become unreproducible again: there were some successful rebuilds reported in #120858 , but we expect to still be affected by the upstream problem at https://bugs.python.org/issue37596 .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132037
