@@ -1,35 +1,36 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "Greizgh" <greizgh@ephax.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chirp: 20200807 -> 20210724
-Date: Fri, 30 Jul 2021 20:49:18 +0000
-Message-ID: <132166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chirp: 20200807 -> 20210724
+Date: Fri, 30 Jul 2021 20:49:19 +0000
+Message-ID: <132166.patch.c8de54957257@nixpkgs.nixlore.dev>
+In-Reply-To: <132166@nixpkgs.nixlore.dev>
+References: <132166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132166/commits/c8de54957257a810ed019c883f5bdd9e2fc0fe47
 X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates chirp to the latest available version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132166
-base-commit: ca5d520a0fa87e80c871a105d21dff3e9af3e57d
+ pkgs/applications/radio/chirp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/radio/chirp/default.nix b/pkgs/applications/radio/chirp/default.nix
+index e9b446dc5847..2e4b3b30d225 100644
+--- a/pkgs/applications/radio/chirp/default.nix
++++ b/pkgs/applications/radio/chirp/default.nix
+@@ -4,11 +4,11 @@
+ }:
+ python2.pkgs.buildPythonApplication rec {
+   pname = "chirp-daily";
+-  version = "20200807";
++  version = "20210724";
+ 
+   src = fetchurl {
+     url = "https://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${pname}-${version}.tar.gz";
+-    sha256 = "60b682793698e6427ad485546eae3a044b8290a220f190633158a2fb0e942fa0";
++    sha256 = "0wddzls7r0l5b8vvljnmrj5lmmp7zkzl4h73pyigyf9nbhaklybb";
+   };
+ 
+   propagatedBuildInputs = with python2.pkgs; [
