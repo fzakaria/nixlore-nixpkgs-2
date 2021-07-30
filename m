@@ -1,37 +1,38 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heisenbridge: 0.99.1 -> 0.99.8
-Date: Fri, 30 Jul 2021 15:52:34 +0000
-Message-ID: <132086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heisenbridge: 0.99.1 -> 0.99.8
+Date: Fri, 30 Jul 2021 15:52:35 +0000
+Message-ID: <132086.patch.6c9dba48b115@nixpkgs.nixlore.dev>
+In-Reply-To: <132086@nixpkgs.nixlore.dev>
+References: <132086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132086/commits/6c9dba48b115e13b60751f911fde86b7099ee6fd
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/hifi/heisenbridge/releases/tag/v0.99.8
-
-###### Things done
-
-Running this on my server and seems to work.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132086
-base-commit: 44b0d80303d55c38210785a474e92a7e01e133c3
+ pkgs/servers/heisenbridge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
+index 638dba8f56c7..2a97d817d9e2 100644
+--- a/pkgs/servers/heisenbridge/default.nix
++++ b/pkgs/servers/heisenbridge/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "heisenbridge";
+-  version = "0.99.1";
++  version = "0.99.8";
+ 
+   src = fetchFromGitHub {
+     owner = "hifi";
+     repo = "heisenbridge";
+     rev = "v${version}";
+-    sha256 = "sha256-v3ji450YFxMiyBOb4DuDJDvAGKhWYSSQ8kBB51r97PE=";
++    sha256 = "sha256-NUSAOixU93z77QeVAua6yNk+/eDRreS5Hv1btBWh3gs=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
