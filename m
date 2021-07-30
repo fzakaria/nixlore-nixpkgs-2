@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jahkeup" <jahkeup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] free42: 3.0.5 -> 3.0.6
-Date: Fri, 30 Jul 2021 22:20:55 +0000
-Message-ID: <132175.patch.531cd69bcd63@nixpkgs.nixlore.dev>
-In-Reply-To: <132175@nixpkgs.nixlore.dev>
-References: <132175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripcord: 0.4.28 -> 0.4.29
+Date: Fri, 30 Jul 2021 22:30:45 +0000
+Message-ID: <132176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132175/commits/531cd69bcd63d79023730d59fc9c3f72d921a456
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132176
+X-GitHub-Login: jahkeup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/free42/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/free42/default.nix b/pkgs/applications/misc/free42/default.nix
-index 2dd70acb9a73..0aae4ab3baf7 100644
---- a/pkgs/applications/misc/free42/default.nix
-+++ b/pkgs/applications/misc/free42/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "free42";
--  version = "3.0.5";
-+  version = "3.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "thomasokken";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ytRPIBE8KcuM+pyfdKt/b+Vi03x8nowdgZjSt8EddSc=";
-+    sha256 = "sha256-PIHokB7GlGtx1A0IqFX9+HA/Vab1CDpVS/qhk/y8Nzk=";
-   };
- 
-   nativeBuildInputs = [ copyDesktopItems pkg-config ];
+Update to a later version of [ripcord](https://cancel.fm/ripcord/) containing bugfixes and minor improvements (see [changelog](https://dev.cancel.fm/changelog) for specifics).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132176
+base-commit: ecc968543c6d2911303f32ad92b354661a0663d9
