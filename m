@@ -1,73 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-buildx: 0.6.0 -> 0.6.1
-Date: Sat, 31 Jul 2021 11:35:33 +0000
-Message-ID: <132210.c890334906@nixpkgs.nixlore.dev>
-In-Reply-To: <132210@nixpkgs.nixlore.dev>
-References: <132210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc 8.x: fix cross compilation to windows
+Date: Sat, 31 Jul 2021 11:37:10 +0000
+Message-ID: <132199.rc680348379@nixpkgs.nixlore.dev>
+In-Reply-To: <132199@nixpkgs.nixlore.dev>
+References: <132199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132210#issuecomment-890334906
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199#discussion_r680348379
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132210` at a2e60292 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
+> @@ -158,6 +160,11 @@ stdenv.mkDerivation (rec {
+>      # Fix documentation configuration which causes a syntax error with sphinx 4.*
+>      # See https://gitlab.haskell.org/ghc/ghc/-/issues/19962, remove at 8.10.6.
+>      ./sphinx-4-configuration.patch
+> +
+> +    (fetchpatch {
 
-  11 packages built successfully:
+Can you add an annotation in a comment above this on what it does / why it is needed and whether it has been upstreamed.
 
-- charliecloud
-- docker (docker-edge ,docker_20_10)
-- docker-buildx
-- docker-client
-- docker-gc
-- fn-cli
-- grype
-- out-of-tree
-- pipework
-- python38Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-modules/generic/default.nix:223:5:
-```
-    |
-223 |     installPhase = args.installPhase or ''
-    |     ^
-```
---------
-
-Result of `nixpkgs-review pr 132210` at a2e60292 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built successfully:
-
-- charliecloud
-- docker (docker-edge ,docker_20_10)
-- docker-buildx
-- docker-client
-- docker-gc
-- fn-cli
-- grype
-- nvidia-docker
-- out-of-tree
-- pipework
-- python38Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-modules/generic/default.nix:223:5:
-```
-    |
-223 |     installPhase = args.installPhase or ''
-    |     ^
-```
+Is this change included in Cabal 3.4? If yes, I guess GHC 8.8.4 will also need this patch, if no practically all GHCs we have in nixpkgs.
