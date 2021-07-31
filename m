@@ -1,82 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pipdate: 0.5.2 -> 0.5.5
-Date: Sat, 31 Jul 2021 20:48:07 +0000
-Message-ID: <132249.patch.a895c83b03ec@nixpkgs.nixlore.dev>
-In-Reply-To: <132249@nixpkgs.nixlore.dev>
-References: <132249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.plexapi: 4.6.1 -> 4.7.0
+Date: Sat, 31 Jul 2021 20:57:19 +0000
+Message-ID: <132250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132249/commits/a895c83b03ec053665f82599e97e35411b7c62f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132250
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pipdate/default.nix        | 26 +++++++------------
- 1 file changed, 10 insertions(+), 16 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 4.7.0
 
-diff --git a/pkgs/development/python-modules/pipdate/default.nix b/pkgs/development/python-modules/pipdate/default.nix
-index 35fbb624e6b7..627e2b0a6fae 100644
---- a/pkgs/development/python-modules/pipdate/default.nix
-+++ b/pkgs/development/python-modules/pipdate/default.nix
-@@ -2,23 +2,23 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
--, isPy27
- , appdirs
- , importlib-metadata
- , requests
--, pytest
-+, rich
-+, setuptools
- , wheel
- }:
- 
- buildPythonPackage rec {
-   pname = "pipdate";
--  version = "0.5.2";
-+  version = "0.5.5";
-   format = "pyproject";
--  disabled = isPy27; # abandoned
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "507065231f2d50b6319d483432cba82aadad78be21b7a2969b5881ed8dee9ab4";
-+    sha256 = "03hr9i691cpg9q2xc1xr4lpd90xs8rba0xjh6qmc1vg7lgcdgbaa";
-   };
- 
-   nativeBuildInputs = [ wheel ];
-@@ -26,25 +26,19 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     appdirs
-     requests
-+    rich
-+    setuptools
-   ] ++ lib.optionals (pythonOlder "3.8") [
-     importlib-metadata
-   ];
- 
--  checkInputs = [
--    pytest
--  ];
--
--  checkPhase = ''
--    HOME=$(mktemp -d) pytest test/test_pipdate.py
--  '';
--
--  # tests require network access
-+  # Tests require network access and pythonImportsCheck requires configuration file
-   doCheck = false;
- 
-   meta = with lib; {
-     description = "pip update helpers";
-     homepage = "https://github.com/nschloe/pipdate";
--    license = licenses.mit;
--    maintainers = [ maintainers.costrouc ];
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ costrouc ];
-   };
- }
+Change log: https://github.com/pkkid/python-plexapi/releases/tag/4.7.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132250
+base-commit: 1cfc98dca074f186b1680f81d1ed4896bd42332a
