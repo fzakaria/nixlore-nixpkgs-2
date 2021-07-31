@@ -1,20 +1,39 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cargoLock.lockFile is broken
-Date: Sat, 31 Jul 2021 01:46:08 +0000
-Message-ID: <132056.c890274166@nixpkgs.nixlore.dev>
-In-Reply-To: <132056@nixpkgs.nixlore.dev>
-References: <132056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrangler: 1.18.0 -> 1.19.0
+Date: Sat, 31 Jul 2021 02:43:36 +0000
+Message-ID: <132185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132056#issuecomment-890274166
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132185
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-+postPatch = ''
-+  cp ${./Cargo.lock} Cargo.lock
-+'';
-```
-fixes the issue. I think it is the intended behavior since `cargoLock.lockFile` and `Cargo.lock` in `src` can be different, also `Cargo.lock` doesn't have to be under root folder since you can specify path to `Cargo.lock` with `--manifest-path` flag
+###### Motivation for this change
+
+simple update
+
+leaving this one day open in case anybody wants to have a look at it.
+
+tested on macos
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132185
+base-commit: 6463828755b6a03f6af7e549216bef837b03b3e1
