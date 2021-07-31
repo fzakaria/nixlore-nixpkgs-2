@@ -1,35 +1,53 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytesseract: 0.3.7 -> 0.3.8
-Date: Sat, 31 Jul 2021 14:18:00 +0000
-Message-ID: <132222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytesseract: 0.3.7 -> 0.3.8
+Date: Sat, 31 Jul 2021 14:18:01 +0000
+Message-ID: <132222.patch.45547332afaa@nixpkgs.nixlore.dev>
+In-Reply-To: <132222@nixpkgs.nixlore.dev>
+References: <132222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132222/commits/45547332afaa948ec9a47ced6f393762779dcd2d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 ChangeLog: https://github.com/madmaze/pytesseract/releases/tag/v0.3.8
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (`NIX_PATH=nixpkgs=`pwd` nix-shell -p '(python3.withPackages (p: [ p.pytesseract ]))'`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132222
-base-commit: 802d7396dd3d28f3094f8558f24c6bdae0f762e0
+ pkgs/development/python-modules/pytesseract/default.nix     | 4 ++--
+ .../python-modules/pytesseract/tesseract-binary.patch       | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytesseract/default.nix b/pkgs/development/python-modules/pytesseract/default.nix
+index a7af2d1db032..6fcb9f97d32c 100644
+--- a/pkgs/development/python-modules/pytesseract/default.nix
++++ b/pkgs/development/python-modules/pytesseract/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytesseract";
+-  version = "0.3.7";
++  version = "0.3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "4ecfc898d00a70fcc38d2bce729de1597c67e7bc5d2fa26094714c9f5b573645";
++    sha256 = "sha256-YUigHkN1dghi6PVupxjiK10TsoFFTfRuqNrJgHeT/Fo=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/python-modules/pytesseract/tesseract-binary.patch b/pkgs/development/python-modules/pytesseract/tesseract-binary.patch
+index 27b042bbaa52..78dfacb94ab3 100644
+--- a/pkgs/development/python-modules/pytesseract/tesseract-binary.patch
++++ b/pkgs/development/python-modules/pytesseract/tesseract-binary.patch
+@@ -1,7 +1,7 @@
+-diff --git a/src/pytesseract.py b/src/pytesseract.py
++diff --git a/pytesseract/pytesseract.py b/pytesseract/pytesseract.py
+ index 132f59b..f161e5c 100755
+---- a/src/pytesseract.py
+-+++ b/src/pytesseract.py
++--- a/pytesseract/pytesseract.py
+++++ b/pytesseract/pytesseract.py
+ @@ -23,7 +23,7 @@ except ImportError:
+      import Image
+  
