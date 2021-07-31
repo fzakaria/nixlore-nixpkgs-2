@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.86.0 -> 0.86.1
-Date: Sat, 31 Jul 2021 13:54:43 +0000
-Message-ID: <132219.patch.75524662af31@nixpkgs.nixlore.dev>
-In-Reply-To: <132219@nixpkgs.nixlore.dev>
-References: <132219@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Tuxedo Control Center
+Date: Sat, 31 Jul 2021 13:57:49 +0000
+Message-ID: <132206.c890352621@nixpkgs.nixlore.dev>
+In-Reply-To: <132206@nixpkgs.nixlore.dev>
+References: <132206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132219/commits/75524662af31ac0f513edafddcba8d32f6ccfb98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132206#issuecomment-890352621
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index e8c927b79a6f..42d3985244b1 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.86.0";
-+  version = "0.86.1";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-1ELOQT4zLjtsLKyAsfSIUGGW4wH5+kpw33Fw5hCPR50=";
-+    sha256 = "sha256-2tCR4iabTLD9SynXjUM7+zNsFCCAa/n88brPnZ1DQ0Q=";
-   };
- 
-   vendorSha256 = "sha256-ZIGw349m6k8qqrzUN/oYV/HrgBvfOo/ovjo1SUDRmyk=";
+Awesome! I think this is an excellent first step. If I have some time, I'll try to get the systemd services running, but I don't mind if anyone beats me to it. :)
