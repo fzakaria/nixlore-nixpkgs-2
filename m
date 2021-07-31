@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetds: 1.2.21 -> 1.3
-Date: Sat, 31 Jul 2021 06:42:15 +0000
-Message-ID: <130825.merged.1627713735@nixpkgs.nixlore.dev>
-In-Reply-To: <130825@nixpkgs.nixlore.dev>
-References: <130825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollum: add additional dependencies
+Date: Sat, 31 Jul 2021 09:34:22 +0000
+Message-ID: <130683.c890319841@nixpkgs.nixlore.dev>
+In-Reply-To: <130683@nixpkgs.nixlore.dev>
+References: <130683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130825
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130683#issuecomment-890319841
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8954d0178c6b229cb6e2215825f6ee6a54b7be4.
+Hey, sorry for the delay. I'm somewhat new to ruby packaging. How did you regenerate the `gemset.nix` and `Gemfile.lock` files?
+
+Also this doesn't completely close the issue, as [Pod and ReStructuredText](https://github.com/gollum/gollum#markups) are still missing, right? Not that those would be necessary to merge this.
