@@ -1,38 +1,58 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexandre.fmp.esteves@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghc 8.x: fix cross compilation to windows
-Date: Sat, 31 Jul 2021 09:17:17 +0000
-Message-ID: <132199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghc8.10.7: fix mingw build
+Date: Sat, 31 Jul 2021 09:17:18 +0000
+Message-ID: <132199.patch.eea8e3eacec1@nixpkgs.nixlore.dev>
+In-Reply-To: <132199@nixpkgs.nixlore.dev>
+References: <132199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199/commits/eea8e3eacec12fe4e46d3ecb8e3cbbd03a10b2f0
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried to cross-compile trivial haskell packages, and the error messages led me to #36200. This PR is pretty much derived from following the advice there.
-This fixes the ghc build per-se, but unless `enableIntegerSimple` is disabled, #132188 is also needed
-
-cc @angerman @nomeata @Ericson2314 @hamishmack
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132199
-base-commit: 6c413ed5bf5092c2ef6e05b6c22acf32b1c36f08
+ pkgs/development/compilers/ghc/8.10.7.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index 75ed2df2b5f4..c0f791389c83 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -106,6 +106,12 @@ let
+     GhcRtsHcOpts += -fPIC
+   '' + lib.optionalString targetPlatform.useAndroidPrebuilt ''
+     EXTRA_CC_OPTS += -std=gnu99
++  ''
++  # While split sections are now enabled by default in ghc 8.8 for windows,
++  # they seem to lead to `too many sections` errors when building base for
++  # profiling.
++  + lib.optionalString targetPlatform.isWindows ''
++    SplitSections = NO
+   '';
+ 
+   # Splicer will pull out correct variations
+@@ -123,7 +129,7 @@ let
+   # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
+   # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+-  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl);
++  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl && !targetPlatform.isWindows);
+ 
+   runtimeDeps = [
+     targetPackages.stdenv.cc.bintools
+@@ -156,6 +162,13 @@ stdenv.mkDerivation (rec {
+     # upstream patch. Don't forget to check backport status of the upstream patch
+     # when adding new GHC releases in nixpkgs.
+     ./respect-ar-path.patch
++
++    # cabal passes incorrect --host= when cross-compiling
++    # https://github.com/haskell/cabal/issues/5887
++    (fetchpatch {
++            url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/122bd81150386867da07fdc9ad5096db6719545a/overlays/patches/ghc/cabal-host.patch";
++      sha256 = "sha256:0yd0sajgi24sc1w5m55lkg2lp6kfkgpp3lgija2c8y3cmkwfpdc1";
++    })
+   ] ++ lib.optionals stdenv.isDarwin [
+     # Make Block.h compile with c++ compilers. Remove with the next release
+     (fetchpatch {
