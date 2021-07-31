@@ -1,39 +1,41 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "notmuch: skip T568-lib-thread"
-Date: Sat, 31 Jul 2021 09:07:51 +0000
-Message-ID: <132198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "notmuch: skip T568-lib-thread"
+Date: Sat, 31 Jul 2021 09:07:52 +0000
+Message-ID: <132198.patch.e721776cbbae@nixpkgs.nixlore.dev>
+In-Reply-To: <132198@nixpkgs.nixlore.dev>
+References: <132198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132198/commits/e721776cbbaeedf7d7da434fba5845f2d81685b4
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts #109374.
+This reverts commit a4380866507afa5899cf0f1e05f0a7179145d3cf.
 
-###### Motivation for this change
-
-> This should be fixed in commit a37d5f5, which was part of Notmuch 0.31.4.
+> This should be fixed in commit a37d5f5, which was part of Notmuch
+> 0.31.4.
 
 https://nmbug.notmuchmail.org/nmweb/show/878s1o54c1.fsf%40tethera.net
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132198
-base-commit: d55bba14daa28dc4df9014a1f2774cab998b82a4
+ .../applications/networking/mailreaders/notmuch/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index dceb9c92deb8..e1a235c8309e 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -86,12 +86,6 @@ stdenv.mkDerivation rec {
+     gdb man emacs
+   ];
+ 
+-  # Expects there to always be a thread with ID
+-  # thread:0000000000000009, but notmuch new is non-deterministic so
+-  # this isn't always the case.  Upstream bug report:
+-  # https://nmbug.notmuchmail.org/nmweb/show/871reno6g7.fsf%40alyssa.is
+-  NOTMUCH_SKIP_TESTS = "lib-thread";
+-
+   installTargets = [ "install" "install-man" "install-info" ];
+ 
+   postInstall = lib.optionalString withEmacs ''
