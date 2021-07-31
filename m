@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-buildx: 0.6.0 -> 0.6.1
-Date: Sat, 31 Jul 2021 11:06:49 +0000
-Message-ID: <132210.patch.a2e6029290a8@nixpkgs.nixlore.dev>
-In-Reply-To: <132210@nixpkgs.nixlore.dev>
-References: <132210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmp: fix cross compilation to windows
+Date: Sat, 31 Jul 2021 11:09:40 +0000
+Message-ID: <132188.c890331763@nixpkgs.nixlore.dev>
+In-Reply-To: <132188@nixpkgs.nixlore.dev>
+References: <132188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132210/commits/a2e6029290a87bdfdca4c1f0af6a267263e09c5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132188#issuecomment-890331763
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/buildx.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I see @NixOS/ofborg tagged this as linux/darwin rebuilds, but I'd expect lib.optionalString stdenv.targetPlatform.isWindows to prevent those from being affected? And AFAICT the mingw build was broken, so maybe no actual rebuild is triggered?
 
-diff --git a/pkgs/applications/virtualization/docker/buildx.nix b/pkgs/applications/virtualization/docker/buildx.nix
-index 020e22db6019..4cdb253505b0 100644
---- a/pkgs/applications/virtualization/docker/buildx.nix
-+++ b/pkgs/applications/virtualization/docker/buildx.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "docker-buildx";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "buildx";
-     rev = "v${version}";
--    sha256 = "sha256-5j1+3FlLc0gYDnYvDsAdmILxgjHCU1bTVOytfaF03iU=";
-+    sha256 = "sha256-BzF0SvXMFlQ/pvwNJ04C4hx3xc0T3E4zeAlSctPKfcE=";
-   };
- 
-   vendorSha256 = null;
+That's because `optionalString` still needs to return something, so `NIX_LDFLAGS` is still set. Don't worry about it.
