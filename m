@@ -1,41 +1,55 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] tdesktop: 2.8.3 -> 2.8.4
-Date: Sat, 31 Jul 2021 10:19:51 +0000
-Message-ID: <132204.patch.789b90fb348a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] tdesktop: Drop the enchant2 and dee dependencies
+Date: Sat, 31 Jul 2021 10:19:52 +0000
+Message-ID: <132204.patch.9b1bd6f7c742@nixpkgs.nixlore.dev>
 In-Reply-To: <132204@nixpkgs.nixlore.dev>
 References: <132204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132204/commits/789b90fb348ad7cb778bbcc587e729da31bb5994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132204/commits/9b1bd6f7c74243211a3d2195688422a2fabea740
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b7515545b5647ebdef27b52a5d4297b5336c53e7)
+Ilya Fedin informed me that they aren't required anymore. Thanks :)
+
+(cherry picked from commit 733756ccfc2e333658f77c657a3cd1c64d2ff1eb)
 ---
- .../instant-messengers/telegram/tdesktop/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/telegram/tdesktop/default.nix   | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index 8acc77ca743f..451b05c17bc8 100644
+index 451b05c17bc8..e6e1851bffdb 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -23,7 +23,7 @@ let
-   tg_owt = callPackage ./tg_owt.nix {};
- in mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "2.8.3";
-+  version = "2.8.4";
-   # Note: Update via pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
- 
-   # Telegram-Desktop with submodules
-@@ -32,7 +32,7 @@ in mkDerivation rec {
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "1ywxsy3a99sdibipriblbzskmkqbnxwrz3lavfdr134wq8w8rjf7";
-+    sha256 = "sha256-IN3GQgdNM66/GxKa5EGKB/LIkgBxS8Y4mkPBaSEphmw=";
+@@ -1,7 +1,7 @@
+ { mkDerivation, lib, fetchFromGitHub, callPackage
+ , pkg-config, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook, removeReferencesTo
+-, qtbase, qtimageformats, gtk3, libsForQt5, enchant2, lz4, xxHash
+-, dee, ffmpeg, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
++, qtbase, qtimageformats, gtk3, libsForQt5, lz4, xxHash
++, ffmpeg, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
+ , tl-expected, hunspell, glibmm, webkitgtk
+ , rnnoise, abseil-cpp, extra-cmake-modules
+ # Transitive dependencies:
+@@ -36,8 +36,6 @@ in mkDerivation rec {
    };
  
    postPatch = ''
+-    substituteInPlace Telegram/lib_spellcheck/spellcheck/platform/linux/linux_enchant.cpp \
+-      --replace '"libenchant-2.so.2"' '"${enchant2}/lib/libenchant-2.so.2"'
+     substituteInPlace Telegram/CMakeLists.txt \
+       --replace '"''${TDESKTOP_LAUNCHER_BASENAME}.appdata.xml"' '"''${TDESKTOP_LAUNCHER_BASENAME}.metainfo.xml"'
+ 
+@@ -56,8 +54,8 @@ in mkDerivation rec {
+   nativeBuildInputs = [ pkg-config cmake ninja python3 wrapGAppsHook wrapQtAppsHook removeReferencesTo ];
+ 
+   buildInputs = [
+-    qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu enchant2 lz4 xxHash
+-    dee ffmpeg openalSoft minizip libopus alsaLib libpulseaudio range-v3
++    qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu lz4 xxHash
++    ffmpeg openalSoft minizip libopus alsaLib libpulseaudio range-v3
+     tl-expected hunspell glibmm webkitgtk
+     rnnoise abseil-cpp extra-cmake-modules
+     tg_owt
