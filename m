@@ -1,15 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_scalafmt:_2.6.4_=E2=86=92_2.7.5?=
-Date: Sat, 31 Jul 2021 07:10:48 +0000
-Message-ID: <132098.c890303750@nixpkgs.nixlore.dev>
-In-Reply-To: <132098@nixpkgs.nixlore.dev>
-References: <132098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywemo: 0.6.5 -> 0.6.6
+Date: Sat, 31 Jul 2021 07:11:16 +0000
+Message-ID: <132169.c890303791@nixpkgs.nixlore.dev>
+In-Reply-To: <132169@nixpkgs.nixlore.dev>
+References: <132169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132098#issuecomment-890303750
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132169#issuecomment-890303791
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #132193 for `release-21.05`.
+Result of `nixpkgs-review pr 132169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant
+
+  2 packages built:
+
+- python38Packages.pywemo
+- python39Packages.pywemo
