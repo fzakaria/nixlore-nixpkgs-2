@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/haskell/package-list: use eval for password command
-Date: Sat, 31 Jul 2021 10:27:48 +0000
-Message-ID: <131971.c890326555@nixpkgs.nixlore.dev>
-In-Reply-To: <131971@nixpkgs.nixlore.dev>
-References: <131971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imlib2: 1.7.1 -> 1.7.2
+Date: Sat, 31 Jul 2021 10:32:24 +0000
+Message-ID: <131900.c890327159@nixpkgs.nixlore.dev>
+In-Reply-To: <131900@nixpkgs.nixlore.dev>
+References: <131900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131971#issuecomment-890326555
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131900#issuecomment-890327159
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, that works.
+A sneaky cherry-pick back to master reveals no new failures on macos 10.15
