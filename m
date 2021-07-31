@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-watch: 7.8.1 -> 8.0.0
-Date: Sat, 31 Jul 2021 13:16:54 +0000
-Message-ID: <132202.merged.1627737414@nixpkgs.nixlore.dev>
-In-Reply-To: <132202@nixpkgs.nixlore.dev>
-References: <132202@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.05]_scalafmt:_2.6.4_?= =?utf-8?q?=E2=86=92_2.7.5?=
+Date: Sat, 31 Jul 2021 13:17:20 +0000
+Message-ID: <132193.c890347409@nixpkgs.nixlore.dev>
+In-Reply-To: <132193@nixpkgs.nixlore.dev>
+References: <132193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132202
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132193#issuecomment-890347409
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59534105db7a78fad30089a074f6470d87d2a362.
+What's the justification for this backport?
