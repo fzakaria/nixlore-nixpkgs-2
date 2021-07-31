@@ -1,36 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.neo: 0.9.0 -> 0.10.0
-Date: Sat, 31 Jul 2021 21:02:56 +0000
-Message-ID: <132251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.neo: 0.9.0 -> 0.10.0
+Date: Sat, 31 Jul 2021 21:02:57 +0000
+Message-ID: <132251.patch.eb6202d5e7ea@nixpkgs.nixlore.dev>
+In-Reply-To: <132251@nixpkgs.nixlore.dev>
+References: <132251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132251/commits/eb6202d5e7ea1ec3f761cadc61f9dbfa24aeb6b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.10.0
-
-Change log: https://neo.readthedocs.io/en/stable/releases/0.10.0.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132251
-base-commit: 1cfc98dca074f186b1680f81d1ed4896bd42332a
+ pkgs/development/python-modules/neo/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/neo/default.nix b/pkgs/development/python-modules/neo/default.nix
+index e5db8450e788..27da5b71b68b 100644
+--- a/pkgs/development/python-modules/neo/default.nix
++++ b/pkgs/development/python-modules/neo/default.nix
+@@ -4,15 +4,17 @@
+ , nose
+ , numpy
+ , quantities
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "neo";
+-  version = "0.9.0";
++  version = "0.10.0";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6e31c88d7c52174fa2512df589b2b5003e9471fde27fca9f315f4770ba3bd3cb";
++    sha256 = "0lw3r9p1ky1cswhrs9radc0vq1qfzbrk7qd00f34g96g30zab4g5";
+   };
+ 
+   propagatedBuildInputs = [ numpy quantities ];
