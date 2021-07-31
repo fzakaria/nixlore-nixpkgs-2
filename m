@@ -1,19 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 3.8.9 -> 3.8.19
-Date: Sat, 31 Jul 2021 21:44:18 +0000
-Message-ID: <132242.c890407093@nixpkgs.nixlore.dev>
-In-Reply-To: <132242@nixpkgs.nixlore.dev>
-References: <132242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rst2html5: 1.10.6 -> 2.0
+Date: Sat, 31 Jul 2021 22:01:29 +0000
+Message-ID: <132253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132242#issuecomment-890407093
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132253
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm bad news - the nixos test is failing.
+###### Motivation for this change
 
-Though the `rabbitmq-server` startup procedure doesn't appear to be showing any problems, the `rabbitmqctl status` command is failing.
+Version bump!
 
-Experimenting with different combinations of versions, I get the feeling this is more to do with the `elixir_1_11` change than the version change itself, but it's hard to debug as `rabbitmqctl` seems to have no verbose mode or anything else that would help. :shrug:
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132253
+base-commit: 6d7aa7964eb2bd54dd0ba297e395893ee1a167a0
