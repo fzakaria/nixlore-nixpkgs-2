@@ -1,38 +1,15 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mu: 1.6.0 -> 1.6.1
-Date: Sat, 31 Jul 2021 10:36:12 +0000
-Message-ID: <132207.patch.6eef84d697b1@nixpkgs.nixlore.dev>
-In-Reply-To: <132207@nixpkgs.nixlore.dev>
-References: <132207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc 8.x: fix cross compilation to windows
+Date: Sat, 31 Jul 2021 10:39:31 +0000
+Message-ID: <132199.c890328005@nixpkgs.nixlore.dev>
+In-Reply-To: <132199@nixpkgs.nixlore.dev>
+References: <132199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132207/commits/6eef84d697b1e07c85892241e53c746a9ecc6bf5
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199#issuecomment-890328005
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
-index da7ef58f1994..b6fce962d751 100644
---- a/pkgs/tools/networking/mu/default.nix
-+++ b/pkgs/tools/networking/mu/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mu";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner  = "djcb";
-     repo   = "mu";
-     rev    = version;
--    sha256 = "d2REyoSbznMhqV4PNntvg8uQmU66Bsi4OwH2Gj7gQ10=";
-+    sha256 = "7mSP1F2RxW0CEDRWbMzDRfoehrr24b11sCLM2gQFjuI=";
-   };
- 
-   postPatch = lib.optionalString (batchSize != null) ''
+I see there are also derivations for 8.6 / 8.8 / 9.0 / head. Should I try to replicate these patches in those files? Or maybe put these changes in some overlay and import it from multiple ghc versions?
