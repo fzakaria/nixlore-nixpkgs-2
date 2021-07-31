@@ -1,15 +1,19 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kazam: switch to a maintained fork
-Date: Sat, 31 Jul 2021 17:21:15 +0000
-Message-ID: <132234.merged.1627752075@nixpkgs.nixlore.dev>
-In-Reply-To: <132234@nixpkgs.nixlore.dev>
-References: <132234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bibletime: 3.0 -> 3.0.1
+Date: Sat, 31 Jul 2021 17:23:18 +0000
+Message-ID: <132200.c890378669@nixpkgs.nixlore.dev>
+In-Reply-To: <132200@nixpkgs.nixlore.dev>
+References: <132200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132200#issuecomment-890378669
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5ad2b8bc0ce62501cc94bc4cb8ac7140ed16336.
+Result of `nixpkgs-review pr 132200` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bibletime
