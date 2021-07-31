@@ -1,15 +1,21 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd: remove references to dmd-bootstrap
-Date: Sat, 31 Jul 2021 11:17:50 +0000
-Message-ID: <111525.c890332745@nixpkgs.nixlore.dev>
-In-Reply-To: <111525@nixpkgs.nixlore.dev>
-References: <111525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyncall: 1.1 -> 1.2
+Date: Sat, 31 Jul 2021 11:57:57 +0000
+Message-ID: <111169.c890337509@nixpkgs.nixlore.dev>
+In-Reply-To: <111169@nixpkgs.nixlore.dev>
+References: <111169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111525#issuecomment-890332745
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111169#issuecomment-890337509
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example rustc has a flag `--remap-path-prefix=/build=/` that is used to prevent build path references in the build output. Does dmd has a similar flag?
+Result of `nixpkgs-review pr 111169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- criterion
+- dyncall
+- siril
