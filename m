@@ -1,83 +1,50 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "notmuch: skip T568-lib-thread"
-Date: Sat, 31 Jul 2021 09:50:34 +0000
-Message-ID: <132198.c890321907@nixpkgs.nixlore.dev>
-In-Reply-To: <132198@nixpkgs.nixlore.dev>
-References: <132198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tahoe-lafs: 1.13.0 -> 2021-07-09
+Date: Sat, 31 Jul 2021 09:55:10 +0000
+Message-ID: <132197.c890322459@nixpkgs.nixlore.dev>
+In-Reply-To: <132197@nixpkgs.nixlore.dev>
+References: <132197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132198#issuecomment-890321907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132197#issuecomment-890322459
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132198` at e721776c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132197` at 1c909de5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built successfully:
 
-- meli <https://gist.github.com/cc5b58e94646bd7eb2395146b9cf841b>
-
-  16 packages built successfully:
-
-- aerc
-- afew
-- alot (python39Packages.alot)
-- astroid
-- haskellPackages.notmuch
-- i3status-rust
-- lieer
-- muchsync
-- neomutt
-- notmuch
-- notmuch-addrlookup
-- python38Packages.alot
-- python38Packages.notmuch
-- python38Packages.notmuch2
-- python39Packages.notmuch
-- python39Packages.notmuch2
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 132198` at e721776c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- meli <https://gist.github.com/cdbd13b5bc51de5f4f1570df51fa2836>
-
-  16 packages built successfully:
-
-- aerc
-- afew
-- alot (python39Packages.alot)
-- astroid
-- haskellPackages.notmuch
-- i3status-rust
-- lieer
-- muchsync
-- neomutt
-- notmuch
-- notmuch-addrlookup
-- python38Packages.alot
-- python38Packages.notmuch
-- python38Packages.notmuch2
-- python39Packages.notmuch
-- python39Packages.notmuch2
+- tahoe-lafs
 
   1 suggestion:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: unused-argument
 
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+Unused argument: `fetchurl`.
+Near pkgs/tools/networking/p2p/tahoe-lafs/default.nix:1:3:
+```
+  |
+1 | { fetchurl, lib, nettools, python3Packages, texinfo, fetchFromGitHub }:
+  |   ^
+```
+--------
 
-Near pkgs/applications/networking/mailreaders/notmuch/default.nix:100:5:
+Result of `nixpkgs-review pr 132197` at 1c909de5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- tahoe-lafs
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchurl`.
+Near pkgs/tools/networking/p2p/tahoe-lafs/default.nix:1:3:
 ```
-    |
-100 |     license     = licenses.gpl3;
-    |     ^
+  |
+1 | { fetchurl, lib, nettools, python3Packages, texinfo, fetchFromGitHub }:
+  |   ^
 ```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
