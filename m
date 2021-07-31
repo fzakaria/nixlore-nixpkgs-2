@@ -1,81 +1,35 @@
-From: "Mukund Lakshman" <yaymukund@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 5.17.0 -> 5.24.0
-Date: Sat, 31 Jul 2021 18:38:20 +0000
-Message-ID: <132238.patch.598266b34c7c@nixpkgs.nixlore.dev>
-In-Reply-To: <132238@nixpkgs.nixlore.dev>
-References: <132238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gtk3: restore x11 support on darwin
+Date: Sat, 31 Jul 2021 19:02:01 +0000
+Message-ID: <132239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132238/commits/598266b34c7c6cccd26f8c65c16d9397932153d7
-X-GitHub-Login: yaymukund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132239
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- No need to pin zeroconf to older version.
-- Override apsw to compile with load_extension support. [1]
+###### Motivation for this change
+Might closes #95946
+Closes https://github.com/NixOS/nixpkgs/issues/132259
 
-[1] https://bugs.launchpad.net/calibre/+bug/1935747
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/calibre/default.nix | 20 ++++++++------------
- 1 file changed, 8 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 07e0a62b901b..85a644e5f1b9 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -22,15 +22,16 @@
- , libmtp
- , xdg-utils
- , removeReferencesTo
-+, libstemmer
- }:
- 
- mkDerivation rec {
-   pname = "calibre";
--  version = "5.17.0";
-+  version = "5.24.0";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-rdiBL3Y3q/0wFfWGE4jGkWakgV8hA9HjDcKXso6tVrs=";
-+    hash = "sha256:18dr577nv7ijw3ar6mrk2xrc54mlrqkaj5jrc6s5sirl0710fdfg";
-   };
- 
-   patches = [
-@@ -65,6 +66,7 @@ mkDerivation rec {
-     libjpeg
-     libmtp
-     libpng
-+    libstemmer
-     libusb1
-     podofo
-     poppler_utils
-@@ -73,7 +75,9 @@ mkDerivation rec {
-     xdg-utils
-   ] ++ (
-     with python3Packages; [
--      apsw
-+      (apsw.overrideAttrs (oldAttrs: rec {
-+        setupPyBuildFlags = [ "--enable=load_extension" ];
-+      }))
-       beautifulsoup4
-       cchardet
-       css-parser
-@@ -95,15 +99,7 @@ mkDerivation rec {
-       python
-       regex
-       sip
--      (zeroconf.overrideAttrs (oldAttrs: rec {
--        version = "0.31.0";
--        src = fetchFromGitHub {
--          owner = "jstasiak";
--          repo = "python-zeroconf";
--          rev = version;
--          sha256 = "158dqay74zvnz6kmpvip4ml0kw59nf2aaajwgaamx0zc8ci1p5pj";
--        };
--      }))
-+      zeroconf
-       # the following are distributed with calibre, but we use upstream instead
-       odfpy
-     ] ++ lib.optional (unrarSupport) unrardll
+GitHub: https://github.com/NixOS/nixpkgs/pull/132239
+base-commit: 3b916a6b78e41f488a02fd32c2f8b8816993f789
