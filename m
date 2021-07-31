@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "cyplo" <cyplo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fractal broken on darwin
-Date: Fri, 30 Jul 2021 05:08:44 +0000
-Message-ID: <107463.c889631799@nixpkgs.nixlore.dev>
-In-Reply-To: <107463@nixpkgs.nixlore.dev>
-References: <107463@nixpkgs.nixlore.dev>
+Subject: Re: saned crashes on scan
+Date: Sat, 31 Jul 2021 14:55:01 +0000
+Message-ID: <107422.c890360189@nixpkgs.nixlore.dev>
+In-Reply-To: <107422@nixpkgs.nixlore.dev>
+References: <107422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107463#issuecomment-889631799
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107422#issuecomment-890360189
+X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Hi @Artturin, just tested it now and it works very well !
