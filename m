@@ -1,15 +1,15 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix redirected URLs
-Date: Sat, 31 Jul 2021 17:14:52 +0000
-Message-ID: <132233.merged.1627751692@nixpkgs.nixlore.dev>
-In-Reply-To: <132233@nixpkgs.nixlore.dev>
-References: <132233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udocker: 1.1.3 -> 1.3.1 and make usable
+Date: Sat, 31 Jul 2021 17:15:36 +0000
+Message-ID: <132231.c890377698@nixpkgs.nixlore.dev>
+In-Reply-To: <132231@nixpkgs.nixlore.dev>
+References: <132231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132231#issuecomment-890377698
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a07b52d2eb30e8f74f7ea78e6a3aaa27fa4830a.
+I'm running Nix on CentOS, maybe that's affecting something
