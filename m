@@ -1,36 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.plexapi: 4.6.1 -> 4.7.0
-Date: Sat, 31 Jul 2021 20:57:19 +0000
-Message-ID: <132250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.plexapi: 4.6.1 -> 4.7.0
+Date: Sat, 31 Jul 2021 20:57:20 +0000
+Message-ID: <132250.patch.ab21b7041304@nixpkgs.nixlore.dev>
+In-Reply-To: <132250@nixpkgs.nixlore.dev>
+References: <132250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132250/commits/ab21b704130458c4fc5e5e840cf1e7ac2094f93e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 4.7.0
-
-Change log: https://github.com/pkkid/python-plexapi/releases/tag/4.7.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132250
-base-commit: 1cfc98dca074f186b1680f81d1ed4896bd42332a
+ pkgs/development/python-modules/plexapi/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
+index d2e04586e382..2df3e3a17c84 100644
+--- a/pkgs/development/python-modules/plexapi/default.nix
++++ b/pkgs/development/python-modules/plexapi/default.nix
+@@ -4,19 +4,19 @@
+ , requests
+ , tqdm
+ , websocket-client
+-, isPy27
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "PlexAPI";
+-  version = "4.6.1";
+-  disabled = isPy27;
++  pname = "plexapi";
++  version = "4.7.0";
++  disabled = pythonOlder "3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "pkkid";
+     repo = "python-plexapi";
+     rev = version;
+-    sha256 = "sha256-WL5UBsvAdtfOCkVX9NI0Z2fJ2CAO+NwD8wvkvkJ2uww=";
++    sha256 = "1gh36ln9ki69rs7ml9syqq956i996rdi145qffjwb3736zylrzkp";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -27,6 +27,7 @@ buildPythonPackage rec {
+ 
+   # Tests require a running Plex instance
+   doCheck = false;
++
+   pythonImportsCheck = [ "plexapi" ];
+ 
+   meta = with lib; {
