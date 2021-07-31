@@ -1,19 +1,35 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [21.05] tdesktop: 2.7.5 -> 2.8.11
-Date: Sat, 31 Jul 2021 10:56:02 +0000
-Message-ID: <132204.r719566876@nixpkgs.nixlore.dev>
-In-Reply-To: <132204@nixpkgs.nixlore.dev>
-References: <132204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/haskell/package-list: Only read one line from password-cmd
+Date: Sat, 31 Jul 2021 10:57:55 +0000
+Message-ID: <132209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132204#pullrequestreview-719566876
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132209
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is an alternative to #131971.
 
-Built on nixos x86_64-linux. Basic functionality (messaging and phone calls) is functioning.
+Only the first output line of the password command specified in the .cabal/config will be read by the package-list update script. This way we are compatible with cabal.
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132209
+base-commit: 682442d027e2d00085f71e46cf7e78322598d301
