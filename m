@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Excessively long environment variables in kde plasma
-Date: Fri, 30 Jul 2021 01:19:42 +0000
-Message-ID: <126590.c889560276@nixpkgs.nixlore.dev>
-In-Reply-To: <126590@nixpkgs.nixlore.dev>
-References: <126590@nixpkgs.nixlore.dev>
+Subject: Re: Random crashes while using Cardboard
+Date: Sat, 31 Jul 2021 06:44:41 +0000
+Message-ID: <126905.c890301209@nixpkgs.nixlore.dev>
+In-Reply-To: <126905@nixpkgs.nixlore.dev>
+References: <126905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126590#issuecomment-889560276
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126905#issuecomment-890301209
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/firejail-fails-with-too-long-environment-variables/13560/4
+Closing because everything is working well. Oh, those nasty OpenGL bugs...
