@@ -1,18 +1,34 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/squid: statically validate config using 'squid -k parse'
-Date: Sat, 31 Jul 2021 12:12:27 +0000
-Message-ID: <132058.c890339381@nixpkgs.nixlore.dev>
-In-Reply-To: <132058@nixpkgs.nixlore.dev>
-References: <132058@nixpkgs.nixlore.dev>
+Subject: missing libc in RPATH breaks executables in initramfs
+Date: Sat, 31 Jul 2021 12:15:08 +0000
+Message-ID: <132212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132058#issuecomment-890339381
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132212
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks you for your PR. I very much support build-time configuration checks :)
-As far as I can tell, the squid configuration file is allowed to contain
-`include /i/am/not/in/the/sandbox`
-and I suspect that in this case the configuration check fails. So there should be an option to disable this check. The default value could be `pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform` because one cannot check syntax when cross compiling.
+## Issue description
+When trying to copy executables that have libc-provided libraries in their `DT_NEEDED` to the initramfs, the script used to collect the libraries they depend on fails with `Couldn't satisfy dependency [library name]` because it cannot find those while searching the executable's `RUNPATH`. Some other executables normally in the initramfs DO have glibc in their `RUNPATH` (like busybox and lvm, which both pull in the library this first fails on (`libm.so.6`)), I am not sure why some do and some don't.
+As a result, those executables are not usable as they fail to find all their libraries.
+
+### Steps to reproduce
+Add `boot.initrd.extraUtilsCommands = "copy_bin_and_libs ${pkgs.qemu-utils}/bin/qemu-nbd";` to the configuration.
+
+## Related issues
+#84043 is very loosely related? and contains some illuminating discussion about 'ldd' behavior in the absence of libc in `RUNPATH`.
+#95808 tells tales of other cases of libc impurities (which I believe is what's happening here)
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.11.21, NixOS, 21.05pre-git (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.11`
+ - channels(root): `"nixos-21.11pre304626.8ecc61c91a5, nixpkgs-21.11pre304626.8ecc61c91a5"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132212
