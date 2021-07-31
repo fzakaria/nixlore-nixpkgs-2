@@ -1,50 +1,19 @@
-From: "jaen" <jaen@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Qtwebkit 5.12 is broken
-Date: Sat, 31 Jul 2021 10:52:23 +0000
-Message-ID: <132208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc 8.x: fix cross compilation to windows
+Date: Sat, 31 Jul 2021 10:53:43 +0000
+Message-ID: <132199.c890329667@nixpkgs.nixlore.dev>
+In-Reply-To: <132199@nixpkgs.nixlore.dev>
+References: <132199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132208
-X-GitHub-Login: jaen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199#issuecomment-890329667
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `plex-media-player` build is failing due to failure in `libsForQt512.qt5.qtwebengine.x86_64-linux` build, it appears to be some kind of linking failure (see [here](https://hydra.nixos.org/build/149084164/nixlog/1/tail)) but I'm not sure what to do about it offhand.
+Yeah, sounds like a good idea. If it’s pain, imo we don‘t need it for 8.6 and 8.8, but we definitely wont to keep the change for the future.
 
-I've found a bug report for a similar failure to Fedora, if it helps: https://bugzilla.redhat.com/show_bug.cgi?id=1916925
+The overlay sounds like a smart solution. However there are plans to refactor the ghc derivation anyways, to have more code reuse between multiple ghc version (and also we need to update it to the new ghc build system, hadrian, at some point in the future.) But I am not sure what exactly that means for your change.
 
-Also the first failing build (see [here](https://hydra.nixos.org/build/147394808)) seems to have glibc bump in it's diff, could be potentially related.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. try to install `plex-media-player`
-2. fail to hit the cache
-3. fail to compile the package
-
-### Expected behavior
-Have a working `plex-media-player` package installed.
-
-### Notify maintainers
-@qknight
-@ttuegel
-@periklis
-@bkchr
-
-### Metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/3h27w2frml5vyim2sgadgc6z3bas19gv-nix-info
-copying path '/nix/store/3h27w2frml5vyim2sgadgc6z3bas19gv-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.3, NixOS, 21.11.20210727.8ecc61c (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132208
+Anyways I’ll leave this one to @sternenseemann because he’s our cross-compiling guy.
