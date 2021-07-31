@@ -1,42 +1,340 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3status-rust: 0.20.2 -> 0.20.3
-Date: Sat, 31 Jul 2021 03:44:30 +0000
-Message-ID: <132187.patch.a3a0a6edc2a1@nixpkgs.nixlore.dev>
-In-Reply-To: <132187@nixpkgs.nixlore.dev>
-References: <132187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildbot: 3.1.1 -> 3.2.0
+Date: Sat, 31 Jul 2021 03:50:13 +0000
+Message-ID: <132186.c890285862@nixpkgs.nixlore.dev>
+In-Reply-To: <132186@nixpkgs.nixlore.dev>
+References: <132186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132187/commits/a3a0a6edc2a1d45a978394ba51ef59f3ca72bb00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132186#issuecomment-890285862
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/status-rust.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 132186` at b4ce66c0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
-index fe0cde61c6f3..d9d4df4c00f5 100644
---- a/pkgs/applications/window-managers/i3/status-rust.nix
-+++ b/pkgs/applications/window-managers/i3/status-rust.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "i3status-rust";
--  version = "0.20.2";
-+  version = "0.20.3";
- 
-   src = fetchFromGitHub {
-     owner = "greshake";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-9PXvQrh0gmn/G+b7sbQffQkPnUKu1eVrvUoJlRBsOEM=";
-+    sha256 = "sha256-JNTTSVWGPqJT9xShF1bgwTGtlp37Ocsdovow8F4EH3g=";
-   };
- 
--  cargoSha256 = "sha256-6orDR2Ml1Fy20uT47EDkEk0rGFxO0djHZsFiqlS1Tk8=";
-+  cargoSha256 = "sha256-sm7Iorux2GKja0qzw2wM4sdsRwijtezIlef5vh1Nt54=";
- 
-   nativeBuildInputs = [ pkg-config makeWrapper ];
- 
+  20 packages built successfully:
+
+- buildbot (python39Packages.buildbot)
+- buildbot-full (python39Packages.buildbot-full)
+- buildbot-ui (python39Packages.buildbot-ui)
+- buildbot-worker (python39Packages.buildbot-worker)
+- python38Packages.buildbot
+- python38Packages.buildbot-full
+- python38Packages.buildbot-pkg
+- python38Packages.buildbot-plugins.console-view
+- python38Packages.buildbot-plugins.grid-view
+- python38Packages.buildbot-plugins.waterfall-view
+- python38Packages.buildbot-plugins.wsgi-dashboards
+- python38Packages.buildbot-plugins.www
+- python38Packages.buildbot-ui
+- python38Packages.buildbot-worker
+- python39Packages.buildbot-pkg
+- python39Packages.buildbot-plugins.console-view
+- python39Packages.buildbot-plugins.grid-view
+- python39Packages.buildbot-plugins.waterfall-view
+- python39Packages.buildbot-plugins.wsgi-dashboards
+- python39Packages.buildbot-plugins.www
+
+  14 suggestions:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/buildbot/default.nix:118:0:
+```
+    |
+118 |       description = "An open-source continuous integration framework for automating software build, test, and release processes";
+    | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:27:7:
+```
+   |
+27 |       license = licenses.gpl2;
+   |       ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/worker.nix:30:5:
+```
+   |
+30 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:91:0:
+```
+   |
+91 |       description = "Buildbot Grid View Plugin";
+   | ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:113:0:
+```
+    |
+113 |       description = "Buildbot WSGI dashboards Plugin";
+    | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:93:7:
+```
+   |
+93 |       license = licenses.gpl2;
+   |       ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:69:0:
+```
+   |
+69 |       description = "Buildbot Waterfall View Plugin";
+   | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/default.nix:120:7:
+```
+    |
+120 |       license = licenses.gpl2;
+    |       ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:71:7:
+```
+   |
+71 |       license = licenses.gpl2;
+   |       ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:49:7:
+```
+   |
+49 |       license = licenses.gpl2;
+   |       ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:25:0:
+```
+   |
+25 |       description = "Buildbot UI";
+   | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:115:7:
+```
+    |
+115 |       license = licenses.gpl2;
+    |       ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/pkg.nix:29:5:
+```
+   |
+29 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:47:0:
+```
+   |
+47 |       description = "Buildbot Console View Plugin";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 132186` at b4ce66c0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built successfully:
+
+- buildbot (python39Packages.buildbot)
+- buildbot-full (python39Packages.buildbot-full)
+- buildbot-ui (python39Packages.buildbot-ui)
+- buildbot-worker (python39Packages.buildbot-worker)
+- python38Packages.buildbot
+- python38Packages.buildbot-full
+- python38Packages.buildbot-pkg
+- python38Packages.buildbot-plugins.console-view
+- python38Packages.buildbot-plugins.grid-view
+- python38Packages.buildbot-plugins.waterfall-view
+- python38Packages.buildbot-plugins.wsgi-dashboards
+- python38Packages.buildbot-plugins.www
+- python38Packages.buildbot-ui
+- python38Packages.buildbot-worker
+- python39Packages.buildbot-pkg
+- python39Packages.buildbot-plugins.console-view
+- python39Packages.buildbot-plugins.grid-view
+- python39Packages.buildbot-plugins.waterfall-view
+- python39Packages.buildbot-plugins.wsgi-dashboards
+- python39Packages.buildbot-plugins.www
+
+  13 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:93:7:
+```
+   |
+93 |       license = licenses.gpl2;
+   |       ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/pkg.nix:29:5:
+```
+   |
+29 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:27:7:
+```
+   |
+27 |       license = licenses.gpl2;
+   |       ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:47:0:
+```
+   |
+47 |       description = "Buildbot Console View Plugin";
+   | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:115:7:
+```
+    |
+115 |       license = licenses.gpl2;
+    |       ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:69:0:
+```
+   |
+69 |       description = "Buildbot Waterfall View Plugin";
+   | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/default.nix:120:7:
+```
+    |
+120 |       license = licenses.gpl2;
+    |       ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:25:0:
+```
+   |
+25 |       description = "Buildbot UI";
+   | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/worker.nix:30:5:
+```
+   |
+30 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:71:7:
+```
+   |
+71 |       license = licenses.gpl2;
+   |       ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:91:0:
+```
+   |
+91 |       description = "Buildbot Grid View Plugin";
+   | ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:113:0:
+```
+    |
+113 |       description = "Buildbot WSGI dashboards Plugin";
+    | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/plugins.nix:49:7:
+```
+   |
+49 |       license = licenses.gpl2;
+   |       ^
+```
