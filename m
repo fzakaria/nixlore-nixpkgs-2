@@ -1,32 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viber: add 'QML2_IMPORT_PATH' to the wrap
-Date: Sat, 31 Jul 2021 13:09:54 +0000
-Message-ID: <132213.c890346420@nixpkgs.nixlore.dev>
-In-Reply-To: <132213@nixpkgs.nixlore.dev>
-References: <132213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-watch: 7.8.1 -> 8.0.0
+Date: Sat, 31 Jul 2021 13:16:54 +0000
+Message-ID: <132202.merged.1627737414@nixpkgs.nixlore.dev>
+In-Reply-To: <132202@nixpkgs.nixlore.dev>
+References: <132202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132213#issuecomment-890346420
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132202
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132213` at 3209d25f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- viber
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/instant-messengers/viber/default.nix:69:3:
-```
-   |
-69 |   installPhase = ''
-   |   ^
-```
+Merged into master as 59534105db7a78fad30089a074f6470d87d2a362.
