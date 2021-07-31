@@ -1,41 +1,30 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "notmuch: skip T568-lib-thread"
-Date: Sat, 31 Jul 2021 09:07:52 +0000
-Message-ID: <132198.patch.e721776cbbae@nixpkgs.nixlore.dev>
-In-Reply-To: <132198@nixpkgs.nixlore.dev>
-References: <132198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.praw: 7.3.0 -> 7.4.0
+Date: Sat, 31 Jul 2021 09:10:46 +0000
+Message-ID: <132196.c890316675@nixpkgs.nixlore.dev>
+In-Reply-To: <132196@nixpkgs.nixlore.dev>
+References: <132196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132198/commits/e721776cbbaeedf7d7da434fba5845f2d81685b4
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132196#issuecomment-890316675
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a4380866507afa5899cf0f1e05f0a7179145d3cf.
+Result of `nixpkgs-review pr 132196` at 80956269 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> This should be fixed in commit a37d5f5, which was part of Notmuch
-> 0.31.4.
+  3 packages failed to build:
 
-https://nmbug.notmuchmail.org/nmweb/show/878s1o54c1.fsf%40tethera.net
----
- .../applications/networking/mailreaders/notmuch/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+- home-assistant <https://gist.github.com/0eb56a3890f3d8b0f48a8dd81d8a792e>
+- python38Packages.sopel <https://gist.github.com/863db8dc46a8a427e1e935a3ed76fae5>
+- python39Packages.sopel <https://gist.github.com/d86ad3f8c7f6d95bd1f6ad78df68cc82>
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index dceb9c92deb8..e1a235c8309e 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -86,12 +86,6 @@ stdenv.mkDerivation rec {
-     gdb man emacs
-   ];
- 
--  # Expects there to always be a thread with ID
--  # thread:0000000000000009, but notmuch new is non-deterministic so
--  # this isn't always the case.  Upstream bug report:
--  # https://nmbug.notmuchmail.org/nmweb/show/871reno6g7.fsf%40alyssa.is
--  NOTMUCH_SKIP_TESTS = "lib-thread";
--
-   installTargets = [ "install" "install-man" "install-info" ];
- 
-   postInstall = lib.optionalString withEmacs ''
+  3 packages built successfully:
+
+- giara
+- python38Packages.praw
+- python39Packages.praw
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
