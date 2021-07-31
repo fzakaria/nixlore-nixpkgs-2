@@ -1,54 +1,41 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: fix build, 178 -> 179
-Date: Sat, 31 Jul 2021 16:08:50 +0000
-Message-ID: <132228.patch.e17c7def698a@nixpkgs.nixlore.dev>
-In-Reply-To: <132228@nixpkgs.nixlore.dev>
-References: <132228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 14.0.0 -> 15.0.0
+Date: Sat, 31 Jul 2021 16:13:14 +0000
+Message-ID: <132225.c890370310@nixpkgs.nixlore.dev>
+In-Reply-To: <132225@nixpkgs.nixlore.dev>
+References: <132225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132228/commits/e17c7def698a6efede9fc09e7d6f70e4c467f25c
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132225#issuecomment-890370310
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://diffoscope.org/news/diffoscope-179-released/
+Result of `nixpkgs-review pr 132225` at 293ff939 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also fixed the build by disabling a failing test because of
-`file-v5.40`[1][2].
+  2 packages built successfully:
 
-[1] Upstream bug: https://salsa.debian.org/reproducible-builds/diffoscope/-/issues/271
-[2] Similar to: https://github.com/archlinux/svntogit-community/commit/3f906acae3d3c276bae7ed65727052017be84938
----
- pkgs/tools/misc/diffoscope/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+- keycloak
+- nixos-install-tools
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 629c8accfb9e..d804b5200d2c 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -9,11 +9,11 @@
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python3Packages.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "178";
-+  version = "179";
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    sha256 = "sha256-uJbTQshf7vRd6EyaaV0itJVrMc/6o+pPXhtUgrjFnzM=";
-+    sha256 = "sha256-SIFLWlmENuhgwG0YbIDTWG6uCHEfuoc0IMVz4cp5NX4=";
-   };
- 
-   outputs = [ "out" "man" ];
-@@ -66,6 +66,10 @@ python3Packages.buildPythonApplication rec {
-     "test_diff_meta"
-     "test_diff_meta2"
-     "test_obj_no_differences"
-+
-+    # Failing because of file-v5.40 has a slightly different output.
-+    # Upstream issue: https://salsa.debian.org/reproducible-builds/diffoscope/-/issues/271
-+    "test_text_proper_indentation"
-   ];
- 
-   meta = with lib; {
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/keycloak/default.nix:30:3:
+```
+   |
+30 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 132225` at 293ff939 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- keycloak
+- nixos-install-tools
