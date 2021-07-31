@@ -1,33 +1,45 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_zen: 5.13.5 -> 5.13.7
-Date: Sat, 31 Jul 2021 20:32:47 +0000
-Message-ID: <132247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_zen: 5.13.5 -> 5.13.7
+Date: Sat, 31 Jul 2021 20:32:48 +0000
+Message-ID: <132247.patch.6e9195f6687d@nixpkgs.nixlore.dev>
+In-Reply-To: <132247@nixpkgs.nixlore.dev>
+References: <132247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132247/commits/6e9195f6687d05d4225521a34d1702dd9c0a4444
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132247
-base-commit: 1cfc98dca074f186b1680f81d1ed4896bd42332a
+ pkgs/os-specific/linux/kernel/linux-zen.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+index 3955b1851d32..7cbeedda7265 100644
+--- a/pkgs/os-specific/linux/kernel/linux-zen.nix
++++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchFromGitHub, buildLinux, ... } @ args:
+ 
+ let
+-  version = "5.13.5";
++  version = "5.13.7";
+   suffix = "zen1";
+ in
+ 
+@@ -14,11 +14,11 @@ buildLinux (args // {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+     rev = "v${version}-${suffix}";
+-    sha256 = "sha256-3guG482lsdcWqAJ1kY757D4EeOEpTDvy95de0bHif98=";
++    sha256 = "sha256-ZvB5Ejt9MXP4QK5cj9CGQgFJIfDV03IW5xcknCxDui0=";
+   };
+ 
+   extraMeta = {
+-    branch = "5.12/master";
++    branch = "5.13";
+     maintainers = with lib.maintainers; [ atemu andresilva ];
+     description = "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads.";
+   };
