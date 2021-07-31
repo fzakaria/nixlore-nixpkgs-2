@@ -1,35 +1,70 @@
-From: "drozdziak1" <drozdziak1@users.noreply.github.com>
+From: "Stan Drozd" <drozdziak1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mjpg-streamer: Extend options for multiple inputs
-Date: Sat, 31 Jul 2021 14:38:50 +0000
-Message-ID: <132224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mjpg-streamer: Extend options for multiple inputs
+Date: Sat, 31 Jul 2021 14:38:51 +0000
+Message-ID: <132224.patch.d5625b399140@nixpkgs.nixlore.dev>
+In-Reply-To: <132224@nixpkgs.nixlore.dev>
+References: <132224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132224/commits/d5625b399140e73a60aee15feb4a44d92e465c37
 X-GitHub-Login: drozdziak1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I needed to set up a multi-webcam stream which is supported upstream for some 3D printer baby-sitting. Been running this successfully for a while
-
-###### Things done
-Remodeled and renamed the `inputPlugin` option to `inputPlugins` and made that a list. The list is then turned into the right mjpg-streamer arguments
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132224
-base-commit: 802d7396dd3d28f3094f8558f24c6bdae0f762e0
+ .../services/networking/mjpg-streamer.nix     | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/services/networking/mjpg-streamer.nix b/nixos/modules/services/networking/mjpg-streamer.nix
+index dbc35e2e71c0..c9b2cec313e7 100644
+--- a/nixos/modules/services/networking/mjpg-streamer.nix
++++ b/nixos/modules/services/networking/mjpg-streamer.nix
+@@ -6,7 +6,8 @@ let
+ 
+   cfg = config.services.mjpg-streamer;
+ 
+-in {
++in
++{
+ 
+   options = {
+ 
+@@ -14,11 +15,12 @@ in {
+ 
+       enable = mkEnableOption "mjpg-streamer webcam streamer";
+ 
+-      inputPlugin = mkOption {
+-        type = types.str;
+-        default = "input_uvc.so";
++      inputPlugins = mkOption {
++        type = types.nonEmptyListOf types.str;
++        default = [ "input_uvc.so" ];
++        example = ["input_uvc.so -d /dev/video1" "input_uvc.so -d /dev/video2"];
+         description = ''
+-          Input plugin. See plugins documentation for more information.
++          Input plugins. See plugins documentation for more information.
+         '';
+       };
+ 
+@@ -67,12 +69,14 @@ in {
+         RestartSec = 1;
+       };
+ 
+-      script = ''
+-        IPLUGIN="${cfg.inputPlugin}"
+-        OPLUGIN="${cfg.outputPlugin}"
+-        OPLUGIN="''${OPLUGIN//@www@/${pkgs.mjpg-streamer}/share/mjpg-streamer/www}"
+-        exec ${pkgs.mjpg-streamer}/bin/mjpg_streamer -i "$IPLUGIN" -o "$OPLUGIN"
+-      '';
++      script = let
++        inputPlugins = foldr (input: acc: "-i \"" + input + "\" " + acc) "" cfg.inputPlugins;
++      in
++        ''
++          OPLUGIN='${cfg.outputPlugin}'
++          OPLUGIN="''${OPLUGIN//@www@/${pkgs.mjpg-streamer}/share/mjpg-streamer/www}"
++          exec ${pkgs.mjpg-streamer}/bin/mjpg_streamer ${inputPlugins} -o "$OPLUGIN"
++        '';
+     };
+ 
+   };
