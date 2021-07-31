@@ -1,15 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane: Add support for the unfree Fujitsu ScanSnap drivers
-Date: Sat, 31 Jul 2021 11:39:54 +0000
-Message-ID: <132074.c890335418@nixpkgs.nixlore.dev>
-In-Reply-To: <132074@nixpkgs.nixlore.dev>
-References: <132074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc 8.x: fix cross compilation to windows
+Date: Sat, 31 Jul 2021 11:42:55 +0000
+Message-ID: <132199.rc680348913@nixpkgs.nixlore.dev>
+In-Reply-To: <132199@nixpkgs.nixlore.dev>
+References: <132199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132074#issuecomment-890335418
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199#discussion_r680348913
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other sane drivers are packaged and built separately from sane (see epkowa for example) and then you are supposed to add them to sane with hardware.sane.extraBackends. Would it be possible to do this instead or is scanSnap too weird?
+> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
+> @@ -105,6 +105,8 @@ let
+>      GhcRtsHcOpts += -fPIC
+>    '' + lib.optionalString targetPlatform.useAndroidPrebuilt ''
+>      EXTRA_CC_OPTS += -std=gnu99
+> +  '' + lib.optionalString targetPlatform.isWindows ''
+> +    SplitSections = NO
+
+Can you add a comment why this was done? It seems to me that `-split-sections` should work for windows, but is extremely slow when using `ld.bfd`.
