@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: fix aarch64 build
-Date: Sat, 31 Jul 2021 02:54:54 +0000
-Message-ID: <132055.merged.1627700094@nixpkgs.nixlore.dev>
-In-Reply-To: <132055@nixpkgs.nixlore.dev>
-References: <132055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: 7.3.2 -> 7.4.0
+Date: Sat, 31 Jul 2021 02:55:34 +0000
+Message-ID: <132040.merged.1627700134@nixpkgs.nixlore.dev>
+In-Reply-To: <132040@nixpkgs.nixlore.dev>
+References: <132040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132055
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132040
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a64ea105aa56f9ae6c4f9e087260978a7a9dc9d1.
+Merged into master as b7e84c73372f5a4f28ff8ff0df51b1fb3d0cf5e3.
