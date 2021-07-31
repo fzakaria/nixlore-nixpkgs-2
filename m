@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethash: 0.6.0 -> 0.7.0
-Date: Sat, 31 Jul 2021 06:41:50 +0000
-Message-ID: <124724.merged.1627713710@nixpkgs.nixlore.dev>
-In-Reply-To: <124724@nixpkgs.nixlore.dev>
-References: <124724@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 102: gitlab-13.11.2: 5 advisories [7.5]
+Date: Sat, 31 Jul 2021 08:17:39 +0000
+Message-ID: <124628.c890310325@nixpkgs.nixlore.dev>
+In-Reply-To: <124628@nixpkgs.nixlore.dev>
+References: <124628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124724
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124628#issuecomment-890310325
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7eecde797c0a0904f9e61d01061ac186c29ce030.
+These are all fixed in nixos-21.05 and nixos-unstable.
