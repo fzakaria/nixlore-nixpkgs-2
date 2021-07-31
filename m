@@ -1,18 +1,18 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywemo: 0.6.5 -> 0.6.6
-Date: Sat, 31 Jul 2021 07:11:16 +0000
-Message-ID: <132169.c890303791@nixpkgs.nixlore.dev>
-In-Reply-To: <132169@nixpkgs.nixlore.dev>
-References: <132169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hap-python: 3.5.2 -> 4.0.0
+Date: Sat, 31 Jul 2021 07:11:19 +0000
+Message-ID: <132171.c890303797@nixpkgs.nixlore.dev>
+In-Reply-To: <132171@nixpkgs.nixlore.dev>
+References: <132171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132169#issuecomment-890303791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132171#issuecomment-890303797
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132171` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package failed to build:
 
@@ -20,5 +20,5 @@ Result of `nixpkgs-review pr 132169` run on x86_64-linux [1](https://github.com/
 
   2 packages built:
 
-- python38Packages.pywemo
-- python39Packages.pywemo
+- python38Packages.hap-python
+- python39Packages.hap-python
