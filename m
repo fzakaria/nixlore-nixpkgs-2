@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nix-fallback-paths.nix: Update to 2.3.15
-Date: Sat, 31 Jul 2021 07:02:58 +0000
-Message-ID: <131892.merged.1627714978@nixpkgs.nixlore.dev>
-In-Reply-To: <131892@nixpkgs.nixlore.dev>
-References: <131892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyairvisual: 5.0.8 -> 5.0.9
+Date: Sat, 31 Jul 2021 07:11:16 +0000
+Message-ID: <131882.c890303792@nixpkgs.nixlore.dev>
+In-Reply-To: <131882@nixpkgs.nixlore.dev>
+References: <131882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131892
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131882#issuecomment-890303792
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 11c662074e2ae3dddd7e157918b6981de4ce7857.
+Result of `nixpkgs-review pr 131882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant
+
+  2 packages built:
+
+- python38Packages.pyairvisual
+- python39Packages.pyairvisual
