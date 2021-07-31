@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbera: 1.8.2 -> 1.9.0
-Date: Sat, 31 Jul 2021 16:59:01 +0000
-Message-ID: <132214.merged.1627750741@nixpkgs.nixlore.dev>
-In-Reply-To: <132214@nixpkgs.nixlore.dev>
-References: <132214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 3.2.0 -> 3.3.0
+Date: Sat, 31 Jul 2021 17:00:36 +0000
+Message-ID: <132229.r719588883@nixpkgs.nixlore.dev>
+In-Reply-To: <132229@nixpkgs.nixlore.dev>
+References: <132229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132214
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132229#pullrequestreview-719588883
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 557eeb7b4a1ddbc2d396595cdb7f556674666b65.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & `nixosTests.buildbot` passes.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
