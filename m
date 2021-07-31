@@ -1,33 +1,45 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yabasic: 2.89.1 -> 2.90.1
-Date: Sat, 31 Jul 2021 06:41:24 +0000
-Message-ID: <132192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yabasic: 2.89.1 -> 2.90.1
+Date: Sat, 31 Jul 2021 06:41:25 +0000
+Message-ID: <132192.patch.f5b0f06a5da4@nixpkgs.nixlore.dev>
+In-Reply-To: <132192@nixpkgs.nixlore.dev>
+References: <132192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132192/commits/f5b0f06a5da43e7ff72a4b4a01c13a89fc67912b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132192
-base-commit: 82ad1356570a6f8523d11f879f1e266f69bf3a2f
+ pkgs/development/interpreters/yabasic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/yabasic/default.nix b/pkgs/development/interpreters/yabasic/default.nix
+index 414171082e30..02d3dbeb9fd1 100644
+--- a/pkgs/development/interpreters/yabasic/default.nix
++++ b/pkgs/development/interpreters/yabasic/default.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "yabasic";
+-  version = "2.89.1";
++  version = "2.90.1";
+ 
+   src = fetchurl {
+     url = "http://www.yabasic.de/download/${pname}-${version}.tar.gz";
+-    hash = "sha256-k8QmQCpszLyotEiWDrG878RM2wqSq7I4W9j6Z2Ub3Yg=";
++    hash = "sha256-9LqiwS3Udql3YZoufo3spVpE46me3McI8L08TpNJpJo=";
+   };
+ 
+   buildInputs = [
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "http://www.yabasic.de/";
++    homepage = "http://2484.de/yabasic/";
+     description = "Yet another BASIC";
+     longDescription = ''
+       Yabasic is a traditional basic-interpreter. It comes with goto and various
