@@ -1,31 +1,33 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexandre.fmp.esteves@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmp: fix cross compilation to windows
-Date: Sat, 31 Jul 2021 04:14:31 +0000
-Message-ID: <132188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmp: fix cross compilation to windows
+Date: Sat, 31 Jul 2021 04:14:32 +0000
+Message-ID: <132188.patch.c1bc3f3eba06@nixpkgs.nixlore.dev>
+In-Reply-To: <132188@nixpkgs.nixlore.dev>
+References: <132188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132188/commits/c1bc3f3eba0670add128c99e78a6cc1b3959c147
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132188
-base-commit: 77c8f4e3785340ea251dd84be2bd26e8d59db636
+ pkgs/development/libraries/gmp/6.x.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
+index 177c15670526..d87ccbd39120 100644
+--- a/pkgs/development/libraries/gmp/6.x.nix
++++ b/pkgs/development/libraries/gmp/6.x.nix
+@@ -48,6 +48,10 @@ let self = stdenv.mkDerivation rec {
+     ++ optional (!withStatic && stdenv.hostPlatform.isWindows) "--disable-static --enable-shared"
+     ++ optional (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) "--disable-assembly";
+ 
++  # Required for "undefined reference to __memset_chk" error
++  # see https://github.com/msys2/MINGW-packages-dev/pull/6
++  NIX_LDFLAGS = lib.optionalString stdenv.targetPlatform.isWindows "-lssp";
++
+   doCheck = true; # not cross;
+ 
+   dontDisableStatic = withStatic;
