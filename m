@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "zeratax" <zeratax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/gitea: use gitea to refresh hooks and keys
-Date: Sat, 31 Jul 2021 13:19:37 +0000
-Message-ID: <129861.c890347756@nixpkgs.nixlore.dev>
-In-Reply-To: <129861@nixpkgs.nixlore.dev>
-References: <129861@nixpkgs.nixlore.dev>
+Subject: Re: cuda on wsl can't detect gpu
+Date: Sat, 31 Jul 2021 23:23:12 +0000
+Message-ID: <129702.c890416063@nixpkgs.nixlore.dev>
+In-Reply-To: <129702@nixpkgs.nixlore.dev>
+References: <129702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129861#issuecomment-890347756
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129702#issuecomment-890416063
+X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@etu does this look good to you too? how about you @kolaente?
+@Artturin thanks now I can switch to that configuration, but I can still not run these since no cuda device is being detected
