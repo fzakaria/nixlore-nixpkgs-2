@@ -1,51 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: fix build, 178 -> 179
-Date: Sat, 31 Jul 2021 16:28:03 +0000
-Message-ID: <132228.c890371972@nixpkgs.nixlore.dev>
-In-Reply-To: <132228@nixpkgs.nixlore.dev>
-References: <132228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pysma: 0.6.4 -> 0.6.5
+Date: Sat, 31 Jul 2021 16:35:33 +0000
+Message-ID: <132230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132228#issuecomment-890371972
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132230
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132228` at e17c7def run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.6.5
 
-  1 package built successfully:
+Change log: https://github.com/kellerza/pysma/releases/tag/0.6.5
 
-- diffoscopeMinimal
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/53792
+- Target Home Assistant release: 2021.8.0
 
-  1 suggestion:
+###### Things done
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/misc/diffoscope/default.nix:22:5:
-```
-   |
-22 |     ./ignore_links.patch
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 132228` at e17c7def run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- diffoscope
-- diffoscopeMinimal
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/misc/diffoscope/default.nix:22:5:
-```
-   |
-22 |     ./ignore_links.patch
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132230
+base-commit: 0a505c3682e1e663e61024263bdea9217a1baaa5
