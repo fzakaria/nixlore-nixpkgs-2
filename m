@@ -1,25 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc 8.x: fix cross compilation to windows
-Date: Sat, 31 Jul 2021 11:37:10 +0000
-Message-ID: <132199.rc680348379@nixpkgs.nixlore.dev>
-In-Reply-To: <132199@nixpkgs.nixlore.dev>
-References: <132199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sane: Add support for the unfree Fujitsu ScanSnap drivers
+Date: Sat, 31 Jul 2021 11:39:54 +0000
+Message-ID: <132074.c890335418@nixpkgs.nixlore.dev>
+In-Reply-To: <132074@nixpkgs.nixlore.dev>
+References: <132074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199#discussion_r680348379
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132074#issuecomment-890335418
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
-> @@ -158,6 +160,11 @@ stdenv.mkDerivation (rec {
->      # Fix documentation configuration which causes a syntax error with sphinx 4.*
->      # See https://gitlab.haskell.org/ghc/ghc/-/issues/19962, remove at 8.10.6.
->      ./sphinx-4-configuration.patch
-> +
-> +    (fetchpatch {
-
-Can you add an annotation in a comment above this on what it does / why it is needed and whether it has been upstreamed.
-
-Is this change included in Cabal 3.4? If yes, I guess GHC 8.8.4 will also need this patch, if no practically all GHCs we have in nixpkgs.
+Other sane drivers are packaged and built separately from sane (see epkowa for example) and then you are supposed to add them to sane with hardware.sane.extraBackends. Would it be possible to do this instead or is scanSnap too weird?
