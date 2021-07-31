@@ -1,15 +1,15 @@
-From: "troydm" <troydm@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.rtl8192eu: 4.4.1.20200620 -> unstable-2021-01-11
-Date: Fri, 30 Jul 2021 09:41:55 +0000
-Message-ID: <110786.c889773191@nixpkgs.nixlore.dev>
-In-Reply-To: <110786@nixpkgs.nixlore.dev>
-References: <110786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundlerEnv: ignore bundler configuration file
+Date: Sat, 31 Jul 2021 21:22:17 +0000
+Message-ID: <110703.c890405295@nixpkgs.nixlore.dev>
+In-Reply-To: <110703@nixpkgs.nixlore.dev>
+References: <110703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110786#issuecomment-889773191
-X-GitHub-Login: troydm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110703#issuecomment-890405295
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@patrykf03 could you please resolve merge conflict for your changes
+Directly changed target branch of the PR since `gen-bin-stubs.rb` hasn't changed in a while, the PR will apply correctly
