@@ -1,19 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-ls: skip tests on darwin
-Date: Sat, 31 Jul 2021 22:38:47 +0000
-Message-ID: <132226.c890412058@nixpkgs.nixlore.dev>
-In-Reply-To: <132226@nixpkgs.nixlore.dev>
-References: <132226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: convert to pname + version, format, cleanup
+Date: Sat, 31 Jul 2021 22:39:57 +0000
+Message-ID: <132072.r719607610@nixpkgs.nixlore.dev>
+In-Reply-To: <132072@nixpkgs.nixlore.dev>
+References: <132072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132226#issuecomment-890412058
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132072#pullrequestreview-719607610
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132226` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- erlang-ls
+Reviewed-by: roberth <roberth@users.noreply.github.com>
