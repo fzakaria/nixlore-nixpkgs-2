@@ -1,17 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmp: fix cross compilation to windows
-Date: Sat, 31 Jul 2021 11:09:40 +0000
-Message-ID: <132188.c890331763@nixpkgs.nixlore.dev>
-In-Reply-To: <132188@nixpkgs.nixlore.dev>
-References: <132188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: 1.6.0 -> 1.6.1
+Date: Sat, 31 Jul 2021 11:10:02 +0000
+Message-ID: <132207.c890331802@nixpkgs.nixlore.dev>
+In-Reply-To: <132207@nixpkgs.nixlore.dev>
+References: <132207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132188#issuecomment-890331763
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132207#issuecomment-890331802
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I see @NixOS/ofborg tagged this as linux/darwin rebuilds, but I'd expect lib.optionalString stdenv.targetPlatform.isWindows to prevent those from being affected? And AFAICT the mingw build was broken, so maybe no actual rebuild is triggered?
+Result of `nixpkgs-review pr 132207` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That's because `optionalString` still needs to return something, so `NIX_LDFLAGS` is still set. Don't worry about it.
+  1 package built:
+
+- mu
