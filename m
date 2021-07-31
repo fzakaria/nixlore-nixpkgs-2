@@ -1,30 +1,35 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "int-index" <int-index@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chia-plotter: init
-Date: Sat, 31 Jul 2021 13:59:03 +0000
-Message-ID: <132215.rc680362930@nixpkgs.nixlore.dev>
-In-Reply-To: <132215.patch.a6581d356df2@nixpkgs.nixlore.dev>
-References: <132215@nixpkgs.nixlore.dev> <132215.patch.a6581d356df2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdevil: add missing dependency libdeflate
+Date: Sat, 31 Jul 2021 14:03:38 +0000
+Message-ID: <132220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132215#discussion_r680362930
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132220
+X-GitHub-Login: int-index
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/chia-plotter/default.nix b/pkgs/applications/blockchains/chia-plotter/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +stdenv.mkDerivation {
-> +  name = "chia-plotter";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "madMAx43v3r";
-> +    repo = "chia-plotter";
-> +    rev = "974d6e5f1440f68c48492122ca33828a98864dfc";
-> +    sha256 = "0dliswvqmi3wq9w8jp0sb0z74n5k37608sig6r60z206g2bwhjja";
+###### Motivation for this change
 
-```suggestion
-    sha256 = "sha256-SkrIl3gGiA9MNi9qBMwZs1hyPlgaXIl4wnzEijfXkTY=";
-```
-using wrong hash.
+Fix #132218
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132220
+base-commit: 1817d3ad486ab332fde0a2d965721bb3d8fe652c
