@@ -1,56 +1,46 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.ImageMagick: 7.0.10 -> 7.0.11
-Date: Sat, 31 Jul 2021 18:35:25 +0000
-Message-ID: <132237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.PerlMagick: 7.0.10 -> 7.0.11-1
+Date: Sat, 31 Jul 2021 18:35:26 +0000
+Message-ID: <132237.patch.55692c5a0a65@nixpkgs.nixlore.dev>
+In-Reply-To: <132237@nixpkgs.nixlore.dev>
+References: <132237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132237/commits/55692c5a0a65a18947431f323aad73baa53c824f
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #132232
-
-###### Things done
-The upstream seems to have changed the name to Image-Magick so i updated the url
-
-i tried fixing the
-```
-Fontconfig error: No writable cache directories
-```
-errors by doing
-```
-    fontsConf = pkgs.makeFontsConf {
-      fontDirectories = [ pkgs.freefont_ttf ];
-    };
-    preCheck = ''
-        export HOME=$(mktemp -d)
-        export FONTCONFIG_FILE=${fontsConf}
-    '';
-```
-but it didn't work
-
-adding hicolor-icon-theme didn't fix the
-```
-Could not find the icon 'list-remove-
-symbolic-ltr'. The 'hicolor' theme
-```
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132237
-base-commit: 70e001f35cc363eb789ea0a04eff11b86c440ba3
+ pkgs/top-level/perl-packages.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index b798f462f7eb..c4ae704312da 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -16969,20 +16969,15 @@ let
+ 
+   PerlMagick = buildPerlPackage rec {
+     pname = "PerlMagick";
+-    version = "7.0.10";
++    version = "7.0.11-1";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/J/JC/JCRISTY/PerlMagick-${version}.tar.gz";
+-      sha256 = "1x05hdb3b6qs36x958b4w46qanvkqm6rpc44rlq4rd2w3gbp4lhx";
++      url = "mirror://cpan/authors/id/J/JC/JCRISTY/Image-Magick-${version}.tar.gz";
++      sha256 = "sha256-c0vuFmVq9bypQABBnZElGIQrpkYKwtD/B+PloBAycuI=";
+     };
+     buildInputs = [ pkgs.imagemagick ];
+     preConfigure =
+       ''
+         sed -i -e 's|my \$INC_magick = .*|my $INC_magick = "-I${pkgs.imagemagick.dev}/include/ImageMagick";|' Makefile.PL
+-
+-        # Enable HDRI support to match the native ImageMagick 7 defaults
+-        # See: https://github.com/ImageMagick/ImageMagick/issues/3402#issuecomment-801195538
+-        substituteInPlace Makefile.PL \
+-          --replace 'MAGICKCORE_HDRI_ENABLE=0' 'MAGICKCORE_HDRI_ENABLE=1'
+       '';
+   };
+ 
