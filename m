@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gollum: add additional dependencies
-Date: Sat, 31 Jul 2021 09:53:00 +0000
-Message-ID: <130683.c890322191@nixpkgs.nixlore.dev>
-In-Reply-To: <130683@nixpkgs.nixlore.dev>
-References: <130683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptimed nixos/uptimed: switch to /var/lib/ and fix perms
+Date: Sat, 31 Jul 2021 13:12:20 +0000
+Message-ID: <131020.r719574515@nixpkgs.nixlore.dev>
+In-Reply-To: <131020@nixpkgs.nixlore.dev>
+References: <131020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130683#issuecomment-890322191
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131020#pullrequestreview-719574515
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added perl and docutils to the path so pod and restructuredtext should work now
+Approved.
+
+LGTM 👍 
+@Mic92 suggested changing the path so that sounds good.
+
+Did you build/test the manual?
+
+@dasJ and @Mic92 any objections to merge this?
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
