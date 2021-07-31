@@ -1,27 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdtoolkit: init at 3.2.8
-Date: Sat, 31 Jul 2021 16:53:42 +0000
-Message-ID: <132174.rc680381670@nixpkgs.nixlore.dev>
-In-Reply-To: <132174.patch.d9aff0adcd00@nixpkgs.nixlore.dev>
-References: <132174@nixpkgs.nixlore.dev> <132174.patch.d9aff0adcd00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtools: 4.0.33 -> 4.0.34
+Date: Sat, 31 Jul 2021 16:53:54 +0000
+Message-ID: <132211.c890374701@nixpkgs.nixlore.dev>
+In-Reply-To: <132211@nixpkgs.nixlore.dev>
+References: <132211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132174#discussion_r680381670
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132211#issuecomment-890374701
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gdtoolkit/default.nix b/pkgs/development/tools/gdtoolkit/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/Scony/godot-gdscript-toolkit";
-> +    description =
-> +      "Independent set of GDScript tools - parser, linter and formatter";
-> +    license = licenses.mit;
-> +    platforms = platforms.linux;
+Result of `nixpkgs-review pr 132211` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Seems to work fine for me on darwin too so you can probably safely change this to `platforms.unix`.
+  1 package marked as broken and skipped:
+
+- multibootusb
+
+  3 packages failed to build:
+
+- bootiso
+- wimlib
+- woeusb
+
+  8 packages built:
+
+- fwanalyzer
+- fwup
+- gnome.gnome-boxes
+- ipxe
+- memtest86-efi
+- mtools
+- syslinux
+- unetbootin
