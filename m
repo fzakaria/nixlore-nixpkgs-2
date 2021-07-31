@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.neo: 0.9.0 -> 0.10.0
-Date: Sat, 31 Jul 2021 21:43:06 +0000
-Message-ID: <132251.c890406940@nixpkgs.nixlore.dev>
-In-Reply-To: <132251@nixpkgs.nixlore.dev>
-References: <132251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.8.9 -> 3.8.19
+Date: Sat, 31 Jul 2021 21:44:18 +0000
+Message-ID: <132242.c890407093@nixpkgs.nixlore.dev>
+In-Reply-To: <132242@nixpkgs.nixlore.dev>
+References: <132242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132251#issuecomment-890406940
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132242#issuecomment-890407093
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132251` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Hmm bad news - the nixos test is failing.
 
-  2 packages built:
+Though the `rabbitmq-server` startup procedure doesn't appear to be showing any problems, the `rabbitmqctl status` command is failing.
 
-- python38Packages.neo
-- python39Packages.neo
+Experimenting with different combinations of versions, I get the feeling this is more to do with the `elixir_1_11` change than the version change itself, but it's hard to debug as `rabbitmqctl` seems to have no verbose mode or anything else that would help. :shrug:
