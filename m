@@ -1,93 +1,84 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] tdesktop: 2.8.4 -> 2.8.11
-Date: Sat, 31 Jul 2021 10:19:53 +0000
-Message-ID: <132204.patch.b96fa3c4c1cc@nixpkgs.nixlore.dev>
-In-Reply-To: <132204@nixpkgs.nixlore.dev>
-References: <132204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: 0.32.1 -> 0.32.2; clarify license
+Date: Sat, 31 Jul 2021 10:22:01 +0000
+Message-ID: <132201.c890325871@nixpkgs.nixlore.dev>
+In-Reply-To: <132201@nixpkgs.nixlore.dev>
+References: <132201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132204/commits/b96fa3c4c1cc50ffc8f59b1d34acc1bdec19df5e
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132201#issuecomment-890325871
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e57ccfdaf3f95ba2c4fdb0a9e41799b8bd1fdfc1)
----
- .../telegram/tdesktop/default.nix              | 18 +++++++++++++-----
- .../libraries/libtgvoip/default.nix            |  6 +++---
- 2 files changed, 16 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 132201` at 15eec211 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index e6e1851bffdb..ad4fe5538d8c 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -1,8 +1,8 @@
--{ mkDerivation, lib, fetchFromGitHub, callPackage
-+{ mkDerivation, lib, fetchFromGitHub, callPackage, fetchpatch
- , pkg-config, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook, removeReferencesTo
- , qtbase, qtimageformats, gtk3, libsForQt5, lz4, xxHash
- , ffmpeg, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
--, tl-expected, hunspell, glibmm, webkitgtk
-+, tl-expected, hunspell, glibmm, webkitgtk, jemalloc
- , rnnoise, abseil-cpp, extra-cmake-modules
- # Transitive dependencies:
- , pcre, xorg, util-linux, libselinux, libsepol, epoxy
-@@ -23,7 +23,7 @@ let
-   tg_owt = callPackage ./tg_owt.nix {};
- in mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "2.8.4";
-+  version = "2.8.11";
-   # Note: Update via pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
- 
-   # Telegram-Desktop with submodules
-@@ -32,9 +32,17 @@ in mkDerivation rec {
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-IN3GQgdNM66/GxKa5EGKB/LIkgBxS8Y4mkPBaSEphmw=";
-+    sha256 = "020ycgb77vx7rza590i3csrvq1zgm15rvpxqqcp0xkb4yh71i3hb";
-   };
- 
-+  patches = [(fetchpatch {
-+    # ref: https://github.com/desktop-app/lib_webview/pull/9
-+    url = "https://github.com/desktop-app/lib_webview/commit/75e924934eee8624020befbef1f3cb5b865d3b86.patch";
-+    sha256 = "sha256-rN4FVK4KT+xNf9IVdcpbxMqT0+t3SINJPRRQPyMiDP0=";
-+    stripLen = 1;
-+    extraPrefix = "Telegram/lib_webview/";
-+  })];
-+
-   postPatch = ''
-     substituteInPlace Telegram/CMakeLists.txt \
-       --replace '"''${TDESKTOP_LAUNCHER_BASENAME}.appdata.xml"' '"''${TDESKTOP_LAUNCHER_BASENAME}.metainfo.xml"'
-@@ -56,7 +64,7 @@ in mkDerivation rec {
-   buildInputs = [
-     qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu lz4 xxHash
-     ffmpeg openalSoft minizip libopus alsaLib libpulseaudio range-v3
--    tl-expected hunspell glibmm webkitgtk
-+    tl-expected hunspell glibmm webkitgtk jemalloc
-     rnnoise abseil-cpp extra-cmake-modules
-     tg_owt
-     # Transitive dependencies:
-diff --git a/pkgs/development/libraries/libtgvoip/default.nix b/pkgs/development/libraries/libtgvoip/default.nix
-index 3c890296fb13..4702c2076573 100644
---- a/pkgs/development/libraries/libtgvoip/default.nix
-+++ b/pkgs/development/libraries/libtgvoip/default.nix
-@@ -7,13 +7,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "libtgvoip";
--  version = "unstable-2021-01-01";
-+  version = "unstable-2021-07-13";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "libtgvoip";
--    rev = "13a5fcb16b04472d808ce122abd695dbf5d206cd";
--    sha256 = "12p6s7vxkf1gh1spdckkdxrx7bjzw881ds9bky7l5fw751cwb3xd";
-+    rev = "f321e7c8cc086bac6ae06fa0934aac7d9833a310";
-+    sha256 = "1gk5nsqhbnn1cdh83b70qr3d3v2c1bncylvgn77vvj8vnyjlmnfq";
-   };
- 
-   # To fix the build without external webrtc:
+  9 packages failed to build:
+
+- afew <https://gist.github.com/9095585018c07e9b285bfcb248617cb6>
+- alot <https://gist.github.com/cb1c3f38bfcdcb7a2d842c44d1c5f8d4> (python39Packages.alot)
+- lieer <https://gist.github.com/2356f45e6322dc086ba76f2cf8645795>
+- meli <https://gist.github.com/f2364b7a1ae19cb29b9021ccfbbbf68e>
+- python38Packages.alot <https://gist.github.com/eebabf7b5ea3a059989833e2656a4e54>
+- python38Packages.notmuch <https://gist.github.com/19ddf7e0872f466c8b98f411a6366715>
+- python38Packages.notmuch2 <https://gist.github.com/b60b69e0ffd23f7fc464846c5fc884c4>
+- python39Packages.notmuch <https://gist.github.com/760f768adbd76a708306934f9da62be2>
+- python39Packages.notmuch2 <https://gist.github.com/3e16cfe9bce89f8a67ad4b3a5970e646>
+
+  9 packages built successfully:
+
+- aerc
+- astroid
+- haskellPackages.notmuch
+- i3status-rust
+- muchsync
+- neomutt
+- notmuch
+- notmuch-addrlookup
+- notmuch-mutt
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 132201` at 15eec211 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages failed to build:
+
+- afew <https://gist.github.com/81268b829574eed5f0ad2e7c4da43621>
+- alot <https://gist.github.com/cbf59ef7f8b5d300aa040a525d51a200> (python39Packages.alot)
+- lieer <https://gist.github.com/640fcd4aba59abeb74641377e38a8bd0>
+- meli <https://gist.github.com/a2ac78d2526c9b6070c73dff265fba08>
+- python38Packages.alot <https://gist.github.com/08142f27c09efff82106eecd5060306c>
+- python38Packages.notmuch <https://gist.github.com/e0017f8ad21b06f3baf8f7668d901c3a>
+- python38Packages.notmuch2 <https://gist.github.com/99b9ba20b83af520bdb5fcf1a94e6220>
+- python39Packages.notmuch <https://gist.github.com/17afd8813baa97e483c7314f32293ecc>
+- python39Packages.notmuch2 <https://gist.github.com/f0f9daec7aaed47deb93016d8586325b>
+
+  9 packages built successfully:
+
+- aerc
+- astroid
+- haskellPackages.notmuch
+- i3status-rust
+- muchsync
+- neomutt
+- notmuch
+- notmuch-addrlookup
+- notmuch-mutt
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchgit`.
+Near pkgs/applications/networking/mailreaders/notmuch/default.nix:1:13:
+```
+  |
+1 | { fetchurl, fetchgit, lib, stdenv
+  |             ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
