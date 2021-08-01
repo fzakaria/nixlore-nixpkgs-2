@@ -1,93 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.bellows: 0.25.0 -> 0.26.0
-Date: Sun, 01 Aug 2021 16:39:06 +0000
-Message-ID: <132334.patch.63b382f7188f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.zigpy: 0.35.2 -> 0.36.1
+Date: Sun, 01 Aug 2021 16:39:07 +0000
+Message-ID: <132334.patch.ac28bff93fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <132334@nixpkgs.nixlore.dev>
 References: <132334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132334/commits/63b382f7188f7c330c078b9a103e599430733024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132334/commits/ac28bff93fb5ad978b2eafe994aa5d2f3ce0001c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bellows/default.nix        | 31 +++++++++++++------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+ .../python-modules/zigpy/default.nix          | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 7d8e6ff5bee3..e52e07627dbb 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -3,31 +3,29 @@
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index 8d393606fbca..7dab5cda6cc5 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -5,46 +5,46 @@
+ , buildPythonPackage
+ , crccheck
  , fetchFromGitHub
- , click
- , click-log
-+, dataclasses
- , pure-pcapy3
- , pyserial-asyncio
- , voluptuous
- , zigpy
- , asynctest
-+, pythonOlder
- , pytestCheckHook
- , pytest-asyncio
+-, pycrypto
+ , pycryptodome
+ , pytest-aiohttp
+-, pytest-asyncio
 +, pytest-timeout
- }:
+ , pytestCheckHook
+-, tox
+-, voluptuous }:
++, pythonOlder
++, voluptuous
++}:
  
  buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.25.0";
-+  version = "0.26.0";
+   pname = "zigpy";
+-  version = "0.35.2";
++  version = "0.36.1";
  
    src = fetchFromGitHub {
      owner = "zigpy";
-     repo = "bellows";
+     repo = "zigpy";
      rev = version;
--    sha256 = "1836wm8whbryp31zdaj3b6w40sx1wjsxgpjdb1x9rgmwff4d1hc0";
-+    sha256 = "0qbsk5iv3vrpwz7kfmjdbc66rfkg788p6wwxbf6jzfarfhcgrh3k";
+-    sha256 = "sha256-p0q0wGp3NaBO7gBTsPAt7FEAHW0MDPJCKqLklY21zBQ=";
++    sha256 = "0rfif8ds6m9ndxnc0f02fivc2pwidf476ylyx9y2b1sa2qz36z5w";
    };
  
--  prePatch = ''
--    substituteInPlace setup.py \
--      --replace "click-log==0.2.1" "click-log>=0.2.1"
--  '';
--
    propagatedBuildInputs = [
-     click
-     click-log
-@@ -35,16 +33,31 @@ buildPythonPackage rec {
-     pyserial-asyncio
+     aiohttp
+     aiosqlite
+     crccheck
+-    pycrypto
+     pycryptodome
      voluptuous
-     zigpy
-+  ] ++ lib.optionals (pythonOlder "3.7") [
-+    dataclasses
    ];
  
    checkInputs = [
 -    asynctest
-     pytestCheckHook
-     pytest-asyncio
+     pytest-aiohttp
+-    pytest-asyncio
 +    pytest-timeout
+     pytestCheckHook
 +  ]  ++ lib.optionals (pythonOlder "3.8") [
 +    asynctest
-+  ];
-+
-+  disabledTests = [
-+    # RuntimeError: coroutine 'test_remigrate_forcibly_downgraded_v4' was never awaited
-+    #"test_remigrate_forcibly_downgraded_v4"
-+    # RuntimeError: Event loop is closed
-+    "test_thread_already_stopped"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "bellows"
    ];
  
-   meta = with lib; {
--    description = "A Python 3 project to implement EZSP for EmberZNet devices";
-+    description = "Python module to implement EZSP for EmberZNet devices";
-     homepage = "https://github.com/zigpy/bellows";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ etu mvnetbiz ];
+   disabledTests = [
+     # RuntimeError: coroutine 'test_remigrate_forcibly_downgraded_v4' was never awaited
+-    "test_remigrate_forcibly_downgraded_v4"
++    #"test_remigrate_forcibly_downgraded_v4"
+     # RuntimeError: Event loop is closed
+-    "test_startup"
++    #"test_startup"
+   ];
+ 
+   pythonImportsCheck = [
