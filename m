@@ -1,12 +1,12 @@
 From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] dwarf-fortress: 0.47.04 -> 0.47.05
-Date: Sun, 01 Aug 2021 00:13:41 +0000
-Message-ID: <114710.rc680426075@nixpkgs.nixlore.dev>
-In-Reply-To: <114710.patch.696344ad8196@nixpkgs.nixlore.dev>
-References: <114710@nixpkgs.nixlore.dev> <114710.patch.696344ad8196@nixpkgs.nixlore.dev>
+Date: Sun, 01 Aug 2021 00:22:35 +0000
+Message-ID: <114710.rc680426776@nixpkgs.nixlore.dev>
+In-Reply-To: <114710.rc680426075@nixpkgs.nixlore.dev>
+References: <114710@nixpkgs.nixlore.dev> <114710.rc680426075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114710#discussion_r680426075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114710#discussion_r680426776
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      twbtRelease = "6.xx";
 > +      dfhackRelease = "0.47.05-beta1";
 
-This seems to cause problems because it doesn't match "0.47.05-r1" above.
+The fix seems easy: https://github.com/NixOS/nixpkgs/pull/132263
