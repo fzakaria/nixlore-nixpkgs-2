@@ -1,24 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-grpc-web: init at 1.2.1
-Date: Sun, 01 Aug 2021 07:38:56 +0000
-Message-ID: <132095.c890468659@nixpkgs.nixlore.dev>
-In-Reply-To: <132095@nixpkgs.nixlore.dev>
-References: <132095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_zen: 5.13.5 -> 5.13.7
+Date: Sun, 01 Aug 2021 07:39:29 +0000
+Message-ID: <132247.merged.1627803569@nixpkgs.nixlore.dev>
+In-Reply-To: <132247@nixpkgs.nixlore.dev>
+References: <132247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132095#issuecomment-890468659
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132247
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When cross-compiling (building `pkgsCross.aarch64-multiplatform.protoc-gen-grpc-web`), I got this error:
-```
-aarch64-unknown-linux-gnu-g++ -std=c++11 -I/usr/local/include -pthread  -c -o grpc_generator.o grpc_generator.cc
-grpc_generator.cc:19:10: fatal error: google/protobuf/compiler/code_generator.h: No such file or directory
-   19 | #include <google/protobuf/compiler/code_generator.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-make: *** [<builtin>: grpc_generator.o] Error 1
-```
-So protobuf needs to be a (non-native) build input.  You might want to set `strictDeps = true;` to help catch this sort of issue when not cross-compiling.
+Merged into master as 772d9c3b20736a8b4dfc87f7f0cd3fda1cae2aca.
