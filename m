@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.systems: m68k is supported by NetBSD as well
-Date: Sun, 01 Aug 2021 14:29:18 +0000
-Message-ID: <132307.r719668477@nixpkgs.nixlore.dev>
-In-Reply-To: <132307@nixpkgs.nixlore.dev>
-References: <132307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: fix curl not retrying on network errors
+Date: Sun, 01 Aug 2021 14:52:19 +0000
+Message-ID: <132312.merged.1627829539@nixpkgs.nixlore.dev>
+In-Reply-To: <132312@nixpkgs.nixlore.dev>
+References: <132312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132307#pullrequestreview-719668477
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132312
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Thanks!
-
-Reviewed-by: siraben <siraben@users.noreply.github.com>
+Merged into master as 3b4f4560d286847dab73d412567da48411db861c.
