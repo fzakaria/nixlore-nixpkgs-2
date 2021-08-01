@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the -a param to the docs
-Date: Wed, 28 Jul 2021 19:00:47 +0000
-Message-ID: <126001.merged.1627498847@nixpkgs.nixlore.dev>
-In-Reply-To: <126001@nixpkgs.nixlore.dev>
-References: <126001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhdf5: fix build (#125101)
+Date: Sun, 01 Aug 2021 03:52:27 +0000
+Message-ID: <125556.r719620317@nixpkgs.nixlore.dev>
+In-Reply-To: <125556@nixpkgs.nixlore.dev>
+References: <125556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126001
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125556#pullrequestreview-719620317
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e555289408f61be91f0250f7c84d808003e0504.
+Approved.
+
+`library(rhdf5)` works
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
