@@ -1,57 +1,35 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wine WOW builds don't support 32-bit gstreamer
-Date: Sun, 01 Aug 2021 21:15:12 +0000
-Message-ID: <132352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] captive-browser: 2019-04-16 -> 2021-08-01
+Date: Sun, 01 Aug 2021 21:17:23 +0000
+Message-ID: <132353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132352
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132353
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-It seems wine WOW builds don't support 32-bit gstreamer. There are such messages in wine [build](https://hydra.nixos.org/build/149240907) [logs](https://nix-cache.s3.amazonaws.com/log/j2agrpk7rkrssw1rcyxscy8dh2q1kg05-wine-wow-6.0.drv):
 
-```
-configure: libhal 32-bit development files not found, no legacy dynamic device support.
-configure: libusb-1.0 32-bit development files not found (or too old), USB devices won't be supported.
-configure: gstreamer-1.0 base plugins 32-bit development files not found, GStreamer won't be supported.
-configure: OSS sound system found but too old (OSSv4 needed), OSS won't be supported.
-configure: libcapi20 32-bit development files not found, ISDN won't be supported.
-configure: libcups 32-bit development files not found, CUPS won't be supported.
-configure: libkrb5 32-bit development files not found (or too old), Kerberos won't be supported.
-configure: vkd3d 32-bit development files not found (or too old), Direct3D 12 won't be supported.
-```
-Not sure about other libs in this list, but missing gstreamer causes errors when games try to play mp3 files.
+###### Motivation for this change
 
-### Steps To Reproduce
-For instance, try to run Morrowind with wine32-full and wineWow-full. With the latter it will have an error in the main menu that says that it can't play mp3 file.
+Changes: https://github.com/FiloSottile/captive-browser/compare/08450562e58bf9564ee98ad64ef7b2800e53338f...9c707dc32afc6e4146e19b43a3406329c64b6f3c
+###### Things done
 
-### Expected behavior
-Wine WOW is able to run Morrowind.
-
-### Notify maintainers
-@avnik @7c6f434c @bendlas
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.5-zen1, NixOS, 21.05.20210731.11c6620 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
- - channels(root): `"nixos-21.05.1970.11c662074e2"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132352
+GitHub: https://github.com/NixOS/nixpkgs/pull/132353
+base-commit: 151c2f5a20c8d03a168242af18225f46786ef7c1
