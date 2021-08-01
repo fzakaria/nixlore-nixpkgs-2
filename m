@@ -1,33 +1,77 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mgba: 0.9.0 -> 0.9.2
-Date: Sun, 01 Aug 2021 04:15:33 +0000
-Message-ID: <132279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mgba: 0.9.0 -> 0.9.2
+Date: Sun, 01 Aug 2021 04:15:34 +0000
+Message-ID: <132279.patch.b12ba3668482@nixpkgs.nixlore.dev>
+In-Reply-To: <132279@nixpkgs.nixlore.dev>
+References: <132279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132279/commits/b12ba3668482b49bb275dad733da30becafbd9ff
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132279
-base-commit: f46c9bb5141322a8747aebf991d59727c5032818
+ pkgs/misc/emulators/mgba/default.nix | 35 ++++++++++++++--------------
+ 1 file changed, 18 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/misc/emulators/mgba/default.nix b/pkgs/misc/emulators/mgba/default.nix
+index fa25609dcdb8..4d0f98552717 100644
+--- a/pkgs/misc/emulators/mgba/default.nix
++++ b/pkgs/misc/emulators/mgba/default.nix
+@@ -18,26 +18,15 @@
+ , wrapQtAppsHook
+ }:
+ 
+-let
+-  desktopItem = makeDesktopItem {
+-    name = "mgba";
+-    exec = "mgba-qt";
+-    icon = "mgba";
+-    comment = "A Game Boy Advance Emulator";
+-    desktopName = "mgba";
+-    genericName = "Game Boy Advance Emulator";
+-    categories = "Game;Emulator;";
+-    startupNotify = "false";
+-  };
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "mgba";
+-  version = "0.9.0";
++  version = "0.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mgba-emu";
+     repo = "mgba";
+     rev = version;
+-    hash = "sha256-JVauGyHJVfiXVG4Z+Ydh1lRypy5rk9SKeTbeHFNFYJs=";
++    hash = "sha256-A48PVUCekdRYel/BddPCeIcEDllOvcU7pk4i4P58dpo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -59,9 +48,21 @@ in stdenv.mkDerivation rec {
+     qttools
+   ];
+ 
+-  postInstall = ''
+-    cp -r ${desktopItem}/share/applications $out/share
+-  '';
++  postInstall = let
++    desktopItem = makeDesktopItem {
++      name = "mgba";
++      exec = "mgba-qt";
++      icon = "mgba";
++      comment = "A Game Boy Advance Emulator";
++      desktopName = "mgba";
++      genericName = "Game Boy Advance Emulator";
++      categories = "Game;Emulator;";
++      startupNotify = "false";
++    };
++  in
++    ''
++      cp -r ${desktopItem}/share/applications $out/share
++    '';
+ 
+   meta = with lib; {
+     homepage = "https://mgba.io";
