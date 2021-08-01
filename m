@@ -1,43 +1,37 @@
-From: "wizardwatch" <wizardwatch@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: neovim's checkhealth returns an error for perl
-Date: Sun, 01 Aug 2021 23:09:24 +0000
-Message-ID: <132368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: use absolute path for `dlopen()` gtk libraries
+Date: Sun, 01 Aug 2021 23:15:44 +0000
+Message-ID: <132183.rc680580398@nixpkgs.nixlore.dev>
+In-Reply-To: <132183.rc680470242@nixpkgs.nixlore.dev>
+References: <132183@nixpkgs.nixlore.dev> <132183.rc680470242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132368
-X-GitHub-Login: wizardwatch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132183#discussion_r680580398
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When you run checkhealth inside neovim it returns an error, "Neovim::Ext" cpan module is not installed, for the perl provider. While that particular perl module is not packaged given there is no previously reported issue I would assume this is a regression, many packaged vim extensions applications rely on perl support. 
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -238,6 +238,14 @@ let
+>        sed -i -e '/libpci_loader.*Load/s!"\(libpci\.so\)!"${pciutils}/lib/\1!' \
+>          gpu/config/gpu_info_collector_linux.cc
+> 
+> +      sed -i                                -e 's,CHECK(!check || library);,CHECK(!check || library) << library_name;,'            \
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install neovim (I am using home-manager but it seems to be reproducible no matter the method of install.)
-2. run :checkhealth
+> So it is not enough to add those library paths to the RPATH of chromium?
 
-### Expected behavior
-Test passes
+Indeed.
+adding them to `$LD_LIBRARY_PATH` does the trick, but RPATH seems not enough
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+> If so why would this only be caused in some window managers?
 
-### Notify maintainers
-@manveru
-@rvolosatovs 
-@ma27
+Because they do not bring `gtk3` and `gdk-pixbuf`.
 
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.52, NixOS, 21.11.20210727.8ecc61c (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
- - channels(wyatt): `"nixos-21.05pre281538.9e377a6ce42"`
- - channels(root): `"nixos-21.05pre290427.673aea9f84c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+> RPATH is in the elf binary itself and should not be dependent on environment variables.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132368
+Not always:
+> (ELF only) If the executable file for the calling program contains a DT_RPATH tag, and does not contain a DT_RUNPATH tag, then the directories listed in the DT_RPATH tag are searched. (https://linux.die.net/man/3/dlopen)
+
+In fact, I get crash on this `CHECK`:
+https://github.com/chromium/chromium/blob/672d7d265cc72a8c056cdc7f81fe9c43d01b988d/ui/gtk/gtk_compat.cc#L43-L45
