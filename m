@@ -1,30 +1,19 @@
-From: "Ivan Malison" <IvanMalison@gmail.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.notifications-tray-icon: mark as unbroken
-Date: Sun, 01 Aug 2021 22:04:38 +0000
-Message-ID: <132361.patch.3738fdf5edb7@nixpkgs.nixlore.dev>
-In-Reply-To: <132361@nixpkgs.nixlore.dev>
-References: <132361@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_svkbd:_0.3_=E2=86=92_0.4?=
+Date: Sun, 01 Aug 2021 22:06:16 +0000
+Message-ID: <132302.c890594037@nixpkgs.nixlore.dev>
+In-Reply-To: <132302@nixpkgs.nixlore.dev>
+References: <132302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132361/commits/3738fdf5edb75e591fddf2586df728fb92217eb6
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132302#issuecomment-890594037
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 132302` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index a6329c8f9e39..757514f5f26f 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3272,7 +3272,6 @@ broken-packages:
-   - no-role-annots
-   - notcpp
-   - not-gloss-examples
--  - notifications-tray-icon
-   - NoTrace
-   - now-haskell
-   - np-extras
+  1 package built:
+
+- svkbd
