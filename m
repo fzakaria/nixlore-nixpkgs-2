@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: 3.14.2 -> 3.14.3
-Date: Sat, 31 Jul 2021 12:06:35 +0000
-Message-ID: <110249.merged.1627733195@nixpkgs.nixlore.dev>
-In-Reply-To: <110249@nixpkgs.nixlore.dev>
-References: <110249@nixpkgs.nixlore.dev>
+Subject: Re: Rarely, my system can't run any new graphical application and gives me errors like "Cannot open display"
+Date: Sun, 01 Aug 2021 14:57:39 +0000
+Message-ID: <110494.c890534668@nixpkgs.nixlore.dev>
+In-Reply-To: <110494@nixpkgs.nixlore.dev>
+References: <110494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110249
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110494#issuecomment-890534668
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54bc3fd51917bfbdd33e5d5259be93b2fb0029c2.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
