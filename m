@@ -1,27 +1,27 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] phpcs: deprecate phases
-Date: Sun, 01 Aug 2021 22:00:19 +0000
-Message-ID: <132360.patch.d82296b1b95d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] phpcbf: deprecate phases
+Date: Sun, 01 Aug 2021 22:00:20 +0000
+Message-ID: <132360.patch.1ea3fb383037@nixpkgs.nixlore.dev>
 In-Reply-To: <132360@nixpkgs.nixlore.dev>
 References: <132360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132360/commits/d82296b1b95dcc1c07c6b1b7854ae75c00023a63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132360/commits/1ea3fb383037354877b088a879aca4a8a665f3d3
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/phpcs/default.nix | 3 ++-
+ pkgs/development/php-packages/phpcbf/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/php-packages/phpcs/default.nix b/pkgs/development/php-packages/phpcs/default.nix
-index 87433066ea99..baad111cec55 100644
---- a/pkgs/development/php-packages/phpcs/default.nix
-+++ b/pkgs/development/php-packages/phpcs/default.nix
+diff --git a/pkgs/development/php-packages/phpcbf/default.nix b/pkgs/development/php-packages/phpcbf/default.nix
+index caf3b515aabb..cef7c2986e8f 100644
+--- a/pkgs/development/php-packages/phpcbf/default.nix
++++ b/pkgs/development/php-packages/phpcbf/default.nix
 @@ -11,7 +11,8 @@ mkDerivation {
-     sha256 = "0sdi78hrwd3r5p1b38qmp89m41kfszh2qn4n5zhq2dmhsjdhjziz";
+     sha256 = "04wb1imm4934mpy2hxcmqh4cn7md1vwmfii39p6mby809325b5z1";
    };
  
 -  phases = [ "installPhase" ];
