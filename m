@@ -1,31 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "gfrascadorio" <gfrascadorio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 1password: 1.9.1 -> 1.11.2
-Date: Sun, 01 Aug 2021 16:27:25 +0000
-Message-ID: <131497.rc680534355@nixpkgs.nixlore.dev>
-In-Reply-To: <131497.patch.a646f0246405@nixpkgs.nixlore.dev>
-References: <131497@nixpkgs.nixlore.dev> <131497.patch.a646f0246405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnschef: init at 0.4
+Date: Sun, 01 Aug 2021 16:37:55 +0000
+Message-ID: <131092.rc680535648@nixpkgs.nixlore.dev>
+In-Reply-To: <131092.rc676055233@nixpkgs.nixlore.dev>
+References: <131092@nixpkgs.nixlore.dev> <131092.rc676055233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131497#discussion_r680534355
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131092#discussion_r680535648
+X-GitHub-Login: gfrascadorio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
-> @@ -11,14 +11,14 @@ stdenv.mkDerivation rec {
-> [...]
-> +        "aarch64-linux" = "1gv282z49bj3ln5na4wb1z5455a64cyd54fp5i96k8shaxd0apxf";
->        }.${stdenv.hostPlatform.system};
->        stripRoot = false;
->      } else fetchurl {
-> -      url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_darwin_amd64_v${version}.pkg";
-> -      sha256 = "0904wwy3wdhfvbkvpdap8141a9gqmn0dw45ikrzsqpg7pv1r2zch";
-> +      url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_apple_universal_v${version}.pkg";
-> +      sha256 = "14j9071ckd7dy7b8687231rbgyxb96iwwdlpxwyngcq57vhl7n7j";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2541,6 +2541,10 @@ in
+>  
+>    dgen-sdl = callPackage ../misc/emulators/dgen-sdl { };
+>  
+> +  dnschef = callPackage ../tools/networking/dnschef {
+> +    inherit (python3Packages) buildPythonApplication dnslib;
 
-I get a different hash on darwin:
-```suggestion
-      sha256 = "1pqdjr6d23j9fpwgahb0s1ni1bpjv9jajs1hapgq5kdrww2w7nhm";
-```
-Besides that, LGTM
+    I don't understand.  dnslib is a python package already in top-level/python-packages.nix.  
+    Do you prefer I not 'inherit' dnslib, or do you actually want dnslib moved to all-packages.nix?
+
+    If the former, I could copy the style of visidata and obtain dnslib from python3Packages like this:
+     dnschef = (newScope python3Packages) ../tools/networking/dnschef { };
