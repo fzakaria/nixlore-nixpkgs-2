@@ -1,40 +1,33 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtk3: restore x11 support on darwin
-Date: Sun, 01 Aug 2021 04:01:30 +0000
-Message-ID: <132239.c890444123@nixpkgs.nixlore.dev>
-In-Reply-To: <132239@nixpkgs.nixlore.dev>
-References: <132239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qmplay2: 20.12.16 -> 21.06.07
+Date: Sun, 01 Aug 2021 04:02:51 +0000
+Message-ID: <132278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132239#issuecomment-890444123
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132278
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-keybinder-3.0 v0.3.2
+###### Motivation for this change
 
-Prefix............... : /nix/store/f2312gwkrida11m5ks5klxxh2463hpjv-keybinder3-0.3.2
-GTK version ......... : gtk+-3.0
-libkeybinder ........ : yes
-gobject-introspection : yes
-gtk-doc ............. : no
+###### Things done
 
-Now type make to compile
-Then su to root and type: make install
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-@nix { "action": "setPhase", "phase": "buildPhase" }
-building
-build flags: SHELL=/nix/store/715y5lnw12vdcc3hh9sc9vbkdi6c83x6-bash-4.4-p23/bin/bash
-Making all in libkeybinder
-make[1]: Entering directory '/private/tmp/nix-build-keybinder3-0.3.2.drv-0/source/libkeybinder'
-  CC     bind.lo
-bind.c:30:10: fatal error: 'gdk/gdkx.h' file not found
-#include <gdk/gdkx.h>
-         ^~~~~~~~~~~~
-1 error generated.
-make[1]: *** [Makefile:424: bind.lo] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-keybinder3-0.3.2.drv-0/source/libkeybinder'
-make: *** [Makefile:359: all-recursive] Error 1
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132278
+base-commit: 87cfcbb233f8d485a3b2e1081ba5d76278906711
