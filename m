@@ -1,30 +1,29 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chia: unbreak
-Date: Sun, 01 Aug 2021 17:21:32 +0000
-Message-ID: <132339.patch.28e5412f087c@nixpkgs.nixlore.dev>
-In-Reply-To: <132339@nixpkgs.nixlore.dev>
-References: <132339@nixpkgs.nixlore.dev>
+Subject: New GCC packaging -- separating compilers from runtime libraries
+Date: Sun, 01 Aug 2021 17:24:51 +0000
+Message-ID: <132340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132339/commits/28e5412f087c3ecf58fd959b65b35e0efe0dbee8
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132340
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/chia/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+We've split up the LLVM toolchain in this manner, which has been great for build times and managing complexity. GCC, however, needs the same treatment, however. We should do this for GCC's own sake, and also because not until both toolchains are so cleaned up can we make *vast* simplifications to cc-wrapper, etc.
 
-diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
-index 2c8e986fa866..d0ecdc4f72a2 100644
---- a/pkgs/applications/blockchains/chia/default.nix
-+++ b/pkgs/applications/blockchains/chia/default.nix
-@@ -72,6 +72,7 @@ python3Packages.buildPythonApplication rec {
-       --replace "click==7.1.2" "click>=7.1.2" \
-       --replace "clvm_rs==0.1.8" "clvm_rs>=0.1.8" \
-       --replace "clvm==0.9.7" "clvm>=0.9.7" \
-+      --replace "bitstring==3.1.7" "bitstring>=3.1.9" \
-   '';
- 
-   preCheck = ''
+The best precedent for how to do this is the Exherbo distro's packaging of GCC:
+
+- compiler: ~~https://git.exherbo.org/arbor.git/tree/packages/sys-devel/gcc~~ https://gitlab.exherbo.org/exherbo/arbor/-/tree/master/packages/sys-devel/gcc
+- libraries: ~~https://git.exherbo.org/arbor.git/tree/packages/sys-libs~~ https://gitlab.exherbo.org/exherbo/arbor/-/tree/master/packages/sys-libs
+
+There is also https://github.com/richfelker/musl-cross-make, which is doing what we want to do, but in a more BSD-style, one-big-make-invocation manner.
+
+Lastly, there have also been a few attempts in this direction before on the Nixpkgs side:
+
+ - libgcc: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gcc/libgcc/default.nix
+ - libstdc++: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/{libraries/gcc/libstdc++/5.nix
+ - https://github.com/NixOS/nixpkgs/pull/40637 which does something somewhat like what this issue proposes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132340
