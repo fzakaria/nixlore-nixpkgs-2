@@ -1,24 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGo{Module,Package}: add `tags` argument
+Subject: Re: [PATCH 0/1] tahoe-lafs: 1.13.0 -> 2021-07-09
 Date: Sun, 01 Aug 2021 08:13:17 +0000
-Message-ID: <132190.rc680472146@nixpkgs.nixlore.dev>
-In-Reply-To: <132190.rc680469964@nixpkgs.nixlore.dev>
-References: <132190@nixpkgs.nixlore.dev> <132190.rc680469964@nixpkgs.nixlore.dev>
+Message-ID: <132197.rc680472145@nixpkgs.nixlore.dev>
+In-Reply-To: <132197.rc680469643@nixpkgs.nixlore.dev>
+References: <132197@nixpkgs.nixlore.dev> <132197.rc680469643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132190#discussion_r680472146
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132197#discussion_r680472145
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-> @@ -112,16 +112,6 @@ done
->  
->  Both `buildGoModule` and `buildGoPackage` can be tweaked to behave slightly differently, if the following attributes are used:
->  
-> -### `buildFlagsArray` and `buildFlags`: {#ex-goBuildFlags-noarray}
-> -
-> -These attributes set build flags supported by `go build`. We recommend using `buildFlagsArray`.
+> diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
+> @@ -1,18 +1,20 @@
+> -{ fetchurl, lib, nettools, pythonPackages, texinfo }:
+> +{ fetchurl, lib, nettools, python3Packages, texinfo, fetchFromGitHub }:
 
-Ah. There is already documentation for that!
+Thanks!
