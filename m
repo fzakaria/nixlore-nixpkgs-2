@@ -1,15 +1,52 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 104: bat-0.18.1: 1 advisory [7.8]
-Date: Sun, 01 Aug 2021 14:52:45 +0000
-Message-ID: <132106.closed.1627829565@nixpkgs.nixlore.dev>
-In-Reply-To: <132106@nixpkgs.nixlore.dev>
-References: <132106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazarr: fix build
+Date: Sun, 01 Aug 2021 14:53:34 +0000
+Message-ID: <132305.c890534050@nixpkgs.nixlore.dev>
+In-Reply-To: <132305@nixpkgs.nixlore.dev>
+References: <132305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132106
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132305#issuecomment-890534050
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 132305` at 3fc1cc5c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- bazarr
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/bazarr/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 132305` at 3fc1cc5c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- bazarr
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/bazarr/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
