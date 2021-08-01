@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildGo{Module,Package}: add `tags` argument
-Date: Sun, 01 Aug 2021 07:57:25 +0000
-Message-ID: <132190.rc680470036@nixpkgs.nixlore.dev>
+Date: Sun, 01 Aug 2021 07:58:39 +0000
+Message-ID: <132190.rc680470148@nixpkgs.nixlore.dev>
 In-Reply-To: <132190.rc680469964@nixpkgs.nixlore.dev>
 References: <132190@nixpkgs.nixlore.dev> <132190.rc680469964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132190#discussion_r680470036
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132190#discussion_r680470148
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > -These attributes set build flags supported by `go build`. We recommend using `buildFlagsArray`.
 
-Or is this covered by `-ldflags`?
+It's covered by `ldflags`.
