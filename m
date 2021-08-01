@@ -1,28 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pympress: 1.5.1 -> 1.6.3
-Date: Sun, 01 Aug 2021 07:01:55 +0000
-Message-ID: <132248.rc680463362@nixpkgs.nixlore.dev>
-In-Reply-To: <132248.patch.579c17d7bcbe@nixpkgs.nixlore.dev>
-References: <132248@nixpkgs.nixlore.dev> <132248.patch.579c17d7bcbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dialog: 1.3-20210324 -> 1.3-20210621
+Date: Sun, 01 Aug 2021 07:03:41 +0000
+Message-ID: <132281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132248#discussion_r680463362
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132281
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/pympress/default.nix b/pkgs/applications/office/pympress/default.nix
-> @@ -23,16 +26,22 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> -  ];
-> +  ] ++ lib.optional withVLC python-vlc;
-> +
-> +  patchPhase = ''
-> +    # Current setuptools version 57.2.0.post0 breaks int(n) in line
-> +    # https://github.com/Cimbali/pympress/blob/v1.6.2/setup.py#L369 (added in 1.6.x)
-> +    substituteInPlace setup.py \
-> +      --replace "setuptools.__version__.split('.')" "setuptools.__version__.split('.')[:2]"
+###### Motivation for this change
 
-Can you fetchpatch this commit? https://github.com/Cimbali/pympress/pull/208/commits/7bd1c653f38cb6ee428b015fb4c44a6b9aa8c7ce
-I reported it upstream.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132281
+base-commit: 630031607986c47a145775d3973f3724fa04bf3d
