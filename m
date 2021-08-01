@@ -1,79 +1,119 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inetutils: replace name with pname&version
-Date: Sun, 01 Aug 2021 23:47:29 +0000
-Message-ID: <132349.c890609088@nixpkgs.nixlore.dev>
-In-Reply-To: <132349@nixpkgs.nixlore.dev>
-References: <132349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Php-packages: deprecate phases
+Date: Sun, 01 Aug 2021 23:48:58 +0000
+Message-ID: <132360.c890609292@nixpkgs.nixlore.dev>
+In-Reply-To: <132360@nixpkgs.nixlore.dev>
+References: <132360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132349#issuecomment-890609088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132360#issuecomment-890609292
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132349` at 6d89e209 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132360` at 7fdeccc7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  7 packages marked as broken and skipped:
+  18 packages built successfully:
 
-- libvirt_5_9_0
-- linuxPackages_hardkernel_4_14.zfs
-- linuxPackages_hardkernel_4_14.zfsStable
-- linuxPackages_hardkernel_4_14.zfsUnstable
-- linuxPackages_hardkernel_latest.zfs
-- linuxPackages_hardkernel_latest.zfsStable
-- linuxPackages_hardkernel_latest.zfsUnstable
+- php74Packages.box
+- php74Packages.php-cs-fixer
+- php74Packages.php-parallel-lint
+- php74Packages.phpcbf
+- php74Packages.phpcs
+- php74Packages.phpmd
+- php74Packages.phpstan
+- php74Packages.psalm
+- php74Packages.psysh
+- php80Packages.box
+- php80Packages.php-cs-fixer
+- php80Packages.php-parallel-lint
+- php80Packages.phpcbf
+- php80Packages.phpcs
+- php80Packages.phpmd
+- php80Packages.phpstan
+- php80Packages.psalm
+- php80Packages.psysh
 
-  2 packages failed to build:
+  8 suggestions:
 
-- smartmontools <https://gist.github.com/a159a1cd39fd07430756de8370e53db7>
-- tlp <https://gist.github.com/aa508cb56d38e3cacf5f8acb0002c147>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-  67 packages skipped due to time constraints:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-- bareos
-- ceph (ceph-dev)
-- ceph-client
-- ceph-csi
-- collectd
-- collectd-data
-- diffoscope
-- dnstwist
-- docker-machine-kvm
-- docker-machine-kvm2
-- ...
-
-  9 packages built successfully:
-
-- bozohttpd
-- bozohttpd-minimal
-- grml-zsh-config
-- inetutils
-- libvirt
-- linuxPackages.zfs (linuxPackages.zfsStable ,linuxPackages.zfsUnstable ,linuxPackages_5_10.zfs ,linuxPackages_5_10.zfsStable ,linuxPackages_5_10.zfsUnstable)
-- python38Packages.whois
-- python39Packages.whois
-- zfs (zfsStable ,zfsUnstable)
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/networking/inetutils/default.nix:17:5:
+Near pkgs/development/php-packages/psalm/default.nix:18:3:
 ```
    |
-17 |     ./whois-Update-Canadian-TLD-server.patch
-   |     ^
+18 |   installPhase = ''
+   |   ^
 ```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/networking/inetutils/default.nix:18:5:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/php-packages/phpstan/default.nix:18:3:
 ```
    |
-18 |     ./service-name.patch
-   |     ^
+18 |   installPhase = ''
+   |   ^
 ```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/php-packages/phpmd/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/php-packages/phpcbf/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/php-packages/phpcs/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/php-packages/box/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/php-packages/psysh/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/php-packages/php-cs-fixer/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
