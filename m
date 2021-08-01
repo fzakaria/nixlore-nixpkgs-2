@@ -1,69 +1,41 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libutp: init at unstable-2018-05-15
-Date: Sun, 01 Aug 2021 13:38:54 +0000
-Message-ID: <132315.patch.066c3fd007b0@nixpkgs.nixlore.dev>
-In-Reply-To: <132315@nixpkgs.nixlore.dev>
-References: <132315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambootracker: 0.4.6 -> 0.5.0
+Date: Sun, 01 Aug 2021 13:44:15 +0000
+Message-ID: <132311.c890523529@nixpkgs.nixlore.dev>
+In-Reply-To: <132311@nixpkgs.nixlore.dev>
+References: <132311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132315/commits/066c3fd007b0e513b5af07ca7fc43e16419dba6d
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132311#issuecomment-890523529
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libutp/default.nix | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/libutp/default.nix
+Result of `nixpkgs-review pr 132311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libutp/default.nix b/pkgs/development/libraries/libutp/default.nix
-new file mode 100644
-index 000000000000..25cae35dd2c5
---- /dev/null
-+++ b/pkgs/development/libraries/libutp/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libutp";
-+  version = "unstable-2018-05-15";
-+
-+  src = fetchFromGitHub {
-+    owner = "bittorrent";
-+    repo = pname;
-+    rev = "2b364cbb0650bdab64a5de2abb4518f9f228ec44";
-+    sha256 = "0yaiqksimnhwh14kmsq4kcyq6662b4ask36ni6p5n14dbyq1h2s6";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/lib $out/include/libutp
-+    cp libutp.a libutp.so $out/lib/
-+    cp *.h $out/include/libutp/
-+  '';
-+
-+  meta = with lib; {
-+    description = "uTorrent Transport Protocol library";
-+    homepage = "https://github.com/bittorrent/libutp";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.onny ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 63c64bb3e3bd..16caac2f6356 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17293,6 +17293,8 @@ in
- 
-   libutempter = callPackage ../development/libraries/libutempter { };
- 
-+  libutp = callPackage ../development/libraries/libutp { };
-+
-   libuldaq = callPackage ../development/libraries/libuldaq { };
- 
-   libunwind =
+  1 package built:
+
+- bambootracker
+
+---
+
+Result of `nixpkgs-review pr 132311` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bambootracker
+
+---
+
+Result of `nixpkgs-review pr 132311` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bambootracker
+
+Both directly launching the binary in `bin` & `open -a`ing the app bundle in `Applications` work fine.
+
+---
+
+Bump shouldn't be backported because the update introduced backwards-incompatible changes to the sound emulation.
