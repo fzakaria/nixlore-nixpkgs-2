@@ -1,33 +1,36 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_svkbd:_0.3_=E2=86=92_0.4?=
-Date: Sun, 01 Aug 2021 10:45:34 +0000
-Message-ID: <132302@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_svkbd:_0.3_=E2=86=92_0.4?=
+Date: Sun, 01 Aug 2021 10:45:35 +0000
+Message-ID: <132302.patch.8dd0d7eff1f0@nixpkgs.nixlore.dev>
+In-Reply-To: <132302@nixpkgs.nixlore.dev>
+References: <132302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132302/commits/8dd0d7eff1f014fde22ab1250e31834f9c699255
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132302
-base-commit: ab5b6828af26215bf2646c31961da5d3749591ef
+ pkgs/applications/accessibility/svkbd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/accessibility/svkbd/default.nix b/pkgs/applications/accessibility/svkbd/default.nix
+index 57e6cdba5ae8..eb9ddb091693 100644
+--- a/pkgs/applications/accessibility/svkbd/default.nix
++++ b/pkgs/applications/accessibility/svkbd/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "svkbd";
+-  version = "0.3";
++  version = "0.4";
+ 
+   src = fetchurl {
+     url = "https://dl.suckless.org/tools/svkbd-${version}.tar.gz";
+-    sha256 = "108khx665d7dlzs04iy4g1nw3fyqpy6kd0afrwiapaibgv4xhfsk";
++    sha256 = "sha256-j9RW5/4cb8l3FK9jpFf206l1rQhCR5H/WMiu7I6rzV8=";
+   };
+ 
+   inherit patches;
