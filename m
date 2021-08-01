@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "bhepple" <bhepple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unetbootin: 681 -> 702
-Date: Sun, 01 Aug 2021 05:13:39 +0000
-Message-ID: <129306.merged.1627794819@nixpkgs.nixlore.dev>
-In-Reply-To: <129306@nixpkgs.nixlore.dev>
-References: <129306@nixpkgs.nixlore.dev>
+Subject: Re: Mark wshowkeys as broken or drop
+Date: Sun, 01 Aug 2021 22:41:01 +0000
+Message-ID: <129362.c890598408@nixpkgs.nixlore.dev>
+In-Reply-To: <129362@nixpkgs.nixlore.dev>
+References: <129362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129306
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129362#issuecomment-890598408
+X-GitHub-Login: bhepple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18dc02c296cb5dd2ff7a0c631f36eac9a79209e0.
+There's a new repo with a fix for this at https://github.com/ammgws/wshowkeys
+
+Discussion at https://www.reddit.com/r/swaywm/comments/ovfzpv/new_custodianmaintainerbugfix_needed_for_wshowkeys/
