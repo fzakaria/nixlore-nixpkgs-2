@@ -1,31 +1,34 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin-media-player: added kranzes (myself) as a maintainer
-Date: Sun, 01 Aug 2021 21:47:55 +0000
-Message-ID: <132358.patch.09f9cab1213b@nixpkgs.nixlore.dev>
-In-Reply-To: <132358@nixpkgs.nixlore.dev>
-References: <132358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tools/misc: replace name with pname&version
+Date: Sun, 01 Aug 2021 21:48:06 +0000
+Message-ID: <132359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132358/commits/09f9cab1213b4995174440e2fa43e5a56c914580
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132359
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/jellyfin-media-player/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+#103997
 
-diff --git a/pkgs/applications/video/jellyfin-media-player/default.nix b/pkgs/applications/video/jellyfin-media-player/default.nix
-index b73907a7f75f..8c23bfc5c298 100644
---- a/pkgs/applications/video/jellyfin-media-player/default.nix
-+++ b/pkgs/applications/video/jellyfin-media-player/default.nix
-@@ -105,7 +105,7 @@ mkDerivation rec {
-     description = "Jellyfin Desktop Client based on Plex Media Player";
-     license = with licenses; [ gpl2Only mit ];
-     platforms = [ "x86_64-linux" "x86_64-darwin" ];
--    maintainers = with maintainers; [ jojosch ];
-+    maintainers = with maintainers; [ jojosch kranzes ];
-     mainProgram = "jellyfinmediaplayer";
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132359
+base-commit: 473ae2cb6daacd9031cbf5e4b178c4794637efed
