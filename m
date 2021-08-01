@@ -1,42 +1,114 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] I8kutils: init at c993fb1da1bba5c2cd2860c1aa6c3916b4de77e4
-Date: Sun, 01 Aug 2021 22:48:11 +0000
-Message-ID: <132337.c890599144@nixpkgs.nixlore.dev>
-In-Reply-To: <132337@nixpkgs.nixlore.dev>
-References: <132337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: 5.13.5 -> 5.13.7
+Date: Sun, 01 Aug 2021 22:48:49 +0000
+Message-ID: <132092.c890599199@nixpkgs.nixlore.dev>
+In-Reply-To: <132092@nixpkgs.nixlore.dev>
+References: <132092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132337#issuecomment-890599144
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132092#issuecomment-890599199
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132337` at cd7aa40e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  9 packages marked as broken and skipped:
 
-- i8kutils
+- linuxPackages_xanmod.anbox
+- linuxPackages_xanmod.ixgbevf
+- linuxPackages_xanmod.mxu11x0
+- linuxPackages_xanmod.ndiswrapper
+- linuxPackages_xanmod.phc-intel
+- linuxPackages_xanmod.r8125
+- linuxPackages_xanmod.rtl8723bs
+- linuxPackages_xanmod.sch_cake
+- linuxPackages_xanmod.tbs
 
-  2 suggestions:
+  7 packages failed to build:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- linuxPackages_xanmod.amdgpu-pro
+- linuxPackages_xanmod.evdi
+- linuxPackages_xanmod.nvidia_x11_legacy340
+- linuxPackages_xanmod.nvidia_x11_legacy390
+- linuxPackages_xanmod.nvidia_x11_vulkan_beta
+- linuxPackages_xanmod.perf
+- linuxPackages_xanmod.virtualboxGuestAdditions
 
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+  74 packages built:
 
-Near pkgs/os-specific/linux/i8kutils/default.nix:26:5:
-```
-   |
-26 |     license = licenses.gpl2;
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/os-specific/linux/i8kutils/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
+- linuxPackages_xanmod.acpi_call
+- linuxPackages_xanmod.akvcam
+- linuxPackages_xanmod.apfs
+- linuxPackages_xanmod.asus-wmi-sensors
+- linuxPackages_xanmod.batman_adv
+- linuxPackages_xanmod.bbswitch
+- linuxPackages_xanmod.bcc
+- linuxPackages_xanmod.bpftrace
+- linuxPackages_xanmod.broadcom_sta
+- linuxPackages_xanmod.can-isotp
+- linuxPackages_xanmod.chipsec
+- linuxPackages_xanmod.cpupower
+- linuxPackages_xanmod.cryptodev
+- linuxPackages_xanmod.ddcci-driver
+- linuxPackages_xanmod.digimend
+- linuxPackages_xanmod.dpdk-kmods
+- linuxPackages_xanmod.ena
+- linuxPackages_xanmod.facetimehd
+- linuxPackages_xanmod.fwts-efi-runtime
+- linuxPackages_xanmod.gcadapter-oc-kmod
+- linuxPackages_xanmod.hid-nintendo
+- linuxPackages_xanmod.hyperv-daemons
+- linuxPackages_xanmod.intel-speed-select
+- linuxPackages_xanmod.isgx
+- linuxPackages_xanmod.it87
+- linuxPackages_xanmod.jool
+- linuxPackages_xanmod.kernel
+- linuxPackages_xanmod.kvmfr
+- linuxPackages_xanmod.lttng-modules
+- linuxPackages_xanmod.mba6x_bl
+- linuxPackages_xanmod.mbp2018-bridge-drv
+- linuxPackages_xanmod.mwprocapture
+- linuxPackages_xanmod.netatop
+- linuxPackages_xanmod.nvidia_x11
+- linuxPackages_xanmod.nvidia_x11_beta
+- linuxPackages_xanmod.nvidiabl
+- linuxPackages_xanmod.oci-seccomp-bpf-hook
+- linuxPackages_xanmod.openafs
+- linuxPackages_xanmod.openafs_1_9
+- linuxPackages_xanmod.openrazer
+- linuxPackages_xanmod.ply
+- linuxPackages_xanmod.r8168
+- linuxPackages_xanmod.rtl8188eus-aircrack
+- linuxPackages_xanmod.rtl8192eu
+- linuxPackages_xanmod.rtl8812au
+- linuxPackages_xanmod.rtl8814au
+- linuxPackages_xanmod.rtl8821au
+- linuxPackages_xanmod.rtl8821ce
+- linuxPackages_xanmod.rtl8821cu
+- linuxPackages_xanmod.rtl88x2bu
+- linuxPackages_xanmod.rtl88xxau-aircrack
+- linuxPackages_xanmod.rtlwifi_new
+- linuxPackages_xanmod.rtw89
+- linuxPackages_xanmod.sysdig
+- linuxPackages_xanmod.system76
+- linuxPackages_xanmod.system76-acpi
+- linuxPackages_xanmod.system76-io
+- linuxPackages_xanmod.systemtap
+- linuxPackages_xanmod.tmon
+- linuxPackages_xanmod.tp_smapi
+- linuxPackages_xanmod.turbostat
+- linuxPackages_xanmod.tuxedo-keyboard
+- linuxPackages_xanmod.usbip
+- linuxPackages_xanmod.v4l2loopback
+- linuxPackages_xanmod.v86d
+- linuxPackages_xanmod.veikk-linux-driver
+- linuxPackages_xanmod.vendor-reset
+- linuxPackages_xanmod.vhba
+- linuxPackages_xanmod.virtualbox
+- linuxPackages_xanmod.x86_energy_perf_policy
+- linuxPackages_xanmod.xmm7360-pci
+- linuxPackages_xanmod.xpadneo
+- linuxPackages_xanmod.zenpower
+- linuxPackages_xanmod.zfs (linuxPackages_xanmod.zfsUnstable)
