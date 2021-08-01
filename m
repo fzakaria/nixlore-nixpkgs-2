@@ -1,20 +1,34 @@
-From: "kwaerner" <kwaerner@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: samba-tool crashes (missing dependencies)
-Date: Sun, 01 Aug 2021 21:35:41 +0000
-Message-ID: <132355.c890590566@nixpkgs.nixlore.dev>
-In-Reply-To: <132355@nixpkgs.nixlore.dev>
-References: <132355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grub: replace name with pname&version
+Date: Sun, 01 Aug 2021 21:39:40 +0000
+Message-ID: <132356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132355#issuecomment-890590566
-X-GitHub-Login: kwaerner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132356
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also tested on current master (151c2f5) with identical results:
-```console
-nix-shell --packages samba4Full -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz --command samba-tool
-```
+###### Motivation for this change
+#103997
 
-I am currently using an overlay to fix this, but compile times on aarch64 are really long. It also affects things like zfs and forces a recompile of those as well.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132356
+base-commit: 30cf79fa629dbe1e7ae6b0c0901ff437d1e96446
