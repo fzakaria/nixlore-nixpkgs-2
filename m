@@ -1,37 +1,49 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.systems: m68k is supported by NetBSD as well
-Date: Sun, 01 Aug 2021 12:30:53 +0000
-Message-ID: <132307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.systems.doubles: re-sort
+Date: Sun, 01 Aug 2021 12:30:54 +0000
+Message-ID: <132307.patch.58178b5d8ec4@nixpkgs.nixlore.dev>
+In-Reply-To: <132307@nixpkgs.nixlore.dev>
+References: <132307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132307/commits/58178b5d8ec4778a6fbcf4f994de2edc5a59802c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-m68k was recently added for Linux and none, but NetBSD also supports m68k.  Nothing will build yet, but I want to make sure we at least encode the existence of NetBSD support for every applicable architecture we support for other operating systems.
-
-I've additionally re-sorted the doubles list, which was sorted alphabetically within operating systems until s390 and m68k were added.  I just cleaned up this big list, and it was a big mess before, so I want to make sure it stays organised!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These were alphabetically sorted until m68k and s390 were added.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132307
-base-commit: 6376458424433ced446cbb9045641cb23c9b832d
+ lib/systems/doubles.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index aa630b51ed8c..741839de3aaf 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -26,9 +26,9 @@ let
+ 
+     # Linux
+     "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux"
+-    "armv7l-linux" "i686-linux" "mipsel-linux" "powerpc64-linux"
+-    "powerpc64le-linux" "riscv32-linux" "riscv64-linux" "x86_64-linux"
+-    "m68k-linux" "s390-linux"
++    "armv7l-linux" "i686-linux" "m68k-linux" "mipsel-linux"
++    "powerpc64-linux" "powerpc64le-linux" "riscv32-linux"
++    "riscv64-linux" "s390-linux" "x86_64-linux"
+ 
+     # MMIXware
+     "mmix-mmixware"
+@@ -39,9 +39,9 @@ let
+     "riscv64-netbsd" "x86_64-netbsd"
+ 
+     # none
+-    "aarch64-none" "arm-none" "armv6l-none" "avr-none" "i686-none" "msp430-none"
+-    "or1k-none" "powerpc-none" "riscv32-none" "riscv64-none" "vc4-none" "m68k-none"
+-    "s390-none" "x86_64-none"
++    "aarch64-none" "arm-none" "armv6l-none" "avr-none" "i686-none"
++    "msp430-none" "or1k-none" "m68k-none" "powerpc-none"
++    "riscv32-none" "riscv64-none" "s390-none" "vc4-none" "x86_64-none"
+ 
+     # OpenBSD
+     "i686-openbsd" "x86_64-openbsd"
