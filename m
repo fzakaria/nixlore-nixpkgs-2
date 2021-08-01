@@ -1,35 +1,34 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulseaudio: fix build on aarch64-darwin
-Date: Sun, 01 Aug 2021 02:58:48 +0000
-Message-ID: <132271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulseaudio: fix build on aarch64-darwin
+Date: Sun, 01 Aug 2021 02:58:49 +0000
+Message-ID: <132271.patch.85a09cf3a3ed@nixpkgs.nixlore.dev>
+In-Reply-To: <132271@nixpkgs.nixlore.dev>
+References: <132271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132271/commits/85a09cf3a3edbdef5cd71856d424b3ce16b5978a
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Disables ARM NEON optimisations that fail to build on aarch64-darwin.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132271
-base-commit: 9254bf3607b939f85c2c105d59b67e5878c0b250
+ pkgs/servers/pulseaudio/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+index 10b18dd1ae1d..232b228394bb 100644
+--- a/pkgs/servers/pulseaudio/default.nix
++++ b/pkgs/servers/pulseaudio/default.nix
+@@ -92,7 +92,10 @@ stdenv.mkDerivation rec {
+       "--with-bash-completion-dir=${placeholder "out"}/share/bash-completions/completions"
+     ]
+     ++ lib.optional (jackaudioSupport && !libOnly) "--enable-jack"
+-    ++ lib.optional stdenv.isDarwin "--with-mac-sysroot=/"
++    ++ lib.optionals stdenv.isDarwin [
++      "--with-mac-sysroot=/"
++      "--disable-neon-opt"
++    ]
+     ++ lib.optional (stdenv.isLinux && useSystemd) "--with-systemduserunitdir=${placeholder "out"}/lib/systemd/user"
+     ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--disable-gsettings";
+ 
