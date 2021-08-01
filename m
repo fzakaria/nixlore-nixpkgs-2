@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libretro.play fails to build with gcc10
-Date: Fri, 23 Jul 2021 22:55:31 +0000
-Message-ID: <108988.c885951927@nixpkgs.nixlore.dev>
-In-Reply-To: <108988@nixpkgs.nixlore.dev>
-References: <108988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openboardview: Init at 8.0
+Date: Sun, 01 Aug 2021 14:57:32 +0000
+Message-ID: <108999.c890534650@nixpkgs.nixlore.dev>
+In-Reply-To: <108999@nixpkgs.nixlore.dev>
+References: <108999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108988#issuecomment-885951927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108999#issuecomment-890534650
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
