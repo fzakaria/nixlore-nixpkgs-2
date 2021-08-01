@@ -1,191 +1,35 @@
-From: "Julian Stecklina" <js@alien8.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] djv: init at 2.0.8-unstable-2021-07-31
-Date: Sun, 01 Aug 2021 13:06:27 +0000
-Message-ID: <132309.patch.41d6e94bdf9f@nixpkgs.nixlore.dev>
-In-Reply-To: <132309@nixpkgs.nixlore.dev>
-References: <132309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grpc: fix cross
+Date: Sun, 01 Aug 2021 13:06:38 +0000
+Message-ID: <132310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132309/commits/41d6e94bdf9f9122e1d911446521edc15500e6d6
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132310
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/djv/default.nix | 152 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |   2 +
- 2 files changed, 154 insertions(+)
- create mode 100644 pkgs/applications/graphics/djv/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/djv/default.nix b/pkgs/applications/graphics/djv/default.nix
-new file mode 100644
-index 000000000000..95a29f243e4a
---- /dev/null
-+++ b/pkgs/applications/graphics/djv/default.nix
-@@ -0,0 +1,152 @@
-+{ stdenv
-+, cmake
-+, fetchFromGitHub
-+, lib
-+, alsa-lib
-+, libGL
-+, libX11
-+, libXinerama
-+, libXi
-+, zlib
-+, rtaudio
-+, rapidjson
-+, ilmbase
-+, glm
-+, glfw3
-+, libpng
-+, opencolorio_1
-+, freetype
-+}:
-+
-+let
-+
-+  # The way third-party dependencies are packaged has changed
-+  # significantly from the 2.0.8 release. This means any packaging
-+  # effort for the 2.0.8 release would have to be redone for the next
-+  # release. Hence we package the git version for now and can easily
-+  # jump onto the next release once it's available.
-+  djvVersion = "2.0.8-unstable-2021-07-31";
-+
-+  djvSrc = fetchFromGitHub {
-+    owner = "darbyjohnston";
-+    repo = "djv";
-+    rev = "ae31712c4f2802a874217ac194bde26287993934";
-+    sha256 = "1qgia6vqb6fhyfj8w925xl6k6zidrp2gj5f32bpi94lwwhi6p9pd";
-+  };
-+
-+  # DJV's build system tries to automatically pull in FSeq, another
-+  # library by the DJV author.
-+  #
-+  # When updating, check the following file in the DJV source:
-+  # etc/SuperBuild/cmake/Modules/BuildFSeq.cmake
-+  #
-+  # If there is revision or tag specified, DJV wants to use the most
-+  # recent master version
-+  fseqSrc = fetchFromGitHub {
-+    owner = "darbyjohnston";
-+    repo = "fseq";
-+    rev = "545fac6018100f7fca474b8ee4f1efa7cbf6bf45";
-+    sha256 = "0qfhbrzji05hh5kwgd1wvq2lbf81ylbi7v7aqk28aws27f8d2hk0";
-+  };
-+
-+  djv-deps = stdenv.mkDerivation rec {
-+    pname = "djv-dependencies";
-+    version = djvVersion;
-+
-+    src = djvSrc;
-+
-+    sourceRoot = "source/etc/SuperBuild";
-+
-+    nativeBuildInputs = [ cmake ];
-+    buildInputs = [
-+      libGL
-+    ];
-+
-+    postPatch = ''
-+      chmod -R +w .
-+
-+      sed -i 's,GIT_REPOSITORY https://github.com/darbyjohnston/FSeq.git,SOURCE_DIR ${fseqSrc},' \
-+          cmake/Modules/BuildFSeq.cmake
-+
-+      # We pull these projects in as normal Nix dependencies. No need
-+      # to build them again here.
-+
-+      sed -i CMakeLists.txt \
-+          -e '/list(APPEND DJV_THIRD_PARTY_DEPS RapidJSON)/d' \
-+          -e '/list(APPEND DJV_THIRD_PARTY_DEPS RtAudio)/d' \
-+          -e '/list(APPEND DJV_THIRD_PARTY_DEPS IlmBase)/d' \
-+          -e '/list(APPEND DJV_THIRD_PARTY_DEPS GLM)/d' \
-+          -e '/list(APPEND DJV_THIRD_PARTY_DEPS GLFW)/d' \
-+          -e '/list(APPEND DJV_THIRD_PARTY_DEPS ZLIB)/d' \
-+          -e '/list(APPEND DJV_THIRD_PARTY_DEPS PNG)/d' \
-+          -e '/list(APPEND DJV_THIRD_PARTY_DEPS FreeType)/d' \
-+          -e '/list(APPEND DJV_THIRD_PARTY_DEPS OCIO)/d'
-+
-+      # The "SuperBuild" wants to build DJV right here. This is
-+      # inconvenient, because then the `make install` target is not generated
-+      # by CMake. We build DJV in its own derivation below. This also makes
-+      # the build a bit more modular.
-+
-+      sed -i '/include(BuildDJV)/d' \
-+          CMakeLists.txt
-+    '';
-+
-+    cmakeFlags = [
-+      "-DDJV_THIRD_PARTY_OpenEXR:BOOL=False"
-+      "-DDJV_THIRD_PARTY_JPEG:BOOL=False"
-+      "-DDJV_THIRD_PARTY_TIFF:BOOL=False"
-+    ];
-+
-+    dontInstall = true;
-+    doCheck = true;
-+  };
-+
-+in
-+stdenv.mkDerivation rec {
-+  pname = "djv";
-+  version = djvVersion;
-+
-+  src = djvSrc;
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [
-+    alsa-lib
-+    libGL
-+    libX11
-+    libXinerama
-+    libXi
-+    rapidjson
-+    rtaudio
-+    ilmbase
-+    glm
-+    glfw3
-+    zlib.dev
-+    libpng
-+    freetype
-+    opencolorio_1
-+    djv-deps
-+  ];
-+
-+  postPatch = ''
-+    chmod -R +w .
-+
-+    # When linking opencolorio statically this results in failing to
-+    # pull in opencolorio's dependencies (tixml and yaml libraries). Avoid
-+    # this by linking it statically instead.
-+
-+    sed -i cmake/Modules/FindOCIO.cmake \
-+        -e 's/PATH_SUFFIXES static//' \
-+        -e '/OpenColorIO_STATIC/d'
-+  '';
-+
-+  # GLFW requires a working X11 session.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A professional review software for VFX, animation, and film production";
-+    homepage = "https://darbyjohnston.github.io/DJV/";
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.blitz ];
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 63c64bb3e3bd..6dada82c4448 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2551,6 +2551,8 @@ in
- 
-   dino = callPackage ../applications/networking/instant-messengers/dino { };
- 
-+  djv = callPackage ../applications/graphics/djv { };
-+
-   dlx = callPackage ../misc/emulators/dlx { };
- 
-   dgen-sdl = callPackage ../misc/emulators/dgen-sdl { };
+I couldn't find any alternative to setting `_gRPC_PROTOBUF_PROTOC_EXECUTABLE`. protobuf.cmake uses find_program when cross-compiling, which finds the host platform's protoc instead of the build platform's.  I even tried giving protobuf multiple outputs and not including the one with the binary in buildInputs, but it didn't help.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132310
+base-commit: 6702c6c806cf134083f8f33d11694d2fefe735c3
