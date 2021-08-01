@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensorflow: Fix numpy==1.20 support
-Date: Sun, 01 Aug 2021 15:47:35 +0000
-Message-ID: <130022.closed.1627832855@nixpkgs.nixlore.dev>
-In-Reply-To: <130022@nixpkgs.nixlore.dev>
-References: <130022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/gitea: use gitea to refresh hooks and keys
+Date: Sun, 01 Aug 2021 19:57:11 +0000
+Message-ID: <129861.merged.1627847831@nixpkgs.nixlore.dev>
+In-Reply-To: <129861@nixpkgs.nixlore.dev>
+References: <129861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130022
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129861
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7841f5f4eb20dcd42c2a9bbd43af4bcbc7451ce5.
