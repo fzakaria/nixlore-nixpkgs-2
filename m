@@ -1,53 +1,58 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "yisraeldov" <yisraeldov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.caribou: add patch for CVE-2021-3567
-Date: Sun, 01 Aug 2021 15:29:52 +0000
-Message-ID: <132323.patch.f13ed3249023@nixpkgs.nixlore.dev>
-In-Reply-To: <132323@nixpkgs.nixlore.dev>
-References: <132323@nixpkgs.nixlore.dev>
+Subject: Shutter fails to build.
+Date: Sun, 01 Aug 2021 15:30:30 +0000
+Message-ID: <132324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132323/commits/f13ed324902308e118475c08128c22e91cde982b
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132324
+X-GitHub-Login: yisraeldov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adding vala requirement as patching triggers a rerun on valac, also
-needing a fix for semi-modern vala support
----
- pkgs/desktops/gnome/core/caribou/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+### Describe the bug
+Shutter fails to build, looks like an issue with Imagemagick.
 
-diff --git a/pkgs/desktops/gnome/core/caribou/default.nix b/pkgs/desktops/gnome/core/caribou/default.nix
-index 5985ff822667..50fb1c3de569 100644
---- a/pkgs/desktops/gnome/core/caribou/default.nix
-+++ b/pkgs/desktops/gnome/core/caribou/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl, lib, stdenv, pkg-config, gnome, glib, gtk3, clutter, dbus, python3, libxml2
- , libxklavier, libXtst, gtk2, intltool, libxslt, at-spi2-core, autoreconfHook
--, wrapGAppsHook, libgee }:
-+, wrapGAppsHook, libgee, vala_0_40 }:
- 
- let
-   pname = "caribou";
-@@ -21,9 +21,19 @@ in stdenv.mkDerivation rec {
-       url = "https://bugzilla.gnome.org/attachment.cgi?id=364774";
-       sha256 = "15k1455grf6knlrxqbjnk7sals1730b0whj30451scp46wyvykvd";
-     })
-+    (fetchurl {
-+      name = "fix-build-modern-vala.patch";
-+      url = "https://gitlab.gnome.org/GNOME/caribou/-/commit/76fbd11575f918fc898cb0f5defe07f67c11ec38.patch";
-+      sha256 = "0qy27zk7889hg51nx40afgppcx9iaihxbg3aqz9w35d6fmhr2k2y";
-+    })
-+    (fetchurl {
-+      name = "CVE-2021-3567.patch";
-+      url = "https://gitlab.gnome.org/GNOME/caribou/-/commit/d41c8e44b12222a290eaca16703406b113a630c6.patch";
-+      sha256 = "1vd2j3823k2p3msv7fq2437p3jvxzbd7hyh07i80g9754ylh92y8";
-+    })
-   ];
- 
--  nativeBuildInputs = [ pkg-config intltool libxslt libxml2 autoreconfHook wrapGAppsHook ];
-+  nativeBuildInputs = [ pkg-config intltool libxslt libxml2 autoreconfHook wrapGAppsHook vala_0_40 ];
- 
-   buildInputs = [
-     glib gtk3 clutter at-spi2-core dbus pythonEnv python3.pkgs.pygobject3
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p shutter`
+
+
+### Expected behavior
+Expect that it should build, it was working on my last generation.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@bjornfor
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.4, NixOS, 21.05.1970.11c662074e2 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.1970.11c662074e2, home-manager-21.05, nixos-unstable-21.11pre304061.dd14e5d78e9"`
+ - channels(yisraeldov): `"nixos-21.05.1669.973910f5c31"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+Probably related to #132237
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132324
