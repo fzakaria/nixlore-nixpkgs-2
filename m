@@ -1,36 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bleach: 3.3.0 -> 3.3.1
-Date: Sun, 01 Aug 2021 18:37:48 +0000
-Message-ID: <132344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bleach: 3.3.0 -> 3.3.1
+Date: Sun, 01 Aug 2021 18:37:49 +0000
+Message-ID: <132344.patch.784b32d8c715@nixpkgs.nixlore.dev>
+In-Reply-To: <132344@nixpkgs.nixlore.dev>
+References: <132344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132344/commits/784b32d8c715267af09086e202880b883b4daf1c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.3.1
-
-Change log: https://github.com/mozilla/bleach/blob/master/CHANGES
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132344
-base-commit: 70369dbba094a173e5db3466de9c5d6670184383
+ pkgs/development/python-modules/bleach/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bleach/default.nix b/pkgs/development/python-modules/bleach/default.nix
+index d68318355d88..5f09dda0f44a 100644
+--- a/pkgs/development/python-modules/bleach/default.nix
++++ b/pkgs/development/python-modules/bleach/default.nix
+@@ -11,11 +11,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "bleach";
+-  version = "3.3.0";
++  version = "3.3.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-mLMXBznl6D3Z3BljPwdHJ62EjL7bYCZwjIrC07aXpDM=";
++    sha256 = "1yma53plrlw2llaqxv8yk0g5al0vvlywwzym18b78m3rm6jq6r1h";
+   };
+ 
+   checkInputs = [ pytest pytest-runner ];
