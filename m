@@ -1,75 +1,57 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS 21.05: evdi fails to build with latest nixpkgs update (displaylink dependency)
-Date: Sun, 01 Aug 2021 14:07:38 +0000
-Message-ID: <132318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cbor2: 5.4.0 -> 5.4.1
+Date: Sun, 01 Aug 2021 14:08:07 +0000
+Message-ID: <132299.c890527439@nixpkgs.nixlore.dev>
+In-Reply-To: <132299@nixpkgs.nixlore.dev>
+References: <132299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132318
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132299#issuecomment-890527439
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 132299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-A related chunk of log of `nixos-rebuild`:
-```
-/build/source/module/evdi_modeset.c:331:19: error: initialization of 'void (*)(struct drm_plane *, struct drm_atomic_state *)' from incompatible pointer type 'void (*)(struct drm_plane *, struct drm_plane_state *)' [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Werror=incompatible-pointer-types8;;]
-  331 |  .atomic_update = evdi_plane_atomic_update,
-      |                   ^~~~~~~~~~~~~~~~~~~~~~~~
-/build/source/module/evdi_modeset.c:331:19: note: (near initialization for 'evdi_plane_helper_funcs.atomic_update')
-/build/source/module/evdi_modeset.c:332:16: error: 'drm_gem_fb_prepare_fb' undeclared here (not in a function); did you mean 'drm_gem_fb_create'?
-  332 |  .prepare_fb = drm_gem_fb_prepare_fb
-      |                ^~~~~~~~~~~~~~~~~~~~~
-      |                drm_gem_fb_create
-/build/source/module/evdi_modeset.c:336:19: error: initialization of 'void (*)(struct drm_plane *, struct drm_atomic_state *)' from incompatible pointer type 'void (*)(struct drm_plane *, struct drm_plane_state *)' [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Werror=incompatible-pointer-types8;;]
-  336 |  .atomic_update = evdi_cursor_atomic_update,
-      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~
-/build/source/module/evdi_modeset.c:336:19: note: (near initialization for 'evdi_cursor_helper_funcs.atomic_update')
-cc1: all warnings being treated as errors
-make[4]: *** [/nix/store/zbc1cq2y4dkgfhxjmv7q5441v0jviyrb-linux-5.13.6-dev/lib/modules/5.13.6/source/scripts/Makefile.build:273: /build/source/module/evdi_modeset.o] Error 1
-make[3]: *** [/nix/store/zbc1cq2y4dkgfhxjmv7q5441v0jviyrb-linux-5.13.6-dev/lib/modules/5.13.6/source/Makefile:1853: /build/source/module] Error 2
-make[2]: *** [/nix/store/zbc1cq2y4dkgfhxjmv7q5441v0jviyrb-linux-5.13.6-dev/lib/modules/5.13.6/source/Makefile:220: __sub-make] Error 2
-make[2]: Leaving directory '/nix/store/zbc1cq2y4dkgfhxjmv7q5441v0jviyrb-linux-5.13.6-dev/lib/modules/5.13.6/build'
-make[1]: *** [Makefile:77: module] Error 2
-make[1]: Leaving directory '/build/source/module'
-make: *** [Makefile:8: all] Error 2
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Update `nixpkgs` channel to https://releases.nixos.org/nixos/21.05/nixos-21.05.1970.11c662074e2 of 31 July 2021 (previous working state is https://releases.nixos.org/nixos/21.05/nixos-21.05.1523.b2f87e0043a of 17 July 2021)
-2. Run `sudo nixos-rebuild boot`
+  1 package failed to build:
 
-### Expected behavior
-NixOS rebuilds successfully, DisplayLink works.
+- home-assistant
 
-### Notify maintainers
+  35 packages built:
 
-- `linuxPackages.evdi` @eyJhb
-- `displaylink` @nshalman @abbradar @peterhoeg @eyJhb
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.12.15, NixOS, 21.05.1523.b2f87e0043a (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos, nixos-unstable"`
- - channels(wenzel): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- linuxPackages.evdi
-- displaylink
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132318
+- buildbot (python39Packages.buildbot)
+- buildbot-full (python39Packages.buildbot-full)
+- buildbot-ui (python39Packages.buildbot-ui)
+- gnome-keysign
+- grab-site
+- iosevka
+- magic-wormhole (python39Packages.magic-wormhole)
+- privacyidea
+- python38Packages.autobahn
+- python38Packages.buildbot
+- python38Packages.buildbot-full
+- python38Packages.buildbot-ui
+- python38Packages.cbor2
+- python38Packages.channels
+- python38Packages.channels-redis
+- python38Packages.daphne
+- python38Packages.labgrid
+- python38Packages.magic-wormhole
+- python38Packages.magic-wormhole-mailbox-server
+- python38Packages.pubnub
+- python38Packages.pubnubsub-handler
+- python38Packages.yalexs
+- python39Packages.autobahn
+- python39Packages.cbor2
+- python39Packages.channels
+- python39Packages.channels-redis
+- python39Packages.daphne
+- python39Packages.labgrid
+- python39Packages.magic-wormhole-mailbox-server
+- python39Packages.pubnub
+- python39Packages.pubnubsub-handler
+- python39Packages.yalexs
+- remarshal
+- spacevim
+- tahoelafs (tahoe-lafs)
