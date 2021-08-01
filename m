@@ -1,33 +1,37 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yambar: 1.6.1 -> 1.6.2
-Date: Sun, 01 Aug 2021 00:49:00 +0000
-Message-ID: <132266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yambar: 1.6.1 -> 1.6.2
+Date: Sun, 01 Aug 2021 00:49:01 +0000
+Message-ID: <132266.patch.db915d4cca27@nixpkgs.nixlore.dev>
+In-Reply-To: <132266@nixpkgs.nixlore.dev>
+References: <132266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132266/commits/db915d4cca276cddb5957bc97a4072a6e25a5d72
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132266
-base-commit: 5a31693682bf737686a143107120960db8fdefdb
+ pkgs/applications/misc/yambar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/yambar/default.nix b/pkgs/applications/misc/yambar/default.nix
+index 375b802d5c16..933f352e5e86 100644
+--- a/pkgs/applications/misc/yambar/default.nix
++++ b/pkgs/applications/misc/yambar/default.nix
+@@ -24,12 +24,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "yambar";
+-  version = "1.6.1";
++  version = "1.6.2";
+ 
+   src = fetchgit {
+     url = "https://codeberg.org/dnkl/yambar.git";
+     rev = version;
+-    sha256 = "p47tFsEWsYNe6IVV65xGG211u6Vm2biRf4pmUDylBOQ=";
++    sha256 = "sha256-oUNkaWrYIcsK2u+aeRg6DHmH4M1VZ0leNSM0lV9Yy1Y=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config meson ninja scdoc ];
