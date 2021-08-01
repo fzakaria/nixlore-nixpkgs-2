@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: nextcloud-setup attempts chgrp as non-privileged user
+Subject: Re: linuxPackages-libre.kernel is broken on master
 Date: Sun, 01 Aug 2021 14:57:47 +0000
-Message-ID: <111573.c890534681@nixpkgs.nixlore.dev>
-In-Reply-To: <111573@nixpkgs.nixlore.dev>
-References: <111573@nixpkgs.nixlore.dev>
+Message-ID: <111594.c890534682@nixpkgs.nixlore.dev>
+In-Reply-To: <111594@nixpkgs.nixlore.dev>
+References: <111594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111573#issuecomment-890534681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111594#issuecomment-890534682
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
