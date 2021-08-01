@@ -1,36 +1,31 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] broot: 1.6.0 -> 1.6.2
-Date: Sun, 01 Aug 2021 15:26:12 +0000
-Message-ID: <132322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] broot: add dywedir to maintainers
+Date: Sun, 01 Aug 2021 15:26:13 +0000
+Message-ID: <132322.patch.ac7935480a8b@nixpkgs.nixlore.dev>
+In-Reply-To: <132322@nixpkgs.nixlore.dev>
+References: <132322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132322/commits/ac7935480a8b786d267b20e5b84fdee842c954d0
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/Canop/broot/releases/tag/v1.6.1
-https://github.com/Canop/broot/releases/tag/v1.6.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132322
-base-commit: fd6fc2cae2fe8b04c5b29eef6e65c8606b00193f
+ pkgs/tools/misc/broot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
+index a5c456c00501..ac65ffcec2b0 100644
+--- a/pkgs/tools/misc/broot/default.nix
++++ b/pkgs/tools/misc/broot/default.nix
+@@ -75,7 +75,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "An interactive tree view, a fuzzy search, a balanced BFS descent and customizable commands";
+     homepage = "https://dystroy.org/broot/";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ dywedir ];
+     license = with licenses; [ mit ];
+   };
+ }
