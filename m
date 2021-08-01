@@ -1,23 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-grpc-web: init at 1.2.1
-Date: Sun, 01 Aug 2021 13:10:09 +0000
-Message-ID: <132095.c890517991@nixpkgs.nixlore.dev>
-In-Reply-To: <132095@nixpkgs.nixlore.dev>
-References: <132095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] vbox-image: add new option to set free space in image
+Date: Sun, 01 Aug 2021 13:14:10 +0000
+Message-ID: <132290.c890518715@nixpkgs.nixlore.dev>
+In-Reply-To: <132290@nixpkgs.nixlore.dev>
+References: <132290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132095#issuecomment-890517991
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132290#issuecomment-890518715
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-aarch64-unknown-linux-gnu-g++ -std=c++11 -I/usr/local/include -pthread  -c -o grpc_generator.o grpc_generator.cc
-grpc_generator.cc:19:10: fatal error: google/protobuf/compiler/code_generator.h: No such file or directory
-   19 | #include <google/protobuf/compiler/code_generator.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-make: *** [<builtin>: grpc_generator.o] Error 1
-```
-So protobuf needs to be both a build input _and_ a native build input.
+Doesn't work, see https://github.com/NixOS/nixpkgs/pull/131312#issuecomment-890518641
