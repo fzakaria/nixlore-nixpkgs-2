@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.simple-mpv-webui: 1.0.0 -> 2.1.0
-Date: Sun, 01 Aug 2021 05:10:12 +0000
-Message-ID: <132257.merged.1627794612@nixpkgs.nixlore.dev>
-In-Reply-To: <132257@nixpkgs.nixlore.dev>
-References: <132257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcanberra/libcanberra-gtk2: fix build on darwin
+Date: Sun, 01 Aug 2021 05:10:36 +0000
+Message-ID: <132262.c890452152@nixpkgs.nixlore.dev>
+In-Reply-To: <132262@nixpkgs.nixlore.dev>
+References: <132262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132257
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132262#issuecomment-890452152
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44db812a14c76eea9722137a7ac2c036879c2d23.
+All those skipped packages should be packages that require `libcanberra-gtk3`, and this PR still marks it as broken, so they won't build until `gtk3-x11` is fixed.
