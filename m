@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unstable/unstable-small boot tests blocked due to alsa-firmware failing `nix verify`
-Date: Sun, 01 Aug 2021 09:31:53 +0000
-Message-ID: <132286.c890484827@nixpkgs.nixlore.dev>
-In-Reply-To: <132286@nixpkgs.nixlore.dev>
-References: <132286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squashfsTools: add NixOS cdrom boot as passthru test
+Date: Sun, 01 Aug 2021 09:36:48 +0000
+Message-ID: <132292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132286#issuecomment-890484827
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132292
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that patch fixed the bug.  At least for me.
+This is the same test which blocks nixos-unstable-small:tested. It recently caused a long blockage, due to a regression in squashfsTools itself corrupting the iso image - see #132286.
 
-I assume it was elusive because sparsity of files isn't perfectly reproducible (especially when you have /nix/store on a different FS, or maybe the order of files mattered).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132292
+base-commit: bc3416a2dddd3c7a2a3182373c392292ed8e22b6
