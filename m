@@ -1,73 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.perfplot: 0.9.5 -> 0.9.6
-Date: Sun, 01 Aug 2021 09:14:13 +0000
-Message-ID: <132291.patch.5b683507ec4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] squashfsTools: patch a channel-blocking bug
+Date: Sun, 01 Aug 2021 09:14:14 +0000
+Message-ID: <132291.patch.bc3416a2dddd@nixpkgs.nixlore.dev>
 In-Reply-To: <132291@nixpkgs.nixlore.dev>
 References: <132291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132291/commits/5b683507ec4be2d17540df047614b5fa692ee24e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132291/commits/bc3416a2dddd3c7a2a3182373c392292ed8e22b6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #132286.
 ---
- .../python-modules/perfplot/default.nix       | 23 ++++++++-----------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+ pkgs/tools/filesystems/squashfs/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/perfplot/default.nix b/pkgs/development/python-modules/perfplot/default.nix
-index 76f2f8d2931b..8e15cc0be8db 100644
---- a/pkgs/development/python-modules/perfplot/default.nix
-+++ b/pkgs/development/python-modules/perfplot/default.nix
-@@ -7,20 +7,20 @@
- , pipdate
- , tqdm
- , rich
--, pytest
--, isPy27
-+, pytestCheckHook
-+, pythonOlder
- }:
+diff --git a/pkgs/tools/filesystems/squashfs/default.nix b/pkgs/tools/filesystems/squashfs/default.nix
+index 2c8cd317f661..bec344631511 100644
+--- a/pkgs/tools/filesystems/squashfs/default.nix
++++ b/pkgs/tools/filesystems/squashfs/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , zlib
+ , xz
+ , lz4
+@@ -23,6 +24,12 @@ stdenv.mkDerivation rec {
+     # This patch adds an option to pad filesystems (increasing size) in
+     # exchange for better chunking / binary diff calculation.
+     ./4k-align.patch
++    # Otherwise sizes of some files may break in our ISO; see
++    # https://github.com/NixOS/nixpkgs/issues/132286
++    (fetchpatch {
++      url = "https://github.com/plougher/squashfs-tools/commit/19b161c1cd3e31f7a396ea92dea4390ad43f27b9.diff";
++      sha256 = "15ng8m2my3a6a9hnfx474bip2vwdh08hzs2k0l5gwd36jv2z1h3f";
++    })
+   ] ++ lib.optional stdenv.isDarwin ./darwin.patch;
  
- buildPythonPackage rec {
-   pname = "perfplot";
--  version = "0.9.5";
--  disabled = isPy27;
-+  version = "0.9.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "nschloe";
--    repo = "perfplot";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "1nr31a7qvipqjycw2flkabnhnc4drbi1xpjm8yjxw2gjzznd1jg4";
-+    sha256 = "11f31d6xqxp04693symc2dl8890gjaycrb2a35y5xy023abwir5b";
-   };
-   format = "pyproject";
- 
-@@ -34,20 +34,15 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    pytest
-+    pytestCheckHook
-   ];
- 
--  checkPhase = ''
--    export HOME=$TMPDIR
--    mkdir -p $HOME/.matplotlib
--    echo "backend: ps" > $HOME/.matplotlib/matplotlibrc
--    pytest test/perfplot_test.py
--  '';
-+  pythonImportsCheck = [ "perfplot" ];
- 
-   meta = with lib; {
-     description = "Performance plots for Python code snippets";
-     homepage = "https://github.com/nschloe/perfplot";
-     license = licenses.mit;
--    maintainers = [ maintainers.costrouc ];
-+    maintainers = with maintainers; [ costrouc ];
-   };
- }
+   buildInputs = [ zlib xz zstd lz4 lzo ];
