@@ -1,38 +1,51 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nwg-panel: 0.3.2 -> 0.4.2
-Date: Sun, 01 Aug 2021 01:04:58 +0000
-Message-ID: <132267.patch.3fe047d62ec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nwg-launchers: 0.4.4 -> 0.5.0
+Date: Sun, 01 Aug 2021 01:04:59 +0000
+Message-ID: <132267.patch.b0c9ae3cc535@nixpkgs.nixlore.dev>
 In-Reply-To: <132267@nixpkgs.nixlore.dev>
 References: <132267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132267/commits/3fe047d62ec79c02122e2d9fefb0c5583f16fd8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132267/commits/b0c9ae3cc53545d7c9a408a01cf9b916440e4d3a
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/nwg-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/nwg-launchers/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/nwg-panel/default.nix b/pkgs/applications/misc/nwg-panel/default.nix
-index 4636477c1c51..a280c9eca225 100644
---- a/pkgs/applications/misc/nwg-panel/default.nix
-+++ b/pkgs/applications/misc/nwg-panel/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/applications/misc/nwg-launchers/default.nix b/pkgs/applications/misc/nwg-launchers/default.nix
+index 2dbcef8779f5..3f82db124229 100644
+--- a/pkgs/applications/misc/nwg-launchers/default.nix
++++ b/pkgs/applications/misc/nwg-launchers/default.nix
+@@ -8,17 +8,18 @@
+ , pkg-config
+ , swaylock
+ , makeWrapper
++, gtk-layer-shell
+ }:
  
- python3Packages.buildPythonApplication rec {
-   pname = "nwg-panel";
--  version = "0.3.2";
-+  version = "0.4.2";
+ stdenv.mkDerivation rec {
+   pname = "nwg-launchers";
+-  version = "0.4.4";
++  version = "0.5.0";
  
    src = fetchFromGitHub {
      owner = "nwg-piotr";
-     repo = "nwg-panel";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-x5lGVF6eRhOVXrsBatdsiUiWs/+FxRlCtp79zA206RY=";
-+    sha256 = "sha256-+zJNTFYNIJKa5jK/215MoxjMKScCdWAAh4cQjEise/Q=";
+-    sha256 = "sha256-krhFtFQZSwfKPHmVxPGNySPL2Y9+kA0fxjZ/D+mNks4=";
++    sha256 = "sha256-ZtlAs7McVQKH626h2iOhjpVaiEHeaqs9ncZ6/KnGibg=";
    };
  
-   # No tests
+   nativeBuildInputs = [
+@@ -32,6 +33,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gtkmm3
+     nlohmann_json
++    gtk-layer-shell
+   ];
+ 
+   postInstall = ''
