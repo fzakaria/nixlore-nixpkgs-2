@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 5.3.0 -> 5.5.0
-Date: Sun, 01 Aug 2021 14:26:40 +0000
-Message-ID: <132304.merged.1627828000@nixpkgs.nixlore.dev>
-In-Reply-To: <132304@nixpkgs.nixlore.dev>
-References: <132304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems: m68k is supported by NetBSD as well
+Date: Sun, 01 Aug 2021 14:29:18 +0000
+Message-ID: <132307.r719668477@nixpkgs.nixlore.dev>
+In-Reply-To: <132307@nixpkgs.nixlore.dev>
+References: <132307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132304
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132307#pullrequestreview-719668477
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c649b93603f3ee9ab6787e9fbaf319378474726a.
+Approved.
+
+LGTM. Thanks!
+
+Reviewed-by: siraben <siraben@users.noreply.github.com>
