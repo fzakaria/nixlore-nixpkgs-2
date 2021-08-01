@@ -1,37 +1,60 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sweethome3d: 6.5.2 -> 6.6
-Date: Sun, 01 Aug 2021 13:06:08 +0000
-Message-ID: <132308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sweethome3d: 6.5.2 -> 6.6
+Date: Sun, 01 Aug 2021 13:06:09 +0000
+Message-ID: <132308.patch.ff86267693ad@nixpkgs.nixlore.dev>
+In-Reply-To: <132308@nixpkgs.nixlore.dev>
+References: <132308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132308/commits/ff86267693ad02aa7e95c0d94ee5d5ccb88032ba
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Used this program for the first time today and it gave a notification that a new version is available.
-
-@edwtjo , not sure if there are any subtleties other than the straightforward version updates?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132308
-base-commit: 6702c6c806cf134083f8f33d11694d2fefe735c3
+ pkgs/applications/misc/sweethome3d/default.nix | 4 ++--
+ pkgs/applications/misc/sweethome3d/editors.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/sweethome3d/default.nix b/pkgs/applications/misc/sweethome3d/default.nix
+index 387177a8c4c5..bfe9af768412 100644
+--- a/pkgs/applications/misc/sweethome3d/default.nix
++++ b/pkgs/applications/misc/sweethome3d/default.nix
+@@ -100,13 +100,13 @@ in {
+ 
+   application = mkSweetHome3D rec {
+     pname = lib.toLower module + "-application";
+-    version = "6.5.2";
++    version = "6.6";
+     module = "SweetHome3D";
+     description = "Design and visualize your future home";
+     license = lib.licenses.gpl2Plus;
+     src = fetchurl {
+       url = "mirror://sourceforge/sweethome3d/${module}-${version}-src.zip";
+-      sha256 = "1j0xm2vmcxxjmf12k8rfnisq9hd7hqaiyxrfbrbjxis9iq3kycp3";
++      sha256 = "sha256-CnVXpmodmyoZdqmt7OgRyzuLeDhkPhrAS/CldFM8SQs=";
+     };
+     desktopName = "Sweet Home 3D";
+     icons = {
+diff --git a/pkgs/applications/misc/sweethome3d/editors.nix b/pkgs/applications/misc/sweethome3d/editors.nix
+index 783ea3e79402..d6ea3fccfa66 100644
+--- a/pkgs/applications/misc/sweethome3d/editors.nix
++++ b/pkgs/applications/misc/sweethome3d/editors.nix
+@@ -99,14 +99,14 @@ in {
+   };
+ 
+   furniture-editor = mkEditorProject rec {
+-    version = "1.27";
++    version = "1.28";
+     module = "FurnitureLibraryEditor";
+     pname = module;
+     description = "Quickly create SH3F files and edit the properties of the 3D models it contain";
+     license = lib.licenses.gpl2;
+     src = fetchurl {
+       url = "mirror://sourceforge/sweethome3d/${module}-${version}-src.zip";
+-      sha256 = "1zxbcn9awgax8lalzkc05f5yfwbgnrayc17fkyv5i19j4qb3r2a0";
++      sha256 = "sha256-r5xJlUctUdcknJfm8rbz+bdzFhqgHsHpHwxEC4mItws=";
+     };
+     desktopName = "Sweet Home 3D - Furniture Library Editor";
+   };
