@@ -1,27 +1,15 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/squid: statically validate config using 'squid -k parse'
-Date: Sun, 01 Aug 2021 09:00:45 +0000
-Message-ID: <132058.rc680478276@nixpkgs.nixlore.dev>
-In-Reply-To: <132058.rc680473149@nixpkgs.nixlore.dev>
-References: <132058@nixpkgs.nixlore.dev> <132058.rc680473149@nixpkgs.nixlore.dev>
+Subject: Re: unstable/unstable-small boot tests blocked due to alsa-firmware failing `nix verify`
+Date: Sun, 01 Aug 2021 09:02:21 +0000
+Message-ID: <132286.c890480223@nixpkgs.nixlore.dev>
+In-Reply-To: <132286@nixpkgs.nixlore.dev>
+References: <132286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132058#discussion_r680478276
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132286#issuecomment-890480223
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/squid.nix b/nixos/modules/services/networking/squid.nix
-> @@ -95,6 +95,10 @@ let
->      refresh_pattern .               0       20%     4320
->    '');
->  
-> +  squidConfig = pkgs.runCommand "squid-validated.conf" {} ''
-> +    ${pkgs.squid}/bin/squid -k parse -f "${squidConfigRaw}"
-
-I see the problem. (annoying that "parse" actually means more than parsing) :)
-
-In that case, I think I'll prefer my alternate suggestion, i.e. expose an option for "configFile", which defaults to writeText of configText.
-
-This would at least make it easier for me to generate (and optionally verify) the config file myself.
+I had checked that first: on my machine the `nix-build -QA alsa-firmware --check` always succeeds (i.e. reproduces the hash from cache.nixos.org).  Of course, in the VM it might be different, but so far I suspect the problem is somewhere else.
