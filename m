@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "maxhille" <maxhille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: print run-*-vm location with bootloader
-Date: Sat, 31 Jul 2021 14:54:37 +0000
-Message-ID: <130385.merged.1627743277@nixpkgs.nixlore.dev>
-In-Reply-To: <130385@nixpkgs.nixlore.dev>
-References: <130385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aether: init at 2.0.0-dev.15
+Date: Sun, 01 Aug 2021 11:02:03 +0000
+Message-ID: <130105.c890496997@nixpkgs.nixlore.dev>
+In-Reply-To: <130105@nixpkgs.nixlore.dev>
+References: <130105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130385
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130105#issuecomment-890496997
+X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b0a99f64c9e61b6176238d9c3eabdcfa61723db.
+@SuperSandro2000 Can you revisit the suggestions / changes I made?
