@@ -1,15 +1,21 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gios: 1.0.2 -> 2.0.0
-Date: Sun, 01 Aug 2021 05:12:55 +0000
-Message-ID: <131699.merged.1627794775@nixpkgs.nixlore.dev>
-In-Reply-To: <131699@nixpkgs.nixlore.dev>
-References: <131699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] opam: 2.0.8 -> 2.1.0
+Date: Sun, 01 Aug 2021 05:16:54 +0000
+Message-ID: <131572.c890452840@nixpkgs.nixlore.dev>
+In-Reply-To: <131572@nixpkgs.nixlore.dev>
+References: <131572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131572#issuecomment-890452840
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as 2de8cfd939911aafcd04be77ba62353d26c545d1.
+Result of `nixpkgs-review pr 131572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- dune-release
+- opam
+- opam-installer
