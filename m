@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poppler: 21.05.0 -> 21.06.01
-Date: Wed, 28 Jul 2021 12:03:25 +0000
-Message-ID: <127832.c888253402@nixpkgs.nixlore.dev>
-In-Reply-To: <127832@nixpkgs.nixlore.dev>
-References: <127832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snmpcheck: init at 1.9
+Date: Sun, 01 Aug 2021 07:51:03 +0000
+Message-ID: <127655.c890469761@nixpkgs.nixlore.dev>
+In-Reply-To: <127655@nixpkgs.nixlore.dev>
+References: <127655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127832#issuecomment-888253402
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127655#issuecomment-890469761
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+> I think it would be easier if we package it like this https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/ruby.section.md#adding-a-gem-to-the-default-gemset-adding-a-gem-to-the-default-gemset
+
+@SuperSandro2000 thanks for the tip, that worked well. I have updated the PR accordingly.
