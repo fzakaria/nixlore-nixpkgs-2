@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.python*: disable LTO
-Date: Sun, 01 Aug 2021 13:19:44 +0000
-Message-ID: <131951.c890519780@nixpkgs.nixlore.dev>
-In-Reply-To: <131951@nixpkgs.nixlore.dev>
-References: <131951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver: 5.3.2 -> 5.4.0
+Date: Sun, 01 Aug 2021 14:56:28 +0000
+Message-ID: <131965.merged.1627829788@nixpkgs.nixlore.dev>
+In-Reply-To: <131965@nixpkgs.nixlore.dev>
+References: <131965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131951#issuecomment-890519780
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131965
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsMusl.python3 python3 pkgsStatic.python3
+Merged into master as fd6fc2cae2fe8b04c5b29eef6e65c8606b00193f.
