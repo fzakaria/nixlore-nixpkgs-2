@@ -1,35 +1,48 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] captive-browser: 2019-04-16 -> 2021-08-01
-Date: Sun, 01 Aug 2021 21:17:23 +0000
-Message-ID: <132353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] captive-browser: 2019-04-16 -> 2021-08-01
+Date: Sun, 01 Aug 2021 21:17:24 +0000
+Message-ID: <132353.patch.bee0468d7ba3@nixpkgs.nixlore.dev>
+In-Reply-To: <132353@nixpkgs.nixlore.dev>
+References: <132353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132353/commits/bee0468d7ba37fffc19d509eaffdd49bf30ed9e1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Changes: https://github.com/FiloSottile/captive-browser/compare/08450562e58bf9564ee98ad64ef7b2800e53338f...9c707dc32afc6e4146e19b43a3406329c64b6f3c
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132353
-base-commit: 151c2f5a20c8d03a168242af18225f46786ef7c1
+ .../networking/browsers/captive-browser/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/captive-browser/default.nix b/pkgs/applications/networking/browsers/captive-browser/default.nix
+index 335223883fae..d764f74b614c 100644
+--- a/pkgs/applications/networking/browsers/captive-browser/default.nix
++++ b/pkgs/applications/networking/browsers/captive-browser/default.nix
+@@ -2,20 +2,20 @@
+ 
+ buildGoPackage rec {
+   pname = "captive-browser";
+-  version = "2019-04-16";
++  version = "2021-08-01";
+   goPackagePath = pname;
+ 
+   src = fetchFromGitHub {
+     owner  = "FiloSottile";
+     repo   = "captive-browser";
+-    rev    = "08450562e58bf9564ee98ad64ef7b2800e53338f";
+-    sha256 = "17icgjg7h0xm8g4yy38qjhsvlz9pmlmj9kydz01y2nyl0v02i648";
++    rev    = "9c707dc32afc6e4146e19b43a3406329c64b6f3c";
++    sha256 = "sha256-65lPo5tpE0M/VyyvlzlcVSuHX4AhhVuqK0UF4BIAH/Y=";
+   };
+ 
+   meta = with lib; {
+     description = "Dedicated Chrome instance to log into captive portals without messing with DNS settings";
+     homepage = "https://blog.filippo.io/captive-browser";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ volth ];
++    maintainers = with maintainers; [ volth ma27 ];
+   };
+ }
