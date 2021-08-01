@@ -1,17 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: unstable/unstable-small boot tests blocked due to alsa-firmware failing `nix verify`
-Date: Sun, 01 Aug 2021 08:44:25 +0000
-Message-ID: <132286.c890477930@nixpkgs.nixlore.dev>
+Date: Sun, 01 Aug 2021 08:45:09 +0000
+Message-ID: <132286.c890477996@nixpkgs.nixlore.dev>
 In-Reply-To: <132286@nixpkgs.nixlore.dev>
 References: <132286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132286#issuecomment-890477930
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132286#issuecomment-890477996
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice to understand why the modification happens.
+I grabbed the nar out of a running test VM with `nix-store --dump /nix/store/fyx0rpdshfb9np7sb2dqr50rm72xzwkh-alsa-firmware-1.2.1`.
 
-I tried just dumb bisection.  The problem seems reliably reproducible on my machine, and I arrived at c5114b3d3ef. (retried multiple times on the commit and its parent)  But it doesn't really make sense, and reverting that merge on master does _not_ fix it for me anyway.
+Here's the diff-of-xxds:
+`vimdiff <(xxd fyx0rpdshfb9np7sb2dqr50rm72xzwkh-alsa-firmware-1.2.1.nar-from-vm) <(curl https://cache.nixos.org/nar/1qsqiayqgg7y3pvzrsg1mkxbq2y33mbbwv6wc315b434l9vh002i.nar.xz | unxz - | xxd)`
+
+![image](https://user-images.githubusercontent.com/691552/127764963-8eb7119b-660c-4c4c-bd21-4f9eccc35d64.png)
