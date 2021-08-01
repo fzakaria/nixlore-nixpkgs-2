@@ -1,27 +1,27 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] psalm: deprecate phases
-Date: Sun, 01 Aug 2021 22:00:15 +0000
-Message-ID: <132360.patch.1cdbdf986f39@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] phpstan: deprecate phases
+Date: Sun, 01 Aug 2021 22:00:16 +0000
+Message-ID: <132360.patch.d3ea470996ca@nixpkgs.nixlore.dev>
 In-Reply-To: <132360@nixpkgs.nixlore.dev>
 References: <132360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132360/commits/1cdbdf986f39d2acd1c107cb2c4cb20f70c117c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132360/commits/d3ea470996ca5809f958914061eb65ae6d985266
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/psalm/default.nix | 3 ++-
+ pkgs/development/php-packages/phpstan/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
-index b5c5550806f2..95d8ca425fc7 100644
---- a/pkgs/development/php-packages/psalm/default.nix
-+++ b/pkgs/development/php-packages/psalm/default.nix
+diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
+index 048ae71ff299..90486c8c3992 100644
+--- a/pkgs/development/php-packages/phpstan/default.nix
++++ b/pkgs/development/php-packages/phpstan/default.nix
 @@ -11,7 +11,8 @@ mkDerivation {
-     sha256 = "0d8gxkpm4rc00a8br5wzjpglkwx95kr15s4z3cvxyf6iik1j5r47";
+     sha256 = "0f8858w9b421s3dfz8a56g0mik4zyi1lp88lijw4zs2d94dcdl9s";
    };
  
 -  phases = [ "installPhase" ];
