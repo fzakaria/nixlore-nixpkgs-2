@@ -1,24 +1,39 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGo{Module,Package}: add `tags` argument
-Date: Sun, 01 Aug 2021 07:56:50 +0000
-Message-ID: <132190.rc680469964@nixpkgs.nixlore.dev>
-In-Reply-To: <132190.patch.3f4e9ae8e3d3@nixpkgs.nixlore.dev>
-References: <132190@nixpkgs.nixlore.dev> <132190.patch.3f4e9ae8e3d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetty: 9.4.41.v20210516 -> 9.4.43.v20210629
+Date: Sun, 01 Aug 2021 07:57:05 +0000
+Message-ID: <132287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132190#discussion_r680469964
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132287
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-> @@ -112,16 +112,6 @@ done
->  
->  Both `buildGoModule` and `buildGoPackage` can be tweaked to behave slightly differently, if the following attributes are used:
->  
-> -### `buildFlagsArray` and `buildFlags`: {#ex-goBuildFlags-noarray}
-> -
-> -These attributes set build flags supported by `go build`. We recommend using `buildFlagsArray`.
 
-Don't we still need `buildFlagsArray` to set a version? Maybe we just need to change the example here.
+###### Motivation for this change
+
+This change backports jetty 9.4.43.v20210629 from the master branch to the Nixos 21.05 branch, to address CVE-2021-34429
+
+The details regarding how upstream resolved the CVE are described here: https://github.com/eclipse/jetty.project/security/advisories/GHSA-vjv5-gp2w-65vm
+
+Closes #132133
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132287
+base-commit: 16bf3980bfa0d8929639be93fa8491ebad9d61ec
