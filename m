@@ -1,17 +1,34 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] upgrade msbuild and fix omnisharp-roslyn
-Date: Sun, 01 Aug 2021 11:48:00 +0000
-Message-ID: <132165.c890504891@nixpkgs.nixlore.dev>
-In-Reply-To: <132165@nixpkgs.nixlore.dev>
-References: <132165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2ray: 4.41.0 -> 4.41.1
+Date: Sun, 01 Aug 2021 11:48:48 +0000
+Message-ID: <132306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132165#issuecomment-890504891
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132306
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated my test project to use the changes of this PR: https://github.com/felschr/omnisharp-nix-issue
-I was also able to remove quite a bit of omnisharp & dotnet configuration that was apparently unnecessary.
-omnisharp is finally working for me, at least on this project. I'm gonna try using it on a more complex project next week and report back.
+###### Motivation for this change
+4.41.0 -> 4.41.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132306
+base-commit: 6376458424433ced446cbb9045641cb23c9b832d
