@@ -1,38 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: Settings - About: NixOS logo missing
-Date: Sat, 24 Jul 2021 03:55:09 +0000
-Message-ID: <101221.c885995114@nixpkgs.nixlore.dev>
-In-Reply-To: <101221@nixpkgs.nixlore.dev>
-References: <101221@nixpkgs.nixlore.dev>
+Subject: Re: libinput module failing to load, wanted `GLIBC_2.32` but have `glibc 2.31`
+Date: Sun, 01 Aug 2021 01:35:44 +0000
+Message-ID: <101457.c890429935@nixpkgs.nixlore.dev>
+In-Reply-To: <101457@nixpkgs.nixlore.dev>
+References: <101457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101221#issuecomment-885995114
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101457#issuecomment-890429935
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is reproducible when setting:
-
-`documentation.doc.enable = false;`
-
-or
-
-`documentation.nixos.enable = false;`
-
-which makes sense
-
-```
-    (mkIf cfg.nixos.enable {
-      system.build.manual = manual;
-
-      environment.systemPackages = []
-        ++ optional cfg.man.enable manual.manpages
-        ++ optionals cfg.doc.enable ([ manual.manualHTML nixos-help ]
-           ++ optionals config.services.xserver.enable [ pkgs.nixos-icons ]);
-
-      services.getty.helpLine = mkIf cfg.doc.enable (
-          "\nRun 'nixos-help' for the NixOS manual."
-      );
-    })
-```
+If home-manager has installed your sway, but NixOS has your OpenGL, there can be a mismatch. Try to run `/run/current-system/sw/bin/sway` instead of `/home/$USER/.nix-profile/bin/sway`
