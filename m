@@ -1,24 +1,22 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unstable/unstable-small boot tests blocked due to alsa-firmware failing `nix verify`
-Date: Sun, 01 Aug 2021 09:15:42 +0000
-Message-ID: <132286.c890482632@nixpkgs.nixlore.dev>
-In-Reply-To: <132286@nixpkgs.nixlore.dev>
-References: <132286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseaudio: fix build on aarch64-darwin
+Date: Sun, 01 Aug 2021 09:16:26 +0000
+Message-ID: <132271.rc680480216@nixpkgs.nixlore.dev>
+In-Reply-To: <132271.rc680462354@nixpkgs.nixlore.dev>
+References: <132271@nixpkgs.nixlore.dev> <132271.rc680462354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132286#issuecomment-890482632
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132271#discussion_r680480216
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yeah, looking at the alsa-firmware sources these files do seem to just be static files, so the build being truely reproducable seems unlikely. The correct sizes are:
-```
-.rw-r--r-- 71 jamie 14 Nov  2019 us122.prepad
-.rw-r--r-- 70 jamie 14 Nov  2019 us224.prepad
-.rw-r--r-- 72 jamie 14 Nov  2019 us428.prepad
-```
+> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+> @@ -85,6 +85,7 @@ stdenv.mkDerivation rec {
+>      [ "--disable-solaris"
+>        "--disable-jack"
+>        "--disable-oss-output"
+> +      "--disable-neon-opt"
 
-So cache.nix.org is correct and the VM is incorrect. I assume the VM is getting it from the iso file it's booting? Will check that next.
-
-Cosmic rays? :3
+Done
