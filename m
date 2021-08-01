@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] Python: further migrate packages from 2 to 3
-Date: Sun, 01 Aug 2021 01:46:37 +0000
-Message-ID: <131719.c890430967@nixpkgs.nixlore.dev>
-In-Reply-To: <131719@nixpkgs.nixlore.dev>
-References: <131719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vial: 0.4 -> 0.4.1
+Date: Sun, 01 Aug 2021 02:09:56 +0000
+Message-ID: <132044.merged.1627783796@nixpkgs.nixlore.dev>
+In-Reply-To: <132044@nixpkgs.nixlore.dev>
+References: <132044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719#issuecomment-890430967
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132044
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I think #132269 fixes the above problem :)
+Merged into master as 092851ddeb92a08d674c03af7078ca14beec4240.
