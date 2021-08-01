@@ -1,17 +1,36 @@
-From: "waldyrious" <waldyrious@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libertinus: 6.9 -> 7.040
-Date: Sun, 01 Aug 2021 10:21:26 +0000
-Message-ID: <132297.c890491333@nixpkgs.nixlore.dev>
-In-Reply-To: <132297@nixpkgs.nixlore.dev>
-References: <132297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.emoji: 1.4.1 -> 1.4.2
+Date: Sun, 01 Aug 2021 10:21:31 +0000
+Message-ID: <132298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132297#issuecomment-890491333
-X-GitHub-Login: waldyrious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this is something that can be addressed in this PR, but I noticed that the [search result page](https://search.nixos.org/packages?show=libertinus&query=libertinus) doesn't show the "Source" link to this expression file, unlike e.g. [this one](https://search.nixos.org/packages?show=kakoune&query=kakoune). If there's anything I can do to fix that, please let me know.
+###### Motivation for this change
+Update to latest upstream release 1.4.2
 
-ps - this issue seems related to the one reported in https://github.com/NixOS/nixos-search/issues/284, but in this case it appears to be an inconsistency rather than a feature that's missing from all packages.
+Change log: https://github.com/carpedm20/emoji/releases/tag/v.1.4.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132298
+base-commit: 0ffc6df2a0ecabfb977c5646e5539125431f32dc
