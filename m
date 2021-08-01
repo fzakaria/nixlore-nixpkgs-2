@@ -1,27 +1,20 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcsh: 6.22.03 -> 6.22.04
-Date: Sun, 01 Aug 2021 03:38:02 +0000
-Message-ID: <132274.rc680443355@nixpkgs.nixlore.dev>
-In-Reply-To: <132274.patch.bbf384f4cd71@nixpkgs.nixlore.dev>
-References: <132274@nixpkgs.nixlore.dev> <132274.patch.bbf384f4cd71@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] python3Packages.tensorflow: add patch fixing NotImplementedError with numpy 1.20
+Date: Sun, 01 Aug 2021 03:41:27 +0000
+Message-ID: <132276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132274#discussion_r680443355
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132276
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/tcsh/default.nix b/pkgs/shells/tcsh/default.nix
-> @@ -28,23 +28,23 @@ stdenv.mkDerivation rec {
-> [...]
->        - history mechanism
->        - job control
->      '';
-> -    homepage = "https://www.tcsh.org/";
->      license = licenses.bsd2;
->      maintainers = with maintainers; [ AndersonTorres ];
-> -    platforms = platforms.linux ++ platforms.darwin;
-> +    platforms = platforms.unix ++ platforms.darwin;
+Bot-based backport to `release-21.05`, triggered by a label in #132099.
 
-unix already includes darwin
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132276
+base-commit: 914fbc482e755d484d315045e11216dc249f72f0
