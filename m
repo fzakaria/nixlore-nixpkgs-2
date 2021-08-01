@@ -1,80 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.zigpy: 0.35.2 -> 0.36.1
-Date: Sun, 01 Aug 2021 16:39:07 +0000
-Message-ID: <132334.patch.ac28bff93fb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.zigpy-znp: 0.5.1 -> 0.5.2
+Date: Sun, 01 Aug 2021 16:39:08 +0000
+Message-ID: <132334.patch.25f24b0eb00a@nixpkgs.nixlore.dev>
 In-Reply-To: <132334@nixpkgs.nixlore.dev>
 References: <132334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132334/commits/ac28bff93fb5ad978b2eafe994aa5d2f3ce0001c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132334/commits/25f24b0eb00a154da4d7e211b7235227dffde199
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zigpy/default.nix          | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ .../python-modules/zigpy-znp/default.nix            | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 8d393606fbca..7dab5cda6cc5 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -5,46 +5,46 @@
+diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
+index 71f102f36671..9e338e27acf1 100644
+--- a/pkgs/development/python-modules/zigpy-znp/default.nix
++++ b/pkgs/development/python-modules/zigpy-znp/default.nix
+@@ -4,7 +4,6 @@
  , buildPythonPackage
- , crccheck
+ , coloredlogs
  , fetchFromGitHub
--, pycrypto
- , pycryptodome
- , pytest-aiohttp
--, pytest-asyncio
-+, pytest-timeout
- , pytestCheckHook
--, tox
--, voluptuous }:
-+, pythonOlder
-+, voluptuous
-+}:
+-, fetchpatch
+ , jsonschema
+ , pyserial
+ , pyserial-asyncio
+@@ -19,23 +18,15 @@
  
  buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.35.2";
-+  version = "0.36.1";
+   pname = "zigpy-znp";
+-  version = "0.5.1";
++  version = "0.5.2";
  
    src = fetchFromGitHub {
      owner = "zigpy";
-     repo = "zigpy";
-     rev = version;
--    sha256 = "sha256-p0q0wGp3NaBO7gBTsPAt7FEAHW0MDPJCKqLklY21zBQ=";
-+    sha256 = "0rfif8ds6m9ndxnc0f02fivc2pwidf476ylyx9y2b1sa2qz36z5w";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "152d803jfrvkj4namni41fnbbnq85wd7zsqjhmkwrrmn2gvqjiln";
++    sha256 = "15i93f32dr3a9dgx8s08cxangpkgrkx8rn2n6l18rncjknhk9wmc";
    };
  
+-  patches = [
+-    (fetchpatch {
+-      # Fixes tests/application/test_joining.py::test_new_device_join_and_bind_complex[FormedLaunchpadCC26X2R1]
+-      url = "https://github.com/zigpy/zigpy-znp/commit/582cffb68fdf0c5bc14d55efca2a683222d7fed7.patch";
+-      sha256 = "0qsfziqqjnnf21gdqv3wwk50vni46i0h1liw5ysq641yjfnas9az";
+-    })
+-  ];
+-
    propagatedBuildInputs = [
-     aiohttp
-     aiosqlite
-     crccheck
--    pycrypto
-     pycryptodome
-     voluptuous
-   ];
- 
-   checkInputs = [
--    asynctest
-     pytest-aiohttp
--    pytest-asyncio
-+    pytest-timeout
-     pytestCheckHook
-+  ]  ++ lib.optionals (pythonOlder "3.8") [
-+    asynctest
-   ];
- 
-   disabledTests = [
-     # RuntimeError: coroutine 'test_remigrate_forcibly_downgraded_v4' was never awaited
--    "test_remigrate_forcibly_downgraded_v4"
-+    #"test_remigrate_forcibly_downgraded_v4"
-     # RuntimeError: Event loop is closed
--    "test_startup"
-+    #"test_startup"
-   ];
- 
-   pythonImportsCheck = [
+     async-timeout
+     coloredlogs
