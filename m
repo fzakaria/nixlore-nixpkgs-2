@@ -1,53 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc: fix cross
-Date: Sun, 01 Aug 2021 13:06:39 +0000
-Message-ID: <132310.patch.b2402c5cd3aa@nixpkgs.nixlore.dev>
-In-Reply-To: <132310@nixpkgs.nixlore.dev>
-References: <132310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bambootracker: 0.4.6 -> 0.5.0
+Date: Sun, 01 Aug 2021 13:09:07 +0000
+Message-ID: <132311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132310/commits/b2402c5cd3aa0ef5d46e6f894079f20005d6dee5
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132311
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't find any alternative to setting _gRPC_PROTOBUF_PROTOC_EXECUTABLE.
-protobuf.cmake uses find_program when cross-compiling, which finds the
-host platform's protoc instead of the build platform's.  I even tried
-giving protobuf multiple outputs and not including the one with the
-binary in buildInputs, but it didn't help.
----
- pkgs/development/libraries/grpc/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
+- Bump
+- Updated source location, we migrated to an organisation for the project
+- Updated license, we updated some dependencies that restricted us to GPL2 and made some non-OSI-approved dependencies opt-in instead of required so this should all be fine now
+- Moving the Darwin appbundle instead of removing it, since some users might prefer having it
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index 2bf843241a6a..62f0c2e3d314 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, zlib, c-ares, pkg-config, re2, openssl, protobuf
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, buildPackages
-+, cmake, zlib, c-ares, pkg-config, re2, openssl, protobuf, grpc
- , abseil-cpp, libnsl
- }:
- 
-@@ -20,7 +21,8 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  nativeBuildInputs = [ cmake pkg-config ];
-+  nativeBuildInputs = [ cmake pkg-config ]
-+    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) grpc;
-   propagatedBuildInputs = [ c-ares re2 zlib abseil-cpp ];
-   buildInputs = [ c-ares.cmake-config openssl protobuf ]
-     ++ lib.optionals stdenv.isLinux [ libnsl ];
-@@ -35,6 +37,8 @@ stdenv.mkDerivation rec {
-       "-DBUILD_SHARED_LIBS=ON"
-       "-DCMAKE_SKIP_BUILD_RPATH=OFF"
-       "-DCMAKE_CXX_STANDARD=17"
-+    ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+      "-D_gRPC_PROTOBUF_PROTOC_EXECUTABLE=${buildPackages.protobuf}/bin/protoc"
-     ];
- 
-   # CMake creates a build directory by default, this conflicts with the
+Reviewing locally on Darwin & aarch64-linux before I un-draft it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132311
+base-commit: 70369dbba094a173e5db3466de9c5d6670184383
