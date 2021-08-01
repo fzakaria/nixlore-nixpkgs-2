@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.systembridge: 1.2.4 -> 2.0.4
-Date: Sun, 01 Aug 2021 05:11:21 +0000
-Message-ID: <131454.merged.1627794681@nixpkgs.nixlore.dev>
-In-Reply-To: <131454@nixpkgs.nixlore.dev>
-References: <131454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] soapui: 5.5.0 -> 5.6.0
+Date: Sun, 01 Aug 2021 05:15:50 +0000
+Message-ID: <131307.c890452752@nixpkgs.nixlore.dev>
+In-Reply-To: <131307@nixpkgs.nixlore.dev>
+References: <131307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131454
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131307#issuecomment-890452752
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as 4942b95c6409285b5f8b3c8d68b1a9ac211b550d.
+> Does it launch a GUI? I'm running this on a server.
+
+Yeah. It's soap**UI** ;)
