@@ -1,34 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.datasets: 1.8.0 -> 1.11.0
-Date: Sun, 01 Aug 2021 10:00:30 +0000
-Message-ID: <132294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.datasets: 1.8.0 -> 1.11.0
+Date: Sun, 01 Aug 2021 10:00:31 +0000
+Message-ID: <132294.patch.2d3fb59dbfad@nixpkgs.nixlore.dev>
+In-Reply-To: <132294@nixpkgs.nixlore.dev>
+References: <132294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132294/commits/2d3fb59dbfade0bc3816412672b5a48833c226e1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.11.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132294
-base-commit: 0ffc6df2a0ecabfb977c5646e5539125431f32dc
+ pkgs/development/python-modules/datasets/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
+index 0141b79f5d64..27ee2ebedcf9 100644
+--- a/pkgs/development/python-modules/datasets/default.nix
++++ b/pkgs/development/python-modules/datasets/default.nix
+@@ -16,13 +16,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "datasets";
+-  version = "1.8.0";
++  version = "1.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-is8TS84varARWyfeDTbQH0pcYFTk0PcEyK183emB4GE=";
++    sha256 = "0pm14cp7xaagpf4j96v0ybi5gn3r9p0if3pc197ckwx6sw3lx29p";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -39,12 +39,6 @@ buildPythonPackage rec {
+     xxhash
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace '"tqdm>=4.27,<4.50.0"' '"tqdm>=4.27"' \
+-      --replace "huggingface_hub==0.0.2" "huggingface_hub>=0.0.2"
+-  '';
+-
+   # Tests require pervasive internet access.
+   doCheck = false;
+ 
