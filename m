@@ -1,27 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corrscope: 0.7.0 -> 0.7.1
-Date: Sun, 01 Aug 2021 16:39:31 +0000
-Message-ID: <132333.rc680535785@nixpkgs.nixlore.dev>
-In-Reply-To: <132333.patch.c9f1c1380e25@nixpkgs.nixlore.dev>
-References: <132333@nixpkgs.nixlore.dev> <132333.patch.c9f1c1380e25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Drop two gn overrides that are not required anymore
+Date: Sun, 01 Aug 2021 16:49:35 +0000
+Message-ID: <132332.merged.1627836575@nixpkgs.nixlore.dev>
+In-Reply-To: <132332@nixpkgs.nixlore.dev>
+References: <132332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132333#discussion_r680535785
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132332
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/corrscope/default.nix b/pkgs/applications/video/corrscope/default.nix
-> @@ -1,31 +1,28 @@
-> [...]
->    };
-> 
-> -  postPatch = ''
-> -    substituteInPlace setup.py \
-> -      --replace 'attrs>=18.2.0,<19.0.0' 'attrs>=18.2.0' \
-> -      --replace 'numpy>=1.15,<2.0,!=1.19.4' 'numpy>=1.15,<2.0'
-> -  '';
-> +  format = "wheel";
-
-https://github.com/corrscope/corrscope/commit/a3e779e13cf3d954737cc221755dd4222e6719d6#commitcomment-54263064
+Merged into master as 26b389e0b9aec4be03c36dcfe4b975c666f70547.
