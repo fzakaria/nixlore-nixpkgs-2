@@ -1,35 +1,69 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libutp: init at unstable-2018-05-15
-Date: Sun, 01 Aug 2021 13:38:53 +0000
-Message-ID: <132315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libutp: init at unstable-2018-05-15
+Date: Sun, 01 Aug 2021 13:38:54 +0000
+Message-ID: <132315.patch.066c3fd007b0@nixpkgs.nixlore.dev>
+In-Reply-To: <132315@nixpkgs.nixlore.dev>
+References: <132315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132315/commits/066c3fd007b0e513b5af07ca7fc43e16419dba6d
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-libutp is a dependency of the newer version of the gnome bittorrent client [fragments](https://gitlab.gnome.org/World/Fragments). There are now stable releases for libutp and no stable releases are planned for the future. This is why this version is tagged with unstable.
-
-The app Fragments [haven't been merged yet](https://github.com/NixOS/nixpkgs/pull/56793).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132315
-base-commit: 7de613db995c79685c216524b8b6f73a2521dc46
+ pkgs/development/libraries/libutp/default.nix | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/libutp/default.nix
+
+diff --git a/pkgs/development/libraries/libutp/default.nix b/pkgs/development/libraries/libutp/default.nix
+new file mode 100644
+index 000000000000..25cae35dd2c5
+--- /dev/null
++++ b/pkgs/development/libraries/libutp/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libutp";
++  version = "unstable-2018-05-15";
++
++  src = fetchFromGitHub {
++    owner = "bittorrent";
++    repo = pname;
++    rev = "2b364cbb0650bdab64a5de2abb4518f9f228ec44";
++    sha256 = "0yaiqksimnhwh14kmsq4kcyq6662b4ask36ni6p5n14dbyq1h2s6";
++  };
++
++  installPhase = ''
++    mkdir -p $out/lib $out/include/libutp
++    cp libutp.a libutp.so $out/lib/
++    cp *.h $out/include/libutp/
++  '';
++
++  meta = with lib; {
++    description = "uTorrent Transport Protocol library";
++    homepage = "https://github.com/bittorrent/libutp";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.onny ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 63c64bb3e3bd..16caac2f6356 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17293,6 +17293,8 @@ in
+ 
+   libutempter = callPackage ../development/libraries/libutempter { };
+ 
++  libutp = callPackage ../development/libraries/libutp { };
++
+   libuldaq = callPackage ../development/libraries/libuldaq { };
+ 
+   libunwind =
