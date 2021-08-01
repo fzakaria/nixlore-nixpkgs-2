@@ -1,20 +1,29 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tahoe-lafs: 1.13.0 -> 2021-07-09
-Date: Sun, 01 Aug 2021 08:13:17 +0000
-Message-ID: <132197.rc680472145@nixpkgs.nixlore.dev>
-In-Reply-To: <132197.rc680469643@nixpkgs.nixlore.dev>
-References: <132197@nixpkgs.nixlore.dev> <132197.rc680469643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mjpg-streamer: Extend options for multiple inputs
+Date: Sun, 01 Aug 2021 08:16:24 +0000
+Message-ID: <132224.rc680472511@nixpkgs.nixlore.dev>
+In-Reply-To: <132224.patch.a145ecdb552a@nixpkgs.nixlore.dev>
+References: <132224@nixpkgs.nixlore.dev> <132224.patch.a145ecdb552a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132197#discussion_r680472145
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132224#discussion_r680472511
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-> @@ -1,18 +1,20 @@
-> -{ fetchurl, lib, nettools, pythonPackages, texinfo }:
-> +{ fetchurl, lib, nettools, python3Packages, texinfo, fetchFromGitHub }:
+> diff --git a/nixos/modules/services/networking/mjpg-streamer.nix b/nixos/modules/services/networking/mjpg-streamer.nix
+> @@ -67,12 +69,14 @@ in {
+> [...]
+> -      script = ''
+> -        IPLUGIN="${cfg.inputPlugin}"
+> -        OPLUGIN="${cfg.outputPlugin}"
+> -        OPLUGIN="''${OPLUGIN//@www@/${pkgs.mjpg-streamer}/share/mjpg-streamer/www}"
+> -        exec ${pkgs.mjpg-streamer}/bin/mjpg_streamer -i "$IPLUGIN" -o "$OPLUGIN"
+> -      '';
+> +      script = let
+> +        inputPlugins = foldr (input: acc: "-i \"" + input + "\" " + acc) "" cfg.inputPlugins;
 
-Thanks!
+```suggestion
+        inputPlugins = foldr (input: acc: ''-i "${input}" ${acc}'') "" cfg.inputPlugins;
+```
