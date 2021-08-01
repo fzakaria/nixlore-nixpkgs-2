@@ -1,31 +1,22 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xboxdrv: update url
-Date: Sun, 01 Aug 2021 16:16:45 +0000
-Message-ID: <132327.patch.bd13bd24ba3f@nixpkgs.nixlore.dev>
-In-Reply-To: <132327@nixpkgs.nixlore.dev>
-References: <132327@nixpkgs.nixlore.dev>
+Subject: evaluation error blocking nixos-unstable
+Date: Sun, 01 Aug 2021 16:21:18 +0000
+Message-ID: <132328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132327/commits/bd13bd24ba3fbc6f46487f0d814fc1e41624ad5a
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132328
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/xboxdrv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> error: [json.exception.type_error.302] type must be string, but is null
 
-diff --git a/pkgs/misc/drivers/xboxdrv/default.nix b/pkgs/misc/drivers/xboxdrv/default.nix
-index e2894802839e..bd4022526ed4 100644
---- a/pkgs/misc/drivers/xboxdrv/default.nix
-+++ b/pkgs/misc/drivers/xboxdrv/default.nix
-@@ -18,7 +18,7 @@ in stdenv.mkDerivation {
-   dontUseSconsInstall = true;
- 
-   meta = with lib; {
--    homepage = "https://pingus.seul.org/~grumbel/xboxdrv/";
-+    homepage = "https://xboxdrv.gitlab.io/";
-     description = "Xbox/Xbox360 (and more) gamepad driver for Linux that works in userspace";
-     license = licenses.gpl3Plus;
-     maintainers = [ ];
+https://hydra.nixos.org/jobset/nixos/trunk-combined#tabs-errors
+
+It's not the first time we had a similar one.  I consider them hard to track to their cause.
+
+The channel has been blocked for a different reason for several days already (~5 days old now), so this is quite unpleasant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132328
