@@ -1,51 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datasets: 1.8.0 -> 1.11.0
-Date: Sun, 01 Aug 2021 10:00:31 +0000
-Message-ID: <132294.patch.2d3fb59dbfad@nixpkgs.nixlore.dev>
-In-Reply-To: <132294@nixpkgs.nixlore.dev>
-References: <132294@nixpkgs.nixlore.dev>
+Subject: gitlab-pages.service fails in test
+Date: Sun, 01 Aug 2021 10:06:26 +0000
+Message-ID: <132295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132294/commits/2d3fb59dbfade0bc3816412672b5a48833c226e1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132295
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datasets/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+`gitlab-pages.service` fails to start in the gitlab nixos test since 5606e90f8741b67c863647613aae31021642e1c4
 
-diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
-index 0141b79f5d64..27ee2ebedcf9 100644
---- a/pkgs/development/python-modules/datasets/default.nix
-+++ b/pkgs/development/python-modules/datasets/default.nix
-@@ -16,13 +16,13 @@
- 
- buildPythonPackage rec {
-   pname = "datasets";
--  version = "1.8.0";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-is8TS84varARWyfeDTbQH0pcYFTk0PcEyK183emB4GE=";
-+    sha256 = "0pm14cp7xaagpf4j96v0ybi5gn3r9p0if3pc197ckwx6sw3lx29p";
-   };
- 
-   propagatedBuildInputs = [
-@@ -39,12 +39,6 @@ buildPythonPackage rec {
-     xxhash
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace '"tqdm>=4.27,<4.50.0"' '"tqdm>=4.27"' \
--      --replace "huggingface_hub==0.0.2" "huggingface_hub>=0.0.2"
--  '';
--
-   # Tests require pervasive internet access.
-   doCheck = false;
- 
+```
+gitlab # [   37.643367] gitlab-pages[1325]: time="2021-08-01T10:01:13Z" level=info msg="GitLab Pages Daemon" revision=HEAD version=dev
+gitlab # [   37.659111] gitlab-pages[1325]: time="2021-08-01T10:01:13Z" level=info msg="URL: https://gitlab.com/gitlab-org/gitlab-pages"
+gitlab # [   37.692905] gitlab-pages[1325]: time="2021-08-01T10:01:13Z" level=fatal msg="could not create domains config source" error="GitLab API URL or API secret has not been provided"
+gitlab # [   37.724232] systemd[1]: gitlab-pages.service: Main process exited, code=exited, status=1/FAILURE
+gitlab # [   37.755868] systemd[1]: gitlab-pages.service: Failed with result 'exit-code'.
+gitlab # [   37.835846] systemd[1]: gitlab-pages.service: Scheduled restart job, restart counter is at 1.
+gitlab # [   37.850066] systemd[1]: Stopped GitLab static pages daemon.
+gitlab # [   37.868927] systemd[1]: Started GitLab static pages daemon.
+gitlab # [   38.192279] gitlab-pages[1340]: time="2021-08-01T10:01:13Z" level=info msg="GitLab Pages Daemon" revision=HEAD version=dev
+gitlab # [   38.224292] gitlab-pages[1340]: time="2021-08-01T10:01:13Z" level=info msg="URL: https://gitlab.com/gitlab-org/gitlab-pages"
+gitlab # [   38.260198] gitlab-pages[1340]: time="2021-08-01T10:01:13Z" level=fatal msg="could not create domains config source" error="GitLab API URL or API secret has not been provided"
+gitlab # [   38.291559] systemd[1]: gitlab-pages.service: Main process exited, code=exited, status=1/FAILURE
+gitlab # [   38.337716] systemd[1]: gitlab-pages.service: Failed with result 'exit-code'.
+gitlab # [   38.375489] systemd[1]: gitlab-pages.service: Scheduled restart job, restart counter is at 2.
+gitlab # [   38.396191] systemd[1]: Stopped GitLab static pages daemon.
+[...]
+```
+
+In previous versions of gitlab-pages the same message was printed as a warning.
+
+CC @marsam @talyz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132295
