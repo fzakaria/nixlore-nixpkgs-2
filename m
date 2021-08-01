@@ -1,27 +1,27 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] psysh: deprecate phases
-Date: Sun, 01 Aug 2021 22:00:14 +0000
-Message-ID: <132360.patch.24bd0775ac7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] psalm: deprecate phases
+Date: Sun, 01 Aug 2021 22:00:15 +0000
+Message-ID: <132360.patch.1cdbdf986f39@nixpkgs.nixlore.dev>
 In-Reply-To: <132360@nixpkgs.nixlore.dev>
 References: <132360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132360/commits/24bd0775ac7adb6d7b5a74cf945e6b8a5faf528f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132360/commits/1cdbdf986f39d2acd1c107cb2c4cb20f70c117c2
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/psysh/default.nix | 3 ++-
+ pkgs/development/php-packages/psalm/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/php-packages/psysh/default.nix b/pkgs/development/php-packages/psysh/default.nix
-index c12eb6b4585b..6b7277130c09 100644
---- a/pkgs/development/php-packages/psysh/default.nix
-+++ b/pkgs/development/php-packages/psysh/default.nix
+diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
+index b5c5550806f2..95d8ca425fc7 100644
+--- a/pkgs/development/php-packages/psalm/default.nix
++++ b/pkgs/development/php-packages/psalm/default.nix
 @@ -11,7 +11,8 @@ mkDerivation {
-     sha256 = "sha256-6opSBKR5eI5HlaJy4A94JrxYfUtCCNVlyntmLZbWfOE=";
+     sha256 = "0d8gxkpm4rc00a8br5wzjpglkwx95kr15s4z3cvxyf6iik1j5r47";
    };
  
 -  phases = [ "installPhase" ];
