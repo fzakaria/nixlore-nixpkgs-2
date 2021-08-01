@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] python3Packages.tensorflow: add patch fixing NotImplementedError with numpy 1.20
-Date: Sun, 01 Aug 2021 03:41:27 +0000
-Message-ID: <132276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorflow: add patch fixing NotImplementedError with numpy 1.20
+Date: Sun, 01 Aug 2021 03:41:28 +0000
+Message-ID: <132099.c890442785@nixpkgs.nixlore.dev>
+In-Reply-To: <132099@nixpkgs.nixlore.dev>
+References: <132099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132099#issuecomment-890442785
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #132099.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/132276
-base-commit: 914fbc482e755d484d315045e11216dc249f72f0
+Successfully created backport PR #132276 for `release-21.05`.
