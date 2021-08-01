@@ -1,39 +1,39 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] phosh: 0.12.0 -> 0.12.1
-Date: Sun, 01 Aug 2021 21:31:18 +0000
-Message-ID: <132354.patch.1fd29a27e9ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] phoc: 0.7.1 -> 0.8.0
+Date: Sun, 01 Aug 2021 21:31:19 +0000
+Message-ID: <132354.patch.acbf47a239bb@nixpkgs.nixlore.dev>
 In-Reply-To: <132354@nixpkgs.nixlore.dev>
 References: <132354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132354/commits/1fd29a27e9ad2845599eb8ac7a29126522c07a00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132354/commits/acbf47a239bbd44a0805810570bd82fc91487f12
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/phosh/default.nix | 4 ++--
+ pkgs/applications/misc/phoc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
-index 9fa0959ed505..985814a0a132 100644
---- a/pkgs/applications/window-managers/phosh/default.nix
-+++ b/pkgs/applications/window-managers/phosh/default.nix
-@@ -37,14 +37,14 @@ let
-   };
+diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+index aad2a4d0e48c..e599ffa39d78 100644
+--- a/pkgs/applications/misc/phoc/default.nix
++++ b/pkgs/applications/misc/phoc/default.nix
+@@ -36,14 +36,14 @@ let
+   });
  in stdenv.mkDerivation rec {
-   pname = "phosh";
--  version = "0.12.0";
-+  version = "0.12.1";
+   pname = "phoc";
+-  version = "0.7.1";
++  version = "0.8.0";
  
    src = fetchFromGitLab {
      domain = "source.puri.sm";
      owner = "Librem5";
      repo = pname;
      rev = "v${version}";
--    sha256 = "1s0lgq04qz562iri535wpwvfkmmngdpclyl329cf7rc9ihy1kjvs";
-+    sha256 = "048g5sp9jgfiwq6n8my4msm7wy3pdhbg0wxqxvps4m8qf8wa7ffq";
+-    sha256 = "0n188xa2pwl4258naxhz45cvipcid8y1zvlbddll9xydrrh9bwqn";
++    sha256 = "sha256-QAnJlpFjWJvwxGyenmN4IaI9VFn2jwdXpa8VqAmH7Xw=";
    };
  
    nativeBuildInputs = [
