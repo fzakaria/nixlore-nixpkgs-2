@@ -1,35 +1,38 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jellyfin-media-player: 1.6.0 -> 1.6.1
-Date: Sun, 01 Aug 2021 21:47:53 +0000
-Message-ID: <132358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jellyfin-media-player: 1.6.0 -> 1.6.1
+Date: Sun, 01 Aug 2021 21:47:54 +0000
+Message-ID: <132358.patch.0bffe443fc3d@nixpkgs.nixlore.dev>
+In-Reply-To: <132358@nixpkgs.nixlore.dev>
+References: <132358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132358/commits/0bffe443fc3d3a1e386982d227aa816c6a1614f2
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-1. Small maintenance update
-2. Added myself as a second maintainer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132358
-base-commit: 151c2f5a20c8d03a168242af18225f46786ef7c1
+ pkgs/applications/video/jellyfin-media-player/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/jellyfin-media-player/default.nix b/pkgs/applications/video/jellyfin-media-player/default.nix
+index f7abc95cb0c9..b73907a7f75f 100644
+--- a/pkgs/applications/video/jellyfin-media-player/default.nix
++++ b/pkgs/applications/video/jellyfin-media-player/default.nix
+@@ -26,13 +26,13 @@
+ 
+ mkDerivation rec {
+   pname = "jellyfin-media-player";
+-  version = "1.6.0";
++  version = "1.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-media-player";
+     rev = "v${version}";
+-    sha256 = "sha256-u19WJupSqIzA8W0QG9mue8Ticy+HxBAniuKIUFl7ONs=";
++    sha256 = "sha256-iqwOv95JFxQ1j/9B+oBFAp7mD1/1g2EJYvvUKbrDQes=";
+   };
+ 
+   jmpDist = fetchzip {
