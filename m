@@ -1,33 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rdma-core: 35.0 -> 36.0
-Date: Sun, 01 Aug 2021 22:13:50 +0000
-Message-ID: <132364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rdma-core: 35.0 -> 36.0
+Date: Sun, 01 Aug 2021 22:13:51 +0000
+Message-ID: <132364.patch.6ef245969667@nixpkgs.nixlore.dev>
+In-Reply-To: <132364@nixpkgs.nixlore.dev>
+References: <132364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132364/commits/6ef245969667210bac50e214f79a0cb84f825341
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132364
-base-commit: 151c2f5a20c8d03a168242af18225f46786ef7c1
+ pkgs/os-specific/linux/rdma-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
+index 25a8f3bdafad..242a4d03811f 100644
+--- a/pkgs/os-specific/linux/rdma-core/default.nix
++++ b/pkgs/os-specific/linux/rdma-core/default.nix
+@@ -3,7 +3,7 @@
+ } :
+ 
+ let
+-  version = "35.0";
++  version = "36.0";
+ 
+ in stdenv.mkDerivation {
+   pname = "rdma-core";
+@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
+     owner = "linux-rdma";
+     repo = "rdma-core";
+     rev = "v${version}";
+-    sha256 = "0ra0m1s0029qgcq0li7md6pkri7pcc4iy3cd6jrrqs9c6n1clnnd";
++    sha256 = "0x3mpwmhln6brwrwix9abdq1bs9zi4qnr3r64vwqk7l6f43mqd30";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config pandoc docutils ];
