@@ -1,37 +1,35 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grub: replace name with pname&version
-Date: Sun, 01 Aug 2021 21:39:41 +0000
-Message-ID: <132356.patch.999758f9e6c6@nixpkgs.nixlore.dev>
-In-Reply-To: <132356@nixpkgs.nixlore.dev>
-References: <132356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shfmt: 3.3.0 -> 3.3.1
+Date: Sun, 01 Aug 2021 21:44:28 +0000
+Message-ID: <132357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132356/commits/999758f9e6c600f7f6e789a3b2c06f701fab63ed
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132357
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/grub/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+https://github.com/mvdan/sh/releases/tag/v3.3.1
 
-diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
-index 2371bdb0e055..bf66a467620d 100644
---- a/pkgs/tools/misc/grub/default.nix
-+++ b/pkgs/tools/misc/grub/default.nix
-@@ -1,10 +1,11 @@
- { lib, stdenv, fetchurl, autoreconfHook, texinfo, buggyBiosCDSupport ? true }:
- 
--stdenv.mkDerivation {
--  name = "grub-0.97-73";
-+stdenv.mkDerivation rec {
-+  pname = "grub";
-+  version = "0.97-73";
- 
-   src = fetchurl {
--    url = "https://alpha.gnu.org/gnu/grub/grub-0.97.tar.gz";
-+    url = "https://alpha.gnu.org/gnu/grub/grub-${lib.versions.majorMinor version}.tar.gz";
-     sha256 = "02r6b52r0nsp6ryqfiqchnl7r1d9smm80sqx24494gmx5p8ia7af";
-   };
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132357
+base-commit: 151c2f5a20c8d03a168242af18225f46786ef7c1
