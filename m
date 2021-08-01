@@ -1,37 +1,29 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lemminx: init at 0.17.1
-Date: Sun, 01 Aug 2021 16:53:34 +0000
-Message-ID: <132335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lemminx: init at 0.17.1
+Date: Sun, 01 Aug 2021 16:53:35 +0000
+Message-ID: <132335.patch.240a0d7c78f5@nixpkgs.nixlore.dev>
+In-Reply-To: <132335@nixpkgs.nixlore.dev>
+References: <132335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132335/commits/240a0d7c78f55db4c89d8676129908a57eed8f5c
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#100164
-
-Builds and runs but I've not been able to make it work with https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml and I'm not familiar with LSP development so not entirely sure it actually works.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132335
-base-commit: 54da1bc6928c903956f807b653cd93d539a99002
+ .../tools/misc/lemminx/default.nix            |   170 +
+ .../tools/misc/lemminx/project-info.json      | 58512 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               |     2 +
+ 3 files changed, 58684 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/lemminx/default.nix
+ create mode 100644 pkgs/development/tools/misc/lemminx/project-info.json
+
+[nixlore: this patch is 1748981 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/tools/misc/lemminx/default.nix b/pkgs/development/tools/misc/lemminx/default.nix
+diff --git a/pkgs/development/tools/misc/lemminx/project-info.json b/pkgs/development/tools/misc/lemminx/project-info.json
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/240a0d7c78f55db4c89d8676129908a57eed8f5c.patch
