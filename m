@@ -1,31 +1,39 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 5.17.0 -> 5.24.0
-Date: Sun, 01 Aug 2021 02:07:03 +0000
-Message-ID: <132238.c890433174@nixpkgs.nixlore.dev>
-In-Reply-To: <132238@nixpkgs.nixlore.dev>
-References: <132238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentx: 2.3.13 -> 2.3.14
+Date: Sun, 01 Aug 2021 02:18:01 +0000
+Message-ID: <132264.c890435298@nixpkgs.nixlore.dev>
+In-Reply-To: <132264@nixpkgs.nixlore.dev>
+References: <132264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132238#issuecomment-890433174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132264#issuecomment-890435298
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132238` at 598266b3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132264` at c98ce413 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- calibre
+- opentx
 
   1 suggestion:
 
-- warning: unused-argument
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-Unused argument: `fetchFromGitHub`.
-Near pkgs/applications/misc/calibre/default.nix:4:3:
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/misc/opentx/default.nix:47:5:
 ```
-  |
-4 | , fetchFromGitHub
-  |   ^
+   |
+47 |     license = licenses.gpl2;
+   |     ^
 ```
+--------
+
+Result of `nixpkgs-review pr 132264` at c98ce413 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- opentx
