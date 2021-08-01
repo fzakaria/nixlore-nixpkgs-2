@@ -1,52 +1,35 @@
-From: "Angus Trau" <me@angus.ws>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.apple_sdk.frameworks.AVFoundation: Add missing dependencies
-Date: Sun, 01 Aug 2021 02:57:31 +0000
-Message-ID: <132270.patch.6395aaba171b@nixpkgs.nixlore.dev>
-In-Reply-To: <132270@nixpkgs.nixlore.dev>
-References: <132270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulseaudio: fix build on aarch64-darwin
+Date: Sun, 01 Aug 2021 02:58:48 +0000
+Message-ID: <132271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132270/commits/6395aaba171b8be4d0c67f6e843051b834ccf0f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132271
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix  | 9 +++++++++
- pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix | 2 +-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix
-index 6e987c5dfb41..228a084d250f 100644
---- a/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix
-@@ -141,6 +141,15 @@ in rec {
-         cp -r ${MacOSX-SDK}/usr/include/libDER $out/include
-       '';
-     };
-+
-+    simd = stdenv.mkDerivation {
-+      name = "apple-lib-simd";
-+      dontUnpack = true;
-+      installPhase = ''
-+        mkdir -p $out/include
-+        cp -r ${MacOSX-SDK}/usr/include/simd $out/include
-+      '';
-+    };
-   };
- 
-   overrides = super: {
-diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
-index c8f8ccc4a081..96c0475c087e 100644
---- a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
-@@ -1,7 +1,7 @@
- { frameworks, libs, libobjc, Libsystem, libnetwork }: with frameworks; with libs;
- {
-   AGL                              = { inherit Carbon OpenGL; };
--  AVFoundation                     = { inherit ApplicationServices AVFCapture AVFCore CoreGraphics; };
-+  AVFoundation                     = { inherit ApplicationServices AVFCapture AVFCore CoreGraphics simd UniformTypeIdentifiers; };
-   AVKit                            = {};
-   Accelerate                       = { inherit CoreWLAN IOBluetooth; };
-   Accessibility                    = {};
+Disables ARM NEON optimisations that fail to build on aarch64-darwin.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132271
+base-commit: 9254bf3607b939f85c2c105d59b67e5878c0b250
