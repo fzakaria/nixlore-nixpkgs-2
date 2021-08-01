@@ -1,29 +1,31 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmp: fix cross compilation to windows
-Date: Sun, 01 Aug 2021 18:33:06 +0000
-Message-ID: <132188.c890566691@nixpkgs.nixlore.dev>
-In-Reply-To: <132188@nixpkgs.nixlore.dev>
-References: <132188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambootracker: 0.4.6 -> 0.5.0
+Date: Sun, 01 Aug 2021 18:33:10 +0000
+Message-ID: <132311.c890566699@nixpkgs.nixlore.dev>
+In-Reply-To: <132311@nixpkgs.nixlore.dev>
+References: <132311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132188#issuecomment-890566691
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132311#issuecomment-890566699
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out this isn't quite right.
-While it fixes the build issue, and makes `pkgsCross.mingwW64.hello` run fine (via wine) on top of `master`, that's not the case for `staging` - there it still builds but we get a runtime crash from not finding dlls.
+Result of `nixpkgs-review pr 132311` at 0b1cdad9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> adding -lssp could probably go in pkgs/build-support/cc-wrapper/add-hardening.sh maybe?
+  1 package built successfully:
 
-This ended up breaking other things, including a dependency of `gmp`: `mcfgthreads-x86_64-w64-mingw32-git`, because it can't find `libssp`
+- bambootracker
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/audio/bambootracker/default.nix:5:3:
 ```
-configure:2726: $? = 1
-configure:2746: checking whether the C compiler works
-configure:2768: x86_64-w64-mingw32-gcc    conftest.c  >&5
-/nix/store/d8j3pwvdgqpm06qsg37d0w8j0w8vcsza-x86_64-w64-mingw32-binutils-2.35.1/bin/x86_64-w64-mingw32-ld: cannot find -lssp
-collect2: error: ld returned 1 exit status
+  |
+5 | , fetchpatch
+  |   ^
 ```
-
-It seems actually fixing this requires #38632, which in turn requires #132340, so I'm marking this as a draft for the time being.
