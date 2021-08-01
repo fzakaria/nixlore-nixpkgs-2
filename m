@@ -1,40 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/captive-browser: fix startup
-Date: Sun, 01 Aug 2021 17:21:12 +0000
-Message-ID: <132338.patch.8c35a69a6ea2@nixpkgs.nixlore.dev>
-In-Reply-To: <132338@nixpkgs.nixlore.dev>
-References: <132338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chia: unbreak
+Date: Sun, 01 Aug 2021 17:21:31 +0000
+Message-ID: <132339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132338/commits/8c35a69a6ea206204ddfd3116c4497020b9f2724
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132339
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems as since Chromium 92, `chromium` crashes on startup if
-`XDG_CONFIG_HOME` points to a read-only (store-)path.
----
- nixos/modules/programs/captive-browser.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/130863
 
-diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
-index 1f223e2475ce..007b0369ec10 100644
---- a/nixos/modules/programs/captive-browser.nix
-+++ b/nixos/modules/programs/captive-browser.nix
-@@ -27,6 +27,7 @@ in
-       browser = mkOption {
-         type = types.str;
-         default = concatStringsSep " " [
-+          ''env XDG_CONFIG_HOME="$PREV_CONFIG_HOME"''
-           ''${pkgs.chromium}/bin/chromium''
-           ''--user-data-dir=''${XDG_DATA_HOME:-$HOME/.local/share}/chromium-captive''
-           ''--proxy-server="socks5://$PROXY"''
-@@ -111,6 +112,7 @@ in
-     security.wrappers.captive-browser = {
-       capabilities = "cap_net_raw+p";
-       source = pkgs.writeShellScript "captive-browser" ''
-+        export PREV_CONFIG_HOME="$XDG_CONFIG_HOME"
-         export XDG_CONFIG_HOME=${pkgs.writeTextDir "captive-browser.toml" ''
-                                   browser = """${cfg.browser}"""
-                                   dhcp-dns = """${cfg.dhcp-dns}"""
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132339
+base-commit: 9fc2cddf24ad1819f17174cbae47789294ea6dc4
