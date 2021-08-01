@@ -1,33 +1,47 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dialog: 1.3-20210324 -> 1.3-20210621
-Date: Sun, 01 Aug 2021 07:03:41 +0000
-Message-ID: <132281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dialog: 1.3-20210324 -> 1.3-20210621
+Date: Sun, 01 Aug 2021 07:03:42 +0000
+Message-ID: <132281.patch.1437fd4a855f@nixpkgs.nixlore.dev>
+In-Reply-To: <132281@nixpkgs.nixlore.dev>
+References: <132281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132281/commits/1437fd4a855f19f2b9686f9864bd22e356c02171
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132281
-base-commit: 630031607986c47a145775d3973f3724fa04bf3d
+ pkgs/tools/misc/dialog/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/dialog/default.nix b/pkgs/tools/misc/dialog/default.nix
+index 744f55aed10b..dd31fed35832 100644
+--- a/pkgs/tools/misc/dialog/default.nix
++++ b/pkgs/tools/misc/dialog/default.nix
+@@ -12,11 +12,11 @@ assert unicodeSupport -> ncurses.unicode && ncurses != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "dialog";
+-  version = "1.3-20210324";
++  version = "1.3-20210621";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.invisible-island.net/dialog/${pname}-${version}.tgz";
+-    hash = "sha256-AcLR4umvmwg+ogDKrQhP39pVF41bv05Cyf/0STUVFlM=";
++    hash = "sha256-w68izPzZuso4QGIQjdk1ToaZCSnuJwwjnu9pUYxdp8g=";
+   };
+ 
+   buildInputs = [
+@@ -30,7 +30,9 @@ stdenv.mkDerivation rec {
+     "--with-libtool-opts=${lib.optionalString enableShared "-shared"}"
+   ];
+ 
+-  installTargets = [ "install${lib.optionalString withLibrary "-full"}" ];
++  installTargets = [
++    "install${lib.optionalString withLibrary "-full"}"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://invisible-island.net/dialog/dialog.html";
