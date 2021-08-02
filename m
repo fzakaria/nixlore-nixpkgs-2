@@ -1,17 +1,35 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bottles: update version + bugfixes
-Date: Mon, 02 Aug 2021 21:45:31 +0000
-Message-ID: <132342.c891355308@nixpkgs.nixlore.dev>
-In-Reply-To: <132342@nixpkgs.nixlore.dev>
-References: <132342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skopeo: 1.3.1 -> 1.4.0
+Date: Mon, 02 Aug 2021 21:53:22 +0000
+Message-ID: <132467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132342#issuecomment-891355308
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132467
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It appears that it works on the current commit but fails when merged into master. Can you try rebasing and seeing if it builds? Likely there has been an incompatible dependency update in the meantime.
+https://github.com/containers/skopeo/releases/tag/v1.4.0
 
-Ah. Rebased to latest `nixpkgs-unstable` which let the build fail.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132467
+base-commit: 1f167823ad4fa584344cce79df3c14d9c6f039c2
