@@ -1,38 +1,70 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lib/modules: Default to emptyValue of types if no definitions
-Date: Mon, 02 Aug 2021 20:15:12 +0000
-Message-ID: <132448.patch.102d57d5c524@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] lib/tests: Add tests for emptyValue
+Date: Mon, 02 Aug 2021 20:15:13 +0000
+Message-ID: <132448.patch.a7b5322e4ebb@nixpkgs.nixlore.dev>
 In-Reply-To: <132448@nixpkgs.nixlore.dev>
 References: <132448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132448/commits/102d57d5c524e56b352d50049e3d9caabd48933b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132448/commits/a7b5322e4ebb2db25ea4ad24da3305861ada00bf
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch makes it so that if an option has no definitions, but its
-type specifies an `emptyValue`, that is used instead of throwing an error.
-
-This means that for e.g. `attrsOf`, there's no need to specify a default
-of `default = {}` anymore. Other types that have such a default are
-`nullOr` (default `null`), `submodule` (default `{}`) and `listOf`
-(default `[]`).
 ---
- lib/modules.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ lib/tests/modules.sh              |  9 +++++++++
+ lib/tests/modules/emptyValues.nix | 24 ++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 lib/tests/modules/emptyValues.nix
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index e3bb27aa9462..1bc35df91df8 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -646,6 +646,8 @@ rec {
-         if all (def: type.check def.value) defsFinal then type.merge loc defsFinal
-         else let allInvalid = filter (def: ! type.check def.value) defsFinal;
-         in throw "A definition for option `${showOption loc}' is not of type `${type.description}'. Definition values:${showDefs allInvalid}"
-+      else if type.emptyValue ? value then
-+        type.emptyValue.value
-       else
-         # (nixos-option detects this specific error message and gives it special
-         # handling.  If changed here, please change it there too.)
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 590937da5b8f..8746d88b6081 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -284,6 +284,15 @@ checkConfigOutput '^"a b"$' config.resultFoo ./declare-variants.nix ./define-var
+ checkConfigOutput '^"a y z"$' config.resultFooBar ./declare-variants.nix ./define-variant.nix
+ checkConfigOutput '^"a b c"$' config.resultFooFoo ./declare-variants.nix ./define-variant.nix
+ 
++## emptyValue's
++checkConfigOutput "[ ]" config.list ./emptyValues.nix
++checkConfigOutput "{ }" config.attrs ./emptyValues.nix
++checkConfigOutput "null" config.null ./emptyValues.nix
++checkConfigOutput "{ }" config.submodule ./emptyValues.nix
++# These types don't have empty values
++checkConfigError 'The option .int. is used but not defined' config.int ./emptyValues.nix
++checkConfigError 'The option .nonEmptyList. is used but not defined' config.nonEmptyList ./emptyValues.nix
++
+ cat <<EOF
+ ====== module tests ======
+ $pass Pass
+diff --git a/lib/tests/modules/emptyValues.nix b/lib/tests/modules/emptyValues.nix
+new file mode 100644
+index 000000000000..767d6455360b
+--- /dev/null
++++ b/lib/tests/modules/emptyValues.nix
+@@ -0,0 +1,24 @@
++{ lib, ... }: {
++
++  options = {
++    int = lib.mkOption {
++      type = lib.types.int;
++    };
++    list = lib.mkOption {
++      type = lib.types.listOf lib.types.int;
++    };
++    nonEmptyList = lib.mkOption {
++      type = lib.types.nonEmptyListOf lib.types.int;
++    };
++    attrs = lib.mkOption {
++      type = lib.types.attrsOf lib.types.int;
++    };
++    null = lib.mkOption {
++      type = lib.types.nullOr lib.types.int;
++    };
++    submodule = lib.mkOption {
++      type = lib.types.submodule {};
++    };
++  };
++
++}
