@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: format
-Date: Mon, 02 Aug 2021 08:23:28 +0000
-Message-ID: <132034.merged.1627892608@nixpkgs.nixlore.dev>
-In-Reply-To: <132034@nixpkgs.nixlore.dev>
-References: <132034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: make versions in /etc/os-release less verbose
+Date: Mon, 02 Aug 2021 08:39:31 +0000
+Message-ID: <131967.merged.1627893571@nixpkgs.nixlore.dev>
+In-Reply-To: <131967@nixpkgs.nixlore.dev>
+References: <131967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132034
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131967
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 65989410c702ff64985471204fe29f000edca840.
+Merged into master as 4ef4a1e62aa83b12aab6d0fbff8586f450584b48.
