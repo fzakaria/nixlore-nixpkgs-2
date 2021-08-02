@@ -1,19 +1,61 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chia-plotter: init
-Date: Mon, 02 Aug 2021 09:01:07 +0000
-Message-ID: <132215.r719977848@nixpkgs.nixlore.dev>
-In-Reply-To: <132215@nixpkgs.nixlore.dev>
-References: <132215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] virtualbox: 6.1.22 -> 6.1.26
+Date: Mon, 02 Aug 2021 09:02:15 +0000
+Message-ID: <132223.c890855787@nixpkgs.nixlore.dev>
+In-Reply-To: <132223@nixpkgs.nixlore.dev>
+References: <132223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132215#pullrequestreview-719977848
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132223#issuecomment-890855787
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 132223` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM. make sure to squash into 2 commits per CONTRIBUTING.md and sign them.
+  4 packages marked as broken and skipped:
 
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+- linuxPackages-libre.virtualbox
+- linuxPackages-libre.virtualboxGuestAdditions
+- linuxPackages_latest-libre.virtualbox
+- linuxPackages_latest-libre.virtualboxGuestAdditions
+
+  18 packages failed to build:
+
+- linuxPackages.virtualbox
+- linuxPackages_4_14.virtualbox
+- linuxPackages_4_19.virtualbox
+- linuxPackages_4_4.virtualbox
+- linuxPackages_4_9.virtualbox
+- linuxPackages_5_12.virtualbox
+- linuxPackages_5_13.virtualbox
+- linuxPackages_5_4.virtualbox
+- linuxPackages_hardened.virtualbox
+- linuxPackages_latest_hardened.virtualbox
+- linuxPackages_lqx.virtualbox
+- linuxPackages_testing_bcachefs.virtualbox
+- linuxPackages_xanmod.virtualbox
+- linuxPackages_zen.virtualbox
+- virtualbox
+- virtualboxHardened
+- virtualboxHeadless
+- virtualboxWithExtpack
+
+  15 packages built:
+
+- linuxPackages.virtualboxGuestAdditions
+- linuxPackages_4_14.virtualboxGuestAdditions
+- linuxPackages_4_19.virtualboxGuestAdditions
+- linuxPackages_4_4.virtualboxGuestAdditions
+- linuxPackages_4_9.virtualboxGuestAdditions
+- linuxPackages_5_12.virtualboxGuestAdditions
+- linuxPackages_5_13.virtualboxGuestAdditions
+- linuxPackages_5_4.virtualboxGuestAdditions
+- linuxPackages_hardened.virtualboxGuestAdditions
+- linuxPackages_latest_hardened.virtualboxGuestAdditions
+- linuxPackages_lqx.virtualboxGuestAdditions
+- linuxPackages_testing_bcachefs.virtualboxGuestAdditions
+- linuxPackages_xanmod.virtualboxGuestAdditions
+- linuxPackages_zen.virtualboxGuestAdditions
+- virtualboxExtpack
