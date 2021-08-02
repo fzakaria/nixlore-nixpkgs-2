@@ -1,83 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] keynav: format
-Date: Mon, 02 Aug 2021 07:39:07 +0000
-Message-ID: <132391.patch.939f7ca6d164@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] openafs: cleanup
+Date: Mon, 02 Aug 2021 07:39:08 +0000
+Message-ID: <132391.patch.9cf07919cc89@nixpkgs.nixlore.dev>
 In-Reply-To: <132391@nixpkgs.nixlore.dev>
 References: <132391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132391/commits/939f7ca6d16459efb8e0a5fb687c16879a2ecd3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132391/commits/9cf07919cc89e89a4395bb7c89063a1f507168ff
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/keynav/default.nix | 44 +++++++++++++++++++++++--------
- 1 file changed, 33 insertions(+), 11 deletions(-)
+ pkgs/servers/openafs/1.8/module.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/X11/keynav/default.nix b/pkgs/tools/X11/keynav/default.nix
-index 077e41b10bed..847d13315f8d 100644
---- a/pkgs/tools/X11/keynav/default.nix
-+++ b/pkgs/tools/X11/keynav/default.nix
-@@ -1,5 +1,18 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, libX11, xorgproto, libXtst, libXi, libXext
--, libXinerama, libXrandr, glib, cairo, xdotool }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, libX11
-+, xorgproto
-+, libXtst
-+, libXi
-+, libXext
-+, libXinerama
-+, libXrandr
-+, glib
-+, cairo
-+, xdotool
-+}:
+diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
+index a2613844d4ca..4f1404b62820 100644
+--- a/pkgs/servers/openafs/1.8/module.nix
++++ b/pkgs/servers/openafs/1.8/module.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, which, autoconf, automake, flex, bison
+-, kernel, glibc, perl, libtool_2, libkrb5, fetchpatch }:
++, kernel, glibc, perl, libtool_2, libkrb5 }:
  
- let release = "20180821"; in
- stdenv.mkDerivation {
-@@ -14,21 +27,30 @@ stdenv.mkDerivation {
+ with (import ./srcs.nix {
+   inherit fetchurl;
+@@ -55,7 +55,7 @@ in stdenv.mkDerivation {
+     homepage = "https://www.openafs.org";
+     license = licenses.ipl10;
+     platforms = platforms.linux;
+-    maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
++    maintainers = with maintainers; [ maggesi spacefrogg ];
+     broken = versionOlder kernel.version "3.18" || kernel.isHardened;
    };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ libX11 xorgproto libXtst libXi libXext libXinerama libXrandr
--                  glib cairo xdotool ];
-+  buildInputs = [
-+    libX11
-+    xorgproto
-+    libXtst
-+    libXi
-+    libXext
-+    libXinerama
-+    libXrandr
-+    glib
-+    cairo
-+    xdotool
-+  ];
- 
--  patchPhase = ''
-+  postPatch = ''
-     echo >>VERSION MAJOR=0
-     echo >>VERSION RELEASE=${release}
-     echo >>VERSION REVISION=0
-   '';
- 
--  installPhase =
--    ''
--      mkdir -p $out/bin $out/share/keynav/doc
--      cp keynav $out/bin
--      cp keynavrc $out/share/keynav/doc
--    '';
-+  installPhase = ''
-+    mkdir -p $out/bin $out/share/keynav/doc
-+    cp keynav $out/bin
-+    cp keynavrc $out/share/keynav/doc
-+  '';
- 
-   meta = with lib; {
-     description = "Generate X11 mouse clicks from keyboard";
+ }
