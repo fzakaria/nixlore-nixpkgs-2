@@ -1,58 +1,83 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] renderdoc: format, cleanup
-Date: Mon, 02 Aug 2021 07:39:06 +0000
-Message-ID: <132391.patch.a322ea234574@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] keynav: format
+Date: Mon, 02 Aug 2021 07:39:07 +0000
+Message-ID: <132391.patch.939f7ca6d164@nixpkgs.nixlore.dev>
 In-Reply-To: <132391@nixpkgs.nixlore.dev>
 References: <132391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132391/commits/a322ea2345742026d8d68f1aba297b9c35516a8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132391/commits/939f7ca6d16459efb8e0a5fb687c16879a2ecd3f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/renderdoc/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/tools/X11/keynav/default.nix | 44 +++++++++++++++++++++++--------
+ 1 file changed, 33 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/graphics/renderdoc/default.nix b/pkgs/applications/graphics/renderdoc/default.nix
-index c48441b66c4e..771a32d5a736 100644
---- a/pkgs/applications/graphics/renderdoc/default.nix
-+++ b/pkgs/applications/graphics/renderdoc/default.nix
-@@ -11,12 +11,11 @@ let
-     rev = "renderdoc-modified-7";
-     sha256 = "15r2m5kcs0id64pa2fsw58qll3jyh71jzc04wy20pgsh2326zis6";
+diff --git a/pkgs/tools/X11/keynav/default.nix b/pkgs/tools/X11/keynav/default.nix
+index 077e41b10bed..847d13315f8d 100644
+--- a/pkgs/tools/X11/keynav/default.nix
++++ b/pkgs/tools/X11/keynav/default.nix
+@@ -1,5 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, libX11, xorgproto, libXtst, libXi, libXext
+-, libXinerama, libXrandr, glib, cairo, xdotool }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, libX11
++, xorgproto
++, libXtst
++, libXi
++, libXext
++, libXinerama
++, libXrandr
++, glib
++, cairo
++, xdotool
++}:
+ 
+ let release = "20180821"; in
+ stdenv.mkDerivation {
+@@ -14,21 +27,30 @@ stdenv.mkDerivation {
    };
--  pythonPackages = python3Packages;
-   cmakeBool = b: if b then "ON" else "OFF";
- in
- mkDerivation rec {
--  version = "1.15";
-   pname = "renderdoc";
-+  version = "1.15";
  
-   src = fetchFromGitHub {
-     owner = "baldurk";
-@@ -27,9 +26,9 @@ mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ libX11 xorgproto libXtst libXi libXext libXinerama libXrandr
+-                  glib cairo xdotool ];
++  buildInputs = [
++    libX11
++    xorgproto
++    libXtst
++    libXi
++    libXext
++    libXinerama
++    libXrandr
++    glib
++    cairo
++    xdotool
++  ];
  
-   buildInputs = [
-     qtbase qtsvg xorg.libpthreadstubs xorg.libXdmcp qtx11extras vulkan-loader python3
--  ] # ++ (with pythonPackages; [pyside2 pyside2-tools shiboken2])
-+  ] # ++ (with python3Packages; [pyside2 pyside2-tools shiboken2])
-   # TODO: figure out how to make cmake recognise pyside2
--  ++ (lib.optional waylandSupport wayland);
-+  ++ lib.optional waylandSupport wayland;
+-  patchPhase = ''
++  postPatch = ''
+     echo >>VERSION MAJOR=0
+     echo >>VERSION RELEASE=${release}
+     echo >>VERSION REVISION=0
+   '';
  
-   nativeBuildInputs = [ cmake makeWrapper pkg-config bison pcre automake autoconf addOpenGLRunpath ];
+-  installPhase =
+-    ''
+-      mkdir -p $out/bin $out/share/keynav/doc
+-      cp keynav $out/bin
+-      cp keynavrc $out/share/keynav/doc
+-    '';
++  installPhase = ''
++    mkdir -p $out/bin $out/share/keynav/doc
++    cp keynav $out/bin
++    cp keynavrc $out/share/keynav/doc
++  '';
  
-@@ -75,7 +74,7 @@ mkDerivation rec {
-       of any application using Vulkan, D3D11, OpenGL or D3D12 across
-       Windows 7 - 10, Linux or Android.
-     '';
--    maintainers = [maintainers.jansol];
--    platforms = ["i686-linux" "x86_64-linux"];
-+    maintainers = [ maintainers.jansol ];
-+    platforms = [ "i686-linux" "x86_64-linux" ];
-   };
- }
+   meta = with lib; {
+     description = "Generate X11 mouse clicks from keyboard";
