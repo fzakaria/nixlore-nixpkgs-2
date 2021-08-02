@@ -1,38 +1,49 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-studio-{canary,dev}: properly fix interpreter paths
-Date: Mon, 02 Aug 2021 14:40:54 +0000
-Message-ID: <132423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidStudioPackages.{canary,dev}: properly fix interpreter paths of deployed scripts
+Date: Mon, 02 Aug 2021 14:40:55 +0000
+Message-ID: <132423.patch.0d315b7f70a3@nixpkgs.nixlore.dev>
+In-Reply-To: <132423@nixpkgs.nixlore.dev>
+References: <132423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132423/commits/0d315b7f70a36063f177b49b3f68c1ef07abaf54
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This makes the native debugger on android-studio work again.
-
-I have no idea how this functioned beforehand, but it seems I messed up the scope of the `dontPatchShebangs` line. The fact that this gets triggered conditionally, and for example not on the `beta` or `stable` branches of AS it really confusing to me. Either way, it now works again on all branches.
-
-Fixes: #117985
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132423
-base-commit: 5701e5bc3bfb317e1f37ff3fb889eae7584a1206
+ pkgs/applications/editors/android-studio/common.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+index 42e3b7588afb..cc3f898a29bb 100644
+--- a/pkgs/applications/editors/android-studio/common.nix
++++ b/pkgs/applications/editors/android-studio/common.nix
+@@ -65,10 +65,14 @@ let
+       sha256 = sha256Hash;
+     };
+ 
+-    nativeBuildInputs = [ unzip ];
+-    buildInputs = [
++    nativeBuildInputs = [
++      unzip
+       makeWrapper
+     ];
++
++    # Causes the shebangs in interpreter scripts deployed to mobile devices to be patched, which Android does not understand
++    dontPatchShebangs = true;
++
+     installPhase = ''
+       cp -r . $out
+       wrapProgram $out/bin/studio.sh \
+@@ -152,9 +156,6 @@ let
+     '';
+   };
+ 
+-  # Causes the shebangs in interpreter scripts deployed to mobile devices to be patched, which Android does not understand
+-  dontPatchShebangs = true;
+-
+   desktopItem = makeDesktopItem {
+     name = drvName;
+     exec = pname;
