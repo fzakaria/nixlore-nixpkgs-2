@@ -1,49 +1,22 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/gitlab: disable gitlab-pages tests
-Date: Mon, 02 Aug 2021 22:17:29 +0000
-Message-ID: <132469.patch.b62f28d34784@nixpkgs.nixlore.dev>
-In-Reply-To: <132469@nixpkgs.nixlore.dev>
-References: <132469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pkgs/development: deprecate phases
+Date: Mon, 02 Aug 2021 22:20:28 +0000
+Message-ID: <132449.rc681305497@nixpkgs.nixlore.dev>
+In-Reply-To: <132449.rc681297822@nixpkgs.nixlore.dev>
+References: <132449@nixpkgs.nixlore.dev> <132449.rc681297822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132469/commits/b62f28d347849dfe97ab8190c734ea54b12d9628
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132449#discussion_r681305497
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b021012c5d8e53a7129c08996aa3d8c7067d407)
----
- nixos/tests/gitlab.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+> @@ -131,7 +131,6 @@ let
+>        nativeBuildInputs = [ buildPackages.cabal2nix-unwrapped ];
+>        preferLocalBuild = true;
+>        allowSubstitutes = false;
+> -      phases = ["installPhase"];
 
-diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-index a629bf749ca9..5c9aac469613 100644
---- a/nixos/tests/gitlab.nix
-+++ b/nixos/tests/gitlab.nix
-@@ -51,10 +51,11 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
-             host = "localhost";
-             port = 143;
-           };
--          pages = {
--            enabled = true;
--            host = "localhost";
--          };
-+          # https://github.com/NixOS/nixpkgs/issues/132295
-+          # pages = {
-+          #   enabled = true;
-+          #   host = "localhost";
-+          # };
-         };
-         secrets = {
-           secretFile = pkgs.writeText "secret" "Aig5zaic";
-@@ -92,7 +93,8 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
-       waitForServices = ''
-         gitlab.wait_for_unit("gitaly.service")
-         gitlab.wait_for_unit("gitlab-workhorse.service")
--        gitlab.wait_for_unit("gitlab-pages.service")
-+        # https://github.com/NixOS/nixpkgs/issues/132295
-+        # gitlab.wait_for_unit("gitlab-pages.service")
-         gitlab.wait_for_unit("gitlab-mailroom.service")
-         gitlab.wait_for_unit("gitlab.service")
-         gitlab.wait_for_unit("gitlab-sidekiq.service")
+fixed + I also removed  `preferLocalBuild` and `allowSubstitutes`
