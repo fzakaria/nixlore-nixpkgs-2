@@ -1,15 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] virtualbox: 6.1.22 -> 6.1.26
-Date: Mon, 02 Aug 2021 14:40:32 +0000
-Message-ID: <132223.merged.1627915232@nixpkgs.nixlore.dev>
-In-Reply-To: <132223@nixpkgs.nixlore.dev>
-References: <132223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-studio-{canary,dev}: properly fix interpreter paths
+Date: Mon, 02 Aug 2021 14:40:54 +0000
+Message-ID: <132423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132223
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132423
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5701e5bc3bfb317e1f37ff3fb889eae7584a1206.
+###### Motivation for this change
+This makes the native debugger on android-studio work again.
+
+I have no idea how this functioned beforehand, but it seems I messed up the scope of the `dontPatchShebangs` line. The fact that this gets triggered conditionally, and for example not on the `beta` or `stable` branches of AS it really confusing to me. Either way, it now works again on all branches.
+
+Fixes: #117985
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132423
+base-commit: 5701e5bc3bfb317e1f37ff3fb889eae7584a1206
