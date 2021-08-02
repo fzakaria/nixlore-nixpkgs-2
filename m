@@ -1,33 +1,32 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elixir: 1.12.1 -> 1.12.2
-Date: Mon, 02 Aug 2021 16:24:07 +0000
-Message-ID: <132434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir: 1.12.1 -> 1.12.2
+Date: Mon, 02 Aug 2021 16:24:08 +0000
+Message-ID: <132434.patch.3411c04449bf@nixpkgs.nixlore.dev>
+In-Reply-To: <132434@nixpkgs.nixlore.dev>
+References: <132434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132434/commits/3411c04449bf872d44234c6b452d09157c4e6f69
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132434
-base-commit: ce1485112d2579d5f77aed130f2a9828b0607365
+ pkgs/development/interpreters/elixir/1.12.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/elixir/1.12.nix b/pkgs/development/interpreters/elixir/1.12.nix
+index cd5246d989d1..1f296da19b7a 100644
+--- a/pkgs/development/interpreters/elixir/1.12.nix
++++ b/pkgs/development/interpreters/elixir/1.12.nix
+@@ -3,7 +3,7 @@
+ # How to obtain `sha256`:
+ # nix-prefetch-url --unpack https://github.com/elixir-lang/elixir/archive/v${version}.tar.gz
+ mkDerivation {
+-  version = "1.12.1";
+-  sha256 = "sha256-gRgGXb4btMriQwT/pRIYOJt+NM7rtYBd+A3SKfowC7k=";
++  version = "1.12.2";
++  sha256 = "1rwmwnqxhjcdx9niva9ardx90p1qi4axxh72nw9k15hhlh2jy29x";
+   minimumOTPVersion = "22";
+ }
