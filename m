@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] disfetch: 2.2 -> 2.7
-Date: Mon, 02 Aug 2021 02:59:47 +0000
-Message-ID: <132378.patch.09dd17eaadf2@nixpkgs.nixlore.dev>
-In-Reply-To: <132378@nixpkgs.nixlore.dev>
-References: <132378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkstyle: 8.44 -> 8.45
+Date: Mon, 02 Aug 2021 03:04:52 +0000
+Message-ID: <132376.c890675719@nixpkgs.nixlore.dev>
+In-Reply-To: <132376@nixpkgs.nixlore.dev>
+References: <132376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132378/commits/09dd17eaadf2c167c60c92c01e9e80ddff686f5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132376#issuecomment-890675719
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/disfetch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 132376` at b8f14c33 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/disfetch/default.nix b/pkgs/tools/misc/disfetch/default.nix
-index 27407987d85d..25c018a068a6 100644
---- a/pkgs/tools/misc/disfetch/default.nix
-+++ b/pkgs/tools/misc/disfetch/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "disfetch";
--  version = "2.2";
-+  version = "2.7";
- 
-   src = fetchFromGitHub {
-     owner = "llathasa-veleth";
-     repo = "disfetch";
-     rev = version;
--    sha256 = "sha256-93nh1MDE2YO53lH2jDdKxgHh6v2KkAFo2Oyg+6ZpD+M=";
-+    sha256 = "sha256-9VPyH7tJEOKCB95VtoIZJ6pL2hEiKTXrp9C7HBD+oxc=";
-   };
- 
-   dontBuild = true;
+  1 package built successfully:
+
+- checkstyle
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/development/tools/analysis/checkstyle/default.nix:33:5:
+```
+   |
+33 |     license = licenses.lgpl21;
+   |     ^
+```
