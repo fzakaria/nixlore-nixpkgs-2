@@ -1,17 +1,22 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] traefik: 2.4.8 -> 2.4.13
-Date: Mon, 02 Aug 2021 08:14:43 +0000
-Message-ID: <131867.c890820639@nixpkgs.nixlore.dev>
-In-Reply-To: <131867@nixpkgs.nixlore.dev>
-References: <131867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: format
+Date: Mon, 02 Aug 2021 08:23:00 +0000
+Message-ID: <132034.rc680771788@nixpkgs.nixlore.dev>
+In-Reply-To: <132034.rc680555721@nixpkgs.nixlore.dev>
+References: <132034@nixpkgs.nixlore.dev> <132034.rc680555721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131867#issuecomment-890820639
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132034#discussion_r680771788
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes. A tricky conundrum. Personally I'd probably do a first retry loop to get to the point where we know the service is up, but then perhaps another request that _definitely_ has to pass first time?
+> diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+> @@ -62,27 +61,24 @@ stdenv.mkDerivation rec {
+>        --subst-var-by libc_bin ${lib.getBin stdenv.cc.libc} \
+>        --subst-var-by libc_dev ${lib.getDev stdenv.cc.libc} \
+>        --subst-var-by libc_lib ${lib.getLib stdenv.cc.libc}
+> -  ''
 
-So just adding a `client.wait_until_succeeds` on the first curl, before keeping the current two subtests?
+Thats fine for me :)
