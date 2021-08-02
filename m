@@ -1,19 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.31.1 -> 0.31.3
-Date: Mon, 02 Aug 2021 15:01:49 +0000
-Message-ID: <132425.c891098081@nixpkgs.nixlore.dev>
-In-Reply-To: <132425@nixpkgs.nixlore.dev>
-References: <132425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] autosuspend: init at 3.1.3
+Date: Mon, 02 Aug 2021 15:07:03 +0000
+Message-ID: <132407.rc681051100@nixpkgs.nixlore.dev>
+In-Reply-To: <132407.rc681014842@nixpkgs.nixlore.dev>
+References: <132407@nixpkgs.nixlore.dev> <132407.rc681014842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132425#issuecomment-891098081
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132407#discussion_r681051100
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132425` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/autosuspend/default.nix b/pkgs/tools/misc/autosuspend/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +      freezegun
+> +      jsonpath-ng
+> +      portalocker
+> +      psutil
+> +    ];
+> +
+> +    buildInputs = [
+> +      pytest
 
-  1 package built:
-
-- terragrunt
+also, the pytest related packages can probably go into checkInputs
