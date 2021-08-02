@@ -1,48 +1,77 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] knot-dns: cleanup
-Date: Mon, 02 Aug 2021 11:12:51 +0000
-Message-ID: <132406.patch.0b06ccd7bec8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] toxvpn: format, cleanup
+Date: Mon, 02 Aug 2021 11:12:52 +0000
+Message-ID: <132406.patch.9733d7e0774c@nixpkgs.nixlore.dev>
 In-Reply-To: <132406@nixpkgs.nixlore.dev>
 References: <132406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132406/commits/0b06ccd7bec896d116d50c10d523c9be709abfbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132406/commits/9733d7e0774cb8776184e33cda144c6914f84679
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/dns/knot-dns/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/tools/networking/toxvpn/default.nix | 35 ++++++++++++++----------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index fb4efba383c0..3e3bcaf1e001 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -3,8 +3,6 @@
- , autoreconfHook, nixosTests
- }:
- 
--let inherit (lib) optional optionals; in
+diff --git a/pkgs/tools/networking/toxvpn/default.nix b/pkgs/tools/networking/toxvpn/default.nix
+index c433d7d0a668..c5aaec66d9e3 100644
+--- a/pkgs/tools/networking/toxvpn/default.nix
++++ b/pkgs/tools/networking/toxvpn/default.nix
+@@ -1,33 +1,40 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, nlohmann_json,
+-  libtoxcore, libsodium, libcap, zeromq,
+-  systemd ? null }:
 -
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
-   version = "3.1.0";
-@@ -39,12 +37,10 @@ stdenv.mkDerivation rec {
-     libmnl # required for knot >= 3.1
-     # without sphinx &al. for developer documentation
-     # TODO: add dnstap support?
--  ]
--    ++ optionals stdenv.isLinux [
--      libcap_ng systemd
--      libbpf # XDP support
--    ]
--    ++ optional stdenv.isDarwin zlib; # perhaps due to gnutls
-+  ] ++ lib.optionals stdenv.isLinux [
-+    libcap_ng systemd
-+    libbpf # XDP support
-+  ] ++ lib.optional stdenv.isDarwin zlib; # perhaps due to gnutls
+-with lib;
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, nlohmann_json
++, libtoxcore
++, libsodium
++, libcap
++, zeromq
++, systemd
++}:
  
-   enableParallelBuilding = true;
+ stdenv.mkDerivation {
+-  name = "toxvpn-2019-09-09";
++  name = "toxvpn";
++  version = "unstable-2019-09-09";
  
+   src = fetchFromGitHub {
+-    owner  = "cleverca22";
+-    repo   = "toxvpn";
+-    rev    = "45083dec172ce167f7ed84d571ec2822ebe4d51a";
++    owner = "cleverca22";
++    repo = "toxvpn";
++    rev = "45083dec172ce167f7ed84d571ec2822ebe4d51a";
+     sha256 = "193crarrx6q0zd2p6dn67pzv8kngwi440zm1y54njgcz0v3fpxmb";
+   };
+ 
+   buildInputs = [ libtoxcore nlohmann_json libsodium zeromq ]
+-    ++ optionals stdenv.isLinux [ libcap systemd ];
++    ++ lib.optionals stdenv.isLinux [ libcap systemd ];
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  cmakeFlags = optional stdenv.isLinux [ "-DSYSTEMD=1" ];
++  cmakeFlags = lib.optional stdenv.isLinux [ "-DSYSTEMD=1" ];
+ 
+   postInstall = "$out/bin/toxvpn -h";
+ 
+   meta = with lib; {
+     description = "A powerful tool that allows one to make tunneled point to point connections over Tox";
+-    homepage    = "https://github.com/cleverca22/toxvpn";
+-    license     = licenses.gpl3;
++    homepage = "https://github.com/cleverca22/toxvpn";
++    license = licenses.gpl3;
+     maintainers = with maintainers; [ cleverca22 obadz toonn ];
+-    platforms   = platforms.linux ++ platforms.darwin;
++    platforms = platforms.unix;
+   };
+ }
