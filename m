@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] mill: 0.9.6 -> 0.9.9
-Date: Mon, 02 Aug 2021 05:56:33 +0000
-Message-ID: <130866.c890738045@nixpkgs.nixlore.dev>
-In-Reply-To: <130866@nixpkgs.nixlore.dev>
-References: <130866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: use named ref
+Date: Mon, 02 Aug 2021 06:49:08 +0000
+Message-ID: <130591.c890768233@nixpkgs.nixlore.dev>
+In-Reply-To: <130591@nixpkgs.nixlore.dev>
+References: <130591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130866#issuecomment-890738045
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130591#issuecomment-890768233
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@scalavision approved the previous PR, and this is a compatible bump
+@vcunat Just a friendly ping about testing a group of commit.
+I've tried including the minimum set that would pass in my opinion.
+I'm not sure what you want the testing process to be, I'm happy to adapt to what works best for you.
+If you are busy, feel free to ignore this, I will ping again in 1 week.
+Thank you for helping on this!
