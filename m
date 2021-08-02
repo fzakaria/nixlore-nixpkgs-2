@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findutils: 4.7.0 -> 4.8.0
-Date: Sat, 31 Jul 2021 22:17:38 +0000
-Message-ID: <111205.closed.1627769858@nixpkgs.nixlore.dev>
-In-Reply-To: <111205@nixpkgs.nixlore.dev>
-References: <111205@nixpkgs.nixlore.dev>
+Subject: Re: Agda packages are incompatible with -Werror
+Date: Mon, 02 Aug 2021 19:11:43 +0000
+Message-ID: <111460.c891266037@nixpkgs.nixlore.dev>
+In-Reply-To: <111460@nixpkgs.nixlore.dev>
+References: <111460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111205
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111460#issuecomment-891266037
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
