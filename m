@@ -1,19 +1,27 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libmbim: 1.24.8 -> 1.26.0
-Date: Mon, 02 Aug 2021 19:55:44 +0000
-Message-ID: <132447.r720544565@nixpkgs.nixlore.dev>
-In-Reply-To: <132447@nixpkgs.nixlore.dev>
-References: <132447@nixpkgs.nixlore.dev>
+Subject: Re: Document NixOS module inputs
+Date: Mon, 02 Aug 2021 20:04:07 +0000
+Message-ID: <132419.c891296016@nixpkgs.nixlore.dev>
+In-Reply-To: <132419@nixpkgs.nixlore.dev>
+References: <132419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132447#pullrequestreview-720544565
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132419#issuecomment-891296016
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The NixOS module internally specifies these arguments:
 
-Might be worth updating the license to gpl2Plus while you're here (https://gitlab.freedesktop.org/mobile-broadband/libmbim/-/blob/master/meson.build#L7) but otherwise LGTM
+The module system internally specifies [...]
 
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+It's not NixOS-specific; only pioneered with it. (I know you know; typo?)
+
+> `pkgs`
+
+This one can be set through `nixpkgs.pkgs` as well, where at can be extended with overlays.
+
+> the user can add arbitrary attributes
+
+Should we encourage this though? It's a flat namespace and it's not as powerful as options, iirc. So why not put your stuff in the `config` namespace?
