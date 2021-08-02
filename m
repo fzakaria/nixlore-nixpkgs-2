@@ -1,15 +1,52 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 3.8.9 -> 3.8.19
-Date: Mon, 02 Aug 2021 17:50:22 +0000
-Message-ID: <132242.c891216007@nixpkgs.nixlore.dev>
-In-Reply-To: <132242@nixpkgs.nixlore.dev>
-References: <132242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.7.33 -> 1.7.34
+Date: Mon, 02 Aug 2021 17:56:22 +0000
+Message-ID: <132438.c891219352@nixpkgs.nixlore.dev>
+In-Reply-To: <132438@nixpkgs.nixlore.dev>
+References: <132438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132242#issuecomment-891216007
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132438#issuecomment-891219352
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I had a brief play with `rabbitmq-diagnostics` but couldn't get much better out of it than `rabbitmqctl`.
+Result of `nixpkgs-review pr 132438` at d1ec2fae run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- element-desktop
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:334:7:
+```
+    |
+334 |       installPhase = attrs.installPhase or ''
+    |       ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+yarn is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:294:7:
+```
+    |
+294 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+rsync is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:294:7:
+```
+    |
+294 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
