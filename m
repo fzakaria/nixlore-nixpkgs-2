@@ -1,17 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba4: add wrapPythonPrograms
-Date: Mon, 02 Aug 2021 14:24:01 +0000
-Message-ID: <132373.c891070841@nixpkgs.nixlore.dev>
-In-Reply-To: <132373@nixpkgs.nixlore.dev>
-References: <132373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] autosuspend: init at 3.1.3
+Date: Mon, 02 Aug 2021 14:25:27 +0000
+Message-ID: <132407.rc681016756@nixpkgs.nixlore.dev>
+In-Reply-To: <132407.patch.05d2e7954597@nixpkgs.nixlore.dev>
+References: <132407@nixpkgs.nixlore.dev> <132407.patch.05d2e7954597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132373#issuecomment-891070841
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132407#discussion_r681016756
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> when we use python3 instead of python3Packages we don't need to use python3Packages.python.
+> diff --git a/pkgs/tools/misc/autosuspend/default.nix b/pkgs/tools/misc/autosuspend/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +      pytest
+> +      pytest-mock
+> +      pytest-httpserver
+> +      python-dbusmock
+> +      sphinx
+> +      sphinx-issues
+> +      sphinx-autodoc-typehints
+> +      sphinxcontrib_plantuml
 
-eh i think this is nitpicking
+```suggestion
+      sphinxcontrib-plantuml
+```
