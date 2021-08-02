@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntfy-webpush: init at 0.1.3
-Date: Mon, 02 Aug 2021 11:30:10 +0000
-Message-ID: <132404.c890951596@nixpkgs.nixlore.dev>
-In-Reply-To: <132404@nixpkgs.nixlore.dev>
-References: <132404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 1.0.0 -> 1.0.1
+Date: Mon, 02 Aug 2021 11:30:28 +0000
+Message-ID: <132408.r720100354@nixpkgs.nixlore.dev>
+In-Reply-To: <132408@nixpkgs.nixlore.dev>
+References: <132408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132404#issuecomment-890951596
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132408#pullrequestreview-720100354
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+LGTM.
+
+Upstream changes looks OK too: https://github.com/sigstore/cosign/compare/v1.0.0...v1.0.1
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
