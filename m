@@ -1,30 +1,30 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] thunderbird-bin: remove phases
-Date: Mon, 02 Aug 2021 22:06:22 +0000
-Message-ID: <132468.patch.1d31fb66de6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] firefox-bin: remove phases
+Date: Mon, 02 Aug 2021 22:06:23 +0000
+Message-ID: <132468.patch.f95cb05e201d@nixpkgs.nixlore.dev>
 In-Reply-To: <132468@nixpkgs.nixlore.dev>
 References: <132468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132468/commits/1d31fb66de6b48837673c6a362bd1744c4bfe1fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132468/commits/f95cb05e201dde6c466a9548c0c6732a4fb84d02
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/mailreaders/thunderbird-bin/default.nix          | 2 --
+ pkgs/applications/networking/browsers/firefox-bin/default.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-index ae4999b4f5f2..5b03f893b4b7 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-@@ -75,8 +75,6 @@ stdenv.mkDerivation {
-     inherit (source) sha256;
-   };
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index 5ef510281367..9f4923a7ec5f 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -89,8 +89,6 @@ stdenv.mkDerivation {
  
--  phases = "unpackPhase installPhase";
+   src = fetchurl { inherit (source) url sha256; };
+ 
+-  phases = [ "unpackPhase" "patchPhase" "installPhase" "fixupPhase" ];
 -
    libPath = lib.makeLibraryPath
      [ stdenv.cc.cc
