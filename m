@@ -1,42 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bupstash: 0.9.1 -> 0.10.0
-Date: Mon, 02 Aug 2021 01:42:54 +0000
-Message-ID: <132375.patch.b9c66d1b746b@nixpkgs.nixlore.dev>
-In-Reply-To: <132375@nixpkgs.nixlore.dev>
-References: <132375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc 8.x: fix cross compilation to windows
+Date: Mon, 02 Aug 2021 01:43:07 +0000
+Message-ID: <132199.rc680604270@nixpkgs.nixlore.dev>
+In-Reply-To: <132199.rc680348379@nixpkgs.nixlore.dev>
+References: <132199@nixpkgs.nixlore.dev> <132199.rc680348379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132375/commits/b9c66d1b746bf7d707d4469d1ca2e2cf828b4709
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199#discussion_r680604270
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/bupstash/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
+> @@ -158,6 +160,11 @@ stdenv.mkDerivation (rec {
+>      # Fix documentation configuration which causes a syntax error with sphinx 4.*
+>      # See https://gitlab.haskell.org/ghc/ghc/-/issues/19962, remove at 8.10.6.
+>      ./sphinx-4-configuration.patch
+> +
+> +    (fetchpatch {
 
-diff --git a/pkgs/tools/backup/bupstash/default.nix b/pkgs/tools/backup/bupstash/default.nix
-index 44d16549cdda..e04f1b9e2eb9 100644
---- a/pkgs/tools/backup/bupstash/default.nix
-+++ b/pkgs/tools/backup/bupstash/default.nix
-@@ -1,16 +1,16 @@
- { lib, fetchFromGitHub, installShellFiles, rustPlatform, ronn, pkg-config, libsodium }:
- rustPlatform.buildRustPackage rec {
-   pname = "bupstash";
--  version = "0.9.1";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "andrewchambers";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-DzRGhdUxfBW6iazpCHlQ9J8IL10FVxhac8kx6yBSGNk=";
-+    sha256 = "sha256-0vDty8JPUOt7mmBzQ9t1lnUyExBYW4hPmzvvhLSZhcs=";
-   };
- 
--  cargoSha256 = "sha256-IKk4VsO/oH4nC6F1W+JA3Agl7oXXNJ7zpP2PYpPLREU=";
-+  cargoSha256 = "sha256-8W6uNLHCiCHB6mYyGnixiaHj1IyTnqjd8NaQG18W/uM=";
- 
-   nativeBuildInputs = [ ronn pkg-config installShellFiles ];
-   buildInputs = [ libsodium ];
+Huh, didn't mean to add this patch unconditionally, as non-cross has been working fine. 
+
+> Is this change included in Cabal 3.4
+
+Issue's still open, doesn't look like it's been fixed. Patch might be upstreamable though?
+
+Pushed new version including it for cross only, and with a link to upstream issue.
