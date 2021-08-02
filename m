@@ -1,22 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: format
-Date: Mon, 02 Aug 2021 08:49:33 +0000
-Message-ID: <132034.rc680789945@nixpkgs.nixlore.dev>
-In-Reply-To: <132034.rc680555721@nixpkgs.nixlore.dev>
-References: <132034@nixpkgs.nixlore.dev> <132034.rc680555721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotdl: 3.6.3 -> 3.7.2
+Date: Mon, 02 Aug 2021 09:02:16 +0000
+Message-ID: <132018.merged.1627894936@nixpkgs.nixlore.dev>
+In-Reply-To: <132018@nixpkgs.nixlore.dev>
+References: <132018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132034#discussion_r680789945
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132018
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-> @@ -62,27 +61,24 @@ stdenv.mkDerivation rec {
->        --subst-var-by libc_bin ${lib.getBin stdenv.cc.libc} \
->        --subst-var-by libc_dev ${lib.getDev stdenv.cc.libc} \
->        --subst-var-by libc_lib ${lib.getLib stdenv.cc.libc}
-> -  ''
-
-🙈
+Merged into master as 3d42e23bb1764e64f8d6a78a2ec537f3e7aabfc9.
