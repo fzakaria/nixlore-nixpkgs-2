@@ -1,27 +1,17 @@
-From: "loucass003" <loucass003@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chataigne: init at 1.8.0
-Date: Sun, 01 Aug 2021 23:55:31 +0000
-Message-ID: <131872.rc680585616@nixpkgs.nixlore.dev>
-In-Reply-To: <131872.rc680585242@nixpkgs.nixlore.dev>
-References: <131872@nixpkgs.nixlore.dev> <131872.rc680585242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seahorse: add glib-networking for sync
+Date: Mon, 02 Aug 2021 00:49:03 +0000
+Message-ID: <131583.c890627062@nixpkgs.nixlore.dev>
+In-Reply-To: <131583@nixpkgs.nixlore.dev>
+References: <131583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131872#discussion_r680585616
-X-GitHub-Login: loucass003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131583#issuecomment-890627062
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/chataigne/default.nix b/pkgs/applications/misc/chataigne/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  extraInstallCommands = ''
-> +    mv $out/bin/{${name},${pname}}
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Artist-friendly Modular Machine for Art and Technology";
-> +    homepage = "https://benjamin.kuperberg.fr/chataigne";
-> +    license = licenses.gpl2;
+![seahorse-glibc](https://user-images.githubusercontent.com/17243347/127790914-9338ae2a-102f-4972-bbda-c2fcd64d6174.jpg)
 
-Thanks, i fogot to change it
+What's missing to get this merged? ✌🏻
