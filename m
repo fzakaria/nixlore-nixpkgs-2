@@ -1,29 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyintesishome: 1.7.7 -> 1.8.0
-Date: Mon, 02 Aug 2021 21:13:04 +0000
-Message-ID: <132452.c891337007@nixpkgs.nixlore.dev>
-In-Reply-To: <132452@nixpkgs.nixlore.dev>
-References: <132452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] make-initrd: fix #132059
+Date: Mon, 02 Aug 2021 21:13:33 +0000
+Message-ID: <132458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132452#issuecomment-891337007
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132458
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132452` at 15f0a838 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Tested `nixos/tests/boot.nix` on `x86_64-linux`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 packages built successfully:
+Fixes https://github.com/nixos/nixpkgs/issues/132059.
 
-- python38Packages.pyintesishome
-- python39Packages.pyintesishome
+cc @ius, thanks for reporting!
 
---------
-
-Result of `nixpkgs-review pr 132452` at 15f0a838 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pyintesishome
-- python39Packages.pyintesishome
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132458
+base-commit: 3a3f82631fa60bece8a7d499eee29e522c770fd8
