@@ -1,13 +1,13 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] libmbim: 1.24.8 -> 1.26.0
-Date: Mon, 02 Aug 2021 19:45:53 +0000
-Message-ID: <132447.rc681226924@nixpkgs.nixlore.dev>
-In-Reply-To: <132447.patch.e59d302e2548@nixpkgs.nixlore.dev>
-References: <132447@nixpkgs.nixlore.dev> <132447.patch.e59d302e2548@nixpkgs.nixlore.dev>
+Date: Mon, 02 Aug 2021 19:47:05 +0000
+Message-ID: <132447.rc681227550@nixpkgs.nixlore.dev>
+In-Reply-To: <132447.rc681226924@nixpkgs.nixlore.dev>
+References: <132447@nixpkgs.nixlore.dev> <132447.rc681226924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132447#discussion_r681226924
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132447#discussion_r681227550
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    outputs = [ "out" "dev" "man" ];
 
-Do we want to switch from autotools to meson/ninja now, or wait for the first meson-only release? (Apparently some doc-generation steps are missing judging by the readme so we might want to wait, I guess)
+Yeah, I'd like to wait.
