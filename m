@@ -1,33 +1,35 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "ollieh" <ollieh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_latest-libre: 18191 -> 18210
-Date: Mon, 02 Aug 2021 22:49:02 +0000
-Message-ID: <132471.patch.e56d304d73b5@nixpkgs.nixlore.dev>
-In-Reply-To: <132471@nixpkgs.nixlore.dev>
-References: <132471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove vozz as maintainer
+Date: Mon, 02 Aug 2021 23:00:10 +0000
+Message-ID: <132472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132471/commits/e56d304d73b5415b8b08a91e04dc6807160bc84b
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132472
+X-GitHub-Login: ollieh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Removing myself, originally added here https://github.com/NixOS/nixpkgs/pull/4426/files
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index f02c1ad12504..854218f74d83 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "18191";
--    sha256 = "0ggaccg7z540kh5if48v6sjy39xllzvznqx5srvrlycrs2r89iyr";
-+    rev = "18210";
-+    sha256 = "1vp3d44ha68hhhk13g86j9lk0isfwqfkk1rbm0gihzjjzvpkxbab";
-   }
- , ...
- }:
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132472
+base-commit: c464dc811babfe316ed4ab7bbc12351122e69dd7
