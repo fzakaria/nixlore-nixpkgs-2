@@ -1,16 +1,33 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.bellows: 0.25.0 -> 0.26.0, python3Packages.zigpy: 0.35.2 -> 0.36.1, python3Packages.zigpy-znp: 0.5.1 -> 0.5.2
-Date: Mon, 02 Aug 2021 06:44:39 +0000
-Message-ID: <132334.c890766156@nixpkgs.nixlore.dev>
-In-Reply-To: <132334@nixpkgs.nixlore.dev>
-References: <132334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-jdk: 11.0.10-b1427 -> 11_0_11-b1504.13
+Date: Mon, 02 Aug 2021 06:47:55 +0000
+Message-ID: <132379.c890767679@nixpkgs.nixlore.dev>
+In-Reply-To: <132379@nixpkgs.nixlore.dev>
+References: <132379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132334#issuecomment-890766156
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132379#issuecomment-890767679
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHA component tests fail during home-assistant build with ZHA enabled.
-edit: I see now "Waiting for next release"
+Result of `nixpkgs-review pr 132379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  15 packages built:
+
+- bluej
+- greenfoot
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.goland
+- jetbrains.idea-community
+- jetbrains.idea-ultimate
+- jetbrains.jdk
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.webstorm
