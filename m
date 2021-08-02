@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 0.46.0 -> 0.49.0
-Date: Mon, 02 Aug 2021 15:10:42 +0000
-Message-ID: <132426.c891105679@nixpkgs.nixlore.dev>
-In-Reply-To: <132426@nixpkgs.nixlore.dev>
-References: <132426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] angband: 4.2.2 -> 4.2.3
+Date: Mon, 02 Aug 2021 15:10:51 +0000
+Message-ID: <132372.c891105804@nixpkgs.nixlore.dev>
+In-Reply-To: <132372@nixpkgs.nixlore.dev>
+References: <132372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132426#issuecomment-891105679
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132372#issuecomment-891105804
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- buf
+Official homepage seems to have moved to https://angband.github.io/angband/ and the old page is down.
