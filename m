@@ -1,24 +1,30 @@
-From: "maggicl" <maggicl@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: Autosuspend
-Date: Mon, 02 Aug 2021 08:33:00 +0000
-Message-ID: <132392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.emoji: 1.4.1 -> 1.4.2
+Date: Mon, 02 Aug 2021 08:33:02 +0000
+Message-ID: <132298.c890837834@nixpkgs.nixlore.dev>
+In-Reply-To: <132298@nixpkgs.nixlore.dev>
+References: <132298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132392
-X-GitHub-Login: maggicl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132298#issuecomment-890837834
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-`autosuspend` is a python daemon that suspends a system if certain conditions are met, or not met. This enables a server to sleep in case of inactivity without depending on the X infrastructure usually used by normal desktop environments.
+Result of `nixpkgs-review pr 132298` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  2 packages failed to build:
 
-* homepage URL: https://autosuspend.readthedocs.io/en/latest/
-* source URL: https://github.com/languitar/autosuspend
-* license: gpl2
-* platforms: linux
+- home-assistant
+- octoprint
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132392
+  7 packages built:
+
+- ntfy
+- opsdroid
+- python38Packages.emoji
+- python38Packages.locationsharinglib
+- python39Packages.emoji
+- python39Packages.locationsharinglib
+- terraform-compliance
