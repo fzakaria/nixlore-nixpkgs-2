@@ -1,19 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bottles: update version + bugfixes
-Date: Mon, 02 Aug 2021 21:15:01 +0000
-Message-ID: <132342.c891338128@nixpkgs.nixlore.dev>
-In-Reply-To: <132342@nixpkgs.nixlore.dev>
-References: <132342@nixpkgs.nixlore.dev>
+Subject: Re: Modprobe completion doesn't work in zsh
+Date: Mon, 02 Aug 2021 21:15:47 +0000
+Message-ID: <132387.c891338617@nixpkgs.nixlore.dev>
+In-Reply-To: <132387@nixpkgs.nixlore.dev>
+References: <132387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132342#issuecomment-891338128
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132387#issuecomment-891338617
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132342` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- bottles
+Thanks! No releases since then unfortunately. Closing this, but feel free to reopen if you think it should be backported to nix :)
