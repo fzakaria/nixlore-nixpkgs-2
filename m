@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] perlPackages.ImageMagick: 7.0.10 -> 7.0.11
-Date: Mon, 02 Aug 2021 14:10:17 +0000
-Message-ID: <132237.rc681004339@nixpkgs.nixlore.dev>
-In-Reply-To: <132237.patch.f173c7747616@nixpkgs.nixlore.dev>
-References: <132237@nixpkgs.nixlore.dev> <132237.patch.f173c7747616@nixpkgs.nixlore.dev>
+Date: Mon, 02 Aug 2021 14:11:34 +0000
+Message-ID: <132237.rc681005368@nixpkgs.nixlore.dev>
+In-Reply-To: <132237.rc681004339@nixpkgs.nixlore.dev>
+References: <132237@nixpkgs.nixlore.dev> <132237.rc681004339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132237#discussion_r681004339
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132237#discussion_r681005368
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,7 +17,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    PerlMagick = buildPerlPackage rec {
 
-```suggestion
-  Image-Magick = PerlMagick; # added 2021-08-02
-  PerlMagick = buildPerlPackage rec {
-```
+yeah im renaming rn
