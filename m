@@ -1,17 +1,19 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.ImageMagick: 7.0.10 -> 7.0.11
-Date: Mon, 02 Aug 2021 15:09:43 +0000
-Message-ID: <132237.c891104862@nixpkgs.nixlore.dev>
-In-Reply-To: <132237@nixpkgs.nixlore.dev>
-References: <132237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 0.46.0 -> 0.49.0
+Date: Mon, 02 Aug 2021 15:10:42 +0000
+Message-ID: <132426.c891105679@nixpkgs.nixlore.dev>
+In-Reply-To: <132426@nixpkgs.nixlore.dev>
+References: <132426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132237#issuecomment-891104862
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132426#issuecomment-891105679
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> should i rename in a separate commit? (i'll reword the current commit if no)
+Result of `nixpkgs-review pr 132426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes that would be nice. Other than that, looks good to me.
+  1 package built:
+
+- buf
