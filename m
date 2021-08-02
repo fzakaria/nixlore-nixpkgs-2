@@ -1,30 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cbor2: 5.4.0 -> 5.4.1
-Date: Mon, 02 Aug 2021 16:51:49 +0000
-Message-ID: <132299.r720408449@nixpkgs.nixlore.dev>
-In-Reply-To: <132299@nixpkgs.nixlore.dev>
-References: <132299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] knot-dns: only depend on libmnl on Linux
+Date: Mon, 02 Aug 2021 16:58:47 +0000
+Message-ID: <132436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132299#pullrequestreview-720408449
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132436
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I didn't realize that it's only relevant for Linux,
+and it unnecessarily disabled builds for *-darwin.
 
-LGTM
+###### Things done
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/132299
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-1 package failed to build:
-home-assistant
-
-35 packages built:
-buildbot buildbot-full buildbot-ui gnome-keysign grab-site iosevka magic-wormhole privacyidea python38Packages.autobahn python38Packages.buildbot python38Packages.buildbot-full python38Packages.buildbot-ui python38Packages.cbor2 python38Packages.channels python38Packages.channels-redis python38Packages.daphne python38Packages.labgrid python38Packages.magic-wormhole python38Packages.magic-wormhole-mailbox-server python38Packages.pubnub python38Packages.pubnubsub-handler python38Packages.yalexs python39Packages.autobahn python39Packages.cbor2 python39Packages.channels python39Packages.channels-redis python39Packages.daphne python39Packages.labgrid python39Packages.magic-wormhole-mailbox-server python39Packages.pubnub python39Packages.pubnubsub-handler python39Packages.yalexs remarshal spacevim tahoe-lafs
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132436
+base-commit: 70e001f35cc363eb789ea0a04eff11b86c440ba3
