@@ -1,15 +1,25 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phosh: 0.12.0 -> 0.12.1, phoc: 0.7.1 -> 0.8.0
-Date: Mon, 02 Aug 2021 03:28:29 +0000
-Message-ID: <132354.merged.1627874909@nixpkgs.nixlore.dev>
-In-Reply-To: <132354@nixpkgs.nixlore.dev>
-References: <132354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc 8.x: fix cross compilation to windows
+Date: Mon, 02 Aug 2021 03:29:37 +0000
+Message-ID: <132199.rc680630908@nixpkgs.nixlore.dev>
+In-Reply-To: <132199.rc680348913@nixpkgs.nixlore.dev>
+References: <132199@nixpkgs.nixlore.dev> <132199.rc680348913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132354
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199#discussion_r680630908
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6023da1f39202fbf3fe65c13b75da5bac4edd931.
+> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
+> @@ -105,6 +105,8 @@ let
+>      GhcRtsHcOpts += -fPIC
+>    '' + lib.optionalString targetPlatform.useAndroidPrebuilt ''
+>      EXTRA_CC_OPTS += -std=gnu99
+> +  '' + lib.optionalString targetPlatform.isWindows ''
+> +    SplitSections = NO
+
+`-Wa,`? Or `-Wl,`?
+
+Either way, `EXTRA_CC_OPTS` should work.
