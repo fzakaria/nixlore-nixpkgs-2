@@ -1,17 +1,31 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sirula: init at unstable-2021-07-11
-Date: Mon, 02 Aug 2021 06:10:20 +0000
-Message-ID: <132241.r719822354@nixpkgs.nixlore.dev>
-In-Reply-To: <132241@nixpkgs.nixlore.dev>
-References: <132241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djv: init at 2.0.8-unstable-2021-07-31
+Date: Mon, 02 Aug 2021 06:16:11 +0000
+Message-ID: <132309.rc680680580@nixpkgs.nixlore.dev>
+In-Reply-To: <132309.patch.41d6e94bdf9f@nixpkgs.nixlore.dev>
+References: <132309@nixpkgs.nixlore.dev> <132309.patch.41d6e94bdf9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132241#pullrequestreview-719822354
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132309#discussion_r680680580
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/djv/default.nix b/pkgs/applications/graphics/djv/default.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +let
+> +
+> +  # The way third-party dependencies are packaged has changed
+> +  # significantly from the 2.0.8 release. This means any packaging
+> +  # effort for the 2.0.8 release would have to be redone for the next
+> +  # release. Hence we package the git version for now and can easily
+> +  # jump onto the next release once it's available.
+> +  djvVersion = "2.0.8-git20210731";
 
-Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
+```suggestion
+  djvVersion = "2.0.8-unstable=2021-07-31";
+```
+
+Just a bit of readability
