@@ -1,53 +1,35 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Option programs.neovim.enable is broken by hardcoded script path
-Date: Mon, 02 Aug 2021 07:29:15 +0000
-Message-ID: <132389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] knot-dns: 3.0.8 -> 3.1.0
+Date: Mon, 02 Aug 2021 07:32:10 +0000
+Message-ID: <132390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132389
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132390
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`programs.neovim.enable = true;` in `configuration.nix` will cause an error:
-```nix
-error: getting status of '/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/etc/make-etc.sh': No such file or directory
-```
+NEWS + migration guide:
+https://gitlab.nic.cz/knot/knot-dns/-/tags/v3.1.0
+https://www.knot-dns.cz/docs/3.1/html/migration.html#upgrade-3-0-x-to-3-1-x
 
-After digging in trace message, I found the [hardcoded](https://github.com/NixOS/nixpkgs/blob/nixos-unstable-small/nixos/modules/programs/neovim.nix#L14) `make-etc.sh` script is modified 2 days ago: https://github.com/NixOS/nixpkgs/pull/131102
+###### Things done
 
-So this issue is just a notification to the module maintainer,
-because I'm not found another personal contract.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Adding `programs.neovim.enable = true;` to NixOS system configuration file. (The only option neovim related)
-2. Do `nixos-rebuild switch` or something else to activate the configuration.
-
-### Notify maintainers
-@teto 
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.7-zen1, NixOS, 21.11pre305784.151c2f5a20c (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
- - channels(root): `"nixos-21.11pre305784.151c2f5a20c"`
- - channels(vanilla): `"home-manager, nixpkgs-21.11pre304626.8ecc61c91a5"`
- - nixpkgs: `/home/vanilla/.nix-defexpr/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132389
+GitHub: https://github.com/NixOS/nixpkgs/pull/132390
+base-commit: dade7540afee3578f7a4b98a39af42052cbc4a85
