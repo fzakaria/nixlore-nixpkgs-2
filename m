@@ -1,32 +1,144 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] libmbim: update license to gpl2Plus
-Date: Mon, 02 Aug 2021 19:33:40 +0000
-Message-ID: <132447.patch.e59d302e2548@nixpkgs.nixlore.dev>
-In-Reply-To: <132447@nixpkgs.nixlore.dev>
-References: <132447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc/drivers: deprecate phases
+Date: Mon, 02 Aug 2021 19:37:44 +0000
+Message-ID: <132446.c891281508@nixpkgs.nixlore.dev>
+In-Reply-To: <132446@nixpkgs.nixlore.dev>
+References: <132446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132447/commits/e59d302e25484fabdea8464f47a634233e248573
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132446#issuecomment-891281508
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per
-https://gitlab.freedesktop.org/mobile-broadband/libmbim/-/blob/master/meson.build#L7.
----
- pkgs/development/libraries/libmbim/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 132446` at 2ab5a84b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
-index cfd4b4743cda..83950e982583 100644
---- a/pkgs/development/libraries/libmbim/default.nix
-+++ b/pkgs/development/libraries/libmbim/default.nix
-@@ -42,6 +42,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.freedesktop.org/wiki/Software/libmbim/";
-     description = "Library for talking to WWAN modems and devices which speak the Mobile Interface Broadband Model (MBIM) protocol";
-     platforms = platforms.linux;
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-   };
- }
+  1 package built successfully:
+
+- postscript-lexmark
+
+  3 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/misc/drivers/postscript-lexmark/default.nix:31:3:
+```
+   |
+31 |   meta = with lib; {
+   |   ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/misc/drivers/postscript-lexmark/default.nix:31:3:
+```
+   |
+31 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/misc/drivers/postscript-lexmark/default.nix:25:3:
+```
+   |
+25 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 132446` at 2ab5a84b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- gutenprintBin
+- postscript-lexmark
+- sundtek
+
+  8 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/misc/drivers/gutenprint/bin.nix:64:3:
+```
+   |
+64 |   meta = {
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/misc/drivers/sundtek/default.nix:28:5:
+```
+   |
+28 |     installPhase = ''
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/drivers/gutenprint/bin.nix:43:3:
+```
+   |
+43 |   buildPhase = ''
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+rpm is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/misc/drivers/gutenprint/bin.nix:35:3:
+```
+   |
+35 |   buildInputs = [ rpm cpio ];
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/misc/drivers/postscript-lexmark/default.nix:25:3:
+```
+   |
+25 |   installPhase = ''
+   |   ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/misc/drivers/postscript-lexmark/default.nix:31:3:
+```
+   |
+31 |   meta = with lib; {
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/misc/drivers/postscript-lexmark/default.nix:31:3:
+```
+   |
+31 |   meta = with lib; {
+   |   ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/misc/drivers/gutenprint/bin.nix:64:3:
+```
+   |
+64 |   meta = {
+   |   ^
+```
