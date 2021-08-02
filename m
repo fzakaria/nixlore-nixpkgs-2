@@ -1,52 +1,51 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Cleanup
-Date: Mon, 02 Aug 2021 15:46:40 +0000
-Message-ID: <132421.c891131758@nixpkgs.nixlore.dev>
-In-Reply-To: <132421@nixpkgs.nixlore.dev>
-References: <132421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uhub: 0.5.0 -> unstable-2019-12-13; rewrite nixos module
+Date: Mon, 02 Aug 2021 15:49:55 +0000
+Message-ID: <132424.c891133981@nixpkgs.nixlore.dev>
+In-Reply-To: <132424@nixpkgs.nixlore.dev>
+References: <132424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132421#issuecomment-891131758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132424#issuecomment-891133981
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132421` at 438ba6dc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132424` at 6ee30db9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built successfully:
 
-- python38Packages.sphinxcontrib-plantuml
-- python39Packages.sphinxcontrib-plantuml
+- nixos-install-tools
+- uhub
 
 --------
 
-Result of `nixpkgs-review pr 132421` at 438ba6dc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132424` at 6ee30db9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built successfully:
 
-- python38Packages.sphinxcontrib-plantuml
-- python39Packages.sphinxcontrib-plantuml
+- nixos-install-tools
+- uhub
 
   2 suggestions:
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-Package does not have a maintainer. Consider adding yourself?
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-Near pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix:25:5:
+Near pkgs/servers/uhub/default.nix:34:5:
 ```
    |
-25 |     maintainers = with maintainers; [ ];
+34 |     license = licenses.gpl3;
    |     ^
 ```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- warning: unused-argument
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix:23:0:
+Unused argument: `fetchpatch`.
+Near pkgs/servers/uhub/default.nix:1:16:
 ```
-   |
-23 |     description = "Provides a Sphinx domain for embedding UML diagram with PlantUML";
-   | ^
+  |
+1 | { lib, stdenv, fetchpatch, fetchFromGitHub, cmake, openssl, sqlite, pkg-config
+  |                ^
 ```
