@@ -1,50 +1,17 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: patool: build fails due to failing tests
-Date: Mon, 02 Aug 2021 23:15:36 +0000
-Message-ID: <132476@nixpkgs.nixlore.dev>
+Subject: Re: darwin: gtk3-x11 is built without X11 support
+Date: Mon, 02 Aug 2021 23:16:09 +0000
+Message-ID: <132259.c891394592@nixpkgs.nixlore.dev>
+In-Reply-To: <132259@nixpkgs.nixlore.dev>
+References: <132259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132476
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132259#issuecomment-891394592
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-=========================== short test summary info ============================
-FAILED tests/test_mime.py::TestMime::test_mime_file - AssertionError: None !=...
-FAILED tests/test_mime.py::TestMime::test_mime_file_xzip - AssertionError: No...
-FAILED tests/archives/test_7z.py::Test7z::test_7z_file - patoolib.util.Patool...
-FAILED tests/archives/test_pylzma.py::TestPylzma::test_py_lzma_file - patooli...
-FAILED tests/archives/test_tar.py::TestTar::test_tar_xz_file - patoolib.util....
-FAILED tests/archives/test_xz.py::TestXz::test_xz_file - patoolib.util.Patool...
-=========== 6 failed, 68 passed, 96 skipped, 4 deselected in 13.59s ============
-```
+It was disabled in 3.24.9 by commit https://gitlab.gnome.org/GNOME/gtk/-/commit/9109efb19e4bc92a81ad972f938856c6d6bf01f8, without much explanation.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. checkout revision c464dc811ba
-2. `nix-build . -A patool`
-
-### Expected behavior
-Should build without problems.
-
-### Notify maintainers
-@marius851000 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-* patool
-* python39Packages.patool
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132476
+But that commit never landed into master and GTK 4.x does build with X11 support as I understand (https://gitlab.gnome.org/GNOME/gtk/-/blob/master/meson.build#L96-124 and https://gitlab.gnome.org/GNOME/gtk/-/blob/master/meson_options.txt#L3-6).
