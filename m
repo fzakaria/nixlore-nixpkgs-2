@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Drop our closure_compiler patch for Java
-Date: Mon, 02 Aug 2021 08:59:46 +0000
-Message-ID: <132393.merged.1627894786@nixpkgs.nixlore.dev>
-In-Reply-To: <132393@nixpkgs.nixlore.dev>
-References: <132393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chia-plotter: init
+Date: Mon, 02 Aug 2021 09:00:19 +0000
+Message-ID: <132215.rc680797763@nixpkgs.nixlore.dev>
+In-Reply-To: <132215.rc680750201@nixpkgs.nixlore.dev>
+References: <132215@nixpkgs.nixlore.dev> <132215.rc680750201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132393
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132215#discussion_r680797763
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2aac2ccfe79035d697b348da952c6d37148ac88.
+> diff --git a/pkgs/applications/blockchains/chia-plotter/default.nix b/pkgs/applications/blockchains/chia-plotter/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  buildInputs = [ libsodium.dev ];
+> +
+> +  # These flags come from the upstream build script:
+> +  # https://github.com/madMAx43v3r/chia-plotter/blob/974d6e5f1440f68c48492122ca33828a98864dfc/make_devel.sh#L7
+
+Sure. They build already if you remove the flags but it's fine either way.
