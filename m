@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-cli: init 20200106
-Date: Mon, 02 Aug 2021 09:06:34 +0000
-Message-ID: <131275.rc680802100@nixpkgs.nixlore.dev>
-In-Reply-To: <131275.rc676027783@nixpkgs.nixlore.dev>
-References: <131275@nixpkgs.nixlore.dev> <131275.rc676027783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] binutils: apply R_ARM_COPY.patch only when cross-compiling to armv7l
+Date: Mon, 02 Aug 2021 09:39:58 +0000
+Message-ID: <131554.c890882467@nixpkgs.nixlore.dev>
+In-Reply-To: <131554@nixpkgs.nixlore.dev>
+References: <131554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131275#discussion_r680802100
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131554#issuecomment-890882467
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +stdenv.mkDerivation {
-> +  pname = "telegram-cli";
-> +  version = "20200106";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "kenorb-contrib";
-> +    repo = "tg";
-> +    rev = "e63c9ddcf391de7f131c5d0849713b2fe14fef11";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes, `refs/tags/20200106` works, I still wonder why `20200106` doesn't.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/392
