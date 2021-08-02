@@ -1,24 +1,25 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Session messenger (previously known as LOKI, Signal messenger fork)
-Date: Mon, 02 Aug 2021 18:17:16 +0000
-Message-ID: <132439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] captive-browser: 2019-04-16 -> 2021-08-01
+Date: Mon, 02 Aug 2021 18:20:38 +0000
+Message-ID: <132353.c891235807@nixpkgs.nixlore.dev>
+In-Reply-To: <132353@nixpkgs.nixlore.dev>
+References: <132353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132439
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132353#issuecomment-891235807
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Session, previously known as LOKI is as Signal messenger fork which some additional features. It supports username registration and is able to run decentralized.
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-**Metadata**
-
-* homepage URL: https://getsession.org/
-* source URL: https://github.com/oxen-io/session-desktop
-* license: gpl3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132439
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-132353-to-release-21.05 origin/release-21.05
+cd .worktree/backport-132353-to-release-21.05
+git checkout -b backport-132353-to-release-21.05
+ancref=$(git merge-base 151c2f5a20c8d03a168242af18225f46786ef7c1 bee0468d7ba37fffc19d509eaffdd49bf30ed9e1)
+git cherry-pick -x $ancref..bee0468d7ba37fffc19d509eaffdd49bf30ed9e1
+```
