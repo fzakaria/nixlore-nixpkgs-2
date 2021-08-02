@@ -1,15 +1,27 @@
-From: "zanculmarktum" <zanculmarktum@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] kbd: update search-paths.patch
-Date: Mon, 02 Aug 2021 12:31:44 +0000
-Message-ID: <131214.c890987548@nixpkgs.nixlore.dev>
-In-Reply-To: <131214@nixpkgs.nixlore.dev>
-References: <131214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-cli: init 20200106
+Date: Mon, 02 Aug 2021 13:52:24 +0000
+Message-ID: <131275.rc680990091@nixpkgs.nixlore.dev>
+In-Reply-To: <131275.rc680794332@nixpkgs.nixlore.dev>
+References: <131275@nixpkgs.nixlore.dev> <131275.rc680794332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131214#issuecomment-890987548
-X-GitHub-Login: zanculmarktum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131275#discussion_r680990091
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what about this other [commit](https://github.com/NixOS/nixpkgs/pull/125704/commits/88fbddc149cc27eff53ba5846923b41937d617b4) (that contains test)?
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    pkg-config
+> +    makeWrapper
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 ./bin/telegram-cli $out/bin/telegram-wo-key
+> +    install -Dm644 ./tg-server.pub -t $out/share
+
+Done. Also altered names  (add '-cli' and from 'wo-key' to 'keyless').
