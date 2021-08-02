@@ -1,29 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djv: init at 2.0.8-unstable-2021-07-31
-Date: Mon, 02 Aug 2021 06:17:48 +0000
-Message-ID: <132309.rc680681221@nixpkgs.nixlore.dev>
-In-Reply-To: <132309.patch.41d6e94bdf9f@nixpkgs.nixlore.dev>
-References: <132309@nixpkgs.nixlore.dev> <132309.patch.41d6e94bdf9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgpd: 2.29.0 -> 2.30.0
+Date: Mon, 02 Aug 2021 06:23:04 +0000
+Message-ID: <132382.c890755935@nixpkgs.nixlore.dev>
+In-Reply-To: <132382@nixpkgs.nixlore.dev>
+References: <132382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132309#discussion_r680681221
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132382#issuecomment-890755935
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/djv/default.nix b/pkgs/applications/graphics/djv/default.nix
-> @@ -0,0 +1,168 @@
-> [...]
-> +    sha256 = "1qgia6vqb6fhyfj8w925xl6k6zidrp2gj5f32bpi94lwwhi6p9pd";
-> +  };
-> +
-> +  fseqSrc = fetchFromGitHub {
-> +    owner = "darbyjohnston";
-> +    repo = "fseq";
-> +
-> +    # DJV just pulls in the tip of the fseq master branch.
+Result of `nixpkgs-review pr 132382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I did not understand this comment.
+  1 package built:
 
-Do DJV uses vendoring or something like?
+- gobgpd
