@@ -1,15 +1,21 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authy: 1.8.3 -> 1.8.4
-Date: Mon, 02 Aug 2021 06:29:20 +0000
-Message-ID: <131746.merged.1627885760@nixpkgs.nixlore.dev>
-In-Reply-To: <131746@nixpkgs.nixlore.dev>
-References: <131746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] bash: default to 5
+Date: Mon, 02 Aug 2021 06:52:33 +0000
+Message-ID: <131681.c890769867@nixpkgs.nixlore.dev>
+In-Reply-To: <131681@nixpkgs.nixlore.dev>
+References: <131681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131746
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681#issuecomment-890769867
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ba595bd82781705a9fb3c50ca41b22103f69e0a.
+I've found 2 previous attempt and one person suggested a solution
+https://github.com/NixOS/nixpkgs/pull/108101
+
+second attempt is older and just like mine so far
+https://github.com/NixOS/nixpkgs/pull/53687
+
+I'm trying the fix documented in the first link. In bash 5 the behavior of `read -N 0` has changed and that was not documented anywhere. I'm testing this on local, I will push the commit after.
