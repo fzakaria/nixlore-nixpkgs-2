@@ -1,17 +1,15 @@
-From: "bhepple" <bhepple@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mark wshowkeys as broken or drop
-Date: Sun, 01 Aug 2021 22:41:01 +0000
-Message-ID: <129362.c890598408@nixpkgs.nixlore.dev>
-In-Reply-To: <129362@nixpkgs.nixlore.dev>
-References: <129362@nixpkgs.nixlore.dev>
+Subject: Re: firefox-unwrapped times out on Hydra for aarch64-linux
+Date: Mon, 02 Aug 2021 10:50:34 +0000
+Message-ID: <129115.c890927082@nixpkgs.nixlore.dev>
+In-Reply-To: <129115@nixpkgs.nixlore.dev>
+References: <129115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129362#issuecomment-890598408
-X-GitHub-Login: bhepple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129115#issuecomment-890927082
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a new repo with a fix for this at https://github.com/ammgws/wshowkeys
-
-Discussion at https://www.reddit.com/r/swaywm/comments/ovfzpv/new_custodianmaintainerbugfix_needed_for_wshowkeys/
+https://hydra.nixos.org/build/149096510
