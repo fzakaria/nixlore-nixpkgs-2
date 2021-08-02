@@ -1,32 +1,34 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfstests: replace name with pname&version
-Date: Mon, 02 Aug 2021 09:43:39 +0000
-Message-ID: <132400.patch.ed3e73f08cb4@nixpkgs.nixlore.dev>
-In-Reply-To: <132400@nixpkgs.nixlore.dev>
-References: <132400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] recutils: replace name with pname&version
+Date: Mon, 02 Aug 2021 09:43:44 +0000
+Message-ID: <132401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132400/commits/ed3e73f08cb44e5f7a1d16d447bb0138fb5103b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132401
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/xfstests/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+#103997
 
-diff --git a/pkgs/tools/misc/xfstests/default.nix b/pkgs/tools/misc/xfstests/default.nix
-index 769e23c389c7..a35b57626110 100644
---- a/pkgs/tools/misc/xfstests/default.nix
-+++ b/pkgs/tools/misc/xfstests/default.nix
-@@ -4,7 +4,8 @@
- , time, util-linux, which, writeScript, xfsprogs, runtimeShell }:
- 
- stdenv.mkDerivation {
--  name = "xfstests-2019-09-08";
-+  pname = "xfstests";
-+  version = "unstable-2019-09-08";
- 
-   src = fetchgit {
-     url = "git://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132401
+base-commit: 9b06d00d8b586157cd24eee88aa7fd23d9ba56af
