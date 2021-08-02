@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos/captive-browser: fix startup
-Date: Mon, 02 Aug 2021 20:19:56 +0000
-Message-ID: <132440.merged.1627935596@nixpkgs.nixlore.dev>
-In-Reply-To: <132440@nixpkgs.nixlore.dev>
-References: <132440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: rust: improve documentation on cargoLock.lockFile
+Date: Mon, 02 Aug 2021 20:23:09 +0000
+Message-ID: <132351.merged.1627935789@nixpkgs.nixlore.dev>
+In-Reply-To: <132351@nixpkgs.nixlore.dev>
+References: <132351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132440
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132351
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as bbd7696843ae80fb2aa8b8e32cb322e8fc30fcf5.
+Merged into master as 5f31fe07cc9d748b9069c254f71e311b772e0c06.
