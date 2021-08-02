@@ -1,31 +1,33 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] postscript-lexmark: remove phases
-Date: Mon, 02 Aug 2021 19:21:39 +0000
-Message-ID: <132446.patch.c07e7d877b6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gutenprint-bin: deprecate phases
+Date: Mon, 02 Aug 2021 19:21:40 +0000
+Message-ID: <132446.patch.b3cda4163a0a@nixpkgs.nixlore.dev>
 In-Reply-To: <132446@nixpkgs.nixlore.dev>
 References: <132446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132446/commits/c07e7d877b6adfbaef07946b9719ea6e30a86293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132446/commits/b3cda4163a0a53ceb83cab26258c234c4ee1e6c4
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/drivers/postscript-lexmark/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/misc/drivers/gutenprint/bin.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/drivers/postscript-lexmark/default.nix b/pkgs/misc/drivers/postscript-lexmark/default.nix
-index ebc6439dd5ca..64a38239a9b0 100644
---- a/pkgs/misc/drivers/postscript-lexmark/default.nix
-+++ b/pkgs/misc/drivers/postscript-lexmark/default.nix
-@@ -13,8 +13,6 @@ stdenv.mkDerivation {
+diff --git a/pkgs/misc/drivers/gutenprint/bin.nix b/pkgs/misc/drivers/gutenprint/bin.nix
+index 58b77cb91071..891421d3312c 100644
+--- a/pkgs/misc/drivers/gutenprint/bin.nix
++++ b/pkgs/misc/drivers/gutenprint/bin.nix
+@@ -34,7 +34,9 @@ stdenv.mkDerivation {
  
-   nativeBuildInputs = [ rpmextract ];
+   buildInputs = [ rpm cpio ];
  
--  phases = [ "unpackPhase" "installPhase"];
--
-   sourceRoot = ".";
+-  phases = "buildPhase";
++  dontUnpack = true;
++  dontInstall = true;
++  dontFixup = true;
  
-   unpackPhase = ''
+   libPath = lib.makeLibraryPath [ stdenv.cc.cc zlib ];
+ 
