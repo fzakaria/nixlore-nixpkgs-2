@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acme-sh: 2.9.0 -> 3.0.0
-Date: Mon, 02 Aug 2021 09:02:58 +0000
-Message-ID: <132396.patch.48642977c571@nixpkgs.nixlore.dev>
-In-Reply-To: <132396@nixpkgs.nixlore.dev>
-References: <132396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tools/networking: replace name with pname&version
+Date: Mon, 02 Aug 2021 09:06:59 +0000
+Message-ID: <132341.rc680802344@nixpkgs.nixlore.dev>
+In-Reply-To: <132341.rc680791196@nixpkgs.nixlore.dev>
+References: <132341@nixpkgs.nixlore.dev> <132341.rc680791196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132396/commits/48642977c571fc2f496bf5b738ebc3a2cb76b005
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132341#discussion_r680802344
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/acme.sh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/vde2/default.nix b/pkgs/tools/networking/vde2/default.nix
+> @@ -1,10 +1,11 @@
+> [...]
+> -  name = "vde2-2.3.2";
+> +  pname = "vde2";
+> +  version = "2.3.2";
+>  
+>    src = fetchurl {
+> -    url = "mirror://sourceforge/vde/vde2/2.3.1/${name}.tar.gz";
+> +    url = "mirror://sourceforge/vde/vde2/${version}/vde2-${version}.tar.gz";
+>      sha256 = "14xga0ib6p1wrv3hkl4sa89yzjxv7f1vfqaxsch87j6scdm59pr2";
 
-diff --git a/pkgs/tools/admin/acme.sh/default.nix b/pkgs/tools/admin/acme.sh/default.nix
-index 83d4387bd359..efa565bc3e70 100644
---- a/pkgs/tools/admin/acme.sh/default.nix
-+++ b/pkgs/tools/admin/acme.sh/default.nix
-@@ -2,13 +2,13 @@
-   unixtools, dnsutils, coreutils, gnugrep, gnused }:
- stdenv.mkDerivation rec {
-   pname = "acme.sh";
--  version = "2.9.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Neilpang";
-     repo = "acme.sh";
-     rev = version;
--    sha256 = "sha256-BSKqfj8idpE4OV8/EJkCFo5i1vq/aEde/moqJcwuDvk=";
-+    sha256 = "sha256-KWSDAHzvNl8Iao13OV/ExRoKqkc9nouWim+bAN1V+Jo=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+i tested it and the hash is correct
