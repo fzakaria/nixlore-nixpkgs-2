@@ -1,33 +1,33 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] autosuspend: init at 3.1.3
-Date: Mon, 02 Aug 2021 19:07:01 +0000
-Message-ID: <132407.rc681205679@nixpkgs.nixlore.dev>
-In-Reply-To: <132407.rc680948550@nixpkgs.nixlore.dev>
-References: <132407@nixpkgs.nixlore.dev> <132407.rc680948550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icewm: 2.3.4 -> 2.6.0
+Date: Mon, 02 Aug 2021 19:09:19 +0000
+Message-ID: <132444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132407#discussion_r681205679
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132444
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/autosuspend.nix b/nixos/modules/services/misc/autosuspend.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  config = mkIf cfg.enable {
-> +    environment.etc."autosuspend.conf".source =
-> +      settingsFormat.generate "autosuspend-conf.ini" cfg.settings;
-> +
-> +    environment.etc."autosuspend-logging.conf".source =
-> +      settingsFormat.generate "autosuspend-logging-conf.ini" cfg.loggingSettings;
-> +
-> +    systemd.services.autosuspend = {
+###### Motivation for this change
 
-```
-systemd = {
-  packages = [ pkgs.autosuspend ];
-  # https://github.com/NixOS/nixpkgs/issues/81138
-  services.autosuspend.wantedBy = [ "multi-user.target" ];
-};
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132444
+base-commit: 0d0a612f404ec5ce1bb0bec081812417563fb4eb
