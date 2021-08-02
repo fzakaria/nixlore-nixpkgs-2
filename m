@@ -1,30 +1,15 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.emoji: 1.4.1 -> 1.4.2
-Date: Mon, 02 Aug 2021 08:33:02 +0000
-Message-ID: <132298.c890837834@nixpkgs.nixlore.dev>
+Date: Mon, 02 Aug 2021 08:33:08 +0000
+Message-ID: <132298.merged.1627893188@nixpkgs.nixlore.dev>
 In-Reply-To: <132298@nixpkgs.nixlore.dev>
 References: <132298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132298#issuecomment-890837834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132298
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132298` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- home-assistant
-- octoprint
-
-  7 packages built:
-
-- ntfy
-- opsdroid
-- python38Packages.emoji
-- python38Packages.locationsharinglib
-- python39Packages.emoji
-- python39Packages.locationsharinglib
-- terraform-compliance
+Merged into master as 90815aa00aff4f6eab702a1bb74aedae0a11999c.
