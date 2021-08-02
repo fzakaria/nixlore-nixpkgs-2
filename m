@@ -1,40 +1,33 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] linux: 5.13.6 -> 5.13.7
-Date: Mon, 02 Aug 2021 22:49:01 +0000
-Message-ID: <132471.patch.b4aa8884d19a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] linux_latest-libre: 18191 -> 18210
+Date: Mon, 02 Aug 2021 22:49:02 +0000
+Message-ID: <132471.patch.e56d304d73b5@nixpkgs.nixlore.dev>
 In-Reply-To: <132471@nixpkgs.nixlore.dev>
 References: <132471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132471/commits/b4aa8884d19a3a10a57b836a089d0000188f284c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132471/commits/e56d304d73b5415b8b08a91e04dc6807160bc84b
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.13.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.13.nix b/pkgs/os-specific/linux/kernel/linux-5.13.nix
-index bece15821a89..2f2dc1516b21 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.13.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.13.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.13.6";
-+  version = "5.13.7";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,7 +13,7 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0xjjl8dmilp425b1cp977v26qxlg1147gh54kni949pzxwh1fb56";
-+    sha256 = "0fg41dv62vsnv2hywym15zz0n08rhdzwqvcarspm9r5gac85c7pr";
-   };
- 
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_13 ];
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index f02c1ad12504..854218f74d83 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchsvn, linux
+ , scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "18191";
+-    sha256 = "0ggaccg7z540kh5if48v6sjy39xllzvznqx5srvrlycrs2r89iyr";
++    rev = "18210";
++    sha256 = "1vp3d44ha68hhhk13g86j9lk0isfwqfkk1rbm0gihzjjzvpkxbab";
+   }
+ , ...
+ }:
