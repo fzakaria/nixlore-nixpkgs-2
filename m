@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: make versions in /etc/os-release less verbose
-Date: Mon, 02 Aug 2021 08:39:31 +0000
-Message-ID: <131967.merged.1627893571@nixpkgs.nixlore.dev>
-In-Reply-To: <131967@nixpkgs.nixlore.dev>
-References: <131967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker-miners: drop libgrss
+Date: Mon, 02 Aug 2021 08:45:03 +0000
+Message-ID: <131697.c890845276@nixpkgs.nixlore.dev>
+In-Reply-To: <131697@nixpkgs.nixlore.dev>
+References: <131697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131967
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131697#issuecomment-890845276
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ef4a1e62aa83b12aab6d0fbff8586f450584b48.
+Yup, and patched/backported in the other PR too now.
+
+I don't quite understand what the ofborg failure is, could someone help me/point me in the right direction?
