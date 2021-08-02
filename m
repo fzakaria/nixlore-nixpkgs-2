@@ -1,29 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.0.8 -> 3.1.0
-Date: Mon, 02 Aug 2021 08:04:07 +0000
-Message-ID: <132390.c890812747@nixpkgs.nixlore.dev>
-In-Reply-To: <132390@nixpkgs.nixlore.dev>
-References: <132390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djv: init at 2.0.8-unstable-2021-07-31
+Date: Mon, 02 Aug 2021 08:05:26 +0000
+Message-ID: <132309.rc680754219@nixpkgs.nixlore.dev>
+In-Reply-To: <132309.rc680681221@nixpkgs.nixlore.dev>
+References: <132309@nixpkgs.nixlore.dev> <132309.rc680681221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132390#issuecomment-890812747
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132309#discussion_r680754219
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132390` at 2afe544f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/graphics/djv/default.nix b/pkgs/applications/graphics/djv/default.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +    sha256 = "1qgia6vqb6fhyfj8w925xl6k6zidrp2gj5f32bpi94lwwhi6p9pd";
+> +  };
+> +
+> +  fseqSrc = fetchFromGitHub {
+> +    owner = "darbyjohnston";
+> +    repo = "fseq";
+> +
+> +    # DJV just pulls in the tip of the fseq master branch.
 
-  2 packages built successfully:
-
-- knot-dns
-- knot-resolver
-
---------
-
-Result of `nixpkgs-review pr 132390` at 2afe544f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- knot-dns
-- knot-resolver
+The DJV build system pulls in some dependencies via CMake external projects functionality directly from Git.
