@@ -1,51 +1,20 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Modprobe completion doesn't work in zsh
-Date: Mon, 02 Aug 2021 07:05:21 +0000
-Message-ID: <132387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] modules/gitea: use gitea to refresh hooks and keys
+Date: Mon, 02 Aug 2021 07:18:38 +0000
+Message-ID: <132388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132387
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132388
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`modprobe` completion is broken in zsh.
+Bot-based backport to `release-21.05`, triggered by a label in #129861.
 
-### Steps To Reproduce
-Type `modprobe ` and then press TAB (or whatever triggers completion). You will see:
-```
-➜ modprobe
-_modutils:102: no such file or directory: /lib/modules/5.13.5-zen1/modules.alias
-_modutils:102: no such file or directory: /lib/modules/5.13.5-zen1/modules.alias
-_modutils:102: no such file or directory: /lib/modules/5.13.5-zen1/modules.alias
-```
-
-### Expected behavior
-Completion shows list of available modules.
-
-### Notify maintainers
-@pSub
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.5-zen1, NixOS, 21.05.20210731.11c6620 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
- - channels(root): `"nixos-21.05.1970.11c662074e2"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132387
+GitHub: https://github.com/NixOS/nixpkgs/pull/132388
+base-commit: 74e2faf5965a12e8fa5cff799b1b19c6cd26b0e3
