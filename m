@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dialog: 1.3-20210324 -> 1.3-20210621
-Date: Mon, 02 Aug 2021 00:21:59 +0000
-Message-ID: <132281.merged.1627863719@nixpkgs.nixlore.dev>
-In-Reply-To: <132281@nixpkgs.nixlore.dev>
-References: <132281@nixpkgs.nixlore.dev>
+Subject: Re: Shutter fails to build.
+Date: Mon, 02 Aug 2021 00:23:23 +0000
+Message-ID: <132324.c890617735@nixpkgs.nixlore.dev>
+In-Reply-To: <132324@nixpkgs.nixlore.dev>
+References: <132324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132281
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132324#issuecomment-890617735
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a22c805af02ec92b679c52b2c6c0cf8a838f015.
+> 'shutter' is outdated in nixpkgs, perhaps we should start with a package update.
+
+I'll update shutter but will make the pr after the above pr has been merged
