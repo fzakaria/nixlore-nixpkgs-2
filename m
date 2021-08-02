@@ -1,55 +1,39 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] aspell: deprecate phases
+Subject: [PATCH 0/1] libsigrok_0_3: fix
 Date: Mon, 02 Aug 2021 20:17:17 +0000
-Message-ID: <132449.patch.e7a35cdb31f8@nixpkgs.nixlore.dev>
-In-Reply-To: <132449@nixpkgs.nixlore.dev>
-References: <132449@nixpkgs.nixlore.dev>
+Message-ID: <132450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132449/commits/e7a35cdb31f84152b0090f653ae9bba50dd73082
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132450
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aspell/dictionaries.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Apparently we have an old-version override and it doesn't make the bindings at all, so only run the `installCheck` when we know it should succeed.
 
-diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
-index 3923416c4a35..81f4bb6c2dce 100644
---- a/pkgs/development/libraries/aspell/dictionaries.nix
-+++ b/pkgs/development/libraries/aspell/dictionaries.nix
-@@ -153,7 +153,7 @@ let
-         }
-       '';
- 
--      phases = [ "preBuild" "buildPhase" "installPhase" ];
-+      dontUnpack = true;
-     } // args);
- 
- in rec {
-@@ -905,7 +905,11 @@ in rec {
- 
-     langInputs = [ en ];
- 
--    buildPhase = "cat $src | aspell-affix en-computers --dont-validate-words --lang=en";
-+    buildPhase = ''
-+      runHook preBuild
-+      cat $src | aspell-affix en-computers --dont-validate-words --lang=en
-+      runHook postBuild
-+    '';
-     installPhase = "aspell-install en-computers";
- 
-     meta = {
-@@ -930,8 +934,10 @@ in rec {
-     langInputs = [ en ];
- 
-     buildPhase = ''
-+      runHook preBuild
-       cat $src1 | aspell-plain en_US-science --dont-validate-words --lang=en
-       cat $src2 | aspell-plain en_GB-science --dont-validate-words --lang=en
-+      runHook postBuild
-     '';
-     installPhase = "aspell-install en_US-science en_GB-science";
- 
+###### Motivation for this change
+
+Apparently we have an old-version override and it doesn't make the bindings at all, so only run the `installCheck` when we know it should succeed.
+
+TOTH @eadwu for noticing.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132450
+base-commit: 48ea8eb813131a9fb3b0ebf37816b3a94dbf2a6f
