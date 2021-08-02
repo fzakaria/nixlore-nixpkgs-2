@@ -1,21 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tools/{text/typesetting}: replace name with pname&version
-Date: Mon, 02 Aug 2021 15:23:51 +0000
-Message-ID: <131709.c891115922@nixpkgs.nixlore.dev>
-In-Reply-To: <131709@nixpkgs.nixlore.dev>
-References: <131709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 14.1.0 -> 14.1.1
+Date: Mon, 02 Aug 2021 15:31:43 +0000
+Message-ID: <131952.c891121651@nixpkgs.nixlore.dev>
+In-Reply-To: <131952@nixpkgs.nixlore.dev>
+References: <131952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131709#issuecomment-891115922
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131952#issuecomment-891121651
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for rebasing, you can do:
-```
-common=$(git merge-base origin/master origin/staging)
-git rebase --onto=$common HEAD~4 # or however many commits you want to carry over
-git push ... ... --force
-```
-then change the base branch to the relevant branch.
+> Does the test fail before this bump?
+
+Yes. This bump has nothing to do with it.
+
+> I'd prefer if we could keep the tests working. Worst case, comment out these lines in the PR here, and link to the other issue.
+
+Will do
