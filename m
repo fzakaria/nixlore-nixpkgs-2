@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.caribou: add patch for CVE-2021-3567
-Date: Mon, 02 Aug 2021 18:29:22 +0000
-Message-ID: <132323.c891240945@nixpkgs.nixlore.dev>
-In-Reply-To: <132323@nixpkgs.nixlore.dev>
-References: <132323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djv: init at 2.0.8-unstable-2021-07-31
+Date: Mon, 02 Aug 2021 18:31:37 +0000
+Message-ID: <132309.rc681185420@nixpkgs.nixlore.dev>
+In-Reply-To: <132309.rc680681221@nixpkgs.nixlore.dev>
+References: <132309@nixpkgs.nixlore.dev> <132309.rc680681221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132323#issuecomment-891240945
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132309#discussion_r681185420
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(aha! noticed that the "modern vala" support was a simple single line fix: https://gitlab.gnome.org/GNOME/caribou/-/commit/76fbd11575f918fc898cb0f5defe07f67c11ec38 which I've now included)
+> diff --git a/pkgs/applications/graphics/djv/default.nix b/pkgs/applications/graphics/djv/default.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +    sha256 = "1qgia6vqb6fhyfj8w925xl6k6zidrp2gj5f32bpi94lwwhi6p9pd";
+> +  };
+> +
+> +  fseqSrc = fetchFromGitHub {
+> +    owner = "darbyjohnston";
+> +    repo = "fseq";
+> +
+> +    # DJV just pulls in the tip of the fseq master branch.
+
+I've tried to clarify the comment.
