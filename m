@@ -1,29 +1,20 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: disable tests broken on aarch64-darwin
-Date: Mon, 02 Aug 2021 15:56:28 +0000
-Message-ID: <132422.c891138642@nixpkgs.nixlore.dev>
-In-Reply-To: <132422@nixpkgs.nixlore.dev>
-References: <132422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] enableRedistributableFirmware: add rtw89-firmware
+Date: Mon, 02 Aug 2021 15:56:41 +0000
+Message-ID: <132432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132422#issuecomment-891138642
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132432
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132422` at 895ce97e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.05`, triggered by a label in #132431.
 
-  2 packages built successfully:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- knot-dns
-- knot-resolver
-
---------
-
-Result of `nixpkgs-review pr 132422` at 895ce97e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- knot-dns
-- knot-resolver
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132432
+base-commit: 4280aed6fe298342b9db037c87f5afcd16d15f44
