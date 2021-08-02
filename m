@@ -1,23 +1,52 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc 8.x: fix cross compilation to windows
-Date: Mon, 02 Aug 2021 03:30:25 +0000
-Message-ID: <132199.rc680631095@nixpkgs.nixlore.dev>
-In-Reply-To: <132199.rc680348980@nixpkgs.nixlore.dev>
-References: <132199@nixpkgs.nixlore.dev> <132199.rc680348980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disfetch: 2.2 -> 2.7
+Date: Mon, 02 Aug 2021 03:53:12 +0000
+Message-ID: <132378.c890691029@nixpkgs.nixlore.dev>
+In-Reply-To: <132378@nixpkgs.nixlore.dev>
+References: <132378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199#discussion_r680631095
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132378#issuecomment-890691029
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
-> @@ -122,7 +124,7 @@ let
->    # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
->    # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
->    # see #84670 and #49071 for more background.
-> -  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl);
-> +  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl && !targetPlatform.isWindows);
+Result of `nixpkgs-review pr 132378` at 09dd17ea run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That is the platform binutils runs on, not the one it targets.
+  1 package built successfully:
+
+- disfetch
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/disfetch/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 132378` at 09dd17ea run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- disfetch
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/disfetch/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
