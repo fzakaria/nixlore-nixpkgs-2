@@ -1,70 +1,34 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-ls: 0.19.1 -> 0.20.0
-Date: Mon, 02 Aug 2021 13:21:34 +0000
-Message-ID: <132413.patch.463edc0d4075@nixpkgs.nixlore.dev>
-In-Reply-To: <132413@nixpkgs.nixlore.dev>
-References: <132413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matcha-gtk-theme: 2021-07-20 -> 2021-08-02
+Date: Mon, 02 Aug 2021 13:22:07 +0000
+Message-ID: <132414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132413/commits/463edc0d407550ee38254ccb2e088e4bef10e6f6
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132414
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/terraform-ls/default.nix       | 31 +++++++------------
- 1 file changed, 11 insertions(+), 20 deletions(-)
+###### Motivation for this change
+Version bump
 
-diff --git a/pkgs/development/tools/misc/terraform-ls/default.nix b/pkgs/development/tools/misc/terraform-ls/default.nix
-index 86afbcc9421a..75b75733af6a 100644
---- a/pkgs/development/tools/misc/terraform-ls/default.nix
-+++ b/pkgs/development/tools/misc/terraform-ls/default.nix
-@@ -2,36 +2,27 @@
- 
- buildGoModule rec {
-   pname = "terraform-ls";
--  version = "0.19.1";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ag8Dq3lhLoKE4rgrnWLHtKRHEnw/ytyXI+pRt5CgZJI=";
-+    sha256 = "sha256-G1i5SS1BY+h8qPPjrZ9HCnKX3o2VkwvpeHPNxW6rnuI=";
-   };
--  vendorSha256 = "sha256-/lpjlThr6HPkuJ6om9ifBsdsh0x4kVXM6PAonk7GJCY=";
-+  vendorSha256 = "sha256-nRElOa9IQ31Wh01wTFM6pazDYFnmR06vkU4CI8Gx4Vw=";
- 
-   ldflags = [ "-s" "-w" "-X main.version=v${version}" "-X main.prerelease=" ];
- 
--  preCheck = ''
--    # Remove tests that requires networking
--    rm internal/terraform/exec/exec_test.go
--  '' + lib.optionalString stdenv.isAarch64 ''
--    # Not all test failures have tracking issues as HashiCorp do not have
--    # aarch64 testing infra easily available, see issue 549 below.
-+  # There's a mixture of tests that use networking and several that fail on aarch64
-+  doCheck = false;
- 
--    # Remove file that contains `TestLangServer_workspaceExecuteCommand_modules_multiple`
--    # which fails on aarch64: https://github.com/hashicorp/terraform-ls/issues/549
--    rm internal/langserver/handlers/execute_command_modules_test.go
--
--    # `TestModuleManager_ModuleCandidatesByPath` variants fail
--    rm internal/terraform/module/module_manager_test.go
--
--    # internal/terraform/module/module_ops_queue_test.go:17:15: undefined: testLogger
--    # internal/terraform/module/watcher_test.go:39:11: undefined: testLogger
--    # internal/terraform/module/watcher_test.go:79:14: undefined: testLogger
--    rm internal/terraform/module/{watcher_test,module_ops_queue_test}.go
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/terraform-ls --help
-+    $out/bin/terraform-ls version | grep "v${version}"
-+    runHook postInstallCheck
-   '';
- 
-   meta = with lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132414
+base-commit: e60aa920682611357194c3ee2a1952fe118e9979
