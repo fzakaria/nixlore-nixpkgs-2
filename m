@@ -1,42 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] headscale: 0.3.4 -> 0.3.6
-Date: Mon, 02 Aug 2021 05:33:11 +0000
-Message-ID: <132383.patch.a201a4877fea@nixpkgs.nixlore.dev>
-In-Reply-To: <132383@nixpkgs.nixlore.dev>
-References: <132383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.ImageMagick: 7.0.10 -> 7.0.11
+Date: Mon, 02 Aug 2021 05:40:51 +0000
+Message-ID: <132237.r719806242@nixpkgs.nixlore.dev>
+In-Reply-To: <132237@nixpkgs.nixlore.dev>
+References: <132237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132383/commits/a201a4877feaf177256a041e5be613df5222c9a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132237#pullrequestreview-719806242
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/headscale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/servers/headscale/default.nix b/pkgs/servers/headscale/default.nix
-index bece609fc4e0..c79d70e2617c 100644
---- a/pkgs/servers/headscale/default.nix
-+++ b/pkgs/servers/headscale/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "headscale";
--  version = "0.3.4";
-+  version = "0.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "juanfont";
-     repo = "headscale";
-     rev = "v${version}";
--    sha256 = "sha256-O8PJrowP9iDK4sQXHNi1eo44X/tRc7nyKZgJUB6fKC4=";
-+    sha256 = "sha256-cjaA62YRfZSbXwbW1pz51hc/opCLsN26GxWnBcVTvyE=";
+Thank you for fixing this package.
+
+The `pname` and the attribute name should be updated to `ImageMagick` instead
+of `PerlMagick` across nixpkgs to match the new CPAN name and the Perl module
+name.
+
+Also, the HDRI patch/configure step can now be removed with this new version:
+
+```patch
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index b0a1424fec5..bad31bf8f72 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -16978,11 +16978,6 @@ let
+     preConfigure =
+       ''
+         sed -i -e 's|my \$INC_magick = .*|my $INC_magick = "-I${pkgs.imagemagick.dev}/include/ImageMagick";|' Makefile.PL
+-
+-        # Enable HDRI support to match the native ImageMagick 7 defaults
+-        # See: https://github.com/ImageMagick/ImageMagick/issues/3402#issuecomment-801195538
+-        substituteInPlace Makefile.PL \
+-          --replace 'MAGICKCORE_HDRI_ENABLE=0' 'MAGICKCORE_HDRI_ENABLE=1'
+       '';
    };
- 
--  vendorSha256 = "sha256-0Lqr/tWk31S01vi21sG2gtlGouOhecL4u8ScKG0nWLo=";
-+  vendorSha256 = "sha256-3cGvp9hnajNJtvDn4K6fkCzLYrEFXQk9ZhQ4n+WnQEo=";
- 
-   # Ldflags are same as build target in the project's Makefile
-   # https://github.com/juanfont/headscale/blob/main/Makefile
+```
