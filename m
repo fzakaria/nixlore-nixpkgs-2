@@ -1,34 +1,36 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] recutils: replace name with pname&version
-Date: Mon, 02 Aug 2021 09:43:44 +0000
-Message-ID: <132401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] recutils: replace name with pname&version
+Date: Mon, 02 Aug 2021 09:43:45 +0000
+Message-ID: <132401.patch.3de5e226b26b@nixpkgs.nixlore.dev>
+In-Reply-To: <132401@nixpkgs.nixlore.dev>
+References: <132401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132401/commits/3de5e226b26b4fc661cfc6846fb7888cfd619329
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#103997
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132401
-base-commit: 9b06d00d8b586157cd24eee88aa7fd23d9ba56af
+ pkgs/tools/misc/recutils/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/recutils/default.nix b/pkgs/tools/misc/recutils/default.nix
+index 5453ab75a4a7..d6a5b517a84e 100644
+--- a/pkgs/tools/misc/recutils/default.nix
++++ b/pkgs/tools/misc/recutils/default.nix
+@@ -1,10 +1,11 @@
+ { fetchurl, lib, stdenv, emacs, curl, check, bc }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "recutils-1.8";
++  pname = "recutils";
++  version = "1.8";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/recutils/${name}.tar.gz";
++    url = "mirror://gnu/recutils/recutils-${version}.tar.gz";
+     sha256 = "14xiln4immfsw8isnvwvq0h23f6z0wilpgsc4qzabnrzb5lsx3nz";
+   };
+ 
