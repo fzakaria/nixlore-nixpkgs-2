@@ -1,53 +1,62 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] jitsi-meet-electron: format
-Date: Mon, 02 Aug 2021 07:39:03 +0000
-Message-ID: <132391.patch.7251411f95cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] QuickChick: format
+Date: Mon, 02 Aug 2021 07:39:04 +0000
+Message-ID: <132391.patch.a8f2d2ca7879@nixpkgs.nixlore.dev>
 In-Reply-To: <132391@nixpkgs.nixlore.dev>
 References: <132391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132391/commits/7251411f95cbaa92e12ad47025e4824035c36074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132391/commits/a8f2d2ca7879f5b1ecae9413d584936195ed01d2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/jitsi-meet-electron/default.nix       | 5 +----
- pkgs/top-level/all-packages.nix                              | 4 +++-
- 2 files changed, 4 insertions(+), 5 deletions(-)
+ .../coq-modules/QuickChick/default.nix           | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
-index a80e65482f0d..99f9f5aded99 100644
---- a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
-@@ -2,13 +2,10 @@
- , fetchurl
- , appimageTools
- , makeWrapper
--, electron_13
-+, electron
- , xorg
- }:
+diff --git a/pkgs/development/coq-modules/QuickChick/default.nix b/pkgs/development/coq-modules/QuickChick/default.nix
+index 3a629421d6b6..fcaaaac615e7 100644
+--- a/pkgs/development/coq-modules/QuickChick/default.nix
++++ b/pkgs/development/coq-modules/QuickChick/default.nix
+@@ -1,11 +1,11 @@
+ { lib, mkCoqDerivation, coq, ssreflect, coq-ext-lib, simple-io, version ? null }:
+-with lib;
+-let recent = versions.isGe "8.7" coq.coq-version; in
++
++let recent = lib.versions.isGe "8.7" coq.coq-version; in
+ mkCoqDerivation {
+   pname = "QuickChick";
+   owner = "QuickChick";
+   inherit version;
+-  defaultVersion = with versions; switch [ coq.coq-version ssreflect.version ] [
++  defaultVersion = with lib; with versions; lib.switch [ coq.coq-version ssreflect.version ] [
+       { cases = [ "8.13" pred.true  ]; out = "1.5.0"; }
+       { cases = [ "8.12" pred.true  ]; out = "1.4.0"; }
+       { cases = [ "8.11" pred.true  ]; out = "1.3.2"; }
+@@ -30,19 +30,19 @@ mkCoqDerivation {
+   release."20170512".sha256 = "033ch10i5wmqyw8j6wnr0dlbnibgfpr1vr0c07q3yj6h23xkmqpg";
+   releaseRev = v: "v${v}";
  
--let
--  electron = electron_13;
--in
- stdenv.mkDerivation rec {
-   pname = "jitsi-meet-electron";
-   version = "2.8.9";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fce2622ff95c..85859bc4ce21 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32601,7 +32601,9 @@ in
+-  preConfigure = optionalString recent
++  preConfigure = lib.optionalString recent
+     "substituteInPlace Makefile --replace quickChickTool.byte quickChickTool.native";
  
-   btcdeb = callPackage ../applications/blockchains/btcdeb { };
+   mlPlugin = true;
+-  extraBuildInputs = optional recent coq.ocamlPackages.num;
++  extraBuildInputs = lib.optional recent coq.ocamlPackages.num;
+   propagatedBuildInputs = [ ssreflect ]
+-    ++ optionals recent [ coq-ext-lib simple-io ]
+-    ++ optional  recent coq.ocamlPackages.ocamlbuild;
++    ++ lib.optionals recent [ coq-ext-lib simple-io ]
++    ++ lib.optional recent coq.ocamlPackages.ocamlbuild;
+   extraInstallFlags = [ "-f Makefile.coq" ];
  
--  jitsi-meet-electron = callPackage ../applications/networking/instant-messengers/jitsi-meet-electron { };
-+  jitsi-meet-electron = callPackage ../applications/networking/instant-messengers/jitsi-meet-electron {
-+    electron = electron_13;
-+  };
+   enableParallelBuilding = false;
  
-   zenstates = callPackage ../os-specific/linux/zenstates {};
- 
+-  meta = {
++  meta = with lib; {
+     description = "Randomized property-based testing plugin for Coq; a clone of Haskell QuickCheck";
+     maintainers = with maintainers; [ jwiegley ];
+   };
