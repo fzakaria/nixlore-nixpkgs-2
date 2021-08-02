@@ -1,35 +1,42 @@
-From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
+From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kratos: 0.6.0-alpha.2 -> 0.7.1-alpha.1
-Date: Mon, 02 Aug 2021 09:35:20 +0000
-Message-ID: <132399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kratos: update to 0.7.1-alpha.1
+Date: Mon, 02 Aug 2021 09:35:21 +0000
+Message-ID: <132399.patch.66658df95061@nixpkgs.nixlore.dev>
+In-Reply-To: <132399@nixpkgs.nixlore.dev>
+References: <132399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132399/commits/66658df95061ab1070c9a98b6cf8b04775e31d8b
 X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to a new version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132399
-base-commit: f3c209b7a95f8a620d829c661e97e8996a536493
+ pkgs/applications/misc/kratos/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/kratos/default.nix b/pkgs/applications/misc/kratos/default.nix
+index 65b32c458638..8912a0e71e5c 100644
+--- a/pkgs/applications/misc/kratos/default.nix
++++ b/pkgs/applications/misc/kratos/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "kratos";
+-  version = "0.6.0-alpha.2";
++  version = "0.7.1-alpha.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ory";
+     repo = "kratos";
+     rev = "v${version}";
+-    sha256 = "0zg6afzqi5fmr7hmy1cd7fknd1bcplz3h0f7z67l75v8k2n73md1";
++    sha256 = "0n0qjnwavr34g8b6vr000wgpbnmyq7n1grcy79cvzdrnc8jxkgxi";
+   };
+ 
+-  vendorSha256 = "16qg44k97l6719hib8vbv0j15x6gvs9d6738d2y990a2qiqbsqpw";
++  vendorSha256 = "14x2flimhvd2wdkajvsm5bqbqikgirynzxs27mzlx0bvhliv247s";
+ 
+   subPackages = [ "." ];
+ 
