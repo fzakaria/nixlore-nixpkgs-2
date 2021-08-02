@@ -1,33 +1,39 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tfk8s: 0.1.5 -> 0.1.6
-Date: Mon, 02 Aug 2021 06:52:45 +0000
-Message-ID: <132386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tfk8s: 0.1.5 -> 0.1.6
+Date: Mon, 02 Aug 2021 06:52:46 +0000
+Message-ID: <132386.patch.80e5563d5f26@nixpkgs.nixlore.dev>
+In-Reply-To: <132386@nixpkgs.nixlore.dev>
+References: <132386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132386/commits/80e5563d5f26629bd6013672e7c393461d8d56a6
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tfk8s: 0.1.5 -> 0.1.6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132386
-base-commit: 3ba595bd82781705a9fb3c50ca41b22103f69e0a
+ pkgs/tools/misc/tfk8s/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/tfk8s/default.nix b/pkgs/tools/misc/tfk8s/default.nix
+index d9c9ad0451bb..086a05c90169 100644
+--- a/pkgs/tools/misc/tfk8s/default.nix
++++ b/pkgs/tools/misc/tfk8s/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildGoModule rec {
+   pname = "tfk8s";
+-  version = "0.1.5";
++  version = "0.1.6";
+   tag = "v${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "jrhouston";
+     repo = "tfk8s";
+     rev = tag;
+-    sha256 = "sha256-T0zM2JOmzk8YyS3+De6yGwiwLgyb6Rwy6hT9b44wNxQ=";
++    sha256 = "sha256-pjgacKyOAlaFqHCKcLmjTl/uWpjMzkHH0UcaIEb+IZI=";
+   };
+ 
+   vendorSha256 = "sha256-eLPmghs05pMMtys97Ja7YGdVMZmMmiaFeMwzaWNxW0I=";
