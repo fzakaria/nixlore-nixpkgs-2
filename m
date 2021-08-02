@@ -1,34 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] knot-dns: disable tests broken on aarch64-darwin
-Date: Mon, 02 Aug 2021 14:33:31 +0000
-Message-ID: <132422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] knot-dns: disable tests broken on aarch64-darwin
+Date: Mon, 02 Aug 2021 14:33:32 +0000
+Message-ID: <132422.patch.895ce97eeadd@nixpkgs.nixlore.dev>
+In-Reply-To: <132422@nixpkgs.nixlore.dev>
+References: <132422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132422/commits/895ce97eeadded30c897022b1768b645df21501e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Upstream is aware but they don't have a fix yet.
-I'm not aware of NixPkgs being used for another platform affected by this (e.g. ppc64le).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I'm not aware of NixPkgs being used for another platform
+affected by this (e.g. ppc64le).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132422
-base-commit: 3d6bda95955e6e612f8906c4d594c62f6f88ec6a
+ pkgs/servers/dns/knot-dns/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index fb4efba383c0..d5f066106651 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -29,6 +29,12 @@ stdenv.mkDerivation rec {
+     ./runtime-deps.patch
+   ];
+ 
++  # Disable knotd journal tests on platforms that don't use 4k sysconf(_SC_PAGESIZE).
++  # The journal most likely works fine, but some of the tests currently don't.
++  postPatch = lib.optionalString (doCheck && stdenv.isDarwin && stdenv.isAarch64) ''
++    sed '/^\tknot\/test_journal\>/d' -i tests/Makefile.am
++  '';
++
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+   buildInputs = [
+     gnutls liburcu libidn2 libunistring
