@@ -1,48 +1,110 @@
-From: "klDen" <kl@kenzymele.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains-jdk: 11.0.10-b1427 -> 11_0_11-b1504.13
-Date: Mon, 02 Aug 2021 04:36:26 +0000
-Message-ID: <132379.patch.db5c790cfde4@nixpkgs.nixlore.dev>
-In-Reply-To: <132379@nixpkgs.nixlore.dev>
-References: <132379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cups/driver: deprecate phases
+Date: Mon, 02 Aug 2021 04:40:02 +0000
+Message-ID: <132365.c890708779@nixpkgs.nixlore.dev>
+In-Reply-To: <132365@nixpkgs.nixlore.dev>
+References: <132365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132379/commits/db5c790cfde40ed5df99c03e299efd9979ce7827
-X-GitHub-Login: klDen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132365#issuecomment-890708779
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The homepage has been updated.
----
- pkgs/development/compilers/jetbrains-jdk/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 132365` at 7900764a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index f3bd5d9f4a31..e36dedf3c875 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -2,12 +2,12 @@
- 
- openjdk11.overrideAttrs (oldAttrs: rec {
-   pname = "jetbrains-jdk";
--  version = "11.0.10-b1427";
-+  version = "11_0_11-b1504.13";
-   src = fetchFromGitHub {
-     owner = "JetBrains";
-     repo = "JetBrainsRuntime";
--    rev = "jb${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "sha256-2cn+FiFfGpp7CBeQMAASVZwTm6DOFaXaWxAL/nVC2Nk=";
-+    rev = "jb${version}";
-+    sha256 = "1xpgsgmmj5jp5qyw98hqmik6a7z3hfwmij023ij3qqymyj3nhm2i";
-   };
-   patches = [];
-   meta = with lib; {
-@@ -23,7 +23,7 @@ openjdk11.overrideAttrs (oldAttrs: rec {
-      JetBrains Runtime is not a certified build of OpenJDK. Please, use at
-      your own risk.
-     '';
--    homepage = "https://bintray.com/jetbrains/intellij-jdk/";
-+    homepage = "https://confluence.jetbrains.com/display/JBR/JetBrains+Runtime";
-     inherit (openjdk11.meta) license platforms mainProgram;
-     maintainers = with maintainers; [ edwtjo petabyteboy ];
-   };
+  1 package marked as broken and skipped:
+
+- mfcl8690cdwcupswrapper
+
+  5 packages built successfully:
+
+- cups-toshiba-estudio
+- mfcl2700dncupswrapper
+- mfcl2720dwcupswrapper
+- mfcl2720dwlpr
+- splix
+
+  8 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/misc/cups/drivers/mfcl2720dwcupswrapper/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/misc/cups/drivers/mfcl2720dwcupswrapper/default.nix:43:5:
+```
+   |
+43 |     license = lib.licenses.gpl2;
+   |     ^
+```
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/misc/cups/drivers/estudio/default.nix:14:3:
+```
+   |
+14 |   patchPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/misc/cups/drivers/mfcl2720dwlpr/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/misc/cups/drivers/mfcl2700dncupswrapper/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/misc/cups/drivers/splix/default.nix:49:5:
+```
+   |
+49 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/misc/cups/drivers/mfcl8690cdwcupswrapper/default.nix:17:3:
+```
+   |
+17 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/misc/cups/drivers/estudio/default.nix:21:3:
+```
+   |
+21 |   installPhase = ''
+   |   ^
+```
