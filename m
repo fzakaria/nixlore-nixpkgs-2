@@ -1,15 +1,15 @@
-From: "parthy" <parthy@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] virtualbox: 6.1.22 -> 6.1.26
-Date: Mon, 02 Aug 2021 09:15:46 +0000
-Message-ID: <132223.c890866622@nixpkgs.nixlore.dev>
-In-Reply-To: <132223@nixpkgs.nixlore.dev>
-References: <132223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tools/misc: replace name with pname&version
+Date: Mon, 02 Aug 2021 09:27:29 +0000
+Message-ID: <132359.c890874894@nixpkgs.nixlore.dev>
+In-Reply-To: <132359@nixpkgs.nixlore.dev>
+References: <132359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132223#issuecomment-890866622
-X-GitHub-Login: parthy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132359#issuecomment-890874894
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben The logs for those failed builds would be interesting, I could build it without problems.
+i prefer to identify the packages causing the massive rebuilds and separate them to get merged in `staging`. The rest still merge into `master`
