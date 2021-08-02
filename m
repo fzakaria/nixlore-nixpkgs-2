@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] knot-dns: only depend on libmnl on Linux
-Date: Mon, 02 Aug 2021 16:58:47 +0000
-Message-ID: <132436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] knot-dns: only depend on libmnl on Linux
+Date: Mon, 02 Aug 2021 16:58:48 +0000
+Message-ID: <132436.patch.18ed0855bace@nixpkgs.nixlore.dev>
+In-Reply-To: <132436@nixpkgs.nixlore.dev>
+References: <132436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132436/commits/18ed0855baceb757ef6f58101f62c4a8ddadb8ae
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 I didn't realize that it's only relevant for Linux,
 and it unnecessarily disabled builds for *-darwin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132436
-base-commit: 70e001f35cc363eb789ea0a04eff11b86c440ba3
+ pkgs/servers/dns/knot-dns/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index e6f17b599a28..34032aa3597e 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -40,12 +40,11 @@ stdenv.mkDerivation rec {
+     libiconv lmdb libintl
+     nghttp2 # DoH support in kdig
+     libmaxminddb # optional for geoip module (it's tiny)
+-    libmnl # required for knot >= 3.1
+     # without sphinx &al. for developer documentation
+     # TODO: add dnstap support?
+   ] ++ lib.optionals stdenv.isLinux [
+     libcap_ng systemd
+-    libbpf # XDP support
++    libbpf libmnl # XDP support (it's Linux kernel API)
+   ] ++ lib.optional stdenv.isDarwin zlib; # perhaps due to gnutls
+ 
+   enableParallelBuilding = true;
