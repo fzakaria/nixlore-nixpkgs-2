@@ -1,64 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nova-nowiz" <nova-nowiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.12.1 -> 1.12.2
-Date: Mon, 02 Aug 2021 16:49:46 +0000
-Message-ID: <132434.c891175497@nixpkgs.nixlore.dev>
-In-Reply-To: <132434@nixpkgs.nixlore.dev>
-References: <132434@nixpkgs.nixlore.dev>
+Subject: hasura-cli is out of date (1.3.1 -> 2.0.3)
+Date: Mon, 02 Aug 2021 16:50:44 +0000
+Message-ID: <132435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132434#issuecomment-891175497
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132435
+X-GitHub-Login: nova-nowiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132434` at 3411c044 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Checklist
 
-  1 package failed to build:
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-- pleroma <https://gist.github.com/ff762be2732c47e5bf895735025f6af7>
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-  4 packages built successfully:
+###### Project name
+`nix search` name: hasura-cli
 
-- elixir (elixir_1_12)
-- elixir_ls
-- mix2nix
-- plausible
+current version: 1.3.1-beta1
+desired version: 2.0.3
 
-  1 suggestion:
+###### Notify maintainers
 
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+maintainers: @ingenieroariel
 
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+###### Note for maintainers
 
-Near pkgs/development/interpreters/elixir/generic-builder.nix:28:3:
-```
-   |
-28 |   name = "${baseName}-${version}";
-   |   ^
-```
-Near pkgs/development/interpreters/elixir/generic-builder.nix:30:10:
-```
-   |
-30 |   inherit src version debugInfo;
-   |          ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Please tag this issue in your PR.
 
---------
-
-Result of `nixpkgs-review pr 132434` at 3411c044 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- pleroma <https://gist.github.com/686fc4d2a8c25cea1dc0ff2d54d42211>
-
-  3 packages built successfully:
-
-- elixir (elixir_1_12)
-- elixir_ls
-- plausible
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132435
