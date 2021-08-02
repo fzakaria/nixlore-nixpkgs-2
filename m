@@ -1,33 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wezterm: install desktop file
-Date: Mon, 02 Aug 2021 12:12:46 +0000
-Message-ID: <132410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wezterm: install desktop file
+Date: Mon, 02 Aug 2021 12:12:47 +0000
+Message-ID: <132410.patch.1c0eb8111f22@nixpkgs.nixlore.dev>
+In-Reply-To: <132410@nixpkgs.nixlore.dev>
+References: <132410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132410/commits/1c0eb8111f22a088cf3fe69cdc1e0317888458f8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132410
-base-commit: e60aa920682611357194c3ee2a1952fe118e9979
+ pkgs/applications/terminal-emulators/wezterm/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+index d214d6fabc3d..e3e10f6e0f94 100644
+--- a/pkgs/applications/terminal-emulators/wezterm/default.nix
++++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
+@@ -34,7 +34,7 @@ let
+     zlib
+     fontconfig
+     freetype
+-  ] ++ lib.optionals (stdenv.isLinux) [
++  ] ++ lib.optionals stdenv.isLinux [
+     libX11
+     xcbutil
+     libxcb
+@@ -49,7 +49,7 @@ let
+     libGLU
+     libGL
+     openssl
+-  ] ++ lib.optionals (stdenv.isDarwin) [
++  ] ++ lib.optionals stdenv.isDarwin [
+     Foundation
+     CoreGraphics
+     Cocoa
+@@ -90,6 +90,10 @@ rustPlatform.buildRustPackage rec {
+     mkdir -p $terminfo/share/terminfo/w $out/nix-support
+     tic -x -o $terminfo/share/terminfo termwiz/data/wezterm.terminfo
+     echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
++
++    install -Dm644 assets/icon/terminal.png $out/share/icons/hicolor/128x128/apps/org.wezfurlong.wezterm.png
++    install -Dm644 assets/wezterm.desktop $out/share/applications/org.wezfurlong.wezterm.desktop
++    install -Dm644 assets/wezterm.appdata.xml $out/share/metainfo/org.wezfurlong.wezterm.appdata.xml
+   '';
+ 
+   preFixup = lib.optionalString stdenv.isLinux ''
