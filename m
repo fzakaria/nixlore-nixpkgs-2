@@ -1,17 +1,19 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seahorse: add glib-networking for sync
-Date: Mon, 02 Aug 2021 00:49:03 +0000
-Message-ID: <131583.c890627062@nixpkgs.nixlore.dev>
-In-Reply-To: <131583@nixpkgs.nixlore.dev>
-References: <131583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velero: 1.6.0 -> 1.6.2
+Date: Mon, 02 Aug 2021 02:17:20 +0000
+Message-ID: <131577.r719740749@nixpkgs.nixlore.dev>
+In-Reply-To: <131577@nixpkgs.nixlore.dev>
+References: <131577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131583#issuecomment-890627062
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131577#pullrequestreview-719740749
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![seahorse-glibc](https://user-images.githubusercontent.com/17243347/127790914-9338ae2a-102f-4972-bbda-c2fcd64d6174.jpg)
+Approved.
 
-What's missing to get this merged? ✌🏻
+LGTM. Thanks!
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
