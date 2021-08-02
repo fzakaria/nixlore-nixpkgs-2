@@ -1,34 +1,81 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfmixtool: init at 1.0.2
-Date: Mon, 02 Aug 2021 18:42:09 +0000
-Message-ID: <132442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfmixtool: init at 1.0.2
+Date: Mon, 02 Aug 2021 18:42:10 +0000
+Message-ID: <132442.patch.868501bc9b33@nixpkgs.nixlore.dev>
+In-Reply-To: <132442@nixpkgs.nixlore.dev>
+References: <132442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132442/commits/868501bc9b3372a8cd0ec268f69c13964ad1595a
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add QT application pdfmixtool for PDF document manipulation. Fixes https://github.com/NixOS/nixpkgs/issues/132317
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132442
-base-commit: 48ad5bae56916e64c6b6284633cb77f2738a3f5c
+ .../office/pdfmixtool/default.nix             | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/office/pdfmixtool/default.nix
+
+diff --git a/pkgs/applications/office/pdfmixtool/default.nix b/pkgs/applications/office/pdfmixtool/default.nix
+new file mode 100644
+index 000000000000..7d874015dc24
+--- /dev/null
++++ b/pkgs/applications/office/pdfmixtool/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, mkDerivation
++, fetchFromGitLab
++, cmake
++, pkg-config
++, qtbase
++, qttools
++, qpdf
++, podofo
++}:
++
++mkDerivation rec {
++  pname = "pdfmixtool";
++  version = "1.0.2";
++
++  src = fetchFromGitLab {
++    owner = "scarpetta";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "066ap1w05gj8n0kvilyhlr1fzwrmlczx3lax7mbw0rfid9qh3467";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    qtbase
++    qttools
++    qpdf
++    podofo
++  ];
++
++  meta = with lib; {
++    description = "An application to split, merge, rotate and mix PDF files";
++    homepage = "https://gitlab.com/scarpetta/pdfmixtool";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ onny ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8db6277f18bb..51baeb5e30dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26159,6 +26159,8 @@ in
+ 
+   pcmanx-gtk2 = callPackage ../applications/misc/pcmanx-gtk2 { };
+ 
++  pdfmixtool = libsForQt5.callPackage ../applications/office/pdfmixtool { };
++
+   pig = callPackage ../applications/networking/cluster/pig { };
+ 
+   pijul = callPackage ../applications/version-management/pijul { };
