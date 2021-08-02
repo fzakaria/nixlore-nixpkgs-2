@@ -1,32 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Form Xfce maintainer team
-Date: Sun, 01 Aug 2021 23:54:46 +0000
-Message-ID: <132370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dialog: 1.3-20210324 -> 1.3-20210621
+Date: Mon, 02 Aug 2021 00:21:59 +0000
+Message-ID: <132281.merged.1627863719@nixpkgs.nixlore.dev>
+In-Reply-To: <132281@nixpkgs.nixlore.dev>
+References: <132281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132370
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132281
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-worldofpeace was previously maintainer of xfce und now there is no maintainer for most parts
-
-https://github.com/NixOS/nixpkgs/pull/121780
-
-if you care about xfce on nixos, you should form a maintainer team like i do with https://github.com/NixOS/nixpkgs/issues/121827 for pantheon
-
-## Technical details
-
-- [x] Create GitHub Team ([Xfce](https://github.com/orgs/NixOS/teams/xfce))
-- [x] Create a Label for all known issues ([6.topic: xfce](https://github.com/NixOS/nixpkgs/labels/6.topic%3A%20xfce))
-- [x] Create a GitHub Project (kanban board) ([Xfce](https://github.com/NixOS/nixpkgs/projects/47))
-- [x] Create team in `maintainers/team-list.nix` (https://github.com/NixOS/nixpkgs/pull/147797)
-- [x]  Add more maintainers
-
-_Edited to include details_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132370
+Merged into master as 2a22c805af02ec92b679c52b2c6c0cf8a838f015.
