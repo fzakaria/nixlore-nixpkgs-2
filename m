@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.19.0 -> 0.20.0
-Date: Mon, 02 Aug 2021 10:09:46 +0000
-Message-ID: <132075.merged.1627898986@nixpkgs.nixlore.dev>
-In-Reply-To: <132075@nixpkgs.nixlore.dev>
-References: <132075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: Add foldersFromFilesStructure option for dashboard provisioning
+Date: Mon, 02 Aug 2021 10:09:55 +0000
+Message-ID: <132348.r720039746@nixpkgs.nixlore.dev>
+In-Reply-To: <132348@nixpkgs.nixlore.dev>
+References: <132348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132075
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132348#pullrequestreview-720039746
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 902ad74d2407e8a07b460104a5efff5bd7b2b373.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
