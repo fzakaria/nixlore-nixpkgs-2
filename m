@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add imagemagick-support to exwm's emacs
-Date: Sun, 01 Aug 2021 14:57:31 +0000
-Message-ID: <94648.c890534648@nixpkgs.nixlore.dev>
-In-Reply-To: <94648@nixpkgs.nixlore.dev>
-References: <94648@nixpkgs.nixlore.dev>
+Subject: Re: tinygo does not contain files from gen-device
+Date: Mon, 02 Aug 2021 19:11:50 +0000
+Message-ID: <94793.c891266124@nixpkgs.nixlore.dev>
+In-Reply-To: <94793@nixpkgs.nixlore.dev>
+References: <94793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94648#issuecomment-890534648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94793#issuecomment-891266124
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
