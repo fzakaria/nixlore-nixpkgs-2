@@ -1,15 +1,17 @@
-From: "0xB10C" <0xB10C@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neo4j: 3.5.14 -> 4.1.1
-Date: Sun, 01 Aug 2021 13:22:07 +0000
-Message-ID: <98443.c890520229@nixpkgs.nixlore.dev>
-In-Reply-To: <98443@nixpkgs.nixlore.dev>
-References: <98443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix #98209. Test all agda packages
+Date: Mon, 02 Aug 2021 07:30:58 +0000
+Message-ID: <98214.c890792882@nixpkgs.nixlore.dev>
+In-Reply-To: <98214@nixpkgs.nixlore.dev>
+References: <98214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98443#issuecomment-890520229
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#issuecomment-890792882
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant. Having an up-to-date neo4j version (4.X) would be good.
+> I'm not sure about all the changes to the documentation, as I believe that is aimed more at users
+
+For example python also has a section about how python is packaged in nixpkgs. So I think it's fine to have a separate section on that.
