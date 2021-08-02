@@ -1,27 +1,33 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] UHK-agent: Support for Ultimate Hacking Keyboard udev-rules and configuration application
-Date: Mon, 02 Aug 2021 19:02:00 +0000
-Message-ID: <132420.r720494469@nixpkgs.nixlore.dev>
-In-Reply-To: <132420@nixpkgs.nixlore.dev>
-References: <132420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] autosuspend: init at 3.1.3
+Date: Mon, 02 Aug 2021 19:07:01 +0000
+Message-ID: <132407.rc681205679@nixpkgs.nixlore.dev>
+In-Reply-To: <132407.rc680948550@nixpkgs.nixlore.dev>
+References: <132407@nixpkgs.nixlore.dev> <132407.rc680948550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132420#pullrequestreview-720494469
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132407#discussion_r681205679
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/misc/autosuspend.nix b/nixos/modules/services/misc/autosuspend.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  config = mkIf cfg.enable {
+> +    environment.etc."autosuspend.conf".source =
+> +      settingsFormat.generate "autosuspend-conf.ini" cfg.settings;
+> +
+> +    environment.etc."autosuspend-logging.conf".source =
+> +      settingsFormat.generate "autosuspend-logging-conf.ini" cfg.loggingSettings;
+> +
+> +    systemd.services.autosuspend = {
 
-Welcome aboard
-
-Result of `nixpkgs-review pr 132420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- uhk-agent
-
-> I am unsure whether and where I have to add more documentation about it, eg. to document the needed settings in the configuratiuon.nix
-
-I think the best approach here is code rather than documentation: a simple NixOS module with a high-level option, similar to [what I did for one of my keeb](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/hardware/keyboard/teck.nix). This can also be pushed back to a future PR.
+```
+systemd = {
+  packages = [ pkgs.autosuspend ];
+  # https://github.com/NixOS/nixpkgs/issues/81138
+  services.autosuspend.wantedBy = [ "multi-user.target" ];
+};
+```
