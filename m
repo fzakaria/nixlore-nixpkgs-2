@@ -1,27 +1,36 @@
-From: "iko-soy" <iko-soy@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chia-plotter: init
-Date: Mon, 02 Aug 2021 08:39:03 +0000
-Message-ID: <132215.rc680782631@nixpkgs.nixlore.dev>
-In-Reply-To: <132215.rc680750201@nixpkgs.nixlore.dev>
-References: <132215@nixpkgs.nixlore.dev> <132215.rc680750201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: Drop our closure_compiler patch for Java
+Date: Mon, 02 Aug 2021 08:39:46 +0000
+Message-ID: <132393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132215#discussion_r680782631
-X-GitHub-Login: iko-soy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132393
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/chia-plotter/default.nix b/pkgs/applications/blockchains/chia-plotter/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  buildInputs = [ libsodium.dev ];
-> +
-> +  # These flags come from the upstream build script:
-> +  # https://github.com/madMAx43v3r/chia-plotter/blob/974d6e5f1440f68c48492122ca33828a98864dfc/make_devel.sh#L7
+Hopefully the Java dependency can be dropped soon:
+https://bugs.chromium.org/p/chromium/issues/detail?id=1192875#c5
 
-The only difference between the `devel` and `release` flags is that `devel` doesn't build tests and benchmarks. I didn't invest time into making them work anyway, so building them seems unnecessary.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132393
+base-commit: 4ef4a1e62aa83b12aab6d0fbff8586f450584b48
