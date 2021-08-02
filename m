@@ -1,19 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhdf5: fix build (#125101)
-Date: Sun, 01 Aug 2021 03:52:27 +0000
-Message-ID: <125556.r719620317@nixpkgs.nixlore.dev>
-In-Reply-To: <125556@nixpkgs.nixlore.dev>
-References: <125556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vultr: 0.1.2 -> 1.0.1
+Date: Mon, 02 Aug 2021 08:17:35 +0000
+Message-ID: <125962.c890822818@nixpkgs.nixlore.dev>
+In-Reply-To: <125962@nixpkgs.nixlore.dev>
+References: <125962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125556#pullrequestreview-719620317
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125962#issuecomment-890822818
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 125962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`library(rhdf5)` works
+  1 package failed to build:
 
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+- home-assistant
+
+  2 packages built:
+
+- python38Packages.vultr
+- python39Packages.vultr
