@@ -1,70 +1,163 @@
 From: "Claudio Maggioni (maggicl)" <maggicl@kolabnow.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] sphinx-autodoc-typehints: init at 1.12.0
-Date: Mon, 02 Aug 2021 11:15:37 +0000
-Message-ID: <132407.patch.058e98427569@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] autosuspend: init at 3.1.3
+Date: Mon, 02 Aug 2021 11:15:38 +0000
+Message-ID: <132407.patch.05d2e7954597@nixpkgs.nixlore.dev>
 In-Reply-To: <132407@nixpkgs.nixlore.dev>
 References: <132407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132407/commits/058e98427569bbfce6cb69bfa7af51dda0c4a1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132407/commits/05d2e7954597dd64d5b2e476263b085fb67afd19
 X-GitHub-Login: maggicl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinx-autodoc-typehints/default.nix      | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
+ nixos/modules/services/misc/autosuspend.nix | 46 ++++++++++++++
+ pkgs/tools/misc/autosuspend/default.nix     | 70 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 3 files changed, 118 insertions(+)
+ create mode 100644 nixos/modules/services/misc/autosuspend.nix
+ create mode 100644 pkgs/tools/misc/autosuspend/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
+diff --git a/nixos/modules/services/misc/autosuspend.nix b/nixos/modules/services/misc/autosuspend.nix
 new file mode 100644
-index 000000000000..13022d9dec1e
+index 000000000000..d5591a9aa566
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools-scm
-+, setuptools
-+, sphinx
-+}:
++++ b/nixos/modules/services/misc/autosuspend.nix
+@@ -0,0 +1,46 @@
++{ config, lib, pkgs, ... }:
 +
-+buildPythonPackage rec {
-+  pname = "sphinx-autodoc-typehints";
-+  version = "1.12.0";
++with lib;
 +
-+  nativeBuildInputs = [ setuptools-scm ];
-+  buildInputs = [ setuptools ];
-+  propagatedBuildInputs = [ sphinx ];
++let
++  cfg = config.services.autosuspend;
++  settingsFormat = pkgs.formats.ini {};
++in {
++  options.services.autosuspend = {
++    enable = mkEnableOption "the autosuspend service";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0llzia8clzq7vvpwf0ifr1cxjk73fjg3d79rn60p5170vgcifdhr";
++    settings = mkOption {
++      type = settingsFormat.type;
++      default = {};
++      description = ''
++        Configuration for autosuspend, see
++        <link xlink:href="https://autosuspend.readthedocs.io/en/latest/configuration_file.html"/>
++        for supported settings.
++      '';
++    };
++
++    loggingSettings = mkOption {
++      type = settingsFormat.type;
++      default = {};
++      description = ''
++        Configuration for autosuspend logs, see
++        <link xlink:href="https://autosuspend.readthedocs.io/en/latest/configuration_file.html"/>
++        for supported settings.
++      '';
++    };
 +  };
 +
-+  meta = with lib; {
-+    description =
-+    ''
-+      Extension that allows you to use Python 3 annotations for documenting
-+      acceptable argument types and return value types of functions
-+    '';
-+    homepage = "https://github.com/agronholm/sphinx-autodoc-typehints";
-+    license = with licenses; [ mit ];
++  config = mkIf cfg.enable {
++    environment.etc."autosuspend.conf".source =
++      settingsFormat.generate "autosuspend.conf" cfg.settings;
++
++    environment.etc."autosuspend-logging.conf".source =
++      settingsFormat.generate "autosuspend-logging.conf" cfg.loggingSettings;
++
++    systemd = {
++      packages = [ pkgs.autosuspend ];
++      # https://github.com/NixOS/nixpkgs/issues/81138
++      services.autosuspend.wantedBy = [ "multi-user.target" ];
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5a4a04c163dd..c0262402ece9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8329,6 +8329,8 @@ in {
- 
-   sphinx-argparse = callPackage ../development/python-modules/sphinx-argparse { };
- 
-+  sphinx-autodoc-typehints = callPackage ../development/python-modules/sphinx-autodoc-typehints { };
+diff --git a/pkgs/tools/misc/autosuspend/default.nix b/pkgs/tools/misc/autosuspend/default.nix
+new file mode 100644
+index 000000000000..790de1ebf772
+--- /dev/null
++++ b/pkgs/tools/misc/autosuspend/default.nix
+@@ -0,0 +1,70 @@
++{ lib
++, stdenv
++, pkgs
++, python3
++, installShellFiles
++, fetchFromGitHub
++}:
 +
-   sphinx-autobuild = callPackage ../development/python-modules/sphinx-autobuild { };
++with python3.pkgs; buildPythonApplication rec {
++  pname = "autosuspend";
++  version = "3.1.3";
++
++  src = fetchFromGitHub {
++    owner = "languitar";
++    repo = "autosuspend";
++    rev = "v${version}";
++    sha256 = "0lms0q5nmywlxph3qqh7vp13pcj49l1fh0yxl23ljfnl5v9lwhjl";
++  };
++
++  propagatedBuildInputs = [
++    dbus-python
++    mpd2
++    requests
++    lxml
++    icalendar
++    dateutil
++    tzlocal
++    freezegun
++    jsonpath-ng
++    portalocker
++    psutil
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildInputs = [
++    sphinx
++    sphinx-issues
++    sphinx-autodoc-typehints
++    sphinxcontrib-plantuml
++    recommonmark
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    pytest-cov
++    pytest-datadir
++    pytest-mock
++    pytest-httpserver
++    python-dbusmock
++  ];
++
++  disabledTests = [
++    "TestXIdleTime" # doesn't like $HOME of build user
++    "TestNetworkMixin" # requires network
++  ];
++
++  postInstall = ''
++    ${python3.interpreter} setup.py build_sphinx -a -b man
++    installManPage doc/build/man/{autosuspend.1,autosuspend.conf.5}
++  '';
++
++  meta = with lib; {
++    homepage = "https://autosuspend.readthedocs.io";
++    description = "Python daemon that suspends a system if certain conditions are met, or not met";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ maggicl ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 295755039c6b..123c9a873d20 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -869,6 +869,8 @@ with pkgs;
  
-   sphinx-copybutton = callPackage ../development/python-modules/sphinx-copybutton { };
+   auditwheel = callPackage ../tools/package-management/auditwheel { };
+ 
++  autosuspend = callPackage ../tools/misc/autosuspend { };
++
+   amidst = callPackage ../tools/games/minecraft/amidst { };
+ 
+   gamemode = callPackage ../tools/games/gamemode {
