@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapui: 5.5.0 -> 5.6.0
-Date: Sun, 01 Aug 2021 18:11:13 +0000
-Message-ID: <93433.closed.1627841473@nixpkgs.nixlore.dev>
-In-Reply-To: <93433@nixpkgs.nixlore.dev>
-References: <93433@nixpkgs.nixlore.dev>
+Subject: Re: Avoid symlinking to /bin when building singularity containers (or warn on clashes)
+Date: Mon, 02 Aug 2021 19:11:44 +0000
+Message-ID: <93122.c891266055@nixpkgs.nixlore.dev>
+In-Reply-To: <93122@nixpkgs.nixlore.dev>
+References: <93122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93433
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93122#issuecomment-891266055
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
