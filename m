@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] sweet: add gtk-engine-murrine
-Date: Mon, 02 Aug 2021 06:39:11 +0000
-Message-ID: <127576.merged.1627886351@nixpkgs.nixlore.dev>
-In-Reply-To: <127576@nixpkgs.nixlore.dev>
-References: <127576@nixpkgs.nixlore.dev>
+Subject: Re: version in /etc/os-release is verbose
+Date: Mon, 02 Aug 2021 08:39:32 +0000
+Message-ID: <127654.closed.1627893572@nixpkgs.nixlore.dev>
+In-Reply-To: <127654@nixpkgs.nixlore.dev>
+References: <127654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127576
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127654
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 74e2faf5965a12e8fa5cff799b1b19c6cd26b0e3.
+Closed.
