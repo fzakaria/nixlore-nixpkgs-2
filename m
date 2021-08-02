@@ -1,42 +1,62 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chezmoi: 2.1.2 -> 2.1.3
-Date: Mon, 02 Aug 2021 02:03:32 +0000
-Message-ID: <132377.patch.df3c1f60d311@nixpkgs.nixlore.dev>
-In-Reply-To: <132377@nixpkgs.nixlore.dev>
-References: <132377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba4: add wrapPythonPrograms
+Date: Mon, 02 Aug 2021 02:08:26 +0000
+Message-ID: <132373.c890657806@nixpkgs.nixlore.dev>
+In-Reply-To: <132373@nixpkgs.nixlore.dev>
+References: <132373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132377/commits/df3c1f60d31158537b96ad4f19a9adbf83e84477
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132373#issuecomment-890657806
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/chezmoi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+/result/bin/samba-tool
+Usage: samba-tool <subcommand>
 
-diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
-index fd289f9cfb8a..c1889b0e8c1a 100644
---- a/pkgs/tools/misc/chezmoi/default.nix
-+++ b/pkgs/tools/misc/chezmoi/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "chezmoi";
--  version = "2.1.2";
-+  version = "2.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "twpayne";
-     repo = "chezmoi";
-     rev = "v${version}";
--    sha256 = "sha256-EStR/tmbu95tptB7h3rHxoro87jlhu3i0XwRQNbIBvA=";
-+    sha256 = "sha256-F4ad2P4NF7MSp6Lttk9hjAixiMTG/vtMe7YItmXdc4w=";
-   };
- 
--  vendorSha256 = "sha256-Geeo/tqF+VJamIzgU1qz0iEjTKE8jwFQLGXPBuN9eN8=";
-+  vendorSha256 = "sha256-S/aP+oBH+bChoTLqqcB0aDzR7xtg9/qBqxxcLCwAbqY=";
- 
-   doCheck = false;
- 
+Main samba administration tool.
+
+
+Options:
+  -h, --help       show this help message and exit
+
+  Version Options:
+    -V, --version  Display version number
+
+
+Available subcommands:
+  computer    - Computer management.
+  contact     - Contact management.
+  dbcheck     - Check local AD database for errors.
+  delegation  - Delegation management.
+  dns         - Domain Name Service (DNS) management.
+  domain      - Domain management.
+  drs         - Directory Replication Services (DRS) management.
+  dsacl       - DS ACLs manipulation.
+  forest      - Forest management.
+  fsmo        - Flexible Single Master Operations (FSMO) roles management.
+  gpo         - Group Policy Object (GPO) management.
+  group       - Group management.
+  ldapcmp     - Compare two ldap databases.
+  ntacl       - NT ACLs manipulation.
+  ou          - Organizational Units (OU) management.
+  processes   - List processes (to aid debugging on systems without setproctitle).
+  rodc        - Read-Only Domain Controller (RODC) management.
+  schema      - Schema querying and management.
+  sites       - Sites management.
+  spn         - Service Principal Name (SPN) management.
+  testparm    - Syntax check the configuration file.
+  time        - Retrieve the time on a server.
+  user        - User management.
+  visualize   - Produces graphical representations of Samba network state.
+For more help on a specific subcommand, please type: samba-tool <subcommand> (-h|--help)
+```
+```
+./result/bin/samba_dnsupdate
+The server update list was not found, and --update-list was not provided.
+[Errno 2] No such file or directory: '/var/lib/samba/private/dns_update_list'
+
+Usage: samba_dnsupdate [options]
+```
