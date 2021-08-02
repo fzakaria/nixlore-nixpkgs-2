@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensnitch: Add module for opensnitch
-Date: Mon, 02 Aug 2021 12:46:47 +0000
-Message-ID: <132319.rc680940699@nixpkgs.nixlore.dev>
-In-Reply-To: <132319.patch.94f775024eec@nixpkgs.nixlore.dev>
-References: <132319@nixpkgs.nixlore.dev> <132319.patch.94f775024eec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Cleanup
+Date: Mon, 02 Aug 2021 12:48:58 +0000
+Message-ID: <132406.r720163891@nixpkgs.nixlore.dev>
+In-Reply-To: <132406@nixpkgs.nixlore.dev>
+References: <132406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132319#discussion_r680940699
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132406#pullrequestreview-720163891
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/opensnitch.nix b/nixos/modules/services/security/opensnitch.nix
-> @@ -0,0 +1,174 @@
-> [...]
-> +          RestartSec = "30";
-> +        };
-> +      };
-> +
-> +      systemd.user.services.opensnitch-ui = {
-> +        description = "opensnitch firewall UI process";
-> +        wantedBy = [ "graphical-session.target" ];
-> +        partOf = [ "graphical-session.target" ];
-
-Oh?
+Toxvpn changes look perfectly cromulent to me.
