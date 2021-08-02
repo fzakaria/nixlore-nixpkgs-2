@@ -1,80 +1,62 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Harrison Houghton" <hora.rhino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] hunspell: remove phases
+Subject: [PATCH 1/1] libsigrok_0_3: fix
 Date: Mon, 02 Aug 2021 20:17:18 +0000
-Message-ID: <132449.patch.afe3fa49f958@nixpkgs.nixlore.dev>
-In-Reply-To: <132449@nixpkgs.nixlore.dev>
-References: <132449@nixpkgs.nixlore.dev>
+Message-ID: <132450.patch.6a43863ae60e@nixpkgs.nixlore.dev>
+In-Reply-To: <132450@nixpkgs.nixlore.dev>
+References: <132450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132449/commits/afe3fa49f9583536cb4808515cb13e5ceefa8caa
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132450/commits/6a43863ae60ed4cfab2c9cc388477538af12ec3a
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Apparently we have an old-version override and it doesn't make the
+bindings at all, so only run the installCheck when we know it should
+succeed.
 ---
- pkgs/development/libraries/hunspell/dictionaries.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/tools/libsigrok/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix              | 1 +
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
-index 596326b36df4..f1a2aa0c6c60 100644
---- a/pkgs/development/libraries/hunspell/dictionaries.nix
-+++ b/pkgs/development/libraries/hunspell/dictionaries.nix
-@@ -45,7 +45,6 @@ let
-         maintainers = with maintainers; [ renzo ];
-         platforms = platforms.all;
-       };
--      phases = "unpackPhase patchPhase buildPhase installPhase";
-       nativeBuildInputs = [ unzip ];
-       buildInputs = [ bash coreutils which zip ];
-       patchPhase = ''
-@@ -89,7 +88,6 @@ let
-         platforms = platforms.all;
-       };
-       nativeBuildInputs = [ unzip ];
--      phases = "unpackPhase installPhase";
-       sourceRoot = ".";
-       unpackCmd = ''
-       unzip $src dictionaries/${dictFileName}.dic dictionaries/${dictFileName}.aff $readmeFile
-@@ -129,7 +127,6 @@ let
-         platforms = platforms.all;
-       };
-       nativeBuildInputs = [ unzip ];
--      phases = "unpackPhase installPhase";
-       sourceRoot = ".";
-       unpackCmd = ''
-         unzip $src ${dictFileName}.dic ${dictFileName}.aff ${readmeFile}
-@@ -158,7 +155,6 @@ let
-         platforms = platforms.all;
-       };
-       nativeBuildInputs = [ unzip ];
--      phases = "unpackPhase installPhase";
-       sourceRoot = ".";
-       unpackCmd = ''
-         unzip $src ${srcFileName}.dic ${srcFileName}.aff ${srcReadmeFile}
-@@ -185,7 +181,6 @@ let
-         platforms = platforms.all;
-       };
-       nativeBuildInputs = [ unzip ];
--      phases = "unpackPhase patchPhase installPhase";
-       sourceRoot = ".";
-       prePatch = ''
-         # Fix dic file empty lines (FS#22275)
-@@ -204,7 +199,6 @@ let
+diff --git a/pkgs/development/tools/libsigrok/default.nix b/pkgs/development/tools/libsigrok/default.nix
+index 52272e619566..9db3df428232 100644
+--- a/pkgs/development/tools/libsigrok/default.nix
++++ b/pkgs/development/tools/libsigrok/default.nix
+@@ -1,10 +1,10 @@
+ { lib, stdenv, fetchurl, pkg-config, libzip, glib, libusb1, libftdi1, check
+ , libserialport, librevisa, doxygen, glibmm, python3
+-, version ? "0.5.1", sha256 ? "171b553dir5gn6w4f7n37waqk62nq2kf1jykx4ifjacdz5xdw3z4"
++, version ? "0.5.1", sha256 ? "171b553dir5gn6w4f7n37waqk62nq2kf1jykx4ifjacdz5xdw3z4", doInstallCheck ? true
+ }:
  
-       inherit srcs;
+ stdenv.mkDerivation rec {
+-  inherit version;
++  inherit version doInstallCheck;
+   pname = "libsigrok";
  
--      phases = ["unpackPhase" "installPhase"];
-       sourceRoot = ".";
-       # Copy files stripping until first dash (path and hash)
-       unpackCmd = "cp $curSrc \${curSrc##*-}";
-@@ -242,7 +236,8 @@ let
+   src = fetchurl {
+@@ -27,9 +27,9 @@ stdenv.mkDerivation rec {
+     tar --strip-components=1 -xvf "${firmware}" -C "$out/share/sigrok-firmware/"
+   '';
  
-       buildInputs = [ ispell perl hunspell ];
+-  doInstallCheck = true;
+   installCheckPhase = ''
+     # assert that c++ bindings are included
++    # note that this is only true for modern (>0.5) versions; the 0.3 series does not have these
+     [[ -f $out/include/libsigrokcxx/libsigrokcxx.hpp ]] \
+       || { echo 'C++ bindings were not generated; check configure output'; false; }
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a13a4706685..e2e6bd49fff6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13521,6 +13521,7 @@ in
+   libsigrok_0_3 = libsigrok.override {
+     version = "0.3.0";
+     sha256 = "0l3h7zvn3w4c1b9dgvl3hirc4aj1csfkgbk87jkpl7bgl03nk4j3";
++    doInstallCheck = false;
+   };
  
--      phases = ["unpackPhase" "installPhase"];
-+      dontBuild = true;
-+
-       installPhase = ''
-         patchShebangs bin
-         make hunspell/${dictFileName}.aff hunspell/${dictFileName}.dic
+   libsigrokdecode = callPackage ../development/tools/libsigrokdecode {
