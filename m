@@ -1,34 +1,36 @@
-From: "t1lde" <t1lde@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Simpler ZFS/ZED enableMail setup
-Date: Mon, 02 Aug 2021 21:26:57 +0000
-Message-ID: <132464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.regenmaschine: 3.1.4 -> 3.1.5
+Date: Mon, 02 Aug 2021 21:27:44 +0000
+Message-ID: <132465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132464
-X-GitHub-Login: t1lde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132465
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
+Update to latest upstream release 3.1.5
 
-The setup to enable ZED email alerts for ZFS is pretty annoying with non-obvious steps.
+Change log: https://github.com/bachya/regenmaschine/releases/tag/3.1.5
 
-How the current config went for me:
+###### Things done
 
-- set `services.zfs.zed.enableMail = true`
-- get error message from nixos-rebuild: `to allow zed to send emails, zfs needs to be configured to email this...`
-- try and find whether there is a `services.zfs.package` option, or similar - `boot.zfs.package` was a red herring
-- finally realizing I needed to set an overlay due to implicit usage of `pkgs.zfs`  by `supportedFilesystems = [ "zfs" ]`
-
-### An alternative I'd prefer
-
-Could we not have a `services.zfs.package` option or something, with a more directly configurable zfs package? 
-
-I respect that there may be complicated parts, especially given tight coupling with boot/kernel/other things so it may not be so easy - but this honestly had me scratching my head for a while this evening, so I thought I'd raise an issue. 
-Documentation or more clarity in the error message may have helped me out here.
-
-Thanks :)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132464
+GitHub: https://github.com/NixOS/nixpkgs/pull/132465
+base-commit: 1f167823ad4fa584344cce79df3c14d9c6f039c2
