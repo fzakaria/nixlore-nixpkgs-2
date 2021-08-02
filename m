@@ -1,15 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tools/{text/typesetting}: replace name with pname&version
-Date: Mon, 02 Aug 2021 11:11:48 +0000
-Message-ID: <131709.c890939957@nixpkgs.nixlore.dev>
-In-Reply-To: <131709@nixpkgs.nixlore.dev>
-References: <131709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fastnlo_toolkit: 2.3.1pre-2411 -> 2.5.0pre-2823
+Date: Mon, 02 Aug 2021 11:24:17 +0000
+Message-ID: <131970.rc680889982@nixpkgs.nixlore.dev>
+In-Reply-To: <131970.rc680742014@nixpkgs.nixlore.dev>
+References: <131970@nixpkgs.nixlore.dev> <131970.rc680742014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131709#issuecomment-890939957
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131970#discussion_r680889982
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix b/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix
+> @@ -15,17 +16,27 @@
+> [...]
+> +    repo = "fastNLO";
+> +    inherit rev;
+> +    hash = "sha256-FEKnEnK90tT4BJJ6MLva9lCl3aYzO1YGdx/8Ol2vM7M=";
+>    };
+>  
+> -  nativeBuildInputs = lib.optional withPython autoreconfHook;
+> +  prePatch = ''
+> +    cd v2.5/toolkit
+
+No
