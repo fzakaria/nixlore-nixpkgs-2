@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba4: add wrapPythonPrograms
-Date: Mon, 02 Aug 2021 14:19:55 +0000
-Message-ID: <132373.r720256763@nixpkgs.nixlore.dev>
-In-Reply-To: <132373@nixpkgs.nixlore.dev>
-References: <132373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rabbitmq-server: 3.8.9 -> 3.9.1
+Date: Mon, 02 Aug 2021 14:20:06 +0000
+Message-ID: <132416.c891067917@nixpkgs.nixlore.dev>
+In-Reply-To: <132416@nixpkgs.nixlore.dev>
+References: <132416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132373#pullrequestreview-720256763
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132416#issuecomment-891067917
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when we use python3 instead of python3Packages we don't need to use python3Packages.python.
+Setting this to a reasonable value (1 GB) fixes it and makes the test less brittle.
