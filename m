@@ -1,34 +1,31 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] pkgs/development: deprecate phases
-Date: Mon, 02 Aug 2021 20:17:14 +0000
-Message-ID: <132449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] activemq: remove phases
+Date: Mon, 02 Aug 2021 20:17:15 +0000
+Message-ID: <132449.patch.cfb9f807557f@nixpkgs.nixlore.dev>
+In-Reply-To: <132449@nixpkgs.nixlore.dev>
+References: <132449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132449/commits/cfb9f807557f350d9337b91925dd01cc6b642d9e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132449
-base-commit: 9a626cda34afad02dc1663a9e9748d3fb4a61a26
+ pkgs/development/libraries/apache-activemq/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/apache-activemq/default.nix b/pkgs/development/libraries/apache-activemq/default.nix
+index 79c1715c61d7..13305d312736 100644
+--- a/pkgs/development/libraries/apache-activemq/default.nix
++++ b/pkgs/development/libraries/apache-activemq/default.nix
+@@ -9,8 +9,6 @@ stdenv.mkDerivation rec {
+     url = "mirror://apache/activemq/${version}/${pname}-${version}-bin.tar.gz";
+   };
+ 
+-  phases = [ "unpackPhase" "installPhase" ];
+-
+   installPhase = ''
+     mkdir -p $out
+     mv * $out/
