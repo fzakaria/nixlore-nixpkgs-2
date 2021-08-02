@@ -1,27 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chia-plotter: init
-Date: Mon, 02 Aug 2021 08:01:55 +0000
-Message-ID: <132215.rc680750201@nixpkgs.nixlore.dev>
-In-Reply-To: <132215.patch.a6581d356df2@nixpkgs.nixlore.dev>
-References: <132215@nixpkgs.nixlore.dev> <132215.patch.a6581d356df2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Cleanup
+Date: Mon, 02 Aug 2021 08:02:09 +0000
+Message-ID: <132391.c890811232@nixpkgs.nixlore.dev>
+In-Reply-To: <132391@nixpkgs.nixlore.dev>
+References: <132391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132215#discussion_r680750201
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132391#issuecomment-890811232
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/chia-plotter/default.nix b/pkgs/applications/blockchains/chia-plotter/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  buildInputs = [ libsodium.dev ];
-> +
-> +  # These flags come from the upstream build script:
-> +  # https://github.com/madMAx43v3r/chia-plotter/blob/974d6e5f1440f68c48492122ca33828a98864dfc/make_devel.sh#L7
-
-Shouldn't it be the release flags? I could be wrong.
+I think it would be better for these to be seperate PRs, so it was clear what each reviewer had to review, and discussion could be focused on one topic at a time.
