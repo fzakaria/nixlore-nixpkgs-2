@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.7.33 -> 1.7.34
-Date: Mon, 02 Aug 2021 21:24:57 +0000
-Message-ID: <132438.c891344447@nixpkgs.nixlore.dev>
-In-Reply-To: <132438@nixpkgs.nixlore.dev>
-References: <132438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] seahorse: add glib-networking for sync
+Date: Mon, 02 Aug 2021 21:26:30 +0000
+Message-ID: <132463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132438#issuecomment-891344447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132463
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #132462 for `release-21.05`.
+Bot-based backport to `release-21.05`, triggered by a label in #131583.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132463
+base-commit: bbd7696843ae80fb2aa8b8e32cb322e8fc30fcf5
