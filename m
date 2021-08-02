@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] perlPackages.ImageMagick: 7.0.10 -> 7.0.11
-Date: Mon, 02 Aug 2021 15:01:07 +0000
-Message-ID: <132237.c891097485@nixpkgs.nixlore.dev>
+Date: Mon, 02 Aug 2021 15:01:42 +0000
+Message-ID: <132237.c891098000@nixpkgs.nixlore.dev>
 In-Reply-To: <132237@nixpkgs.nixlore.dev>
 References: <132237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132237#issuecomment-891097485
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132237#issuecomment-891098000
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perl532Packages.ImageMagick perlPackages.ImageMagick perlPackages.PerlMagick
+should i rename in a separate commit? (i'll reword the current commit if no)
