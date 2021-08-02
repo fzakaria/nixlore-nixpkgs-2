@@ -1,41 +1,33 @@
-From: "Malte" <3236302+malte-christian@users.noreply.github.com>
+From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] verifpal: 0.13.7 -> 0.26.0
-Date: Mon, 02 Aug 2021 15:23:32 +0000
-Message-ID: <132429.patch.38dbbc8d9e93@nixpkgs.nixlore.dev>
-In-Reply-To: <132429@nixpkgs.nixlore.dev>
-References: <132429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tagref: 1.4.1 -> 1.5.0
+Date: Mon, 02 Aug 2021 15:25:20 +0000
+Message-ID: <132430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132429/commits/38dbbc8d9e93fdd62bb1e73650eb140ddb986384
-X-GitHub-Login: malte-christian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132430
+X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/verifpal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/verifpal/default.nix b/pkgs/tools/security/verifpal/default.nix
-index 930b44cb4c68..d65d35122727 100644
---- a/pkgs/tools/security/verifpal/default.nix
-+++ b/pkgs/tools/security/verifpal/default.nix
-@@ -6,15 +6,15 @@
- 
- buildGoModule rec {
-   pname = "verifpal";
--  version = "0.13.7";
-+  version = "0.26.0";
- 
-   src = fetchgit {
-     url = "https://source.symbolic.software/verifpal/verifpal.git";
-     rev = "v${version}";
--    sha256 = "1ia3mxwcvcxghga2vvhf6mia59cm3jl7vh8laywh421bfj42sh9d";
-+    sha256 = "1ag1fpgk4xa5041y6a0pchmh32j876bl0iqjb7lxxqg5nc76d3v1";
-   };
- 
--  vendorSha256 = "0cmj6h103igg5pcs9c9wrcmrsf0mwp9vbgzf5amsnj1206ryb1p2";
-+  vendorSha256 = "XHeXonzRDHXayge5G3apvDarbOfTiV+UQ+IqSbrLkCk=";
- 
-   doCheck = false;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132430
+base-commit: 5701e5bc3bfb317e1f37ff3fb889eae7584a1206
