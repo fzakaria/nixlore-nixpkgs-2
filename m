@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] autosuspend: init at 3.1.3
-Date: Mon, 02 Aug 2021 20:34:37 +0000
-Message-ID: <132407.rc681253430@nixpkgs.nixlore.dev>
-In-Reply-To: <132407.rc680951541@nixpkgs.nixlore.dev>
-References: <132407@nixpkgs.nixlore.dev> <132407.rc680951541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsigrok_0_3: fix
+Date: Mon, 02 Aug 2021 20:35:31 +0000
+Message-ID: <132450.r720572190@nixpkgs.nixlore.dev>
+In-Reply-To: <132450@nixpkgs.nixlore.dev>
+References: <132450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132407#discussion_r681253430
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132450#pullrequestreview-720572190
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/autosuspend.nix b/nixos/modules/services/misc/autosuspend.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +with lib;
-> +
-> +let
-> +  cfg = config.services.autosuspend;
-> +  settingsFormat = pkgs.formats.ini {};
-> +in {
-> +  options.services.autosuspend = {
-> +    enable = mkOption {
+Approved.
 
-It's just a convenience function, not required.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
