@@ -1,33 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "parthy" <parthy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-jdk: 11.0.10-b1427 -> 11_0_11-b1504.13
-Date: Mon, 02 Aug 2021 06:47:55 +0000
-Message-ID: <132379.c890767679@nixpkgs.nixlore.dev>
-In-Reply-To: <132379@nixpkgs.nixlore.dev>
-References: <132379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] virtualbox: 6.1.22 -> 6.1.26
+Date: Mon, 02 Aug 2021 06:48:37 +0000
+Message-ID: <132223.c890767979@nixpkgs.nixlore.dev>
+In-Reply-To: <132223@nixpkgs.nixlore.dev>
+References: <132223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132379#issuecomment-890767679
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132223#issuecomment-890767979
+X-GitHub-Login: parthy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I found a discussion on the vbox-dev mailing list about the compilation error: https://www.virtualbox.org/pipermail/vbox-dev/2021-July/015670.html
 
-  15 packages built:
-
-- bluej
-- greenfoot
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.goland
-- jetbrains.idea-community
-- jetbrains.idea-ultimate
-- jetbrains.jdk
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm-community
-- jetbrains.pycharm-professional
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.webstorm
+I've updated the PR to use that workaround and added a comment.
