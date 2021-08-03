@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba4: add wrapPythonPrograms
-Date: Tue, 03 Aug 2021 16:07:23 +0000
-Message-ID: <132373.merged.1628006843@nixpkgs.nixlore.dev>
-In-Reply-To: <132373@nixpkgs.nixlore.dev>
-References: <132373@nixpkgs.nixlore.dev>
+Subject: Re: Shutter fails to build.
+Date: Tue, 03 Aug 2021 16:33:06 +0000
+Message-ID: <132324.c891991906@nixpkgs.nixlore.dev>
+In-Reply-To: <132324@nixpkgs.nixlore.dev>
+References: <132324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132373
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132324#issuecomment-891991906
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61dd23eeaf998ff94a25150bc51099835842f145.
+#132565
