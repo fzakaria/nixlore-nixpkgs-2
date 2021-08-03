@@ -1,28 +1,33 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] os-specific/linux: deprecate phases
-Date: Tue, 03 Aug 2021 12:47:17 +0000
-Message-ID: <132443.r721152447@nixpkgs.nixlore.dev>
-In-Reply-To: <132443@nixpkgs.nixlore.dev>
-References: <132443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.wilder-nvim: init at 2021-08-02
+Date: Tue, 03 Aug 2021 12:50:51 +0000
+Message-ID: <132549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132443#pullrequestreview-721152447
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132549
+X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-The `apparmor-kernel-patches: deprecate phases` [commit](28390562062f77b572cefe4a9b1295f6e9f9f375) LGTM, though I'm not using `apparmor-kernel-patches` AFAIK.
+###### Things done
 
-Regarding @rmcgibbo's review, AppArmor is `gpl2Only` [AFAICS](https://gitlab.com/apparmor/apparmor/-/blob/master/LICENSE) and `libapparmor` `lgpl2Only`:
-The [README](https://gitlab.com/apparmor/apparmor/-/blob/master/README.md) says:
-```
-The AppArmor kernel module and accompanying user-space tools are
-available under the GPL license (the exception is the libapparmor
-library, available under the LGPL license, which allows change_hat(2)
-and change_profile(2) to be used by non-GPL binaries).
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132549
+base-commit: 04de1306ba22e1b2147c4a8028e9209ffcd8884c
