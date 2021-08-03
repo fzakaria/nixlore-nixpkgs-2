@@ -1,15 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libinput module failing to load, wanted `GLIBC_2.32` but have `glibc 2.31`
-Date: Sun, 01 Aug 2021 01:35:44 +0000
-Message-ID: <101457.c890429935@nixpkgs.nixlore.dev>
-In-Reply-To: <101457@nixpkgs.nixlore.dev>
-References: <101457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plata-theme: 0.9.8 -> 0.9.9
+Date: Tue, 03 Aug 2021 18:58:11 +0000
+Message-ID: <101093.rc682022103@nixpkgs.nixlore.dev>
+In-Reply-To: <101093.patch.d212d1958191@nixpkgs.nixlore.dev>
+References: <101093@nixpkgs.nixlore.dev> <101093.patch.d212d1958191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101457#issuecomment-890429935
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101093#discussion_r682022103
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If home-manager has installed your sway, but NixOS has your OpenGL, there can be a mismatch. Try to run `/run/current-system/sw/bin/sway` instead of `/home/$USER/.nix-profile/bin/sway`
+> diff --git a/pkgs/data/themes/plata/default.nix b/pkgs/data/themes/plata/default.nix
+> @@ -42,13 +40,12 @@ stdenv.mkDerivation rec {
+> [...]
+>    ++ lib.optional telegramSupport zip;
+>  
+> -  buildInputs = [
+> -    gdk-pixbuf
+> -    librsvg
+> +  # GTK2 engines must be on the system path at runtime to be loaded.
+> +  propagatedUserEnvPkgs = [
+> +    gtk2
+
+afaik only gtk-engine-murrine needs to be in propagatedUserEnvPkgs, if so gtk2 should be in buildInputs
