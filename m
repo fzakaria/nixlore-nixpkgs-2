@@ -1,42 +1,54 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "InfinityGhost" <InfinityGhost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bupstash: 0.10.0 -> 0.10.2
-Date: Tue, 03 Aug 2021 02:45:40 +0000
-Message-ID: <132483.patch.128d3d1ad794@nixpkgs.nixlore.dev>
-In-Reply-To: <132483@nixpkgs.nixlore.dev>
-References: <132483@nixpkgs.nixlore.dev>
+Subject: nix-shell failing to parse nix that nix repl doesn't fail
+Date: Tue, 03 Aug 2021 02:50:03 +0000
+Message-ID: <132484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132483/commits/128d3d1ad79415cc8eacef62a424012f29150a2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132484
+X-GitHub-Login: InfinityGhost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/bupstash/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+A nix-shell derivation I use daily broke after a system upgrade. `nix-shell` complains with syntax errors, however when loading it in `nix repl` it has no problems.
 
-diff --git a/pkgs/tools/backup/bupstash/default.nix b/pkgs/tools/backup/bupstash/default.nix
-index e04f1b9e2eb9..ccf9115c1e75 100644
---- a/pkgs/tools/backup/bupstash/default.nix
-+++ b/pkgs/tools/backup/bupstash/default.nix
-@@ -1,16 +1,16 @@
- { lib, fetchFromGitHub, installShellFiles, rustPlatform, ronn, pkg-config, libsodium }:
- rustPlatform.buildRustPackage rec {
-   pname = "bupstash";
--  version = "0.10.0";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "andrewchambers";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-0vDty8JPUOt7mmBzQ9t1lnUyExBYW4hPmzvvhLSZhcs=";
-+    sha256 = "sha256-0PKQYvKmAGP4/15nKhB+aZh8PF9dtDFjXEuPCA5tDYk=";
-   };
- 
--  cargoSha256 = "sha256-8W6uNLHCiCHB6mYyGnixiaHj1IyTnqjd8NaQG18W/uM=";
-+  cargoSha256 = "sha256-6zVWKVtTL6zbB4Uulq+sK4vm3qAC0B5kf0DmDv5aneo=";
- 
-   nativeBuildInputs = [ ronn pkg-config installShellFiles ];
-   buildInputs = [ libsodium ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Download [this file](https://gist.github.com/InfinityGhost/acbcdafb2d1f04cb1f2fd03ee12fda21)
+2. Run `nix-shell -p shell.nix` (assuming shell.nix is in $PWD)
+3. It complains that line 29 (the `in` statement) is an unexpected token despite `nix repl` having no issue parsing the same file.
+
+### Expected behavior
+`nix-shell` derivation should work as intended and the environment should be created.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/39218853/127949349-8a4d84f2-a316-4f38-89c5-ea5a38ca731c.png)
+
+### Additional context
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.132, NixOS, 21.11pre302615.967d40bec14 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(root): `"nixos-21.11pre304626.8ecc61c91a5"`
+ - channels(infinity): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132484
