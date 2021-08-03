@@ -1,60 +1,53 @@
-From: "treed" <treed@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openscad fails to build on Darwin
-Date: Tue, 03 Aug 2021 06:20:26 +0000
-Message-ID: <132500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xwd: 1.0.7 -> 1.0.8
+Date: Tue, 03 Aug 2021 06:22:33 +0000
+Message-ID: <132489.c891568324@nixpkgs.nixlore.dev>
+In-Reply-To: <132489@nixpkgs.nixlore.dev>
+References: <132489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132500
-X-GitHub-Login: treed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132489#issuecomment-891568324
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 132489` at a51c1308 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Attempting to install (build, because not cached) openscad on Darwin fail with an error
+  3 packages built successfully:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-env -iA nixpkgs.openscad`
+- nixos-install-tools
+- ttygif
+- xorg.xwd
 
-### Expected behavior
+  2 suggestions:
 
-OpenSCAD is installed
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
 
-### Screenshots
+Package is missing a license.
 
-Probably not worth a screenshot, but the operative text is:
-
-rmdir: failed to remove '/nix/store/c0a565jpr314gq6imw2ldrn98d3h6vzj-openscad-2021.01/share/openscad': Directory not empty
-
-### Additional context
-
-This appears to be extra commands run as post-install specifically for Darwin.
-
-### Notify maintainers
-
-@bjornfor @gebner
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.6.0, macOS 10.15.7`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(treed): `"home-manager, nixpkgs-21.11pre304227.ecaf3da9340, unstable-21.11pre304227.ecaf3da9340"`
- - nixpkgs: `/Users/treed/.nix-defexpr/channels/nixpkgs`
+Near pkgs/servers/x11/xorg/default.nix:3324:5:
 ```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: openscad
-# a list of nixos modules affected by the problem
-module:
+     |
+3324 |     meta.platforms = lib.platforms.unix;
+     |     ^
 ```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132500
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/servers/x11/xorg/default.nix:3324:5:
+```
+     |
+3324 |     meta.platforms = lib.platforms.unix;
+     |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 132489` at a51c1308 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- nixos-install-tools
+- ttygif
+- xorg.xwd
