@@ -1,40 +1,35 @@
-From: "sleirsgoevy" <sleirsgoevy@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gcj is broken
-Date: Tue, 03 Aug 2021 23:02:04 +0000
-Message-ID: <132607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] nixos/apple-sdk: 11.0 -> 11.1
+Date: Tue, 03 Aug 2021 23:02:26 +0000
+Message-ID: <132608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132607
-X-GitHub-Login: sleirsgoevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132608
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+The previous URL is a dead link. This commit updates it and bump the
+SDK version to 11.1.
 
-NixOS's wrappers for gcc also apply for gcj, which is a Java compiler. The wrappers add the flag `-D_FORTIFY_SOURCE=2` to gcj's command line, however the Java language does not have a preprocessor, and `-D` means a different thing for gcj. This means that gcj cannot compile anything.
+(cherry picked from commit 2565e3bba62d8d2f57a975c7ecce97d7c557dfa6)
+###### Things done
 
-Another issue is that gcj links to zlib by default, but does not pull zlib into the environment. This means that, even if the former issue is silenced with `NIX_HARDENING_ENABLE=0`, compilation still wouldn't work.
-
-### Steps to reproduce
-
-```
-$ nix-shell -p gcj
-[nix-shell]$ echo 'public class test { public static void main(String[] argv){} }' > test.java
-[nix-shell]$ gcj test.java -o test
-```
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.52, NixOS, 21.05.1970.11c662074e2 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.05.1970.11c662074e2"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132607
+GitHub: https://github.com/NixOS/nixpkgs/pull/132608
+base-commit: 6745921e23ce778dd686bfdffe5417c990709ded
