@@ -1,65 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.types-pytz: init at 2021.1.0
-Date: Tue, 03 Aug 2021 20:55:56 +0000
-Message-ID: <132590.patch.606e53dc8504@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.simplisafe-python: 11.0.2 -> 11.0.3
+Date: Tue, 03 Aug 2021 20:55:57 +0000
+Message-ID: <132590.patch.711fbaa0b0de@nixpkgs.nixlore.dev>
 In-Reply-To: <132590@nixpkgs.nixlore.dev>
 References: <132590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132590/commits/606e53dc8504acece7d430a2deb9b93b2a4ddd86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132590/commits/711fbaa0b0dea4358fb4264deb3d3a8da3e69b68
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/types-pytz/default.nix     | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-pytz/default.nix
+ .../python-modules/simplisafe-python/default.nix  | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-pytz/default.nix b/pkgs/development/python-modules/types-pytz/default.nix
-new file mode 100644
-index 000000000000..2fc5cc0d4503
---- /dev/null
-+++ b/pkgs/development/python-modules/types-pytz/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "types-pytz";
-+  version = "2021.1.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0hzjz6wgzfyybcfli4rpmfxk49cn6x3slbs2xdmlnckvlahs5pxd";
-+  };
-+
-+  # Modules doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pytz-stubs" ];
-+
-+  meta = with lib; {
-+    description = "Typing stubs for pytz";
-+    homepage = "https://github.com/python/typeshed";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 80fec6354089..f319bc8a7815 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8879,6 +8879,8 @@ in {
+diff --git a/pkgs/development/python-modules/simplisafe-python/default.nix b/pkgs/development/python-modules/simplisafe-python/default.nix
+index 9128018825c1..e31181f5905c 100644
+--- a/pkgs/development/python-modules/simplisafe-python/default.nix
++++ b/pkgs/development/python-modules/simplisafe-python/default.nix
+@@ -6,16 +6,17 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , poetry-core
+-, pytest-asyncio
++, pytest-aiohttp
+ , pytestCheckHook
+ , pythonOlder
+ , pytz
++, types-pytz
+ , voluptuous
+ }:
  
-   types-decorator = callPackage ../development/python-modules/types-decorator { };
+ buildPythonPackage rec {
+   pname = "simplisafe-python";
+-  version = "11.0.2";
++  version = "11.0.3";
+   format = "pyproject";
+   disabled = pythonOlder "3.7";
  
-+  types-pytz = callPackage ../development/python-modules/types-pytz { };
+@@ -23,7 +24,7 @@ buildPythonPackage rec {
+     owner = "bachya";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-sIv7zoLp+1CfeyhVYWMp93TkNk+h14WawOJOQMhwAp8=";
++    sha256 = "17zld62q4qw2z2q7i5kkpnyc3immgc4xs009hp53jq4qc38w0jm5";
+   };
+ 
+   nativeBuildInputs = [ poetry-core ];
+@@ -32,16 +33,22 @@ buildPythonPackage rec {
+     aiohttp
+     backoff
+     pytz
++    types-pytz
+     voluptuous
+   ];
+ 
+   checkInputs = [
+     aioresponses
+     asynctest
+-    pytest-asyncio
++    pytest-aiohttp
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # simplipy/api.py:253: InvalidCredentialsError
++    "test_request_error_failed_retry"
++  ];
 +
-   types-requests = callPackage ../development/python-modules/types-requests { };
+   disabledTestPaths = [ "examples/" ];
  
-   typesentry = callPackage ../development/python-modules/typesentry { };
+   pythonImportsCheck = [ "simplipy" ];
