@@ -1,15 +1,19 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] nixos/apple-sdk: 11.0 -> 11.1
-Date: Tue, 03 Aug 2021 23:21:46 +0000
-Message-ID: <132608.c892229880@nixpkgs.nixlore.dev>
-In-Reply-To: <132608@nixpkgs.nixlore.dev>
-References: <132608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlcipher: fix cross build
+Date: Tue, 03 Aug 2021 23:31:26 +0000
+Message-ID: <132573.r721717638@nixpkgs.nixlore.dev>
+In-Reply-To: <132573@nixpkgs.nixlore.dev>
+References: <132573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132608#issuecomment-892229880
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132573#pullrequestreview-721717638
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132608` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Apart from nitpick, LGTM and works as advertised (tested `aarch64-multiplatform` cross compilation, musl native compilation).
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
