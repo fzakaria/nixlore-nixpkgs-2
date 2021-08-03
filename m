@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] plata-theme: 0.9.8 -> 0.9.9
-Date: Tue, 03 Aug 2021 18:58:11 +0000
-Message-ID: <101093.rc682022103@nixpkgs.nixlore.dev>
-In-Reply-To: <101093.patch.d212d1958191@nixpkgs.nixlore.dev>
-References: <101093@nixpkgs.nixlore.dev> <101093.patch.d212d1958191@nixpkgs.nixlore.dev>
+Date: Tue, 03 Aug 2021 21:41:57 +0000
+Message-ID: <101093.rc682121916@nixpkgs.nixlore.dev>
+In-Reply-To: <101093.rc682022103@nixpkgs.nixlore.dev>
+References: <101093@nixpkgs.nixlore.dev> <101093.rc682022103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101093#discussion_r682022103
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101093#discussion_r682121916
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  propagatedUserEnvPkgs = [
 > +    gtk2
 
-afaik only gtk-engine-murrine needs to be in propagatedUserEnvPkgs, if so gtk2 should be in buildInputs
+And probably `gtk_engines` instead of `gtk2`.
