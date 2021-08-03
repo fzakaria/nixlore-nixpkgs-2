@@ -1,44 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromiumDev: 93.0.4577.18 -> 94.0.4595.0
-Date: Tue, 03 Aug 2021 22:34:31 +0000
-Message-ID: <132606.patch.f9eb20c0a96c@nixpkgs.nixlore.dev>
-In-Reply-To: <132606@nixpkgs.nixlore.dev>
-References: <132606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: build native modules
+Date: Tue, 03 Aug 2021 22:34:45 +0000
+Message-ID: <132601.c892210433@nixpkgs.nixlore.dev>
+In-Reply-To: <132601@nixpkgs.nixlore.dev>
+References: <132601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132606/commits/f9eb20c0a96c01f60a8162d228eede544f7e230e
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132601#issuecomment-892210433
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index a0a8fd23e6bc..1066d322bad0 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,15 +31,15 @@
-     }
-   },
-   "dev": {
--    "version": "93.0.4577.18",
--    "sha256": "1h1ppyizj5vbnrv11iy9vlcpcv8mgb9r8m2zmz6vp7q1ch6w0w4x",
--    "sha256bin64": "14cw0k4gsilybg7gbbbmck62i0prq5rm6hwqalmmmiqcldrw05mq",
-+    "version": "94.0.4595.0",
-+    "sha256": "0ksd7vqpbiplbg2xpm566z7p7qp57r27a3pk6ss1qz8v18490092",
-+    "sha256bin64": "1kibyhgwcgby3hnhjdg2vrgbj4dvvbicqlcj4id9761zw1jhz8r4",
-     "deps": {
-       "gn": {
--        "version": "2021-07-08",
-+        "version": "2021-07-31",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "24e2f7df92641de0351a96096fb2c490b2436bb8",
--        "sha256": "1lwkyhfhw0zd7daqz466n7x5cddf0danr799h4jg3s0yvd4galjl"
-+        "rev": "eea3906f0e2a8d3622080127d2005ff214d51383",
-+        "sha256": "1wc969jrivb502c45wdcbgh0c5888nqxla05is9bimkrk9rqppw3"
-       }
-     }
-   },
+Encrypted message search is confirmed working on my NixOS machine via `nix run "github:petabyteboy/nixpkgs/feature/seshat2#element-desktop"`.
