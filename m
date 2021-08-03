@@ -1,26 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/boot-media: soft-force entire fs layout
-Date: Tue, 03 Aug 2021 23:05:43 +0000
-Message-ID: <132583.rc682158245@nixpkgs.nixlore.dev>
-In-Reply-To: <132583.patch.9e42d02047fe@nixpkgs.nixlore.dev>
-References: <132583@nixpkgs.nixlore.dev> <132583.patch.9e42d02047fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlcipher: fix cross build
+Date: Tue, 03 Aug 2021 23:10:17 +0000
+Message-ID: <132573.rc682159913@nixpkgs.nixlore.dev>
+In-Reply-To: <132573.rc682024802@nixpkgs.nixlore.dev>
+References: <132573@nixpkgs.nixlore.dev> <132573.rc682024802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132583#discussion_r682158245
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132573#discussion_r682159913
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -710,6 +710,7 @@ rec {
+> diff --git a/pkgs/development/libraries/sqlcipher/default.nix b/pkgs/development/libraries/sqlcipher/default.nix
+> @@ -13,14 +13,15 @@ stdenv.mkDerivation rec {
+> [...]
+> -  buildInputs = [ readline ncurses openssl tcl ];
+> +  buildInputs = [ readline ncurses openssl ];
 >  
->    mkOptionDefault = mkOverride 1500; # priority of option defaults
->    mkDefault = mkOverride 1000; # used in config sections of non-user modules to set a default
-> +  mkImageMediaOverride = mkOverride 60; # image media needs to override host config short of mkForce
+>    configureFlags = [ "--enable-threadsafe" "--disable-tcl" ];
+>  
+>    CFLAGS = [ "-DSQLITE_ENABLE_COLUMN_METADATA=1" "-DSQLITE_SECURE_DELETE=1" "-DSQLITE_ENABLE_UNLOCK_NOTIFY=1" "-DSQLITE_HAS_CODEC" ];
+>    LDFLAGS = lib.optional (readline != null) "-lncurses";
+> +  BUILD_CC = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc";
 
-```suggestion
-  mkImageMediaOverride = mkOverride 60; # image media profiles can be derived by inclusion into host config, hence needing to override host config, but do allow user to mkForce
-```
-
-Some context is helpful here. This comment focuses a bit more on the why.
+Oh, yes, with `depsBuildBuild = [ buildPackages.stdenv.cc ];` it works. Thanks for the improvement 🙂
