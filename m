@@ -1,102 +1,40 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termius: switch to a snap source
-Date: Tue, 03 Aug 2021 14:28:58 +0000
-Message-ID: <132557.patch.5ff54697d04c@nixpkgs.nixlore.dev>
-In-Reply-To: <132557@nixpkgs.nixlore.dev>
-References: <132557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] perlPackages.PerlMagick: 7.0.10 -> 7.0.11-1
+Date: Tue, 03 Aug 2021 14:51:49 +0000
+Message-ID: <132558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132557/commits/5ff54697d04c88243e1246fb4d5111564262485d
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132558
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/termius/default.nix            | 43 ++++++++++++-------
- 1 file changed, 28 insertions(+), 15 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/termius/default.nix b/pkgs/applications/networking/termius/default.nix
-index fec775603939..c699781376ac 100644
---- a/pkgs/applications/networking/termius/default.nix
-+++ b/pkgs/applications/networking/termius/default.nix
-@@ -1,6 +1,6 @@
- { atomEnv
- , autoPatchelfHook
--, dpkg
-+, squashfsTools
- , fetchurl
- , makeDesktopItem
- , makeWrapper
-@@ -12,13 +12,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "termius";
--  version = "7.16.0";
-+  version = "7.17.1";
- 
-   src = fetchurl {
--    # find the latest version by
--    # curl https://deb.termius.com/dists/squeeze/main/binary-amd64/Packages
--    url = "https://deb.termius.com/pool/main/t/termius-app/termius-app_${version}_amd64.deb";
--    sha256 = "013nli61bk4x4hkhr6gcpzm1y8ycmqk3vr7q0w2dn2bfdwjg559v";
-+    # find the latest version with
-+    # curl -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-app | jq '.version'
-+    # and the url with
-+    # curl -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-app | jq '.download_url' -r
-+    url = "https://api.snapcraft.io/api/v1/snaps/download/WkTBXwoX81rBe3s3OTt3EiiLKBx2QhuS_81.snap";
-+    sha256 = "sha256-jNwWQTjUy8nJ8gHlbP9WgDlARWOhTQAA7KAcQNXKhNg=";
-   };
- 
-   desktopItem = makeDesktopItem {
-@@ -36,22 +38,33 @@ stdenv.mkDerivation rec {
-   dontPatchELF = true;
-   dontWrapGApps = true;
- 
--  nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper wrapGAppsHook ];
-+  nativeBuildInputs = [ autoPatchelfHook squashfsTools makeWrapper wrapGAppsHook ];
- 
-   buildInputs = atomEnv.packages;
- 
--  unpackPhase = "dpkg-deb -x $src .";
-+  unpackPhase = ''
-+    runHook preUnpack
-+    unsquashfs "$src"
-+    runHook postUnpack
-+  '';
- 
-   installPhase = ''
-     runHook preInstall
-+    cd squashfs-root
-+    mkdir -p $out/opt/termius
-+    cp -r \
-+        icudtl.dat \
-+        libffmpeg.so \
-+        locales \
-+        resources \
-+        resources.pak \
-+        termius-app \
-+        v8_context_snapshot.bin \
-+        $out/opt/termius
- 
--    mkdir -p "$out/bin"
--    cp -R "opt" "$out"
--    cp -R "usr/share" "$out/share"
--    chmod -R g-w "$out"
--    # Desktop file
--    mkdir -p "$out/share/applications"
-+    mkdir -p "$out/share/applications" "$out/share/pixmaps/termius-app.png"
-     cp "${desktopItem}/share/applications/"* "$out/share/applications"
-+    cp meta/gui/icon.png $out/share/pixmaps/termius-app.png
- 
-     runHook postInstall
-   '';
-@@ -59,7 +72,7 @@ stdenv.mkDerivation rec {
-   runtimeDependencies = [ (lib.getLib udev) ];
- 
-   postFixup = ''
--    makeWrapper $out/opt/Termius/termius-app $out/bin/termius-app \
-+    makeWrapper $out/opt/termius/termius-app $out/bin/termius-app \
-       "''${gappsWrapperArgs[@]}"
-   '';
- 
+Partial backport from https://github.com/NixOS/nixpkgs/pull/132237.
+(cherry picked from commit 55692c5a0a65a18947431f323aad73baa53c824f)
+
+The tests of this package were broken on 21.05 since https://github.com/NixOS/nixpkgs/pull/130547#issuecomment-887034069.
+
+CC @erictapen @mweinelt @Artturin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132558
+base-commit: 4feab93d28ee3b404c4b1f0f951943db10c98785
