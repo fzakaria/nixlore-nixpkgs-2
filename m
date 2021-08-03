@@ -1,85 +1,39 @@
-From: "Tom Repetti" <trepetti@cs.columbia.edu>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyverilog: init at 1.3.0
-Date: Tue, 03 Aug 2021 20:30:28 +0000
-Message-ID: <132589.patch.4a06e559e14c@nixpkgs.nixlore.dev>
-In-Reply-To: <132589@nixpkgs.nixlore.dev>
-References: <132589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlcipher: fix cross build
+Date: Tue, 03 Aug 2021 20:37:52 +0000
+Message-ID: <132573.rc682084652@nixpkgs.nixlore.dev>
+In-Reply-To: <132573.rc682024802@nixpkgs.nixlore.dev>
+References: <132573@nixpkgs.nixlore.dev> <132573.rc682024802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132589/commits/4a06e559e14cacc33a457753ea1530cb7907e3cf
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132573#discussion_r682084652
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyverilog/default.nix      | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyverilog/default.nix
+> diff --git a/pkgs/development/libraries/sqlcipher/default.nix b/pkgs/development/libraries/sqlcipher/default.nix
+> @@ -13,14 +13,15 @@ stdenv.mkDerivation rec {
+> [...]
+> -  buildInputs = [ readline ncurses openssl tcl ];
+> +  buildInputs = [ readline ncurses openssl ];
+>  
+>    configureFlags = [ "--enable-threadsafe" "--disable-tcl" ];
+>  
+>    CFLAGS = [ "-DSQLITE_ENABLE_COLUMN_METADATA=1" "-DSQLITE_SECURE_DELETE=1" "-DSQLITE_ENABLE_UNLOCK_NOTIFY=1" "-DSQLITE_HAS_CODEC" ];
+>    LDFLAGS = lib.optional (readline != null) "-lncurses";
+> +  BUILD_CC = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc";
 
-diff --git a/pkgs/development/python-modules/pyverilog/default.nix b/pkgs/development/python-modules/pyverilog/default.nix
-new file mode 100644
-index 000000000000..8e41d26921fa
---- /dev/null
-+++ b/pkgs/development/python-modules/pyverilog/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, jinja2
-+, ply
-+, verilog
-+, pytest-pythonpath
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyverilog";
-+  version = "1.3.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1a74k8r21swmfwvgv4c014y6nbcyl229fspxw89ygsgb0j83xnar";
-+  };
-+
-+  disabled = pythonOlder "3.7";
-+
-+  patchPhase = ''
-+    # The path to Icarus can still be overridden via an environment variable at runtime.
-+    substituteInPlace pyverilog/vparser/preprocessor.py \
-+      --replace "iverilog = 'iverilog'" "iverilog = '${verilog}/bin/iverilog'"
-+  '';
-+
-+  propagatedBuildInputs = [
-+    jinja2
-+    ply
-+    verilog
-+  ];
-+
-+  checkInputs = [
-+    pytest-pythonpath
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/PyHDI/Pyverilog";
-+    description = "Python-based Hardware Design Processing Toolkit for Verilog HDL";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ trepetti ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e2d85d8ca674..cc8c0fbb7680 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7307,6 +7307,8 @@ in {
- 
-   pyvera = callPackage ../development/python-modules/pyvera { };
- 
-+  pyverilog = callPackage ../development/python-modules/pyverilog { };
-+
-   pyvesync = callPackage ../development/python-modules/pyvesync { };
- 
-   pyvex = callPackage ../development/python-modules/pyvex { };
+Weird, this _should_ work as soon as you have `buildPackages.stdenv.cc` in `depsBuildBuild`:
+
+```
+nix-shell -E 'with import ./. {}; stdenv.mkDerivation { name = "foo"; depsBuildBuild = [ buildPackages.stdenv.cc ]; }'
+
+[nix-shell:~/src/nix/nixpkgs]$ env | grep CC
+CC=gcc
+NIX_CC_FOR_BUILD=/nix/store/qvv5y4fx4x879rbsbs4g27mypl9wxbb9-gcc-wrapper-10.3.0
+NIX_CC_WRAPPER_TARGET_HOST_x86_64_unknown_linux_gnu=1
+NIX_CC=/nix/store/qvv5y4fx4x879rbsbs4g27mypl9wxbb9-gcc-wrapper-10.3.0
+CC_FOR_BUILD=gcc
+NIX_CC_WRAPPER_TARGET_BUILD_x86_64_unknown_linux_gnu=1
+```
