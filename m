@@ -1,23 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-media-player: 1.6.0 -> 1.6.1
-Date: Tue, 03 Aug 2021 04:42:19 +0000
-Message-ID: <132358.r720772853@nixpkgs.nixlore.dev>
-In-Reply-To: <132358@nixpkgs.nixlore.dev>
-References: <132358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corrscope: 0.7.0 -> 0.7.1
+Date: Tue, 03 Aug 2021 04:43:12 +0000
+Message-ID: <132333.rc681429432@nixpkgs.nixlore.dev>
+In-Reply-To: <132333.rc680535785@nixpkgs.nixlore.dev>
+References: <132333@nixpkgs.nixlore.dev> <132333.rc680535785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132358#pullrequestreview-720772853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132333#discussion_r681429432
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/corrscope/default.nix b/pkgs/applications/video/corrscope/default.nix
+> @@ -1,31 +1,28 @@
+> [...]
+>    };
+> 
+> -  postPatch = ''
+> -    substituteInPlace setup.py \
+> -      --replace 'attrs>=18.2.0,<19.0.0' 'attrs>=18.2.0' \
+> -      --replace 'numpy>=1.15,<2.0,!=1.19.4' 'numpy>=1.15,<2.0'
+> -  '';
+> +  format = "wheel";
 
-LGTM
-
-Result of nixpkgs-review pr 132358 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- jellyfin-media-player
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+source would be highly perferred, not sure how difficult it would be to just build from source
