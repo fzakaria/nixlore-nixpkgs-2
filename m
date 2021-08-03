@@ -1,31 +1,32 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] wavrsocvt: remove phases
-Date: Tue, 03 Aug 2021 12:06:47 +0000
-Message-ID: <132541.patch.a1371d3e523a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] avrdudess: deprecate phases
+Date: Tue, 03 Aug 2021 12:06:48 +0000
+Message-ID: <132541.patch.4660bf1d1b45@nixpkgs.nixlore.dev>
 In-Reply-To: <132541@nixpkgs.nixlore.dev>
 References: <132541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132541/commits/a1371d3e523a067edb2d0470bc32fa3c594d6535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132541/commits/4660bf1d1b450a87aa1ac8b1ddb8d4944a457a11
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/audio/wavrsocvt/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/misc/avrdudess/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/audio/wavrsocvt/default.nix b/pkgs/applications/misc/audio/wavrsocvt/default.nix
-index 3b32f0d7f30b..6b09a2e38d8c 100644
---- a/pkgs/applications/misc/audio/wavrsocvt/default.nix
-+++ b/pkgs/applications/misc/audio/wavrsocvt/default.nix
-@@ -8,8 +8,6 @@ stdenv.mkDerivation {
-     sha256 = "15qlvdfwbiclljj7075ycm78yzqahzrgl4ky8pymix5179acm05h";
-   };
+diff --git a/pkgs/applications/misc/avrdudess/default.nix b/pkgs/applications/misc/avrdudess/default.nix
+index 14b372d91e59..61cab2b6a2a4 100644
+--- a/pkgs/applications/misc/avrdudess/default.nix
++++ b/pkgs/applications/misc/avrdudess/default.nix
+@@ -10,7 +10,8 @@ stdenv.mkDerivation {
  
--  phases = [ "unpackPhase" "installPhase" ];
--
-   unpackPhase = ''
-     tar -zxf $src
-     '';
+   nativeBuildInputs = [ unzip ];
+ 
+-  phases = [ "buildPhase" ];
++  dontUnpack = true;
++  dontInstall = true;
+ 
+   buildPhase = ''
+     mkdir -p "$out/avrdudess"
