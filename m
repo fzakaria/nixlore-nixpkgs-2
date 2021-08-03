@@ -1,155 +1,176 @@
 From: "David Arnold" <dgx.arnold@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lib/modules: add mkImageMediaOverride
-Date: Tue, 03 Aug 2021 20:06:18 +0000
-Message-ID: <132583.patch.9e42d02047fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lib/modules: add mkImageMediaOverride docs
+Date: Tue, 03 Aug 2021 20:06:19 +0000
+Message-ID: <132583.patch.2937038bf36a@nixpkgs.nixlore.dev>
 In-Reply-To: <132583@nixpkgs.nixlore.dev>
 References: <132583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132583/commits/9e42d02047fe1153555f8c81039cb48135311e6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132583/commits/2937038bf36a50993a7548e9ba805332db8a0910
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so the underlaying use case of the preceding commit is so
-generic, that we gain a lot in reasoning to give it an
-appropriate name.
-
-As the comment states:
-image media needs to override host config short of mkForce
 ---
- lib/modules.nix                               |  1 +
- .../installer/cd-dvd/installation-cd-base.nix |  9 ++++-----
- nixos/modules/installer/cd-dvd/iso-image.nix  | 19 ++++++++-----------
- nixos/modules/installer/netboot/netboot.nix   | 12 ++++--------
- 4 files changed, 17 insertions(+), 24 deletions(-)
+ .../development/building-nixos.chapter.md     | 40 +++++++--
+ .../development/building-nixos.chapter.xml    | 85 ++++++++++++++-----
+ 2 files changed, 96 insertions(+), 29 deletions(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index ab2bc4f7f8e2..b124ea000a2e 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -710,6 +710,7 @@ rec {
+diff --git a/nixos/doc/manual/development/building-nixos.chapter.md b/nixos/doc/manual/development/building-nixos.chapter.md
+index 699a75f41152..3310dee98f96 100644
+--- a/nixos/doc/manual/development/building-nixos.chapter.md
++++ b/nixos/doc/manual/development/building-nixos.chapter.md
+@@ -1,7 +1,22 @@
+-# Building Your Own NixOS CD {#sec-building-cd}
+-Building a NixOS CD is as easy as configuring your own computer. The idea is to use another module which will replace your `configuration.nix` to configure the system that would be installed on the CD.
++# Building a NixOS (Live) ISO {#sec-building-image}
  
-   mkOptionDefault = mkOverride 1500; # priority of option defaults
-   mkDefault = mkOverride 1000; # used in config sections of non-user modules to set a default
-+  mkImageMediaOverride = mkOverride 60; # image media profiles can be derived by inclusion into host config, hence needing to override host config, but do allow user to mkForce
-   mkForce = mkOverride 50;
-   mkVMOverride = mkOverride 10; # used by ‘nixos-rebuild build-vm’
- 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-index ec837b432ce4..618057618d0c 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-@@ -30,11 +30,10 @@ with lib;
-   # Add Memtest86+ to the CD.
-   boot.loader.grub.memtest86.enable = true;
- 
--  # On a fresh machine, before formatting, an installation
--  # media cannot assume an existing file system layout such
--  # as might be defined by the encapsulated host config.
--  swapDevices = mkOverride 60 [ ];
--  fileSystems = mkOverride 60 config.lib.isoFileSystems;
-+  # An installation media cannot tolerate a host config defined file
-+  # system layout on a fresh machine, before it has been formatted.
-+  swapDevices = mkImageMediaOverride [ ];
-+  fileSystems = mkImageMediaOverride config.lib.isoFileSystems;
- 
-   boot.postBootCommands = ''
-     for o in $(</proc/cmdline); do
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 1f59e8cb34dd..78cbf14bbaf6 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -614,14 +614,11 @@ in
-     };
- 
-   };
--  # store them in lib so we can set the same fileSystems with a
--  # higher prio on installation media
--  # This module is often over-layed onto an existing host config
--  # that defines `fileSystems`. We use mkOverride 60 to override
--  # standard values, but at the same time leave room for mkForce
--  # values targeted at the image build.
+-Default CD/DVD configurations are available inside `nixos/modules/installer/cd-dvd`
++Default live installer configurations are available inside `nixos/modules/installer/cd-dvd`.
++For building other system images, [nixos-generators] is a good place to start looking at.
 +
-+  # store them in lib so we can mkImageMediaOverride the
-+  # entire file system layout in installation media (only)
-   config.lib.isoFileSystems = {
--    "/" = mkOverride 60
-+    "/" = mkImageMediaOverride
-       {
-         fsType = "tmpfs";
-         options = [ "mode=0755" ];
-@@ -630,7 +627,7 @@ in
-     # Note that /dev/root is a symlink to the actual root device
-     # specified on the kernel command line, created in the stage 1
-     # init script.
--    "/iso" = mkOverride 60
-+    "/iso" = mkImageMediaOverride
-       { device = "/dev/root";
-         neededForBoot = true;
-         noCheck = true;
-@@ -638,20 +635,20 @@ in
++You have two options:
++
++- Use any of those default configurations as is
++- Combine them with (any of) your host config(s)
++
++System images, such as the live installer ones, know how to enforce configuration settings
++on wich they immediately depend in order to work correctly.
++
++However, if you are confident, you can opt to override those
++enforced values with `mkForce`.
++
++[nixos-generators]: https://github.com/nix-community/nixos-generators
++
++## Practical Instructions {#sec-building-image-instructions}
  
-     # In stage 1, mount a tmpfs on top of /nix/store (the squashfs
-     # image) to make this a live CD.
--    "/nix/.ro-store" = mkOverride 60
-+    "/nix/.ro-store" = mkImageMediaOverride
-       { fsType = "squashfs";
-         device = "/iso/nix-store.squashfs";
-         options = [ "loop" ];
-         neededForBoot = true;
-       };
+ ```ShellSession
+ $ git clone https://github.com/NixOS/nixpkgs.git
+@@ -9,10 +24,23 @@ $ cd nixpkgs/nixos
+ $ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix default.nix
+ ```
  
--    "/nix/.rw-store" = mkOverride 60
-+    "/nix/.rw-store" = mkImageMediaOverride
-       { fsType = "tmpfs";
-         options = [ "mode=0755" ];
-         neededForBoot = true;
-       };
+-Before burning your CD/DVD, you can check the content of the image by mounting anywhere like suggested by the following command:
++To check the content of an ISO image, mount it like so:
  
--    "/nix/store" = mkOverride 60
-+    "/nix/store" = mkImageMediaOverride
-       { fsType = "overlay";
-         device = "overlay";
-         options = [
-diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
-index adcaf9d1a335..28b6c39b29df 100644
---- a/nixos/modules/installer/netboot/netboot.nix
-+++ b/nixos/modules/installer/netboot/netboot.nix
-@@ -29,31 +29,27 @@ with lib;
-           then []
-           else [ pkgs.grub2 pkgs.syslinux ]);
+ ```ShellSession
+-# mount -o loop -t iso9660 ./result/iso/cd.iso /mnt/iso</screen>
++# mount -o loop -t iso9660 ./result/iso/cd.iso /mnt/iso
+ ```
  
--    # This module is often over-layed onto an existing host config
--    # that defines `fileSystems`. We use mkOverride 60 to override
--    # standard values, but at the same time leave room for mkForce
--    # values targeted at the image build.
--    fileSystems."/" = mkOverride 60
-+    fileSystems."/" = mkImageMediaOverride
-       { fsType = "tmpfs";
-         options = [ "mode=0755" ];
-       };
- 
-     # In stage 1, mount a tmpfs on top of /nix/store (the squashfs
-     # image) to make this a live CD.
--    fileSystems."/nix/.ro-store" = mkOverride 60
-+    fileSystems."/nix/.ro-store" = mkImageMediaOverride
-       { fsType = "squashfs";
-         device = "../nix-store.squashfs";
-         options = [ "loop" ];
-         neededForBoot = true;
-       };
- 
--    fileSystems."/nix/.rw-store" = mkOverride 60
-+    fileSystems."/nix/.rw-store" = mkImageMediaOverride
-       { fsType = "tmpfs";
-         options = [ "mode=0755" ];
-         neededForBoot = true;
-       };
- 
--    fileSystems."/nix/store" = mkOverride 60
-+    fileSystems."/nix/store" = mkImageMediaOverride
-       { fsType = "overlay";
-         device = "overlay";
-         options = [
+-If you want to customize your NixOS CD in more detail, or generate other kinds of images, you might want to check out [nixos-generators](https://github.com/nix-community/nixos-generators). This can also be a good starting point when you want to use Nix to build a 'minimal' image that doesn't include a NixOS installation.
++## Technical Notes {#sec-building-image-tech-notes}
++
++The config value enforcement is implemented via `mkImageMediaOverride = mkOverride 60;`
++and therefore primes over simple value assignments, but also yields to `mkForce`.
++
++This property allows image designers to implement in semantically correct ways those
++configuration values upon which the correct functioning of the image depends.
++
++For example, the iso base image overrides those file systems which it needs at a minimum
++for correct functioning, while the installer base image overrides the entire file system
++layout because there can't be any other guarantees on a live medium than those given
++by the live medium itself. The latter is especially true befor formatting the target
++block device(s). On the other hand, the netboot iso only overrides its minimum dependencies
++since netboot images are always made-to-target.
+diff --git a/nixos/doc/manual/from_md/development/building-nixos.chapter.xml b/nixos/doc/manual/from_md/development/building-nixos.chapter.xml
+index ceb744447dab..ad9349da0686 100644
+--- a/nixos/doc/manual/from_md/development/building-nixos.chapter.xml
++++ b/nixos/doc/manual/from_md/development/building-nixos.chapter.xml
+@@ -1,33 +1,72 @@
+-<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-building-cd">
+-  <title>Building Your Own NixOS CD</title>
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-building-image">
++  <title>Building a NixOS (Live) ISO</title>
+   <para>
+-    Building a NixOS CD is as easy as configuring your own computer. The
+-    idea is to use another module which will replace your
+-    <literal>configuration.nix</literal> to configure the system that
+-    would be installed on the CD.
++    Default live installer configurations are available inside
++    <literal>nixos/modules/installer/cd-dvd</literal>. For building
++    other system images,
++    <link xlink:href="https://github.com/nix-community/nixos-generators">nixos-generators</link>
++    is a good place to start looking at.
+   </para>
+   <para>
+-    Default CD/DVD configurations are available inside
+-    <literal>nixos/modules/installer/cd-dvd</literal>
++    You have two options:
+   </para>
+-  <programlisting>
++  <itemizedlist spacing="compact">
++    <listitem>
++      <para>
++        Use any of those default configurations as is
++      </para>
++    </listitem>
++    <listitem>
++      <para>
++        Combine them with (any of) your host config(s)
++      </para>
++    </listitem>
++  </itemizedlist>
++  <para>
++    System images, such as the live installer ones, know how to enforce
++    configuration settings on wich they immediately depend in order to
++    work correctly.
++  </para>
++  <para>
++    However, if you are confident, you can opt to override those
++    enforced values with <literal>mkForce</literal>.
++  </para>
++  <section xml:id="sec-building-image-instructions">
++    <title>Practical Instructions</title>
++    <programlisting>
+ $ git clone https://github.com/NixOS/nixpkgs.git
+ $ cd nixpkgs/nixos
+ $ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix default.nix
+ </programlisting>
+-  <para>
+-    Before burning your CD/DVD, you can check the content of the image
+-    by mounting anywhere like suggested by the following command:
+-  </para>
+-  <programlisting>
+-# mount -o loop -t iso9660 ./result/iso/cd.iso /mnt/iso&lt;/screen&gt;
++    <para>
++      To check the content of an ISO image, mount it like so:
++    </para>
++    <programlisting>
++# mount -o loop -t iso9660 ./result/iso/cd.iso /mnt/iso
+ </programlisting>
+-  <para>
+-    If you want to customize your NixOS CD in more detail, or generate
+-    other kinds of images, you might want to check out
+-    <link xlink:href="https://github.com/nix-community/nixos-generators">nixos-generators</link>.
+-    This can also be a good starting point when you want to use Nix to
+-    build a <quote>minimal</quote> image that doesn’t include a NixOS
+-    installation.
+-  </para>
++  </section>
++  <section xml:id="sec-building-image-tech-notes">
++    <title>Technical Notes</title>
++    <para>
++      The config value enforcement is implemented via
++      <literal>mkImageMediaOverride = mkOverride 60;</literal> and
++      therefore primes over simple value assignments, but also yields to
++      <literal>mkForce</literal>.
++    </para>
++    <para>
++      This property allows image designers to implement in semantically
++      correct ways those configuration values upon which the correct
++      functioning of the image depends.
++    </para>
++    <para>
++      For example, the iso base image overrides those file systems which
++      it needs at a minimum for correct functioning, while the installer
++      base image overrides the entire file system layout because there
++      can’t be any other guarantees on a live medium than those given by
++      the live medium itself. The latter is especially true befor
++      formatting the target block device(s). On the other hand, the
++      netboot iso only overrides its minimum dependencies since netboot
++      images are always made-to-target.
++    </para>
++  </section>
+ </chapter>
