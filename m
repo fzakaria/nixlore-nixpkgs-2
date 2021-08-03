@@ -1,23 +1,35 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: iosevka-bin does not allow to install the term variant
-Date: Tue, 03 Aug 2021 16:08:18 +0000
-Message-ID: <132562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] randtype: init at 1.13
+Date: Tue, 03 Aug 2021 16:15:40 +0000
+Message-ID: <132563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132562
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132563
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/iosevka/variants.nix contains `sgr-iosevka-term`, trying to use it results in an error:
+###### Motivation for this change
 
-```
-error: No such variant "sgr-iosevka-term" for package iosevka-bin.
-       Valid variants are: aile, curly, curly-slab, etoile, slab, ss01, ss02, ss03, ss04, ss05, ss06, ss07, ss08, ss09, ss10, ss11, ss12, ss13, ss14, ss15, ss16, ss17, ss18.
-```
+Fun little program to simulate someone typing on your screen
 
-@cstrahan
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132562
+GitHub: https://github.com/NixOS/nixpkgs/pull/132563
+base-commit: 61dd23eeaf998ff94a25150bc51099835842f145
