@@ -1,34 +1,46 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.yalesmartalarmclient: 0.3.4 -> 0.3.5
-Date: Tue, 03 Aug 2021 07:35:08 +0000
-Message-ID: <132509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.yalesmartalarmclient: 0.3.4 -> 0.3.5
+Date: Tue, 03 Aug 2021 07:35:09 +0000
+Message-ID: <132509.patch.678e75ce8cf0@nixpkgs.nixlore.dev>
+In-Reply-To: <132509@nixpkgs.nixlore.dev>
+References: <132509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132509/commits/678e75ce8cf00ee5c65a76b370927deffd8897f8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.3.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132509
-base-commit: 71179017df769057d81cb031cb1f8a4b1ca0f9ca
+ .../python-modules/yalesmartalarmclient/default.nix          | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yalesmartalarmclient/default.nix b/pkgs/development/python-modules/yalesmartalarmclient/default.nix
+index ce0dc34c0b40..201a1636f173 100644
+--- a/pkgs/development/python-modules/yalesmartalarmclient/default.nix
++++ b/pkgs/development/python-modules/yalesmartalarmclient/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "yalesmartalarmclient";
+-  version = "0.3.4";
++  version = "0.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "domwillcode";
+     repo = "yale-smart-alarm-client";
+     rev = "v${version}";
+-    sha256 = "sha256-waWi3QnH7xQZh5iYklISCvfAaBdH5k+Y10huZuTNlSc=";
++    sha256 = "11i7vh61a5xfv32zm7rkigl010wzd6snag6sf7w38256j95nnb05";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -23,6 +23,7 @@ buildPythonPackage rec {
+ 
+   # Project has no tests
+   doCheck = false;
++
+   pythonImportsCheck = [ "yalesmartalarmclient" ];
+ 
+   meta = with lib; {
