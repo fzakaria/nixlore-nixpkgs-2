@@ -1,18 +1,23 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {lib,}fprint: version bumps
-Date: Tue, 03 Aug 2021 06:32:56 +0000
-Message-ID: <131762.c891573869@nixpkgs.nixlore.dev>
-In-Reply-To: <131762@nixpkgs.nixlore.dev>
-References: <131762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chia: fix farming with a pool
+Date: Tue, 03 Aug 2021 07:58:46 +0000
+Message-ID: <131824.rc681526990@nixpkgs.nixlore.dev>
+In-Reply-To: <131824.rc679142016@nixpkgs.nixlore.dev>
+References: <131824@nixpkgs.nixlore.dev> <131824.rc679142016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131762#issuecomment-891573869
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131824#discussion_r681526990
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke:
+> diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+> @@ -12,7 +12,8 @@ python3Packages.buildPythonApplication rec {
+>      owner = "Chia-Network";
+>      repo = "chia-blockchain";
+>      rev = version;
+> -    sha256 = "sha256-yS0/Fy2dj8VIbwv2J9sehP0VN0f/YDxu1k9WkaeEz8M=";
+> +    fetchSubmodules = true;
 
-    fprintd-tod
-    libfprint-2-tod1-goodix
+Do we still need the submodules if we are using `cacert`?
