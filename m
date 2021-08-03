@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] boost: use b2 from boost-build for building
-Date: Tue, 03 Aug 2021 21:36:26 +0000
-Message-ID: <132597.rc682119107@nixpkgs.nixlore.dev>
-In-Reply-To: <132597.patch.d20aa4955d4c@nixpkgs.nixlore.dev>
-References: <132597@nixpkgs.nixlore.dev> <132597.patch.d20aa4955d4c@nixpkgs.nixlore.dev>
+Date: Tue, 03 Aug 2021 21:38:40 +0000
+Message-ID: <132597.rc682120294@nixpkgs.nixlore.dev>
+In-Reply-To: <132597.rc682119107@nixpkgs.nixlore.dev>
+References: <132597@nixpkgs.nixlore.dev> <132597.rc682119107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597#discussion_r682119107
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597#discussion_r682120294
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  boost159 = callPackage ../development/libraries/boost/1.59.nix { };
 > +  inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
 
-```suggestion
-  inherit (callPackages ../development/libraries/boost { inherit (buildPackages) boost-build; })
-```
+Thanks!
