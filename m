@@ -1,40 +1,18 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Apply suggestions from code review
-Date: Tue, 03 Aug 2021 08:16:01 +0000
-Message-ID: <132517.patch.450721440a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <132517@nixpkgs.nixlore.dev>
-References: <132517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tools/misc: replace name with pname&version
+Date: Tue, 03 Aug 2021 08:18:13 +0000
+Message-ID: <132359.c891639389@nixpkgs.nixlore.dev>
+In-Reply-To: <132359@nixpkgs.nixlore.dev>
+References: <132359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132517/commits/450721440a4faa9bd6d6cdf5eab8c70d989fdf05
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132359#issuecomment-891639389
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+~~should i separate `ent`, `pv`, `pal`, `bfr`, `smc`, `wv2` and `unclutter` into a single PR for `staging`?
+trying to get the rest merged into `master`?~~
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 14b81130c058..af0c6d4c806c 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -51,7 +51,7 @@
- , CoreFoundation
- , CoreServices
- 
--  # nvim-treesitter dependencies
-+# nvim-treesitter dependencies
- , tree-sitter
- 
-   # sved dependencies
-@@ -66,7 +66,7 @@
- , openssl
- , pkg-config
- 
--  # vim-go dependencies
-+# vim-go dependencies
- , asmfmt
- , delve
- , errcheck
+EDIT: i just understood, what the problem is with `ent`...
