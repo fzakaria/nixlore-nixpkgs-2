@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite2: pull in libgcc if not using gcc for compilation
-Date: Mon, 02 Aug 2021 03:55:48 +0000
-Message-ID: <123420.merged.1627876548@nixpkgs.nixlore.dev>
-In-Reply-To: <123420@nixpkgs.nixlore.dev>
-References: <123420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stderred: init
+Date: Tue, 03 Aug 2021 05:31:32 +0000
+Message-ID: <123152.c891541883@nixpkgs.nixlore.dev>
+In-Reply-To: <123152@nixpkgs.nixlore.dev>
+References: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123420
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152#issuecomment-891541883
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e34987d50c62fc4272c05e59eeec6d3c55d46c22.
+Try this to squash the commits:
+
+`git rebase -i HEAD~4`
