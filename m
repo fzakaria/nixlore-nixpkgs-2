@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.httpx: 0.18.0 -> 0.18.2
-Date: Tue, 03 Aug 2021 10:17:10 +0000
-Message-ID: <132510.r721027161@nixpkgs.nixlore.dev>
-In-Reply-To: <132510@nixpkgs.nixlore.dev>
-References: <132510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlmap: 1.5.7 -> 1.5.8
+Date: Tue, 03 Aug 2021 10:26:25 +0000
+Message-ID: <132530.c891729377@nixpkgs.nixlore.dev>
+In-Reply-To: <132530@nixpkgs.nixlore.dev>
+References: <132530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132510#pullrequestreview-721027161
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132530#issuecomment-891729377
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 132530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  2 packages built:
+
+- python38Packages.sqlmap
+- sqlmap (python39Packages.sqlmap)
