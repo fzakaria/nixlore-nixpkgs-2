@@ -1,24 +1,27 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dosage: 2018.04.08 -> 2.17
-Date: Tue, 03 Aug 2021 17:06:11 +0000
-Message-ID: <132535.rc681946803@nixpkgs.nixlore.dev>
-In-Reply-To: <132535.patch.f294048be408@nixpkgs.nixlore.dev>
-References: <132535@nixpkgs.nixlore.dev> <132535.patch.f294048be408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dictu: init at 0.19.0
+Date: Tue, 03 Aug 2021 17:09:07 +0000
+Message-ID: <132540.rc681948843@nixpkgs.nixlore.dev>
+In-Reply-To: <132540.patch.92e201e93875@nixpkgs.nixlore.dev>
+References: <132540@nixpkgs.nixlore.dev> <132540.patch.92e201e93875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132535#discussion_r681946803
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132540#discussion_r681948843
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/dosage/default.nix b/pkgs/applications/graphics/dosage/default.nix
-> @@ -24,5 +22,6 @@ python3Packages.buildPythonApplication rec {
->      description = "A comic strip downloader and archiver";
->      homepage = "https://dosage.rocks/";
->      license = lib.licenses.mit;
-> +    maintainer = with lib.maintainers; [ toonn ];
+> diff --git a/pkgs/development/compilers/dictu/default.nix b/pkgs/development/compilers/dictu/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    sed -i src/CMakeLists.txt \
+> +        -e 's/find_library(SQLITE.*$/find_package(SQLite3 REQUIRED)/' \
+> +        -e 's/if(NOT SQLITE_LIB)/if(FALSE)/' \
+> +        -e 's/{SQLITE_LIB}/{SQLite3_LIBRARIES}/' \
+> +        -e 's/INCLUDE_SQLITE_LIB/SQLite3_INCLUDE_DIRS/'
+> +  '' + lib.optionalString (!enableLTO) ''
 
-```suggestion
-    maintainers = with lib.maintainers; [ toonn ];
-```
+this first bit could plausibly be a patch file...
