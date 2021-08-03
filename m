@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
-Date: Tue, 03 Aug 2021 10:16:56 +0000
-Message-ID: <126141.c891722987@nixpkgs.nixlore.dev>
+Date: Tue, 03 Aug 2021 10:17:59 +0000
+Message-ID: <126141.c891723691@nixpkgs.nixlore.dev>
 In-Reply-To: <126141@nixpkgs.nixlore.dev>
 References: <126141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-891722987
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-891723691
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/tweag-nix-dev-update-16/14379/1
+I've used 21.05 and haven't spotted this bug.
