@@ -1,15 +1,29 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patool: build fails due to failing tests
-Date: Tue, 03 Aug 2021 11:30:47 +0000
-Message-ID: <132476.c891770736@nixpkgs.nixlore.dev>
-In-Reply-To: <132476@nixpkgs.nixlore.dev>
-References: <132476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tools/misc: replace name with pname&version
+Date: Tue, 03 Aug 2021 11:30:54 +0000
+Message-ID: <132359.rc681672955@nixpkgs.nixlore.dev>
+In-Reply-To: <132359.patch.1450bc80fbd2@nixpkgs.nixlore.dev>
+References: <132359@nixpkgs.nixlore.dev> <132359.patch.1450bc80fbd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132476#issuecomment-891770736
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132359#discussion_r681672955
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank. Will be on vacation for about 3 more days, and I'll fix it then (or maybe try to use nix-on-droid...)
+> diff --git a/pkgs/tools/misc/pg_top/default.nix b/pkgs/tools/misc/pg_top/default.nix
+> @@ -1,10 +1,11 @@
+> [...]
+>  stdenv.mkDerivation rec {
+> -  name = "pg_top-3.7.0";
+> +  pname = "pg_top";
+> +  version = "3.7.0";
+>  
+>    src = fetchurl {
+> -    url = "http://pgfoundry.org/frs/download.php/1781/${name}.tar.gz";
+> +    url = "http://pgfoundry.org/frs/download.php/1781/pg_top-${version}.tar.gz";
+
+```suggestion
+    url = "https://pgfoundry.org/frs/download.php/1781/pg_top-${version}.tar.gz";
+```
