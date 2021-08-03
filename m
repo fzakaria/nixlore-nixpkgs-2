@@ -1,15 +1,27 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Glimpse fails to launch: "GEGL operation missing"
-Date: Tue, 03 Aug 2021 20:49:16 +0000
-Message-ID: <132405.c892155979@nixpkgs.nixlore.dev>
-In-Reply-To: <132405@nixpkgs.nixlore.dev>
-References: <132405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libprotobuf-mutator: init at 1.0
+Date: Tue, 03 Aug 2021 20:58:34 +0000
+Message-ID: <132488.rc682097715@nixpkgs.nixlore.dev>
+In-Reply-To: <132488.patch.c9d1f31f05c5@nixpkgs.nixlore.dev>
+References: <132488@nixpkgs.nixlore.dev> <132488.patch.c9d1f31f05c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132405#issuecomment-892155979
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132488#discussion_r682097715
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aha, I found the problem: `nix-shell -p graphviz --run glimpse` works just fine, and adding graphviz to environment.systemPackages fixes it permanently. see e.g. https://dev.getsol.us/T9486
+> diff --git a/pkgs/development/libraries/libprotobuf-mutator/default.nix b/pkgs/development/libraries/libprotobuf-mutator/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +, pkg-config
+> +, protobuf
+> +, zlib
+> +}:
+> +
+> +let
+> +  # See `src/cmake/external/googletest.cmake`.
+> +  googletest_src = fetchFromGitHub {
+
+Can we override nixpkgs gtest?
