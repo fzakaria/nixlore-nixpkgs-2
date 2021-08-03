@@ -1,44 +1,20 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-desktop: build native modules
-Date: Tue, 03 Aug 2021 22:04:52 +0000
-Message-ID: <132601.patch.55682979d29a@nixpkgs.nixlore.dev>
-In-Reply-To: <132601@nixpkgs.nixlore.dev>
-References: <132601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] lib: fix functionArgs for functors
+Date: Tue, 03 Aug 2021 22:07:26 +0000
+Message-ID: <132602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132601/commits/55682979d29a956c05a17b29fa330fba59b76ca0
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132602
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `release-21.05`, triggered by a label in #131267.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- .../element/element-desktop.nix               |    7 +
- .../element/keytar/default.nix                |   41 +
- .../element/keytar/update.sh                  |   19 +
- .../element/keytar/yarn.lock                  | 2531 +++++++++
- .../element/keytar/yarn.nix                   | 2869 +++++++++++
- .../element/seshat/default.nix                |   44 +
- .../element/seshat/update.sh                  |   16 +
- .../element/seshat/yarn.nix                   | 4557 +++++++++++++++++
- 8 files changed, 10084 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/element/keytar/default.nix
- create mode 100755 pkgs/applications/networking/instant-messengers/element/keytar/update.sh
- create mode 100644 pkgs/applications/networking/instant-messengers/element/keytar/yarn.lock
- create mode 100644 pkgs/applications/networking/instant-messengers/element/keytar/yarn.nix
- create mode 100644 pkgs/applications/networking/instant-messengers/element/seshat/default.nix
- create mode 100755 pkgs/applications/networking/instant-messengers/element/seshat/update.sh
- create mode 100644 pkgs/applications/networking/instant-messengers/element/seshat/yarn.nix
-
-[nixlore: this patch is 392240 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-diff --git a/pkgs/applications/networking/instant-messengers/element/keytar/default.nix b/pkgs/applications/networking/instant-messengers/element/keytar/default.nix
-diff --git a/pkgs/applications/networking/instant-messengers/element/keytar/update.sh b/pkgs/applications/networking/instant-messengers/element/keytar/update.sh
-diff --git a/pkgs/applications/networking/instant-messengers/element/keytar/yarn.lock b/pkgs/applications/networking/instant-messengers/element/keytar/yarn.lock
-diff --git a/pkgs/applications/networking/instant-messengers/element/keytar/yarn.nix b/pkgs/applications/networking/instant-messengers/element/keytar/yarn.nix
-diff --git a/pkgs/applications/networking/instant-messengers/element/seshat/default.nix b/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
-diff --git a/pkgs/applications/networking/instant-messengers/element/seshat/update.sh b/pkgs/applications/networking/instant-messengers/element/seshat/update.sh
-diff --git a/pkgs/applications/networking/instant-messengers/element/seshat/yarn.nix b/pkgs/applications/networking/instant-messengers/element/seshat/yarn.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/55682979d29a956c05a17b29fa330fba59b76ca0.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/132602
+base-commit: 2bd2119bf3f6fec115af8e3e4755d915037c1ae1
