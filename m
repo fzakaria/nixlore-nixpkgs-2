@@ -1,15 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "hissssst" <hissssst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Mon, 02 Aug 2021 12:04:16 +0000
-Message-ID: <105153.c890969935@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: Couldn't connect to accessibility bus: Failed to connect to socket /tmp/dbus-qPxE1QbwSH: Connection refused
+Date: Tue, 03 Aug 2021 15:51:38 +0000
+Message-ID: <105299.c891960557@nixpkgs.nixlore.dev>
+In-Reply-To: <105299@nixpkgs.nixlore.dev>
+References: <105299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-890969935
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105299#issuecomment-891960557
+X-GitHub-Login: hissssst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `staging-next-21.05` into `staging-21.05` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/1090122595).
+Hi @davidak, have you managed to fix this error?
+Have you experimented with `dbus-run-session` ?
