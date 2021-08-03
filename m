@@ -1,12 +1,12 @@
 From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] perlPackages.SQLTranslator: fix some scripts issues
-Date: Tue, 03 Aug 2021 14:55:35 +0000
-Message-ID: <131414.rc681840102@nixpkgs.nixlore.dev>
+Date: Tue, 03 Aug 2021 14:56:30 +0000
+Message-ID: <131414.rc681840999@nixpkgs.nixlore.dev>
 In-Reply-To: <131414.rc681829782@nixpkgs.nixlore.dev>
 References: <131414@nixpkgs.nixlore.dev> <131414.rc681829782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131414#discussion_r681840102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131414#discussion_r681840999
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    propagatedBuildInputs = [ CarpClan DBI FileShareDir Moo PackageVariant ParseRecDescent TryTiny ];
 > +    buildInputs = [ shortenPerlShebang FileShareDirInstall JSONMaybeXS TestDifferences TestException XMLWriter YAML ];
 
-Fixed and amended :+1:
+~~Woops, amended to the wrong commit... Fixing...~~ Amended.
