@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray: 4.41.0 -> 4.41.1
-Date: Tue, 03 Aug 2021 04:29:49 +0000
-Message-ID: <132076.r720768316@nixpkgs.nixlore.dev>
-In-Reply-To: <132076@nixpkgs.nixlore.dev>
-References: <132076@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 104: tor-0.4.5.7: 3 advisories [7.5]
+Date: Tue, 03 Aug 2021 04:34:16 +0000
+Message-ID: <132160.c891516344@nixpkgs.nixlore.dev>
+In-Reply-To: <132160@nixpkgs.nixlore.dev>
+References: <132160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132076#pullrequestreview-720768316
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132160#issuecomment-891516344
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The CVE's have been resolved in Tor releases 0.4.5.9 and 0.4.6.5. See https://lists.torproject.org/pipermail/tor-announce/2021-June/000221.html
 
-LGTM
-
-Result of nixpkgs-review pr 132076 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- v2ray
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The master branch already has 0.4.6.6, so only the nixos-21.05 branch needs to be updated: 0.4.5.7 -> 0.4.5.9
