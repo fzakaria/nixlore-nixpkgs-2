@@ -1,15 +1,24 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "polynomial" <polynomial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dota 2 no longer works on NixOS after nemestice update
-Date: Tue, 03 Aug 2021 12:27:05 +0000
-Message-ID: <128021.c891806147@nixpkgs.nixlore.dev>
-In-Reply-To: <128021@nixpkgs.nixlore.dev>
-References: <128021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Apache Kafka: add 2.7.1 and 2.8.0
+Date: Tue, 03 Aug 2021 20:19:18 +0000
+Message-ID: <128043.rc682073219@nixpkgs.nixlore.dev>
+In-Reply-To: <128043.rc658619874@nixpkgs.nixlore.dev>
+References: <128043@nixpkgs.nixlore.dev> <128043.rc658619874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128021#issuecomment-891806147
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128043#discussion_r682073219
+X-GitHub-Login: polynomial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed. Works for me now too.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -61,6 +61,9 @@ mapAliases ({
+>    apacheKafka_2_1 = throw "kafka 2.1 is no longer supported. Please upgrade to a newer version."; # added 2020-12-21
+>    apacheKafka_2_2 = throw "kafka 2.2 is no longer supported. Please upgrade to a newer version."; # added 2020-12-21
+>    apacheKafka_2_3 = throw "kafka 2.3 is no longer supported. Please upgrade to a newer version."; # added 2020-12-21
+> +  apacheKafka_2_4 = throw "kafka 2.4 is no longer supported. Please upgrade to a newer version."; # added 2021-06-24
+> +  apacheKafka_2_5 = throw "kafka 2.5 is no longer supported. Please upgrade to a newer version."; # added 2021-06-24
+> +  apacheKafka_2_6 = throw "kafka 2.6 is no longer supported. Please upgrade to a newer version."; # added 2021-06-24
+
+done
