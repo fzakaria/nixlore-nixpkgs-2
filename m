@@ -1,152 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] applications/misc: deprecate phases
-Date: Tue, 03 Aug 2021 20:34:39 +0000
-Message-ID: <132541.c892147446@nixpkgs.nixlore.dev>
-In-Reply-To: <132541@nixpkgs.nixlore.dev>
-References: <132541@nixpkgs.nixlore.dev>
+Subject: Re: Glimpse fails to launch: "GEGL operation missing"
+Date: Tue, 03 Aug 2021 20:38:12 +0000
+Message-ID: <132405.c892149497@nixpkgs.nixlore.dev>
+In-Reply-To: <132405@nixpkgs.nixlore.dev>
+References: <132405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132541#issuecomment-892147446
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132405#issuecomment-892149497
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132541` at ce7537a3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm using i3wm (with no separate desktop manager); I installed Glimpse by adding it to environment.systemPackages in `/etc/nixos/configuration.nix`, I don't think there's any chance I did anything special with overlays there. I can't think of anything else I've done that might have affected this – I only installed NixOS a few days ago. I do have Home Manager installed, so I guess is it possible that something I've installed via that is causing a problem? (I don't have that much stuff installed, though, I don't think.) `/` on my system is a tmpfs, so if something put a file outside of /nix or /home on install and is expecting it to still be there then it'll be unhappy, but I think I tried running Glimpse immediately after installing it with `nixos-rebuild switch` and it didn't work even then, so it shouldn't be anything related to that.
 
-  6 packages built successfully:
+Deleting `~/.config/Glimpse` changes the icon in the popup, which is weird, it looks like this if that directory isn't present at statup:
 
-- avrdudess
-- emem
-- ganttproject-bin
-- gollum
-- smos
-- wavrsocvt
+![image](https://user-images.githubusercontent.com/9433472/128081643-003140e0-d1f3-4ec2-9530-ee1d24cbb6d8.png)
 
---------
+and like this if I leave the directory there:
 
-Result of `nixpkgs-review pr 132541` at ce7537a3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+![image](https://user-images.githubusercontent.com/9433472/128081729-0e81a9b0-5a7d-4e4c-bb24-91f4b421a6a3.png)
 
-  9 packages built successfully:
-
-- avrdudess
-- azuredatastudio
-- emem
-- ganttproject-bin
-- gollum
-- hello-unfree
-- minergate
-- smos
-- wavrsocvt
-
-  11 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/audio/wavrsocvt/default.nix:15:3:
-```
-   |
-15 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/emem/default.nix:20:3:
-```
-   |
-20 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/misc/avrdudess/default.nix:16:3:
-```
-   |
-16 |   buildPhase = ''
-   |   ^
-```
-- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
-
-URI literals are deprecated.
-Near pkgs/applications/misc/smos/default.nix:22:16:
-```
-   |
-22 |     homepage = https://smos.online;
-   |                ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/misc/emem/default.nix:16:3:
-```
-   |
-16 |   buildPhase = ''
-   |   ^
-```
-- warning: fixup-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/fixup-phase.md>
-
-`fixupPhase` should not be overridden, use `postFixup` instead.
-
-Near pkgs/applications/misc/azuredatastudio/default.nix:80:3:
-```
-   |
-80 |   fixupPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/ganttproject-bin/default.nix:18:3:
-```
-   |
-18 |   installPhase = let
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/misc/avrdudess/default.nix:39:5:
-```
-   |
-39 |     license = licenses.gpl3;
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/hello-unfree/default.nix:9:3:
-```
-  |
-9 |   installPhase = ''
-  |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/gollum/default.nix:13:3:
-```
-   |
-13 |   installPhase = let
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/minergate/default.nix:15:3:
-```
-   |
-15 |   installPhase = ''
-   |   ^
-```
+but nothing else seems to change. (I noticed there's a `gegl-0.4` directory in `~/.cache` and `~/.local/share`, but removing it doesn't seem to do anything.)
