@@ -1,32 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shutter: 0.94.3 -> 0.97
-Date: Tue, 03 Aug 2021 20:52:14 +0000
-Message-ID: <132565.rc682093904@nixpkgs.nixlore.dev>
-In-Reply-To: <132565.patch.73a54fec429f@nixpkgs.nixlore.dev>
-References: <132565@nixpkgs.nixlore.dev> <132565.patch.73a54fec429f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.simplisafe-python: 11.0.2 -> 11.0.3
+Date: Tue, 03 Aug 2021 20:55:55 +0000
+Message-ID: <132590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132565#discussion_r682093904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132590
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -9008,6 +9008,20 @@ let
->      };
->    };
->  
-> +  GooCanvas2CairoTypes = buildPerlPackage {
-> +    pname = "GooCanvas2-CairoTypes";
-> +    version = "0.001";
-> +    src = fetchurl {
-> +      url = "mirror://cpan/authors/id/A/AS/ASOKOLOV/GooCanvas2-CairoTypes-0.001.tar.gz";
+###### Motivation for this change
+Update to latest upstream release 11.0.3
 
-```suggestion
-  GooCanvas2CairoTypes = buildPerlPackage rec {
-    pname = "GooCanvas2-CairoTypes";
-    version = "0.001";
-    src = fetchurl {
-      url = "mirror://cpan/authors/id/A/AS/ASOKOLOV/GooCanvas2-CairoTypes-${version}.tar.gz";
-```
+Change log: https://github.com/bachya/simplisafe-python/releases/tag/11.0.3
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132590
+base-commit: a42e821497ef11f910531117999c97570d5a543a
