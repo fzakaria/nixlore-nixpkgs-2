@@ -1,34 +1,40 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sleirsgoevy" <sleirsgoevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] boost: use b2 from boost-build for building
-Date: Tue, 03 Aug 2021 22:54:39 +0000
-Message-ID: <132597.rc682154136@nixpkgs.nixlore.dev>
-In-Reply-To: <132597.rc682119107@nixpkgs.nixlore.dev>
-References: <132597@nixpkgs.nixlore.dev> <132597.rc682119107@nixpkgs.nixlore.dev>
+Subject: gcj is broken
+Date: Tue, 03 Aug 2021 23:02:04 +0000
+Message-ID: <132607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597#discussion_r682154136
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132607
+X-GitHub-Login: sleirsgoevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14815,22 +14815,25 @@ in
->  
->    boolstuff = callPackage ../development/libraries/boolstuff { };
->  
-> -  boost155 = callPackage ../development/libraries/boost/1.55.nix { };
-> -  boost159 = callPackage ../development/libraries/boost/1.59.nix { };
-> +  inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
+## Issue description
 
-These are only present when `pkgs` is cross.
+NixOS's wrappers for gcc also apply for gcj, which is a Java compiler. The wrappers add the flag `-D_FORTIFY_SOURCE=2` to gcj's command line, however the Java language does not have a preprocessor, and `-D` means a different thing for gcj. This means that gcj cannot compile anything.
+
+Another issue is that gcj links to zlib by default, but does not pull zlib into the environment. This means that, even if the former issue is silenced with `NIX_HARDENING_ENABLE=0`, compilation still wouldn't work.
+
+### Steps to reproduce
 
 ```
-nix-repl> pkgs = import ./. { crossSystem = "aarch64-linux"; localSystem = "x86_64-linux"; }          
-
-nix-repl> pkgs.callPackage ({ boost }: boost?__spliced && boost?crossDrv && boost?nativeDrv) {}
-true
-
+$ nix-shell -p gcj
+[nix-shell]$ echo 'public class test { public static void main(String[] argv){} }' > test.java
+[nix-shell]$ gcj test.java -o test
 ```
 
-So it does work.
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.52, NixOS, 21.05.1970.11c662074e2 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.1970.11c662074e2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132607
