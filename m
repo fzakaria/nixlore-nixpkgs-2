@@ -1,32 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.deemix: init at 3.4.1
-Date: Tue, 03 Aug 2021 19:59:21 +0000
-Message-ID: <132580.rc682060920@nixpkgs.nixlore.dev>
-In-Reply-To: <132580.patch.d1ea8a1377e2@nixpkgs.nixlore.dev>
-References: <132580@nixpkgs.nixlore.dev> <132580.patch.d1ea8a1377e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] octant{,-desktop}: 0.22.0 -> 0.23.0
+Date: Tue, 03 Aug 2021 20:00:26 +0000
+Message-ID: <132582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132580#discussion_r682060920
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132582
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deezer-py/default.nix b/pkgs/development/python-modules/deezer-py/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-EAiGMSLrRsF03FMLkizy3Fm+nAldSTxe9KdXFFep0iQ=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ requests ];
-> +
-> +  doCheck = false;
+###### Motivation for this change
 
-```suggestion
-  # Project has no tests
-  doCheck = false;
-```
+- octant: 0.22.0 -> 0.23.0
+- octant-desktop: 0.22.0 -> 0.23.0
 
-Please add `pythonImportsCheck`.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132582
+base-commit: 974e1b51d69e45ec2f566a3e66c41b4ad366174b
