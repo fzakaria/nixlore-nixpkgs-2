@@ -1,12 +1,12 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix #98209. Test all agda packages
-Date: Tue, 03 Aug 2021 11:18:10 +0000
-Message-ID: <98214.rc681665361@nixpkgs.nixlore.dev>
+Date: Tue, 03 Aug 2021 11:18:43 +0000
+Message-ID: <98214.rc681665687@nixpkgs.nixlore.dev>
 In-Reply-To: <98214.rc681661156@nixpkgs.nixlore.dev>
 References: <98214@nixpkgs.nixlore.dev> <98214.rc681661156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#discussion_r681665361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#discussion_r681665687
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      inherit withPackages;
 > +      passthru.tests.all = withPackages (lib.filter (pkg: agdaPackages.lib.isUnbrokenAgdaPackage pkg) (lib.attrValues agdaPackages));
 
-it's further up the file
+oh I mistyped, the `agdaPackages` can probably be replaced with `self` (other way round to what I said)
