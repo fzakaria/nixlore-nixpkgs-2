@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] probe-run: 0.2.4 -> 0.2.5
-Date: Tue, 03 Aug 2021 21:00:41 +0000
-Message-ID: <132428.merged.1628024441@nixpkgs.nixlore.dev>
-In-Reply-To: <132428@nixpkgs.nixlore.dev>
-References: <132428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qtkeychain: 0.9.1 -> 0.12.0
+Date: Tue, 03 Aug 2021 21:06:04 +0000
+Message-ID: <132457.c892166171@nixpkgs.nixlore.dev>
+In-Reply-To: <132457@nixpkgs.nixlore.dev>
+References: <132457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132428
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132457#issuecomment-892166171
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a79a5b880c29602426ccc77ab131639f34a32d47.
+It looks like the 9 packages that failed to build are marked as broken.
