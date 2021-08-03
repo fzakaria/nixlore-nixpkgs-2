@@ -1,35 +1,62 @@
-From: "arezvov" <arezvov@users.noreply.github.com>
+From: "Alexander Rezvov" <rezvov@majordomo.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openipmi: add new package
-Date: Tue, 03 Aug 2021 21:38:57 +0000
-Message-ID: <132598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openipmi: init at 2.0.31
+Date: Tue, 03 Aug 2021 21:38:58 +0000
+Message-ID: <132598.patch.5f67fc8e69be@nixpkgs.nixlore.dev>
+In-Reply-To: <132598@nixpkgs.nixlore.dev>
+References: <132598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132598/commits/5f67fc8e69be101c4c39ce3dded953ae3f3b8cb4
 X-GitHub-Login: arezvov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some IPMI utils and library. Actually now I need this package as a library for IPMI support in zabbix server, but I hope it's can be useful for someone else.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132598
-base-commit: 14f81d33ca92d9a304fe83257da4c9b5b350a4f4
+ pkgs/tools/system/openipmi/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/system/openipmi/default.nix
+
+diff --git a/pkgs/tools/system/openipmi/default.nix b/pkgs/tools/system/openipmi/default.nix
+new file mode 100644
+index 000000000000..c462c2457a9b
+--- /dev/null
++++ b/pkgs/tools/system/openipmi/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchurl, popt, ncurses, python3, readline, lib }:
++
++stdenv.mkDerivation rec {
++  pname = "OpenIPMI";
++  version = "2.0.31";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/openipmi/OpenIPMI-${version}.tar.gz";
++    sha256 = "05wpkn74nxqp5p6sa2yaf2ajrh8b0gfkb7y4r86lnigz4rvz6lkh";
++  };
++
++  buildInputs = [ ncurses popt python3 readline ];
++
++  outputs = [ "out" "lib" "dev" "man" ];
++
++  meta = with lib; {
++    homepage = "https://openipmi.sourceforge.io/";
++    description = "A user-level library that provides a higher-level abstraction of IPMI and generic services";
++    license = with licenses; [ gpl2Only lgpl2Only ];
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ arezvov SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d12077c2ab82..1625db21a63a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6689,6 +6689,8 @@ in
+ 
+   np2kai = callPackage ../misc/emulators/np2kai { };
+ 
++  openipmi = callPackage ../tools/system/openipmi { };
++
+   ox = callPackage ../applications/editors/ox { };
+ 
+   file-rename = callPackage ../tools/filesystems/file-rename { };
