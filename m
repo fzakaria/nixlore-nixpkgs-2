@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/swap: add options option
-Date: Fri, 23 Jul 2021 08:45:53 +0000
-Message-ID: <128032.merged.1627029953@nixpkgs.nixlore.dev>
-In-Reply-To: <128032@nixpkgs.nixlore.dev>
-References: <128032@nixpkgs.nixlore.dev>
+Subject: Re: Dota 2 no longer works on NixOS after nemestice update
+Date: Tue, 03 Aug 2021 11:03:45 +0000
+Message-ID: <128021.c891752829@nixpkgs.nixlore.dev>
+In-Reply-To: <128021@nixpkgs.nixlore.dev>
+References: <128021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128032
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128021#issuecomment-891752829
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98352288bd3c314a1a53c2da52b98931b694dd39.
+This issue has now been fixed for me, possibly by another update to Dota 2.
