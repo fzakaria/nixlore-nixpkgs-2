@@ -1,34 +1,69 @@
-From: "natto1784" <natto1784@users.noreply.github.com>
+From: "natto1784" <singh.amneesh1784@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.deemix: init at 3.4.1
-Date: Tue, 03 Aug 2021 19:43:54 +0000
-Message-ID: <132580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.deezer-py: init at 1.1.1
+Date: Tue, 03 Aug 2021 19:43:55 +0000
+Message-ID: <132580.patch.d1ea8a1377e2@nixpkgs.nixlore.dev>
+In-Reply-To: <132580@nixpkgs.nixlore.dev>
+References: <132580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132580/commits/d1ea8a1377e232779a678cfe4dfeccfca1aba90b
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted to use/package this simple tool to download music from deezer
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132580
-base-commit: ea78c0ca73b91e5bf389d1afa4dc76c02a7bfdd7
+ .../python-modules/deezer-py/default.nix      | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deezer-py/default.nix
+
+diff --git a/pkgs/development/python-modules/deezer-py/default.nix b/pkgs/development/python-modules/deezer-py/default.nix
+new file mode 100644
+index 000000000000..de5c076a4288
+--- /dev/null
++++ b/pkgs/development/python-modules/deezer-py/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, requests
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "deezer-py";
++  version = "1.1.1";
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-EAiGMSLrRsF03FMLkizy3Fm+nAldSTxe9KdXFFep0iQ=";
++  };
++
++  propagatedBuildInputs = [ requests ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "requests" ];
++
++  meta = with lib; {
++    homepage = "https://gitlab.com/RemixDev/deezer-py";
++    description = "A wrapper for all Deezer's APIs";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ natto1784 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ff292debd202..dc4237a379d1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1882,6 +1882,8 @@ in {
+ 
+   deeptoolsintervals = callPackage ../development/python-modules/deeptoolsintervals { };
+ 
++  deezer-py = callPackage ../development/python-modules/deezer-py { };
++
+   deezer-python = callPackage ../development/python-modules/deezer-python { };
+ 
+   defcon = callPackage ../development/python-modules/defcon { };
