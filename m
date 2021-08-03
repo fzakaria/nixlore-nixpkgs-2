@@ -1,34 +1,31 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] applications/misc: deprecate phases
-Date: Tue, 03 Aug 2021 12:06:46 +0000
-Message-ID: <132541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] wavrsocvt: remove phases
+Date: Tue, 03 Aug 2021 12:06:47 +0000
+Message-ID: <132541.patch.a1371d3e523a@nixpkgs.nixlore.dev>
+In-Reply-To: <132541@nixpkgs.nixlore.dev>
+References: <132541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132541/commits/a1371d3e523a067edb2d0470bc32fa3c594d6535
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132541
-base-commit: 9c0a584a283621b7c5fa7f83945480678279ea54
+ pkgs/applications/misc/audio/wavrsocvt/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/audio/wavrsocvt/default.nix b/pkgs/applications/misc/audio/wavrsocvt/default.nix
+index 3b32f0d7f30b..6b09a2e38d8c 100644
+--- a/pkgs/applications/misc/audio/wavrsocvt/default.nix
++++ b/pkgs/applications/misc/audio/wavrsocvt/default.nix
+@@ -8,8 +8,6 @@ stdenv.mkDerivation {
+     sha256 = "15qlvdfwbiclljj7075ycm78yzqahzrgl4ky8pymix5179acm05h";
+   };
+ 
+-  phases = [ "unpackPhase" "installPhase" ];
+-
+   unpackPhase = ''
+     tar -zxf $src
+     '';
