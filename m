@@ -1,17 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildImage on macOS
-Date: Tue, 03 Aug 2021 21:38:42 +0000
-Message-ID: <132492.c892183869@nixpkgs.nixlore.dev>
-In-Reply-To: <132492@nixpkgs.nixlore.dev>
-References: <132492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libprotobuf-mutator: init at 1.0
+Date: Tue, 03 Aug 2021 21:45:04 +0000
+Message-ID: <132488.rc682123426@nixpkgs.nixlore.dev>
+In-Reply-To: <132488.rc682097948@nixpkgs.nixlore.dev>
+References: <132488@nixpkgs.nixlore.dev> <132488.rc682097948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132492#issuecomment-892183869
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132488#discussion_r682123426
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure, but it seems that you've switched your `system`s around. You'll want to use the cross-compiled packages inside the image, but use a non-cross `dockerTools`.
+> diff --git a/pkgs/development/libraries/libprotobuf-mutator/default.nix b/pkgs/development/libraries/libprotobuf-mutator/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    # Remove examples as they require to pull external repositories.
+> +    rm -R examples/
+> +    sed -e 's/add_subdirectory(examples EXCLUDE_FROM_ALL)//' -i CMakeLists.txt
+> +
+> +    # Pulls an external git repository; Unused except in examples.
+> +    rm cmake/external/expat.cmake
+> +
+> +    cp -R ${googletest_src}/ googletest/
 
-*Maybe* `dockerTools` can be improved a bit so you can take it from a cross pkgs, but I'm don't think that really enables something new. Functionality like `runAsRoot` is fundamentally tricky, regardless of how it's wired up, but the basics should work if you switch your `pkgs`s around.
+Because it seems necessary to update the permissions on the files.
