@@ -1,52 +1,75 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.libXfont2: 2.0.4 -> 2.0.5
-Date: Tue, 03 Aug 2021 03:55:33 +0000
-Message-ID: <132491.patch.fccbcf5568ac@nixpkgs.nixlore.dev>
-In-Reply-To: <132491@nixpkgs.nixlore.dev>
-References: <132491@nixpkgs.nixlore.dev>
+Subject: dockerTools.buildImage on macOS
+Date: Tue, 03 Aug 2021 04:02:49 +0000
+Message-ID: <132492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132491/commits/fccbcf5568aca6847c409df6f21ba0f003f956c2
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132492
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2021-August/003103.html
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 9a75403cec62..9a89fc7e9dfb 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1002,11 +1002,11 @@ lib.makeScope newScope (self: with self; {
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libXfont2 = callPackage ({ stdenv, pkg-config, fetchurl, libfontenc, xorgproto, freetype, xtrans, zlib }: stdenv.mkDerivation {
-     pname = "libXfont2";
--    version = "2.0.4";
-+    version = "2.0.5";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/lib/libXfont2-2.0.4.tar.bz2";
--      sha256 = "1rk9pjxcm01lbr1dxhnvk4f2qrn6zp068qjbvvz5w0z5d0rin5bd";
-+      url = "mirror://xorg/individual/lib/libXfont2-2.0.5.tar.bz2";
-+      sha256 = "0gmm20p3qq23pd2bhc5rsxil60wqvj9xi7l1nh55q8gp3hhnyz5a";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkg-config ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 42cb2da3a0d6..61d91c8f4cd0 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -187,7 +187,7 @@ mirror://xorg/individual/lib/libXdmcp-1.1.3.tar.bz2
- mirror://xorg/individual/lib/libXext-1.3.4.tar.bz2
- mirror://xorg/individual/lib/libXfixes-6.0.0.tar.bz2
- mirror://xorg/individual/lib/libXfont-1.5.4.tar.bz2
--mirror://xorg/individual/lib/libXfont2-2.0.4.tar.bz2
-+mirror://xorg/individual/lib/libXfont2-2.0.5.tar.bz2
- mirror://xorg/individual/lib/libXft-2.3.3.tar.bz2
- mirror://xorg/individual/lib/libXi-1.7.10.tar.bz2
- mirror://xorg/individual/lib/libXinerama-1.1.4.tar.bz2
+According to https://github.com/NixOS/nixpkgs/issues/27934 this was implemented in 19.03 but I can't get it to work following https://nix.dev/tutorials/building-and-running-docker-images and https://nixos.wiki/wiki/Cross_Compiling.
+
+### Steps to reproduce
+
+Given this nix file:
+```nix
+let
+    pkgsLinux = import <nixpkgs> { system = "x86_64-linux"; };
+    pkgsCross = import <nixpkgs> {
+        crossSystem = {
+            config = "x86_64-unknown-linux-musl";
+       };
+    };
+
+in
+
+pkgsCross.dockerTools.buildImage {
+  name = "hello-docker";
+  config = {
+    Cmd = [ "${pkgsLinux.hello}/bin/hello" ];
+  };
+}
+```
+```
+$ nix-build --show-trace
+error: while evaluating the attribute 'nativeBuildInputs' of the derivation 'docker-image-hello-docker.tar.gz' at /nix/store/ki037hma7q4dqj73wd8hg27plp45my3r-nixpkgs-21.11pre299952.7918dc5148d/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:201:11:
+while evaluating the attribute 'buildInputs' of the derivation 'moreutils-0.65' at /nix/store/ki037hma7q4dqj73wd8hg27plp45my3r-nixpkgs-21.11pre299952.7918dc5148d/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:201:11:
+while evaluating the attribute 'handled' at /nix/store/ki037hma7q4dqj73wd8hg27plp45my3r-nixpkgs-21.11pre299952.7918dc5148d/nixpkgs/pkgs/stdenv/generic/check-meta.nix:301:7:
+while evaluating 'handleEvalIssue' at /nix/store/ki037hma7q4dqj73wd8hg27plp45my3r-nixpkgs-21.11pre299952.7918dc5148d/nixpkgs/pkgs/stdenv/generic/check-meta.nix:188:38, called from /nix/store/ki037hma7q4dqj73wd8hg27plp45my3r-nixpkgs-21.11pre299952.7918dc5148d/nixpkgs/pkgs/stdenv/generic/check-meta.nix:302:14:
+Package ‘x86_64-unknown-linux-musl-cctools-port-949.0.1’ in /nix/store/ki037hma7q4dqj73wd8hg27plp45my3r-nixpkgs-21.11pre299952.7918dc5148d/nixpkgs/pkgs/os-specific/darwin/cctools/port.nix:102 is marked as broken, refusing to evaluate.
+
+a) To temporarily allow broken packages, you can use an environment variable
+   for a single invocation of the nix tools.
+
+     $ export NIXPKGS_ALLOW_BROKEN=1
+
+b) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+```
+Same thing if i use `x86_64-unknown-linux-gnu`.
+
+## Technical details
+```
+> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.6.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(root): `"nixpkgs-21.11pre299952.7918dc5148d"`
+ - channels(uri): `"darwin"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132492
