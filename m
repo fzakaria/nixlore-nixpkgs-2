@@ -1,23 +1,23 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chia: fix farming with a pool
-Date: Tue, 03 Aug 2021 08:51:23 +0000
-Message-ID: <131824.rc681565554@nixpkgs.nixlore.dev>
-In-Reply-To: <131824.rc679142016@nixpkgs.nixlore.dev>
-References: <131824@nixpkgs.nixlore.dev> <131824.rc679142016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CuboCore.packages: added
+Date: Tue, 03 Aug 2021 09:34:46 +0000
+Message-ID: <131825.c891694077@nixpkgs.nixlore.dev>
+In-Reply-To: <131825@nixpkgs.nixlore.dev>
+References: <131825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131824#discussion_r681565554
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131825#issuecomment-891694077
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
-> @@ -12,7 +12,8 @@ python3Packages.buildPythonApplication rec {
->      owner = "Chia-Network";
->      repo = "chia-blockchain";
->      rev = version;
-> -    sha256 = "sha256-yS0/Fy2dj8VIbwv2J9sehP0VN0f/YDxu1k9WkaeEz8M=";
-> +    fetchSubmodules = true;
+Result of `nixpkgs-review pr 131825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-good question: yes we do, there are still one useful file in that module besides the CA bundle. (currently an empty `__init__.py`, but that could change) Besides, there's also the gui bits which may become useful later.
+EDIT: Got the following:
+```
+9 packages removed:
+coreaction (†4.2.0) corearchiver (†4.2.0) corefm (†4.2.0) coregarage (†4.2.0) corehunt (†4.2.0) coreimage (†4.2.0) coreshot (†4.2.0) coreterminal (†4.2.0) coretoppings (†4.2.0)
+
+Nothing to be built.
+```
