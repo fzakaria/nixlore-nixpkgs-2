@@ -1,51 +1,60 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "treed" <treed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xeyes: 1.1.2 -> 1.2.0
-Date: Tue, 03 Aug 2021 06:19:57 +0000
-Message-ID: <132487.c891567001@nixpkgs.nixlore.dev>
-In-Reply-To: <132487@nixpkgs.nixlore.dev>
-References: <132487@nixpkgs.nixlore.dev>
+Subject: openscad fails to build on Darwin
+Date: Tue, 03 Aug 2021 06:20:26 +0000
+Message-ID: <132500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132487#issuecomment-891567001
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132500
+X-GitHub-Login: treed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132487` at 273b06dd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  2 packages built successfully:
+Attempting to install (build, because not cached) openscad on Darwin fail with an error
 
-- alttab
-- xorg.xeyes
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-env -iA nixpkgs.openscad`
 
-  2 suggestions:
+### Expected behavior
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+OpenSCAD is installed
 
-Package does not have a maintainer. Consider adding yourself?
+### Screenshots
 
-Near pkgs/servers/x11/xorg/default.nix:1929:5:
+Probably not worth a screenshot, but the operative text is:
+
+rmdir: failed to remove '/nix/store/c0a565jpr314gq6imw2ldrn98d3h6vzj-openscad-2021.01/share/openscad': Directory not empty
+
+### Additional context
+
+This appears to be extra commands run as post-install specifically for Darwin.
+
+### Notify maintainers
+
+@bjornfor @gebner
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 19.6.0, macOS 10.15.7`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(treed): `"home-manager, nixpkgs-21.11pre304227.ecaf3da9340, unstable-21.11pre304227.ecaf3da9340"`
+ - nixpkgs: `/Users/treed/.nix-defexpr/channels/nixpkgs`
 ```
-     |
-1929 |     meta.platforms = lib.platforms.unix;
-     |     ^
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: openscad
+# a list of nixos modules affected by the problem
+module:
 ```
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
 
-Package is missing a license.
-
-Near pkgs/servers/x11/xorg/default.nix:1929:5:
-```
-     |
-1929 |     meta.platforms = lib.platforms.unix;
-     |     ^
-```
---------
-
-Result of `nixpkgs-review pr 132487` at 273b06dd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- alttab
-- xorg.xeyes
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132500
