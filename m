@@ -1,35 +1,60 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.isort:_5.6.4_=E2=86=92_5.9.3?=
-Date: Tue, 03 Aug 2021 06:10:45 +0000
-Message-ID: <132498@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.isort:_5.6.4_=E2=86=92_5.9.3?=
+Date: Tue, 03 Aug 2021 06:10:46 +0000
+Message-ID: <132498.patch.0c0e01fae720@nixpkgs.nixlore.dev>
+In-Reply-To: <132498@nixpkgs.nixlore.dev>
+References: <132498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132498/commits/0c0e01fae7202a15dbb2ab918b4c3006b863c1de
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade isort from 5.6.4 to 5.9.3.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132498
-base-commit: 3aaf52603cdb4e5a559ff8986c35952e80279444
+ pkgs/development/python-modules/isort/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/isort/default.nix b/pkgs/development/python-modules/isort/default.nix
+index 1195f0f6b097..b55fb9156814 100644
+--- a/pkgs/development/python-modules/isort/default.nix
++++ b/pkgs/development/python-modules/isort/default.nix
+@@ -6,17 +6,16 @@
+ , pytestCheckHook
+ }:
+ 
+-let
+-in buildPythonPackage rec {
++buildPythonPackage rec {
+   pname = "isort";
+-  version = "5.6.4";
++  version = "5.9.3";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "PyCQA";
+     repo = "isort";
+     rev = version;
+-    sha256 = "1m7jpqssnbsn1ydrw1dn7nrcrggqcvj9v6mk5ampxmvk94xd2r2q";
++    sha256 = "sha256-JbRZ/3Xz35tGoCNnQesR08Sjoz3yimxZyxhhOXGvmXw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -46,6 +45,7 @@ in buildPythonPackage rec {
+   '';
+ 
+   pytestFlagsArray = [
++    "--ignore=tests/benchmark/" # requires pytest-benchmark
+     "--ignore=tests/integration/" # pulls in 10 other packages
+     "--ignore=tests/unit/profiles/test_black.py" # causes infinite recursion to include black
+   ];
+@@ -63,6 +63,7 @@ in buildPythonPackage rec {
+     # plugin not available
+     "test_isort_literals_issue_1358"
+     "test_isort_supports_formatting_plugins_issue_1353"
++    "test_sort_configurable_sort_issue_1732"
+     "test_value_assignment_list"
+     # profiles not available
+     "test_isort_supports_shared_profiles_issue_970"
