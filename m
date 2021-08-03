@@ -1,107 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] wapiti: 3.0.4 -> 3.0.5
-Date: Tue, 03 Aug 2021 07:38:24 +0000
-Message-ID: <132510.patch.72dce4c560ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.respx: 0.17.0 -> 0.17.1
+Date: Tue, 03 Aug 2021 07:38:25 +0000
+Message-ID: <132510.patch.b82d742a8754@nixpkgs.nixlore.dev>
 In-Reply-To: <132510@nixpkgs.nixlore.dev>
 References: <132510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132510/commits/72dce4c560ae2a6f687d2304ee3bbbc845bfbc11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132510/commits/b82d742a875419c56822b6e73f87a9ffce221cb3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/wapiti/default.nix | 31 +++++++++++++++++++++-----
- 1 file changed, 25 insertions(+), 6 deletions(-)
+ .../python-modules/respx/default.nix          | 28 +++++++++++--------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/security/wapiti/default.nix b/pkgs/tools/security/wapiti/default.nix
-index 945f78dc5599..cd89d4039e5f 100644
---- a/pkgs/tools/security/wapiti/default.nix
-+++ b/pkgs/tools/security/wapiti/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/respx/default.nix b/pkgs/development/python-modules/respx/default.nix
+index 0a3fa27a8086..0d7f509b4a0e 100644
+--- a/pkgs/development/python-modules/respx/default.nix
++++ b/pkgs/development/python-modules/respx/default.nix
+@@ -3,40 +3,46 @@
+ , fetchFromGitHub
+ , httpcore
+ , httpx
++, flask
+ , pytest-asyncio
+-, pytest-cov
+ , pytestCheckHook
++, starlette
+ , trio
+ }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "wapiti";
--  version = "3.0.4";
-+  version = "3.0.5";
+ buildPythonPackage rec {
+   pname = "respx";
+-  version = "0.17.0";
++  version = "0.17.1";
  
    src = fetchFromGitHub {
-     owner = "wapiti-scanner";
+     owner = "lundberg";
      repo = pname;
      rev = version;
--    sha256 = "0wnz4nq1q5y74ksb1kcss9vdih0kbrmnkfbyc2ngd9id1ixfamxb";
-+    sha256 = "0663hzpmn6p5xh65d2gk4yk2zh992lfd9lhdwwabhpv3n85nza75";
+-    sha256 = "sha256-unGAIsslGXOUHXr0FKzC9bX6+Q3mNGZ9Z/dtjz0gkj4=";
++    sha256 = "0w8idh6l2iq04ydz7r2qisq9jsxq8wszkx97kx4g3yjwg4ypvc6k";
    };
  
-   nativeBuildInputs = with python3.pkgs; [
-@@ -21,24 +21,34 @@ python3.pkgs.buildPythonApplication rec {
-   propagatedBuildInputs = with python3.pkgs; [
-     beautifulsoup4
-     browser-cookie3
-+    cryptography
-     Mako
-     markupsafe
-     pysocks
--    requests
+-  # Coverage is under 100 % due to the excluded tests
+-  postPatch = ''
+-    substituteInPlace setup.cfg --replace "--cov-fail-under 100" ""
+-  '';
+-
+-  propagatedBuildInputs = [ httpx ];
++  propagatedBuildInputs = [
 +    httpx
-+    httpx-ntlm
-+    httpx-socks
-     six
-     tld
-     yaswfp
-   ] ++ lib.optionals (python3.pythonOlder "3.8") [ importlib-metadata ];
++  ];
  
-   checkInputs = with python3.pkgs; [
--    responses
-+    respx
-+    pytest-asyncio
+   checkInputs = [
+     httpcore
+     httpx
++    flask
+     pytest-asyncio
+-    pytest-cov
      pytestCheckHook
++    starlette
+     trio
    ];
  
-   postPatch = ''
--    # Is already fixed in the repo. Will be part of the next release
-+    # Ignore pinned versions
-     substituteInPlace setup.py \
--      --replace "importlib_metadata==2.0.0" "importlib_metadata"
-+      --replace "==" ">="
-+    substituteInPlace setup.cfg \
-+      --replace " --cov" ""
+-  disabledTests = [ "test_pass_through" ];
++  postPatch = ''
++    sed -i "/--cov/d" setup.cfg
 +  '';
 +
-+  preCheck = ''
-+    export HOME=$(mktemp -d);
-   '';
++  disabledTests = [
++    "test_pass_through"
++  ];
++
+   pythonImportsCheck = [ "respx" ];
  
-   disabledTests = [
-@@ -47,6 +57,10 @@ python3.pkgs.buildPythonApplication rec {
-     "test_bad_separator_used"
-     "test_blind"
-     "test_chunked_timeout"
-+    "test_cookies"
-+    "test_drop_cookies"
-+    "test_save_and_restore_state"
-+    "test_explorer_extract_links"
-     "test_cookies_detection"
-     "test_csrf_cases"
-     "test_detection"
-@@ -63,6 +77,8 @@ python3.pkgs.buildPythonApplication rec {
-     "test_no_crash"
-     "test_options"
-     "test_out_of_band"
-+    "test_multi_detection"
-+    "test_vulnerabilities"
-     "test_partial_tag_name_escape"
-     "test_prefix_and_suffix_detection"
-     "test_qs_limit"
-@@ -85,6 +101,9 @@ python3.pkgs.buildPythonApplication rec {
-     "test_xss_with_strong_csp"
-     "test_xss_with_weak_csp"
-     "test_xxe"
-+    # Requires a PHP installation
-+    "test_timesql"
-+    "test_cookies"
-   ];
- 
-   pythonImportsCheck = [ "wapitiCore" ];
+   meta = with lib; {
