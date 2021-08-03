@@ -1,24 +1,21 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: restore subliminal in python3 set
-Date: Tue, 03 Aug 2021 05:50:20 +0000
-Message-ID: <122853.rc681453746@nixpkgs.nixlore.dev>
-In-Reply-To: <122853.patch.6ee84d8df04d@nixpkgs.nixlore.dev>
-References: <122853@nixpkgs.nixlore.dev> <122853.patch.6ee84d8df04d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotty: 3.0.0-RC3 -> 3.0.0
+Date: Tue, 03 Aug 2021 05:58:52 +0000
+Message-ID: <122753.c891555168@nixpkgs.nixlore.dev>
+In-Reply-To: <122753@nixpkgs.nixlore.dev>
+References: <122753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122853#discussion_r681453746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122753#issuecomment-891555168
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7890,6 +7890,8 @@ in {
->  
->    subdownloader = callPackage ../development/python-modules/subdownloader { };
->  
-> +  subliminal = callPackage ../development/python-modules/subliminal { };
+>I think we should maybe rename dotty*.nix to 3.x.nix, but at the same time it's based on different repo... Any thoughts?
 
-it seem to be there in master
+that would be more consistent with the 2.x file, but can be a task for another PR
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python-packages.nix#L8435
+please rebase, resolve the merge conflict und rename the commit  to the pr title to follow the convention
+
+then we can merge this. the change looks trivial. sorry that it takes so long
