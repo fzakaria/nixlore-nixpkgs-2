@@ -1,15 +1,34 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromiumDev: 93.0.4577.18 -> 94.0.4595.0
-Date: Tue, 03 Aug 2021 22:54:17 +0000
-Message-ID: <132606.merged.1628031257@nixpkgs.nixlore.dev>
-In-Reply-To: <132606@nixpkgs.nixlore.dev>
-References: <132606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] boost: use b2 from boost-build for building
+Date: Tue, 03 Aug 2021 22:54:39 +0000
+Message-ID: <132597.rc682154136@nixpkgs.nixlore.dev>
+In-Reply-To: <132597.rc682119107@nixpkgs.nixlore.dev>
+References: <132597@nixpkgs.nixlore.dev> <132597.rc682119107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132606
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597#discussion_r682154136
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9f8846d6ab44ae3b562b1dcbbc093606953b531.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14815,22 +14815,25 @@ in
+>  
+>    boolstuff = callPackage ../development/libraries/boolstuff { };
+>  
+> -  boost155 = callPackage ../development/libraries/boost/1.55.nix { };
+> -  boost159 = callPackage ../development/libraries/boost/1.59.nix { };
+> +  inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
+
+These are only present when `pkgs` is cross.
+
+```
+nix-repl> pkgs = import ./. { crossSystem = "aarch64-linux"; localSystem = "x86_64-linux"; }          
+
+nix-repl> pkgs.callPackage ({ boost }: boost?__spliced && boost?crossDrv && boost?nativeDrv) {}
+true
+
+```
+
+So it does work.
