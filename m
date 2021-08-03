@@ -1,56 +1,35 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-bindgen: use a better drv name for fakeRustup
-Date: Tue, 03 Aug 2021 12:26:59 +0000
-Message-ID: <132545.patch.7445b0f652c8@nixpkgs.nixlore.dev>
-In-Reply-To: <132545@nixpkgs.nixlore.dev>
-References: <132545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quilter: drop package
+Date: Tue, 03 Aug 2021 12:28:20 +0000
+Message-ID: <132546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132545/commits/7445b0f652c8a200f0b42525e7172ac23dede4bd
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132546
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw a derivation called "rustup" building and was concerned why
-rust-bindgen would depend on rustup.  If it had been called
-"fake-rustup", I wouldn't have had to check the package source to see
-what was going on. :)
----
- .../tools/rust/bindgen/default.nix            | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
-index 267cc4fcfbab..cc3907ba7f29 100644
---- a/pkgs/development/tools/rust/bindgen/default.nix
-+++ b/pkgs/development/tools/rust/bindgen/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, rustPlatform, clang, llvmPackages_latest, rustfmt, writeScriptBin
-+{ lib, fetchFromGitHub, rustPlatform, clang, llvmPackages_latest, rustfmt, writeTextFile
- , runtimeShell
- , bash
- }:
-@@ -38,12 +38,17 @@ rustPlatform.buildRustPackage rec {
- 
-   doCheck = true;
-   checkInputs =
--    let fakeRustup = writeScriptBin "rustup" ''
--      #!${runtimeShell}
--      shift
--      shift
--      exec "$@"
--    '';
-+    let fakeRustup = writeTextFile {
-+      name = "fake-rustup";
-+      executable = true;
-+      destination = "/bin/rustup";
-+      text = ''
-+        #!${runtimeShell}
-+        shift
-+        shift
-+        exec "$@"
-+      '';
-+    };
-   in [
-     rustfmt
-     fakeRustup # the test suite insists in calling `rustup run nightly rustfmt`
+According to https://github.com/lainsce/quilter/issues/385#issuecomment-790523699, Quilter has stopped development.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132546
+base-commit: f15153f9e42372ee60dbb61cc0c80fe3db4864bb
