@@ -1,23 +1,36 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: graphicsmagick-perl bindings
-Date: Tue, 03 Aug 2021 20:28:41 +0000
-Message-ID: <132587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.soco: 0.23.1 -> 0.23.2
+Date: Tue, 03 Aug 2021 20:29:42 +0000
+Message-ID: <132588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132587
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-`graphicsmagick` currently does not provide perl-bindings. Maybe the [arch-linux compilation code](https://github.com/archlinux/svntogit-packages/blob/packages/graphicsmagick/trunk/PKGBUILD) helps.
+###### Motivation for this change
+Update to latest upstream release 0.23.2
 
-**Metadata**
+Change log: https://github.com/SoCo/SoCo/releases/tag/v0.23.2
 
-* homepage URL: http://www.graphicsmagick.org/
-* license: mit
-* platforms: unix, linux, darwin, ...
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132587
+GitHub: https://github.com/NixOS/nixpkgs/pull/132588
+base-commit: 5579dbbfcbe0ce141e19810967b006f5ee5c59be
