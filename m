@@ -1,31 +1,22 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] flightgear: deprecate phases
-Date: Tue, 03 Aug 2021 08:51:39 +0000
-Message-ID: <132520.patch.11ba3977529b@nixpkgs.nixlore.dev>
-In-Reply-To: <132520@nixpkgs.nixlore.dev>
-References: <132520@nixpkgs.nixlore.dev>
+Subject: Re: Option programs.neovim.enable is broken by hardcoded script path
+Date: Tue, 03 Aug 2021 08:53:16 +0000
+Message-ID: <132389.c891663620@nixpkgs.nixlore.dev>
+In-Reply-To: <132389@nixpkgs.nixlore.dev>
+References: <132389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132520/commits/11ba3977529b545298f8311ad9ef7a53140710f8
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132389#issuecomment-891663620
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/flightgear/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Wow that's a regression I surely didn't see coming…
 
-diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
-index 0996d4bd512b..bfbb705da387 100644
---- a/pkgs/games/flightgear/default.nix
-+++ b/pkgs/games/flightgear/default.nix
-@@ -17,7 +17,7 @@ let
-       sha256 = "sha256-/KFumHRkmRvsU/L1i11jG/KbqobnOEP7l4lyPMKHycA=";
-     };
- 
--    phases = [ "installPhase" ];
-+    dontUnpack = true;
- 
-     installPhase = ''
-       mkdir -p "$out/share/FlightGear"
+Looking at this, can't we just replace this with a [linkFarm](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/trivial-builders.nix#L341)?
+That way we wouldn't have a random module depending on the internals of make-etc
+
+Looks pretty possible to me since only `source` and `target` are passed to `make-etc.sh`
+
+**Edit** This would break when someone uses wildcards in their sources… but I doubt anyone even knows about that feature, right?
