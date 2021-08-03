@@ -1,29 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] river, kile-wl: update
-Date: Tue, 03 Aug 2021 20:43:30 +0000
-Message-ID: <132534.c892152580@nixpkgs.nixlore.dev>
-In-Reply-To: <132534@nixpkgs.nixlore.dev>
-References: <132534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Stdenv setup test
+Date: Tue, 03 Aug 2021 20:44:23 +0000
+Message-ID: <132490.c892153092@nixpkgs.nixlore.dev>
+In-Reply-To: <132490@nixpkgs.nixlore.dev>
+References: <132490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132534#issuecomment-892152580
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132490#issuecomment-892153092
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132534` at 0b41b8fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I've seen aws-c-common being flaky too in the last days, or you might've just gotten unlucky. Not sure which it is.
 
-  2 packages built successfully:
-
-- kile-wl
-- river
-
---------
-
-Result of `nixpkgs-review pr 132534` at 0b41b8fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- kile-wl
-- river
+It seems to have solved itself on my end though.
