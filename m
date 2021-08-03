@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Stdenv setup test
-Date: Tue, 03 Aug 2021 20:44:23 +0000
-Message-ID: <132490.c892153092@nixpkgs.nixlore.dev>
-In-Reply-To: <132490@nixpkgs.nixlore.dev>
-References: <132490@nixpkgs.nixlore.dev>
+Subject: Re: Glimpse fails to launch: "GEGL operation missing"
+Date: Tue, 03 Aug 2021 20:49:16 +0000
+Message-ID: <132405.c892155979@nixpkgs.nixlore.dev>
+In-Reply-To: <132405@nixpkgs.nixlore.dev>
+References: <132405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132490#issuecomment-892153092
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132405#issuecomment-892155979
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen aws-c-common being flaky too in the last days, or you might've just gotten unlucky. Not sure which it is.
-
-It seems to have solved itself on my end though.
+aha, I found the problem: `nix-shell -p graphviz --run glimpse` works just fine, and adding graphviz to environment.systemPackages fixes it permanently. see e.g. https://dev.getsol.us/T9486
