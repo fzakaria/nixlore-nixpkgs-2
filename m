@@ -1,60 +1,35 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xeyes: 1.1.2 -> 1.2.0
-Date: Tue, 03 Aug 2021 03:22:29 +0000
-Message-ID: <132487.patch.273b06dd039a@nixpkgs.nixlore.dev>
-In-Reply-To: <132487@nixpkgs.nixlore.dev>
-References: <132487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libprotobuf-mutator: init at 1.0
+Date: Tue, 03 Aug 2021 03:25:59 +0000
+Message-ID: <132488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132487/commits/273b06dd039a4ee74332ca6de481638263dbfb09
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132488
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2021-August/003101.html
----
- pkgs/servers/x11/xorg/default.nix   | 10 +++++-----
- pkgs/servers/x11/xorg/tarballs.list |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 9a75403cec62..5b510299f460 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1915,17 +1915,17 @@ lib.makeScope newScope (self: with self; {
-   }) {};
- 
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xeyes = callPackage ({ stdenv, pkg-config, fetchurl, libX11, libXext, libXmu, xorgproto, libXrender, libXt }: stdenv.mkDerivation {
-+  xeyes = callPackage ({ stdenv, pkg-config, fetchurl, libX11, libxcb, libXext, libXi, libXmu, xorgproto, libXrender, libXt }: stdenv.mkDerivation {
-     pname = "xeyes";
--    version = "1.1.2";
-+    version = "1.2.0";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/app/xeyes-1.1.2.tar.bz2";
--      sha256 = "0lq5j7fryx1wn998jq6h3icz1h6pqrsbs3adskjzjyhn5l6yrg2p";
-+      url = "mirror://xorg/individual/app/xeyes-1.2.0.tar.bz2";
-+      sha256 = "1nxn443pfhddmwl59wplpjkslhlyfk307qx18nrimvvb2hipx8gq";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkg-config ];
--    buildInputs = [ libX11 libXext libXmu xorgproto libXrender libXt ];
-+    buildInputs = [ libX11 libxcb libXext libXi libXmu xorgproto libXrender libXt ];
-     meta.platforms = lib.platforms.unix;
-   }) {};
- 
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 42cb2da3a0d6..85ca7769f793 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -36,7 +36,7 @@ mirror://xorg/individual/app/xdm-1.1.12.tar.bz2
- mirror://xorg/individual/app/xdpyinfo-1.3.2.tar.bz2
- mirror://xorg/individual/app/xdriinfo-1.0.6.tar.bz2
- mirror://xorg/individual/app/xev-1.2.3.tar.bz2
--mirror://xorg/individual/app/xeyes-1.1.2.tar.bz2
-+mirror://xorg/individual/app/xeyes-1.2.0.tar.bz2
- mirror://xorg/individual/app/xfd-1.1.3.tar.bz2
- mirror://xorg/individual/app/xfontsel-1.0.6.tar.bz2
- mirror://xorg/individual/app/xfs-1.2.0.tar.bz2
+Might be helpful to fuzz the nix daemon protocol...
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132488
+base-commit: 33cdc784e8fb972f49bd1caee2fe9c0d071be510
