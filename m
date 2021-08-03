@@ -1,35 +1,41 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] putty: 0.75 -> 0.76
-Date: Tue, 03 Aug 2021 21:10:45 +0000
-Message-ID: <132594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] putty: 0.75 -> 0.76
+Date: Tue, 03 Aug 2021 21:10:46 +0000
+Message-ID: <132594.patch.e78c51a0e918@nixpkgs.nixlore.dev>
+In-Reply-To: <132594@nixpkgs.nixlore.dev>
+References: <132594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132594/commits/e78c51a0e918cda218ff95b39ddeb7ddff5a5fde
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes [CVE-2021-36367](https://nvd.nist.gov/vuln/detail/CVE-2021-36367).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes CVE-2021-36367.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132594
-base-commit: a79a5b880c29602426ccc77ab131639f34a32d47
+ pkgs/applications/networking/remote/putty/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
+index aab30c24e207..6249cce973ef 100644
+--- a/pkgs/applications/networking/remote/putty/default.nix
++++ b/pkgs/applications/networking/remote/putty/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.75";
++  version = "0.76";
+   pname = "putty";
+ 
+   src = fetchurl {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+       "https://the.earth.li/~sgtatham/putty/${version}/${pname}-${version}.tar.gz"
+       "ftp://ftp.wayne.edu/putty/putty-website-mirror/${version}/${pname}-${version}.tar.gz"
+     ];
+-    sha256 = "1xgrr1fbirw79zafspg2b6crzfmlfw910y79md4r7gnxgq1kn5yk";
++    sha256 = "0gvi8phabszqksj2by5jrjmshm7bpirhgavz0dqyz1xaimxdjz2l";
+   };
+ 
+   # glib-2.62 deprecations
