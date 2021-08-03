@@ -1,24 +1,17 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python39Packages.notmuch: Fix build
-Date: Tue, 03 Aug 2021 21:25:15 +0000
-Message-ID: <132592.c892176719@nixpkgs.nixlore.dev>
+Date: Tue, 03 Aug 2021 21:25:33 +0000
+Message-ID: <132592.r721660294@nixpkgs.nixlore.dev>
 In-Reply-To: <132592@nixpkgs.nixlore.dev>
 References: <132592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132592#issuecomment-892176719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132592#pullrequestreview-721660294
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- afew
-- alot
-- lieer (gmailieer)
-- python38Packages.alot
-- python38Packages.notmuch
-- python39Packages.notmuch
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
