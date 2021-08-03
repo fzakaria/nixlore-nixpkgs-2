@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chia: fix farming with a pool
-Date: Tue, 03 Aug 2021 10:16:01 +0000
-Message-ID: <131824.merged.1627985761@nixpkgs.nixlore.dev>
-In-Reply-To: <131824@nixpkgs.nixlore.dev>
-References: <131824@nixpkgs.nixlore.dev>
+Subject: Re: Latest stable and unstable sees sporadic reboots with watchdog enabled
+Date: Tue, 03 Aug 2021 10:29:58 +0000
+Message-ID: <131920.c891731752@nixpkgs.nixlore.dev>
+In-Reply-To: <131920@nixpkgs.nixlore.dev>
+References: <131920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131824
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131920#issuecomment-891731752
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f88e5224161a18b5d6325bcc9dfab3308c3dda78.
+I haven't been able to find anything elsewhere about this problem and re-enabling the watchdog consistently reproduces the problem. NixOS's systemd is customized - so maybe our customizations together with this change is what triggers it.
+
+I would love to hear from others who are running with the watchdog. 
+
+I'll set up a proper test environment to try this out. Need to get to the bottom of it.
