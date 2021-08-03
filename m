@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fission: 1.13.1 -> 1.14.0
-Date: Tue, 03 Aug 2021 05:13:10 +0000
-Message-ID: <132496.patch.bc04e672ac04@nixpkgs.nixlore.dev>
-In-Reply-To: <132496@nixpkgs.nixlore.dev>
-References: <132496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corrscope: 0.7.0 -> 0.7.1
+Date: Tue, 03 Aug 2021 05:19:19 +0000
+Message-ID: <132333.rc681441775@nixpkgs.nixlore.dev>
+In-Reply-To: <132333.rc680535785@nixpkgs.nixlore.dev>
+References: <132333@nixpkgs.nixlore.dev> <132333.rc680535785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132496/commits/bc04e672ac046ca3670d63582d30d691e80c3f52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132333#discussion_r681441775
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fission/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/video/corrscope/default.nix b/pkgs/applications/video/corrscope/default.nix
+> @@ -1,31 +1,28 @@
+> [...]
+>    };
+> 
+> -  postPatch = ''
+> -    substituteInPlace setup.py \
+> -      --replace 'attrs>=18.2.0,<19.0.0' 'attrs>=18.2.0' \
+> -      --replace 'numpy>=1.15,<2.0,!=1.19.4' 'numpy>=1.15,<2.0'
+> -  '';
+> +  format = "wheel";
 
-diff --git a/pkgs/development/tools/fission/default.nix b/pkgs/development/tools/fission/default.nix
-index 56d5161b49e9..e7587a4f5f0a 100644
---- a/pkgs/development/tools/fission/default.nix
-+++ b/pkgs/development/tools/fission/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "fission";
--  version = "1.13.1";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "fission";
-     repo = "fission";
-     rev = version;
--    sha256 = "sha256-ayVEU2Dlqun8KLP+KeI0uU4p9N4aaYLZ/IHqfA2PGrI=";
-+    sha256 = "sha256-ohVQ5fQ2VCUcS3fSKp2l8/nwXeAesxawFCjKu5iqF+s=";
-   };
- 
--  vendorSha256 = "sha256-V3/IFCbW3wXfNiFzucLeyFDc6SA2nE+NwO0sNEBmIYg=";
-+  vendorSha256 = "sha256-1ujJuhK7pm/A1Dd+Wm9dtc65mx9pwLBWMWwEJnbja8s=";
- 
-   buildFlagsArray = "-ldflags=-s -w -X info.Version=${version}";
- 
+It's built with poetry, I couldn't figure out how to package that so I initially went with pypi instead. I can check if something about out poetry support improved.
