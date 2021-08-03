@@ -1,20 +1,35 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octant{,-desktop}: 0.22.0 -> 0.23.0
-Date: Tue, 03 Aug 2021 20:03:30 +0000
-Message-ID: <132582.c892127922@nixpkgs.nixlore.dev>
-In-Reply-To: <132582@nixpkgs.nixlore.dev>
-References: <132582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/boot-media: soft-force entire fs layout
+Date: Tue, 03 Aug 2021 20:06:16 +0000
+Message-ID: <132583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132582#issuecomment-892127922
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132583
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132582` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/NixOS/nixpkgs/pull/131760 was made to avoid
+a specific configuration conflict that erred out for multiple definitions of "/" when the installer where overlayed
+on any existing host configuration.
 
-  2 packages built:
+---
 
-- octant
-- octant-desktop
+Problem 1: It turns out that in also other mount points can conflict.
+
+Solution 1: use `mkOverride 60` for all mount points (even for the ones unlikely causing conflict for consistency sake)
+
+---
+
+Problem 2: It turns out that on an installation media for a fresh machine (before formatting), we usually don't have any devices yet formatted. However defining for example `fileSystems.<nme>.device = "/dev/disk/by-label/..."`, in newer versions of nixos, seems to make the system startup fail. Similarly waiting for a non-existent swap device does not make the startup fail, but has a 1:30 min timeout.
+
+Solution 2: For an installation medium, soft-override ("unless users know what they are doing") the entire `fileSystems` and `swapDevices` definitions.
+
+---
+
+Generalization of this knowledge into: `mkImageMediaOverride`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132583
+base-commit: 88e451423f6ed220190edb026ed7ef453e9c0fa7
