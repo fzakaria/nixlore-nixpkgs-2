@@ -1,15 +1,17 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm-wrapped: fix the wrapper
-Date: Tue, 03 Aug 2021 14:48:42 +0000
-Message-ID: <132466.merged.1628002122@nixpkgs.nixlore.dev>
-In-Reply-To: <132466@nixpkgs.nixlore.dev>
-References: <132466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: Fix neovim runtime path generation
+Date: Tue, 03 Aug 2021 14:49:04 +0000
+Message-ID: <132522.r721297647@nixpkgs.nixlore.dev>
+In-Reply-To: <132522@nixpkgs.nixlore.dev>
+References: <132522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132522#pullrequestreview-721297647
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78090fd990c0f2df96ee98d9e1da400248ef5af3.
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>
