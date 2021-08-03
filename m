@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2021-07-12 -> 2021-07-26
-Date: Tue, 03 Aug 2021 11:21:52 +0000
-Message-ID: <131502.closed.1627989712@nixpkgs.nixlore.dev>
-In-Reply-To: <131502@nixpkgs.nixlore.dev>
-References: <131502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Package gprbuild, xmlada, gnatcoll-* and properly build ada-mode
+Date: Tue, 03 Aug 2021 12:58:49 +0000
+Message-ID: <131076.merged.1627995529@nixpkgs.nixlore.dev>
+In-Reply-To: <131076@nixpkgs.nixlore.dev>
+References: <131076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131502
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131076
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 66f8529d91e8104d6535a42e0400bebeab0d2411.
