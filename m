@@ -1,15 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: samba-tool crashes (missing dependencies)
+Subject: Re: [PATCH 0/1] samba4: add wrapPythonPrograms
 Date: Tue, 03 Aug 2021 16:07:23 +0000
-Message-ID: <132355.closed.1628006843@nixpkgs.nixlore.dev>
-In-Reply-To: <132355@nixpkgs.nixlore.dev>
-References: <132355@nixpkgs.nixlore.dev>
+Message-ID: <132373.merged.1628006843@nixpkgs.nixlore.dev>
+In-Reply-To: <132373@nixpkgs.nixlore.dev>
+References: <132373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132373
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 61dd23eeaf998ff94a25150bc51099835842f145.
