@@ -1,19 +1,27 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/modules: Nicer nice level handling
-Date: Mon, 02 Aug 2021 23:22:13 +0000
-Message-ID: <122847.r720660395@nixpkgs.nixlore.dev>
-In-Reply-To: <122847@nixpkgs.nixlore.dev>
-References: <122847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] replay-sorcery: init at 0.5.0
+Date: Tue, 03 Aug 2021 05:41:55 +0000
+Message-ID: <123045.c891546668@nixpkgs.nixlore.dev>
+In-Reply-To: <123045@nixpkgs.nixlore.dev>
+References: <123045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122847#pullrequestreview-720660395
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123045#issuecomment-891546668
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 123045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package blacklisted:
 
-Reviewed-by: i077 <i077@users.noreply.github.com>
+- tests.nixos-functions.nixos-test
+
+  1 package failed to build:
+
+- nixos-install-tools
+
+  1 package built:
+
+- replay-sorcery
