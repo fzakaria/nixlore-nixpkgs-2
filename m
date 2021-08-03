@@ -1,25 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/boot-media: soft-force entire fs layout
-Date: Tue, 03 Aug 2021 23:11:56 +0000
-Message-ID: <132583.rc682160532@nixpkgs.nixlore.dev>
-In-Reply-To: <132583.patch.9e42d02047fe@nixpkgs.nixlore.dev>
-References: <132583@nixpkgs.nixlore.dev> <132583.patch.9e42d02047fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlcipher: fix cross build
+Date: Tue, 03 Aug 2021 23:14:31 +0000
+Message-ID: <132573.rc682161549@nixpkgs.nixlore.dev>
+In-Reply-To: <132573.patch.3e3e445d8df7@nixpkgs.nixlore.dev>
+References: <132573@nixpkgs.nixlore.dev> <132573.patch.3e3e445d8df7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132583#discussion_r682160532
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132573#discussion_r682161549
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -615,92 +615,94 @@ in
+> diff --git a/pkgs/development/libraries/sqlcipher/default.nix b/pkgs/development/libraries/sqlcipher/default.nix
+> @@ -13,14 +13,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +  buildInputs = [ readline ncurses openssl ];
+> +  depsBuildBuild = [ buildPackages.stdenv.cc ];
 >  
->    };
+>    configureFlags = [ "--enable-threadsafe" "--disable-tcl" ];
 >  
-> -  config = {
-> -    assertions = [
-> +  # store them in lib so we can mkImageMediaOverride the
-> +  # entire file system layout in installation media (only)
+>    CFLAGS = [ "-DSQLITE_ENABLE_COLUMN_METADATA=1" "-DSQLITE_SECURE_DELETE=1" "-DSQLITE_ENABLE_UNLOCK_NOTIFY=1" "-DSQLITE_HAS_CODEC" ];
+>    LDFLAGS = lib.optional (readline != null) "-lncurses";
+> +  BUILD_CC = "$(CC_FOR_BUILD)";
 
-Could you explain why this isn't a module? Maybe it could still be a function returning a module if that's clearer. Not sure. Maybe someone else has a preference?
+I think the following is a bit easier to follow, at least not as weird as having make-style variable expansions in ordinary environment variables:
+
+```suggestion
+  makeFlags = [ "BUILD_CC=$(CC_FOR_BUILD)" ];
+```
