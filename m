@@ -1,42 +1,69 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-task: 3.6.0 -> 3.7.0
-Date: Tue, 03 Aug 2021 12:30:33 +0000
-Message-ID: <132547.patch.55e6716c516d@nixpkgs.nixlore.dev>
-In-Reply-To: <132547@nixpkgs.nixlore.dev>
-References: <132547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mnemonic: 0.19 -> 0.20
+Date: Tue, 03 Aug 2021 12:33:17 +0000
+Message-ID: <132516.c891810142@nixpkgs.nixlore.dev>
+In-Reply-To: <132516@nixpkgs.nixlore.dev>
+References: <132516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132547/commits/55e6716c516d9cfe37d617a68aaf3dc094dcc598
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132516#issuecomment-891810142
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-task/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 132516` at 01314545 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-index d9b32c2c5248..c1cff6562f23 100644
---- a/pkgs/development/tools/go-task/default.nix
-+++ b/pkgs/development/tools/go-task/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-task";
--  version = "3.6.0";
-+  version = "3.7.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "task";
-     rev = "v${version}";
--    sha256 = "sha256-3DTjxcMxgaTMunctHaCgOX5/P85lJDRin6RpMuv9Rfg=";
-+    sha256 = "sha256-EksCnhSde25hradmKaDSOfIa/QnMAlIbgbQWX6k5v+4=";
-   };
- 
--  vendorSha256 = "sha256-bsVzV2M31BA7X6aq8na7v56uGYgne4OwR5kz/utmQHI=";
-+  vendorSha256 = "sha256-Y2Yuc2pcxW0M1CJfN3dezPB9cg6MvOUg5A+yFHCwntk=";
- 
-   doCheck = false;
- 
+  2 packages skipped due to time constraints:
+
+- electrum
+- electrum-ltc
+
+  17 packages built successfully:
+
+- electron-cash
+- hwi (python39Packages.hwi)
+- keepkey_agent (python39Packages.keepkey_agent)
+- ledger_agent (python39Packages.ledger_agent)
+- python38Packages.hwi
+- python38Packages.keepkey
+- python38Packages.keepkey_agent
+- python38Packages.ledger_agent
+- python38Packages.libagent
+- python38Packages.mnemonic
+- python38Packages.trezor
+- python38Packages.trezor_agent
+- python39Packages.keepkey
+- python39Packages.libagent
+- python39Packages.mnemonic
+- trezorctl (python39Packages.trezor)
+- trezor_agent (python39Packages.trezor_agent)
+
+--------
+
+Result of `nixpkgs-review pr 132516` at 01314545 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages skipped due to time constraints:
+
+- electrum
+- electrum-ltc
+
+  17 packages built successfully:
+
+- electron-cash
+- hwi (python39Packages.hwi)
+- keepkey_agent (python39Packages.keepkey_agent)
+- ledger_agent (python39Packages.ledger_agent)
+- python38Packages.hwi
+- python38Packages.keepkey
+- python38Packages.keepkey_agent
+- python38Packages.ledger_agent
+- python38Packages.libagent
+- python38Packages.mnemonic
+- python38Packages.trezor
+- python38Packages.trezor_agent
+- python39Packages.keepkey
+- python39Packages.libagent
+- python39Packages.mnemonic
+- trezorctl (python39Packages.trezor)
+- trezor_agent (python39Packages.trezor_agent)
