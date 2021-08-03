@@ -1,39 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiohomekit: 0.5.1 -> 0.6.2
-Date: Tue, 03 Aug 2021 11:32:35 +0000
-Message-ID: <132537.patch.97bf1de2070f@nixpkgs.nixlore.dev>
-In-Reply-To: <132537@nixpkgs.nixlore.dev>
-References: <132537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tools/misc: replace name with pname&version
+Date: Tue, 03 Aug 2021 11:34:07 +0000
+Message-ID: <132359.rc681674943@nixpkgs.nixlore.dev>
+In-Reply-To: <132359.patch.1450bc80fbd2@nixpkgs.nixlore.dev>
+References: <132359@nixpkgs.nixlore.dev> <132359.patch.1450bc80fbd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132537/commits/97bf1de2070f2d341f813918d50a3c0b0d2347c0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132359#discussion_r681674943
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiohomekit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/xflux/default.nix b/pkgs/tools/misc/xflux/default.nix
+> @@ -1,6 +1,7 @@
+>  {lib, stdenv, fetchurl, libXxf86vm, libXext, libX11, libXrandr, gcc}:
+>  stdenv.mkDerivation {
+> -  name = "xflux-2013-09-01";
+> +  pname = "xflux";
+> +  version = "2013-09-01";
 
-diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
-index f720cdf9b133..4561b79f4ae3 100644
---- a/pkgs/development/python-modules/aiohomekit/default.nix
-+++ b/pkgs/development/python-modules/aiohomekit/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiohomekit";
--  version = "0.5.1";
-+  version = "0.6.2";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "Jc2k";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Fo9KWBcN6Y/fa7vkWugSer5L7+hOWz99+hw6Hz1LAMM=";
-+    sha256 = "16lfav83g12vzs3ssfva7chcqqb7xdx54djwfwyn9xcwfaa7cwhw";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  version = "unstable-2013-09-01";
+```
