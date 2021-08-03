@@ -1,34 +1,47 @@
-From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
+From: "Serg Nesterov" <i.am.cust0dian@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: 0.12.0 -> 0.12.1
-Date: Tue, 03 Aug 2021 18:55:39 +0000
-Message-ID: <132575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: 0.12.0 -> 0.12.1
+Date: Tue, 03 Aug 2021 18:55:40 +0000
+Message-ID: <132575.patch.c69f341a0590@nixpkgs.nixlore.dev>
+In-Reply-To: <132575@nixpkgs.nixlore.dev>
+References: <132575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132575/commits/c69f341a0590f8d0e00a45672bb0cb1c7ea98b56
 X-GitHub-Login: cust0dian-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/restic/restic/releases/tag/v0.12.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132575
-base-commit: 62b593f59fd06dcfe4804128a2c9a7f26b31b08e
+ pkgs/tools/backup/restic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index 65ff53bf677d..0cf25941e907 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -3,13 +3,13 @@
+ 
+ buildGoModule rec {
+   pname = "restic";
+-  version = "0.12.0";
++  version = "0.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "restic";
+     repo = "restic";
+     rev = "v${version}";
+-    sha256 = "07gxf56g45gj2arvdnrr9656i9ykhy1y6k6zdlni1sa3aa2x2bbf";
++    sha256 = "19lzccipbpxdkay60zdqfq8dgah0sbxzjcfcx285c28js2zpp85m";
+   };
+ 
+   patches = [
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     ./0001-Skip-testing-restore-with-permission-failure.patch
+   ];
+ 
+-  vendorSha256 = "14z22lmdd681rn61alpqbn3i9fn0kcc74321vjvhz2ix2mch3c1z";
++  vendorSha256 = "0sdswihiy4r3lw9a87xj2qm3nf28cw56yfm56mva6b8lr3vk93l6";
+ 
+   subPackages = [ "cmd/restic" ];
+ 
