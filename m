@@ -1,41 +1,35 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.decompress: 1.4.1 -> 1.4.2
-Date: Tue, 03 Aug 2021 11:55:58 +0000
-Message-ID: <132539.patch.22a7641af44c@nixpkgs.nixlore.dev>
-In-Reply-To: <132539@nixpkgs.nixlore.dev>
-References: <132539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] UHK-agent: Support for Ultimate Hacking Keyboard udev-rules and configuration application
+Date: Tue, 03 Aug 2021 11:58:39 +0000
+Message-ID: <132420.rc681690487@nixpkgs.nixlore.dev>
+In-Reply-To: <132420.patch.51e3445a07f0@nixpkgs.nixlore.dev>
+References: <132420@nixpkgs.nixlore.dev> <132420.patch.51e3445a07f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132539/commits/22a7641af44c4859ca5bfac4a3a18650a1ecdad9
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132420#discussion_r681690487
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mirage/decompress/releases/tag/v1.4.2
----
- pkgs/development/ocaml-modules/decompress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/hardware/keyboard/uhk.nix b/nixos/modules/hardware/keyboard/uhk.nix
+> @@ -0,0 +1,16 @@
+> [...]
+> +
+> +with lib;
+> +let
+> +  cfg = config.hardware.keyboard.uhk;
+> +in
+> +{
+> +  options.hardware.keyboard.uhk = {
+> +    enable = mkEnableOption "non-root access to the firmware of UHK keyboards";
 
-diff --git a/pkgs/development/ocaml-modules/decompress/default.nix b/pkgs/development/ocaml-modules/decompress/default.nix
-index 4681e5a1879b..7629349c1d1c 100644
---- a/pkgs/development/ocaml-modules/decompress/default.nix
-+++ b/pkgs/development/ocaml-modules/decompress/default.nix
-@@ -4,7 +4,7 @@
- }:
- 
- buildDunePackage rec {
--  version = "1.4.1";
-+  version = "1.4.2";
-   pname = "decompress";
- 
-   minimumOCamlVersion = "4.07";
-@@ -13,7 +13,7 @@ buildDunePackage rec {
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/decompress/releases/download/v${version}/decompress-v${version}.tbz";
--    sha256 = "0130ea6acb61b0a25393fa23148e116d7a17c77558196f7abddaee9e05a1d7a8";
-+    sha256 = "822f125b46c87f4a902c334db8c86d4d5f33ebe978e93c40351a4d3269b95225";
-   };
- 
-   buildInputs = [ cmdliner ];
+```suggestion
+    enable = mkEnableOption ''
+    non-root access to the firmware of UHK keyboards.
+    You need it when you want to flash a new firmware on the keyboard.
+    Access to the keyboard is granted to users in the "input" group.
+    You may want to install the uhk-agent package.
+    '';
+```
+Here seems like a better spot to put it (adapted from `hardware.zsa`)
