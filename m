@@ -1,41 +1,87 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] boost: use b2 from boost-build for building
-Date: Tue, 03 Aug 2021 21:29:50 +0000
-Message-ID: <132597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] boost-build: allow supplying a boost version to build b2 for
+Date: Tue, 03 Aug 2021 21:29:51 +0000
+Message-ID: <132597.patch.f3a42b27e3bb@nixpkgs.nixlore.dev>
+In-Reply-To: <132597@nixpkgs.nixlore.dev>
+References: <132597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597/commits/f3a42b27e3bb9187d7496cee65572be2dafe21a3
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Fixes a few cross compilation issues which broke e. g. `pkgsLLVM.boost`
-* Gets rid of hacks to make boost understand nixpkgs' `CC_FOR_BUILD`
-* Should overall decrease build time for boost a little bit
-
-See commit messages for more details.
-
-Built all `boost` versions on `x86_64-linux`, but darwin needs testing, I suspect we may need to reintroduce the removed hack for that in some way.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The `useBoost` argument expects an attribute set with an src and version
+attribute (so a boost derivation works) and builds b2 for the given
+version of boost. This is useful when bootstrapping boost: We can
+override boost-build to get a boost-build derivation matching the
+current boost version we want to build (b2 is not backwards compatible
+enough to build older boost versions) without the need of having
+one boost-build${version} attribute for every boost version we have
+which is not very useful for nixpkgs' users.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132597
-base-commit: 05e0d6aadfb124c80358f9a963bfd5acbcd074e9
+ .../development/tools/boost-build/default.nix | 35 +++++++++++++++----
+ 1 file changed, 29 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/boost-build/default.nix b/pkgs/development/tools/boost-build/default.nix
+index 5016aa590b5f..c6c66d4d212d 100644
+--- a/pkgs/development/tools/boost-build/default.nix
++++ b/pkgs/development/tools/boost-build/default.nix
+@@ -2,18 +2,36 @@
+ , stdenv
+ , fetchFromGitHub
+ , bison
++# boost derivation to use for the src and version.
++# This is used by the boost derivation to build
++# a b2 matching their version (by overriding this
++# argument). Infinite recursion is not an issue
++# since we only look at src and version of boost.
++, useBoost ? {}
+ }:
+ 
+-stdenv.mkDerivation rec {
++let
++  defaultVersion = "4.4.1";
++in
++
++stdenv.mkDerivation {
+   pname = "boost-build";
+-  version = "4.4.1";
++  version =
++    if useBoost ? version
++    then "boost-${useBoost.version}"
++    else defaultVersion;
+ 
+-  src = fetchFromGitHub {
++  src = useBoost.src or (fetchFromGitHub {
+     owner = "boostorg";
+     repo = "build";
+-    rev = version;
++    rev = defaultVersion;
+     sha256 = "1r4rwlq87ydmsdqrik4ly5iai796qalvw7603mridg2nwcbbnf54";
+-  };
++  });
++
++  # b2 is in a subdirectory of boost source tarballs
++  postUnpack = lib.optionalString (useBoost ? src) ''
++    sourceRoot="$sourceRoot/tools/build"
++  '';
+ 
+   patches = [
+     # Upstream defaults to gcc on darwin, but we use clang.
+@@ -32,8 +50,13 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     runHook preInstall
++
+     ./b2 install --prefix="$out"
+-    ln -s b2 "$out/bin/bjam"
++
++    # older versions of b2 created this symlink,
++    # which we want to support building via useBoost.
++    test -e "$out/bin/bjam" || ln -s b2 "$out/bin/bjam"
++
+     runHook postInstall
+   '';
+ 
