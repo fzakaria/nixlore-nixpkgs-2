@@ -1,34 +1,31 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] games: deprecate phases
-Date: Tue, 03 Aug 2021 08:51:27 +0000
-Message-ID: <132520@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] 90secondportraits: deprecate phases
+Date: Tue, 03 Aug 2021 08:51:28 +0000
+Message-ID: <132520.patch.d2c084830a5c@nixpkgs.nixlore.dev>
+In-Reply-To: <132520@nixpkgs.nixlore.dev>
+References: <132520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132520/commits/d2c084830a5cef2b929373f0acb3c86b45d60c03
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132520
-base-commit: 9b06d00d8b586157cd24eee88aa7fd23d9ba56af
+ pkgs/games/90secondportraits/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/90secondportraits/default.nix b/pkgs/games/90secondportraits/default.nix
+index a5b504995f79..07458cc64463 100644
+--- a/pkgs/games/90secondportraits/default.nix
++++ b/pkgs/games/90secondportraits/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ lua love ];
+ 
+-  phases = "installPhase";
++  dontUnpack = true;
+ 
+   installPhase =
+   ''
