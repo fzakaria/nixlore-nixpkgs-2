@@ -1,24 +1,38 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] boost: use b2 from boost-build for building
-Date: Tue, 03 Aug 2021 22:00:18 +0000
-Message-ID: <132597.rc682130857@nixpkgs.nixlore.dev>
-In-Reply-To: <132597.rc682119107@nixpkgs.nixlore.dev>
-References: <132597@nixpkgs.nixlore.dev> <132597.rc682119107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.evdi: unstable-2021-06-11 -> unstable-2021-07-07
+Date: Tue, 03 Aug 2021 22:01:44 +0000
+Message-ID: <132599.c892195334@nixpkgs.nixlore.dev>
+In-Reply-To: <132599@nixpkgs.nixlore.dev>
+References: <132599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597#discussion_r682130857
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132599#issuecomment-892195334
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14815,22 +14815,25 @@ in
->  
->    boolstuff = callPackage ../development/libraries/boolstuff { };
->  
-> -  boost155 = callPackage ../development/libraries/boost/1.55.nix { };
-> -  boost159 = callPackage ../development/libraries/boost/1.59.nix { };
-> +  inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
+Result of `nixpkgs-review pr 132599` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-So how do I best put this in another file? `import`? Not sure what you are reffering to exactly, tbh.
+  5 packages marked as broken and skipped:
+
+- linuxPackages-libre.evdi
+- linuxPackages_4_14.evdi
+- linuxPackages_4_4.evdi
+- linuxPackages_4_9.evdi
+- linuxPackages_latest-libre.evdi
+
+  12 packages built:
+
+- displaylink
+- linuxPackages.evdi
+- linuxPackages_4_19.evdi
+- linuxPackages_5_12.evdi
+- linuxPackages_5_13.evdi
+- linuxPackages_5_4.evdi
+- linuxPackages_hardened.evdi
+- linuxPackages_latest_hardened.evdi
+- linuxPackages_lqx.evdi
+- linuxPackages_testing_bcachefs.evdi
+- linuxPackages_xanmod.evdi
+- linuxPackages_zen.evdi
