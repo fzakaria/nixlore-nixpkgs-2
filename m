@@ -1,44 +1,34 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] stdenv: reduce io
-Date: Tue, 03 Aug 2021 03:52:23 +0000
-Message-ID: <132490.patch.c6a0e9c34016@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] stdenv: declare missing variables
+Date: Tue, 03 Aug 2021 03:52:24 +0000
+Message-ID: <132490.patch.006a5db84fbc@nixpkgs.nixlore.dev>
 In-Reply-To: <132490@nixpkgs.nixlore.dev>
 References: <132490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132490/commits/c6a0e9c34016af19bd8254042ee78d1014edaa0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132490/commits/006a5db84fbcd1222c2218adbc2db61ce80c1d56
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 213ea52ead85178a2403284705efff968bcd1ab1)
+(cherry picked from commit f5066a02bb4a4fa23ecf0d1f4902a1f4ae6babc2)
 ---
- pkgs/stdenv/generic/builder.sh | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
-index 79bf21ab4730..2d8d784982a8 100644
---- a/pkgs/stdenv/generic/builder.sh
-+++ b/pkgs/stdenv/generic/builder.sh
-@@ -6,12 +6,14 @@ done
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index aaae7f2a8ebe..a7cdb2516aca 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -306,6 +306,10 @@ declare -a pkgTargetHookVars=(envTargetTargetHook)
  
- mkdir $out
+ declare -a pkgHookVarVars=(pkgBuildHookVars pkgHostHookVars pkgTargetHookVars)
  
--echo "export SHELL=$shell" > $out/setup
--echo "initialPath=\"$initialPath\"" >> $out/setup
--echo "defaultNativeBuildInputs=\"$defaultNativeBuildInputs\"" >> $out/setup
--echo "defaultBuildInputs=\"$defaultBuildInputs\"" >> $out/setup
--echo "$preHook" >> $out/setup
--cat "$setup" >> $out/setup
-+{
-+    echo "export SHELL=$shell"
-+    echo "initialPath=\"$initialPath\""
-+    echo "defaultNativeBuildInputs=\"$defaultNativeBuildInputs\""
-+    echo "defaultBuildInputs=\"$defaultBuildInputs\""
-+    echo "$preHook"
-+    cat "$setup"
-+} > "$out/setup"
- 
- # Allow the user to install stdenv using nix-env and get the packages
- # in stdenv.
++# those variables are declared here, since where and if they are used varies
++# shellcheck disable=SC2034
++declare -a preFixupHooks fixupOutputHooks preConfigureHooks postFixupHooks postUnpackHooks unpackCmdHooks
++
+ # Add env hooks for all sorts of deps with the specified host offset.
+ addEnvHooks() {
+     local depHostOffset="$1"
