@@ -1,49 +1,26 @@
-From: "Anbang Wen" <anb@dev.null>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/apple-sdk: 11.0 -> 11.1
-Date: Tue, 03 Aug 2021 23:02:27 +0000
-Message-ID: <132608.patch.b13df331991d@nixpkgs.nixlore.dev>
-In-Reply-To: <132608@nixpkgs.nixlore.dev>
-References: <132608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/boot-media: soft-force entire fs layout
+Date: Tue, 03 Aug 2021 23:05:43 +0000
+Message-ID: <132583.rc682158245@nixpkgs.nixlore.dev>
+In-Reply-To: <132583.patch.9e42d02047fe@nixpkgs.nixlore.dev>
+References: <132583@nixpkgs.nixlore.dev> <132583.patch.9e42d02047fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132608/commits/b13df331991dd24a7a54764c7984fd11322f8752
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132583#discussion_r682158245
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous URL is a dead link. This commit updates it and bump the
-SDK version to 11.1.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -710,6 +710,7 @@ rec {
+>  
+>    mkOptionDefault = mkOverride 1500; # priority of option defaults
+>    mkDefault = mkOverride 1000; # used in config sections of non-user modules to set a default
+> +  mkImageMediaOverride = mkOverride 60; # image media needs to override host config short of mkForce
 
-(cherry picked from commit 2565e3bba62d8d2f57a975c7ecce97d7c557dfa6)
----
- pkgs/os-specific/darwin/apple-sdk-11.0/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+```suggestion
+  mkImageMediaOverride = mkOverride 60; # image media profiles can be derived by inclusion into host config, hence needing to override host config, but do allow user to mkForce
+```
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-index 03a6650d9d98..44b119e1a23e 100644
---- a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-@@ -6,10 +6,10 @@ let
-     pname = "MacOSX-SDK";
-     version = "11.0.0";
- 
--    # https://swscan.apple.com/content/catalogs/others/index-10.16.merged-1.sucatalog
-+    # https://swscan.apple.com/content/catalogs/others/index-11-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog
-     src = fetchurl {
--      url = "http://swcdn.apple.com/content/downloads/58/37/001-75138-A_59RXKDS8YM/12ksm19hgzscfc7cau3yhecz4vpkps7wbq/CLTools_macOSNMOS_SDK.pkg";
--      sha256 = "0n51ba926ckwm62w5c8lk3w5hj4ihk0p5j02321qi75wh824hl8m";
-+      url = "http://swcdn.apple.com/content/downloads/46/21/001-89745-A_56FM390IW5/v1um2qppgfdnam2e9cdqcqu2r6k8aa3lis/CLTools_macOSNMOS_SDK.pkg";
-+      sha256 = "0n425smj4q1vxbza8fzwnk323fyzbbq866q32w288c44hl5yhwsf";
-     };
- 
-     dontBuild = true;
-@@ -24,7 +24,7 @@ let
-     '';
- 
-     installPhase = ''
--      cd Library/Developer/CommandLineTools/SDKs/MacOSX11.0.sdk
-+      cd Library/Developer/CommandLineTools/SDKs/MacOSX11.1.sdk
- 
-       mkdir $out
-       cp -r System usr $out/
+Some context is helpful here. This comment focuses a bit more on the why.
