@@ -1,29 +1,35 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] UHK-agent: Support for Ultimate Hacking Keyboard udev-rules and configuration application
-Date: Tue, 03 Aug 2021 11:54:16 +0000
-Message-ID: <132420.rc681687631@nixpkgs.nixlore.dev>
-In-Reply-To: <132420.patch.4743a88f12c6@nixpkgs.nixlore.dev>
-References: <132420@nixpkgs.nixlore.dev> <132420.patch.4743a88f12c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.checkseum: 0.3.1 -> 0.3.2
+Date: Tue, 03 Aug 2021 11:55:56 +0000
+Message-ID: <132539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132420#discussion_r681687631
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132539
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/uhk-udev-rules/default.nix b/pkgs/os-specific/linux/uhk-udev-rules/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = ''
-> +    udev rules for UHK keyboards
-> +    from https://ultimatehackingkeyboard.com.
-> +    Users must be in the input group. E.g. \n
-> +    users.extraGroups.input.members = [ "userName" ];\n
+https://github.com/mirage/checkseum/releases/tag/v0.3.2
 
-```suggestion
-```
-I don't think that's the right place to put it. It also doesn't need to explain how to configure groups. (besides, extraGroups has been renamed to groups and some administrators such as myself prefer `users.users.<name>.extraGroups`)
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132539
+base-commit: 04de1306ba22e1b2147c4a8028e9209ffcd8884c
