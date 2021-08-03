@@ -1,31 +1,24 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] perlPackages.SQLTranslator: fix some scripts issues
-Date: Tue, 03 Aug 2021 15:24:37 +0000
-Message-ID: <131414.c891939832@nixpkgs.nixlore.dev>
-In-Reply-To: <131414@nixpkgs.nixlore.dev>
-References: <131414@nixpkgs.nixlore.dev>
+Date: Tue, 03 Aug 2021 15:46:11 +0000
+Message-ID: <131414.rc681885241@nixpkgs.nixlore.dev>
+In-Reply-To: <131414.patch.d65cee7b07f7@nixpkgs.nixlore.dev>
+References: <131414@nixpkgs.nixlore.dev> <131414.patch.d65cee7b07f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131414#issuecomment-891939832
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131414#discussion_r681885241
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Linux, with only `patchShebangs`, without `shortenPerlShebang`:
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -18805,8 +18805,15 @@ let
+>        url = "mirror://cpan/authors/id/I/IL/ILMARI/SQL-Translator-1.62.tar.gz";
+>        sha256 = "096fq62iphmxgcfcayg4i0wf09y1rl1ar6hrcxfqsbrsmkwlzk8a";
+>      };
+> +    nativeBuildInputs = [ shortenPerlShebang ];
 
-```
-❯ nix build .#perl534Packages.SQLTranslator
-❯ ./result/bin/sqlt-diagram --help
-/nix/store/nvlnl2swxmk50x25mzn71rhc0gzpylfr-coreutils-8.32/bin/env: ‘perl -I/nix/store/y29hhfh2gjmiagdanzywabjbd2y4g79c-perl-5.34.0/lib/perl5/site_perl -I/nix/store/03af9jbrywvrkd1vcjv6hcna4qlx4aw3-perl5.34.0-File-ShareDir-Install-0.13/lib/perl5/site_perl’: No such file or directory
-/nix/store/nvlnl2swxmk50x25mzn71rhc0gzpylfr-coreutils-8.32/bin/env: use -[v]S to pass options in shebang lines
-```
-
-On Linux, with both `patchShebangs` and `shortenPerlShebang`:
-
-```
-❯ nix build .#perl534Packages.SQLTranslator
-❯ ./result/bin/sqlt-diagram --help
-Can't locate SQL/Translator.pm in @INC (you may need to install the SQL::Translator module) (@INC contains: /nix/store/y29hhfh2gjmiagdanzywabjbd2y4g79c-perl-5.34.0/lib/perl5/site_perl /nix/store/03af9jbrywvrkd1vcjv6hcna4qlx4aw3-perl5.34.0-File-ShareDir-Install-0.13/lib/perl5/site_perl /nix/store/pssx0kzw5cfvf8ph9fbwsywx6jwda2cr-perl5.34.0-JSON-MaybeXS-1.004003/lib/perl5/site_perl /nix/store/ixbhwbwfwkhja1705mdy44pbq2z24wg2-perl5.34.0-Test-Differences-0.67/lib/perl5/site_perl /nix/store/mzix90bpyscj2mp5y5wwi2klysw0a4yp-perl5.34.0-Capture-Tiny-0.48/lib/perl5/site_perl /nix/store/n0lkl84czhgqc7b44ib33szkyh9slgcb-perl5.34.0-Text-Diff-1.45/lib/perl5/site_perl /nix/store/9xx0i68ipw55byjy1d57s6fyx16cyp02-perl5.34.0-Algorithm-Diff-1.1903/lib/perl5/site_perl /nix/store/9ndic1b2v9104f4hxxp72mh37cmkqk31-perl5.34.0-Test-Exception-0.43/lib/perl5/site_perl /nix/store/giii2g0n31s5q7ji046jxxxfzg7f3v0l-perl5.34.0-Sub-Uplevel-0.2800/lib/perl5/site_perl /nix/store/mspl4xlznw7mz7m66xkxrk1y67if696f-perl5.34.0-XML-Writer-0.900/lib/perl5/site_perl /nix/store/fppqx5am25qfc730q91iw0qyzbnf0v05-perl5.34.0-YAML-1.30/lib/perl5/site_perl /nix/store/2x9m86yfm2k15byn7lg3f2q8ii8h8mi3-perl5.34.0-Carp-Clan-6.08/lib/perl5/site_perl /nix/store/y9r3zcgsl108xn5m8dd4fmg48pv0ymkh-perl5.34.0-DBI-1.643/lib/perl5/site_perl /nix/store/dkn0xhk61vbn6hpaqcs7p10h5y3ky707-perl5.34.0-File-ShareDir-1.118/lib/perl5/site_perl /nix/store/7hb7n294k4fwsjmf2vrqac0zsdcy9haz-perl5.34.0-Class-Inspector-1.36/lib/perl5/site_perl /nix/store/67g6lxisvx13rzz860yaikl79iplf1f8-perl5.34.0-Moo-2.004004/lib/perl5/site_perl /nix/store/2lmclwbwrz68x6d6dzrw4i3qjqvliprn-perl5.34.0-Class-Method-Modifiers-2.13/lib/perl5/site_perl /nix/store/2y3q96wcg2n6zcx9imvmapzp94qz41kb-perl5.34.0-Module-Runtime-0.016/lib/perl5/site_perl /nix/store/kp1104m3lcgnln3r1rz52akm0pf1vw9i-perl5.34.0-Role-Tiny-2.001004/lib/perl5/site_perl /nix/store/7azh3vjcmkdi6v52l88hh0hifz2myfkg-perl5.34.0-Sub-Quote-2.006006/lib/perl5/site_perl /nix/store/8ia7kyw5cfbbg814idya82r53pdlia5v-perl5.34.0-Package-Variant-1.003002/lib/perl5/site_perl /nix/store/fl84lfrvgsdrzm5xwbvh186y2bgy4r7d-perl5.34.0-Import-Into-1.002005/lib/perl5/site_perl /nix/store/8hwhaw5hsna4zmnq2vga2yfkm8hyzc6l-perl5.34.0-strictures-2.000006/lib/perl5/site_perl /nix/store/yajrawq7xxaxkpl8m8h3pzwkal9lmlx4-perl5.34.0-Parse-RecDescent-1.967015/lib/perl5/site_perl /nix/store/qjiynfaib7r941bap6jy93vbgampwwcs-perl5.34.0-Try-Tiny-0.30/lib/perl5/site_perl /nix/store/359i4xgm74hvl5rwhh4brp4356h91lqn-perl5.34.0-GraphViz-2.24/lib/perl5/site_perl /nix/store/j5dd7pifpqjxf812cm462j5gna9x8b5f-perl5.34.0-File-Which-1.23/lib/perl5/site_perl /nix/store/b325k3cw8kig2wvnpw4zk234zb6fska1-perl5.34.0-IPC-Run-20200505.0/lib/perl5/site_perl /nix/store/9b3ghpfwh38aqf042a0l04n3vdf9vazx-perl5.34.0-IO-Tty-1.15/lib/perl5/site_perl /nix/store/p6ajchakms9rm4j62g4yfb3aqh3zqssq-perl5.34.0-XML-Twig-3.52/lib/perl5/site_perl /nix/store/9nr4drhi9110a544ag6xbijbz6w9bby6-perl5.34.0-XML-Parser-2.46/lib/perl5/site_perl /nix/store/rk7q85mryrwv0qcyx10qvy2qx0s76xyx-perl5.34.0-libwww-perl-6.49/lib/perl5/site_perl /nix/store/m292qqzzzaj9hrmpidl6972zsaavqbqi-perl5.34.0-File-Listing-6.14/lib/perl5/site_perl /nix/store/37njap8i5mmflzyp4msgkmqwb6rlj1sq-perl5.34.0-HTTP-Date-6.05/lib/perl5/site_perl /nix/store/hrh82rg7fpxa85dlp9l3llm71pzay0dj-perl5.34.0-TimeDate-2.33/lib/perl5/site_perl /nix/store/rq5xzi0rsp3q8v6kqdw806pb0gzfr35f-perl5.34.0-HTML-Parser-3.75/lib/perl5/site_perl /nix/store/14nx9wmizvsl024v65r2zw3fsv8a5aga-perl5.34.0-HTML-Tagset-3.20/lib/perl5/site_perl /nix/store/h28y7ainrfg5nlxnwj96g3amnbmiy610-perl5.34.0-HTTP-Message-6.26/lib/perl5/site_perl /nix/store/80yqyx7vnxa3par83lvrw0njw4dx3d36-perl5.34.0-Encode-Locale-1.05/lib/perl5/site_perl /nix/store/y7fahdp1kbh7s0bk7vcmyhjrvlv1bk0x-perl5.34.0-IO-HTML-1.004/lib/perl5/site_perl /nix/store/3nwb37n7ffjvw8bcv3z63alz7xfggn28-perl5.34.0-LWP-MediaTypes-6.04/lib/perl5/site_perl /nix/store/w0a7vcg03ihgv3cxclp3qjij59ixwy57-perl5.34.0-URI-5.05/lib/perl5/site_perl /nix/store/jgjvdnswg8k6xbq3illk8m38103jlb6w-perl5.34.0-HTTP-Cookies-6.09/lib/perl5/site_perl /nix/store/qixgmaa7kfrdgdap5m8mqgplisy43w08-perl5.34.0-HTTP-Daemon-6.01/lib/perl5/site_perl /nix/store/8s0b48rpwvaidn52x0vp2vpfqr2qj5s1-perl5.34.0-HTTP-Negotiate-6.01/lib/perl5/site_perl /nix/store/5834z3dbsbmjcr9crfk8z64rpxp0svp3-perl5.34.0-Net-HTTP-6.19/lib/perl5/site_perl /nix/store/bb2hkalggi4v5ckcammf44751msvn2vj-perl5.34.0-WWW-RobotRules-6.02/lib/perl5/site_perl /nix/store/jpnj50b18cs5hmbgffmdyjpg4al0xfv4-perl5.34.0-XML-XPath-1.44/lib/perl5/site_perl /nix/store/vcyz8c5cmplasy1hl5wj12n9ks5h8hx8-perl5.34.0-GD-2.73/lib/perl5/site_perl /nix/store/hb9pi1awa49spy6nj3r1wnmyv2yymcll-perl5.34.0-SQL-Translator-1.62/lib/perl5/site_perl /nix/store/n7hbdyp3bsmdxy2lcxivaxnq4nv8ndv3-perl-5.32.1/lib/perl5/site_perl/5.32.1/x86_64-linux-thread-multi /nix/store/n7hbdyp3bsmdxy2lcxivaxnq4nv8ndv3-perl-5.32.1/lib/perl5/site_perl/5.32.1 /nix/store/n7hbdyp3bsmdxy2lcxivaxnq4nv8ndv3-perl-5.32.1/lib/perl5/5.32.1/x86_64-linux-thread-multi /nix/store/n7hbdyp3bsmdxy2lcxivaxnq4nv8ndv3-perl-5.32.1/lib/perl5/5.32.1) at ./result/bin/sqlt-diagram line 78.
-BEGIN failed--compilation aborted at ./result/bin/sqlt-diagram line 78.
+```suggestion
+    nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
 ```
