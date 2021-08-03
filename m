@@ -1,33 +1,37 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s6-linux-init: 1.0.6.2 -> 1.0.6.3
-Date: Tue, 03 Aug 2021 09:07:06 +0000
-Message-ID: <132523.patch.3a0b8828207b@nixpkgs.nixlore.dev>
-In-Reply-To: <132523@nixpkgs.nixlore.dev>
-References: <132523@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.sedlex=5F2:_2.3_=E2=86=92_2.4?=
+Date: Tue, 03 Aug 2021 09:12:16 +0000
+Message-ID: <132524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132523/commits/3a0b8828207b2bb50cc2ffb5448294d26b31a62a
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132524
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/s6-linux-init/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/s6-linux-init/default.nix b/pkgs/os-specific/linux/s6-linux-init/default.nix
-index 5d6941259e1b..f618fa7d8daf 100644
---- a/pkgs/os-specific/linux/s6-linux-init/default.nix
-+++ b/pkgs/os-specific/linux/s6-linux-init/default.nix
-@@ -4,8 +4,8 @@ with skawarePackages;
- 
- buildPackage {
-   pname = "s6-linux-init";
--  version = "1.0.6.2";
--  sha256 = "06xcmn2a89fvng056lcnnyrl2ak0y7cblkc90lj9a2liyhawy9dr";
-+  version = "1.0.6.3";
-+  sha256 = "1idqjcxhl5wgff8yrsvx2812wahjri2hcs7qs6k62g0sdd8niqr9";
- 
-   description = "A set of minimalistic tools used to create a s6-based init system, including a /sbin/init binary, on a Linux kernel";
-   platforms = lib.platforms.linux;
+Supports Unicode 13.0.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc maintainer @marsam
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132524
+base-commit: 9b06d00d8b586157cd24eee88aa7fd23d9ba56af
