@@ -1,34 +1,31 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openscad: move templates to Resources on darwin
-Date: Tue, 03 Aug 2021 13:15:02 +0000
-Message-ID: <132552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openscad: move templates to Resources on darwin
+Date: Tue, 03 Aug 2021 13:15:03 +0000
+Message-ID: <132552.patch.c5f99c27a167@nixpkgs.nixlore.dev>
+In-Reply-To: <132552@nixpkgs.nixlore.dev>
+References: <132552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132552/commits/c5f99c27a167163c5cf6173f4075ee15232991cb
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #132500
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132552
-base-commit: 66f8529d91e8104d6535a42e0400bebeab0d2411
+ pkgs/applications/graphics/openscad/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/openscad/default.nix b/pkgs/applications/graphics/openscad/default.nix
+index ac41a23f8bb8..c7be99469b05 100644
+--- a/pkgs/applications/graphics/openscad/default.nix
++++ b/pkgs/applications/graphics/openscad/default.nix
+@@ -68,7 +68,7 @@ mkDerivation rec {
+     wrapQtApp "$out"/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD
+ 
+     mv --target-directory=$out/Applications/OpenSCAD.app/Contents/Resources \
+-      $out/share/openscad/{examples,color-schemes,locale,libraries,fonts}
++      $out/share/openscad/{examples,color-schemes,locale,libraries,fonts,templates}
+ 
+     rmdir $out/share/openscad
+   '';
