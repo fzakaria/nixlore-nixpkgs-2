@@ -1,35 +1,75 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/neovim: Fix neovim runtime path generation
-Date: Tue, 03 Aug 2021 09:02:19 +0000
-Message-ID: <132522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/neovim: Fix neovim runtime path generation
+Date: Tue, 03 Aug 2021 09:02:20 +0000
+Message-ID: <132522.patch.9fc35d392f34@nixpkgs.nixlore.dev>
+In-Reply-To: <132522@nixpkgs.nixlore.dev>
+References: <132522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132522/commits/9fc35d392f3471cd914a3c6228d3ca04fcb679b1
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes a regression after #131102 and fixes #132389
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132522
-base-commit: 5e1e2914eb8d6548ff5bd710afb89a6043bba620
+ .../from_md/release-notes/rl-2111.section.xml       |  7 +++++++
+ nixos/doc/manual/release-notes/rl-2111.section.md   |  2 ++
+ nixos/modules/programs/neovim.nix                   | 13 +------------
+ 3 files changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 15b4e2b4d049..e3b94d005526 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -632,6 +632,13 @@
+           wherever possible.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>programs.neovim.runtime</literal> switched to a
++          <literal>linkFarm</literal> internally, making it impossible
++          to use wildcards in the <literal>source</literal> argument.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-notable-changes">
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index c0b0cb5973b6..e34c3f4e0b9e 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -159,6 +159,8 @@ pt-services.clipcat.enable).
+ 
+ - Deprecated package aliases in `emacs.pkgs.*` have been removed. These aliases were remnants of the old Emacs package infrastructure. We now use exact upstream names wherever possible.
+ 
++- `programs.neovim.runtime` switched to a `linkFarm` internally, making it impossible to use wildcards in the `source` argument.
++
+ ## Other Notable Changes {#sec-release-21.11-notable-changes}
+ 
+ - The setting [`services.openssh.logLevel`](options.html#opt-services.openssh.logLevel) `"VERBOSE"` `"INFO"`. This brings NixOS in line with upstream and other Linux distributions, and reduces log spam on servers due to bruteforcing botnets.
+diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
+index 0a1a2ac2b752..781c31d2b0ce 100644
+--- a/nixos/modules/programs/neovim.nix
++++ b/nixos/modules/programs/neovim.nix
+@@ -7,18 +7,7 @@ let
+ 
+   runtime' = filter (f: f.enable) (attrValues cfg.runtime);
+ 
+-  # taken from the etc module
+-  runtime = pkgs.stdenvNoCC.mkDerivation {
+-    name = "runtime";
+-
+-    builder = ../system/etc/make-etc.sh;
+-
+-    preferLocalBuild = true;
+-    allowSubstitutes = false;
+-
+-    sources = map (x: x.source) runtime';
+-    targets = map (x: x.target) runtime';
+-  };
++  runtime = pkgs.linkFarm "neovim-runtime" (map (x: { name = x.target; path = x.source; }) runtime');
+ 
+ in {
+   options.programs.neovim = {
