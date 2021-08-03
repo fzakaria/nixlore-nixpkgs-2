@@ -1,19 +1,36 @@
-From: "shadowninja55" <shadowninja55@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termius: switch to a snap source
-Date: Tue, 03 Aug 2021 20:09:13 +0000
-Message-ID: <132557.r721601503@nixpkgs.nixlore.dev>
-In-Reply-To: <132557@nixpkgs.nixlore.dev>
-References: <132557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.zwave-js-server-python: 0.27.1 -> 0.28.0
+Date: Tue, 03 Aug 2021 20:09:51 +0000
+Message-ID: <132584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132557#pullrequestreview-721601503
-X-GitHub-Login: shadowninja55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132584
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 0.28.0
 
-tested binary by using ssh and sftp from the app, both worked.
+Change log: https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/0.28.0
 
-Reviewed-by: shadowninja55 <shadowninja55@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132584
+base-commit: 5579dbbfcbe0ce141e19810967b006f5ee5c59be
