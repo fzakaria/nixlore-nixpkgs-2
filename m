@@ -1,27 +1,25 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlcipher: fix cross build
-Date: Tue, 03 Aug 2021 23:10:17 +0000
-Message-ID: <132573.rc682159913@nixpkgs.nixlore.dev>
-In-Reply-To: <132573.rc682024802@nixpkgs.nixlore.dev>
-References: <132573@nixpkgs.nixlore.dev> <132573.rc682024802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/boot-media: soft-force entire fs layout
+Date: Tue, 03 Aug 2021 23:10:35 +0000
+Message-ID: <132583.rc682160027@nixpkgs.nixlore.dev>
+In-Reply-To: <132583.patch.9e42d02047fe@nixpkgs.nixlore.dev>
+References: <132583@nixpkgs.nixlore.dev> <132583.patch.9e42d02047fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132573#discussion_r682159913
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132583#discussion_r682160027
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sqlcipher/default.nix b/pkgs/development/libraries/sqlcipher/default.nix
-> @@ -13,14 +13,15 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ readline ncurses openssl tcl ];
-> +  buildInputs = [ readline ncurses openssl ];
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+> @@ -30,6 +30,11 @@ with lib;
+>    # Add Memtest86+ to the CD.
+>    boot.loader.grub.memtest86.enable = true;
 >  
->    configureFlags = [ "--enable-threadsafe" "--disable-tcl" ];
->  
->    CFLAGS = [ "-DSQLITE_ENABLE_COLUMN_METADATA=1" "-DSQLITE_SECURE_DELETE=1" "-DSQLITE_ENABLE_UNLOCK_NOTIFY=1" "-DSQLITE_HAS_CODEC" ];
->    LDFLAGS = lib.optional (readline != null) "-lncurses";
-> +  BUILD_CC = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc";
+> +  # On a fresh machine, before formatting, an installation
+> +  # media cannot tolerate a host config defined file system layout
 
-Oh, yes, with `depsBuildBuild = [ buildPackages.stdenv.cc ];` it works. Thanks for the improvement 🙂
+Kind of unclear in this context that we're overriding a full fledged normal host config. Reader may not look up `mkImageMediaOverride`.
+
+It's unnatural in English to start a sentence with location and time. These almost always go at the end of the sentence. I had trouble parsing the subject `an installation media` here.
