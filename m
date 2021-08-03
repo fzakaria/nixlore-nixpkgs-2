@@ -1,38 +1,51 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 0.174.1 -> 0.174.2
-Date: Tue, 03 Aug 2021 06:16:00 +0000
-Message-ID: <132499.patch.e74b69a37578@nixpkgs.nixlore.dev>
-In-Reply-To: <132499@nixpkgs.nixlore.dev>
-References: <132499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xeyes: 1.1.2 -> 1.2.0
+Date: Tue, 03 Aug 2021 06:19:57 +0000
+Message-ID: <132487.c891567001@nixpkgs.nixlore.dev>
+In-Reply-To: <132487@nixpkgs.nixlore.dev>
+References: <132487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132499/commits/e74b69a37578f0726098bc9bef77d7354bb9c691
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132487#issuecomment-891567001
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goreleaser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 132487` at 273b06dd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-index d2446829b289..44b52e27c4a5 100644
---- a/pkgs/tools/misc/goreleaser/default.nix
-+++ b/pkgs/tools/misc/goreleaser/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "goreleaser";
--  version = "0.174.1";
-+  version = "0.174.2";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-oHH5/w1G0xlhmnUe6/qS0++qtBdDd6dUw6JfWYAWIh8=";
-+    sha256 = "sha256-o/rDqYjOI+HxThQA7cflWUhCdsb6m4XOuzI753upmio=";
-   };
- 
-   vendorSha256 = "sha256-P91wi2Fqo9+Yccqoqmsx0IbjSGUpiKIh7uOsgsR9c+0=";
+  2 packages built successfully:
+
+- alttab
+- xorg.xeyes
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/servers/x11/xorg/default.nix:1929:5:
+```
+     |
+1929 |     meta.platforms = lib.platforms.unix;
+     |     ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/servers/x11/xorg/default.nix:1929:5:
+```
+     |
+1929 |     meta.platforms = lib.platforms.unix;
+     |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 132487` at 273b06dd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- alttab
+- xorg.xeyes
