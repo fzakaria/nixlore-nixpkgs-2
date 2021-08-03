@@ -1,43 +1,42 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] ocamlPackages.{ipaddr, macaddr}: 5.1.0 -> 5.2.0
-Date: Tue, 03 Aug 2021 12:56:08 +0000
-Message-ID: <132550.patch.85153801ec03@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] jackline: unstable-2021-04-23 -> unstable-2021-08-10
+Date: Tue, 03 Aug 2021 12:56:09 +0000
+Message-ID: <132550.patch.9ba2d4d89c05@nixpkgs.nixlore.dev>
 In-Reply-To: <132550@nixpkgs.nixlore.dev>
 References: <132550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132550/commits/85153801ec03c309f4488e2bbfee6a7b3e4d012c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132550/commits/9ba2d4d89c0538cfd54b0eb4d6d2e0e53d2f1ab6
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mirage/ocaml-ipaddr/releases/tag/v5.2.0
-
-Co-Authored-By: TG ⊗ Θ <*@tg-x.net>
 ---
- pkgs/development/ocaml-modules/macaddr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/jackline/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/macaddr/default.nix b/pkgs/development/ocaml-modules/macaddr/default.nix
-index 4f6f2e4287f5..f81529ed3a2b 100644
---- a/pkgs/development/ocaml-modules/macaddr/default.nix
-+++ b/pkgs/development/ocaml-modules/macaddr/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
+index 89d4931a2fe4..3bd1564af2a7 100644
+--- a/pkgs/applications/networking/instant-messengers/jackline/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jackline/default.nix
+@@ -4,7 +4,7 @@ with ocamlPackages;
  
  buildDunePackage rec {
-   pname = "macaddr";
--  version = "5.1.0";
-+  version = "5.2.0";
+   pname = "jackline";
+-  version = "unstable-2021-04-23";
++  version = "unstable-2021-08-10";
  
-   useDune2 = true;
+   minimumOCamlVersion = "4.08";
  
-@@ -12,7 +12,7 @@ buildDunePackage rec {
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-ipaddr/releases/download/v${version}/ipaddr-v${version}.tbz";
--    sha256 = "7e9328222c1a5f39b0751baecd7e27a842bdb0082fd48126eacbbad8816fbf5a";
-+    sha256 = "f98d237cc1f783a0ba7dff0c6c69b5f519fec056950e3e3e7c15e5511ee5b7ec";
+@@ -13,8 +13,8 @@ buildDunePackage rec {
+   src = fetchFromGitHub {
+     owner  = "hannesm";
+     repo   = "jackline";
+-    rev    = "861c59bb7cd27ad5c7558ff94cb0d0e8dca249e5";
+-    sha256 = "00waw5qr0n70i9l9b25r9ryfi836x4qrj046bb4k9qa4d0p8q1sa";
++    rev    = "73d87e9a62d534566bb0fbe64990d32d75487f11";
++    sha256 = "0wk574rqfg2vqz27nasxzwf67x51pj5fgl4vkc27r741dg4q6c5a";
    };
  
-   checkInputs = [ ppx_sexp_conv ounit ];
+   nativeBuildInpts = [
