@@ -1,39 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiorecollect: 1.0.6 -> 1.0.7
-Date: Tue, 03 Aug 2021 19:46:59 +0000
-Message-ID: <132581.patch.e2ddb60aaf5d@nixpkgs.nixlore.dev>
-In-Reply-To: <132581@nixpkgs.nixlore.dev>
-References: <132581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.deemix: init at 3.4.1
+Date: Tue, 03 Aug 2021 19:56:40 +0000
+Message-ID: <132580.rc682059278@nixpkgs.nixlore.dev>
+In-Reply-To: <132580.patch.09f0d12e73d4@nixpkgs.nixlore.dev>
+References: <132580@nixpkgs.nixlore.dev> <132580.patch.09f0d12e73d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132581/commits/e2ddb60aaf5d45db97c0f501ff7c887b310cd87a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132580#discussion_r682059278
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiorecollect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/deemix/default.nix b/pkgs/development/python-modules/deemix/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +, pycryptodomex
+> +, mutagen
+> +, requests
+> +, deezer-py
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "deemix";
+> +  version = "3.4.1";
 
-diff --git a/pkgs/development/python-modules/aiorecollect/default.nix b/pkgs/development/python-modules/aiorecollect/default.nix
-index 983ff7716907..f803a8d5548f 100644
---- a/pkgs/development/python-modules/aiorecollect/default.nix
-+++ b/pkgs/development/python-modules/aiorecollect/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiorecollect";
--  version = "1.0.6";
-+  version = "1.0.7";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "bachya";
-     repo = pname;
-     rev = version;
--    sha256 = "0vm19rcy14fdsfddjskxh0nlph10jrj3qh6xqwv73wgcmbdpr91i";
-+    sha256 = "1s96zfrw8kdpmyxkiskz1ys8h23dx3b46psmlg1z6d4pkb611ijz";
-   };
- 
-   nativeBuildInputs = [
+Only support for [Python > 3.7](https://git.freezer.life/RemixDev/deemix-py/src/branch/main/setup.py#L23) present.
+
+```suggestion
+  version = "3.4.1";
+  disabled = pythonOlder "3.7";
+```
