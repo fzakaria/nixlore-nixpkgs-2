@@ -1,31 +1,20 @@
-From: "toonn" <toonn@toonn.io>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] dosage: Add six dependency
-Date: Tue, 03 Aug 2021 11:18:55 +0000
-Message-ID: <132535.patch.f294048be408@nixpkgs.nixlore.dev>
-In-Reply-To: <132535@nixpkgs.nixlore.dev>
-References: <132535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] nixos/binfmt: run binfmt activation script after mounting /run
+Date: Tue, 03 Aug 2021 11:24:10 +0000
+Message-ID: <132536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132535/commits/f294048be408b2e8234eb57782c1ec5e35fc2b6e
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132536
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/dosage/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.05`, triggered by a label in #129413.
 
-diff --git a/pkgs/applications/graphics/dosage/default.nix b/pkgs/applications/graphics/dosage/default.nix
-index bb0ccd4a59c4..e5e77dccbbb4 100644
---- a/pkgs/applications/graphics/dosage/default.nix
-+++ b/pkgs/applications/graphics/dosage/default.nix
-@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication rec {
-   nativeBuildInputs = with python3Packages; [ setuptools-scm ];
- 
-   propagatedBuildInputs = with python3Packages; [
--    colorama imagesize lxml requests setuptools
-+    colorama imagesize lxml requests setuptools six
-   ];
- 
-   disabled = python3Packages.pythonOlder "3.3";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132536
+base-commit: 4feab93d28ee3b404c4b1f0f951943db10c98785
