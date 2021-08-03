@@ -1,38 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyatv: 0.8.1 -> 0.8.2
-Date: Tue, 03 Aug 2021 20:24:14 +0000
-Message-ID: <132586.patch.e8d4359bfc3a@nixpkgs.nixlore.dev>
-In-Reply-To: <132586@nixpkgs.nixlore.dev>
-References: <132586@nixpkgs.nixlore.dev>
+Subject: graphicsmagick-perl bindings
+Date: Tue, 03 Aug 2021 20:28:41 +0000
+Message-ID: <132587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132586/commits/e8d4359bfc3a5742bec5c2e49525b91b749054dc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132587
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyatv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+`graphicsmagick` currently does not provide perl-bindings. Maybe the [arch-linux compilation code](https://github.com/archlinux/svntogit-packages/blob/packages/graphicsmagick/trunk/PKGBUILD) helps.
 
-diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
-index cef64c084f2f..eaeda0ed3417 100644
---- a/pkgs/development/python-modules/pyatv/default.nix
-+++ b/pkgs/development/python-modules/pyatv/default.nix
-@@ -19,13 +19,13 @@
- 
- buildPythonPackage rec {
-   pname = "pyatv";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "postlund";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-/ccmYNOYE+RkJiJbGkQgdYE8/X4xzyRT4dkMa/qSZEc=";
-+    sha256 = "035cjm78xakvfi7k8zahjk0xr23p9my67d8jvq5bqrd506awrl0f";
-   };
- 
-   postPatch = ''
+**Metadata**
+
+* homepage URL: http://www.graphicsmagick.org/
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132587
