@@ -1,36 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.simplisafe-python: 11.0.2 -> 11.0.3
-Date: Tue, 03 Aug 2021 20:55:55 +0000
-Message-ID: <132590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.types-pytz: init at 2021.1.0
+Date: Tue, 03 Aug 2021 20:55:56 +0000
+Message-ID: <132590.patch.606e53dc8504@nixpkgs.nixlore.dev>
+In-Reply-To: <132590@nixpkgs.nixlore.dev>
+References: <132590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132590/commits/606e53dc8504acece7d430a2deb9b93b2a4ddd86
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 11.0.3
-
-Change log: https://github.com/bachya/simplisafe-python/releases/tag/11.0.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132590
-base-commit: a42e821497ef11f910531117999c97570d5a543a
+ .../python-modules/types-pytz/default.nix     | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-pytz/default.nix
+
+diff --git a/pkgs/development/python-modules/types-pytz/default.nix b/pkgs/development/python-modules/types-pytz/default.nix
+new file mode 100644
+index 000000000000..2fc5cc0d4503
+--- /dev/null
++++ b/pkgs/development/python-modules/types-pytz/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "types-pytz";
++  version = "2021.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0hzjz6wgzfyybcfli4rpmfxk49cn6x3slbs2xdmlnckvlahs5pxd";
++  };
++
++  # Modules doesn't have tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "pytz-stubs" ];
++
++  meta = with lib; {
++    description = "Typing stubs for pytz";
++    homepage = "https://github.com/python/typeshed";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 80fec6354089..f319bc8a7815 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8879,6 +8879,8 @@ in {
+ 
+   types-decorator = callPackage ../development/python-modules/types-decorator { };
+ 
++  types-pytz = callPackage ../development/python-modules/types-pytz { };
++
+   types-requests = callPackage ../development/python-modules/types-requests { };
+ 
+   typesentry = callPackage ../development/python-modules/typesentry { };
