@@ -1,38 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.httpx: 0.18.0 -> 0.18.2
-Date: Tue, 03 Aug 2021 07:38:20 +0000
-Message-ID: <132510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.httpx: 0.18.0 -> 0.18.2
+Date: Tue, 03 Aug 2021 07:38:21 +0000
+Message-ID: <132510.patch.fff5923ab5b0@nixpkgs.nixlore.dev>
+In-Reply-To: <132510@nixpkgs.nixlore.dev>
+References: <132510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132510/commits/fff5923ab5b054a7481772829a6e5e1812571ee7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update httpx to 0.18.2
-
-Change log: https://github.com/encode/httpx/releases/tag/0.18.2
-
-Includes update of packages which depends on `httpx`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132510
-base-commit: 71179017df769057d81cb031cb1f8a4b1ca0f9ca
+ pkgs/development/python-modules/httpx/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
+index e5db065defcd..6a9300566d59 100644
+--- a/pkgs/development/python-modules/httpx/default.nix
++++ b/pkgs/development/python-modules/httpx/default.nix
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
+-, brotli
++, brotlicffi
+ , certifi
+ , h2
+ , httpcore
+@@ -11,25 +11,25 @@
+ , pytestCheckHook
+ , pytest-asyncio
+ , pytest-trio
+-, pytest-cov
++, typing-extensions
+ , trustme
+ , uvicorn
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "httpx";
+-  version = "0.18.0";
++  version = "0.18.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "encode";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-6EYBTRXaVHBgW/JzZvWLz55AqgocOyym2FVtu2Nkp/U=";
++    sha256 = "0rr5b6z96yipvp4riqmmbkbcy0sdyzykcdwf5y9ryh27pxr8q8x4";
+   };
+ 
+   propagatedBuildInputs = [
+-    brotli
++    brotlicffi
+     certifi
+     h2
+     httpcore
+@@ -41,8 +41,8 @@ buildPythonPackage rec {
+     pytestCheckHook
+     pytest-asyncio
+     pytest-trio
+-    pytest-cov
+     trustme
++    typing-extensions
+     uvicorn
+   ];
+ 
+@@ -62,6 +62,6 @@ buildPythonPackage rec {
+     description = "The next generation HTTP client";
+     homepage = "https://github.com/encode/httpx";
+     license = licenses.bsd3;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc fab ];
+   };
+ }
