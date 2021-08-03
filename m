@@ -1,25 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] ocamlPackages: update a bunch of libraries from the mirage universe
-Date: Tue, 03 Aug 2021 14:30:36 +0000
-Message-ID: <132550.rc681816426@nixpkgs.nixlore.dev>
-In-Reply-To: <132550.patch.4847d1b6c284@nixpkgs.nixlore.dev>
-References: <132550@nixpkgs.nixlore.dev> <132550.patch.4847d1b6c284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyper: 3.0.2 -> 3.1.2 and fix for desktop files
+Date: Tue, 03 Aug 2021 14:31:29 +0000
+Message-ID: <132395.rc681817235@nixpkgs.nixlore.dev>
+In-Reply-To: <132395.patch.1670ce389b07@nixpkgs.nixlore.dev>
+References: <132395@nixpkgs.nixlore.dev> <132395.patch.1670ce389b07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132550#discussion_r681816426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132395#discussion_r681817235
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cstruct/ppx.nix b/pkgs/development/ocaml-modules/cstruct/ppx.nix
-> @@ -13,20 +13,8 @@ buildDunePackage {
->  
->    minimumOCamlVersion = "4.07";
->  
-> -  # prevent ANSI escape sequences from messing up the test cases
-> -  # https://github.com/mirage/ocaml-cstruct/issues/283
-> -  patches = [
-> -    (fetchpatch {
+> diff --git a/pkgs/applications/terminal-emulators/hyper/default.nix b/pkgs/applications/terminal-emulators/hyper/default.nix
+> @@ -1,36 +1,58 @@
+> [...]
+> +    name = name;
+> +    desktopName = "Hyper";
+> +    genericName = "Hyper Terminal";
+> +    exec = name;
+> +    icon = "hyper";
+> +    categories = "System;TerminalEmulator;";
+> +  };
+> +
 
-Please remove the unused fetchpatch from inputs.
+```suggestion
+```
