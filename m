@@ -1,96 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.httpx-socks: init at 0.4.1
-Date: Tue, 03 Aug 2021 07:38:22 +0000
-Message-ID: <132510.patch.cde201489132@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.httpx-ntlm: init at 0.0.10
+Date: Tue, 03 Aug 2021 07:38:23 +0000
+Message-ID: <132510.patch.bd3eb499b8db@nixpkgs.nixlore.dev>
 In-Reply-To: <132510@nixpkgs.nixlore.dev>
 References: <132510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132510/commits/cde201489132fba639d22f592af8c93fd8746cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132510/commits/bd3eb499b8dbca992fd8a0c7a2b41e3a55fd64ec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/httpx-socks/default.nix    | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/httpx-socks/default.nix
+ .../python-modules/httpx-ntlm/default.nix     | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/httpx-ntlm/default.nix
 
-diff --git a/pkgs/development/python-modules/httpx-socks/default.nix b/pkgs/development/python-modules/httpx-socks/default.nix
+diff --git a/pkgs/development/python-modules/httpx-ntlm/default.nix b/pkgs/development/python-modules/httpx-ntlm/default.nix
 new file mode 100644
-index 000000000000..f73d81cc6aaa
+index 000000000000..b3ac17cf7f07
 --- /dev/null
-+++ b/pkgs/development/python-modules/httpx-socks/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/httpx-ntlm/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
-+, async-timeout
 +, buildPythonPackage
-+, curio
-+, fetchFromGitHub
-+, flask
-+, httpcore
++, cryptography
++, fetchPypi
 +, httpx
-+, pytest-asyncio
-+, pytest-trio
-+, pytestCheckHook
-+, python-socks
-+, pythonOlder
-+, sniffio
-+, trio
-+, yarl
++, ntlm-auth
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "httpx-socks";
-+  version = "0.4.1";
-+  disabled = pythonOlder "3.6";
++  pname = "httpx-ntlm";
++  version = "0.0.10";
 +
-+  src = fetchFromGitHub {
-+    owner = "romis2012";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1rz69z5fcw7d5nzy5q2q0r9gxrsqijgpg70cnyr5br6xnfgy01ar";
++  src = fetchPypi {
++    pname = "httpx_ntlm";
++    inherit version;
++    sha256 = "1rar6smz56y8k5qbgrpabpr639nwvf6whdi093hyakf0m3h9cpfz";
 +  };
 +
 +  propagatedBuildInputs = [
-+    async-timeout
-+    curio
-+    httpcore
++    cryptography
 +    httpx
-+    python-socks
-+    sniffio
-+    trio
++    ntlm-auth
 +  ];
 +
-+  checkInputs = [
-+    flask
-+    pytest-asyncio
-+    pytest-trio
-+    pytestCheckHook
-+    yarl
-+  ];
++  # https://github.com/ulodciv/httpx-ntlm/issues/5
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "httpx_socks" ];
++  pythonImportsCheck = [ "httpx_ntlm" ];
 +
 +  meta = with lib; {
-+    description = "Proxy (HTTP, SOCKS) transports for httpx";
-+    homepage = "https://github.com/romis2012/httpx-socks";
-+    license = licenses.asl20;
++    description = "NTLM authentication support for HTTPX";
++    homepage = "https://github.com/ulodciv/httpx-ntlm";
++    license = licenses.isc;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e1c4e4392b56..7ea7fd92679d 100644
+index 7ea7fd92679d..168ed4d7a484 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -3383,6 +3383,8 @@ in {
  
    httpx = callPackage ../development/python-modules/httpx { };
  
-+  httpx-socks = callPackage ../development/python-modules/httpx-socks { };
++  httpx-ntlm = callPackage ../development/python-modules/httpx-ntlm { };
 +
-   huawei-lte-api = callPackage ../development/python-modules/huawei-lte-api { };
+   httpx-socks = callPackage ../development/python-modules/httpx-socks { };
  
-   huey = callPackage ../development/python-modules/huey { };
+   huawei-lte-api = callPackage ../development/python-modules/huawei-lte-api { };
