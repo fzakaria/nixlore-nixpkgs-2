@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] randtype: init at 1.13
-Date: Tue, 03 Aug 2021 20:48:55 +0000
-Message-ID: <132563.merged.1628023735@nixpkgs.nixlore.dev>
-In-Reply-To: <132563@nixpkgs.nixlore.dev>
-References: <132563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shutter: 0.94.3 -> 0.97
+Date: Tue, 03 Aug 2021 20:49:25 +0000
+Message-ID: <132565.rc682092096@nixpkgs.nixlore.dev>
+In-Reply-To: <132565.patch.ac72256745ee@nixpkgs.nixlore.dev>
+References: <132565@nixpkgs.nixlore.dev> <132565.patch.ac72256745ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132565#discussion_r682092096
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1fc4daa8571289cff8cf18fb316165b2b0a691f.
+> diff --git a/pkgs/applications/graphics/shutter/default.nix b/pkgs/applications/graphics/shutter/default.nix
+> @@ -1,39 +1,104 @@
+> [...]
+> +, hicolor-icon-theme
+> +, procps
+> +, libwnck
+> +, libappindicator-gtk3
+>  }:
+>  
+>  let
+>    perlModules = with perlPackages;
+
+```suggestion
+  perlModules = with perlPackages; [
+```
