@@ -1,78 +1,55 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] ocamlPackages.cstruct: 6.0.0 -> 6.0.1
-Date: Tue, 03 Aug 2021 12:56:02 +0000
-Message-ID: <132550.patch.4847d1b6c284@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] ocamlPackages.tls: 0.13.2 -> 0.14.1
+Date: Tue, 03 Aug 2021 12:56:03 +0000
+Message-ID: <132550.patch.4cc821e7543d@nixpkgs.nixlore.dev>
 In-Reply-To: <132550@nixpkgs.nixlore.dev>
 References: <132550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132550/commits/4847d1b6c284d80c50f3bf01a1e1bdd4469cf5a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132550/commits/4cc821e7543d060c56d912bc71048ae3e49b8a2a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mirage/ocaml-cstruct/releases/tag/v6.0.1
 ---
- .../ocaml-modules/cstruct/default.nix           |  4 ++--
- pkgs/development/ocaml-modules/cstruct/ppx.nix  | 17 ++---------------
- 2 files changed, 4 insertions(+), 17 deletions(-)
+ pkgs/development/ocaml-modules/tls/async.nix   | 3 ++-
+ pkgs/development/ocaml-modules/tls/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/cstruct/default.nix b/pkgs/development/ocaml-modules/cstruct/default.nix
-index 8b0c4ee9ebbc..70f49ab14702 100644
---- a/pkgs/development/ocaml-modules/cstruct/default.nix
-+++ b/pkgs/development/ocaml-modules/cstruct/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/ocaml-modules/tls/async.nix b/pkgs/development/ocaml-modules/tls/async.nix
+index ceac7a7c0749..0215ac180882 100644
+--- a/pkgs/development/ocaml-modules/tls/async.nix
++++ b/pkgs/development/ocaml-modules/tls/async.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildDunePackage, tls, async, cstruct-async, core, cstruct, mirage-crypto-rng-async }:
++{ lib, buildDunePackage, tls, async, cstruct-async, core, cstruct, mirage-crypto-rng-async, async_find }:
  
  buildDunePackage rec {
-   pname = "cstruct";
--  version = "6.0.0";
-+  version = "6.0.1";
+   pname = "tls-async";
+@@ -12,6 +12,7 @@ buildDunePackage rec {
  
-   useDune2 = true;
+   propagatedBuildInputs = [
+     async
++    async_find
+     core
+     cstruct
+     cstruct-async
+diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
+index 5a5479c9fe85..e5c9b7b54b1c 100644
+--- a/pkgs/development/ocaml-modules/tls/default.nix
++++ b/pkgs/development/ocaml-modules/tls/default.nix
+@@ -5,11 +5,11 @@
  
-@@ -10,7 +10,7 @@ buildDunePackage rec {
+ buildDunePackage rec {
+   pname = "tls";
+-  version = "0.13.2";
++  version = "0.14.1";
  
    src = fetchurl {
-     url = "https://github.com/mirage/ocaml-cstruct/releases/download/v${version}/cstruct-v${version}.tbz";
--    sha256 = "0xi6cj85z033fqrqdkwac6gg07629vzdhx03c3lhiwwc4lpnv8bq";
-+    sha256 = "4a67bb8f042753453c59eabf0e47865631253ba694091ce6062aac05d47a9bed";
+     url = "https://github.com/mirleft/ocaml-tls/releases/download/v${version}/tls-v${version}.tbz";
+-    sha256 = "sha256-IE6Fuvem8A3lZ/M8GLNYNwCG+v7BbPQ4QdYS+fKT50c=";
++    sha256 = "58cf2d517d6eac5b1ccc5eeb656da690aef2125a19c1eca3fbececd858046216";
    };
  
-   propagatedBuildInputs = [ bigarray-compat ];
-diff --git a/pkgs/development/ocaml-modules/cstruct/ppx.nix b/pkgs/development/ocaml-modules/cstruct/ppx.nix
-index aa003295e908..523a2c04f618 100644
---- a/pkgs/development/ocaml-modules/cstruct/ppx.nix
-+++ b/pkgs/development/ocaml-modules/cstruct/ppx.nix
-@@ -1,6 +1,5 @@
- { lib, buildDunePackage, cstruct, sexplib, ppxlib, stdlib-shims
- , ounit, cppo, ppx_sexp_conv, cstruct-unix, cstruct-sexp
--, fetchpatch
- }:
- 
- if !lib.versionAtLeast (cstruct.version or "1") "3"
-@@ -11,22 +10,10 @@ buildDunePackage {
-   pname = "ppx_cstruct";
-   inherit (cstruct) version src useDune2 meta;
- 
--  minimumOCamlVersion = "4.07";
--
--  # prevent ANSI escape sequences from messing up the test cases
--  # https://github.com/mirage/ocaml-cstruct/issues/283
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/mirage/ocaml-cstruct/pull/285/commits/60dfed98b4c34455bf339ac60e2ed5ef05feb48f.patch";
--      sha256 = "1x9i62nrlfy9l44vb0a7qjfrg2wyki4c8nmmqnzwpcbkgxi3q6n5";
--    })
--  ];
-+  minimalOCamlVersion = "4.08";
- 
-   propagatedBuildInputs = [ cstruct ppxlib sexplib stdlib-shims ];
- 
--  # disable until ppx_sexp_conv uses ppxlib 0.20.0 (or >= 0.16.0)
--  # since the propagation of the older ppxlib breaks the ppx_cstruct
--  # build.
--  doCheck = false;
-+  doCheck = true;
-   checkInputs = [ ounit cppo ppx_sexp_conv cstruct-sexp cstruct-unix ];
- }
+   minimumOCamlVersion = "4.08";
