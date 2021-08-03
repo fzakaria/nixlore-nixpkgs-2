@@ -1,37 +1,40 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] emacs.pkgs.telega: Fix build
-Date: Tue, 03 Aug 2021 17:25:25 +0000
-Message-ID: <132566.patch.b7cc72a05af1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] emacs.pkgs.font-lock-plus: Fix build
+Date: Tue, 03 Aug 2021 17:25:26 +0000
+Message-ID: <132566.patch.03bb707cb20b@nixpkgs.nixlore.dev>
 In-Reply-To: <132566@nixpkgs.nixlore.dev>
 References: <132566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132566/commits/b7cc72a05af1d749ddde464f2bfadef4aad49d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132566/commits/03bb707cb20b4a40291c42538b9d005c2776d307
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs/elisp-packages/melpa-packages.nix       | 8 --------
- 1 file changed, 8 deletions(-)
+ .../editors/emacs/elisp-packages/font-lock-plus/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 051759cb8c74..3488d611d870 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -325,14 +325,6 @@ let
-           buildInputs = old.buildInputs ++ [ pkgs.tdlib ];
-           nativeBuildInputs = [ pkgs.pkg-config ];
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix b/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix
+index fdb28f447192..3cea9ae4ef09 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix
+@@ -1,6 +1,6 @@
+-{ fetchurl, lib, melpaBuild, writeText }:
++{ fetchurl, lib, trivialBuild, writeText }:
  
--          patches = [
--            (pkgs.fetchpatch {
--              name = "telega-server-bin-store-prefer.patch";
--              url = "https://github.com/zevlg/telega.el/commit/72550f984ca869309d197203ef7de99182d71729.patch";
--              sha256 = "18xvz53bygksak6h5f8cz79y83p2va15i8qz7n4s3g9gsklmkj2p";
--            })
--          ];
+-melpaBuild {
++trivialBuild {
+   pname = "font-lock+";
+   version = "20180101.25";
+ 
+@@ -10,8 +10,6 @@ melpaBuild {
+     name = "font-lock+.el";
+   };
+ 
+-  recipe = writeText "recipe" "(font-lock+ :fetcher github :repo \"\")";
 -
-           postPatch = ''
-             substituteInPlace telega-customize.el \
-               --replace 'defcustom telega-server-command "telega-server"' \
+   meta = {
+     homepage = "https://melpa.org/#/font-lock+";
+     license = lib.licenses.gpl2Plus;
