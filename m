@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yalesmartalarmclient: 0.3.4 -> 0.3.5
-Date: Tue, 03 Aug 2021 09:50:45 +0000
-Message-ID: <132509.c891704490@nixpkgs.nixlore.dev>
-In-Reply-To: <132509@nixpkgs.nixlore.dev>
-References: <132509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] element-{web,desktop}: 1.7.33 -> 1.7.34
+Date: Tue, 03 Aug 2021 09:52:21 +0000
+Message-ID: <132462.merged.1627984341@nixpkgs.nixlore.dev>
+In-Reply-To: <132462@nixpkgs.nixlore.dev>
+References: <132462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132509#issuecomment-891704490
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132462
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132509` at 678e75ce run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.yalesmartalarmclient
-- python39Packages.yalesmartalarmclient
-
---------
-
-Result of `nixpkgs-review pr 132509` at 678e75ce run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.yalesmartalarmclient
-- python39Packages.yalesmartalarmclient
+Merged into release-21.05 as 4feab93d28ee3b404c4b1f0f951943db10c98785.
