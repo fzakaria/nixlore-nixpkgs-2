@@ -1,37 +1,47 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlcipher: fix cross build
-Date: Tue, 03 Aug 2021 18:47:25 +0000
-Message-ID: <132573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlcipher: fix static build
+Date: Tue, 03 Aug 2021 18:47:26 +0000
+Message-ID: <132573.patch.3e3e445d8df7@nixpkgs.nixlore.dev>
+In-Reply-To: <132573@nixpkgs.nixlore.dev>
+References: <132573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132573/commits/3e3e445d8df77d39c22370ad89106e2db104f7e2
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`pkgsStatic.sqlcipher` wasn't building because tcl was incorrectly in buildInputs and the Makefile didn't detect the build CC correctly.
-
-This also fixes `pkgsCross.aarch64-multiplatform.sqlcipher` and so on.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132573
-base-commit: c9f8846d6ab44ae3b562b1dcbbc093606953b531
+ pkgs/development/libraries/sqlcipher/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/sqlcipher/default.nix b/pkgs/development/libraries/sqlcipher/default.nix
+index 44da759409ee..1874e3d82552 100644
+--- a/pkgs/development/libraries/sqlcipher/default.nix
++++ b/pkgs/development/libraries/sqlcipher/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, openssl, tcl, installShellFiles, readline ? null, ncurses ? null }:
++{ stdenv, lib, fetchFromGitHub, openssl, tcl, installShellFiles, buildPackages, readline ? null, ncurses ? null }:
+ 
+ assert readline != null -> ncurses != null;
+ 
+@@ -13,14 +13,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-E23PTNnVZbBQtHL0YjUwHNVUA76XS8rlARBOVvX6zZw=";
+   };
+ 
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  buildInputs = [ readline ncurses openssl tcl ];
++  nativeBuildInputs = [ installShellFiles tcl ];
++  buildInputs = [ readline ncurses openssl ];
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+   configureFlags = [ "--enable-threadsafe" "--disable-tcl" ];
+ 
+   CFLAGS = [ "-DSQLITE_ENABLE_COLUMN_METADATA=1" "-DSQLITE_SECURE_DELETE=1" "-DSQLITE_ENABLE_UNLOCK_NOTIFY=1" "-DSQLITE_HAS_CODEC" ];
+   LDFLAGS = lib.optional (readline != null) "-lncurses";
++  BUILD_CC = "$(CC_FOR_BUILD)";
+ 
+   doCheck = false; # fails. requires tcl?
+ 
