@@ -1,39 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.claripy: 9.0.9297 -> 9.0.9355
-Date: Tue, 03 Aug 2021 19:40:23 +0000
-Message-ID: <132579.patch.e9a8b0408142@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.cle: 9.0.9297 -> 9.0.9355
+Date: Tue, 03 Aug 2021 19:40:24 +0000
+Message-ID: <132579.patch.c40fdeda3ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <132579@nixpkgs.nixlore.dev>
 References: <132579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132579/commits/e9a8b040814258de7fa29745ece8095f316f7e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132579/commits/c40fdeda3ae2122df6dbb4b262c9a93be1e2583e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/claripy/default.nix | 4 ++--
+ pkgs/development/python-modules/cle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
-index b39034f30934..c2b1fd903b93 100644
---- a/pkgs/development/python-modules/claripy/default.nix
-+++ b/pkgs/development/python-modules/claripy/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index f3c2f9977b08..e65843c81ab7 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -15,7 +15,7 @@
  
- buildPythonPackage rec {
-   pname = "claripy";
+ let
+   # The binaries are following the argr projects release cycle
 -  version = "9.0.9297";
 +  version = "9.0.9355";
-   disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
+   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
+   binaries = fetchFromGitHub {
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
      owner = "angr";
      repo = pname;
      rev = "v${version}";
--    sha256 = "1lacpdzaifn050msh4rf75qphbh56dc2kdk7m426q4ki3g7026n7";
-+    sha256 = "1hmxkrzyhrc75z5d2ndf0z8icddrsd278lg640ihdjv1wabsa76w";
+-    sha256 = "1n5ybbxmsm7mc7z40b9imbgzjzmbjq58sh6zvzjyqqnl9k657khc";
++    sha256 = "0jqbqp82arrxyiisj96n9laxhwjlrd0vj4a9wa8lgxafi6zv4lc6";
    };
  
-   # Use upstream z3 implementation
+   propagatedBuildInputs = [
