@@ -1,137 +1,52 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] stdenv: arithmetic fixes
-Date: Tue, 03 Aug 2021 03:52:21 +0000
-Message-ID: <132490.patch.52635cc302e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] stdenv: remove combined command conditional
+Date: Tue, 03 Aug 2021 03:52:22 +0000
+Message-ID: <132490.patch.795b6953ad73@nixpkgs.nixlore.dev>
 In-Reply-To: <132490@nixpkgs.nixlore.dev>
 References: <132490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132490/commits/52635cc302e6554194ededb9a52a0e655ee3c2f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132490/commits/795b6953ad73c5f8becea973f66bd7938c7298e9
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bf40c3054db4c552a4f229738d84f11755e9d623)
+(cherry picked from commit 32ee9a7168784bacc510991cb4d03449ee682501)
 ---
- pkgs/stdenv/generic/setup.sh | 44 ++++++++++++++++++------------------
- 1 file changed, 22 insertions(+), 22 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 2a1e0cfc6de3..9442bed385e9 100644
+index 9442bed385e9..aaae7f2a8ebe 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -347,14 +347,14 @@ declare -a allPlatOffsets=(-1 0 1)
- # implements.
- findInputs() {
-     local -r pkg="$1"
--    local -ri hostOffset="$2"
--    local -ri targetOffset="$3"
-+    local -r hostOffset="$2"
-+    local -r targetOffset="$3"
+@@ -986,17 +986,19 @@ configurePhase() {
+         configureFlags="${prefixKey:---prefix=}$prefix $configureFlags"
+     fi
  
-     # Sanity check
--    (( "$hostOffset" <= "$targetOffset" )) || exit -1
-+    (( hostOffset <= targetOffset )) || exit -1
- 
--    local varVar="${pkgAccumVarVars[$hostOffset + 1]}"
--    local varRef="$varVar[\$targetOffset - \$hostOffset]"
-+    local varVar="${pkgAccumVarVars[hostOffset + 1]}"
-+    local varRef="$varVar[$((targetOffset - hostOffset))]"
-     local var="${!varRef}"
-     unset -v varVar varRef
- 
-@@ -381,11 +381,11 @@ findInputs() {
-     # offsets to current offset
-     local -i mapOffsetResult
-     function mapOffset() {
--        local -ri inputOffset="$1"
--        if (( "$inputOffset" <= 0 )); then
--            local -ri outputOffset="$inputOffset + $hostOffset"
-+        local -r inputOffset="$1"
-+        if (( inputOffset <= 0 )); then
-+            local -r outputOffset=$((inputOffset + hostOffset))
-         else
--            local -ri outputOffset="$inputOffset - 1 + $targetOffset"
-+            local -r outputOffset=$((inputOffset - 1 + targetOffset))
+-    # Add --disable-dependency-tracking to speed up some builds.
+-    if [ -z "${dontAddDisableDepTrack:-}" ]; then
+-        if [ -f "$configureScript" ] && grep -q dependency-tracking "$configureScript"; then
+-            configureFlags="--disable-dependency-tracking $configureFlags"
++    if [[ -f "$configureScript" ]]; then
++        # Add --disable-dependency-tracking to speed up some builds.
++        if [ -z "${dontAddDisableDepTrack:-}" ]; then
++            if grep -q dependency-tracking "$configureScript"; then
++                configureFlags="--disable-dependency-tracking $configureFlags"
++            fi
          fi
-         mapOffsetResult="$outputOffset"
-     }
-@@ -395,7 +395,7 @@ findInputs() {
-     local -i relHostOffset
-     for relHostOffset in "${allPlatOffsets[@]}"; do
-         # `+ 1` so we start at 0 for valid index
--        local files="${propagatedDepFilesVars[$relHostOffset + 1]}"
-+        local files="${propagatedDepFilesVars[relHostOffset + 1]}"
+-    fi
  
-         # Host offset relative to the package currently being
-         # built---as absolute an offset as will be used.
-@@ -473,11 +473,11 @@ done
- # Add package to the future PATH and run setup hooks
- activatePackage() {
-     local pkg="$1"
--    local -ri hostOffset="$2"
--    local -ri targetOffset="$3"
-+    local -r hostOffset="$2"
-+    local -r targetOffset="$3"
- 
-     # Sanity check
--    (( "$hostOffset" <= "$targetOffset" )) || exit -1
-+    (( hostOffset <= targetOffset )) || exit -1
- 
-     if [ -f "$pkg" ]; then
-         source "$pkg"
-@@ -494,7 +494,7 @@ activatePackage() {
-         addToSearchPath _PATH "$pkg/bin"
+-    # By default, disable static builds.
+-    if [ -z "${dontDisableStatic:-}" ]; then
+-        if [ -f "$configureScript" ] && grep -q enable-static "$configureScript"; then
+-            configureFlags="--disable-static $configureFlags"
++        # By default, disable static builds.
++        if [ -z "${dontDisableStatic:-}" ]; then
++            if grep -q enable-static "$configureScript"; then
++                configureFlags="--disable-static $configureFlags"
++            fi
+         fi
      fi
  
--    if [[ "$hostOffset" -le -1 ]]; then
-+    if (( hostOffset <= -1 )); then
-         addToSearchPath _XDG_DATA_DIRS "$pkg/share"
-     fi
- 
-@@ -508,13 +508,13 @@ activatePackage() {
- }
- 
- _activatePkgs() {
--    local -i hostOffset targetOffset
-+    local hostOffset targetOffset
-     local pkg
- 
-     for hostOffset in "${allPlatOffsets[@]}"; do
--        local pkgsVar="${pkgAccumVarVars[$hostOffset + 1]}"
-+        local pkgsVar="${pkgAccumVarVars[hostOffset + 1]}"
-         for targetOffset in "${allPlatOffsets[@]}"; do
--            (( "$hostOffset" <= "$targetOffset" )) || continue
-+            (( hostOffset <= targetOffset )) || continue
-             local pkgsRef="${pkgsVar}[$targetOffset - $hostOffset]"
-             local pkgsSlice="${!pkgsRef}[@]"
-             for pkg in ${!pkgsSlice+"${!pkgsSlice}"}; do
-@@ -536,14 +536,14 @@ _activatePkgs
- # with this information to the relevant env hook array, but bash
- # doesn't have closures, so it's easier to just pass this in.
- _addToEnv() {
--    local -i depHostOffset depTargetOffset
-+    local depHostOffset depTargetOffset
-     local pkg
- 
-     for depHostOffset in "${allPlatOffsets[@]}"; do
--        local hookVar="${pkgHookVarVars[$depHostOffset + 1]}"
--        local pkgsVar="${pkgAccumVarVars[$depHostOffset + 1]}"
-+        local hookVar="${pkgHookVarVars[depHostOffset + 1]}"
-+        local pkgsVar="${pkgAccumVarVars[depHostOffset + 1]}"
-         for depTargetOffset in "${allPlatOffsets[@]}"; do
--            (( "$depHostOffset" <= "$depTargetOffset" )) || continue
-+            (( depHostOffset <= depTargetOffset )) || continue
-             local hookRef="${hookVar}[$depTargetOffset - $depHostOffset]"
-             if [[ -z "${strictDeps-}" ]]; then
- 
-@@ -635,7 +635,7 @@ export NIX_INDENT_MAKE=1
- 
- if [ -z "${NIX_BUILD_CORES:-}" ]; then
-   NIX_BUILD_CORES="1"
--elif [ "$NIX_BUILD_CORES" -le 0 ]; then
-+elif (( NIX_BUILD_CORES <= 0 )); then
-   NIX_BUILD_CORES=$(nproc 2>/dev/null || true)
-   if expr >/dev/null 2>&1 "$NIX_BUILD_CORES" : "^[0-9][0-9]*$"; then
-     :
