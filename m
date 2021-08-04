@@ -1,34 +1,47 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] python3Packages.pbr: add setuptools dependency
-Date: Wed, 04 Aug 2021 05:12:01 +0000
-Message-ID: <132620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pbr: add setuptools dependency
+Date: Wed, 04 Aug 2021 05:12:02 +0000
+Message-ID: <132620.patch.2a3519d38e62@nixpkgs.nixlore.dev>
+In-Reply-To: <132620@nixpkgs.nixlore.dev>
+References: <132620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132620/commits/2a3519d38e624a8108e7f5d3970f9dc4fc5d2b83
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#132614 but targeting the right base branch
+pbr doesn't list any explicit requirements, but it actually requires
+setuptools (for pkg_resources).
+Ref:
+* https://bugs.launchpad.net/pbr/+bug/1868899
+* https://opendev.org/openstack/pbr/src/tag/5.6.0/pbr/version.py#L439
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 21d70a8301b2ee5c063ca953aa6748d554301ef8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132620
-base-commit: 73b7c0627fe475de45d51a9fa92e3695d0314a9c
+ pkgs/development/python-modules/pbr/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
+index 9ce3d72a20d9..9c69e2fea544 100644
+--- a/pkgs/development/python-modules/pbr/default.nix
++++ b/pkgs/development/python-modules/pbr/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib, buildPythonPackage, fetchPypi, setuptools }:
+ 
+ buildPythonPackage rec {
+   pname = "pbr";
+@@ -9,8 +9,11 @@ buildPythonPackage rec {
+     sha256 = "42df03e7797b796625b1029c0400279c7c34fd7df24a7d7818a1abb5b38710dd";
+   };
+ 
++  propagatedBuildInputs = [ setuptools ];
++
+   # circular dependencies with fixtures
+   doCheck = false;
++  pythonImportsCheck = [ "pbr" ];
+ 
+   meta = with lib; {
+     homepage = "http://docs.openstack.org/developer/pbr/";
