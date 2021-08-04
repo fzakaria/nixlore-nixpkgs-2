@@ -1,31 +1,58 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "duckpuppy" <duckpuppy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] convos: 6.24 -> 6.26
-Date: Wed, 04 Aug 2021 15:24:01 +0000
-Message-ID: <132662.c892751138@nixpkgs.nixlore.dev>
-In-Reply-To: <132662@nixpkgs.nixlore.dev>
-References: <132662@nixpkgs.nixlore.dev>
+Subject: mkvtoolnix is not building on Darwin
+Date: Wed, 04 Aug 2021 15:32:00 +0000
+Message-ID: <132675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132662#issuecomment-892751138
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132675
+X-GitHub-Login: duckpuppy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132662` at 4e4300ec run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+mkvtoolnix fails to build on Darwin
 
-  3 packages built successfully:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-env -i mkvtoolnix` on a Darwin system
 
-- convos
-- perl530Packages.LinkEmbedder
-- perl532Packages.LinkEmbedder
+### Expected behavior
+mkvtoolnix builds and installs
 
---------
+### Additional context
+Build error output:
+```
+checking whether the C compiler works... no
+configure: error: in `/private/tmp/nix-build-mkvtoolnix-59.0.0.drv-0/source':
+configure: error: C compiler cannot create executables
+See `config.log' for more details
+builder for '/nix/store/njbd7480qwzhsy1sigjlfmwz37n28ns7-mkvtoolnix-59.0.0.drv' failed with exit code 77
+```
+### Notify maintainers
 
-Result of `nixpkgs-review pr 132662` at 4e4300ec run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@codyopel @rnhmjoj
 
-  3 packages built successfully:
+### Metadata
 
-- convos
-- perl530Packages.LinkEmbedder
-- perl532Packages.LinkEmbedder
+The problem seems to have popped up with 98dcfcfeb80477315f7faa995d677f919500f8b5
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.5.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(paikens): `"home-manager, nixos-21.05.2001.d4590d21006, nixpkgs-21.11pre306170.4d3e13e51b6, nixpkgs-master, nur-duckpuppy, nur-gerschtli, unstable-21.11pre306003.c464dc811ba, nixpkgs-unstable-21.11pre299378.db6e089456c, darwin"`
+ - nixpkgs: `/nix/store/r2x4g0hd7cmbpqhy0ayclr89bz0ccg9x-nixpkgs-unstable.tar.gz`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132675
