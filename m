@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verifpal: run tests
-Date: Wed, 04 Aug 2021 14:40:37 +0000
-Message-ID: <132560.merged.1628088037@nixpkgs.nixlore.dev>
-In-Reply-To: <132560@nixpkgs.nixlore.dev>
-References: <132560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] apk-tools: 2.12.6 -> 2.12.7
+Date: Wed, 04 Aug 2021 14:42:18 +0000
+Message-ID: <132653.merged.1628088138@nixpkgs.nixlore.dev>
+In-Reply-To: <132653@nixpkgs.nixlore.dev>
+References: <132653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132560
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132653
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92d45b97c448d2ca95ede44b2a16615467395dce.
+Merged into release-21.05 as b1ee3bc424bdaf1d2485c4c59ca20197081dd594.
