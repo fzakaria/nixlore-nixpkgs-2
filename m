@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.11.0 -> 5.12.0
-Date: Wed, 04 Aug 2021 09:55:01 +0000
-Message-ID: <132639.c892525623@nixpkgs.nixlore.dev>
-In-Reply-To: <132639@nixpkgs.nixlore.dev>
-References: <132639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/boot-media: soft-force entire fs layout
+Date: Wed, 04 Aug 2021 09:55:13 +0000
+Message-ID: <132583.c892525737@nixpkgs.nixlore.dev>
+In-Reply-To: <132583@nixpkgs.nixlore.dev>
+References: <132583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132639#issuecomment-892525623
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132583#issuecomment-892525737
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #132644 for `release-21.05`.
+If we use mkOverride 60 for everything, don't we get the same conflicting issue as in the beginning?
