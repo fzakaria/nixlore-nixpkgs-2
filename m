@@ -1,65 +1,56 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-bindgen: use a better drv name for fakeRustup
-Date: Wed, 04 Aug 2021 01:38:37 +0000
-Message-ID: <132545.c892291171@nixpkgs.nixlore.dev>
-In-Reply-To: <132545@nixpkgs.nixlore.dev>
-References: <132545@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildImage on macOS
+Date: Wed, 04 Aug 2021 01:55:10 +0000
+Message-ID: <132492.c892297354@nixpkgs.nixlore.dev>
+In-Reply-To: <132492@nixpkgs.nixlore.dev>
+References: <132492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132545#issuecomment-892291171
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132492#issuecomment-892297354
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132545` at d1b639a9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks @roberth, that was it, I got it to work both with unmodified derivations:
+```nix
+let
+    pkgs = import <nixpkgs> { };
+    pkgsLinux = import <nixpkgs> { system = "x86_64-linux"; };
 
-  1 package failed to build:
+in
 
-- rust-bindgen <https://gist.github.com/d7f6134d8d47ded1c46809aada2d6381>
+pkgs.dockerTools.buildImage {
+  name = "hello-docker";
+  config = {
+    Cmd = [ "${pkgsLinux.hello}/bin/hello" ];
+  };
+}
 
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/build-support/rust/default.nix:141:3:
 ```
-    |
-141 |   configurePhase = args.configurePhase or ''
-    |   ^
+and overridden derivations:
+```nix
+let
+    pkgs = import <nixpkgs> { };
+    pkgsLinux = import <nixpkgs> { system = "x86_64-linux"; };
+    pkgsCross = import <nixpkgs> {
+        crossSystem = {
+            config = "x86_64-unknown-linux-musl";
+       };
+    };
+    myHello = pkgsCross.hello.overrideAttrs ( attrs: rec {
+        nativeBuildInputs = [ pkgsLinux.makeWrapper ];
+        postFixup = ''
+            wrapProgram $out/bin/hello --add-flags "'--greeting=Hello Docker!'"
+        '';
+    });
+in
+
+pkgs.dockerTools.buildImage {
+  name = "hello-docker";
+  config = {
+    Cmd = [ "${myHello}/bin/hello" ];
+  };
+}
 ```
-- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
-
-Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
-
-Detected duplicates:
-
-- clang-wrapper-7.1.0
-
-Near pkgs/development/tools/rust/bindgen/default.nix:40:3:
-```
-   |
-40 |   checkInputs =
-   |   ^
-```
-Near pkgs/development/tools/rust/bindgen/default.nix:27:3:
-```
-   |
-27 |   propagatedBuildInputs = [ clang ]; # to populate NIX_CXXSTDLIB_COMPILE
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 132545` at d1b639a9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- rust-bindgen <https://gist.github.com/50054f1a7a1eabad605bd7ccee0dfaf4>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+I also tested it with `x86_64-unknown-linux-gnu`, and while I hit some issues with the runpath (https://github.com/NixOS/nixpkgs/pull/46534#issuecomment-421347163) and the cross compiler not being cached (https://github.com/NixOS/nixpkgs/issues/101814), they all seemed things I could fix / work around if needed.
