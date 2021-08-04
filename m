@@ -1,159 +1,51 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ocrmypdf: fails to be built/installed
-Date: Wed, 04 Aug 2021 09:49:28 +0000
-Message-ID: <132642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] llvmPackages_13: init at 13.0.0-rc1
+Date: Wed, 04 Aug 2021 09:49:39 +0000
+Message-ID: <132643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132642
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132643
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```console
-$ nix-env -iA nixos.ocrmypdf
-[...]
-running install tests
-no Makefile or custom installCheckPhase, doing nothing
-pythonCatchConflictsPhase
-pythonRemoveBinBytecodePhase
-pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-pytestcachePhase
-pytestCheckPhase
-Executing pytestCheckPhase
-============================= test session starts ==============================
-platform linux -- Python 3.8.9, pytest-6.2.3, py-1.10.0, pluggy-0.13.1
-rootdir: /build/source, configfile: setup.cfg, testpaths: tests
-plugins: helpers-namespace-2021.3.24, xdist-2.2.1, forked-1.3.0, cov-2.11.1
-gw0 [316] / gw1 [316]m
-.......F..xF........ss.................................................. [ 22%]
-...............ss.................ss.ssss............................... [ 45%]
-.............................................................s.......... [ 68%]
-.......ss..........ssssssssssssssss..............................ss..... [ 91%]
-............................                                             [100%]
-=================================== FAILURES ===================================
-____________________________ test_rasterize_rotated ____________________________
-[gw0] linux -- Python 3.8.9 /nix/store/zv167zw7gwr9h0gpkfcikdfqnscrd0q6-python3-3.8.9/bin/python3.8
+###### Motivation for this change
 
-francais = (PosixPath('/build/source/tests/resources/francais.pdf'), <pikepdf.Pdf description='/build/source/tests/resources/francais.pdf'>)
-outdir = PosixPath('/build/pytest-of-nixbld/pytest-0/popen-gw0/test_rasterize_rotated0')
-caplog = <_pytest.logging.LogCaptureFixture object at 0x7fffefe0c940>
+Required for Chromium M94 (`chromiumDev`).
+TODOs after this PR:
+- [x] Forward port these changes to `llvmPackages_git`
+- [x] Check which `llvmPackages_12` fixes weren't applied to `llvmPackages_git` and ping contributors
+  - [R] 8dac270302a61b8d46aef2c8ff99fb59793db99f Revert "llvm_12: disable failing 'DebugInfo/X86/vla-multi.ll' on armv7l"
+  - [M] 382fdc7ad3184c7d47f54feb535a970fe64a0f35 Merge master into staging-next
+  - [x] a7c4537a729929f6670349f67d248ffb6ff800da pkgsi686Linux.llvmPackages_12.compiler-rt: fix build
+  - [U] 9a761a4fc8f0b07c6162e334b34c69ddd9c754e8 llvmPackages_12: 12.0.0 -> 12.0.1
+  - [n.a.] f69522b22745fcb808835a1f4c25d533bc46943d clang-tools: fix missing extra tools
+  - [R] 68bc5b42240c796849212757008b1320acd04670 llvm_12: disable failing 'DebugInfo/X86/vla-multi.ll' on armv7l
+  - [M] dcfc50245878e2eedca9cda9c8cee6c6dcd81a1b Merge master into staging-next
+  - [x] cc7740ae770c52ac1f385aa25cfc143fe79c6b6e lldb: python into lib & wrap binary
+  - [x] e097f7efc77726a17acca7be3e6e2346331883f3 lldb: fix python lldb library
+  - [M] 6076dbb0855cf11aff185dbbfca477be1546ae89 Merge master into staging-next
+  - [x] cf4e1b9e62ab987552eb676f7618ea085f12a751 llvmPackages_12.compiler-rt: fix build on darwin
+  - [x] 3530837417da13076a2c8412de2c0c385dfbd648 llvmPackages*.clang: fix linker invocation with LLVMgold plugin
+- [ ] Ask John Ericson regarding the GNU install dirs patches
 
-    def test_rasterize_rotated(francais, outdir, caplog):
-        path, pdf = francais
-        page_size_pts = (pdf.pages[0].MediaBox[2], pdf.pages[0].MediaBox[3])
-        assert pdf.pages[0].MediaBox[0] == pdf.pages[0].MediaBox[1] == 0
-        page_size = (page_size_pts[0] / Decimal(72), page_size_pts[1] / Decimal(72))
-        target_size = Decimal('50.0'), Decimal('30.0')
-        forced_dpi = Resolution(42.0, 4242.0)
+###### Things done
 
-        caplog.set_level(logging.DEBUG)
-        rasterize_pdf(
-            path,
-            outdir / 'out.png',
-            raster_device='pngmono',
-            raster_dpi=Resolution(
-                target_size[0] / page_size[0], target_size[1] / page_size[1]
-            ),
-            page_dpi=forced_dpi,
-            rotation=90,
-        )
-
-        with Image.open(outdir / 'out.png') as im:
-            assert im.size == (target_size[1], target_size[0])
->           assert im.info['dpi'] == (forced_dpi[1], forced_dpi[0])
-E           assert (4242.0032, 42.0116) == (4242.0, 42.0)
-E             At index 0 diff: 4242.0032 != 4242.0
-E             Use -v to get the full diff
-
-tests/test_ghostscript.py:77: AssertionError
------------------------------- Captured log call -------------------------------
-DEBUG    ocrmypdf.subprocess:__init__.py:109 Running: ['gs', '-dQUIET', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pngmono', '-dFirstPage=1', '-dLastPage=1', '-r16.666667x10.000000', '-o', '-', '-sstdout=%stderr', '-dAutoRotatePages=/None', '-f', '/build/source/tests/resources/francais.pdf']
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'IHDR' 16 13
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'iCCP' 41 2296
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:391 iCCP profile name b'default_gray.icc'
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:392 Compression method 0
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'pHYs' 2349 9
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'tEXt' 2370 31
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'IDAT' 2413 77
-DEBUG    ocrmypdf._exec.ghostscript:ghostscript.py:126 Rotating output by 90
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'IHDR' 16 13
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'iCCP' 41 2291
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:391 iCCP profile name b'ICC Profile'
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:392 Compression method 0
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'pHYs' 2344 9
-DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'IDAT' 2365 106
-_____________________________ test_rasterize_size ______________________________
-[gw1] linux -- Python 3.8.9 /nix/store/zv167zw7gwr9h0gpkfcikdfqnscrd0q6-python3-3.8.9/bin/python3.8
-
-francais = (PosixPath('/build/source/tests/resources/francais.pdf'), <pikepdf.Pdf description='/build/source/tests/resources/francais.pdf'>)
-outdir = PosixPath('/build/pytest-of-nixbld/pytest-0/popen-gw1/test_rasterize_size0')
-
-    def test_rasterize_size(francais, outdir):
-        path, pdf = francais
-        page_size_pts = (pdf.pages[0].MediaBox[2], pdf.pages[0].MediaBox[3])
-        assert pdf.pages[0].MediaBox[0] == pdf.pages[0].MediaBox[1] == 0
-        page_size = (page_size_pts[0] / Decimal(72), page_size_pts[1] / Decimal(72))
-        target_size = Decimal('50.0'), Decimal('30.0')
-        forced_dpi = Resolution(42.0, 4242.0)
-
-        rasterize_pdf(
-            path,
-            outdir / 'out.png',
-            raster_device='pngmono',
-            raster_dpi=Resolution(
-                target_size[0] / page_size[0], target_size[1] / page_size[1]
-            ),
-            page_dpi=forced_dpi,
-        )
-
-        with Image.open(outdir / 'out.png') as im:
-            assert im.size == target_size
->           assert im.info['dpi'] == forced_dpi
-E           assert (42.0116, 4242.0032) == Resolution(42.0x4242.0 dpi)
-E             At index 0 diff: 42.0116 != 42.0
-E             Use -v to get the full diff
-
-tests/test_ghostscript.py:52: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_ghostscript.py::test_rasterize_rotated - assert (4242.0032,...
-FAILED tests/test_ghostscript.py::test_rasterize_size - assert (42.0116, 4242...
-======= 2 failed, 282 passed, 31 skipped, 1 xfailed in 266.66s (0:04:26) =======
-builder for '/nix/store/j5msaqqpdavr44fnw73nz8bn9il83iqv-ocrmypdf-11.7.3.drv' failed with exit code 1
-error: build of '/nix/store/j5msaqqpdavr44fnw73nz8bn9il83iqv-ocrmypdf-11.7.3.drv' failed
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-env -iA nixos.ocrmypdf`
-
-### Expected behavior
-Should be installed.
-
-### Notify maintainers
-@Kiwi
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.52-hardened1, NixOS, 21.05.2001.d4590d21006 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(alexey): `""`
- - channels(root): `"nixos-21.05.2001.d4590d21006"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  ocrmypdf
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132642
+GitHub: https://github.com/NixOS/nixpkgs/pull/132643
+base-commit: f6ccdfcd2ac4f2e259d20e378737dcbd0ca7debe
