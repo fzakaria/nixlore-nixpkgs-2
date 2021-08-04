@@ -1,85 +1,80 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] samba4: add wrapPythonPrograms
-Date: Wed, 04 Aug 2021 12:51:10 +0000
-Message-ID: <132658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba4: add wrapPythonPrograms
+Date: Wed, 04 Aug 2021 12:51:11 +0000
+Message-ID: <132658.patch.508ebecf06c3@nixpkgs.nixlore.dev>
+In-Reply-To: <132658@nixpkgs.nixlore.dev>
+References: <132658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132658/commits/508ebecf06c320a8c709327c15c2788cc362ca0d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#132373
-###### Things done
-
-I also had to edit all-packages.nix to remove `python = python3;` otherwise i got
-```
-nix build ".#samba4Full"
-error: anonymous function at /nix/store/8r7pa9nr9rqk4jynbyalfxa84fiandyb-source/pkgs/servers/samba/4.x.nix:1:1 called with unexpected argument 'python'
-
-       at /nix/store/8r7pa9nr9rqk4jynbyalfxa84fiandyb-source/lib/customisation.nix:69:16:
-
-           68|     let
-           69|       result = f origArgs;
-             |                ^
-           70|
-```
-```
-/result/bin/samba-tool
-Usage: samba-tool <subcommand>
-
-Main samba administration tool.
-
-
-Options:
-  -h, --help       show this help message and exit
-
-  Version Options:
-    -V, --version  Display version number
-
-
-Available subcommands:
-  computer    - Computer management.
-  contact     - Contact management.
-  dbcheck     - Check local AD database for errors.
-  delegation  - Delegation management.
-  dns         - Domain Name Service (DNS) management.
-  domain      - Domain management.
-  drs         - Directory Replication Services (DRS) management.
-  dsacl       - DS ACLs manipulation.
-  forest      - Forest management.
-  fsmo        - Flexible Single Master Operations (FSMO) roles management.
-  gpo         - Group Policy Object (GPO) management.
-  group       - Group management.
-  ldapcmp     - Compare two ldap databases.
-  ntacl       - NT ACLs manipulation.
-  ou          - Organizational Units (OU) management.
-  processes   - List processes (to aid debugging on systems without setproctitle).
-  rodc        - Read-Only Domain Controller (RODC) management.
-  schema      - Schema querying and management.
-  sites       - Sites management.
-  spn         - Service Principal Name (SPN) management.
-  testparm    - Syntax check the configuration file.
-  time        - Retrieve the time on a server.
-  user        - User management.
-  visualize   - Produces graphical representations of Samba network state.
-For more help on a specific subcommand, please type: samba-tool <subcommand> (-h|--help)
-```
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 507d310cdad329035b5c631bbf806654fe96a0f3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132658
-base-commit: 935e4fafbb62878b1a933adbc29918fcd340fa15
+ pkgs/servers/samba/4.x.nix      | 10 ++++++++--
+ pkgs/top-level/all-packages.nix |  1 -
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 3ae30699546d..1139aeb4bbdd 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchurl
+-, python
+ , pkg-config
+ , bison
+ , flex
+@@ -62,6 +61,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [
++    python3Packages.python
+     pkg-config
+     bison
+     flex
+@@ -78,7 +78,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    python
++    python3Packages.python
++    python3Packages.wrapPython
+     readline
+     popt
+     dbus
+@@ -128,6 +129,8 @@ stdenv.mkDerivation rec {
+     ++ optional (!enableAcl) "--without-acl-support"
+     ++ optional (!enablePam) "--without-pam";
+ 
++  pythonPath = [ python3Packages.dnspython tdb ];
++
+   preBuild = ''
+     export MAKEFLAGS="-j $NIX_BUILD_CORES"
+   '';
+@@ -146,6 +149,9 @@ stdenv.mkDerivation rec {
+     patchelf --shrink-rpath "\$BIN";
+     EOF
+     find $out -type f -name \*.so -exec $SHELL -c "$SCRIPT" \;
++
++    # Fix PYTHONPATH for some tools
++    wrapPythonPrograms
+   '';
+ 
+   passthru = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1cf5b9568296..def255d95339 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19702,7 +19702,6 @@ in
+ 
+   samba4 = callPackage ../servers/samba/4.x.nix {
+     rpcgen = netbsd.rpcgen;
+-    python = python3;
+   };
+ 
+   samba = samba4;
