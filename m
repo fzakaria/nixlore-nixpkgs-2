@@ -1,38 +1,74 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/sd-card: add armv7l rpi4 support, add extraRpiFirmwareConfig option
-Date: Wed, 04 Aug 2021 15:55:23 +0000
-Message-ID: <132677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/sd-card: add rpi4 support to sd-image-armv7l-multiplatform
+Date: Wed, 04 Aug 2021 15:55:24 +0000
+Message-ID: <132677.patch.e016238e4153@nixpkgs.nixlore.dev>
+In-Reply-To: <132677@nixpkgs.nixlore.dev>
+References: <132677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132677/commits/e016238e41537794b374392b04466dad74ca70b8
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR adds support for booting the rpi4 with armv7l using u-boot.
-It also adds an option for adding extra config.txt entries. (I used this for `uart_2ndstage=1` during debugging).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc: @blaggacao @samueldr
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132677
-base-commit: 9a626cda34afad02dc1663a9e9748d3fb4a61a26
+ .../sd-card/sd-image-armv7l-multiplatform.nix | 33 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/installer/sd-card/sd-image-armv7l-multiplatform.nix b/nixos/modules/installer/sd-card/sd-image-armv7l-multiplatform.nix
+index 23ed92851296..57efeca3c624 100644
+--- a/nixos/modules/installer/sd-card/sd-image-armv7l-multiplatform.nix
++++ b/nixos/modules/installer/sd-card/sd-image-armv7l-multiplatform.nix
+@@ -24,25 +24,44 @@
+   sdImage = {
+     populateFirmwareCommands = let
+       configTxt = pkgs.writeText "config.txt" ''
+-        # Prevent the firmware from smashing the framebuffer setup done by the mainline kernel
+-        # when attempting to show low-voltage or overtemperature warnings.
+-        avoid_warnings=1
+-
+         [pi2]
+         kernel=u-boot-rpi2.bin
+ 
+         [pi3]
+         kernel=u-boot-rpi3.bin
+ 
+-        # U-Boot used to need this to work, regardless of whether UART is actually used or not.
+-        # TODO: check when/if this can be removed.
++        [pi4]
++        kernel=u-boot-rpi4.bin
++        enable_gic=1
++        armstub=armstub8-32-gic.bin
++
++        # Otherwise the resolution will be weird in most cases, compared to
++        # what the pi3 firmware does by default.
++        disable_overscan=1
++
++
++        [all]
++        # U-Boot needs this to work, regardless of whether UART is actually used or not.
++        # Look in arch/arm/mach-bcm283x/Kconfig in the U-Boot tree to see if this is still
++        # a requirement in the future.
+         enable_uart=1
++
++        # Prevent the firmware from smashing the framebuffer setup done by the mainline kernel
++        # when attempting to show low-voltage or overtemperature warnings.
++        avoid_warnings=1
+       '';
+       in ''
+         (cd ${pkgs.raspberrypifw}/share/raspberrypi/boot && cp bootcode.bin fixup*.dat start*.elf $NIX_BUILD_TOP/firmware/)
+         cp ${pkgs.ubootRaspberryPi2}/u-boot.bin firmware/u-boot-rpi2.bin
+-        cp ${pkgs.ubootRaspberryPi3_32bit}/u-boot.bin firmware/u-boot-rpi3.bin
+         cp ${configTxt} firmware/config.txt
++
++        # Add pi3 specific files
++        cp ${pkgs.ubootRaspberryPi3_32bit}/u-boot.bin firmware/u-boot-rpi3.bin
++
++        # Add pi4 specific files
++        cp ${pkgs.ubootRaspberryPi4_32bit}/u-boot.bin firmware/u-boot-rpi4.bin
++        cp ${pkgs.raspberrypi-armstubs}/armstub8-32-gic.bin firmware/armstub8-32-gic.bin
++        cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/bcm2711-rpi-4-b.dtb firmware/
+       '';
+     populateRootCommands = ''
+       mkdir -p ./files/boot
