@@ -1,29 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: can't get machine FQDN when resolved is enabled
-Date: Wed, 04 Aug 2021 13:21:15 +0000
-Message-ID: <132646.c892653354@nixpkgs.nixlore.dev>
-In-Reply-To: <132646@nixpkgs.nixlore.dev>
-References: <132646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: 20210701 -> 20210802
+Date: Wed, 04 Aug 2021 13:21:29 +0000
+Message-ID: <132636.merged.1628083289@nixpkgs.nixlore.dev>
+In-Reply-To: <132636@nixpkgs.nixlore.dev>
+References: <132636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132646#issuecomment-892653354
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132636
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's interesting `/etc/nsswitch.conf` should contain:
-
-without resolved:
-```
-hosts:     mymachines files myhostname dns
-```
-
-with resolved:
-```
-hosts:     mymachines resolve [!UNAVAIL=return] files myhostname dns
-```
-
-This suggests something inside the `resolve` module resolves things differently.
-
-What does `hostname --fqdn` do under the hood?
+Merged into master as d837e2737b8745825c1f5cc75fdab8f0344187a3.
