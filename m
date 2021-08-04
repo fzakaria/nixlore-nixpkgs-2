@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_13: init at 13.0.0-rc1
-Date: Wed, 04 Aug 2021 12:05:20 +0000
-Message-ID: <132643.rc682552295@nixpkgs.nixlore.dev>
-In-Reply-To: <132643.patch.2540b66ba652@nixpkgs.nixlore.dev>
-References: <132643@nixpkgs.nixlore.dev> <132643.patch.2540b66ba652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teleport: 6.2.7 -> 6.2.8
+Date: Wed, 04 Aug 2021 12:08:27 +0000
+Message-ID: <132654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132643#discussion_r682552295
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132654
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
-> @@ -0,0 +1,268 @@
-> [...]
-> +
-> +    libclang = callPackage ./clang {
-> +      inherit llvm_meta;
-> +    };
-> +
-> +    clang-unwrapped = tools.libclang.out // { outputUnspecified = true; };
-> +
-> +    # disabled until recommonmark supports sphinx 3
 
-Is this still relevant?
+###### Motivation for this change
+Fixes #132652
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132654
+base-commit: e0fae50802ff0049636c8aa8d8b719d11ab363bd
