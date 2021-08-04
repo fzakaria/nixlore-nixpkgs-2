@@ -1,34 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pypykatz: 0.5.0 -> 0.5.2
-Date: Wed, 04 Aug 2021 20:54:12 +0000
-Message-ID: <132703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pypykatz: 0.5.0 -> 0.5.2
+Date: Wed, 04 Aug 2021 20:54:13 +0000
+Message-ID: <132703.patch.080ecc641952@nixpkgs.nixlore.dev>
+In-Reply-To: <132703@nixpkgs.nixlore.dev>
+References: <132703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132703/commits/080ecc6419525e23c2b0057663e2090a91ebefd3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.5.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132703
-base-commit: 7630a134eb0fcf1b452d78b3a9beb49be579b861
+ pkgs/development/python-modules/pypykatz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pypykatz/default.nix b/pkgs/development/python-modules/pypykatz/default.nix
+index f4eafdcb4fc5..2e2bd7def655 100644
+--- a/pkgs/development/python-modules/pypykatz/default.nix
++++ b/pkgs/development/python-modules/pypykatz/default.nix
+@@ -11,11 +11,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pypykatz";
+-  version = "0.5.0";
++  version = "0.5.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-1p8v4Qi0MNqMUpcErWnxveYu4d4N5BUBCDBsw1xX96I=";
++    sha256 = "1lyvypi1g4l9fq1f9q05bdn6vq8y5y9ghmb6ziqdycr0lxn7lfdd";
+   };
+ 
+   propagatedBuildInputs = [
