@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmsx: 16.0 -> 17.0
-Date: Wed, 04 Aug 2021 14:57:13 +0000
-Message-ID: <132280.rc682697459@nixpkgs.nixlore.dev>
-In-Reply-To: <132280.patch.35a3cbc754eb@nixpkgs.nixlore.dev>
-References: <132280@nixpkgs.nixlore.dev> <132280.patch.35a3cbc754eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mgba: 0.9.0 -> 0.9.2
+Date: Wed, 04 Aug 2021 14:57:29 +0000
+Message-ID: <132279.rc682697718@nixpkgs.nixlore.dev>
+In-Reply-To: <132279.patch.b12ba3668482@nixpkgs.nixlore.dev>
+References: <132279@nixpkgs.nixlore.dev> <132279.patch.b12ba3668482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132280#discussion_r682697459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132279#discussion_r682697718
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/openmsx/default.nix b/pkgs/misc/emulators/openmsx/default.nix
-> @@ -1,48 +1,75 @@
+> diff --git a/pkgs/misc/emulators/mgba/default.nix b/pkgs/misc/emulators/mgba/default.nix
+> @@ -59,9 +48,21 @@ in stdenv.mkDerivation rec {
 > [...]
-> +    sha256 = "sha256-9PdUNahJZ2O6ASkzLW/uudP3hiIzTDpxzFy6Pjb8JiU=";
->      fetchSubmodules = true;
->    };
->  
-> -  nativeBuildInputs = [ pkg-config python ];
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    python
+> +      genericName = "Game Boy Advance Emulator";
+> +      categories = "Game;Emulator;";
+> +      startupNotify = "false";
+> +    };
+> +  in
+> +    ''
+> +      cp -r ${desktopItem}/share/applications $out/share
+> +    '';
 
-can we use python3?
+Why not use copyDesktopItems?
