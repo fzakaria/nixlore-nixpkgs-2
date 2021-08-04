@@ -1,55 +1,35 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bibletime: format
-Date: Wed, 04 Aug 2021 15:04:24 +0000
-Message-ID: <132672.patch.18fa487795aa@nixpkgs.nixlore.dev>
-In-Reply-To: <132672@nixpkgs.nixlore.dev>
-References: <132672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julia-mono: 0.040 -> 0.041
+Date: Wed, 04 Aug 2021 15:04:40 +0000
+Message-ID: <132673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132672/commits/18fa487795aaeabce5843d3a3fdcad12d3131903
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132673
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/bibletime/default.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/bibletime/default.nix b/pkgs/applications/misc/bibletime/default.nix
-index 30088f52436c..3a0cc8ce44f6 100644
---- a/pkgs/applications/misc/bibletime/default.nix
-+++ b/pkgs/applications/misc/bibletime/default.nix
-@@ -3,14 +3,11 @@
- , docbook_xsl_ns }:
- 
- mkDerivation rec {
--
--  version = "3.0.1";
--
-   pname = "bibletime";
-+  version = "3.0.1";
- 
-   src = fetchurl {
--    url =
--      "https://github.com/bibletime/bibletime/releases/download/v${version}/${pname}-${version}.tar.xz";
-+    url = "https://github.com/bibletime/bibletime/releases/download/v${version}/${pname}-${version}.tar.xz";
-     sha256 = "sha256-ay4o8mfgj/m3BBoBMXVgw0NTlaFgJQvLlNYvEZRXSiA=";
-   };
- 
-@@ -37,11 +34,11 @@ mkDerivation rec {
-     "-DBT_DOCBOOK_XSL_PDF_DOCBOOK_XSL=${docbook_xsl_ns}/share/xml/docbook-xsl-ns/html/chunk.xsl"
-   ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "A Qt4 Bible study tool";
-     homepage = "http://www.bibletime.info/";
--    platforms = lib.platforms.linux;
--    license = lib.licenses.gpl2Plus;
--    maintainers = [ lib.maintainers.piotr ];
-+    platforms = platforms.linux;
-+    license = licenses.gpl2Plus;
-+    maintainers = [ maintainers.piotr ];
-   };
- }
+https://github.com/cormullion/juliamono/releases/tag/v0.041
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132673
+base-commit: 388fa59b1db24c031667e8c8eab41c7e606a3ca3
