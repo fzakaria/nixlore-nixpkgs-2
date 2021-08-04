@@ -1,46 +1,36 @@
-From: "lukasepple" <git@lukasepple.de>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/39] haskellPackages: fix build failures related to test main file casing
-Date: Wed, 04 Aug 2021 10:39:52 +0000
-Message-ID: <132647.patch.f754109ecfdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/39] haskellPackages.geomancy: restrict platforms to x86
+Date: Wed, 04 Aug 2021 10:39:53 +0000
+Message-ID: <132647.patch.22b39c2a3646@nixpkgs.nixlore.dev>
 In-Reply-To: <132647@nixpkgs.nixlore.dev>
 References: <132647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132647/commits/f754109ecfdf6a2921a06fd4885de1cb818b8bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132647/commits/22b39c2a3646d0e4efeb8a643cdcfbbe30fd6785
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few libraries published by https://github.com/typeclasses/ have the issue
-that they have a test suite with its Main module in hegehog.hs. On darwin
-GHC can't distinguish between Hedgehog.hs and hedgehog.hs due to the case
-insensitive file system and will raise an issue about this.
+Won't build on e. g. aarch64 due to its use of x86 architecture specific
+features.
 ---
- .../haskell-modules/configuration-darwin.nix      | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/development/haskell-modules/configuration-nix.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 9ce12f7ff9c4..7ecc15fce717 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -229,4 +229,19 @@ self: super: {
-   # Work around SDL_main.h redefining main to SDL_main
-   SDL-ttf = appendPatch super.SDL-ttf ./patches/SDL-ttf-darwin-hsc.patch;
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 8cd325db9063..1c96024fc0d6 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -788,6 +788,11 @@ self: super: builtins.intersectAttrs super {
+     platforms = pkgs.lib.platforms.x86;
+   };
  
-+  # Disable a bunch of test suites that fail because of darwin's case insensitive
-+  # file system: When a test suite has a test suite file that has the same name
-+  # as a module in scope, but in different case (e. g. hedgehog.hs and Hedgehog
-+  # in scope), GHC will complain that the file name and module name differ (in
-+  # the example hedgehog.hs would be Main).
-+  # These failures can easily be fixed by upstream by renaming files, so we
-+  # should create issues for them.
-+  # https://github.com/typeclasses/aws-cloudfront-signed-cookies/issues/2
-+  aws-cloudfront-signed-cookies = dontCheck super.aws-cloudfront-signed-cookies;
-+  # https://github.com/typeclasses/assoc-list/issues/2
-+  assoc-list = dontCheck super.assoc-list;
-+  assoc-listlike = dontCheck super.assoc-listlike;
-+  # https://github.com/typeclasses/dsv/issues/1
-+  dsv = dontCheck super.dsv;
++  # uses x86 intrinsics
++  geomancy = overrideCabal super.geomancy {
++    platforms = pkgs.lib.platforms.x86;
++  };
 +
- }
+   hls-brittany-plugin = overrideCabal super.hls-brittany-plugin (drv: {
+     testToolDepends = [ pkgs.git ];
+     preCheck = ''
