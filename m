@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.evdi: unstable-2021-06-11 -> unstable-2021-07-07
-Date: Wed, 04 Aug 2021 11:10:40 +0000
-Message-ID: <132599.c892571361@nixpkgs.nixlore.dev>
-In-Reply-To: <132599@nixpkgs.nixlore.dev>
-References: <132599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] boost: use b2 from boost-build for building
+Date: Wed, 04 Aug 2021 11:12:27 +0000
+Message-ID: <132597.c892572403@nixpkgs.nixlore.dev>
+In-Reply-To: <132597@nixpkgs.nixlore.dev>
+References: <132597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132599#issuecomment-892571361
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597#issuecomment-892572403
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I didn't download the needed zip file
+Nevermind, boost on darwin does build, but downstream users are broken. Will need to investigate how to best fix this.
