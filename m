@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Glimpse fails to launch: "GEGL operation missing"
-Date: Wed, 04 Aug 2021 20:24:10 +0000
-Message-ID: <132405.closed.1628108650@nixpkgs.nixlore.dev>
-In-Reply-To: <132405@nixpkgs.nixlore.dev>
-References: <132405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arcan: 0.6.1pre1+unstable=2021-07-10 -> 0.6.1pre1+unstable=2021-07-30
+Date: Wed, 04 Aug 2021 20:33:22 +0000
+Message-ID: <132261.rc682939147@nixpkgs.nixlore.dev>
+In-Reply-To: <132261.rc682698992@nixpkgs.nixlore.dev>
+References: <132261@nixpkgs.nixlore.dev> <132261.rc682698992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132405
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132261#discussion_r682939147
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/desktops/arcan/wrapper.nix b/pkgs/desktops/arcan/wrapper.nix
+> @@ -20,9 +20,10 @@ symlinkJoin rec {
+> [...]
+> -        --set ARCAN_STATEBASEPATH "\$HOME/.arcan/resources/savestates/"
+> +        --set ARCAN_SCRIPTPATH "${placeholder "out"}/share/arcan/scripts/"
+>      done
+>    '';
+>  }
+>  # TODO: set ARCAN_FONTPATH to a set of fonts that can be provided in a parameter
+> +# TODO: set ARCAN_STATEBASEPATH to $HOME/.arcan/resources/savestates/ - possibly
+> +# via a suitable script
+
+I set Emacs to break long lines here.
