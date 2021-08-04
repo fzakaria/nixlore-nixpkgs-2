@@ -1,17 +1,54 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkShellMinimal: Create an ultra minimal nix-shell
-Date: Wed, 04 Aug 2021 17:05:31 +0000
-Message-ID: <132617.c892824002@nixpkgs.nixlore.dev>
-In-Reply-To: <132617@nixpkgs.nixlore.dev>
-References: <132617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byacc: 20210619 -> 20210802
+Date: Wed, 04 Aug 2021 17:06:22 +0000
+Message-ID: <132661.c892824588@nixpkgs.nixlore.dev>
+In-Reply-To: <132661@nixpkgs.nixlore.dev>
+References: <132661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#issuecomment-892824002
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132661#issuecomment-892824588
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The user should choose their own bash implementation if they don't want to use the impure PATH's bash, so optimizing it is another topic.
+Result of `nixpkgs-review pr 132661` at b2741555 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Did you mean to use `/bin/sh` in the builder? That's not so bad, because that's not used for the actual shell and the builder logic is, well, super simple.
+  2 packages built successfully:
+
+- byacc
+- zmap
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/tools/parsing/byacc/default.nix:25:3:
+```
+   |
+25 |   meta = with lib; {
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 132661` at b2741555 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- byacc
+- zmap
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/tools/parsing/byacc/default.nix:25:3:
+```
+   |
+25 |   meta = with lib; {
+   |   ^
+```
