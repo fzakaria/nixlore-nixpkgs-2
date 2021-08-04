@@ -1,46 +1,34 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/39] haskellPackages.fuzzytime: disable on darwin
-Date: Wed, 04 Aug 2021 10:39:58 +0000
-Message-ID: <132647.patch.cb96be8e003e@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/39] haskellPackages.ghc-prof: disable tests on aarch64
+Date: Wed, 04 Aug 2021 10:39:59 +0000
+Message-ID: <132647.patch.b42cded08def@nixpkgs.nixlore.dev>
 In-Reply-To: <132647@nixpkgs.nixlore.dev>
 References: <132647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132647/commits/cb96be8e003e5bffe46b451e0e4d4d12542126b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132647/commits/b42cded08defe4347f885a05611e18725a927b2b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build due to case insensitive file system.
+Since enableLibraryProfiling is false on aarch64, we can't expect tests
+to work, but the library can still be built.
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml        | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix          | 3 +++
- 2 files changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-arm.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 4ac99e0fe036..8ba2e0a0d5d0 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -358,6 +358,7 @@ unsupported-platforms:
-   follow-file:                                  [ x86_64-darwin ]
-   freenect:                                     [ x86_64-darwin ]
-   FTGL:                                         [ x86_64-darwin ]
-+  fuzzytime:                                    [ x86_64-darwin ] # https://github.com/kamwitsta/fuzzytime/issues/2
-   ghcjs-dom-hello:                              [ x86_64-darwin ]
-   gi-dbusmenugtk3:                              [ x86_64-darwin ]
-   gi-dbusmenu:                                  [ x86_64-darwin ]
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 65c21b904237..526a34afdbac 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -98092,6 +98092,9 @@ self: {
-        ];
-        description = "A 'ten past six' style clock";
-        license = "GPL";
-+       platforms = [
-+         "aarch64-linux" "armv7l-linux" "i686-linux" "x86_64-linux"
-+       ];
-      }) {};
+diff --git a/pkgs/development/haskell-modules/configuration-arm.nix b/pkgs/development/haskell-modules/configuration-arm.nix
+index f401ff96dfa8..1013975ac66f 100644
+--- a/pkgs/development/haskell-modules/configuration-arm.nix
++++ b/pkgs/development/haskell-modules/configuration-arm.nix
+@@ -95,6 +95,9 @@ self: super: {
+   # https://github.com/ekmett/half/issues/35
+   half = dontCheck super.half;
  
-   "fvars" = callPackage
++  # We disable profiling on aarch64, so tests naturally fail
++  ghc-prof = dontCheck super.ghc-prof;
++
+ } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isAarch32 {
+   # AARCH32-SPECIFIC OVERRIDES
+ 
