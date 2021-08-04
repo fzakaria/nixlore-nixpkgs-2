@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autokey: 0.94.1 -> 0.95.10 and fix #118840
-Date: Wed, 04 Aug 2021 15:06:29 +0000
-Message-ID: <131165.rc682705791@nixpkgs.nixlore.dev>
-In-Reply-To: <131165.patch.5ffda0d0ad15@nixpkgs.nixlore.dev>
-References: <131165@nixpkgs.nixlore.dev> <131165.patch.5ffda0d0ad15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.embrace: init at 4.0.0
+Date: Wed, 04 Aug 2021 16:33:38 +0000
+Message-ID: <131425.rc682779065@nixpkgs.nixlore.dev>
+In-Reply-To: <131425.rc682700132@nixpkgs.nixlore.dev>
+References: <131425@nixpkgs.nixlore.dev> <131425.rc682700132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131165#discussion_r682705791
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131425#discussion_r682779065
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/autokey/default.nix b/pkgs/applications/office/autokey/default.nix
-> @@ -1,32 +1,56 @@
-> [...]
->  
-> -  # Note: no dependencies included for Qt GUI because Qt ui is poorly
-> -  # maintained—see https://github.com/autokey/autokey/issues/51
-> -
-> -  buildInputs = [ wrapGAppsHook gobject-introspection gtksourceview3
-> -    libappindicator-gtk3 libnotify ];
-> +  buildInputs = [
-> +    wrapGAppsHook
+> diff --git a/pkgs/development/python-modules/embrace/default.nix b/pkgs/development/python-modules/embrace/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, buildPythonPackage, fetchFromSourcehut,
+> +  sqlparse, wrapt, pytestCheckHook }:
 
-Isn't this nativeBuildInputs?
+Amended.
