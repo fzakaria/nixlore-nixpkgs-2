@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodejs 16.6 fails to build on darwin
-Date: Wed, 04 Aug 2021 22:54:59 +0000
-Message-ID: <132533.closed.1628117699@nixpkgs.nixlore.dev>
-In-Reply-To: <132533@nixpkgs.nixlore.dev>
-References: <132533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xorgserver: 1.20.12 -> 1.20.13
+Date: Wed, 04 Aug 2021 23:09:32 +0000
+Message-ID: <132485.r722809220@nixpkgs.nixlore.dev>
+In-Reply-To: <132485@nixpkgs.nixlore.dev>
+References: <132485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132533
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132485#pullrequestreview-722809220
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+running this patch here since yesterday, everything is ok
+
+Reviewed-by: andrevmatos <andrevmatos@users.noreply.github.com>
