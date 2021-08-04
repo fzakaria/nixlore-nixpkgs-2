@@ -1,29 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20210701 -> 20210802
-Date: Wed, 04 Aug 2021 09:29:57 +0000
-Message-ID: <132636.c892509974@nixpkgs.nixlore.dev>
-In-Reply-To: <132636@nixpkgs.nixlore.dev>
-References: <132636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] boost: use b2 from boost-build for building
+Date: Wed, 04 Aug 2021 09:39:46 +0000
+Message-ID: <132597.rc682456483@nixpkgs.nixlore.dev>
+In-Reply-To: <132597.rc682119107@nixpkgs.nixlore.dev>
+References: <132597@nixpkgs.nixlore.dev> <132597.rc682119107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132636#issuecomment-892509974
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597#discussion_r682456483
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132636` at 2ffbed07 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14815,22 +14815,25 @@ in
+>  
+>    boolstuff = callPackage ../development/libraries/boolstuff { };
+>  
+> -  boost155 = callPackage ../development/libraries/boost/1.55.nix { };
+> -  boost159 = callPackage ../development/libraries/boost/1.59.nix { };
+> +  inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
 
-  2 packages built successfully:
-
-- papirus-icon-theme
-- papirus-maia-icon-theme
-
---------
-
-Result of `nixpkgs-review pr 132636` at 2ffbed07 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- papirus-icon-theme
-- papirus-maia-icon-theme
+Isn't `inherit (buildPackages) boost-build;` effectively implied when you're only using it in `nativeBuildInputs`?
