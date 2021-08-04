@@ -1,15 +1,15 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groonga: 11.0.4 -> 11.0.5
-Date: Wed, 04 Aug 2021 05:36:49 +0000
-Message-ID: <132600.merged.1628055409@nixpkgs.nixlore.dev>
-In-Reply-To: <132600@nixpkgs.nixlore.dev>
-References: <132600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zwave-js-server-python: 0.27.1 -> 0.28.0
+Date: Wed, 04 Aug 2021 05:37:12 +0000
+Message-ID: <132584.merged.1628055432@nixpkgs.nixlore.dev>
+In-Reply-To: <132584@nixpkgs.nixlore.dev>
+References: <132584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132584
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26098472f6c0853b25da3a4307dfc94432b4bd13.
+Merged into home-assistant as 6e152dff9ce631f3cfcbe45b6f3d6b15c6d4c04c.
