@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] nixos/apple-sdk: 11.0 -> 11.1
-Date: Wed, 04 Aug 2021 19:44:09 +0000
-Message-ID: <132608.c892925322@nixpkgs.nixlore.dev>
-In-Reply-To: <132608@nixpkgs.nixlore.dev>
-References: <132608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.9297 -> 9.0.9355
+Date: Wed, 04 Aug 2021 19:44:33 +0000
+Message-ID: <132579.c892925588@nixpkgs.nixlore.dev>
+In-Reply-To: <132579@nixpkgs.nixlore.dev>
+References: <132579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132608#issuecomment-892925322
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132579#issuecomment-892925588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... I guess at that point we'll just cancel the obsolete aarch64-darwin builds.  Those machines were otherwise idle now anyway, so no harm is done I think.
+> Looks like only failing for aarch64?
+
+One of the dependencies doesn't support aarch64. Thus, down the line the builds for aarch64 will fail.
