@@ -1,22 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc 8.x: fix cross compilation to windows
-Date: Wed, 04 Aug 2021 15:09:52 +0000
-Message-ID: <132199.rc682708904@nixpkgs.nixlore.dev>
-In-Reply-To: <132199@nixpkgs.nixlore.dev>
-References: <132199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] applications/misc: deprecate phases
+Date: Wed, 04 Aug 2021 15:25:08 +0000
+Message-ID: <132541.rc682722502@nixpkgs.nixlore.dev>
+In-Reply-To: <132541.rc682694684@nixpkgs.nixlore.dev>
+References: <132541@nixpkgs.nixlore.dev> <132541.rc682694684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199#discussion_r682708904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132541#discussion_r682722502
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
-> @@ -164,6 +166,12 @@ stdenv.mkDerivation (rec {
->        url = "https://gitlab.haskell.org/ghc/ghc/-/commit/97d0b0a367e4c6a52a17c3299439ac7de129da24.patch";
->        sha256 = "0r4zjj0bv1x1m2dgxp3adsf2xkr94fjnyj1igsivd9ilbs5ja0b5";
->      })
-> +  ] ++ lib.optionals (stdenv.targetPlatform != stdenv.hostPlatform) [
+> diff --git a/pkgs/applications/misc/minergate/default.nix b/pkgs/applications/misc/minergate/default.nix
+> @@ -1,16 +1,16 @@
+>  { fetchurl, lib, stdenv, dpkg, makeWrapper, fontconfig, freetype, openssl, xorg, xkeyboard_config }:
+>  
+>  stdenv.mkDerivation {
+> -  version = "8.1";
+> +  version = "8.3";
+>    pname = "minergate";
+>    src = fetchurl {
+>      url = "https://minergate.com/download/ubuntu";
 
-If it does not break anything please apply the patch always.
+does think [link](https://minergate.com/download/ubuntu) not work for you?
