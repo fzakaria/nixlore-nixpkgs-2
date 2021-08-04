@@ -1,20 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodejs 16.6 fails to build on darwin
-Date: Wed, 04 Aug 2021 12:57:10 +0000
-Message-ID: <132533.c892634830@nixpkgs.nixlore.dev>
-In-Reply-To: <132533@nixpkgs.nixlore.dev>
-References: <132533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc/drivers: deprecate phases
+Date: Wed, 04 Aug 2021 13:13:09 +0000
+Message-ID: <132446.rc682602588@nixpkgs.nixlore.dev>
+In-Reply-To: <132446.rc681213961@nixpkgs.nixlore.dev>
+References: <132446@nixpkgs.nixlore.dev> <132446.rc681213961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132533#issuecomment-892634830
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132446#discussion_r682602588
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an issue that was opened on nodejs for this actually
-https://github.com/nodejs/node/issues/39584
+> diff --git a/pkgs/misc/drivers/sundtek/default.nix b/pkgs/misc/drivers/sundtek/default.nix
+> @@ -10,18 +10,19 @@ let
+> [...]
+> +    else "15y6r5w306pcq4g1rn9f7vf70f3a7qhq237ngaf0wxh2nr0aamxp";
+>  
+>  in
+>    stdenv.mkDerivation {
+>      src = fetchurl {
+>        url = "http://www.sundtek.de/media/netinst/${platform}/installer.tar.gz";
+> -      sha256 = "15y6r5w306pcq4g1rn9f7vf70f3a7qhq237ngaf0wxh2nr0aamxp";
+> +      sha256 = sha256;
 
-it basically says that this requires xcode 11 to build.
-
-I noticed we are using xcbuild which is read only at this point. I wonder if it's just a matter of updating to the latest os version. I will try that this weekend.
+Only on one platform I guess 😂
