@@ -1,35 +1,37 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: move makeWrapper to nativeBuildInputs
-Date: Wed, 04 Aug 2021 17:12:37 +0000
-Message-ID: <132685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: move makeWrapper to nativeBuildInputs
+Date: Wed, 04 Aug 2021 17:12:38 +0000
+Message-ID: <132685.patch.14b3a1577866@nixpkgs.nixlore.dev>
+In-Reply-To: <132685@nixpkgs.nixlore.dev>
+References: <132685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132685/commits/14b3a15778669c87ca9e87ec7f7ac65dc6dc90f9
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Incorrect `nativeBuildInputs` break cross-compiles.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132685
-base-commit: 46ac33b3001bab7bbe3c2ff48c03c5c665eb3ab2
+ pkgs/applications/virtualization/qemu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 4df14e030aea..d4ee107df24e 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -51,12 +51,12 @@ stdenv.mkDerivation rec {
+     sha256 = "1f9hz8rf12jm8baa7kda34yl4hyl0xh0c4ap03krfjx23i3img47";
+   };
+ 
+-  nativeBuildInputs = [ python python.pkgs.sphinx pkg-config flex bison meson ninja ]
++  nativeBuildInputs = [ makeWrapper python python.pkgs.sphinx pkg-config flex bison meson ninja ]
+     ++ optionals gtkSupport [ wrapGAppsHook ]
+     ++ optionals stdenv.isLinux [ autoPatchelfHook ];
+   buildInputs =
+     [ zlib glib perl pixman
+-      vde2 texinfo makeWrapper lzo snappy
++      vde2 texinfo lzo snappy
+       gnutls nettle curl
+     ]
+     ++ optionals ncursesSupport [ ncurses ]
