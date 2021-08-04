@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] boost: use b2 from boost-build for building
-Date: Wed, 04 Aug 2021 11:54:03 +0000
-Message-ID: <132597.rc682544980@nixpkgs.nixlore.dev>
+Date: Wed, 04 Aug 2021 11:54:47 +0000
+Message-ID: <132597.rc682545475@nixpkgs.nixlore.dev>
 In-Reply-To: <132597.rc682119107@nixpkgs.nixlore.dev>
 References: <132597@nixpkgs.nixlore.dev> <132597.rc682119107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597#discussion_r682544980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597#discussion_r682545475
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  boost159 = callPackage ../development/libraries/boost/1.59.nix { };
 > +  inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
 
-I'm not convinced yet that splicing can't work with `override` yet, so I've split this off into #132651, which is in no way a blocker of course.
+I also noticed that the splicing logic traverses non-drv attrsets, so that explains why it still works.
