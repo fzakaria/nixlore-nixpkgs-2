@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.10.3.855 -> 1.10.3.933
-Date: Tue, 03 Aug 2021 22:48:57 +0000
-Message-ID: <131960.c892215957@nixpkgs.nixlore.dev>
-In-Reply-To: <131960@nixpkgs.nixlore.dev>
-References: <131960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Elixir update
+Date: Wed, 04 Aug 2021 03:04:56 +0000
+Message-ID: <131769.c892323896@nixpkgs.nixlore.dev>
+In-Reply-To: <131769@nixpkgs.nixlore.dev>
+References: <131769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131960#issuecomment-892215957
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131769#issuecomment-892323896
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 it is a simple bump, can we have a review/merge :thinking: ?
+@turion thank you for the info, I will definitely remember this for next time! There are a lot of people who are not credited in the nixpkgs elixir code base.
+
+@SuperSandro2000 Thank you for the review!
+
+@ydlr thank you for the review, the original code and sorry for having butchered your formatting 😄
