@@ -1,27 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos postgresql-backup: add `compression` option
-Date: Wed, 04 Aug 2021 22:39:40 +0000
-Message-ID: <132593.rc683005827@nixpkgs.nixlore.dev>
-In-Reply-To: <132593.patch.bcc7a902d585@nixpkgs.nixlore.dev>
-References: <132593@nixpkgs.nixlore.dev> <132593.patch.bcc7a902d585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarsum: init
+Date: Wed, 04 Aug 2021 22:39:51 +0000
+Message-ID: <132626.rc683005892@nixpkgs.nixlore.dev>
+In-Reply-To: <132626.patch.5dde5ea73e53@nixpkgs.nixlore.dev>
+References: <132626@nixpkgs.nixlore.dev> <132626.patch.5dde5ea73e53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132593#discussion_r683005827
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132626#discussion_r683005892
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
-> @@ -7,28 +7,49 @@ let
+> diff --git a/pkgs/build-support/docker/tarsum.nix b/pkgs/build-support/docker/tarsum.nix
+> @@ -0,0 +1,36 @@
 > [...]
->          set -e -o pipefail
->  
->          umask 0077 # ensure backup is only readable by postgres user
->  
-> -        if [ -e ${cfg.location}/${db}.sql.gz ]; then
-> -          mv ${cfg.location}/${db}.sql.gz ${cfg.location}/${db}.prev.sql.gz
-> +        if [ -e ${curFile} ]; then
-> +          rm -f ${escapeShellArgs prevFiles}
+> +    runHook preBuild
+> +    mkdir tarsum
+> +    cd tarsum
+> +    cp ${./tarsum.go} tarsum.go
+> +    export GOPATH=$(pwd)
+> +    export GOCACHE="$TMPDIR/go-cache"
+> +    mkdir -p src/github.com/docker/docker/pkg
+> +    ln -sT ${docker.moby-src}/pkg/tarsum src/github.com/docker/docker/pkg/tarsum
 
-I do think escaping is an improvement, but only if it's applied consistently. This is the only place where the names are escaped.
+Symlinking the source isn't really compatible with `buildGo{Module,Package}` so I'll leave it as it is for now.
+
+We'll likely need to change this to use go modules and version it when `go` deprecates `GO111MODULE = off` but I don't see much benefit in doing that until it's necessary.
