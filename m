@@ -1,114 +1,159 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cabal2nix: 2.17.0 -> 2.18.0
-Date: Wed, 04 Aug 2021 09:49:17 +0000
-Message-ID: <132641.patch.259f027a4b9b@nixpkgs.nixlore.dev>
-In-Reply-To: <132641@nixpkgs.nixlore.dev>
-References: <132641@nixpkgs.nixlore.dev>
+Subject: ocrmypdf: fails to be built/installed
+Date: Wed, 04 Aug 2021 09:49:28 +0000
+Message-ID: <132642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132641/commits/259f027a4b9b39b0f552673c74caeea3ddf8f79f
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132642
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/cabal2nix/blob/v2.18.0/CHANGELOG.md
+### Describe the bug
+```console
+$ nix-env -iA nixos.ocrmypdf
+[...]
+running install tests
+no Makefile or custom installCheckPhase, doing nothing
+pythonCatchConflictsPhase
+pythonRemoveBinBytecodePhase
+pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+pytestcachePhase
+pytestCheckPhase
+Executing pytestCheckPhase
+============================= test session starts ==============================
+platform linux -- Python 3.8.9, pytest-6.2.3, py-1.10.0, pluggy-0.13.1
+rootdir: /build/source, configfile: setup.cfg, testpaths: tests
+plugins: helpers-namespace-2021.3.24, xdist-2.2.1, forked-1.3.0, cov-2.11.1
+gw0 [316] / gw1 [316]m
+.......F..xF........ss.................................................. [ 22%]
+...............ss.................ss.ssss............................... [ 45%]
+.............................................................s.......... [ 68%]
+.......ss..........ssssssssssssssss..............................ss..... [ 91%]
+............................                                             [100%]
+=================================== FAILURES ===================================
+____________________________ test_rasterize_rotated ____________________________
+[gw0] linux -- Python 3.8.9 /nix/store/zv167zw7gwr9h0gpkfcikdfqnscrd0q6-python3-3.8.9/bin/python3.8
 
-2.18.0 mostly brings bug fixes, especially the one fixing the unclear
-error message if a cabal file was missing (which was forgotten in the
-changelog). It is not technically a non-breaking change since the
-Haskell API changed.
+francais = (PosixPath('/build/source/tests/resources/francais.pdf'), <pikepdf.Pdf description='/build/source/tests/resources/francais.pdf'>)
+outdir = PosixPath('/build/pytest-of-nixbld/pytest-0/popen-gw0/test_rasterize_rotated0')
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7fffefe0c940>
 
-Since there shouldn't be any breakage for users and all known reverse
-dependencies of cabal2nix have been broken for a while, the benefits
-of backporting outweigh the risks.
+    def test_rasterize_rotated(francais, outdir, caplog):
+        path, pdf = francais
+        page_size_pts = (pdf.pages[0].MediaBox[2], pdf.pages[0].MediaBox[3])
+        assert pdf.pages[0].MediaBox[0] == pdf.pages[0].MediaBox[1] == 0
+        page_size = (page_size_pts[0] / Decimal(72), page_size_pts[1] / Decimal(72))
+        target_size = Decimal('50.0'), Decimal('30.0')
+        forced_dpi = Resolution(42.0, 4242.0)
+
+        caplog.set_level(logging.DEBUG)
+        rasterize_pdf(
+            path,
+            outdir / 'out.png',
+            raster_device='pngmono',
+            raster_dpi=Resolution(
+                target_size[0] / page_size[0], target_size[1] / page_size[1]
+            ),
+            page_dpi=forced_dpi,
+            rotation=90,
+        )
+
+        with Image.open(outdir / 'out.png') as im:
+            assert im.size == (target_size[1], target_size[0])
+>           assert im.info['dpi'] == (forced_dpi[1], forced_dpi[0])
+E           assert (4242.0032, 42.0116) == (4242.0, 42.0)
+E             At index 0 diff: 4242.0032 != 4242.0
+E             Use -v to get the full diff
+
+tests/test_ghostscript.py:77: AssertionError
+------------------------------ Captured log call -------------------------------
+DEBUG    ocrmypdf.subprocess:__init__.py:109 Running: ['gs', '-dQUIET', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pngmono', '-dFirstPage=1', '-dLastPage=1', '-r16.666667x10.000000', '-o', '-', '-sstdout=%stderr', '-dAutoRotatePages=/None', '-f', '/build/source/tests/resources/francais.pdf']
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'IHDR' 16 13
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'iCCP' 41 2296
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:391 iCCP profile name b'default_gray.icc'
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:392 Compression method 0
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'pHYs' 2349 9
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'tEXt' 2370 31
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'IDAT' 2413 77
+DEBUG    ocrmypdf._exec.ghostscript:ghostscript.py:126 Rotating output by 90
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'IHDR' 16 13
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'iCCP' 41 2291
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:391 iCCP profile name b'ICC Profile'
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:392 Compression method 0
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'pHYs' 2344 9
+DEBUG    PIL.PngImagePlugin:PngImagePlugin.py:186 STREAM b'IDAT' 2365 106
+_____________________________ test_rasterize_size ______________________________
+[gw1] linux -- Python 3.8.9 /nix/store/zv167zw7gwr9h0gpkfcikdfqnscrd0q6-python3-3.8.9/bin/python3.8
+
+francais = (PosixPath('/build/source/tests/resources/francais.pdf'), <pikepdf.Pdf description='/build/source/tests/resources/francais.pdf'>)
+outdir = PosixPath('/build/pytest-of-nixbld/pytest-0/popen-gw1/test_rasterize_size0')
+
+    def test_rasterize_size(francais, outdir):
+        path, pdf = francais
+        page_size_pts = (pdf.pages[0].MediaBox[2], pdf.pages[0].MediaBox[3])
+        assert pdf.pages[0].MediaBox[0] == pdf.pages[0].MediaBox[1] == 0
+        page_size = (page_size_pts[0] / Decimal(72), page_size_pts[1] / Decimal(72))
+        target_size = Decimal('50.0'), Decimal('30.0')
+        forced_dpi = Resolution(42.0, 4242.0)
+
+        rasterize_pdf(
+            path,
+            outdir / 'out.png',
+            raster_device='pngmono',
+            raster_dpi=Resolution(
+                target_size[0] / page_size[0], target_size[1] / page_size[1]
+            ),
+            page_dpi=forced_dpi,
+        )
+
+        with Image.open(outdir / 'out.png') as im:
+            assert im.size == target_size
+>           assert im.info['dpi'] == forced_dpi
+E           assert (42.0116, 4242.0032) == Resolution(42.0x4242.0 dpi)
+E             At index 0 diff: 42.0116 != 42.0
+E             Use -v to get the full diff
+
+tests/test_ghostscript.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ghostscript.py::test_rasterize_rotated - assert (4242.0032,...
+FAILED tests/test_ghostscript.py::test_rasterize_size - assert (42.0116, 4242...
+======= 2 failed, 282 passed, 31 skipped, 1 xfailed in 266.66s (0:04:26) =======
+builder for '/nix/store/j5msaqqpdavr44fnw73nz8bn9il83iqv-ocrmypdf-11.7.3.drv' failed with exit code 1
+error: build of '/nix/store/j5msaqqpdavr44fnw73nz8bn9il83iqv-ocrmypdf-11.7.3.drv' failed
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-env -iA nixos.ocrmypdf`
+
+### Expected behavior
+Should be installed.
+
+### Notify maintainers
+@Kiwi
+
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.52-hardened1, NixOS, 21.05.2001.d4590d21006 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(alexey): `""`
+ - channels(root): `"nixos-21.05.2001.d4590d21006"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  ocrmypdf
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- .../haskell-modules/non-hackage-packages.nix  |  6 ++++
- pkgs/development/misc/haskell/cabal2nix.nix   | 35 +++++++++++++++++++
- .../misc/haskell/distribution-nixpkgs.nix     | 19 ++++++++++
- 3 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/misc/haskell/cabal2nix.nix
- create mode 100644 pkgs/development/misc/haskell/distribution-nixpkgs.nix
-
-diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
-index e8007a91d036..56ad1b8c25fe 100644
---- a/pkgs/development/haskell-modules/non-hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/non-hackage-packages.nix
-@@ -49,5 +49,11 @@ self: super: {
-   arion-compose = self.callPackage ../../applications/virtualization/arion/arion-compose.nix {};
-   # cabal2nix cabal://ap-normalize-0.1.0.1
-   ap-normalize = self.callPackage ../misc/haskell/ap-normalize {};
-+  # cabal2nix cabal://distribution-nixpkgs
-+  distribution-nixpkgs_1_6_0 = self.callPackage ../misc/haskell/distribution-nixpkgs.nix {};
-+  # cabal2nix cabal://cabal2nix-2.18.0
-+  cabal2nix = self.callPackage ../misc/haskell/cabal2nix.nix {
-+    distribution-nixpkgs = self.distribution-nixpkgs_1_6_0;
-+  };
- 
- }
-diff --git a/pkgs/development/misc/haskell/cabal2nix.nix b/pkgs/development/misc/haskell/cabal2nix.nix
-new file mode 100644
-index 000000000000..05a621856d0e
---- /dev/null
-+++ b/pkgs/development/misc/haskell/cabal2nix.nix
-@@ -0,0 +1,35 @@
-+{ mkDerivation, aeson, ansi-wl-pprint, base, bytestring, Cabal
-+, containers, deepseq, directory, distribution-nixpkgs, filepath
-+, hackage-db, hopenssl, hpack, language-nix, lens, lib, monad-par
-+, monad-par-extras, mtl, optparse-applicative, pretty, process
-+, split, tasty, tasty-golden, text, time, transformers, yaml
-+}:
-+mkDerivation {
-+  pname = "cabal2nix";
-+  version = "2.18.0";
-+  sha256 = "4b90602dc0878c2e4a3e7def2c2ae0e99782b2f0d53d8e3914adaa43038b1f86";
-+  isLibrary = true;
-+  isExecutable = true;
-+  libraryHaskellDepends = [
-+    aeson ansi-wl-pprint base bytestring Cabal containers deepseq
-+    directory distribution-nixpkgs filepath hackage-db hopenssl hpack
-+    language-nix lens optparse-applicative pretty process split text
-+    time transformers yaml
-+  ];
-+  executableHaskellDepends = [
-+    aeson base bytestring Cabal containers directory
-+    distribution-nixpkgs filepath hopenssl language-nix lens monad-par
-+    monad-par-extras mtl optparse-applicative pretty
-+  ];
-+  testHaskellDepends = [
-+    base Cabal containers directory filepath language-nix lens pretty
-+    process tasty tasty-golden
-+  ];
-+  preCheck = ''
-+    export PATH="$PWD/dist/build/cabal2nix:$PATH"
-+    export HOME="$TMPDIR/home"
-+  '';
-+  homepage = "https://github.com/nixos/cabal2nix#readme";
-+  description = "Convert Cabal files into Nix build instructions";
-+  license = lib.licenses.bsd3;
-+}
-diff --git a/pkgs/development/misc/haskell/distribution-nixpkgs.nix b/pkgs/development/misc/haskell/distribution-nixpkgs.nix
-new file mode 100644
-index 000000000000..92b2b89b2c6f
---- /dev/null
-+++ b/pkgs/development/misc/haskell/distribution-nixpkgs.nix
-@@ -0,0 +1,19 @@
-+{ mkDerivation, aeson, base, bytestring, Cabal, containers, deepseq
-+, hspec, language-nix, lens, lib, pretty, process, split
-+}:
-+mkDerivation {
-+  pname = "distribution-nixpkgs";
-+  version = "1.6.0";
-+  sha256 = "d1804dcb731858d40859f1cf55ea81b3f6bc63a353437c1009c158e0f9e03354";
-+  revision = "1";
-+  editedCabalFile = "0j35y7ws7rbc68vkmyvpa4m2dyfpzpzzvm4lv7h6r7x34w331dgg";
-+  enableSeparateDataOutput = true;
-+  libraryHaskellDepends = [
-+    aeson base bytestring Cabal containers deepseq language-nix lens
-+    pretty process split
-+  ];
-+  testHaskellDepends = [ base deepseq hspec lens ];
-+  homepage = "https://github.com/NixOS/distribution-nixpkgs";
-+  description = "Types and functions to manipulate the Nixpkgs distribution";
-+  license = lib.licenses.bsd3;
-+}
+GitHub: https://github.com/NixOS/nixpkgs/issues/132642
