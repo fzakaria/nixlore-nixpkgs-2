@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing nvvp from cudatoolkit_11
-Date: Wed, 04 Aug 2021 22:43:24 +0000
-Message-ID: <112007.c893022221@nixpkgs.nixlore.dev>
-In-Reply-To: <112007@nixpkgs.nixlore.dev>
-References: <112007@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install: add option to *not* add `auto?trusted=1` to extra-substituters
+Date: Wed, 04 Aug 2021 22:43:30 +0000
+Message-ID: <111947.c893022281@nixpkgs.nixlore.dev>
+In-Reply-To: <111947@nixpkgs.nixlore.dev>
+References: <111947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112007#issuecomment-893022221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111947#issuecomment-893022281
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
