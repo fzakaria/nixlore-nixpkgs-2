@@ -1,51 +1,57 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mosquitto: 2.0.10 -> 2.0.11
-Date: Wed, 04 Aug 2021 20:36:38 +0000
-Message-ID: <132700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mosquitto: 2.0.10 -> 2.0.11
+Date: Wed, 04 Aug 2021 20:36:39 +0000
+Message-ID: <132700.patch.ded0f0ede6c5@nixpkgs.nixlore.dev>
+In-Reply-To: <132700@nixpkgs.nixlore.dev>
+References: <132700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132700/commits/ded0f0ede6c5ebda4eb88e8158a4115b2780a9fe
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes [CVE-2021-34431](https://nvd.nist.gov/vuln/detail/CVE-2021-34431).
+Fixes CVE-2021-34431.
 
 https://github.com/eclipse/mosquitto/blob/v2.0.11/ChangeLog.txt
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- domoticz
-
-  3 packages built:
-
-- collectd
-- collectd-data
-- mosquitto
-
-`domoticz` build issue is not introduced by this contribution.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132700
-base-commit: 762630206fee659c5c0704712bd7276e0e0da00a
+ pkgs/servers/mqtt/mosquitto/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
+index 9e251e1bc224..984d21155989 100644
+--- a/pkgs/servers/mqtt/mosquitto/default.nix
++++ b/pkgs/servers/mqtt/mosquitto/default.nix
+@@ -12,19 +12,29 @@
+ , openssl
+ , withSystemd ? stdenv.isLinux
+ , systemd
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mosquitto";
+-  version = "2.0.10";
++  version = "2.0.11";
+ 
+   src = fetchFromGitHub {
+     owner = "eclipse";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "144vw7b9ja4lci4mplbxs048x9aixd9c3s7rg6wc1k31w099rb12";
++    sha256 = "1i0kkqhjxqahkhsl60s46zlywa87jakv7h4sr3fhi1v53vwpb9mg";
+   };
+ 
++  patches = lib.optionals stdenv.isDarwin [
++    (fetchpatch {
++      name = "revert-cmake-shared-to-module.patch"; # See https://github.com/eclipse/mosquitto/issues/2277
++      url = "https://github.com/eclipse/mosquitto/commit/e21eaeca37196439b3e89bb8fd2eb1903ef94845.patch";
++      sha256 = "14syi2c1rks8sl2aw09my276w45yq1iasvzkqcrqwy4drdqrf069";
++      revert = true;
++    })
++  ];
++
+   postPatch = ''
+     for f in html manpage ; do
+       substituteInPlace man/$f.xsl \
