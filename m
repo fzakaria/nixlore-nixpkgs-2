@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckdb: 0.2.7 -> 0.2.8
-Date: Wed, 04 Aug 2021 22:03:38 +0000
-Message-ID: <132494.r722776936@nixpkgs.nixlore.dev>
-In-Reply-To: <132494@nixpkgs.nixlore.dev>
-References: <132494@nixpkgs.nixlore.dev>
+Subject: Re: nodejs 16.6 fails to build on darwin
+Date: Wed, 04 Aug 2021 22:54:59 +0000
+Message-ID: <132533.closed.1628117699@nixpkgs.nixlore.dev>
+In-Reply-To: <132533@nixpkgs.nixlore.dev>
+References: <132533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132494#pullrequestreview-722776936
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132533
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Closed.
