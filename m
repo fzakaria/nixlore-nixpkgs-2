@@ -1,20 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] signal-desktop: 5.11.0 -> 5.12.0
-Date: Wed, 04 Aug 2021 12:04:17 +0000
-Message-ID: <132644.c892601504@nixpkgs.nixlore.dev>
-In-Reply-To: <132644@nixpkgs.nixlore.dev>
-References: <132644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_13: init at 13.0.0-rc1
+Date: Wed, 04 Aug 2021 12:05:20 +0000
+Message-ID: <132643.rc682552295@nixpkgs.nixlore.dev>
+In-Reply-To: <132643.patch.2540b66ba652@nixpkgs.nixlore.dev>
+References: <132643@nixpkgs.nixlore.dev> <132643.patch.2540b66ba652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132644#issuecomment-892601504
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132643#discussion_r682552295
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test signal-desktop
+> diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
+> @@ -0,0 +1,268 @@
+> [...]
+> +
+> +    libclang = callPackage ./clang {
+> +      inherit llvm_meta;
+> +    };
+> +
+> +    clang-unwrapped = tools.libclang.out // { outputUnspecified = true; };
+> +
+> +    # disabled until recommonmark supports sphinx 3
 
-```
-Exception: command `su - alice -c 'file ~/.config/Signal/sql/db.sqlite' | grep 'db.sqlite: data'` failed (exit code 1)
-```
-Looks like a transient/random failure due to `file` sometimes recognizing the "random" data. I'll improve that part of the test.
+Is this still relevant?
