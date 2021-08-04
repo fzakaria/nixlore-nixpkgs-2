@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] boost: use b2 from boost-build for building
-Date: Wed, 04 Aug 2021 13:39:56 +0000
-Message-ID: <132597.rc682625834@nixpkgs.nixlore.dev>
-In-Reply-To: <132597.rc682547028@nixpkgs.nixlore.dev>
-References: <132597@nixpkgs.nixlore.dev> <132597.rc682547028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i810switch: switch to pname + version
+Date: Wed, 04 Aug 2021 13:42:09 +0000
+Message-ID: <132659.merged.1628084529@nixpkgs.nixlore.dev>
+In-Reply-To: <132659@nixpkgs.nixlore.dev>
+References: <132659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132597#discussion_r682625834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132659
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/boost-build/default.nix b/pkgs/development/tools/boost-build/default.nix
-> @@ -32,8 +50,13 @@ stdenv.mkDerivation rec {
-> [...]
->      runHook preInstall
-> +
->      ./b2 install --prefix="$out"
-> -    ln -s b2 "$out/bin/bjam"
-> +
-> +    # older versions of b2 created this symlink,
-> +    # which we want to support building via useBoost.
-> +    test -e "$out/bin/bjam" || ln -s b2 "$out/bin/bjam"
-
-whatever, UNRELATED
+Merged into master as f0bac487d3a34a7fc8003409e44e964d9c8adb9e.
