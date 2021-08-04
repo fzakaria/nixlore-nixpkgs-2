@@ -1,62 +1,65 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: =?utf-8?q?Julio_C=C3=A9sar?= <zzantares@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/39] haskellPackages.base16: unbreak
-Date: Wed, 04 Aug 2021 10:39:33 +0000
-Message-ID: <132647.patch.dccf6954486d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/39] haskellPackages.beam-core: unbreak via jailbreak
+Date: Wed, 04 Aug 2021 10:39:34 +0000
+Message-ID: <132647.patch.dee266e36ddd@nixpkgs.nixlore.dev>
 In-Reply-To: <132647@nixpkgs.nixlore.dev>
 References: <132647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132647/commits/dccf6954486d56552ce005162a8c709dd25b3643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132647/commits/dee266e36ddd78028b15a4152cd6846a6bff6bc5
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test suite depends on an old version of base16-bytestring (but has not
-set up constraints for it). Can't be bothered to add an old version of
-it, let's just disable the test suite for now. This should fix itself
-sooner or later.
 ---
- pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
- 3 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix   | 6 +++++-
+ .../haskell-modules/configuration-hackage2nix/broken.yaml   | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix       | 2 --
+ 3 files changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5e37032e35c4..53330b1d3d26 100644
+index 53330b1d3d26..7c8a2534325a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1916,4 +1916,8 @@ EOT
-     assert pkgs.lib.versionOlder self.hspec.version "2.8.2";
-     doJailbreak super.graphql;
+@@ -1011,10 +1011,14 @@ self: super: {
+   # https://github.com/mgajda/json-autotype/issues/25
+   json-autotype = dontCheck super.json-autotype;
  
-+  # Test suite doesn't build with base16-bytestring >= 1.0.0.0
-+  # https://github.com/emilypi/Base16/issues/9
-+  base16 = dontCheck super.base16;
++  # Requires dlist <0.9 but it works fine with dlist-1.0
++  # https://github.com/haskell-beam/beam/issues/581
++  beam-core = doJailbreak super.beam-core;
 +
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+   # Requires pg_ctl command during tests
+   beam-postgres = overrideCabal super.beam-postgres (drv: {
+     testToolDepends = (drv.testToolDepends or []) ++ [pkgs.postgresql];
+-    });
++  });
+ 
+   # Fix for base >= 4.11
+   scat = overrideCabal super.scat (drv: {
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index d57933f1a4ae..db26b72cf9ef 100644
+index db26b72cf9ef..a2525e7d61b4 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -286,7 +286,6 @@ broken-packages:
-   - barrie
-   - barrier
-   - barrier-monad
--  - base16
-   - base64-conduit
-   - base-compat-migrate
-   - base-encoding
+@@ -304,7 +304,6 @@ broken-packages:
+   - bdo
+   - beam
+   - beamable
+-  - beam-core
+   - bech32
+   - bed-and-breakfast
+   - beeminder-api
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 15fa9aac641a..5923460db422 100644
+index 5923460db422..950e8327d2ed 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -38327,8 +38327,6 @@ self: {
+@@ -39436,8 +39436,6 @@ self: {
         ];
-        description = "Fast RFC 4648-compliant Base16 encoding";
-        license = lib.licenses.bsd3;
+        description = "Type-safe, feature-complete SQL query and manipulation interface for Haskell";
+        license = lib.licenses.mit;
 -       hydraPlatforms = lib.platforms.none;
 -       broken = true;
       }) {};
  
-   "base16-bytestring_0_1_1_7" = callPackage
+   "beam-migrate" = callPackage
