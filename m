@@ -1,15 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkShellMinimal: Create an ultra minimal nix-shell
-Date: Wed, 04 Aug 2021 17:06:45 +0000
-Message-ID: <132617.c892824852@nixpkgs.nixlore.dev>
-In-Reply-To: <132617@nixpkgs.nixlore.dev>
-References: <132617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hqplayerd: set HOME to path in state directory
+Date: Wed, 04 Aug 2021 17:08:12 +0000
+Message-ID: <132624.merged.1628096892@nixpkgs.nixlore.dev>
+In-Reply-To: <132624@nixpkgs.nixlore.dev>
+References: <132624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#issuecomment-892824852
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132624
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth i did mean it for the builder since the expectation is that it's run on a POSIX compliant machine and for the purpose of having a development environment.
+Merged into master as 6b3d1790de8ee7044ecc31f16048aa283de82987.
