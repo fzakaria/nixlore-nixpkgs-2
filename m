@@ -1,27 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dosage: 2018.04.08 -> 2.17
-Date: Wed, 04 Aug 2021 21:01:16 +0000
-Message-ID: <132535.rc682956858@nixpkgs.nixlore.dev>
-In-Reply-To: <132535.rc682942881@nixpkgs.nixlore.dev>
-References: <132535@nixpkgs.nixlore.dev> <132535.rc682942881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-lsp-server: 1.1.0 -> 1.2.0
+Date: Wed, 04 Aug 2021 21:07:40 +0000
+Message-ID: <132451.c892974722@nixpkgs.nixlore.dev>
+In-Reply-To: <132451@nixpkgs.nixlore.dev>
+References: <132451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132535#discussion_r682956858
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132451#issuecomment-892974722
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/dosage/default.nix b/pkgs/applications/graphics/dosage/default.nix
-> @@ -1,28 +1,26 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "0vmxgn9wd3j80hp4gr5iq06jrl4gryz5zgfdd2ah30d12sfcfig0";
->    };
-> -  checkInputs = with python3Packages; [ pytest responses ];
-> -  propagatedBuildInputs = with python3Packages; [ colorama lxml requests pbr setuptools ];
->  
-> -  disabled = python3Packages.pythonOlder "3.3";
-> +  checkInputs = with python3Packages; [ pytestCheckHook ];
-
-`python3Packages.setuptools-scm` didn't help with the test failures for me so I added the test dependencies again.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
