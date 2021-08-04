@@ -1,15 +1,24 @@
-From: "Martchus" <Martchus@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-utilities: 5.10.5 -> 5.11.0
-Date: Wed, 04 Aug 2021 09:07:53 +0000
-Message-ID: <132615.c892495415@nixpkgs.nixlore.dev>
-In-Reply-To: <132615@nixpkgs.nixlore.dev>
-References: <132615@nixpkgs.nixlore.dev>
+Subject: [denydeps] Add `nativeBuildInputs` to `disallowedRequisites` or `disallowedReferences` by default
+Date: Wed, 04 Aug 2021 09:08:29 +0000
+Message-ID: <132637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132615#issuecomment-892495415
-X-GitHub-Login: Martchus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132637
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that it is only required to rebuild qtutilities/syncthingtray/tagparser/tageditor if the soname changes (which happens only on a major version bump).
+**Project description**
+
+Build tools should not become part of the output. We could enforce this by default.
+
+The same applies to `depsBuildBuild` and `depsBuildTarget`, which is to say, all `depsBuild*`, which `nativeBuildInputs` is also part of.
+
+This rule will prevent accidental oversized closures.
+
+This precise idea did not have an issue yet. I've heard it mentioned at times and I figured https://github.com/NixOS/nixpkgs/issues/15004#issuecomment-332352833 was worth promoting to a full issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132637
