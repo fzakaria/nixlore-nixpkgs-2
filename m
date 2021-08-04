@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-08-03 -> 2021-08-04
-Date: Wed, 04 Aug 2021 12:01:24 +0000
-Message-ID: <132645.merged.1628078484@nixpkgs.nixlore.dev>
-In-Reply-To: <132645@nixpkgs.nixlore.dev>
-References: <132645@nixpkgs.nixlore.dev>
+Subject: Re: Cross compile splicing should be preserved in .override, .overrideAttrs, .withPackages, etc
+Date: Wed, 04 Aug 2021 12:03:35 +0000
+Message-ID: <132651.c892601030@nixpkgs.nixlore.dev>
+In-Reply-To: <132651@nixpkgs.nixlore.dev>
+References: <132651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132645
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132651#issuecomment-892601030
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0fae50802ff0049636c8aa8d8b719d11ab363bd.
+If we can't make this work, we'll have to recommend putting every overridden package back into the nixpkgs fix-point so splicing can pick up on it. That leads to many ad-hoc attributes, which might be considered not to be a good thing. Perhaps these could be local to a callPackage invocation somehow? `callPackageWithLocals localPackages packageFn args` or something.
