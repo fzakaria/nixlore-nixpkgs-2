@@ -1,47 +1,35 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glimpse: add graphviz as runtime dependency
-Date: Wed, 04 Aug 2021 20:27:50 +0000
-Message-ID: <132698.patch.839344ee8a15@nixpkgs.nixlore.dev>
-In-Reply-To: <132698@nixpkgs.nixlore.dev>
-References: <132698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maker-panel: init at 0.12.4
+Date: Wed, 04 Aug 2021 20:29:23 +0000
+Message-ID: <132699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132698/commits/839344ee8a15613c6f52a86ddf1145a7c9d2fc9b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132699
+X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/132405
+###### Motivation for this change
 
-See also:
-https://gitlab.gnome.org/GNOME/gegl/-/issues/279
-https://gitlab.gnome.org/GNOME/gimp/-/commit/f83fd22c4b8701ffc4ce14383e5e22756a4bce04
+Package maker-panel, a tool for generating cheap PCBs from a mechanical description
 
-(cherry picked from commit 8d67153deb7d3a9d45f4735b1ca276de3a9499d6)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/graphics/glimpse/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/graphics/glimpse/default.nix b/pkgs/applications/graphics/glimpse/default.nix
-index de85fb9bf174..01271f53b572 100644
---- a/pkgs/applications/graphics/glimpse/default.nix
-+++ b/pkgs/applications/graphics/glimpse/default.nix
-@@ -51,6 +51,7 @@
- , makeWrapper
- , autoreconfHook
- , gtk-doc
-+, graphviz
- }:
- let
-   python = python2.withPackages (pp: [ pp.pygtk ]);
-@@ -154,7 +155,8 @@ stdenv.mkDerivation rec {
- 
-   postFixup = ''
-     wrapProgram $out/bin/glimpse-${lib.versions.majorMinor version} \
--      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
-+      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
-+      --prefix PATH ":" ${ lib.makeBinPath [ graphviz ] }
-   '';
- 
-   passthru = rec {
+GitHub: https://github.com/NixOS/nixpkgs/pull/132699
+base-commit: a52e109a8cecaa7864202902db7b3cfa00c9bd2a
