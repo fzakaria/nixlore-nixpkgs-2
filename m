@@ -1,27 +1,35 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkShellMinimal: Create an ultra minimal nix-shell
-Date: Wed, 04 Aug 2021 12:29:34 +0000
-Message-ID: <132617.rc682568811@nixpkgs.nixlore.dev>
-In-Reply-To: <132617.patch.d6a34c27a82d@nixpkgs.nixlore.dev>
-References: <132617@nixpkgs.nixlore.dev> <132617.patch.d6a34c27a82d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.12.1 -> 1.12.2
+Date: Wed, 04 Aug 2021 12:30:15 +0000
+Message-ID: <132657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#discussion_r682568811
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132657
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/mkshell/minimal.nix b/pkgs/build-support/mkshell/minimal.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    executable = true;
-> +    destination = "/${name}";
-> +    text = ''
-> +      set -e
-> +      unset PATH
-> +
-> +      for a in $packages; do
-> +        export PATH=$a/bin:$PATH
+###### Motivation for this change
 
-If/when $PATH is empty, you must not use a colon, or you risk looking up exes in the working directory, which could become a security issue.
+Upgrade tailscale from 1.12.1 to 1.12.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132657
+base-commit: ac27d4a7a48fd5223fb18c205fa2cfbe44189f4d
