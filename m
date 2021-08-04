@@ -1,81 +1,84 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/sd-card: add extraRpiFirmwareConfig option
-Date: Wed, 04 Aug 2021 15:55:25 +0000
-Message-ID: <132677.patch.5dc813f3b1b3@nixpkgs.nixlore.dev>
-In-Reply-To: <132677@nixpkgs.nixlore.dev>
-References: <132677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] element-desktop: build native modules
+Date: Wed, 04 Aug 2021 15:55:57 +0000
+Message-ID: <132633.c892775658@nixpkgs.nixlore.dev>
+In-Reply-To: <132633@nixpkgs.nixlore.dev>
+References: <132633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132677/commits/5dc813f3b1b37628c2a13cb02e74a8cefe7b49b7
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132633#issuecomment-892775658
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/sd-card/sd-image-aarch64.nix     | 2 ++
- .../installer/sd-card/sd-image-armv7l-multiplatform.nix  | 2 ++
- nixos/modules/installer/sd-card/sd-image-raspberrypi.nix | 3 +++
- nixos/modules/installer/sd-card/sd-image.nix             | 9 +++++++++
- 4 files changed, 16 insertions(+)
+A friend had us test this PR by running `nix run -f https://github.com/NixOS/nixpkgs/archive/refs/heads/backport-132601-to-release-21.05.tar.gz element-desktop` and then `element-desktop` in the shell, it did not give us encrypted modules and we got this terminal output:
+```
+Keytar isn't installed; secure key storage is disabled.
+Seshat isn't installed, event indexing is disabled.
+/home/fidgetcetera/.config/Element exists: yes
+/home/fidgetcetera/.config/Riot exists: no
+No update_base_url is defined: auto update is disabled
+Fetching translation json for locale: en_EN
+Changing application language to en-us
+Fetching translation json for locale: en-us
+Could not fetch translation json for locale: 'en-us' Error: Cannot find module './i18n/strings/en-us.json'
+Require stack:
+- /nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/language-helper.js
+- /nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/tray.js
+- /nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/electron-main.js
+- /nix/store/wilvggafnrqpqk66fzz9rff6qx3xri3h-electron-12.0.14/lib/electron/resources/default_app.asar/main.js
+- 
+    at Module._resolveFilename (internal/modules/cjs/loader.js:887:15)
+    at Function.n._resolveFilename (electron/js2c/browser_init.js:261:1128)
+    at Module._load (internal/modules/cjs/loader.js:732:27)
+    at Function.f._load (electron/js2c/asar_bundle.js:5:12913)
+    at Module.require (internal/modules/cjs/loader.js:959:19)
+    at require (internal/modules/cjs/helpers.js:88:18)
+    at AppLocalization.fetchTranslationJson (/nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/language-helper.js:83:20)
+    at /nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/language-helper.js:102:39
+    at Array.forEach (<anonymous>)
+    at AppLocalization.setAppLocale (/nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/language-helper.js:101:17) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/language-helper.js',
+    '/nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/tray.js',
+    '/nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/electron-main.js',
+    '/nix/store/wilvggafnrqpqk66fzz9rff6qx3xri3h-electron-12.0.14/lib/electron/resources/default_app.asar/main.js',
+    undefined
+  ]
+}
+Resetting the UI components after locale change
+Resetting the UI components after locale change
+Changing application language to en-us
+Fetching translation json for locale: en-us
+Could not fetch translation json for locale: 'en-us' Error: Cannot find module './i18n/strings/en-us.json'
+Require stack:
+- /nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/language-helper.js
+- /nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/tray.js
+- /nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/electron-main.js
+- /nix/store/wilvggafnrqpqk66fzz9rff6qx3xri3h-electron-12.0.14/lib/electron/resources/default_app.asar/main.js
+- 
+    at Module._resolveFilename (internal/modules/cjs/loader.js:887:15)
+    at Function.n._resolveFilename (electron/js2c/browser_init.js:261:1128)
+    at Module._load (internal/modules/cjs/loader.js:732:27)
+    at Function.f._load (electron/js2c/asar_bundle.js:5:12913)
+    at Module.require (internal/modules/cjs/loader.js:959:19)
+    at require (internal/modules/cjs/helpers.js:88:18)
+    at AppLocalization.fetchTranslationJson (/nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/language-helper.js:83:20)
+    at /nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/language-helper.js:102:39
+    at Array.forEach (<anonymous>)
+    at AppLocalization.setAppLocale (/nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/language-helper.js:101:17) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/language-helper.js',
+    '/nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/tray.js',
+    '/nix/store/zy8jv3r6jd3fm7gxhpnq0sf2qygcqm94-element-desktop-1.7.31/share/element/electron/src/electron-main.js',
+    '/nix/store/wilvggafnrqpqk66fzz9rff6qx3xri3h-electron-12.0.14/lib/electron/resources/default_app.asar/main.js',
+    undefined
+  ]
+}
+Resetting the UI components after locale change
+[140394:0804/115054.989250:ERROR:audio_rtp_receiver.cc(90)] AudioRtpReceiver::OnSetVolume: No audio channel exists.
 
-diff --git a/nixos/modules/installer/sd-card/sd-image-aarch64.nix b/nixos/modules/installer/sd-card/sd-image-aarch64.nix
-index 165e2aac27b4..ff4679f2adfe 100644
---- a/nixos/modules/installer/sd-card/sd-image-aarch64.nix
-+++ b/nixos/modules/installer/sd-card/sd-image-aarch64.nix
-@@ -45,6 +45,8 @@
-         # Prevent the firmware from smashing the framebuffer setup done by the mainline kernel
-         # when attempting to show low-voltage or overtemperature warnings.
-         avoid_warnings=1
-+
-+        ${config.sdImage.extraRpiFirmwareConfig}
-       '';
-       in ''
-         (cd ${pkgs.raspberrypifw}/share/raspberrypi/boot && cp bootcode.bin fixup*.dat start*.elf $NIX_BUILD_TOP/firmware/)
-diff --git a/nixos/modules/installer/sd-card/sd-image-armv7l-multiplatform.nix b/nixos/modules/installer/sd-card/sd-image-armv7l-multiplatform.nix
-index 57efeca3c624..61e061075be7 100644
---- a/nixos/modules/installer/sd-card/sd-image-armv7l-multiplatform.nix
-+++ b/nixos/modules/installer/sd-card/sd-image-armv7l-multiplatform.nix
-@@ -49,6 +49,8 @@
-         # Prevent the firmware from smashing the framebuffer setup done by the mainline kernel
-         # when attempting to show low-voltage or overtemperature warnings.
-         avoid_warnings=1
-+
-+        ${config.sdImage.extraRpiFirmwareConfig}
-       '';
-       in ''
-         (cd ${pkgs.raspberrypifw}/share/raspberrypi/boot && cp bootcode.bin fixup*.dat start*.elf $NIX_BUILD_TOP/firmware/)
-diff --git a/nixos/modules/installer/sd-card/sd-image-raspberrypi.nix b/nixos/modules/installer/sd-card/sd-image-raspberrypi.nix
-index 83850f4c1158..f083ef6ce46f 100644
---- a/nixos/modules/installer/sd-card/sd-image-raspberrypi.nix
-+++ b/nixos/modules/installer/sd-card/sd-image-raspberrypi.nix
-@@ -26,6 +26,9 @@
- 
-         [pi1]
-         kernel=u-boot-rpi1.bin
-+
-+        [all]
-+        ${config.sdImage.extraRpiFirmwareConfig}
-       '';
-       in ''
-         (cd ${pkgs.raspberrypifw}/share/raspberrypi/boot && cp bootcode.bin fixup*.dat start*.elf $NIX_BUILD_TOP/firmware/)
-diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
-index 2a10a77300e8..ee982a72e984 100644
---- a/nixos/modules/installer/sd-card/sd-image.nix
-+++ b/nixos/modules/installer/sd-card/sd-image.nix
-@@ -150,6 +150,15 @@ in
-         Whether to configure the sd image to expand it's partition on boot.
-       '';
-     };
-+
-+    extraRpiFirmwareConfig = mkOption {
-+      type = types.lines;
-+      default = "";
-+      description = ''
-+        Extra options that will be appended to the <literal>/boot/firmware/config.txt</literal> file.
-+        For possible values, see: https://www.raspberrypi.org/documentation/configuration/config-txt/
-+      '';
-+    };
-   };
- 
-   config = {
+```
