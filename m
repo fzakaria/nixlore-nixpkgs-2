@@ -1,56 +1,40 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlcipher: fix cross build
-Date: Wed, 04 Aug 2021 03:17:52 +0000
-Message-ID: <132573.c892329129@nixpkgs.nixlore.dev>
-In-Reply-To: <132573@nixpkgs.nixlore.dev>
-References: <132573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pbr: add setuptools dependency
+Date: Wed, 04 Aug 2021 03:41:33 +0000
+Message-ID: <132614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132573#issuecomment-892329129
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132614
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132573` at 3e3e445d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+If pbr is used in an environment without setuptools (e.g. a "pyproject"-format build), pbr will fail when importing ``pkg_resources`` because it is missing the ``setuptools`` dependency. This fixes that issue.
 
-- python38Packages.patator <https://gist.github.com/b5897e46e4cabb072f1273397d0c14f3>
+pbr doesn't list any explicit requirements, but it actually requires setuptools (for pkg_resources).
+Ref:
+* https://bugs.launchpad.net/pbr/+bug/1868899
+* https://opendev.org/openstack/pbr/src/tag/5.6.0/pbr/version.py#L439
 
-  7 packages built successfully:
+###### Things done
 
-- kmymoney
-- python38Packages.pysqlcipher3
-- qtox
-- retroshare
-- signal-desktop
-- skrooge
-- sqlcipher
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`. **NOTE: rebuilds 5800 packages**. Tested only ``matplotlib``.
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/sqlcipher/default.nix:32:3:
-```
-   |
-32 |   meta = with lib; {
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 132573` at 3e3e445d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- kmymoney
-- python38Packages.pysqlcipher3
-- qtox
-- retroshare
-- sqlcipher
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132614
+base-commit: b1b78ac65d9d91e3cb39a1996cc585721be1ec78
