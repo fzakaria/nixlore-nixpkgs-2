@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "warmdarksea" <warmdarksea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: write tests that work despite differences in store path / can we bring some of home-manager's testing infra in nixpkgs ?
-Date: Wed, 28 Jul 2021 01:03:53 +0000
-Message-ID: <119474.closed.1627434233@nixpkgs.nixlore.dev>
-In-Reply-To: <119474@nixpkgs.nixlore.dev>
-References: <119474@nixpkgs.nixlore.dev>
+Subject: Re: .xprofile is being sourced twice
+Date: Wed, 04 Aug 2021 12:20:37 +0000
+Message-ID: <119513.c892611903@nixpkgs.nixlore.dev>
+In-Reply-To: <119513@nixpkgs.nixlore.dev>
+References: <119513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119474
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119513#issuecomment-892611903
+X-GitHub-Login: warmdarksea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is also happening to me, under FVWM and lightdm.
