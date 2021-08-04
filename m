@@ -1,27 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libprotobuf-mutator: init at 1.0
-Date: Wed, 04 Aug 2021 14:42:18 +0000
-Message-ID: <132488.rc682683472@nixpkgs.nixlore.dev>
-In-Reply-To: <132488.rc682097861@nixpkgs.nixlore.dev>
-References: <132488@nixpkgs.nixlore.dev> <132488.rc682097861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyper: 3.0.2 -> 3.1.2 and fix for desktop files
+Date: Wed, 04 Aug 2021 14:44:56 +0000
+Message-ID: <132395.rc682685948@nixpkgs.nixlore.dev>
+In-Reply-To: <132395.rc682611530@nixpkgs.nixlore.dev>
+References: <132395@nixpkgs.nixlore.dev> <132395.rc682611530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132488#discussion_r682683472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132395#discussion_r682685948
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libprotobuf-mutator/default.nix b/pkgs/development/libraries/libprotobuf-mutator/default.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/applications/terminal-emulators/hyper/default.nix b/pkgs/applications/terminal-emulators/hyper/default.nix
+> @@ -1,36 +1,57 @@
 > [...]
-> +    sha256 = "sha256-E4EL0c/v1IAZ7nDQQFRflls5BG5juUfq0ztTBuAGDXk=";
-> +  };
 > +
-> +  patches = [ ./local_googletest.patch ];
+>      ln -s "$out/opt/Hyper/hyper" "$out/bin/hyper"
+>      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" --set-rpath "${libPath}:$out/opt/Hyper:\$ORIGIN" "$out/opt/Hyper/hyper"
 > +
-> +  postPatch = ''
-> +    # Remove examples as they require to pull external repositories.
-> +    rm -R examples/
+>      mv usr/* "$out/"
+> +
+> +    copyDesktopItems ${desktopItems}/share/applications/* $out/share/applications/
+>    '';
 
-Habit. If you read the darwin man page -R was actually deprecated at some point but it is no longer.
+I didn't read your comment before.
+
+> Did your suggestions work on your local installation?
+
+I don't try these.
+
+Can we maybe remove the desktop file from the deb package?
