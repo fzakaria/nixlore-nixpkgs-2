@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: add --no-local-copy option
-Date: Wed, 04 Aug 2021 22:42:55 +0000
-Message-ID: <111950.c893022039@nixpkgs.nixlore.dev>
-In-Reply-To: <111950@nixpkgs.nixlore.dev>
-References: <111950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdevelop-unwrapped: 5.6.1 -> 5.6.2
+Date: Wed, 04 Aug 2021 22:42:59 +0000
+Message-ID: <111943.c893022068@nixpkgs.nixlore.dev>
+In-Reply-To: <111943@nixpkgs.nixlore.dev>
+References: <111943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111950#issuecomment-893022039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111943#issuecomment-893022068
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
