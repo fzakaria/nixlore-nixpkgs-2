@@ -1,39 +1,37 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] convos: 6.24 -> 6.26
-Date: Wed, 04 Aug 2021 13:58:55 +0000
-Message-ID: <132662.patch.924971d8b89a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.LinkEmbedder: 1.18 -> 1.20
+Date: Wed, 04 Aug 2021 13:58:56 +0000
+Message-ID: <132662.patch.4e4300ec8c75@nixpkgs.nixlore.dev>
 In-Reply-To: <132662@nixpkgs.nixlore.dev>
 References: <132662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132662/commits/924971d8b89a17ac9aeaf5bce832dce733209fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132662/commits/4e4300ec8c755c187ec6112bc185905e4b320c4d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21ba59294db9a3a0e4f7f1b39400a2f53b1d5186)
+(cherry picked from commit 38357d7306de6e8178d374a161d1865d4fde6496)
 ---
- pkgs/applications/networking/irc/convos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
-index 8ff5c50b8a78..762fdf78ce3f 100644
---- a/pkgs/applications/networking/irc/convos/default.nix
-+++ b/pkgs/applications/networking/irc/convos/default.nix
-@@ -6,13 +6,13 @@ with lib;
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 9bf212761a96..7455e751ef2d 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -11412,10 +11412,10 @@ let
  
- perlPackages.buildPerlPackage rec {
-   pname = "convos";
--  version = "6.24";
-+  version = "6.26";
- 
-   src = fetchFromGitHub {
-     owner = "convos-chat";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0hrz74fybypkjf9hraknylxrhnz7bhk00pk6wla2wfg8s2798zlx";
-+    sha256 = "1wh3ryhd4b7nanh0yp2nycmhky5afw8lpfx34858p6wfimsv9794";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ]
+   LinkEmbedder = buildPerlPackage {
+     pname = "LinkEmbedder";
+-    version = "1.18";
++    version = "1.20";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/LinkEmbedder-1.18.tar.gz";
+-      sha256 = "17gnixbawzr0r1k37dry7axb7ry6sj2xiahki28m8qbk1l69dfjz";
++      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/LinkEmbedder-1.20.tar.gz";
++      sha256 = "19fwr3y8dd1bya2z86x3904s4dxfx15h7b777529j8n74m78ppmi";
+     };
+     buildInputs = [ TestDeep ];
+     propagatedBuildInputs = [ Mojolicious ];
