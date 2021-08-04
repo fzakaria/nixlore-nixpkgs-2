@@ -1,34 +1,21 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_latest-libre: 18191 -> 18210
-Date: Wed, 04 Aug 2021 07:50:12 +0000
-Message-ID: <132630.patch.f8aab36f815a@nixpkgs.nixlore.dev>
-In-Reply-To: <132630@nixpkgs.nixlore.dev>
-References: <132630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icinga2: 2.12.5 -> 2.13.0
+Date: Wed, 04 Aug 2021 07:52:23 +0000
+Message-ID: <132629.r721971051@nixpkgs.nixlore.dev>
+In-Reply-To: <132629@nixpkgs.nixlore.dev>
+References: <132629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132630/commits/f8aab36f815a1a3d7d6d97d950886a89bcec75a6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132629#pullrequestreview-721971051
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e56d304d73b5415b8b08a91e04dc6807160bc84b)
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index f02c1ad12504..854218f74d83 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "18191";
--    sha256 = "0ggaccg7z540kh5if48v6sjy39xllzvznqx5srvrlycrs2r89iyr";
-+    rev = "18210";
-+    sha256 = "1vp3d44ha68hhhk13g86j9lk0isfwqfkk1rbm0gihzjjzvpkxbab";
-   }
- , ...
- }:
+Running this in production:
+
+![image](https://user-images.githubusercontent.com/4971975/128143145-4493a607-4ba3-4400-9c2d-2b692fecd909.png)
+
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
