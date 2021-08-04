@@ -1,32 +1,59 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] hqplayerd: patch out NetworkManager unit requirement
-Date: Wed, 04 Aug 2021 17:21:56 +0000
-Message-ID: <132687.patch.ade8623d559e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/hqplayerd: use package-provided config file instead of blank
+Date: Wed, 04 Aug 2021 17:21:57 +0000
+Message-ID: <132687.patch.3ccb633f85a6@nixpkgs.nixlore.dev>
 In-Reply-To: <132687@nixpkgs.nixlore.dev>
 References: <132687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132687/commits/ade8623d559efc68b0fe399d4b3211aa4d71a7ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132687/commits/3ccb633f85a6d1e7931e47206a85773ed9a67383
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/hqplayerd/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/services/audio/hqplayerd.nix | 30 ++++++++--------------
+ 1 file changed, 11 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/servers/hqplayerd/default.nix b/pkgs/servers/hqplayerd/default.nix
-index 8315f17dec02..14fe83ea5cb3 100644
---- a/pkgs/servers/hqplayerd/default.nix
-+++ b/pkgs/servers/hqplayerd/default.nix
-@@ -82,7 +82,8 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/modules/services/audio/hqplayerd.nix b/nixos/modules/services/audio/hqplayerd.nix
+index b4d8468a2375..7d221e5b6dea 100644
+--- a/nixos/modules/services/audio/hqplayerd.nix
++++ b/nixos/modules/services/audio/hqplayerd.nix
+@@ -115,25 +115,17 @@ in
  
-   postInstall = ''
-     substituteInPlace $out/lib/systemd/system/hqplayerd.service \
--      --replace /usr/bin/hqplayerd $out/bin/hqplayerd
-+      --replace /usr/bin/hqplayerd $out/bin/hqplayerd \
-+      --replace "NetworkManager-wait-online.service" ""
-   '';
+         unitConfig.ConditionPathExists = [ configDir stateDir ];
  
-   postFixup = ''
+-        preStart =
+-          let
+-            blankCfg = pkgs.writeText "hqplayerd.xml" ''
+-              <?xml version="1.0" encoding="utf-8"?>
+-              <xml>
+-              </xml>
+-            '';
+-          in
+-          ''
+-            cp -r "${pkg}/var/lib/hqplayer/web" "${stateDir}"
+-            chmod -R u+wX "${stateDir}/web"
+-
+-            if [ ! -f "${configDir}/hqplayerd.xml" ]; then
+-              echo "creating blank config file"
+-              install -m 0644 "${blankCfg}" "${configDir}/hqplayerd.xml"
+-            fi
+-          '' + optionalString (cfg.auth.username != null && cfg.auth.password != null) ''
+-            ${pkg}/bin/hqplayerd -s ${cfg.auth.username} ${cfg.auth.password}
+-          '';
++        preStart = ''
++          cp -r "${pkg}/var/lib/hqplayer/web" "${stateDir}"
++          chmod -R u+wX "${stateDir}/web"
++
++          if [ ! -f "${configDir}/hqplayerd.xml" ]; then
++            echo "creating initial config file"
++            install -m 0644 "${pkg}/etc/hqplayer/hqplayerd.xml" "${configDir}/hqplayerd.xml"
++          fi
++        '' + optionalString (cfg.auth.username != null && cfg.auth.password != null) ''
++          ${pkg}/bin/hqplayerd -s ${cfg.auth.username} ${cfg.auth.password}
++        '';
+ 
+         serviceConfig = {
+           ExecStart = "${pkg}/bin/hqplayerd";
