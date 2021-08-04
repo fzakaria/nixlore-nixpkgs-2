@@ -1,62 +1,46 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "lukasepple" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/39] haskellPackages.SDL-image: fix build on darwin
-Date: Wed, 04 Aug 2021 10:39:51 +0000
-Message-ID: <132647.patch.0e0fbc676017@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/39] haskellPackages: fix build failures related to test main file casing
+Date: Wed, 04 Aug 2021 10:39:52 +0000
+Message-ID: <132647.patch.f754109ecfdf@nixpkgs.nixlore.dev>
 In-Reply-To: <132647@nixpkgs.nixlore.dev>
 References: <132647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132647/commits/0e0fbc6760179ce6834d1fd9a50af2c7a8b73533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132647/commits/f754109ecfdf6a2921a06fd4885de1cb818b8bee
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interestingly SDL-image exhibits both the problems of SDL-mixer and SDL-ttf
-have. How the respective fixes we apply here as well work is explained in
-1a68ebf98573291fc4a8d8e7b35ea2e74a0d6665 and
-2a8105fc58644307007f326de25b357d216d3ad7.
+A few libraries published by https://github.com/typeclasses/ have the issue
+that they have a test suite with its Main module in hegehog.hs. On darwin
+GHC can't distinguish between Hedgehog.hs and hedgehog.hs due to the case
+insensitive file system and will raise an issue about this.
 ---
- .../haskell-modules/configuration-darwin.nix         | 12 ++++++++++++
- .../patches/SDL-image-darwin-hsc.patch               |  9 +++++++++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/patches/SDL-image-darwin-hsc.patch
+ .../haskell-modules/configuration-darwin.nix      | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 6cf569c5c417..9ce12f7ff9c4 100644
+index 9ce12f7ff9c4..7ecc15fce717 100644
 --- a/pkgs/development/haskell-modules/configuration-darwin.nix
 +++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -206,6 +206,18 @@ self: super: {
-     '' + (drv.postPatch or "");
-   });
+@@ -229,4 +229,19 @@ self: super: {
+   # Work around SDL_main.h redefining main to SDL_main
+   SDL-ttf = appendPatch super.SDL-ttf ./patches/SDL-ttf-darwin-hsc.patch;
  
-+  SDL-image = overrideCabal super.SDL-image (drv: {
-+    # Prevent darwin-specific configuration code path being taken
-+    # which doesn't work with nixpkgs' SDL libraries
-+    postPatch = ''
-+      substituteInPlace configure --replace xDarwin noDarwinSpecialCasing
-+    '' + (drv.postPatch or "");
-+    patches = [
-+      # Work around SDL_main.h redefining main to SDL_main
-+      ./patches/SDL-image-darwin-hsc.patch
-+    ];
-+  });
++  # Disable a bunch of test suites that fail because of darwin's case insensitive
++  # file system: When a test suite has a test suite file that has the same name
++  # as a module in scope, but in different case (e. g. hedgehog.hs and Hedgehog
++  # in scope), GHC will complain that the file name and module name differ (in
++  # the example hedgehog.hs would be Main).
++  # These failures can easily be fixed by upstream by renaming files, so we
++  # should create issues for them.
++  # https://github.com/typeclasses/aws-cloudfront-signed-cookies/issues/2
++  aws-cloudfront-signed-cookies = dontCheck super.aws-cloudfront-signed-cookies;
++  # https://github.com/typeclasses/assoc-list/issues/2
++  assoc-list = dontCheck super.assoc-list;
++  assoc-listlike = dontCheck super.assoc-listlike;
++  # https://github.com/typeclasses/dsv/issues/1
++  dsv = dontCheck super.dsv;
 +
-   # Prevent darwin-specific configuration code path being taken which
-   # doesn't work with nixpkgs' SDL libraries
-   SDL-mixer = overrideCabal super.SDL-mixer (drv: {
-diff --git a/pkgs/development/haskell-modules/patches/SDL-image-darwin-hsc.patch b/pkgs/development/haskell-modules/patches/SDL-image-darwin-hsc.patch
-new file mode 100644
-index 000000000000..74d7fca853f7
---- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/SDL-image-darwin-hsc.patch
-@@ -0,0 +1,9 @@
-+--- SDL-image-0.6.2.0/Graphics/UI/SDL/Image/Version.hsc.orig	2021-08-06 01:21:05.000000000 +0200
-++++ SDL-image-0.6.2.0/Graphics/UI/SDL/Image/Version.hsc	2021-08-06 01:21:56.000000000 +0200
-+@@ -1,4 +1,6 @@
-+ #include "SDL_image.h"
-++-- override SDL_main.h redefining main to SDL_main on darwin
-++#define main main
-+ module Graphics.UI.SDL.Image.Version
-+     ( compiledFor
-+     , linkedWith
+ }
