@@ -1,35 +1,69 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gradle: 7.1 -> 7.1.1
-Date: Wed, 04 Aug 2021 16:06:26 +0000
-Message-ID: <132680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gradle: fmt
+Date: Wed, 04 Aug 2021 16:06:27 +0000
+Message-ID: <132680.patch.8c0d0fcf86c7@nixpkgs.nixlore.dev>
+In-Reply-To: <132680@nixpkgs.nixlore.dev>
+References: <132680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132680/commits/8c0d0fcf86c71e5b997225bc8638e5359b787de1
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132680
-base-commit: 9a626cda34afad02dc1663a9e9748d3fb4a61a26
+ .../tools/build-managers/gradle/default.nix   | 32 ++++++++++---------
+ 1 file changed, 17 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 3afe88043dee..c96ca7f0e02e 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -9,8 +9,9 @@ let
+       url = "https://services.gradle.org/distributions/${name}-bin.zip";
+     };
+   };
+-in rec {
+-  gradleGen = {name, src, nativeVersion} : stdenv.mkDerivation {
++in
++rec {
++  gradleGen = { name, src, nativeVersion }: stdenv.mkDerivation {
+     inherit name src nativeVersion;
+ 
+     dontBuild = true;
+@@ -27,20 +28,21 @@ in rec {
+     '';
+ 
+     fixupPhase = if (!stdenv.isLinux) then ":" else
+-      let arch = if stdenv.is64bit then "amd64" else "i386"; in ''
+-        mkdir patching
+-        pushd patching
+-        jar xf $out/lib/gradle/lib/native-platform-linux-${arch}-${nativeVersion}.jar
+-        patchelf --set-rpath "${stdenv.cc.cc.lib}/lib:${stdenv.cc.cc.lib}/lib64" net/rubygrapefruit/platform/linux-${arch}/libnative-platform.so
+-        jar cf native-platform-linux-${arch}-${nativeVersion}.jar .
+-        mv native-platform-linux-${arch}-${nativeVersion}.jar $out/lib/gradle/lib/
+-        popd
++    let arch = if stdenv.is64bit then "amd64" else "i386"; in
++    ''
++      mkdir patching
++      pushd patching
++      jar xf $out/lib/gradle/lib/native-platform-linux-${arch}-${nativeVersion}.jar
++      patchelf --set-rpath "${stdenv.cc.cc.lib}/lib:${stdenv.cc.cc.lib}/lib64" net/rubygrapefruit/platform/linux-${arch}/libnative-platform.so
++      jar cf native-platform-linux-${arch}-${nativeVersion}.jar .
++      mv native-platform-linux-${arch}-${nativeVersion}.jar $out/lib/gradle/lib/
++      popd
+ 
+-        # The scanner doesn't pick up the runtime dependency in the jar.
+-        # Manually add a reference where it will be found.
+-        mkdir $out/nix-support
+-        echo ${stdenv.cc.cc} > $out/nix-support/manual-runtime-dependencies
+-      '';
++      # The scanner doesn't pick up the runtime dependency in the jar.
++      # Manually add a reference where it will be found.
++      mkdir $out/nix-support
++      echo ${stdenv.cc.cc} > $out/nix-support/manual-runtime-dependencies
++    '';
+ 
+     nativeBuildInputs = [ makeWrapper unzip ];
+     buildInputs = [ java ];
