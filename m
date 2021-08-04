@@ -1,37 +1,76 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs: Propagate overriden scope to emacs package in set
-Date: Wed, 04 Aug 2021 15:19:33 +0000
-Message-ID: <132674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs: Propagate overriden scope to emacs package in set
+Date: Wed, 04 Aug 2021 15:19:34 +0000
+Message-ID: <132674.patch.9bd54f586e16@nixpkgs.nixlore.dev>
+In-Reply-To: <132674@nixpkgs.nixlore.dev>
+References: <132674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132674/commits/9bd54f586e162749c4c12a454b101987cb16de5c
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This is the true fix for https://github.com/NixOS/nixpkgs/issues/130020.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @neosimsim
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132674
-base-commit: 9a626cda34afad02dc1663a9e9748d3fb4a61a26
+ pkgs/top-level/all-packages.nix   |  4 ++--
+ pkgs/top-level/emacs-packages.nix | 16 +++++++++++++---
+ 2 files changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05e18dd0b915..f5912a2e7009 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23951,8 +23951,8 @@ in
+   };
+ 
+   emacsPackagesFor = emacs: import ./emacs-packages.nix {
+-    inherit (lib) makeScope makeOverridable;
+-    inherit emacs;
++    inherit (lib) makeScope makeOverridable dontRecurseIntoAttrs;
++    emacs' = emacs;
+     pkgs' = pkgs;  # default pkgs used for bootstrapping the emacs package set
+   };
+ 
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index 3fa2d2ea5dca..9b4d700a3553 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -21,7 +21,12 @@
+   (package-initialize)
+ */
+ 
+-{ pkgs', makeScope, makeOverridable, emacs }:
++{ pkgs'
++, emacs'
++, makeScope
++, makeOverridable
++, dontRecurseIntoAttrs
++}:
+ 
+ let
+ 
+@@ -71,7 +76,12 @@ in makeScope pkgs'.newScope (self: makeOverridable ({
+   // manualPackages // { inherit manualPackages; }
+   // {
+ 
+-    inherit emacs;
++    # Propagate overriden scope
++    emacs = emacs'.overrideAttrs(old: {
++      passthru = old.passthru // {
++        pkgs = dontRecurseIntoAttrs self;
++      };
++    });
+ 
+     trivialBuild = pkgs.callPackage ../build-support/emacs/trivial.nix {
+       inherit (self) emacs;
+@@ -84,7 +94,7 @@ in makeScope pkgs'.newScope (self: makeOverridable ({
+     emacsWithPackages = emacsWithPackages { inherit pkgs lib; } self;
+     withPackages = emacsWithPackages { inherit pkgs lib; } self;
+ 
+-  }// {
++  } // {
+ 
+     # Package specific priority overrides goes here
+ 
