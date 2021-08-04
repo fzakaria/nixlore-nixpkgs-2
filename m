@@ -1,10 +1,12 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerTools.buildImage: Allow build on darwin
-Date: Wed, 04 Aug 2021 09:24:29 +0000
-Message-ID: <132640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerTools.buildImage: Allow build on darwin
+Date: Wed, 04 Aug 2021 09:24:30 +0000
+Message-ID: <132640.patch.d77fd8f5855c@nixpkgs.nixlore.dev>
+In-Reply-To: <132640@nixpkgs.nixlore.dev>
+References: <132640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132640/commits/d77fd8f5855c752adb5f960b1de14905607da6fb
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Indeed Docker can not run darwin exes, but darwin can build
 Docker images, as some users already do with buildLayeredImage.
-
-Closes #132616
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132640
-base-commit: 87dcf15706a844736e2ddb3d9cbb789bc4f24004
+ pkgs/build-support/docker/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 4bda09670abf..1001f90023ae 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -549,8 +549,6 @@ rec {
+             then tag
+             else
+               lib.head (lib.strings.splitString "-" (baseNameOf result.outPath));
+-        # Docker can't be made to run darwin binaries
+-        meta.badPlatforms = lib.platforms.darwin;
+       } ''
+         ${lib.optionalString (tag == null) ''
+           outName="$(basename "$out")"
