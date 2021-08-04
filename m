@@ -1,24 +1,35 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dwarf-fortress: 0.47.04 -> 0.47.05
-Date: Sun, 01 Aug 2021 00:22:35 +0000
-Message-ID: <114710.rc680426776@nixpkgs.nixlore.dev>
-In-Reply-To: <114710.rc680426075@nixpkgs.nixlore.dev>
-References: <114710@nixpkgs.nixlore.dev> <114710.rc680426075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-boot-builder.py: ignore profile names with invalid chars
+Date: Wed, 04 Aug 2021 17:43:56 +0000
+Message-ID: <114637.rc682829619@nixpkgs.nixlore.dev>
+In-Reply-To: <114637.patch.e2be5dc1f4f1@nixpkgs.nixlore.dev>
+References: <114637@nixpkgs.nixlore.dev> <114637.patch.e2be5dc1f4f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114710#discussion_r680426776
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114637#discussion_r682829619
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/twbt/default.nix b/pkgs/games/dwarf-fortress/twbt/default.nix
-> @@ -50,6 +50,12 @@ let
->        sha256 = "092dgp8fh1j4nqr9wbzn89ib1nhscclr8m91lfxsvg0mgn7j8xlv";
->        prerelease = true;
->      };
-> +    "0.47.05" = {
-> +      twbtRelease = "6.xx";
-> +      dfhackRelease = "0.47.05-beta1";
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+> @@ -222,9 +222,12 @@ def main():
+> [...]
+> -        if os.readlink(system_dir(*gen)) == args.default_config:
+> -            write_loader_conf(*gen)
+> +        try:
+> +            write_entry(*gen, machine_id)
+> +            if os.readlink(system_dir(*gen)) == args.default_config:
+> +                write_loader_conf(*gen)
+> +        except OSError as e:
+> +            print("ignoring profile '{}' in the list of boot entries because of the following error:\n{}".format(profile, e), file=sys.stderr)
 
-The fix seems easy: https://github.com/NixOS/nixpkgs/pull/132263
+I don't think this will ever work, because `profile` is undefined at this point...
+
+This should probably be something like:
+
+```suggestion
+            print("ignoring profile '{}' in the list of boot entries because of the following error:\n{}".format(gen[0] if gen[0] else "system", e), file=sys.stderr)
+```
+
+Fixed in https://github.com/NixOS/nixpkgs/pull/132688.
