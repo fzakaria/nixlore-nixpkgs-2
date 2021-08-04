@@ -1,30 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkShellMinimal: Create an ultra minimal nix-shell
-Date: Wed, 04 Aug 2021 17:13:18 +0000
-Message-ID: <132617.rc682807824@nixpkgs.nixlore.dev>
-In-Reply-To: <132617.patch.d6a34c27a82d@nixpkgs.nixlore.dev>
-References: <132617@nixpkgs.nixlore.dev> <132617.patch.d6a34c27a82d@nixpkgs.nixlore.dev>
+Subject: Packaging requests: Jupyter Book
+Date: Wed, 04 Aug 2021 17:14:24 +0000
+Message-ID: <132686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#discussion_r682807824
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132686
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/mkshell/minimal.nix b/pkgs/build-support/mkshell/minimal.nix
-> @@ -27,21 +28,33 @@ derivation ({
-> [...]
-> +  # binaries). By writing this to $out, Nix can find and register
-> +  # them as runtime dependencies (since Nix greps for store paths
-> +  # through $out to find them)
-> +  # https://github.com/NixOS/nixpkgs/pull/95536/files#diff-282a02cc3871874f16401347d8fadc90d59d7ab11f6a99eaa5173c3867e1a160R358
-> +  #
-> +  # For purity you generally don't want to rely on /bin/sh but since this derivation is *strictly* for a nix-shell
-> +  # we can rely on the fact that the underlying system is POSIX compliant.
-> +  # This now drops the transitive closure to effectively nothing!
+**Project description**
+"Jupyter Book is an open source project for building beautiful, publication-quality books and documents from computational material." 
 
-```suggestion
-```
+**Metadata**
 
-This described the PR, not `mkShellMinimal`.
+* homepage URL: https://jupyterbook.org/intro.html
+* source URL: https://github.com/executablebooks/jupyter-book/
+* license: bsd
+* platforms: unix, linux, darwin
+
+I've tried to package this myself, just to get a development shell working, but I think this is beyond me, in terms of complexity. [Here's my broken attempt at packaging it,](https://github.com/JonathanReeve/book-computational-literary-analysis/blob/57fa69938a2a0bfd55fdb7c03d0bd6e93973f290/jupyter-book.nix) and [here's a post on Discourse where I describe the errors I was getting](https://discourse.nixos.org/t/error-could-not-install-packages-due-to-an-oserror-errno-13-permission-denied-cmp-pyi/14316), and [here's a post on StackOverflow where I try to get help with packaging it](https://stackoverflow.com/questions/68515409/how-can-i-make-a-python-package-in-nixos?noredirect=1#comment121326466_68515409).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132686
