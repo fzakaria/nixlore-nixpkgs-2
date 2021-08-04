@@ -1,15 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zfs: add latestCompatibleLinuxPackages option
-Date: Wed, 04 Aug 2021 19:17:45 +0000
-Message-ID: <126980.c892909045@nixpkgs.nixlore.dev>
-In-Reply-To: <126980@nixpkgs.nixlore.dev>
-References: <126980@nixpkgs.nixlore.dev>
+Date: Wed, 04 Aug 2021 19:20:03 +0000
+Message-ID: <126980.rc682893939@nixpkgs.nixlore.dev>
+In-Reply-To: <126980.patch.fd7dcd2cf4ad@nixpkgs.nixlore.dev>
+References: <126980@nixpkgs.nixlore.dev> <126980.patch.fd7dcd2cf4ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126980#issuecomment-892909045
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126980#discussion_r682893939
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll resolve the conflicts then merge when ofborg is green.
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+> @@ -617,6 +617,15 @@
+>            be removed in 22.05.
+>          </para>
+>        </listitem>
+> +      <listitem>
+> +        <para>
+> +          Zfs: <literal>latestCompatibleLinuxPackges</literal> is now
+
+`latestCompatibleLinuxPackages`
