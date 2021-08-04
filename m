@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] deltachat-desktop: init at unstable-2021-08-04
-Date: Wed, 04 Aug 2021 13:17:20 +0000
-Message-ID: <130561.rc682605912@nixpkgs.nixlore.dev>
+Date: Wed, 04 Aug 2021 13:18:46 +0000
+Message-ID: <130561.rc682607127@nixpkgs.nixlore.dev>
 In-Reply-To: <130561.rc682597144@nixpkgs.nixlore.dev>
 References: <130561@nixpkgs.nixlore.dev> <130561.rc682597144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130561#discussion_r682605912
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130561#discussion_r682607127
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  desktopItems = lib.singleton (makeDesktopItem {
 
-Why not? That is the default example that is used everywhere.
+I prefer having one line less I guess.
