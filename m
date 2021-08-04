@@ -1,27 +1,22 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mkShellMinimal: Create an ultra minimal nix-shell
-Date: Wed, 04 Aug 2021 04:38:41 +0000
-Message-ID: <132617.rc682280744@nixpkgs.nixlore.dev>
-In-Reply-To: <132617.patch.d6a34c27a82d@nixpkgs.nixlore.dev>
-References: <132617@nixpkgs.nixlore.dev> <132617.patch.d6a34c27a82d@nixpkgs.nixlore.dev>
+Date: Wed, 04 Aug 2021 04:40:40 +0000
+Message-ID: <132617.rc682281375@nixpkgs.nixlore.dev>
+In-Reply-To: <132617.patch.459771518d44@nixpkgs.nixlore.dev>
+References: <132617@nixpkgs.nixlore.dev> <132617.patch.459771518d44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#discussion_r682280744
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#discussion_r682281375
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/mkshell/minimal.nix b/pkgs/build-support/mkshell/minimal.nix
-> @@ -0,0 +1,47 @@
-> +{ writeTextFile, writeScript, bash }:
-> +
-> +# A special kind of derivation that is only meant to be consumed by the
-> +# nix-shell. This differs from the traditional `mkShell` in that it is
-> +# ultra minimalist in dependencies.
-> +# It does not come with traditional stdenv (i.e. coreutils).
-> +# It's only dependency is essentially bash.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -623,6 +623,7 @@ in
+>  
+>    mkShell = callPackage ../build-support/mkshell { };
+>    mkShellNoCC = mkShell.override { stdenv = stdenvNoCC; };
+> +  minimalMkShell = callPackage ../build-support/mkshell/minimal.nix { };
 
-```suggestion
-# Its only dependency is essentially bash.
-```
+We already have `python3Minimal` and `systemdMinimal`. Maybe it should than be `mkShellMinimal` for consistency?
