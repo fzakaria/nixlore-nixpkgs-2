@@ -1,167 +1,48 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/39] haskellPackages: update list of transitively broken packages
-Date: Wed, 04 Aug 2021 10:39:35 +0000
-Message-ID: <132647.patch.d6df0aba808d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/39] haskellPackages.gtk2hs-buildtools: attempt to fix on aarch64-linux
+Date: Wed, 04 Aug 2021 10:39:36 +0000
+Message-ID: <132647.patch.31b625666e2c@nixpkgs.nixlore.dev>
 In-Reply-To: <132647@nixpkgs.nixlore.dev>
 References: <132647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132647/commits/d6df0aba808d2ea9293ba4d118c0eeab70041725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132647/commits/31b625666e2c0622b054d8e0d010e6c9fbabb69b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-hackage2nix/transitive-broken.yaml  | 11 ++---------
- pkgs/development/haskell-modules/hackage-packages.nix | 10 +---------
- 2 files changed, 3 insertions(+), 18 deletions(-)
+We employ a workaround for a GHC bug [1] which has been adopted by both
+Debian and Fedora for a eerily similar problem on ppc64le. Hopefully
+this fixes our aarch64 issue as well (untested so far). -O0 is not
+ideal, but compilation with -fllvm fails when linking (due to an
+invalid relocation and passing -fPIC wasn't enough to fix it), so
+we're stuck with this for now.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index fa5e7e5d8c57..7436b81ac79b 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -113,7 +113,6 @@ dont-distribute-packages:
-  - Forestry
-  - FormalGrammars
-  - Foster
-- - Frames-beam
-  - Frames-dsv
-  - Frank
-  - GLFW-OGL
-@@ -394,6 +393,7 @@ dont-distribute-packages:
-  - adict
-  - adp-multi-monadiccp
-  - aern2-real
-+ - aern2-real_0_2_8_0
-  - aeson-native
-  - afv
-  - agda-server
-@@ -515,7 +515,6 @@ dont-distribute-packages:
-  - bamboo-theme-mini-html5
-  - bamse
-  - bamstats
-- - base16-lens
-  - base32-bytestring
-  - base64-bytes
-  - baserock-schema
-@@ -527,11 +526,6 @@ dont-distribute-packages:
-  - bdcs
-  - bdcs-api
-  - beam-automigrate
-- - beam-migrate
-- - beam-mysql
-- - beam-newtype-field
-- - beam-postgres
-- - beam-sqlite
-  - beam-th
-  - beautifHOL
-  - bech32-th
-@@ -1588,6 +1582,7 @@ dont-distribute-packages:
-  - hs-ffmpeg
-  - hs-gen-iface
-  - hs-pkpass
-+ - hs-sdl-term-emulator
-  - hs-swisstable-hashtables-class
-  - hs2dot
-  - hsautogui
-@@ -1711,7 +1706,6 @@ dont-distribute-packages:
-  - imj-base
-  - imj-game-hamazed
-  - imj-measure-stdout
-- - imm
-  - imparse
-  - imperative-edsl-vhdl
-  - importify
-@@ -2718,7 +2712,6 @@ dont-distribute-packages:
-  - servant-streaming-docs
-  - servant-streaming-server
-  - servant-swagger-tags
-- - servant-util-beam-pg
-  - servant-waargonaut
-  - servant-zeppelin-client
-  - servant-zeppelin-server
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 950e8327d2ed..1b42b32417ec 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -6394,7 +6394,6 @@ self: {
-        ];
-        description = "A library for accessing Postgres tables as in-memory data structures";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
+[1]: https://gitlab.haskell.org/ghc/ghc/-/issues/17203
+---
+ .../haskell-modules/configuration-common.nix        | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 7c8a2534325a..4b958c997a78 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1924,4 +1924,17 @@ EOT
+   # https://github.com/emilypi/Base16/issues/9
+   base16 = dontCheck super.base16;
  
-   "Frames-dsv" = callPackage
-@@ -38375,7 +38374,6 @@ self: {
-        ];
-        description = "Optics for the Base16 library";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "base32" = callPackage
-@@ -39456,7 +39454,6 @@ self: {
-        ];
-        description = "SQL DDL support and migrations support library for Beam";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "beam-mysql" = callPackage
-@@ -39474,7 +39471,6 @@ self: {
-        ];
-        description = "Connection layer between beam and MySQL/MariaDB";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "beam-newtype-field" = callPackage
-@@ -39490,7 +39486,6 @@ self: {
-        ];
-        description = "A newtype for wrapping newtypes into beam schemas";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "beam-postgres" = callPackage
-@@ -39518,7 +39513,6 @@ self: {
-        ];
-        description = "Connection layer between beam and postgres";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "beam-sqlite" = callPackage
-@@ -39543,7 +39537,6 @@ self: {
-        ];
-        description = "Beam driver for SQLite";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "beam-th" = callPackage
-@@ -135801,6 +135794,7 @@ self: {
-        executableHaskellDepends = [ base ];
-        description = "Terminal Emulator written in Haskell, SDL2 Backend";
-        license = lib.licenses.mit;
-+       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "hs-server-starter" = callPackage
-@@ -146946,7 +146940,6 @@ self: {
-        ];
-        description = "Execute arbitrary actions for each item from RSS/Atom feeds";
-        license = lib.licenses.cc0;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "immortal_0_2_2_1" = callPackage
-@@ -236309,7 +236302,6 @@ self: {
-        testToolDepends = [ hspec-discover ];
-        description = "Implementation of servant-util primitives for beam-postgres";
-        license = lib.licenses.mpl20;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "servant-validate" = callPackage
++  # gtk2hsC2hs fails to build on certain architectures (aarch64, ppc64(le), ...)
++  # with a linker error. As a workaround, we build gtk2hs-buildtools with -O0
++  # as suggested in the GHC thread below. An alternative to this could be to use
++  # -fllvm. I haven't been able to get this to work without linker errors, though.
++  # See also:
++  # * https://gitlab.haskell.org/ghc/ghc/-/issues/17203
++  # * https://github.com/gtk2hs/gtk2hs/issues/305
++  # * https://github.com/gtk2hs/gtk2hs/issues/279
++  gtk2hs-buildtools = appendConfigureFlags super.gtk2hs-buildtools
++    (pkgs.lib.optionals (with pkgs.stdenv.hostPlatform; isAarch64 || isPowerPC) [
++      "--ghc-option=-O0"
++    ]);
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
