@@ -1,27 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_13: init at 13.0.0-rc1
-Date: Wed, 04 Aug 2021 15:18:55 +0000
-Message-ID: <132643.rc682717093@nixpkgs.nixlore.dev>
-In-Reply-To: <132643.patch.f3f86d47220e@nixpkgs.nixlore.dev>
-References: <132643@nixpkgs.nixlore.dev> <132643.patch.f3f86d47220e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs.pkgs: Propagate overriden scope to emacs package in set
+Date: Wed, 04 Aug 2021 15:19:33 +0000
+Message-ID: <132674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132643#discussion_r682717093
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132674
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/13/clang/default.nix b/pkgs/development/compilers/llvm/13/clang/default.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +    '';
-> +
-> +    outputs = [ "out" "lib" "dev" "python" ];
-> +
-> +    # Clang expects to find LLVMgold in its own prefix
-> +    postInstall = ''
-> +      if [ -e ${libllvm.lib}/lib/LLVMgold.so ]; then
-> +        ln -sv ${libllvm.lib}/lib/LLVMgold.so $lib/lib
+###### Motivation for this change
 
-Any reason not to use `clang-11-12-LLVMgold-path.patch`? See also #123551.
+This is the true fix for https://github.com/NixOS/nixpkgs/issues/130020.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @neosimsim
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132674
+base-commit: 9a626cda34afad02dc1663a9e9748d3fb4a61a26
