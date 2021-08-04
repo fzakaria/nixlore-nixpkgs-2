@@ -1,27 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plata-theme: 0.9.8 -> 0.9.9
-Date: Tue, 03 Aug 2021 21:41:57 +0000
-Message-ID: <101093.rc682121916@nixpkgs.nixlore.dev>
-In-Reply-To: <101093.rc682022103@nixpkgs.nixlore.dev>
-References: <101093@nixpkgs.nixlore.dev> <101093.rc682022103@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon: Settings - About: NixOS logo missing
+Date: Wed, 04 Aug 2021 19:35:46 +0000
+Message-ID: <101221.closed.1628105746@nixpkgs.nixlore.dev>
+In-Reply-To: <101221@nixpkgs.nixlore.dev>
+References: <101221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101093#discussion_r682121916
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101221
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/plata/default.nix b/pkgs/data/themes/plata/default.nix
-> @@ -42,13 +40,12 @@ stdenv.mkDerivation rec {
-> [...]
->    ++ lib.optional telegramSupport zip;
->  
-> -  buildInputs = [
-> -    gdk-pixbuf
-> -    librsvg
-> +  # GTK2 engines must be on the system path at runtime to be loaded.
-> +  propagatedUserEnvPkgs = [
-> +    gtk2
-
-And probably `gtk_engines` instead of `gtk2`.
+Closed.
