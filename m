@@ -1,27 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcan: 0.6.1pre1+unstable=2021-07-10 -> 0.6.1pre1+unstable=2021-07-30
-Date: Wed, 04 Aug 2021 20:33:22 +0000
-Message-ID: <132261.rc682939147@nixpkgs.nixlore.dev>
-In-Reply-To: <132261.rc682698992@nixpkgs.nixlore.dev>
-References: <132261@nixpkgs.nixlore.dev> <132261.rc682698992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mgba: 0.9.0 -> 0.9.2
+Date: Wed, 04 Aug 2021 20:35:09 +0000
+Message-ID: <132279.rc682940319@nixpkgs.nixlore.dev>
+In-Reply-To: <132279.rc682697718@nixpkgs.nixlore.dev>
+References: <132279@nixpkgs.nixlore.dev> <132279.rc682697718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132261#discussion_r682939147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132279#discussion_r682940319
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/arcan/wrapper.nix b/pkgs/desktops/arcan/wrapper.nix
-> @@ -20,9 +20,10 @@ symlinkJoin rec {
+> diff --git a/pkgs/misc/emulators/mgba/default.nix b/pkgs/misc/emulators/mgba/default.nix
+> @@ -59,9 +48,21 @@ in stdenv.mkDerivation rec {
 > [...]
-> -        --set ARCAN_STATEBASEPATH "\$HOME/.arcan/resources/savestates/"
-> +        --set ARCAN_SCRIPTPATH "${placeholder "out"}/share/arcan/scripts/"
->      done
->    '';
->  }
->  # TODO: set ARCAN_FONTPATH to a set of fonts that can be provided in a parameter
-> +# TODO: set ARCAN_STATEBASEPATH to $HOME/.arcan/resources/savestates/ - possibly
-> +# via a suitable script
+> +      genericName = "Game Boy Advance Emulator";
+> +      categories = "Game;Emulator;";
+> +      startupNotify = "false";
+> +    };
+> +  in
+> +    ''
+> +      cp -r ${desktopItem}/share/applications $out/share
+> +    '';
 
-I set Emacs to break long lines here.
+Legacy code. I didn't remember to update this at the time.
