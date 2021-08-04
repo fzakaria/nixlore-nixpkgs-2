@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "stites" <stites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: wget-1.21.1: 1 advisory [6.1]
-Date: Tue, 03 Aug 2021 07:04:15 +0000
-Message-ID: <128433.c891591048@nixpkgs.nixlore.dev>
-In-Reply-To: <128433@nixpkgs.nixlore.dev>
-References: <128433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tt-rss: 2021-01-29 -> 2021-06-23 and modules/tt-rss: updated config.php creation
+Date: Wed, 04 Aug 2021 14:15:01 +0000
+Message-ID: <128141.c892695888@nixpkgs.nixlore.dev>
+In-Reply-To: <128141@nixpkgs.nixlore.dev>
+References: <128141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128433#issuecomment-891591048
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128141#issuecomment-892695888
+X-GitHub-Login: stites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're current on wget 1.21.1 (https://github.com/NixOS/nixpkgs/blob/677dc1b93b3c33f66ea66444516baf3c3e2d0aad/pkgs/tools/networking/wget/default.nix) and it appears that 1.21.1 is still the latest wget release at the time of writing. So not much we can do?
+New to installing tt-rss, but did an upgrade to avoid https://community.tt-rss.org/t/unsupported-feed-type-for-default-tt-rss-community-feed/4853.
+
+I'm still getting `Exception while creating PDO object:SQLSTATE[08006] [7] FATAL:  database "host=db" does not exist` after rebooting this box. Would anyone have suggestions on how to fix this?
