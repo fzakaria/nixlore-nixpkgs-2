@@ -1,21 +1,19 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkShellMinimal: Create an ultra minimal nix-shell
-Date: Wed, 04 Aug 2021 22:32:11 +0000
-Message-ID: <132617.c893017971@nixpkgs.nixlore.dev>
-In-Reply-To: <132617@nixpkgs.nixlore.dev>
-References: <132617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byacc: 20210619 -> 20210802
+Date: Wed, 04 Aug 2021 22:35:59 +0000
+Message-ID: <132661.r722793705@nixpkgs.nixlore.dev>
+In-Reply-To: <132661@nixpkgs.nixlore.dev>
+References: <132661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#issuecomment-893017971
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132661#pullrequestreview-722793705
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you also plan to support `inputsFrom` (and potential other features that I am unaware of) from `mkShell`?
+Approved.
 
-No. I'd like the feature set to be very minimal. I think expanding out a dependency list from a given package can be handled by a library function instead.
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
 
-I see the necessary support: $PATH, environment variables and maybe hooks.
-
-Other support should be composable ontop of this minimal shell implementation.
+Reviewed-by: risicle <risicle@users.noreply.github.com>
