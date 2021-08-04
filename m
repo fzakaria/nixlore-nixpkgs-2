@@ -1,45 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glimpse: add graphviz as runtime dependency
-Date: Wed, 04 Aug 2021 19:40:29 +0000
-Message-ID: <132682.c892923248@nixpkgs.nixlore.dev>
-In-Reply-To: <132682@nixpkgs.nixlore.dev>
-References: <132682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openipmi: add new package
+Date: Wed, 04 Aug 2021 19:40:31 +0000
+Message-ID: <132598.rc682906522@nixpkgs.nixlore.dev>
+In-Reply-To: <132598.rc682620928@nixpkgs.nixlore.dev>
+References: <132598@nixpkgs.nixlore.dev> <132598.rc682620928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132682#issuecomment-892923248
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132598#discussion_r682906522
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132682` at 8d67153d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/system/openipmi/default.nix b/pkgs/tools/system/openipmi/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "mirror://sourceforge/openipmi/${pname}-${version}.tar.gz";
+> +    sha256 = "05wpkn74nxqp5p6sa2yaf2ajrh8b0gfkb7y4r86lnigz4rvz6lkh";
+> +  };
+> +
+> +  buildInputs = [ popt python ncurses readline ];
+> +  outputs = [ "dev" "bin" "out" "man" ];
 
-  2 packages built successfully:
-
-- glimpse (glimpsePlugins.gimp)
-- glimpsePlugins.gimplensfun
-
---------
-
-Result of `nixpkgs-review pr 132682` at 8d67153d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- glimpsePlugins.texturize <https://gist.github.com/ad82c0b5006f16a156d8a24a26914f54>
-
-  11 packages built successfully:
-
-- glimpse (glimpsePlugins.gimp)
-- glimpse-with-plugins
-- glimpsePlugins.exposureBlend
-- glimpsePlugins.farbfeld
-- glimpsePlugins.fourier
-- glimpsePlugins.gap
-- glimpsePlugins.gimplensfun
-- glimpsePlugins.lightning
-- glimpsePlugins.lqrPlugin
-- glimpsePlugins.resynthesizer
-- glimpsePlugins.waveletSharpen
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+No _in-nixpkgs_ consumers.
