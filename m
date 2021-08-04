@@ -1,39 +1,35 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.helbling@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/systemd-boot: fix conditional, undefined variable
-Date: Wed, 04 Aug 2021 17:42:23 +0000
-Message-ID: <132688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/systemd-boot: fix profile conditional
+Date: Wed, 04 Aug 2021 17:42:24 +0000
+Message-ID: <132688.patch.18d47995d802@nixpkgs.nixlore.dev>
+In-Reply-To: <132688@nixpkgs.nixlore.dev>
+References: <132688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132688/commits/18d47995d8027da951a06030ba0d9268c4cec221
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was tinkering with `systemd-boot-builder.py` and noticed these two oddities. See the individual commits for rationale / reasoning.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Prior to this change, the conditional would always be true for the system
+profile because `prof` would contain `"system"`, whereas everywhere else that
+considers the system profile uses `None`.
 ---
+ .../system/boot/loader/systemd-boot/systemd-boot-builder.py    | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-N.B.: I don't actually use profiles, so if somebody who does could test this and report back, that would fantastic...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/132688
-base-commit: 04b8bee53bc289d11c41b2259885ce54ca18ba2f
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 7134b4321630..cfedabc6d6a3 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -162,7 +162,8 @@ def remove_old_entries(gens: List[Tuple[Optional[str], int]]) -> None:
+             else:
+                 prof = "system"
+             gen_number = int(rex_generation.sub(r"\1", path))
+-            if not (prof, gen_number) in gens:
++            profile = prof if prof != "system" else None
++            if not (profile, gen_number) in gens:
+                 os.unlink(path)
+         except ValueError:
+             pass
