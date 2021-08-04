@@ -1,27 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deltachat-desktop: init at unstable-2021-08-04
-Date: Wed, 04 Aug 2021 13:18:46 +0000
-Message-ID: <130561.rc682607127@nixpkgs.nixlore.dev>
-In-Reply-To: <130561.rc682597144@nixpkgs.nixlore.dev>
-References: <130561@nixpkgs.nixlore.dev> <130561.rc682597144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.subprocess-tee: init at 0.3.2
+Date: Wed, 04 Aug 2021 13:29:35 +0000
+Message-ID: <130576.rc682616611@nixpkgs.nixlore.dev>
+In-Reply-To: <130576.patch.e46127fb1c9d@nixpkgs.nixlore.dev>
+References: <130576@nixpkgs.nixlore.dev> <130576.patch.e46127fb1c9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130561#discussion_r682607127
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130576#discussion_r682616611
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-> @@ -0,0 +1,85 @@
+> diff --git a/pkgs/development/python-modules/subprocess-tee/default.nix b/pkgs/development/python-modules/subprocess-tee/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +    ln -s $out/lib/node_modules/deltachat-desktop/build/icon.png \
-> +      $out/share/icons/hicolor/scalable/apps/deltachat.png
+> +  version = "0.3.2";
 > +
-> +    makeWrapper ${electron}/bin/electron $out/bin/deltachat \
-> +      --add-flags $out/lib/node_modules/deltachat-desktop
-> +  '';
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "01b0z8mcm568v9carhi0py1hs34wrbnlzyvdmhqzipql407kdpk2";
+> +  };
 > +
-> +  desktopItems = lib.singleton (makeDesktopItem {
+> +  propagatedBuildInputs = [
 
-I prefer having one line less I guess.
+```suggestion
+  nativeBuildInputs = [
+```
