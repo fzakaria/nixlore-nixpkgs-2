@@ -1,81 +1,37 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromiumDev: Fix the build
-Date: Wed, 04 Aug 2021 15:56:05 +0000
-Message-ID: <132678.patch.1e372f400479@nixpkgs.nixlore.dev>
-In-Reply-To: <132678@nixpkgs.nixlore.dev>
-References: <132678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] roswell: 21.01.14.108 -> 21.06.14.110
+Date: Wed, 04 Aug 2021 16:01:59 +0000
+Message-ID: <132679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132678/commits/1e372f40047912013568d731208655bd9dab526c
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132679
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I've only tested this with llvmPackages_git but it should work
-with llvmPackages_13 as well.
+The core is now loaded from an image which is specific to the
+derivation version and should not cause errors like `ore was built for runtime "-nixbld-2021-07-18-00-37-37" but this is "-nixbld-2021-07-24-18-10-15"`.
 
-fieldtrial_testing_like_official_build was renamed to
-disable_fieldtrial_testing_config:
-https://github.com/chromium/chromium/commit/486e9d58c0980be0d50054064e0b7d79446de071
+###### Motivation for this change
+Update ros.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/chromium/common.nix            |  5 ++++-
- .../networking/browsers/chromium/default.nix           | 10 +++++-----
- 2 files changed, 9 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 777e5148e401..ee506b3faade 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -267,7 +267,6 @@ let
-       clang_use_chrome_plugins = false;
-       blink_symbol_level = 0;
-       symbol_level = 0;
--      fieldtrial_testing_like_official_build = true;
- 
-       # Google API key, see: https://www.chromium.org/developers/how-tos/api-keys
-       # Note: The API key is for NixOS/nixpkgs use ONLY.
-@@ -288,6 +287,10 @@ let
-       enable_widevine = true;
-       # Provides the enable-webrtc-pipewire-capturer flag to support Wayland screen capture:
-       rtc_use_pipewire = true;
-+    } // optionalAttrs (!chromiumVersionAtLeast "94") {
-+      fieldtrial_testing_like_official_build = true;
-+    } // optionalAttrs (chromiumVersionAtLeast "94") {
-+      disable_fieldtrial_testing_config = true;
-     } // optionalAttrs proprietaryCodecs {
-       # enable support for the H.264 codec
-       proprietary_codecs = true;
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index c7be4663bbec..c157b64de648 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -1,5 +1,5 @@
- { newScope, config, stdenv, fetchurl, makeWrapper
--, llvmPackages_11, llvmPackages_12, ed, gnugrep, coreutils, xdg-utils
-+, llvmPackages_12, llvmPackages_13, ed, gnugrep, coreutils, xdg-utils
- , glib, gtk3, gnome, gsettings-desktop-schemas, gn, fetchgit
- , libva, pipewire, wayland
- , gcc, nspr, nss, runCommand
-@@ -19,7 +19,7 @@
- }:
- 
- let
--  llvmPackages = llvmPackages_11;
-+  llvmPackages = llvmPackages_12;
-   stdenv = llvmPackages.stdenv;
- 
-   callPackage = newScope chromium;
-@@ -38,9 +38,9 @@ let
-           inherit (upstream-info.deps.gn) url rev sha256;
-         };
-       });
--    } // lib.optionalAttrs (lib.versionAtLeast upstream-info.version "90") {
--      llvmPackages = llvmPackages_12;
--      stdenv = llvmPackages_12.stdenv;
-+    } // lib.optionalAttrs (lib.versionAtLeast upstream-info.version "94") rec {
-+      llvmPackages = llvmPackages_13;
-+      stdenv = llvmPackages.stdenv;
-     });
- 
-     browser = callPackage ./browser.nix { inherit channel enableWideVine ungoogled; };
+GitHub: https://github.com/NixOS/nixpkgs/pull/132679
+base-commit: 9b26b6aaca39953fc25be33472ab0fb719e882da
