@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qtkeychain: 0.9.1 -> 0.12.0
-Date: Wed, 04 Aug 2021 14:50:27 +0000
-Message-ID: <132457.rc682691089@nixpkgs.nixlore.dev>
-In-Reply-To: <132457.patch.e6a3b8597ac9@nixpkgs.nixlore.dev>
-References: <132457@nixpkgs.nixlore.dev> <132457.patch.e6a3b8597ac9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libprotobuf-mutator: init at 1.0
+Date: Wed, 04 Aug 2021 14:50:39 +0000
+Message-ID: <132488.rc682691253@nixpkgs.nixlore.dev>
+In-Reply-To: <132488.rc682097861@nixpkgs.nixlore.dev>
+References: <132488@nixpkgs.nixlore.dev> <132488.rc682097861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132457#discussion_r682691089
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132488#discussion_r682691253
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qtkeychain/default.nix b/pkgs/development/libraries/qtkeychain/default.nix
-> @@ -1,27 +1,24 @@
+> diff --git a/pkgs/development/libraries/libprotobuf-mutator/default.nix b/pkgs/development/libraries/libprotobuf-mutator/default.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, qtbase, qttools
->  , darwin ? null
->  , libsecret
->  }:
->  
-> -assert withQt5 -> qtbase != null;
-> -assert withQt5 -> qttools != null;
->  assert stdenv.isDarwin -> darwin != null;
+> +    sha256 = "sha256-E4EL0c/v1IAZ7nDQQFRflls5BG5juUfq0ztTBuAGDXk=";
+> +  };
+> +
+> +  patches = [ ./local_googletest.patch ];
+> +
+> +  postPatch = ''
+> +    # Remove examples as they require to pull external repositories.
+> +    rm -R examples/
 
-```suggestion
-```
+i was talking about solaris. ;-) that's the great thing about unix standards, there's so many to choose from
