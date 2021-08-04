@@ -1,27 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.embrace: init at 4.0.0
-Date: Wed, 04 Aug 2021 16:33:54 +0000
-Message-ID: <131425.rc682779252@nixpkgs.nixlore.dev>
-In-Reply-To: <131425.rc682700418@nixpkgs.nixlore.dev>
-References: <131425@nixpkgs.nixlore.dev> <131425.rc682700418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-icons: fix icons not installed when documentation disabled
+Date: Wed, 04 Aug 2021 19:35:46 +0000
+Message-ID: <131305.merged.1628105746@nixpkgs.nixlore.dev>
+In-Reply-To: <131305@nixpkgs.nixlore.dev>
+References: <131305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131425#discussion_r682779252
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131305
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/embrace/default.nix b/pkgs/development/python-modules/embrace/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "embrace-sql";
-> +    rev = "v${version}-release";
-> +    sha256 = "sha256-G/7FeKlMbOWobQOpD7/0JiTFpf8oWZ1TxPpDS9wrKMo=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ sqlparse wrapt ];
-> +  checkInputs = [ pytestCheckHook ];
-> +  pythonImportsCheck = [ pname ];
-
-Amended.
+Merged into master as 872111e9d29c96c8116a5fbf81b2f2dd52b39c5b.
