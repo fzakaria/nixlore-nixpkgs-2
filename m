@@ -1,35 +1,48 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/binfmt: add interpreter path to sandbox
-Date: Wed, 04 Aug 2021 19:54:30 +0000
-Message-ID: <132694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/binfmt: add interpreter path to sandbox
+Date: Wed, 04 Aug 2021 19:54:31 +0000
+Message-ID: <132694.patch.873074ac6024@nixpkgs.nixlore.dev>
+In-Reply-To: <132694@nixpkgs.nixlore.dev>
+References: <132694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132694/commits/873074ac6024a36f828f6e44f0c004607e93cba7
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The emulator is set under binfmt.registrations, and it could be overridden by the user - so here we should make sure the correct path is added to the sandbox.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132694
-base-commit: 2abf40d9b5bfaa49898af7b18b69a86247c29f2c
+ nixos/modules/system/boot/binfmt.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+index 87e66f73be0e..e8d63445b44f 100644
+--- a/nixos/modules/system/boot/binfmt.nix
++++ b/nixos/modules/system/boot/binfmt.nix
+@@ -281,7 +281,7 @@ in {
+   config = {
+     boot.binfmt.registrations = builtins.listToAttrs (map (system: {
+       name = system;
+-      value = let
++      value = { config, ... }: let
+         interpreter = getEmulator system;
+         qemuArch = getQemuArch system;
+ 
+@@ -292,13 +292,13 @@ in {
+         in
+           if preserveArgvZero then "${wrapper}/bin/${wrapperName}"
+           else interpreter;
+-      in {
++      in ({
+         inherit preserveArgvZero;
+ 
+         interpreter = interpreterReg;
+         wrapInterpreterInShell = !preserveArgvZero;
+-        interpreterSandboxPath = dirOf (dirOf interpreterReg);
+-      } // (magics.${system} or (throw "Cannot create binfmt registration for system ${system}"));
++        interpreterSandboxPath = dirOf (dirOf config.interpreter);
++      } // (magics.${system} or (throw "Cannot create binfmt registration for system ${system}")));
+     }) cfg.emulatedSystems);
+     nix.settings = lib.mkIf (cfg.emulatedSystems != []) {
+       extra-platforms = cfg.emulatedSystems ++ lib.optional pkgs.stdenv.hostPlatform.isx86_64 "i686-linux";
