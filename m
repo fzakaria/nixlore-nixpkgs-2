@@ -1,29 +1,27 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dosage: 2018.04.08 -> 2.17
-Date: Wed, 04 Aug 2021 20:03:16 +0000
-Message-ID: <132535.rc682920511@nixpkgs.nixlore.dev>
-In-Reply-To: <132535.rc682870655@nixpkgs.nixlore.dev>
-References: <132535@nixpkgs.nixlore.dev> <132535.rc682870655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qtkeychain: 0.9.1 -> 0.12.0
+Date: Wed, 04 Aug 2021 20:06:15 +0000
+Message-ID: <132457.rc682922188@nixpkgs.nixlore.dev>
+In-Reply-To: <132457.rc682691372@nixpkgs.nixlore.dev>
+References: <132457@nixpkgs.nixlore.dev> <132457.rc682691372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132535#discussion_r682920511
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132457#discussion_r682922188
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/dosage/default.nix b/pkgs/applications/graphics/dosage/default.nix
-> @@ -1,18 +1,16 @@
+> diff --git a/pkgs/development/libraries/qtkeychain/default.nix b/pkgs/development/libraries/qtkeychain/default.nix
+> @@ -1,27 +1,24 @@
 > [...]
-> +  src = python3Packages.fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0vmxgn9wd3j80hp4gr5iq06jrl4gryz5zgfdd2ah30d12sfcfig0";
+> -    sha256 = "0h4wgngn2yl35hapbjs24amkjfbzsvnna4ixfhn87snjnq5lmjbc"; # v0.9.1
+> +    sha256 = "0gi1nx4bcc1vwfw41cif3xi2i59229vy0kc2r5959d8n6yv31kfr"; # v0.9.1
 >    };
-> -  checkInputs = with python3Packages; [ pytest responses ];
-> -  propagatedBuildInputs = with python3Packages; [ colorama lxml requests pbr setuptools ];
-> +
-> +  checkInputs = with python3Packages; [ pytest pytest-xdist responses ];
+>  
+>    dontWrapQtApps = true;
+>  
+> -  patches = (if withQt5 then [] else [ ./0001-Fixes-build-with-Qt4.patch ]) ++ (if stdenv.isDarwin then [ ./0002-Fix-install-name-Darwin.patch ] else []);
+> +  patches = lib.optional stdenv.isDarwin ./0002-Fix-install-name-Darwin.patch;
 
-Done, not sure whether just including it in the checkInputs is enough.
-
-I've also been thinking this expression might fit better under pythonPackages but I'm not sure what the policy here is.
+yes, good idea, thanks
