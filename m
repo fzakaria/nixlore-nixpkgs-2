@@ -1,17 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/security/sgx: init
-Date: Tue, 03 Aug 2021 23:18:07 +0000
-Message-ID: <129432.r721703925@nixpkgs.nixlore.dev>
-In-Reply-To: <129432@nixpkgs.nixlore.dev>
-References: <129432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: 1.12.1 -> 1.12.2
+Date: Wed, 04 Aug 2021 03:05:34 +0000
+Message-ID: <129094.c892324163@nixpkgs.nixlore.dev>
+In-Reply-To: <129094@nixpkgs.nixlore.dev>
+References: <129094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432#pullrequestreview-721703925
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129094#issuecomment-892324163
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for your work (and also @sbellem)! Looking forward to having this merged.
+closed by #131769
