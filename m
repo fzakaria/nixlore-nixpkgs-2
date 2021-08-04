@@ -1,42 +1,57 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.86.1 -> 0.87.0
-Date: Wed, 04 Aug 2021 07:28:11 +0000
-Message-ID: <132628.patch.ba3748d15c14@nixpkgs.nixlore.dev>
-In-Reply-To: <132628@nixpkgs.nixlore.dev>
-References: <132628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.neoscroll-nvim: init at 2021-07-23
+Date: Wed, 04 Aug 2021 07:38:00 +0000
+Message-ID: <132609.c892437364@nixpkgs.nixlore.dev>
+In-Reply-To: <132609@nixpkgs.nixlore.dev>
+References: <132609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132628/commits/ba3748d15c14f4f3de5fb62fef9d687c69899354
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132609#issuecomment-892437364
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 132609` at d612a2ff run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 42d3985244b1..fe264bc07b47 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.86.1";
-+  version = "0.87.0";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2tCR4iabTLD9SynXjUM7+zNsFCCAa/n88brPnZ1DQ0Q=";
-+    sha256 = "sha256-2I1PDxbqtaOOlVbr7zhuawaFrFWM/PYt5QJm3N74Noc=";
-   };
- 
--  vendorSha256 = "sha256-ZIGw349m6k8qqrzUN/oYV/HrgBvfOo/ovjo1SUDRmyk=";
-+  vendorSha256 = "sha256-0pkQ+VcmK2XLaQ2XJHh5/QftSdud6Eo1nlBK+L92xKU=";
- 
-   doCheck = false;
- 
+  16 packages built successfully:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.conjure
+- vimPlugins.fastfold
+- vimPlugins.friendly-snippets
+- vimPlugins.gitsigns-nvim
+- vimPlugins.neoscroll-nvim
+- vimPlugins.nvim-bufferline-lua
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-highlite
+- vimPlugins.vim-bazel
+- vimPlugins.vim-codefmt
+- vimPlugins.vim-fireplace
+- vimPlugins.vim-maktaba
+- vimPlugins.vim-tpipeline
+- vimPlugins.vimspector
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
