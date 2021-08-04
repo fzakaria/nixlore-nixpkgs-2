@@ -1,15 +1,20 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.9297 -> 9.0.9355
-Date: Wed, 04 Aug 2021 05:56:52 +0000
-Message-ID: <132579.c892385201@nixpkgs.nixlore.dev>
-In-Reply-To: <132579@nixpkgs.nixlore.dev>
-References: <132579@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.05]_qarte:_4.6.0_=E2=86=92_4.1?= =?utf-8?q?2.0?=
+Date: Wed, 04 Aug 2021 06:03:26 +0000
+Message-ID: <132622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132579#issuecomment-892385201
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132622
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like only failing for aarch64?
+Bot-based backport to `release-21.05`, triggered by a label in #132321.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132622
+base-commit: 3e83eba07291d17c16a02fe359199a0474a016ca
