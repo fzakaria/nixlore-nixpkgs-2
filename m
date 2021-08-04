@@ -1,15 +1,15 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.evdi: unstable-2021-06-11 -> unstable-2021-07-07
-Date: Wed, 04 Aug 2021 14:26:50 +0000
-Message-ID: <132599.c892705384@nixpkgs.nixlore.dev>
-In-Reply-To: <132599@nixpkgs.nixlore.dev>
-References: <132599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wordpress: caddy support
+Date: Wed, 04 Aug 2021 14:27:38 +0000
+Message-ID: <132663.c892706022@nixpkgs.nixlore.dev>
+In-Reply-To: <132663@nixpkgs.nixlore.dev>
+References: <132663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132599#issuecomment-892705384
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132663#issuecomment-892706022
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, nevermind, I’m too late :slightly_smiling_face:
+Don't know how to fix the NixOS manual checks :(
