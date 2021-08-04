@@ -1,35 +1,56 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] factorio: 1.1.35 -> 1.1.37
-Date: Wed, 04 Aug 2021 16:38:05 +0000
-Message-ID: <132684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] factorio: 1.1.35 -> 1.1.36
+Date: Wed, 04 Aug 2021 16:38:06 +0000
+Message-ID: <132684.patch.0c2e21bc2b6b@nixpkgs.nixlore.dev>
+In-Reply-To: <132684@nixpkgs.nixlore.dev>
+References: <132684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132684/commits/0c2e21bc2b6b332ba00217812554290170db7593
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://wiki.factorio.com/Version_history/1.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132684
-base-commit: be80ad61d085dc0b88681b21a5da2792e7719f06
+ pkgs/games/factorio/versions.json | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
+index 98c58191f164..8a5a4d3899a5 100644
+--- a/pkgs/games/factorio/versions.json
++++ b/pkgs/games/factorio/versions.json
+@@ -10,12 +10,12 @@
+         "version": "1.1.36"
+       },
+       "stable": {
+-        "name": "factorio_alpha_x64-1.1.35.tar.xz",
++        "name": "factorio_alpha_x64-1.1.36.tar.xz",
+         "needsAuth": true,
+-        "sha256": "1svjjpyffdrmll1b3icsrikfi4v2r1z6j7iqq0v36iq0zw7vw3bk",
++        "sha256": "1x9a2lv6zbqawqlxg8bcbx04hjy0pq40macfa4sqi8w6h14wgww8",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.35/alpha/linux64",
+-        "version": "1.1.35"
++        "url": "https://factorio.com/get-download/1.1.36/alpha/linux64",
++        "version": "1.1.36"
+       }
+     },
+     "demo": {
+@@ -46,12 +46,12 @@
+         "version": "1.1.36"
+       },
+       "stable": {
+-        "name": "factorio_headless_x64-1.1.35.tar.xz",
++        "name": "factorio_headless_x64-1.1.36.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0xpiw89ad6cfpc576g5jpsyzwjncs3jrx01056p52wj01747fm94",
++        "sha256": "1s8g030xp5nrlmnn21frrd8n4nd7jjmb5hbpj1vhxjrk6vpijh24",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.35/headless/linux64",
+-        "version": "1.1.35"
++        "url": "https://factorio.com/get-download/1.1.36/headless/linux64",
++        "version": "1.1.36"
+       }
+     }
+   }
