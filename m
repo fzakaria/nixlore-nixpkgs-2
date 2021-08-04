@@ -1,102 +1,81 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium: get-commit-message.py: Support specifying a version
-Date: Wed, 04 Aug 2021 15:56:04 +0000
-Message-ID: <132678.patch.9bc2d82b5554@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chromiumDev: Fix the build
+Date: Wed, 04 Aug 2021 15:56:05 +0000
+Message-ID: <132678.patch.1e372f400479@nixpkgs.nixlore.dev>
 In-Reply-To: <132678@nixpkgs.nixlore.dev>
 References: <132678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132678/commits/9bc2d82b55549f0786f729fdc080335d8aa4a8a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132678/commits/1e372f40047912013568d731208655bd9dab526c
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the usage from update.py more robust.
-It also adds a workaround for [0] which currently lacks a title.
+Note: I've only tested this with llvmPackages_git but it should work
+with llvmPackages_13 as well.
 
-[0]: https://chromereleases.googleblog.com/2021/08/the-stable-channel-has-been-updated-to.html
+fieldtrial_testing_like_official_build was renamed to
+disable_fieldtrial_testing_config:
+https://github.com/chromium/chromium/commit/486e9d58c0980be0d50054064e0b7d79446de071
 ---
- .../browsers/chromium/get-commit-message.py   | 25 +++++++++++++++----
- .../networking/browsers/chromium/update.py    | 10 ++------
- 2 files changed, 22 insertions(+), 13 deletions(-)
+ .../networking/browsers/chromium/common.nix            |  5 ++++-
+ .../networking/browsers/chromium/default.nix           | 10 +++++-----
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
-index 7a91b74c83d5..b0fbe20db8ef 100755
---- a/pkgs/applications/networking/browsers/chromium/get-commit-message.py
-+++ b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
-@@ -2,8 +2,10 @@
- #!nix-shell -i python3 -p python3Packages.feedparser python3Packages.requests
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 777e5148e401..ee506b3faade 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -267,7 +267,6 @@ let
+       clang_use_chrome_plugins = false;
+       blink_symbol_level = 0;
+       symbol_level = 0;
+-      fieldtrial_testing_like_official_build = true;
  
- # This script prints the Git commit message for stable channel updates.
-+# Usage: ./get-commit-message.py [version]
+       # Google API key, see: https://www.chromium.org/developers/how-tos/api-keys
+       # Note: The API key is for NixOS/nixpkgs use ONLY.
+@@ -288,6 +287,10 @@ let
+       enable_widevine = true;
+       # Provides the enable-webrtc-pipewire-capturer flag to support Wayland screen capture:
+       rtc_use_pipewire = true;
++    } // optionalAttrs (!chromiumVersionAtLeast "94") {
++      fieldtrial_testing_like_official_build = true;
++    } // optionalAttrs (chromiumVersionAtLeast "94") {
++      disable_fieldtrial_testing_config = true;
+     } // optionalAttrs proprietaryCodecs {
+       # enable support for the H.264 codec
+       proprietary_codecs = true;
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index c7be4663bbec..c157b64de648 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -1,5 +1,5 @@
+ { newScope, config, stdenv, fetchurl, makeWrapper
+-, llvmPackages_11, llvmPackages_12, ed, gnugrep, coreutils, xdg-utils
++, llvmPackages_12, llvmPackages_13, ed, gnugrep, coreutils, xdg-utils
+ , glib, gtk3, gnome, gsettings-desktop-schemas, gn, fetchgit
+ , libva, pipewire, wayland
+ , gcc, nspr, nss, runCommand
+@@ -19,7 +19,7 @@
+ }:
  
- import re
-+import sys
- import textwrap
+ let
+-  llvmPackages = llvmPackages_11;
++  llvmPackages = llvmPackages_12;
+   stdenv = llvmPackages.stdenv;
  
- from collections import OrderedDict
-@@ -13,19 +15,29 @@ import requests
+   callPackage = newScope chromium;
+@@ -38,9 +38,9 @@ let
+           inherit (upstream-info.deps.gn) url rev sha256;
+         };
+       });
+-    } // lib.optionalAttrs (lib.versionAtLeast upstream-info.version "90") {
+-      llvmPackages = llvmPackages_12;
+-      stdenv = llvmPackages_12.stdenv;
++    } // lib.optionalAttrs (lib.versionAtLeast upstream-info.version "94") rec {
++      llvmPackages = llvmPackages_13;
++      stdenv = llvmPackages.stdenv;
+     });
  
- feed = feedparser.parse('https://chromereleases.googleblog.com/feeds/posts/default')
- html_tags = re.compile(r'<[^>]+>')
-+target_version = sys.argv[1] if len(sys.argv) == 2 else None
- 
- for entry in feed.entries:
--    if entry.title != 'Stable Channel Update for Desktop':
--        continue
-     url = requests.get(entry.link).url.split('?')[0]
-+    if entry.title != 'Stable Channel Update for Desktop':
-+        if target_version and entry.title == '':
-+            # Workaround for a special case (Chrome Releases bug?):
-+            if not 'the-stable-channel-has-been-updated-to' in url:
-+                continue
-+        else:
-+            continue
-     content = entry.content[0].value
-     content = html_tags.sub('', content)  # Remove any HTML tags
-     if re.search(r'Linux', content) is None:
-         continue
-     #print(url)  # For debugging purposes
-     version = re.search(r'\d+(\.\d+){3}', content).group(0)
--    print('chromium: TODO -> ' + version)
--    print('\n' + url)
-+    if target_version:
-+        if version != target_version:
-+            continue
-+    else:
-+        print('chromium: TODO -> ' + version + '\n')
-+    print(url)
-     if fixes := re.search(r'This update includes .+ security fixes\.', content).group(0):
-         zero_days = re.search(r'Google is aware( of reports)? that .+ in the wild\.', content)
-         if zero_days:
-@@ -35,4 +47,7 @@ for entry in feed.entries:
-         cve_list = list(OrderedDict.fromkeys(cve_list))  # Remove duplicates but preserve the order
-         cve_string = ' '.join(cve_list)
-         print("\nCVEs:\n" + '\n'.join(textwrap.wrap(cve_string, width=72)))
--    break  # We only care about the most recent stable channel update
-+    sys.exit(0)  # We only care about the most recent stable channel update
-+
-+print("Error: No match.")
-+sys.exit(1)
-diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
-index 4f9f53bd02ac..72d6df055b38 100755
---- a/pkgs/applications/networking/browsers/chromium/update.py
-+++ b/pkgs/applications/networking/browsers/chromium/update.py
-@@ -222,14 +222,8 @@ if len(sys.argv) == 2 and sys.argv[1] == '--commit':
-             attr_name = channel_name_to_attr_name(channel_name)
-             commit_message = f'{attr_name}: {version_old} -> {version_new}'
-             if channel_name == 'stable':
--                body = subprocess.check_output([COMMIT_MESSAGE_SCRIPT]).decode('utf-8')
--                prefix = f'chromium: TODO -> {version_new}'
--                if not body.startswith(prefix):
--                    print("Error: Couldn't fetch the the release notes for the following update:")
--                    print(commit_message)
--                    sys.exit(1)
--                body = body.removeprefix(prefix)
--                commit_message += body
-+                body = subprocess.check_output([COMMIT_MESSAGE_SCRIPT, version_new]).decode('utf-8')
-+                commit_message += '\n\n' + body
-             subprocess.run(['git', 'add', JSON_PATH], check=True)
-             subprocess.run(['git', 'commit', '--file=-'], input=commit_message.encode(), check=True)
- else:
+     browser = callPackage ./browser.nix { inherit channel enableWideVine ungoogled; };
