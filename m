@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] river, kile-wl: update
-Date: Wed, 04 Aug 2021 14:52:53 +0000
-Message-ID: <132534.merged.1628088773@nixpkgs.nixlore.dev>
-In-Reply-To: <132534@nixpkgs.nixlore.dev>
-References: <132534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] applications/misc: deprecate phases
+Date: Wed, 04 Aug 2021 14:54:15 +0000
+Message-ID: <132541.rc682694684@nixpkgs.nixlore.dev>
+In-Reply-To: <132541@nixpkgs.nixlore.dev>
+References: <132541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132541#discussion_r682694684
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1b4907854e14ef1e5a53faaf496e16d832ad1fd.
+> diff --git a/pkgs/applications/misc/minergate/default.nix b/pkgs/applications/misc/minergate/default.nix
+> @@ -1,16 +1,16 @@
+>  { fetchurl, lib, stdenv, dpkg, makeWrapper, fontconfig, freetype, openssl, xorg, xkeyboard_config }:
+>  
+>  stdenv.mkDerivation {
+> -  version = "8.1";
+> +  version = "8.3";
+>    pname = "minergate";
+>    src = fetchurl {
+>      url = "https://minergate.com/download/ubuntu";
+
+Can you upload it to web.archive.org?
