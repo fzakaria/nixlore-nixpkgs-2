@@ -1,35 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloud-hypervisor: 15.0 -> 17.0
-Date: Wed, 04 Aug 2021 14:22:00 +0000
-Message-ID: <132667@nixpkgs.nixlore.dev>
+Subject: Re: darwin: binaries produced by writeHaskell are killed on startup
+Date: Wed, 04 Aug 2021 14:22:01 +0000
+Message-ID: <132660.c892701577@nixpkgs.nixlore.dev>
+In-Reply-To: <132660@nixpkgs.nixlore.dev>
+References: <132660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132667
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132660#issuecomment-892701577
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wasn't in a good situation for testing r-ryantm's attempt at upgrading to 16.0 at the time, so we're going straight to 17.0.
+Can confirm.
 
-###### Motivation for this change
+```yaml
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 20.5.0, macOS 11.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
+```
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/132667
-base-commit: 1cc8723f0e5f56615f3d63cd97906afc77feacbe
+Note: used `--argstr system x86_64-darwin` for that.
