@@ -1,76 +1,213 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs.pkgs: Propagate overriden scope to emacs package in set
-Date: Wed, 04 Aug 2021 15:19:34 +0000
-Message-ID: <132674.patch.9bd54f586e16@nixpkgs.nixlore.dev>
-In-Reply-To: <132674@nixpkgs.nixlore.dev>
-References: <132674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] samba4: add wrapPythonPrograms
+Date: Wed, 04 Aug 2021 15:22:36 +0000
+Message-ID: <132658.c892750050@nixpkgs.nixlore.dev>
+In-Reply-To: <132658@nixpkgs.nixlore.dev>
+References: <132658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132674/commits/9bd54f586e162749c4c12a454b101987cb16de5c
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132658#issuecomment-892750050
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the true fix for https://github.com/NixOS/nixpkgs/issues/130020.
----
- pkgs/top-level/all-packages.nix   |  4 ++--
- pkgs/top-level/emacs-packages.nix | 16 +++++++++++++---
- 2 files changed, 15 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 132658` at 508ebecf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 05e18dd0b915..f5912a2e7009 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23951,8 +23951,8 @@ in
-   };
- 
-   emacsPackagesFor = emacs: import ./emacs-packages.nix {
--    inherit (lib) makeScope makeOverridable;
--    inherit emacs;
-+    inherit (lib) makeScope makeOverridable dontRecurseIntoAttrs;
-+    emacs' = emacs;
-     pkgs' = pkgs;  # default pkgs used for bootstrapping the emacs package set
-   };
- 
-diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 3fa2d2ea5dca..9b4d700a3553 100644
---- a/pkgs/top-level/emacs-packages.nix
-+++ b/pkgs/top-level/emacs-packages.nix
-@@ -21,7 +21,12 @@
-   (package-initialize)
- */
- 
--{ pkgs', makeScope, makeOverridable, emacs }:
-+{ pkgs'
-+, emacs'
-+, makeScope
-+, makeOverridable
-+, dontRecurseIntoAttrs
-+}:
- 
- let
- 
-@@ -71,7 +76,12 @@ in makeScope pkgs'.newScope (self: makeOverridable ({
-   // manualPackages // { inherit manualPackages; }
-   // {
- 
--    inherit emacs;
-+    # Propagate overriden scope
-+    emacs = emacs'.overrideAttrs(old: {
-+      passthru = old.passthru // {
-+        pkgs = dontRecurseIntoAttrs self;
-+      };
-+    });
- 
-     trivialBuild = pkgs.callPackage ../build-support/emacs/trivial.nix {
-       inherit (self) emacs;
-@@ -84,7 +94,7 @@ in makeScope pkgs'.newScope (self: makeOverridable ({
-     emacsWithPackages = emacsWithPackages { inherit pkgs lib; } self;
-     withPackages = emacsWithPackages { inherit pkgs lib; } self;
- 
--  }// {
-+  } // {
- 
-     # Package specific priority overrides goes here
- 
+  1 package marked as broken and skipped:
+
+- obs-ndi
+
+  94 packages skipped due to time constraints:
+
+- MIDIVisualizer
+- adapta-gtk-theme
+- autofs5
+- calls
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-screensaver
+- clementine
+- empathy (gnome.empathy)
+- evolution-ews
+- far2l
+- ...
+
+  47 packages built successfully:
+
+- almanah
+- bubblemail
+- chrome-gnome-shell
+- cinnamon.cinnamon-control-center
+- enum4linux
+- enum4linux-ng
+- evolution
+- evolution-data-server (gnome.evolution-data-server ,gnome.evolution_data_server)
+- folks (gnome.folks)
+- gfbgraph (gnome.gfbgraph)
+- gnome-online-accounts (gnome.gnome-online-accounts ,gnome.gnome_online_accounts)
+- gnome.cheese
+- gnome.file-roller
+- gnome.gnome-books
+- gnome.gnome-contacts
+- gnome.gnome-maps
+- gnome.gnome-online-miners
+- gnome.gnome-session (gnome.gnome_session)
+- gnome.gnome-shell (gnome.gnome_shell)
+- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
+- gnome.gnome-user-share
+- grilo-plugins (gnome.grilo-plugins)
+- libgdata (gnome.libgdata)
+- libzapojit (gnome.libzapojit)
+- gnome.nautilus
+- gnome.nautilus-python
+- gnome.totem
+- tracker-miners (gnome.tracker-miners)
+- gvfs (gnome2.gvfs)
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- kgx
+- libsForQt5.kdenetwork-filesharing (libsForQt515.kdenetwork-filesharing ,plasma5Packages.kdenetwork-filesharing)
+- libsForQt514.kdenetwork-filesharing
+- mailnagWithPlugins
+- pantheon.elementary-greeter
+- pantheon.elementary-session-settings
+- pantheon.extra-elementary-contracts
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- python38Packages.pysmbc
+- python39Packages.pysmbc
+- rabbitvcs
+- samba (samba4)
+- sambaFull (samba4Full)
+- smbnetfs
+- system-config-printer
+
+--------
+
+Result of `nixpkgs-review pr 132658` at 508ebecf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  124 packages skipped due to time constraints:
+
+- MIDIVisualizer
+- adapta-gtk-theme
+- autofs5
+- calls
+- cinnamon.cinnamon-screensaver
+- clementine
+- clementineUnfree
+- dropbox-cli
+- elementary-planner
+- empathy (gnome.empathy)
+- ...
+
+  50 packages built successfully:
+
+- almanah
+- bubblemail
+- chrome-gnome-shell
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- enum4linux
+- enum4linux-ng
+- evolution
+- evolution-data-server (gnome.evolution-data-server ,gnome.evolution_data_server)
+- folks (gnome.folks)
+- gfbgraph (gnome.gfbgraph)
+- gnome-online-accounts (gnome.gnome-online-accounts ,gnome.gnome_online_accounts)
+- gnome.cheese
+- gnome.file-roller
+- gnome.gnome-books
+- gnome.gnome-online-miners
+- gnome.gnome-session (gnome.gnome_session)
+- gnome.gnome-shell (gnome.gnome_shell)
+- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
+- gnome.gnome-user-share
+- grilo-plugins (gnome.grilo-plugins)
+- libgdata (gnome.libgdata)
+- libzapojit (gnome.libzapojit)
+- gnome.nautilus
+- gnome.nautilus-python
+- gnome.totem
+- tracker-miners (gnome.tracker-miners)
+- gvfs (gnome2.gvfs)
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- kgx
+- libsForQt5.kdenetwork-filesharing (libsForQt515.kdenetwork-filesharing ,plasma5Packages.kdenetwork-filesharing)
+- libsForQt514.kdenetwork-filesharing
+- mailnagWithPlugins
+- pantheon.elementary-session-settings
+- pantheon.extra-elementary-contracts
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- php73Extensions.smbclient
+- php74Extensions.smbclient
+- php80Extensions.smbclient
+- python38Packages.pysmbc
+- python39Packages.pysmbc
+- rabbitvcs
+- samba (samba4)
+- sambaFull (samba4Full)
+- smbnetfs
+- system-config-printer
+
+  6 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/servers/samba/4.x.nix:58:5:
+```
+   |
+58 |     ./patch-source3__libads__kerberos_keytab.c.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/servers/samba/4.x.nix:60:5:
+```
+   |
+60 |     ./4.x-fix-makeflags-parsing.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/servers/samba/4.x.nix:57:5:
+```
+   |
+57 |     ./4.x-no-persistent-install.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/servers/samba/4.x.nix:59:5:
+```
+   |
+59 |     ./4.x-no-persistent-install-dynconfig.patch
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/samba/4.x.nix:164:5:
+```
+    |
+164 |     license = licenses.gpl3;
+    |     ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+python3.pkgs.wrapPython is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/servers/samba/4.x.nix:80:3:
+```
+   |
+80 |   buildInputs = [
+   |   ^
+```
