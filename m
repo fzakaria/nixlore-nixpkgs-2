@@ -1,19 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tarsum: init
-Date: Wed, 04 Aug 2021 08:54:30 +0000
-Message-ID: <132626.c892486172@nixpkgs.nixlore.dev>
-In-Reply-To: <132626@nixpkgs.nixlore.dev>
-References: <132626@nixpkgs.nixlore.dev>
+Subject: Re: Missing erlang native interface
+Date: Wed, 04 Aug 2021 09:04:46 +0000
+Message-ID: <132572.c892493128@nixpkgs.nixlore.dev>
+In-Reply-To: <132572@nixpkgs.nixlore.dev>
+References: <132572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132626#issuecomment-892486172
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132572#issuecomment-892493128
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is built indirectly by hydra, but not on ofborg by default. I'm not aware of any use cases for tarsum other than dockerTools, but my imagination is limited and making it more like a regular package is good for maintenance.
+I am not an erlang expert by any stretch.
+Looking at this hacker news thread it says that erl_interface was deprecated with otp 23
+https://news.ycombinator.com/item?id=23166554
+it says that things have moved to a newer `ei_` interface.
 
-@GrahamcOfBorg build dockerTools.tarsum
+On the nixpkgs side of things, we are not doing anything different for compilation of 21 to 24. So if it is missing it is probably a deprecation upstream.
 
-^ first and last time I write this, I suppose :)
+@dlesl sorry to bother you with this, but you might know more about this issue.
