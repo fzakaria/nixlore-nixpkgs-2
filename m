@@ -1,41 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodejs-16_x: add patch for CVE-2021-22930
-Date: Wed, 04 Aug 2021 12:29:22 +0000
-Message-ID: <132656.patch.c73d1006a216@nixpkgs.nixlore.dev>
-In-Reply-To: <132656@nixpkgs.nixlore.dev>
-References: <132656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkShellMinimal: Create an ultra minimal nix-shell
+Date: Wed, 04 Aug 2021 12:29:34 +0000
+Message-ID: <132617.rc682568811@nixpkgs.nixlore.dev>
+In-Reply-To: <132617.patch.d6a34c27a82d@nixpkgs.nixlore.dev>
+References: <132617@nixpkgs.nixlore.dev> <132617.patch.d6a34c27a82d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132656/commits/c73d1006a216134713593a54686bca21976b443e
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#discussion_r682568811
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v16.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/mkshell/minimal.nix b/pkgs/build-support/mkshell/minimal.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    executable = true;
+> +    destination = "/${name}";
+> +    text = ''
+> +      set -e
+> +      unset PATH
+> +
+> +      for a in $packages; do
+> +        export PATH=$a/bin:$PATH
 
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index 766df734a4aa..494edc1e997b 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -1,4 +1,4 @@
--{ callPackage, openssl, python3, enableNpm ? true }:
-+{ callPackage, openssl, python3, fetchpatch, enableNpm ? true }:
- 
- let
-   buildNodejs = callPackage ./nodejs.nix {
-@@ -10,4 +10,12 @@ in
-     inherit enableNpm;
-     version = "16.5.0";
-     sha256 = "16dapj5pm2y1m3ldrjjlz8rq9axk85nn316iz02nk6qjs66y6drz";
-+    patches = [
-+      # Fix CVE-2021-22930 https://github.com/nodejs/node/pull/39423.
-+      # It should be fixed by Node.js 16.6.0, but currently it fails to build on Darwin
-+      (fetchpatch {
-+        url = "https://github.com/nodejs/node/commit/9d950a0956bf2c3dd87bacb56807f37e16a91db4.patch";
-+        sha256 = "1narhk5dqdkbndh9hg0dn5ghhgrd6gsamjqszpivmp33nl5hgsx3";
-+      })
-+    ];
-   }
+If/when $PATH is empty, you must not use a colon, or you risk looking up exes in the working directory, which could become a security issue.
