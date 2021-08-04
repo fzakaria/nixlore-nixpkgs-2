@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Elixir update
-Date: Wed, 04 Aug 2021 03:05:01 +0000
-Message-ID: <131769.merged.1628046301@nixpkgs.nixlore.dev>
-In-Reply-To: <131769@nixpkgs.nixlore.dev>
-References: <131769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] haskellPackages: update stackage and hackage
+Date: Wed, 04 Aug 2021 09:16:17 +0000
+Message-ID: <132048.merged.1628068577@nixpkgs.nixlore.dev>
+In-Reply-To: <132048@nixpkgs.nixlore.dev>
+References: <132048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131769
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132048
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1b78ac65d9d91e3cb39a1996cc585721be1ec78.
+Merged into master as 87dcf15706a844736e2ddb3d9cbb789bc4f24004.
