@@ -1,57 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.neoscroll-nvim: init at 2021-07-23
-Date: Wed, 04 Aug 2021 07:38:00 +0000
-Message-ID: <132609.c892437364@nixpkgs.nixlore.dev>
-In-Reply-To: <132609@nixpkgs.nixlore.dev>
-References: <132609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openipmi: add new package
+Date: Wed, 04 Aug 2021 07:42:12 +0000
+Message-ID: <132598.c892439965@nixpkgs.nixlore.dev>
+In-Reply-To: <132598@nixpkgs.nixlore.dev>
+References: <132598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132609#issuecomment-892437364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132598#issuecomment-892439965
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132609` at d612a2ff run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132598` at 0464659e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  16 packages built successfully:
+  1 package built successfully:
 
-- spacevim
-- tests.vim.test_vim_with_vim_nix
-- vimPlugins.conjure
-- vimPlugins.fastfold
-- vimPlugins.friendly-snippets
-- vimPlugins.gitsigns-nvim
-- vimPlugins.neoscroll-nvim
-- vimPlugins.nvim-bufferline-lua
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-highlite
-- vimPlugins.vim-bazel
-- vimPlugins.vim-codefmt
-- vimPlugins.vim-fireplace
-- vimPlugins.vim-maktaba
-- vimPlugins.vim-tpipeline
-- vimPlugins.vimspector
+- openipmi
 
   2 suggestions:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+Near pkgs/tools/system/openipmi/default.nix:18:5:
 ```
    |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
+18 |     license = with licenses; [ gpl2 lgpl2 ];
+   |     ^
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+`lgpl2` is a deprecated license, please check if project uses `lgpl2Plus` or `lgpl2Only` and change `meta.license` accordingly.
 
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+Near pkgs/tools/system/openipmi/default.nix:18:5:
 ```
    |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
+18 |     license = with licenses; [ gpl2 lgpl2 ];
+   |     ^
 ```
