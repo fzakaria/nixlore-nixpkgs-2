@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convos: 6.24 -> 6.26
-Date: Wed, 04 Aug 2021 13:58:56 +0000
-Message-ID: <130833.c892682463@nixpkgs.nixlore.dev>
-In-Reply-To: <130833@nixpkgs.nixlore.dev>
-References: <130833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: 0.72.0 -> 0.77.0
+Date: Wed, 04 Aug 2021 15:05:22 +0000
+Message-ID: <130715.merged.1628089522@nixpkgs.nixlore.dev>
+In-Reply-To: <130715@nixpkgs.nixlore.dev>
+References: <130715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130833#issuecomment-892682463
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130715
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #132662 for `release-21.05`.
+Merged into master as a058b285e748ea04d8d7cfef4b2d62a36515ccfc.
