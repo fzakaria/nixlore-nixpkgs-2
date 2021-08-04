@@ -1,43 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "nodejs-16_x: 16.5.0 -> 16.6.0"
-Date: Wed, 04 Aug 2021 16:58:02 +0000
-Message-ID: <132656.c892818931@nixpkgs.nixlore.dev>
-In-Reply-To: <132656@nixpkgs.nixlore.dev>
-References: <132656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkShellMinimal: Create an ultra minimal nix-shell
+Date: Wed, 04 Aug 2021 16:58:51 +0000
+Message-ID: <132617.c892819481@nixpkgs.nixlore.dev>
+In-Reply-To: <132617@nixpkgs.nixlore.dev>
+References: <132617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132656#issuecomment-892818931
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#issuecomment-892819481
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132656` at c73d1006 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+~`nix-shell` will start the `bash` on the derivation's `PATH`,~ so you'd need some trickery to start a different shell. Such trickery isn't minimal and it's unexpected, so I'd leave it up to the user if they really feel like they need it.
 
-  2 packages skipped due to time constraints:
-
-- lumo
-- nodejs-16_x (nodejs_latest)
-
-  1 package built successfully:
-
-- nodejs-slim-16_x (nodejs-slim_latest)
-
-  1 suggestion:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/web/nodejs/nodejs.nix:48:5:
-```
-   |
-48 |     name = "${baseName}-${version}";
-   |     ^
-```
-Near pkgs/development/web/nodejs/nodejs.nix:46:12:
-```
-   |
-46 |     inherit version;
-   |            ^
-```
+Please don't use `/bin/sh`. It's only intended for programs that make calls to the C `system` function and such.
