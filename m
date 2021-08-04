@@ -1,35 +1,37 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "Valentin Boettcher" <hiro@protagon.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mathpix-snipping-tool: 03.00.0025 -> 03.00.0050
-Date: Wed, 04 Aug 2021 16:07:56 +0000
-Message-ID: <132681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mathpix-snipping-tool: 03.00.0025 -> 03.00.0050
+Date: Wed, 04 Aug 2021 16:07:57 +0000
+Message-ID: <132681.patch.52030cb27052@nixpkgs.nixlore.dev>
+In-Reply-To: <132681@nixpkgs.nixlore.dev>
+References: <132681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132681/commits/52030cb2705238ec46eef96a24940c6bb543f73f
 X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Update mathpix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132681
-base-commit: 9a626cda34afad02dc1663a9e9748d3fb4a61a26
+ pkgs/tools/misc/mathpix-snipping-tool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/mathpix-snipping-tool/default.nix b/pkgs/tools/misc/mathpix-snipping-tool/default.nix
+index 7e940ee4f77f..a264a107990e 100644
+--- a/pkgs/tools/misc/mathpix-snipping-tool/default.nix
++++ b/pkgs/tools/misc/mathpix-snipping-tool/default.nix
+@@ -1,12 +1,12 @@
+ { appimageTools, lib, fetchurl }:
+ let
+   pname = "mathpix-snipping-tool";
+-  version = "03.00.0025";
++  version = "03.00.0050";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://download.mathpix.com/linux/Mathpix_Snipping_Tool-x86_64.v${version}.AppImage";
+-    sha256 = "0p39rsmjfz3m5s3k9pmmkqbp8f21s1cwjgspz8m47dq5jjls8ay8";
++    sha256 = "0bf4x6jffiqdss8vwy1qypv75zxi1bfc8rywsgp5qlsjq792plpb";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit name src; };
