@@ -1,15 +1,15 @@
-From: "warmdarksea" <warmdarksea@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .xprofile is being sourced twice
-Date: Wed, 04 Aug 2021 12:20:37 +0000
-Message-ID: <119513.c892611903@nixpkgs.nixlore.dev>
-In-Reply-To: <119513@nixpkgs.nixlore.dev>
-References: <119513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: use one line per IP in /etc/hosts
+Date: Wed, 04 Aug 2021 13:21:42 +0000
+Message-ID: <119236.c892653695@nixpkgs.nixlore.dev>
+In-Reply-To: <119236@nixpkgs.nixlore.dev>
+References: <119236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119513#issuecomment-892611903
-X-GitHub-Login: warmdarksea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119236#issuecomment-892653695
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also happening to me, under FVWM and lightdm.
+Seems with resolved enabled, `hostname --fqdn` also broke: https://github.com/NixOS/nixpkgs/issues/132646
