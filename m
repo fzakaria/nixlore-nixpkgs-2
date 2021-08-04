@@ -1,31 +1,16 @@
-From: "FabianGD" <FabianGD@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hyper: 3.0.2 -> 3.1.2 and fix for desktop files
-Date: Wed, 04 Aug 2021 13:44:27 +0000
-Message-ID: <132395.rc682629958@nixpkgs.nixlore.dev>
-In-Reply-To: <132395.rc682611530@nixpkgs.nixlore.dev>
-References: <132395@nixpkgs.nixlore.dev> <132395.rc682611530@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build any nodePackages_latest package: ENOTCACHED
+Date: Wed, 04 Aug 2021 13:51:55 +0000
+Message-ID: <132456.c892676683@nixpkgs.nixlore.dev>
+In-Reply-To: <132456@nixpkgs.nixlore.dev>
+References: <132456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132395#discussion_r682629958
-X-GitHub-Login: FabianGD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132456#issuecomment-892676683
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/hyper/default.nix b/pkgs/applications/terminal-emulators/hyper/default.nix
-> @@ -1,36 +1,57 @@
-> [...]
-> +
->      ln -s "$out/opt/Hyper/hyper" "$out/bin/hyper"
->      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" --set-rpath "${libPath}:$out/opt/Hyper:\$ORIGIN" "$out/opt/Hyper/hyper"
-> +
->      mv usr/* "$out/"
-> +
-> +    copyDesktopItems ${desktopItems}/share/applications/* $out/share/applications/
->    '';
-
-Hi Sandro, 
-I tried these changes locally, but without the explicit copyDesktopItem call, I did not get the proper updated hyper.desktop file but was left with the faulty one from the original deb package (where `Exec=/opt/Hyper/hyper %U`). 
-Did your suggestions work on your local installation?
-Best, 
-Fabian
+IIUC it fails because nodejs-16_x ships with npm v7, and npm v7 makes substantial changes to the [package-lock.json](https://blog.npmjs.org/post/621733939456933888/npm-v7-series-why-keep-package-lockjson.html)  which conflicts with how [node2nix handles it](https://github.com/svanderburg/node2nix/blob/0c94281ea98f1b17532176106f90f909aa133704/nix/node-env.nix#L261).
+I think you can report this issue on https://github.com/svanderburg/node2nix/issues
