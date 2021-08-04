@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dolmen:_0.2_=E2=86=92_0.6?=
-Date: Wed, 04 Aug 2021 05:38:16 +0000
-Message-ID: <132384.merged.1628055496@nixpkgs.nixlore.dev>
-In-Reply-To: <132384@nixpkgs.nixlore.dev>
-References: <132384@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_qarte:_4.6.0_=E2=86=92_4.12.0?=
+Date: Wed, 04 Aug 2021 05:59:56 +0000
+Message-ID: <132321.merged.1628056796@nixpkgs.nixlore.dev>
+In-Reply-To: <132321@nixpkgs.nixlore.dev>
+References: <132321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132384
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132321
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d3e13e51b6e59b7892874b03072a7c931911e66.
+Merged into master as 7b8141a42c35b08f6392ba72e4c395679e47574c.
