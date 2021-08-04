@@ -1,19 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: implements GRUB_SAVEDEFAULT feature
-Date: Thu, 29 Jul 2021 15:46:01 +0000
-Message-ID: <109302.r718258712@nixpkgs.nixlore.dev>
-In-Reply-To: <109302@nixpkgs.nixlore.dev>
-References: <109302@nixpkgs.nixlore.dev>
+Subject: Re: Using Docker on AWS EC2 breaks EC2 metadata route because of DHCP
+Date: Wed, 04 Aug 2021 22:43:28 +0000
+Message-ID: <109389.c893022263@nixpkgs.nixlore.dev>
+In-Reply-To: <109389@nixpkgs.nixlore.dev>
+References: <109389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109302#pullrequestreview-718258712
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109389#issuecomment-893022263
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. LGTBorg.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
