@@ -1,22 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGo{Module,Package}: add `tags` argument
-Date: Wed, 04 Aug 2021 21:58:14 +0000
-Message-ID: <132190.rc682987583@nixpkgs.nixlore.dev>
-In-Reply-To: <132190.rc682674946@nixpkgs.nixlore.dev>
-References: <132190@nixpkgs.nixlore.dev> <132190.rc682674946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.httpx: 0.18.0 -> 0.18.2
+Date: Wed, 04 Aug 2021 22:02:56 +0000
+Message-ID: <132510.c893004617@nixpkgs.nixlore.dev>
+In-Reply-To: <132510@nixpkgs.nixlore.dev>
+References: <132510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132190#discussion_r682987583
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132510#issuecomment-893004617
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-> @@ -112,16 +112,6 @@ done
->  
->  Both `buildGoModule` and `buildGoPackage` can be tweaked to behave slightly differently, if the following attributes are used:
->  
-> -### `buildFlagsArray` and `buildFlags`: {#ex-goBuildFlags-noarray}
-
-I'll deal with this in a follow up PR.
+`nixpkgs-review` reveals no new failures on macos 10.15
