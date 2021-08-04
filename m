@@ -1,12 +1,12 @@
 From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] graalvmce: 21.0.0 -> 21.2.0
-Date: Wed, 04 Aug 2021 13:52:44 +0000
-Message-ID: <120072.rc682637631@nixpkgs.nixlore.dev>
+Date: Wed, 04 Aug 2021 15:31:23 +0000
+Message-ID: <120072.rc682727992@nixpkgs.nixlore.dev>
 In-Reply-To: <120072.rc682631094@nixpkgs.nixlore.dev>
 References: <120072@nixpkgs.nixlore.dev> <120072.rc682631094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120072#discussion_r682637631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120072#discussion_r682727992
 X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +in {
 > +  inherit mkGraal;
 
-I'll expose it on all-packages.nix so
+@thiagokokada we expose the `graalvmCEPackages`, so it would be possible use like `graalvmCEPackages.mkGraal` right? just like the flutter one
