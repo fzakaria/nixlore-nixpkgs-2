@@ -1,15 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/gitea: use gitea to refresh hooks and keys
-Date: Mon, 02 Aug 2021 07:18:40 +0000
-Message-ID: <129861.c890786180@nixpkgs.nixlore.dev>
-In-Reply-To: <129861@nixpkgs.nixlore.dev>
-References: <129861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geeqie: 1.5.1 -> 1.6
+Date: Wed, 04 Aug 2021 02:22:02 +0000
+Message-ID: <129897.c892308444@nixpkgs.nixlore.dev>
+In-Reply-To: <129897@nixpkgs.nixlore.dev>
+References: <129897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129861#issuecomment-890786180
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129897#issuecomment-892308444
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #132388 for `release-21.05`.
+@SuperSandro2000  @markus1189 
+I can apply a patch to make the .desktop file launch geeqie with `geeqie --disable-clutter` if that is an acceptable solution.
