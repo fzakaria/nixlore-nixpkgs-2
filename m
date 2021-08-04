@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelp: 1.9.0 -> 1.10.0
-Date: Sat, 31 Jul 2021 12:08:14 +0000
-Message-ID: <113699.merged.1627733294@nixpkgs.nixlore.dev>
-In-Reply-To: <113699@nixpkgs.nixlore.dev>
-References: <113699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: install git LFS with --local
+Date: Wed, 04 Aug 2021 09:12:39 +0000
+Message-ID: <113580.r722049465@nixpkgs.nixlore.dev>
+In-Reply-To: <113580@nixpkgs.nixlore.dev>
+References: <113580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113699
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113580#pullrequestreview-722049465
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b56f51e32af89c4dfeb14d1c580f9def293f614f.
+Approved.
+
+This is much better than the current situation: I'm having problems using `nix-prefetch-git --fetch-lfs` at all (on current master). I think we should (rebase and) merge.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
