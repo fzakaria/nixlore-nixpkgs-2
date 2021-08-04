@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fishnet
-Date: Mon, 02 Aug 2021 19:11:53 +0000
-Message-ID: <110678.c891266152@nixpkgs.nixlore.dev>
-In-Reply-To: <110678@nixpkgs.nixlore.dev>
-References: <110678@nixpkgs.nixlore.dev>
+Subject: Re: broadcom_sta: wifi interface showing up as eth0 since a recent nixos-unstable update
+Date: Wed, 04 Aug 2021 13:54:49 +0000
+Message-ID: <110898.c892678912@nixpkgs.nixlore.dev>
+In-Reply-To: <110898@nixpkgs.nixlore.dev>
+References: <110898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110678#issuecomment-891266152
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110898#issuecomment-892678912
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+See discussion in #131859.
