@@ -1,33 +1,55 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-desktop: add wayland variant
-Date: Thu, 05 Aug 2021 11:44:03 +0000
-Message-ID: <132776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-desktop: add wayland variant
+Date: Thu, 05 Aug 2021 11:44:04 +0000
+Message-ID: <132776.patch.4b56455fdc63@nixpkgs.nixlore.dev>
+In-Reply-To: <132776@nixpkgs.nixlore.dev>
+References: <132776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132776/commits/4b56455fdc63ddeb59a63ec4af9a32c5a791d9c9
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132776
-base-commit: c5373ce006fec8fbe2cf556fa9f628ecc18d6cd1
+ .../networking/instant-messengers/element/element-desktop.nix | 4 +++-
+ pkgs/top-level/all-packages.nix                               | 3 +++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index 4a43bec09ace..ef4663f300a1 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -5,6 +5,8 @@
+ , Security
+ , AppKit
+ , CoreServices
++
++, useWayland ? false
+ }:
+ # Notes for maintainers:
+ # * versions of `element-web` and `element-desktop` should be kept in sync.
+@@ -68,7 +70,7 @@ in mkYarnPackage rec {
+ 
+     # executable wrapper
+     makeWrapper '${electron_exec}' "$out/bin/${executableName}" \
+-      --add-flags "$out/share/element/electron"
++      --add-flags "$out/share/element/electron${lib.optionalString useWayland " --enable-features=UseOzonePlatform --ozone-platform=wayland"}"
+   '';
+ 
+   # Do not attempt generating a tarball for element-web again.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3cca0379df1..15616ec8b660 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2636,6 +2636,9 @@ in
+   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix {
+     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
+   };
++  element-desktop-wayland = element-desktop.override {
++    useWayland = true;
++  };
+ 
+   element-web = callPackage ../applications/networking/instant-messengers/element/element-web.nix {
+     conf = config.element-web.conf or {};
