@@ -1,33 +1,31 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] treewide: buildFlags{,Array} -> tags
-Date: Thu, 05 Aug 2021 23:10:34 +0000
-Message-ID: <132833@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] packer: buildFlagsArray -> ldflags
+Date: Thu, 05 Aug 2021 23:10:35 +0000
+Message-ID: <132832.patch.2a4083906a11@nixpkgs.nixlore.dev>
+In-Reply-To: <132832@nixpkgs.nixlore.dev>
+References: <132832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132832/commits/2a4083906a11ed8ed2b7fc2edea6ee4d53623d75
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132833
-base-commit: 88e451423f6ed220190edb026ed7ef453e9c0fa7
+ pkgs/development/tools/packer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+index c48cf727d208..7b86f8da10ed 100644
+--- a/pkgs/development/tools/packer/default.nix
++++ b/pkgs/development/tools/packer/default.nix
+@@ -15,7 +15,7 @@ buildGoModule rec {
+ 
+   subPackages = [ "." ];
+ 
+-  buildFlagsArray = [ "-ldflags=-s -w" ];
++  ldflags = [ "-s" "-w" ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
