@@ -1,24 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catt: relax click dependency
-Date: Thu, 05 Aug 2021 21:00:39 +0000
-Message-ID: <132817.rc683784232@nixpkgs.nixlore.dev>
-In-Reply-To: <132817.patch.4be43bf7eddb@nixpkgs.nixlore.dev>
-References: <132817@nixpkgs.nixlore.dev> <132817.patch.4be43bf7eddb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyprosegur: init at 0.0.5
+Date: Thu, 05 Aug 2021 21:02:05 +0000
+Message-ID: <132823.c893794167@nixpkgs.nixlore.dev>
+In-Reply-To: <132823@nixpkgs.nixlore.dev>
+References: <132823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132817#discussion_r683784232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132823#issuecomment-893794167
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/catt/default.nix b/pkgs/applications/video/catt/default.nix
-> @@ -19,6 +19,11 @@ buildPythonApplication rec {
->      youtube-dl
->    ];
-> 
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace 'Click>=7.1.2,<8' 'click' \
+Result of `nixpkgs-review pr 132823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`click>8` contains breaking changes. It would probably be better to override `click`.
+  2 packages built:
+
+- python38Packages.pyprosegur
+- python39Packages.pyprosegur
