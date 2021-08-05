@@ -1,55 +1,50 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "r-burns" <52847440+r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] ecl, ecl_16_1_2: make sure ar is in PATH
-Date: Thu, 05 Aug 2021 08:54:37 +0000
-Message-ID: <132752.patch.18a4e4f94f50@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] aws-sdk-cpp: fix cross-OS crosscompilation (#133182)
+Date: Thu, 05 Aug 2021 08:54:38 +0000
+Message-ID: <132752.patch.d63e4e2367bd@nixpkgs.nixlore.dev>
 In-Reply-To: <132752@nixpkgs.nixlore.dev>
 References: <132752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132752/commits/18a4e4f94f50b991280148c9b3b3325d577d5c2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132752/commits/d63e4e2367bd53089d51673236289468b0256daa
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ecl/16.1.2.nix  | 7 ++++++-
- pkgs/development/compilers/ecl/default.nix | 7 ++++++-
- 2 files changed, 12 insertions(+), 2 deletions(-)
+The TARGET_ARCH cmake variable is used to specify the host OS, which if
+unspecified defaults to the same as the build OS. So to crosscompile
+aws-sdk-cpp to another OS, the TARGET_ARCH variable must be specified.
 
-diff --git a/pkgs/development/compilers/ecl/16.1.2.nix b/pkgs/development/compilers/ecl/16.1.2.nix
-index e0017c42f8e0..7736b71e56ed 100644
---- a/pkgs/development/compilers/ecl/16.1.2.nix
-+++ b/pkgs/development/compilers/ecl/16.1.2.nix
-@@ -71,7 +71,12 @@ stdenv.mkDerivation {
-   postInstall = ''
-     sed -e 's/@[-a-zA-Z_]*@//g' -i $out/bin/ecl-config
-     wrapProgram "$out/bin/ecl" \
--      --prefix PATH ':' "${gcc}/bin" \
-+      --prefix PATH ':' "${
-+        lib.makeBinPath [
-+          gcc                   # for the C compiler
-+          gcc.bintools.bintools # for ar
-+        ]
-+      }" \
-   ''
-   # ecl 16.1.2 is too old to have -libdir for libffi and boehmgc, so we need to
-   # use NIX_LDFLAGS_BEFORE to make gcc find these particular libraries.
-diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
-index e891c898c472..44f7eab62ee5 100644
---- a/pkgs/development/compilers/ecl/default.nix
-+++ b/pkgs/development/compilers/ecl/default.nix
-@@ -58,7 +58,12 @@ stdenv.mkDerivation {
+Example hydra failure: https://hydra.nixos.org/build/149290553/nixlog/3
+---
+ pkgs/development/libraries/aws-sdk-cpp/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+index 1ba2d79dcec5..fa081ab3f24f 100644
+--- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
++++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+@@ -7,6 +7,14 @@
+   customMemoryManagement ? true
+ }:
  
-   postInstall = ''
-     sed -e 's/@[-a-zA-Z_]*@//g' -i $out/bin/ecl-config
--    wrapProgram "$out/bin/ecl" --prefix PATH ':' "${gcc}/bin"
-+    wrapProgram "$out/bin/ecl" --prefix PATH ':' "${
-+      lib.makeBinPath [
-+        gcc                   # for the C compiler
-+        gcc.bintools.bintools # for ar
-+      ]
-+    }"
-   '';
++let
++  host_os = if stdenv.hostPlatform.isDarwin then "APPLE"
++       else if stdenv.hostPlatform.isAndroid then "ANDROID"
++       else if stdenv.hostPlatform.isWindows then "WINDOWS"
++       else if stdenv.hostPlatform.isLinux then "LINUX"
++       else throw "Unknown host OS";
++in
++
+ stdenv.mkDerivation rec {
+   pname = "aws-sdk-cpp";
+   version = "1.8.130";
+@@ -49,6 +57,7 @@ stdenv.mkDerivation rec {
+     "-DENABLE_TESTING=OFF"
+     "-DCURL_HAS_H2=1"
+     "-DCURL_HAS_TLS_PROXY=1"
++    "-DTARGET_ARCH=${host_os}"
+   ] ++ lib.optional (apis != ["*"])
+     "-DBUILD_ONLY=${lib.concatStringsSep ";" apis}";
  
-   meta = with lib; {
