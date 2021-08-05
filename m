@@ -1,16 +1,16 @@
-From: "notfed" <notfed@users.noreply.github.com>
+From: "Jay Sullivan" <jaysullivan@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/luksroot: mask device UUID in boot prompts
-Date: Thu, 05 Aug 2021 19:00:54 +0000
-Message-ID: <132810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/luksroot: mask device UUID in boot prompts
+Date: Thu, 05 Aug 2021 19:00:55 +0000
+Message-ID: <132810.patch.d0bae0ca0ef0@nixpkgs.nixlore.dev>
+In-Reply-To: <132810@nixpkgs.nixlore.dev>
+References: <132810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132810/commits/d0bae0ca0ef0ae82c4e35b4864c882ceb29abb4a
 X-GitHub-Login: notfed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-# Commit Message
 
 When decrypting a partition at boot time, NixOS displays this
 passphrase prompt:
@@ -40,35 +40,117 @@ The solution used here is to provide a new configuration option,
 ${dev.deviceDisplayName}, which will be displayed on-screen in
 place of ${dev.device} during boot. (The ${dev.device} option must
 still be provided as usual to identify the partition.)
-
-# Motivation for this change
-
-Fixes #132669
-
-# Things done (This pull request is still a rough draft. Most scenarios not yet tested. Would appreciate any help!)
-
-Scenarios to test:
-- [ ] Tested with`deviceDisplayName==null` and using passphrase
-- [ ] Tested with`deviceDisplayName!=null` and using passphrase
-- [ ] Tested with`deviceDisplayName==null` and using a slow device that triggers "Waiting for" message
-- [ ] Tested with`deviceDisplayName!=null` and using a slow device that triggers "Waiting for" message
-- [ ] Tested with`deviceDisplayName==null` and using GPG Card
-- [ ] Tested with`deviceDisplayName!=null` and using GPG Card
-- [ ] Tested with`deviceDisplayName==null` and using Fido2
-- [ ] Tested with`deviceDisplayName!=null` and using Fido2
-Other boilerplate TODO items:
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132810
-base-commit: 9c0a584a283621b7c5fa7f83945480678279ea54
+ nixos/modules/system/boot/luksroot.nix | 30 +++++++++++++++++---------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index f87d3b07a360..14aa74fe42c9 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -26,8 +26,9 @@ let
+     wait_target() {
+         local name="$1"
+         local target="$2"
+-        local secs="''${3:-10}"
+-        local desc="''${4:-$name $target to appear}"
++        local targetDisplayName="''${3:-$target}"
++        local secs="''${4:-10}"
++        local desc="''${5:-$name $targetDisplayName to appear}"
+ 
+         if ! dev_exist $target; then
+             echo -n "Waiting $secs seconds for $desc..."
+@@ -150,7 +151,7 @@ let
+   in ''
+     # Wait for luksRoot (and optionally keyFile and/or header) to appear, e.g.
+     # if on a USB drive.
+-    wait_target "device" ${dev.device} || die "${dev.device} is unavailable"
++    wait_target "device" ${dev.device} || die "${if dev.deviceDisplayName != null then dev.deviceDisplayName else dev.device} is unavailable"
+ 
+     ${optionalString (dev.header != null) ''
+       wait_target "header" ${dev.header} || die "${dev.header} is unavailable"
+@@ -160,7 +161,7 @@ let
+         local passphrase
+ 
+         while true; do
+-            echo -n "Passphrase for ${dev.device}: "
++            echo -n "Passphrase for ${if dev.deviceDisplayName != null then dev.deviceDisplayName else dev.device}: "
+             passphrase=
+             while true; do
+                 if [ -e /crypt-ramfs/passphrase ]; then
+@@ -170,6 +171,7 @@ let
+                 else
+                     # ask cryptsetup-askpass
+                     echo -n "${dev.device}" > /crypt-ramfs/device
++                    echo -n "${if dev.deviceDisplayName != null then dev.deviceDisplayName else dev.device}" > /crypt-ramfs/device-display-name
+ 
+                     # and try reading it from /dev/console with a timeout
+                     IFS= read -t 1 -r passphrase
+@@ -185,7 +187,7 @@ let
+                     fi
+                 fi
+             done
+-            echo -n "Verifying passphrase for ${dev.device}..."
++            echo -n "Verifying passphrase for ${if dev.deviceDisplayName != null then dev.deviceDisplayName else dev.device}..."
+             echo -n "$passphrase" | ${csopen} --key-file=-
+             if [ $? == 0 ]; then
+                 echo " - success"
+@@ -363,7 +365,7 @@ let
+         gpg --card-status > /dev/null 2> /dev/null
+ 
+         for try in $(seq 3); do
+-            echo -n "PIN for GPG Card associated with device ${dev.device}: "
++            echo -n "PIN for GPG Card associated with device ${if dev.deviceDisplayName != null then dev.deviceDisplayName else dev.device}: "
+             pin=
+             while true; do
+                 if [ -e /crypt-ramfs/passphrase ]; then
+@@ -385,7 +387,7 @@ let
+                     fi
+                 fi
+             done
+-            echo -n "Verifying passphrase for ${dev.device}..."
++            echo -n "Verifying passphrase for ${if dev.deviceDisplayName != null then dev.deviceDisplayName else dev.device}..."
+             echo -n "$pin" | gpg -q --batch --passphrase-fd 0 --pinentry-mode loopback -d /gpg-keys/${dev.device}/cryptkey.gpg 2> /dev/null | ${csopen} --key-file=- > /dev/null 2> /dev/null
+             if [ $? == 0 ]; then
+                 echo " - success"
+@@ -423,7 +425,7 @@ let
+         ${if dev.fido2.passwordLess then ''
+           export passphrase=""
+         '' else ''
+-          read -rsp "FIDO2 salt for ${dev.device}: " passphrase
++          read -rsp "FIDO2 salt for ${if dev.deviceDisplayName != null then dev.deviceDisplayName else dev.device}: " passphrase
+           echo
+         ''}
+         ${optionalString (lib.versionOlder kernelPackages.kernel.version "5.4") ''
+@@ -458,14 +460,15 @@ let
+     ${commonFunctions}
+ 
+     while true; do
+-        wait_target "luks" /crypt-ramfs/device 10 "LUKS to request a passphrase" || die "Passphrase is not requested now"
+-        device=$(cat /crypt-ramfs/device)
++        wait_target "luks" /crypt-ramfs/device /crypt-ramfs/device-display-name 10 "LUKS to request a passphrase" || die "Passphrase is not requested now"
++        device=$(cat /crypt-ramfs/device-display-name)
+ 
+         echo -n "Passphrase for $device: "
+         IFS= read -rs passphrase
+         echo
+ 
+         rm /crypt-ramfs/device
++        rm /crypt-ramfs/device-display-name
+         echo -n "$passphrase" > /crypt-ramfs/passphrase
+     done
+   '';
+@@ -560,6 +563,13 @@ in
+             description = "Path of the underlying encrypted block device.";
+           };
+ 
++          deviceDisplayName = mkOption {
++            default = null;
++            example = "root";
++            type = types.nullOr types.str;
++            description = "A name for the underlying encrypted block device that will be displayed on-screen to the user during boot.";
++          };
++
+           header = mkOption {
+             default = null;
+             example = "/root/header.img";
