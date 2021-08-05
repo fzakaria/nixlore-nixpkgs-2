@@ -1,19 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.16.4 -> 1.18.1
-Date: Thu, 05 Aug 2021 14:49:24 +0000
-Message-ID: <132521.r723453562@nixpkgs.nixlore.dev>
-In-Reply-To: <132521@nixpkgs.nixlore.dev>
-References: <132521@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.isort:_5.6.4_=E2=86=92_5.9.3?=
+Date: Thu, 05 Aug 2021 14:49:36 +0000
+Message-ID: <132498.rc683527373@nixpkgs.nixlore.dev>
+In-Reply-To: <132498.patch.0c0e01fae720@nixpkgs.nixlore.dev>
+References: <132498@nixpkgs.nixlore.dev> <132498.patch.0c0e01fae720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132521#pullrequestreview-723453562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132498#discussion_r683527373
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/isort/default.nix b/pkgs/development/python-modules/isort/default.nix
+> @@ -3,20 +3,21 @@
+> [...]
+>  , poetry-core
+>  , pylama
+> +, pytest-benchmark
+>  , pytestCheckHook
+>  }:
+>  
+>  let
+>  in buildPythonPackage rec {
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+buildPythonPackage rec {
+```
