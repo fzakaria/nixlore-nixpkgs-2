@@ -1,25 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-kernel: Enable BTF
-Date: Thu, 05 Aug 2021 14:37:33 +0000
-Message-ID: <127922.rc683515833@nixpkgs.nixlore.dev>
-In-Reply-To: <127922.rc657871678@nixpkgs.nixlore.dev>
-References: <127922@nixpkgs.nixlore.dev> <127922.rc657871678@nixpkgs.nixlore.dev>
+Subject: Re: grub: error: symbol grub_calloc not found (after upgrade to 21.05)
+Date: Thu, 05 Aug 2021 22:13:58 +0000
+Message-ID: <127925.c893847862@nixpkgs.nixlore.dev>
+In-Reply-To: <127925@nixpkgs.nixlore.dev>
+References: <127925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127922#discussion_r683515833
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127925#issuecomment-893847862
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -312,7 +314,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPat
->        ++ optional  (lib.versionAtLeast version "4.14" && lib.versionOlder version "5.8") libelf
->        # Removed util-linuxMinimal since it should not be a dependency.
->        ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
-> -      ++ optional  (lib.versionAtLeast version "5.2")  cpio
-> +      ++ optional  (lib.versionAtLeast version "5.2")  [ cpio python3 zlib.dev pahole ]
-
-```suggestion
-      ++ optionals  (lib.versionAtLeast version "5.2")  [ cpio python3 zlib.dev pahole ]
-```
+Running an older desktop with MBR here and I did not encounter the bug when upgrading.
+Have you tried listing all devices in [`boot.loader.grub.devices`](https://search.nixos.org/options?channel=21.05&show=boot.loader.grub.devices&from=0&size=50&sort=relevance&query=grub) to overwrite any possible remnants?
