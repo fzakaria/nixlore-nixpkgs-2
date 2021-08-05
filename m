@@ -1,12 +1,12 @@
 From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
-Date: Mon, 02 Aug 2021 12:25:19 +0000
-Message-ID: <121518.c890983845@nixpkgs.nixlore.dev>
+Date: Thu, 05 Aug 2021 14:43:41 +0000
+Message-ID: <121518.c893516834@nixpkgs.nixlore.dev>
 In-Reply-To: <121518@nixpkgs.nixlore.dev>
 References: <121518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-890983845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-893516834
 X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
