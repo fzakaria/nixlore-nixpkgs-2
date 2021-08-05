@@ -1,15 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Luarocks pyupdater
-Date: Thu, 05 Aug 2021 18:34:34 +0000
-Message-ID: <132473.c893689836@nixpkgs.nixlore.dev>
-In-Reply-To: <132473@nixpkgs.nixlore.dev>
-References: <132473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] applications/misc: deprecate phases
+Date: Thu, 05 Aug 2021 19:21:40 +0000
+Message-ID: <132541.rc683726393@nixpkgs.nixlore.dev>
+In-Reply-To: <132541.rc682694684@nixpkgs.nixlore.dev>
+References: <132541@nixpkgs.nixlore.dev> <132541.rc682694684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132473#issuecomment-893689836
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132541#discussion_r683726393
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the global lua update had broken several packages, I've pinned versions to keep nixpkgs-review happy
+> diff --git a/pkgs/applications/misc/minergate/default.nix b/pkgs/applications/misc/minergate/default.nix
+> @@ -1,16 +1,16 @@
+>  { fetchurl, lib, stdenv, dpkg, makeWrapper, fontconfig, freetype, openssl, xorg, xkeyboard_config }:
+>  
+>  stdenv.mkDerivation {
+> -  version = "8.1";
+> +  version = "8.3";
+>    pname = "minergate";
+>    src = fetchurl {
+>      url = "https://minergate.com/download/ubuntu";
+
+lets merge it first and then discuss what to do about `minergate`
