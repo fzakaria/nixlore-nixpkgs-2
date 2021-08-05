@@ -1,19 +1,17 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: 5.1.1 -> 5.4.2
-Date: Thu, 05 Aug 2021 17:01:56 +0000
-Message-ID: <132325.c893617388@nixpkgs.nixlore.dev>
-In-Reply-To: <132325@nixpkgs.nixlore.dev>
-References: <132325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] discourseAllPlugins: init discourse-checklist, discourse-data-explorer, discourse-migratepassword
+Date: Thu, 05 Aug 2021 17:18:28 +0000
+Message-ID: <132470.c893638155@nixpkgs.nixlore.dev>
+In-Reply-To: <132470@nixpkgs.nixlore.dev>
+References: <132470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132325#issuecomment-893617388
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132470#issuecomment-893638155
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132325` [1](https://github.com/Mic92/nixpkgs-review)
+@dpausp Thanks for the review! I updated the update.py script to include the missing plugins. I couldn't easily test the updater though because it makes use of the experimental nix CLI and some changes in that latest nix version have broken it.
 
-  1 package built:
-
-- swift
+edit: or maybe it might be because I have flakes enabled.
