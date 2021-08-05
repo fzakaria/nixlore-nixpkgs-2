@@ -1,56 +1,15 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraria-server: update source URL
-Date: Thu, 05 Aug 2021 16:21:30 +0000
-Message-ID: <132801.patch.1e919bfeedae@nixpkgs.nixlore.dev>
-In-Reply-To: <132801@nixpkgs.nixlore.dev>
-References: <132801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: remove unnecessary parentheses
+Date: Thu, 05 Aug 2021 16:23:07 +0000
+Message-ID: <132787.merged.1628180587@nixpkgs.nixlore.dev>
+In-Reply-To: <132787@nixpkgs.nixlore.dev>
+References: <132787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132801/commits/1e919bfeedae2abefb520a4fad7e9e37e98be8e0
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132787
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old URL redirects to the main page.
----
- pkgs/games/terraria-server/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/games/terraria-server/default.nix b/pkgs/games/terraria-server/default.nix
-index b5a8c7e486bd..e325319e39cb 100644
---- a/pkgs/games/terraria-server/default.nix
-+++ b/pkgs/games/terraria-server/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
-   urlVersion = lib.replaceChars [ "." ] [ "" ] version;
- 
-   src = fetchurl {
--    url = "https://terraria.org/system/dedicated_servers/archives/000/000/046/original/terraria-server-${urlVersion}.zip";
-+    url = "https://terraria.org/api/download/pc-dedicated-server/terraria-server-${urlVersion}.zip";
-     sha256 = "0qm4pbm1d9gax47fk4zhw9rcxvajxs36w7dghirli89i994r7g8j";
-   };
- 
-@@ -14,17 +14,21 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoPatchelfHook unzip ];
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/bin
-     cp -r Linux $out/
-     chmod +x "$out/Linux/TerrariaServer.bin.x86_64"
-     ln -s "$out/Linux/TerrariaServer.bin.x86_64" $out/bin/TerrariaServer
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
-     homepage = "https://terraria.org";
--    description =
--      "Dedicated server for Terraria, a 2D action-adventure sandbox";
-+    description = "Dedicated server for Terraria, a 2D action-adventure sandbox";
-     platforms = [ "x86_64-linux" ];
-     license = licenses.unfree;
-+    maintainers = with maintainers; [ ncfavier ];
-   };
- }
+Merged into master as 9207d0909e6ff00912081c1571437f715d7ed41e.
