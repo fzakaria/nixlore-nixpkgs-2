@@ -1,68 +1,18 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] ocrmypdf: 11.7.3 -> 12.3.0
-Date: Thu, 05 Aug 2021 01:50:15 +0000
-Message-ID: <132720.c893100323@nixpkgs.nixlore.dev>
-In-Reply-To: <132720@nixpkgs.nixlore.dev>
-References: <132720@nixpkgs.nixlore.dev>
+Subject: Re: Konsole's default profile is read-only
+Date: Thu, 05 Aug 2021 01:52:32 +0000
+Message-ID: <132715.c893101313@nixpkgs.nixlore.dev>
+In-Reply-To: <132715@nixpkgs.nixlore.dev>
+References: <132715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132720#issuecomment-893100323
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132715#issuecomment-893101313
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132720` at 7959da7f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Did you by chance change the default profile in settings -> manage profiles? Select the profile you want and say "Set as default"
+![Screenshot from 2021-08-04 21-44-20](https://user-images.githubusercontent.com/53281855/128277959-a5b99b6a-6cd8-4349-bf89-46a2d9a48f03.png)
 
-  1 package built successfully:
-
-- ocrmypdf
-
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `python3`.
-Near pkgs/tools/text/ocrmypdf/default.nix:7:3:
-```
-  |
-7 | , python3
-  |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/text/ocrmypdf/default.nix:73:5:
-```
-   |
-73 |     (substituteAll {
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 132720` at 7959da7f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- ocrmypdf
-
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `python3`.
-Near pkgs/tools/text/ocrmypdf/default.nix:7:3:
-```
-  |
-7 | , python3
-  |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/text/ocrmypdf/default.nix:73:5:
-```
-   |
-73 |     (substituteAll {
-   |     ^
-```
+PS: while testing this I had a few issues (I think its how kde programs manage settings and I have similar problems with kde programs). My steps to reliably change any settings (including krunner's) is to change the settings and then close the application and reopen. Just opening a new instance upon changing the settings never seems to work for me
