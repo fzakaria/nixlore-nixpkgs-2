@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] A few version bumps
-Date: Thu, 05 Aug 2021 23:02:44 +0000
-Message-ID: <132828.merged.1628204564@nixpkgs.nixlore.dev>
-In-Reply-To: <132828@nixpkgs.nixlore.dev>
-References: <132828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pferd: 3.1.0 -> 3.2.0
+Date: Thu, 05 Aug 2021 23:05:04 +0000
+Message-ID: <132808.merged.1628204704@nixpkgs.nixlore.dev>
+In-Reply-To: <132808@nixpkgs.nixlore.dev>
+References: <132808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132828
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132808
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 875e87727e768e4b0bc49a9fdbf6daf2857d31a7.
+Merged into master as 10755d19ff787f3f8fd304dc2003ba4c4440f3e4.
