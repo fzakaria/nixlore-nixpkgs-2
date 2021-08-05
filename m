@@ -1,15 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "gfrascadorio" <gfrascadorio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildGoModule: add proxyVendor
-Date: Thu, 05 Aug 2021 13:05:45 +0000
-Message-ID: <131452.c893443000@nixpkgs.nixlore.dev>
-In-Reply-To: <131452@nixpkgs.nixlore.dev>
-References: <131452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnschef: init at 0.4
+Date: Thu, 05 Aug 2021 13:06:42 +0000
+Message-ID: <131092.rc683434347@nixpkgs.nixlore.dev>
+In-Reply-To: <131092.rc676055233@nixpkgs.nixlore.dev>
+References: <131092@nixpkgs.nixlore.dev> <131092.rc676055233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131452#issuecomment-893443000
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131092#discussion_r683434347
+X-GitHub-Login: gfrascadorio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go has tagged new version bumps but they haven't published tarballs yet. I'll merge this with the version bumps and https://github.com/NixOS/nixpkgs/pull/131452 to limit rebuilds.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2541,6 +2541,10 @@ in
+>  
+>    dgen-sdl = callPackage ../misc/emulators/dgen-sdl { };
+>  
+> +  dnschef = callPackage ../tools/networking/dnschef {
+> +    inherit (python3Packages) buildPythonApplication dnslib;
+
+python3Packages.callPackage it is.  Also removed python3Packages from the parameter list.
