@@ -1,82 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bdach" <bdach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddccontrol-db: 20210505 -> 20210804
-Date: Thu, 05 Aug 2021 06:41:23 +0000
-Message-ID: <132733.c893207126@nixpkgs.nixlore.dev>
-In-Reply-To: <132733@nixpkgs.nixlore.dev>
-References: <132733@nixpkgs.nixlore.dev>
+Subject: Re: Package removal request
+Date: Thu, 05 Aug 2021 06:47:32 +0000
+Message-ID: <132610.c893209897@nixpkgs.nixlore.dev>
+In-Reply-To: <132610@nixpkgs.nixlore.dev>
+References: <132610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132733#issuecomment-893207126
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132610#issuecomment-893209897
+X-GitHub-Login: bdach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132733` at 24ba262f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> if you do not want me distributing fixed copies of you game, I suggest you change your license
 
-  2 packages built successfully:
-
-- ddccontrol
-- ddccontrol-db
-
---------
-
-Result of `nixpkgs-review pr 132733` at 24ba262f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- ddccontrol
-- ddccontrol-db
-
-  5 suggestions:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-libtool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/data/misc/ddccontrol-db/default.nix:24:3:
-```
-   |
-24 |   buildInputs =
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-autoconf is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/data/misc/ddccontrol-db/default.nix:24:3:
-```
-   |
-24 |   buildInputs =
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-intltool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/data/misc/ddccontrol-db/default.nix:24:3:
-```
-   |
-24 |   buildInputs =
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-automake is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/data/misc/ddccontrol-db/default.nix:24:3:
-```
-   |
-24 |   buildInputs =
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/data/misc/ddccontrol-db/default.nix:35:5:
-```
-   |
-35 |     license = licenses.gpl2;
-   |     ^
-```
+While this may be technically correct, I find it utterly disappointing and unnecessary that apparently the only means of recourse available to get @notgne2 to abide by the wishes of the primary developer of a project are *legal* means. Especially so that to my knowledge there was no actual effort or contact from @notgne2 or anyone else to establish what would be the *proper* solution - the workaround committed to this repository was implemented by what seems to be a judgement of *one* person, entirely unconnected to the project being redistributed to boot.
