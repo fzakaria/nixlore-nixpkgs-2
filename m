@@ -1,68 +1,74 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "notfed" <notfed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.numpy: 1.20.3 -> 1.21.1
-Date: Thu, 05 Aug 2021 18:51:15 +0000
-Message-ID: <132754.c893699426@nixpkgs.nixlore.dev>
-In-Reply-To: <132754@nixpkgs.nixlore.dev>
-References: <132754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/luksroot: mask device UUID in boot prompts
+Date: Thu, 05 Aug 2021 19:00:54 +0000
+Message-ID: <132810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132754#issuecomment-893699426
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132810
+X-GitHub-Login: notfed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on macos 10.15:
-```
-running install tests
-/private/tmp/nix-build-python3.8-numpy-1.21.1.drv-0/numpy-1.21.1/dist /private/tmp/nix-build-python3.8-numpy-1.21.1.drv-0/numpy-1.21.1
-Traceback (most recent call last):
-  File "/nix/store/d1bchdjp93h7kxq8hlawllzc0kv7r3lg-python3.8-numpy-1.21.1/lib/python3.8/site-packages/numpy/core/__init__.py", line 22, in <module>
-    from . import multiarray
-  File "/nix/store/d1bchdjp93h7kxq8hlawllzc0kv7r3lg-python3.8-numpy-1.21.1/lib/python3.8/site-packages/numpy/core/multiarray.py", line 12, in <module>
-    from . import overrides
-  File "/nix/store/d1bchdjp93h7kxq8hlawllzc0kv7r3lg-python3.8-numpy-1.21.1/lib/python3.8/site-packages/numpy/core/overrides.py", line 7, in <module>
-    from numpy.core._multiarray_umath import (
-ImportError: dlopen(/nix/store/d1bchdjp93h7kxq8hlawllzc0kv7r3lg-python3.8-numpy-1.21.1/lib/python3.8/site-packages/numpy/core/_multiarray_umath.cpython-38-darwin.so, 2): Symbol not found: __cvtmask32_u32
-  Referenced from: /nix/store/d1bchdjp93h7kxq8hlawllzc0kv7r3lg-python3.8-numpy-1.21.1/lib/python3.8/site-packages/numpy/core/_multiarray_umath.cpython-38-darwin.so
-  Expected in: flat namespace
- in /nix/store/d1bchdjp93h7kxq8hlawllzc0kv7r3lg-python3.8-numpy-1.21.1/lib/python3.8/site-packages/numpy/core/_multiarray_umath.cpython-38-darwin.so
+# Commit Message
 
-During handling of the above exception, another exception occurred:
+When decrypting a partition at boot time, NixOS displays this
+passphrase prompt:
 
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/nix/store/d1bchdjp93h7kxq8hlawllzc0kv7r3lg-python3.8-numpy-1.21.1/lib/python3.8/site-packages/numpy/__init__.py", line 150, in <module>
-    from . import core
-  File "/nix/store/d1bchdjp93h7kxq8hlawllzc0kv7r3lg-python3.8-numpy-1.21.1/lib/python3.8/site-packages/numpy/core/__init__.py", line 48, in <module>
-    raise ImportError(msg)
-ImportError:
+    Passphrase for ${dev.device}:
 
-IMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!
+...where "${dev.device}" may evaluate to, for example, "/dev/sda2",
+"/dev/disk/by-partlabel/<label>", or "/dev/disk/by-partuuid/<uuid>".
 
-Importing the numpy C-extensions failed. This error can happen for
-many reasons, often due to issues with your setup or how NumPy was
-installed.
+The `by-partuuid` option is almost always preferrable, as it uniquely
+identifies the partition that we wish to decrypt.  In which case our
+boot prompt will look like this:
 
-We have compiled some common reasons and troubleshooting tips at:
+    Passphrase for /dev/disk/by-partuuid/f89e123d-84d3-4e62-aaa8-4fd648665b20:
 
-    https://numpy.org/devdocs/user/troubleshooting-importerror.html
+There are two issues with this situation:
 
-Please note and check the following:
+1. The prompt is long and unsightly
+2. More importantly, it correlates a boot-time screen capture to the
+   user's hard drive. That is, the UUID of a disk partition will be
+   visible at boot time to bystanders who may be able to see the
+   user's screen. Meanwhile, that UUID exists unencrypted on disk. An
+   attacker who holds the encrypted disk as well as a screenshot of
+   the boot prompt can prove that the disk belongs to the user.
 
-  * The Python version is: Python3.8 from "/nix/store/vxgnw3468p06jb6n98wfsbiwz1q2xxhc-python3-3.8.11/bin/python3.8"
-  * The NumPy version is: "1.21.1"
+The solution used here is to provide a new configuration option,
+${dev.deviceDisplayName}, which will be displayed on-screen in
+place of ${dev.device} during boot. (The ${dev.device} option must
+still be provided as usual to identify the partition.)
 
-and make sure that they are the versions you expect.
-Please carefully study the documentation linked above for further help.
+# Motivation for this change
 
-Original error was: dlopen(/nix/store/d1bchdjp93h7kxq8hlawllzc0kv7r3lg-python3.8-numpy-1.21.1/lib/python3.8/site-packages/numpy/core/_multiarray_umath.cpython-38-darwin.so, 2): Symbol not found: __cvtmask32_u32
-  Referenced from: /nix/store/d1bchdjp93h7kxq8hlawllzc0kv7r3lg-python3.8-numpy-1.21.1/lib/python3.8/site-packages/numpy/core/_multiarray_umath.cpython-38-darwin.so
-  Expected in: flat namespace
- in /nix/store/d1bchdjp93h7kxq8hlawllzc0kv7r3lg-python3.8-numpy-1.21.1/lib/python3.8/site-packages/numpy/core/_multiarray_umath.cpython-38-darwin.so
+Fixes #132669
 
-builder for '/nix/store/9wybj7qjx1m9s6xgdkgd9ya0rvp0q2bq-python3.8-numpy-1.21.1.drv' failed with exit code 1
-```
-Short version: `Symbol not found: __cvtmask32_u32`
+# Things done (This pull request is still a rough draft. Most scenarios not yet tested. Would appreciate any help!)
 
-This was with a cherry-pick to master (could there be another commit in staging that fixes this though?)
+Scenarios to test:
+- [ ] Tested with`deviceDisplayName==null` and using passphrase
+- [ ] Tested with`deviceDisplayName!=null` and using passphrase
+- [ ] Tested with`deviceDisplayName==null` and using a slow device that triggers "Waiting for" message
+- [ ] Tested with`deviceDisplayName!=null` and using a slow device that triggers "Waiting for" message
+- [ ] Tested with`deviceDisplayName==null` and using GPG Card
+- [ ] Tested with`deviceDisplayName!=null` and using GPG Card
+- [ ] Tested with`deviceDisplayName==null` and using Fido2
+- [ ] Tested with`deviceDisplayName!=null` and using Fido2
+Other boilerplate TODO items:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132810
+base-commit: 9c0a584a283621b7c5fa7f83945480678279ea54
