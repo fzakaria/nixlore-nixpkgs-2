@@ -1,29 +1,62 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ace: 7.0.2 -> 7.0.3
-Date: Thu, 05 Aug 2021 16:55:54 +0000
-Message-ID: <132768.c893613291@nixpkgs.nixlore.dev>
-In-Reply-To: <132768@nixpkgs.nixlore.dev>
-References: <132768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Elemen desktop location fix
+Date: Thu, 05 Aug 2021 17:00:48 +0000
+Message-ID: <132765.c893616572@nixpkgs.nixlore.dev>
+In-Reply-To: <132765@nixpkgs.nixlore.dev>
+References: <132765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132768#issuecomment-893613291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132765#issuecomment-893616572
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132768` at 05f058b9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132765` at 1f1de628 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built successfully:
 
-- ace
-- yarp
+- element-desktop
+- element-desktop-wayland
 
 --------
 
-Result of `nixpkgs-review pr 132768` at 05f058b9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 132765` at 1f1de628 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built successfully:
 
-- ace
-- yarp
+- element-desktop
+- element-desktop-wayland
+
+  3 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+yarn is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:294:7:
+```
+    |
+294 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+rsync is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:294:7:
+```
+    |
+294 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:334:7:
+```
+    |
+334 |       installPhase = attrs.installPhase or ''
+    |       ^
+```
