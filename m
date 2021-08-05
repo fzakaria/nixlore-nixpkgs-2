@@ -1,18 +1,35 @@
-From: "tesq0" <tesq0@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unityhub: why not use web.archive.org in src.url?
-Date: Thu, 05 Aug 2021 12:37:44 +0000
-Message-ID: <132781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] akira: 0.0.13 -> 0.0.14
+Date: Thu, 05 Aug 2021 12:40:01 +0000
+Message-ID: <132782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132781
-X-GitHub-Login: tesq0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132782
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-web.archive.org can very easily archive web urls and updating them is super easy. To get something on archive.org you need to manually upload it.
+###### Motivation for this change
 
-_Originally posted by @SuperSandro2000 in https://github.com/NixOS/nixpkgs/pull/132745#discussion_r683390919_
+https://github.com/akiraux/Akira/releases/tag/v0.0.14
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132781
+GitHub: https://github.com/NixOS/nixpkgs/pull/132782
+base-commit: bcc6cb737a0f95ae91ddc8d8e99ddeb822b762d2
