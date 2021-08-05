@@ -1,35 +1,39 @@
-From: "0xbe7a" <0xbe7a@users.noreply.github.com>
+From: "be7a" <bela.stoyan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pferd: 3.1.0 -> 3.2.0
-Date: Thu, 05 Aug 2021 18:20:10 +0000
-Message-ID: <132808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pferd: 3.1.0 -> 3.2.0
+Date: Thu, 05 Aug 2021 18:20:11 +0000
+Message-ID: <132808.patch.aed3d0aedb38@nixpkgs.nixlore.dev>
+In-Reply-To: <132808@nixpkgs.nixlore.dev>
+References: <132808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132808/commits/aed3d0aedb38fcae53c8fad4271561d1628f0c45
 X-GitHub-Login: 0xbe7a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132808
-base-commit: 06552b72346632b6943c8032e57e702ea12413bf
+ pkgs/tools/misc/pferd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/pferd/default.nix b/pkgs/tools/misc/pferd/default.nix
+index c964a334553c..5c88ea2349f7 100644
+--- a/pkgs/tools/misc/pferd/default.nix
++++ b/pkgs/tools/misc/pferd/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "pferd";
+-  version = "3.1.0";
++  version = "3.2.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "Garmelon";
+     repo = "PFERD";
+     rev = "v${version}";
+-    sha256 = "08kcl1c8z8qx65dfz5ghmbfqyjgkng4g9ymcnhydiz8j27smkj5d";
++    sha256 = "0r75a128r8ghrccc1flmpxblfrab5kg6fypzrlfmv2aqhkqg1brb";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
