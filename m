@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dmd D compiler update
-Date: Tue, 03 Aug 2021 20:57:10 +0000
-Message-ID: <127932.r721637172@nixpkgs.nixlore.dev>
-In-Reply-To: <127932@nixpkgs.nixlore.dev>
-References: <127932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snmpcheck: init at 1.9
+Date: Thu, 05 Aug 2021 07:45:15 +0000
+Message-ID: <127655.merged.1628149515@nixpkgs.nixlore.dev>
+In-Reply-To: <127655@nixpkgs.nixlore.dev>
+References: <127655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127932#pullrequestreview-721637172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127655
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as c385f340fc9897b111977318db6681a927bc3663.
