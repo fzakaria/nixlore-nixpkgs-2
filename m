@@ -1,39 +1,41 @@
-From: "Antoine Martin" <antoine@alarsyo.net>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocrmypdf: 11.7.3 -> 12.3.0 (#130175)
-Date: Wed, 04 Aug 2021 23:55:16 +0000
-Message-ID: <132720.patch.7959da7f6e0f@nixpkgs.nixlore.dev>
-In-Reply-To: <132720@nixpkgs.nixlore.dev>
-References: <132720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustCrate: make codegen-units configurable
+Date: Thu, 05 Aug 2021 00:06:36 +0000
+Message-ID: <132721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132720/commits/7959da7f6e0f2c6d42e6d4b4b06f65b88450de2e
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132721
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ocrmypdf/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+This parameter is being set to `$NIX_BUILD_CORES` by default. This is a
+standard practice but there's a suspicion that this can produce broken
+builds. For some details see
+https://github.com/cargo2nix/cargo2nix/issues/184 . As a
+work-around/test, it'd be good if codegen-units can be set to something
+constant, such as `1`. This PR allows it.
 
-diff --git a/pkgs/tools/text/ocrmypdf/default.nix b/pkgs/tools/text/ocrmypdf/default.nix
-index 99e2bf065086..e0d8e4eb9265 100644
---- a/pkgs/tools/text/ocrmypdf/default.nix
-+++ b/pkgs/tools/text/ocrmypdf/default.nix
-@@ -30,14 +30,13 @@ let
- in
- buildPythonApplication rec {
-   pname = "ocrmypdf";
--  version = "11.7.3";
--  disabled = ! python3Packages.isPy3k;
-+  version = "12.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "jbarlow83";
-     repo = "OCRmyPDF";
-     rev = "v${version}";
--    sha256 = "0gs2w9kl5wwrs0hx2sivq3pdvpf3lkaifblwfbz5g31yl770blji";
-+    sha256 = "122yv3p0v4fbx30zgppcznwnm7svg97gv0sa103xb6zcld68ggn2";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
+Note that the default of `$NIX_BUILD_CORES` is preserved so this MR
+causes no change in default behaviour and no rebuilds.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132721
+base-commit: 73afb8e8a1d4778e664d1280463448745aca0668
