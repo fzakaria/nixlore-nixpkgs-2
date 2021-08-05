@@ -1,40 +1,38 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_pijul:_1.0.0-alpha.52_=E2=86=92_1.0.0-alpha.53?=
-Date: Thu, 05 Aug 2021 22:15:35 +0000
-Message-ID: <132827.patch.321a70ccec93@nixpkgs.nixlore.dev>
-In-Reply-To: <132827@nixpkgs.nixlore.dev>
-References: <132827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] A few version bumps
+Date: Thu, 05 Aug 2021 22:18:12 +0000
+Message-ID: <132828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132827/commits/321a70ccec93ed701392fa8df62fa1d23546b5fd
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132828
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/pijul/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
-index 4c4cedd5a12c..e5a12dd9006c 100644
---- a/pkgs/applications/version-management/pijul/default.nix
-+++ b/pkgs/applications/version-management/pijul/default.nix
-@@ -13,14 +13,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pijul";
--  version = "1.0.0-alpha.52";
-+  version = "1.0.0-alpha.53";
- 
-   src = fetchCrate {
-     inherit version pname;
--    sha256 = "0m759zfh40kxswsv40z1l332lc8lfqppyv8188y4i6biqmgbx8f1";
-+    sha256 = "1y5wnqscyfhd806qs6gfmssm7hvfdi7mxc9p1125jnmzca4wcsm2";
-   };
- 
--  cargoSha256 = "0f31hw2zjvhkhsb0ykvw4c3d0qy8zirgsaz7yr89hy01rs23bh8z";
-+  cargoSha256 = "0m9zjagq59rxf5pysklal030f4n0dqgmjsgwcnljajxc2r26665h";
- 
-   cargoBuildFlags = lib.optional gitImportSupport "--features=git";
- 
+Bumps
+
+- comfortaa: 3.001 -> 3.101
+- fira-mono: 4.106 -> 4.202
+- unifont_upper: 13.0.05 -> 13.0.06
+- unifont: 13.0.05 -> 13.0.06
+- josm: 18004 -> 18118
+- mimeo: 2019.7 -> 2021.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132828
+base-commit: 439b1605227b8adb1357b55ce8529d541abbe9eb
