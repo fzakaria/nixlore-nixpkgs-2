@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [21.05] Staging next
-Date: Thu, 05 Aug 2021 09:00:46 +0000
-Message-ID: <131588.c893290327@nixpkgs.nixlore.dev>
-In-Reply-To: <131588@nixpkgs.nixlore.dev>
-References: <131588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtscrcpy: init at 1.7.0
+Date: Thu, 05 Aug 2021 09:54:17 +0000
+Message-ID: <131674.c893325293@nixpkgs.nixlore.dev>
+In-Reply-To: <131674@nixpkgs.nixlore.dev>
+References: <131674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131588#issuecomment-893290327
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131674#issuecomment-893325293
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The next iteration: https://github.com/NixOS/nixpkgs/pull/132753
+@SuperSandro2000 Changes performed.
