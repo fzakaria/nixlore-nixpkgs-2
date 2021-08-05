@@ -1,36 +1,36 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform-providers.kubernetes: 2.1.0 -> 2.4.1, remove kubernetes-alpha
-Date: Thu, 05 Aug 2021 09:24:34 +0000
-Message-ID: <132755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform-providers.kubernetes: 2.1.0 -> 2.4.1
+Date: Thu, 05 Aug 2021 09:24:35 +0000
+Message-ID: <132755.patch.586172f0fe8f@nixpkgs.nixlore.dev>
+In-Reply-To: <132755@nixpkgs.nixlore.dev>
+References: <132755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132755/commits/586172f0fe8f6ecc31998d3b7e7db7959bfa8a1b
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `kubernetes_manifest` resource has moved into the `kubernetes` provider, and was flagged beta. See https://www.hashicorp.com/blog/beta-support-for-crds-in-the-terraform-provider-for-kubernetes for the announcement.
-
-Note to possible backporters: We should only backport the `terraform-providers.kubernetes` bump, not the `kubernetes-alpha` removal.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132755
-base-commit: 743a80755051680d4b305d52809e7b8cc71630d2
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 7569f572b60d..e1e183f3d304 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -558,10 +558,10 @@
+     "owner": "hashicorp",
+     "provider-source-address": "registry.terraform.io/hashicorp/kubernetes",
+     "repo": "terraform-provider-kubernetes",
+-    "rev": "v2.1.0",
+-    "sha256": "02ygydgi3fa8z6qd04hgcilbbwns8f21agaqxly2pf9j23fzi37g",
++    "rev": "v2.4.1",
++    "sha256": "0mk0f12yy58gjkki7xpf9bjfw9h9zdgby2b4bddqp5csq11payhd",
+     "vendorSha256": null,
+-    "version": "2.1.0"
++    "version": "2.4.1"
+   },
+   "kubernetes-alpha": {
+     "owner": "hashicorp",
