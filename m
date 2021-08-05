@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-nvfbc: init at 0.0.3
-Date: Thu, 05 Aug 2021 07:53:50 +0000
-Message-ID: <131172.merged.1628150030@nixpkgs.nixlore.dev>
-In-Reply-To: <131172@nixpkgs.nixlore.dev>
-References: <131172@nixpkgs.nixlore.dev>
+Subject: Re: Rendering issues with anki/anki-bin
+Date: Thu, 05 Aug 2021 09:22:23 +0000
+Message-ID: <131063.c893305527@nixpkgs.nixlore.dev>
+In-Reply-To: <131063@nixpkgs.nixlore.dev>
+References: <131063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131172
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131063#issuecomment-893305527
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21679dee9da84200ab25ee1abd2ec71da1bf76bd.
+the issues persist
