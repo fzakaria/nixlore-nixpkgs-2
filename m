@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hyper: 3.0.2 -> 3.1.2 and fix for desktop files
-Date: Thu, 05 Aug 2021 14:26:42 +0000
-Message-ID: <132395.merged.1628173602@nixpkgs.nixlore.dev>
-In-Reply-To: <132395@nixpkgs.nixlore.dev>
-References: <132395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tools/misc: replace name with pname&version
+Date: Thu, 05 Aug 2021 14:31:01 +0000
+Message-ID: <132359.rc683509348@nixpkgs.nixlore.dev>
+In-Reply-To: <132359.rc681671289@nixpkgs.nixlore.dev>
+References: <132359@nixpkgs.nixlore.dev> <132359.rc681671289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132359#discussion_r683509348
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3580b1789972cd213df3dcbaee84dcb3a5c5946a.
+> diff --git a/pkgs/tools/misc/dvtm/unstable.nix b/pkgs/tools/misc/dvtm/unstable.nix
+> @@ -1,6 +1,7 @@
+>  {callPackage, fetchFromGitHub, fetchpatch}:
+>  callPackage ./dvtm.nix {
+> -  name = "dvtm-unstable-2018-03-31";
+> +  pname = "dvtm-unstable";
+> +  version = "2018-03-31";
+
+right.
