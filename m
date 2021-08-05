@@ -1,34 +1,64 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kodi.packages.steam-library: init at 0.8.0
-Date: Thu, 05 Aug 2021 23:48:53 +0000
-Message-ID: <132837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kodi.packages.routing: init at 0.2.3+matrix.1
+Date: Thu, 05 Aug 2021 23:48:54 +0000
+Message-ID: <132837.patch.5b6ced844c46@nixpkgs.nixlore.dev>
+In-Reply-To: <132837@nixpkgs.nixlore.dev>
+References: <132837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132837/commits/5b6ced844c465e9d9ce5b05ae706d23eaac41ec6
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-another `kodi` addons and its dependencies
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132837
-base-commit: 88e451423f6ed220190edb026ed7ef453e9c0fa7
+ .../video/kodi-packages/routing/default.nix   | 25 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi-packages/routing/default.nix
+
+diff --git a/pkgs/applications/video/kodi-packages/routing/default.nix b/pkgs/applications/video/kodi-packages/routing/default.nix
+new file mode 100644
+index 000000000000..a75e786cf1ff
+--- /dev/null
++++ b/pkgs/applications/video/kodi-packages/routing/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildKodiAddon, fetchzip, addonUpdateScript }:
++buildKodiAddon rec {
++  pname = "routing";
++  namespace = "script.module.routing";
++  version = "0.2.3+matrix.1";
++
++  src = fetchzip {
++    url = "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
++    sha256 = "1qhp40xd8mbcvzwlamqw1j5l224ry086593948g24drpqiiyc8x6";
++  };
++
++  passthru = {
++    pythonPath = "lib";
++    updateScript = addonUpdateScript {
++      attrPath = "kodi.packages.routing";
++    };
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/tamland/kodi-plugin-routing";
++    description = "A routing module for kodi plugins";
++    license = licenses.gpl3Plus;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index b0e9e8c0a1e1..d5ae0c46a20b 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -120,6 +120,8 @@ let self = rec {
+ 
+   requests = callPackage ../applications/video/kodi-packages/requests { };
+ 
++  routing = callPackage ../applications/video/kodi-packages/routing { };
++
+   signals = callPackage ../applications/video/kodi-packages/signals { };
+ 
+   six = callPackage ../applications/video/kodi-packages/six { };
