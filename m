@@ -1,29 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.open-garage: init at 0.1.5
-Date: Thu, 05 Aug 2021 21:07:46 +0000
-Message-ID: <132821.c893806863@nixpkgs.nixlore.dev>
-In-Reply-To: <132821@nixpkgs.nixlore.dev>
-References: <132821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catt: relax click dependency
+Date: Thu, 05 Aug 2021 21:11:48 +0000
+Message-ID: <132817.rc683790625@nixpkgs.nixlore.dev>
+In-Reply-To: <132817.rc683784232@nixpkgs.nixlore.dev>
+References: <132817@nixpkgs.nixlore.dev> <132817.rc683784232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132821#issuecomment-893806863
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132817#discussion_r683790625
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132821` at 5af9f944 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/video/catt/default.nix b/pkgs/applications/video/catt/default.nix
+> @@ -19,6 +19,11 @@ buildPythonApplication rec {
+>      youtube-dl
+>    ];
+> 
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace 'Click>=7.1.2,<8' 'click' \
 
-  2 packages built successfully:
-
-- python38Packages.open-garage
-- python39Packages.open-garage
-
---------
-
-Result of `nixpkgs-review pr 132821` at 5af9f944 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.open-garage
-- python39Packages.open-garage
+opened an issue https://github.com/skorokithakis/catt/issues/354
