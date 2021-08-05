@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] generate-expr-from-tarballs.pl: use nix-shell as script interpreter
-Date: Thu, 05 Aug 2021 08:13:40 +0000
-Message-ID: <127986.c893260023@nixpkgs.nixlore.dev>
-In-Reply-To: <127986@nixpkgs.nixlore.dev>
-References: <127986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Apache Kafka: add 2.7.1 and 2.8.0
+Date: Thu, 05 Aug 2021 11:01:59 +0000
+Message-ID: <128043.merged.1628161319@nixpkgs.nixlore.dev>
+In-Reply-To: <128043@nixpkgs.nixlore.dev>
+References: <128043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127986#issuecomment-893260023
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128043
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #132748 for `release-21.05`.
+Merged into master as 45c4b6b9e4ca221fd3d16008ae9cf1133725f824.
