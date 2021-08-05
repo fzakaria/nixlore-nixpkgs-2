@@ -1,24 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: onlyoffice-documentserver
-Date: Thu, 05 Aug 2021 20:12:41 +0000
-Message-ID: <132815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 0.55.1 -> 0.56.0
+Date: Thu, 05 Aug 2021 20:12:42 +0000
+Message-ID: <132812.c893765927@nixpkgs.nixlore.dev>
+In-Reply-To: <132812@nixpkgs.nixlore.dev>
+References: <132812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132815
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132812#issuecomment-893765927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Onlyoffice-documentserver is a web application which offers an online, collaborative office suite for documents, spreadsheets and presentations. Like Google Docs etc.
+Result of `nixpkgs-review pr 132812` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  1 package built:
 
-* homepage URL: https://github.com/ONLYOFFICE/DocumentServer
-* source URL: https://github.com/ONLYOFFICE/DocumentServer
-* license: agpl3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132815
+- tfsec
