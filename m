@@ -1,24 +1,19 @@
-From: "matthewruzzi" <matthewruzzi@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging requests: kdenlive on darwin
-Date: Thu, 05 Aug 2021 22:51:05 +0000
-Message-ID: <132830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_15: 1.15.14 -> 1.15.15, go_1_16: 1.16.6 -> 1.16.7
+Date: Thu, 05 Aug 2021 22:55:28 +0000
+Message-ID: <132825.r723857452@nixpkgs.nixlore.dev>
+In-Reply-To: <132825@nixpkgs.nixlore.dev>
+References: <132825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132830
-X-GitHub-Login: matthewruzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132825#pullrequestreview-723857452
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-_Kdenlive is a free and open source video editing app._
+Approved.
 
-**Metadata**
+Both have a minor security fix (no CVE assigned). Looks good.
 
-* homepage URL: https://kdenlive.org/
-* source URL:
-* license: gpl-2.0
-* platforms:  linux, windows, [darwin](https://ports.macports.org/port/kdenlive/details/)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132830
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
