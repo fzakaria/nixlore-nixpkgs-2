@@ -1,15 +1,15 @@
-From: "dustinlacewell" <dustinlacewell@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VSCode Javascript Debugger EACCESS Issue
-Date: Wed, 04 Aug 2021 23:52:54 +0000
-Message-ID: <130590.c893050704@nixpkgs.nixlore.dev>
-In-Reply-To: <130590@nixpkgs.nixlore.dev>
-References: <130590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] moonraker: init at unstable-2021-07-18, nixos/moonraker: init
+Date: Thu, 05 Aug 2021 02:49:54 +0000
+Message-ID: <130617.c893121423@nixpkgs.nixlore.dev>
+In-Reply-To: <130617@nixpkgs.nixlore.dev>
+References: <130617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130590#issuecomment-893050704
-X-GitHub-Login: dustinlacewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130617#issuecomment-893121423
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a bounty for anyone who can help me get the Insider's version of VSCode installed, with the Nightly JS-Debug extension installed, from the linked issue: https://github.com/microsoft/vscode-js-debug/issues/1057 specifically ms-vscode.js-debug-nightly@2021.8.317 https://dev.azure.com/vscode/VS%20Code%20debug%20adapters/_build?definitionId=28
+@lovesegfault Cool, just rebased and fixed the conflicts.
