@@ -1,36 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] lombok: 1.18.16 -> 1.18.20
-Date: Thu, 05 Aug 2021 08:55:28 +0000
-Message-ID: <132752.patch.1eec3990a05c@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] lisgd: 0.3.0 -> 0.3.1
+Date: Thu, 05 Aug 2021 08:55:29 +0000
+Message-ID: <132752.patch.938c221de587@nixpkgs.nixlore.dev>
 In-Reply-To: <132752@nixpkgs.nixlore.dev>
 References: <132752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132752/commits/1eec3990a05c4225718093e48fb0e8033fad1a3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132752/commits/938c221de58757fab556d50aecfc286963610634
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/java/lombok/default.nix | 4 ++--
+ pkgs/tools/inputmethods/lisgd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/java/lombok/default.nix b/pkgs/development/libraries/java/lombok/default.nix
-index 5519a1fb7665..b4f0f4525f79 100644
---- a/pkgs/development/libraries/java/lombok/default.nix
-+++ b/pkgs/development/libraries/java/lombok/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, makeWrapper, jdk }:
+diff --git a/pkgs/tools/inputmethods/lisgd/default.nix b/pkgs/tools/inputmethods/lisgd/default.nix
+index 02344d153dbf..8b26e35c0541 100644
+--- a/pkgs/tools/inputmethods/lisgd/default.nix
++++ b/pkgs/tools/inputmethods/lisgd/default.nix
+@@ -10,13 +10,13 @@
  
  stdenv.mkDerivation rec {
--  name = "lombok-1.18.16";
-+  name = "lombok-1.18.20";
+   pname = "lisgd";
+-  version = "0.3.0";
++  version = "0.3.1";
  
-   src = fetchurl {
-     url = "https://projectlombok.org/downloads/${name}.jar";
--    sha256 = "1msys7xkaj0d7fi112fmb2z50mk46db58agzrrdyimggsszwn1kj";
-+    sha256 = "sha256-zpR75sL751n7vo7ztCtoJfgUyYyIU/EBPy2WMM7fdLA=";
+   src = fetchFromSourcehut {
+     owner = "~mil";
+     repo = "lisgd";
+     rev = version;
+-    sha256 = "0g2pwff2c6ipxz83l26kx4rs3vah9qlm4h0n4x1k80mzqzf15hb6";
++    sha256 = "sha256-A8SsF5k4GwfVCj8JtodNWoLdPzaA9YsoP5EHHakUguc=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   inherit patches;
