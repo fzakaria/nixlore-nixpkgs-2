@@ -1,86 +1,99 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.pytest-resource-path: init at 1.3.0
-Date: Thu, 05 Aug 2021 09:57:13 +0000
-Message-ID: <132762.patch.29900c3f5708@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pytest-mockservers: init at 0.6.0
+Date: Thu, 05 Aug 2021 09:57:14 +0000
+Message-ID: <132762.patch.87b5c278cb10@nixpkgs.nixlore.dev>
 In-Reply-To: <132762@nixpkgs.nixlore.dev>
 References: <132762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132762/commits/29900c3f5708855e1664d3f5e9da241652c0282e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132762/commits/87b5c278cb104836df0e660bc54c73fb6ff4792e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-resource-path/default.nix          | 47 +++++++++++++++++++
+ .../pytest-mockservers/default.nix            | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-resource-path/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-mockservers/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-resource-path/default.nix b/pkgs/development/python-modules/pytest-resource-path/default.nix
+diff --git a/pkgs/development/python-modules/pytest-mockservers/default.nix b/pkgs/development/python-modules/pytest-mockservers/default.nix
 new file mode 100644
-index 000000000000..3b94e31333c8
+index 000000000000..4b921ac36021
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-resource-path/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/pytest-mockservers/default.nix
+@@ -0,0 +1,60 @@
 +{ lib
++, aiohttp
 +, buildPythonPackage
-+, colorama
 +, fetchFromGitHub
++, fetchpatch
++, poetry-core
 +, pytest
++, pytest-asyncio
 +, pytestCheckHook
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-resource-path";
-+  version = "1.3.0";
-+  disabled = pythonOlder "3.5";
++  pname = "pytest-mockservers";
++  version = "0.6.0";
++  format = "pyproject";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "yukihiko-shinoda";
++    owner = "Gr1N";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1siv3pk4fsabz254fdzr7c0pxy124habnbw4ym66pfk883fr96g2";
++    rev = version;
++    sha256 = "0xql0fnw7m2zn103601gqbpyd761kzvgjj2iz9hjsv56nr4z1g9i";
 +  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
 +
 +  buildInputs = [
 +    pytest
 +  ];
 +
 +  propagatedBuildInputs = [
-+    colorama
++    aiohttp
++    pytest-asyncio
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "pytest-runner" ""
-+  '';
++  patches = [
++    # Switch to poetry-core, https://github.com/Gr1N/pytest-mockservers/pull/75
++    (fetchpatch {
++      name = "switch-to-poetry-core.patch";
++      url = "https://github.com/Gr1N/pytest-mockservers/commit/c7731186a4e12851ab1c15ab56e652bb48ed59c4.patch";
++      sha256 = "0yzqndn3a8732c8fgrxz396857s1ynlzz7yyvqn6idvh6b3gg5gz";
++    })
++  ];
 +
-+  pythonImportsCheck = [ "pytest_resource_path" ];
++  pythonImportsCheck = [ "pytest_mockservers" ];
 +
 +  meta = with lib; {
-+    description = "Pytest plugin to provide path for uniform access to test resources";
-+    homepage = "https://github.com/yukihiko-shinoda/pytest-resource-path";
++    description = "Pytest fixtures to test requests to HTTP/UDP servers";
++    homepage = "https://github.com/Gr1N/pytest-mockservers";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 43396a9a7040..3141ae04debe 100644
+index 3141ae04debe..65ecac948353 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6909,6 +6909,8 @@ in {
+@@ -6871,6 +6871,8 @@ in {
  
-   pytest-rerunfailures = callPackage ../development/python-modules/pytest-rerunfailures { };
+   pytest-mock = callPackage ../development/python-modules/pytest-mock { };
  
-+  pytest-resource-path = callPackage ../development/python-modules/pytest-resource-path { };
++  pytest-mockservers = callPackage ../development/python-modules/pytest-mockservers { };
 +
-   pytest-runner = callPackage ../development/python-modules/pytest-runner { };
+   pytest-mpl = callPackage ../development/python-modules/pytest-mpl { };
  
-   pytest-sanic = callPackage ../development/python-modules/pytest-sanic {
+   pytest-mypy = callPackage ../development/python-modules/pytest-mypy { };
