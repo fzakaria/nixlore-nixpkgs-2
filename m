@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lens:_1.2.4_=E2=86=92_1.2.5?=
-Date: Thu, 05 Aug 2021 18:55:51 +0000
-Message-ID: <132027.merged.1628189751@nixpkgs.nixlore.dev>
-In-Reply-To: <132027@nixpkgs.nixlore.dev>
-References: <132027@nixpkgs.nixlore.dev>
+Subject: Re: libvarlink: varlink impl in C
+Date: Thu, 05 Aug 2021 21:33:18 +0000
+Message-ID: <131750.closed.1628199198@nixpkgs.nixlore.dev>
+In-Reply-To: <131750@nixpkgs.nixlore.dev>
+References: <131750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132027
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131750
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c0a584a283621b7c5fa7f83945480678279ea54.
+Closed.
