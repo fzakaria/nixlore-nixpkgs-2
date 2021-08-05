@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima: 0.5.0 -> 0.6.0
-Date: Thu, 05 Aug 2021 08:56:24 +0000
-Message-ID: <132750.merged.1628153784@nixpkgs.nixlore.dev>
-In-Reply-To: <132750@nixpkgs.nixlore.dev>
-References: <132750@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/47] [21.05] Staging next
+Date: Thu, 05 Aug 2021 09:00:18 +0000
+Message-ID: <132753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132750
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132753
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23b31e6ef1cd547c97861d331f9905df2966ebf7.
+https://hydra.nixos.org/jobset/nixpkgs/staging-next-21.05
+
+_I forgot to open this._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132753
+base-commit: 2689e7a5a4a63e650175956e30161066885d0a83
