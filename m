@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Thu, 05 Aug 2021 12:02:47 +0000
-Message-ID: <123046.rc683388505@nixpkgs.nixlore.dev>
+Date: Thu, 05 Aug 2021 13:26:00 +0000
+Message-ID: <123046.rc683450592@nixpkgs.nixlore.dev>
 In-Reply-To: <123046.rc683293917@nixpkgs.nixlore.dev>
 References: <123046@nixpkgs.nixlore.dev> <123046.rc683293917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r683388505
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r683450592
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    popd
 > +  '';
 
-As soon as we need to disable some test or directory of tests pytestCheckHook is way cleaner and easier to use. The extra postPhase does not matter. If we have hooks and functions we should use them instead of reimplementing stuff.
+@SuperSandro2000, I'd refer to YAGNI in this case and steer on the side of explicitness and simplicity.
+
+@andir, would you consider merging this PR in its current state, given the merge conflict is resolved? I'd really love to see this getting finished.
