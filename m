@@ -1,38 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chamber: 2.10.1 -> 2.10.2
-Date: Thu, 05 Aug 2021 04:16:05 +0000
-Message-ID: <132729.patch.725ef07e543a@nixpkgs.nixlore.dev>
-In-Reply-To: <132729@nixpkgs.nixlore.dev>
-References: <132729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.3.1 -> 2.4.0
+Date: Thu, 05 Aug 2021 04:17:53 +0000
+Message-ID: <132723.c893151682@nixpkgs.nixlore.dev>
+In-Reply-To: <132723@nixpkgs.nixlore.dev>
+References: <132723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132729/commits/725ef07e543a6f60b534036c684d44e57bb8d5de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132723#issuecomment-893151682
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/chamber/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 132723` at 0a06850b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/chamber/default.nix b/pkgs/tools/admin/chamber/default.nix
-index 4a26603a1341..524970925ddc 100644
---- a/pkgs/tools/admin/chamber/default.nix
-+++ b/pkgs/tools/admin/chamber/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "chamber";
--  version = "2.10.1";
-+  version = "2.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "segmentio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-nIIoU+iz2uOglNaqGIhQ2kUjpFOyOx+flXXwu02UG6Y=";
-+    sha256 = "sha256-JPc57s5FIoZJNKNpd5OO4vZ3j7bPTQSBcJUeNhGvOgk=";
-   };
- 
-   CGO_ENABLED = 0;
+  1 package failed to build:
+
+- postgresql11Packages.timescaledb <https://gist.github.com/d3111bf5efb56d4e55ccd36a830f7876>
+
+  2 packages built successfully:
+
+- postgresql12Packages.timescaledb
+- postgresqlPackages.timescaledb (postgresql13Packages.timescaledb)
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 132723` at 0a06850b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- postgresql11Packages.timescaledb <https://gist.github.com/63738b4f1640a6c8577adb7d45f84e79>
+
+  2 packages built successfully:
+
+- postgresql12Packages.timescaledb
+- postgresqlPackages.timescaledb (postgresql13Packages.timescaledb)
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
