@@ -1,45 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "notfed" <notfed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: 2.0.10 -> 2.0.11
-Date: Thu, 05 Aug 2021 01:44:32 +0000
-Message-ID: <132700.c893098098@nixpkgs.nixlore.dev>
-In-Reply-To: <132700@nixpkgs.nixlore.dev>
-References: <132700@nixpkgs.nixlore.dev>
+Subject: Re: (luksroot.nix) Provide a way to override the passphrase prompt
+Date: Thu, 05 Aug 2021 01:46:00 +0000
+Message-ID: <132669.c893098639@nixpkgs.nixlore.dev>
+In-Reply-To: <132669@nixpkgs.nixlore.dev>
+References: <132669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132700#issuecomment-893098098
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132669#issuecomment-893098639
+X-GitHub-Login: notfed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132700` at 4eee4dbd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+One blocker is that I have only used NixOS for a few weeks. I have no idea how to patch NixOS system modules and test locally.
 
-  1 package failed to build:
-
-- domoticz <https://gist.github.com/a4350b70528da146ccfc547a2b37b501>
-
-  3 packages built successfully:
-
-- collectd
-- collectd-data
-- mosquitto
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 132700` at 4eee4dbd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- domoticz <https://gist.github.com/8dff3e9277763e5ff11243315435c609>
-
-  3 packages built successfully:
-
-- collectd
-- collectd-data
-- mosquitto
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+If anyone has a `configuration.nix` snippet I can paste to apply a patch to this module, and/or a link to any tutorials that explain how to patch a NixOS module, please send.
