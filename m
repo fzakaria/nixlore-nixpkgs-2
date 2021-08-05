@@ -1,32 +1,15 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nomad_1_0: 1.0.8 -> 1.0.9
-Date: Thu, 05 Aug 2021 23:01:45 +0000
-Message-ID: <132831.patch.571e90be6e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <132831@nixpkgs.nixlore.dev>
-References: <132831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] A few version bumps
+Date: Thu, 05 Aug 2021 23:02:44 +0000
+Message-ID: <132828.merged.1628204564@nixpkgs.nixlore.dev>
+In-Reply-To: <132828@nixpkgs.nixlore.dev>
+References: <132828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132831/commits/571e90be6e9df2968ba09a19dbd323a0c292ac0c
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132828
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6eb8281ad7426120bd7112708015777ecd912d9)
----
- pkgs/applications/networking/cluster/nomad/1.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/nomad/1.0.nix b/pkgs/applications/networking/cluster/nomad/1.0.nix
-index ac6938e4ddc0..4966c42b9a42 100644
---- a/pkgs/applications/networking/cluster/nomad/1.0.nix
-+++ b/pkgs/applications/networking/cluster/nomad/1.0.nix
-@@ -6,6 +6,6 @@
- 
- callPackage ./generic.nix {
-   inherit buildGoPackage nvidia_x11 nvidiaGpuSupport;
--  version = "1.0.8";
--  sha256 = "1kjwa9lnxh5zfzijqgkp94wslkzn6kspwi42kf46vrn0qkiz39f2";
-+  version = "1.0.9";
-+  sha256 = "0ml6l5xq1310ib5zqfdwlxmsmhpc5ybd05z7pc6zgxbma1brxdv4";
- }
+Merged into master as 875e87727e768e4b0bc49a9fdbf6daf2857d31a7.
