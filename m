@@ -1,33 +1,98 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeciv: format, cleanup
-Date: Thu, 05 Aug 2021 14:59:56 +0000
-Message-ID: <132794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeciv: format, cleanup
+Date: Thu, 05 Aug 2021 14:59:57 +0000
+Message-ID: <132794.patch.da88c1e9b6be@nixpkgs.nixlore.dev>
+In-Reply-To: <132794@nixpkgs.nixlore.dev>
+References: <132794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132794/commits/da88c1e9b6be4013310f3d1fb2ea03455426df4e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132794
-base-commit: fd2bb8574e7b16cf716d2ad1e654a5ba83555ab7
+ pkgs/games/freeciv/default.nix | 35 ++++++++++++++--------------------
+ 1 file changed, 14 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
+index 27731a3a008b..051266fa8007 100644
+--- a/pkgs/games/freeciv/default.nix
++++ b/pkgs/games/freeciv/default.nix
+@@ -7,17 +7,14 @@
+ , enableSqlite ? true, sqlite
+ }:
+ 
+-let
+-  inherit (lib) optional optionals;
+-
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "freeciv";
+   version = "2.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "freeciv";
+     repo = "freeciv";
+-    rev = "R${builtins.replaceStrings [ "." ] [ "_" ] version}";
++    rev = "R${lib.replaceStrings [ "." ] [ "_" ] version}";
+     sha256 = "sha256-7KVtBGihABpcbUm5ac2fuBVaDvbucEJSREPulGUdnUE=";
+   };
+ 
+@@ -29,43 +26,39 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ]
+-    ++ optional qtClient [ qt5.wrapQtAppsHook ];
++    ++ lib.optional qtClient [ qt5.wrapQtAppsHook ];
+ 
+   buildInputs = [ lua5_3 zlib bzip2 curl xz gettext libiconv ]
+-    ++ optionals sdlClient [ SDL SDL_mixer SDL_image SDL_ttf SDL_gfx freetype fluidsynth ]
+-    ++ optionals gtkClient [ gtk3 ]
+-    ++ optionals qtClient  [ qt5.qtbase ]
+-    ++ optional server readline
+-    ++ optional enableSqlite sqlite;
++    ++ lib.optionals sdlClient [ SDL SDL_mixer SDL_image SDL_ttf SDL_gfx freetype fluidsynth ]
++    ++ lib.optionals gtkClient [ gtk3 ]
++    ++ lib.optionals qtClient  [ qt5.qtbase ]
++    ++ lib.optional server readline
++    ++ lib.optional enableSqlite sqlite;
+ 
+   dontWrapQtApps = true;
+ 
+   configureFlags = [ "--enable-shared" ]
+-    ++ optional sdlClient "--enable-client=sdl"
+-    ++ optionals qtClient [
++    ++ lib.optional sdlClient "--enable-client=sdl"
++    ++ lib.optionals qtClient [
+       "--enable-client=qt"
+       "--with-qt5-includes=${qt5.qtbase.dev}/include"
+-    ]
+-    ++ optionals gtkClient [ "--enable-client=gtk3.22" ]
+-    ++ optional enableSqlite "--enable-fcdb=sqlite3"
+-    ++ optional (!gtkClient) "--enable-fcmp=cli"
+-    ++ optional (!server)    "--disable-server";
++    ] ++ lib.optionals gtkClient [ "--enable-client=gtk3.22" ]
++    ++ lib.optional enableSqlite "--enable-fcdb=sqlite3"
++    ++ lib.optional (!gtkClient) "--enable-fcmp=cli"
++    ++ lib.optional (!server)    "--disable-server";
+ 
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+     description = "Multiplayer (or single player), turn-based strategy game";
+-
+     longDescription = ''
+       Freeciv is a Free and Open Source empire-building strategy game
+       inspired by the history of human civilization. The game commences in
+       prehistory and your mission is to lead your tribe from the stone age
+       to the space age...
+     '';
+-
+     homepage = "http://www.freeciv.org"; # http only
+     license = licenses.gpl2;
+-
+     maintainers = with maintainers; [ pierron ];
+     platforms = platforms.unix;
+     hydraPlatforms = platforms.linux; # sdl-config times out on darwin
