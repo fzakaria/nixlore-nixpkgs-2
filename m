@@ -1,17 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix hardening default for pkgsMusl to reenable -pie
-Date: Sun, 04 Jul 2021 15:36:04 +0000
-Message-ID: <101606.c873612883@nixpkgs.nixlore.dev>
-In-Reply-To: <101606@nixpkgs.nixlore.dev>
-References: <101606@nixpkgs.nixlore.dev>
+Subject: Re: libressl: netcat doesn't work on macos
+Date: Thu, 05 Aug 2021 11:28:52 +0000
+Message-ID: <101601.c893382725@nixpkgs.nixlore.dev>
+In-Reply-To: <101601@nixpkgs.nixlore.dev>
+References: <101601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101606#issuecomment-873612883
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101601#issuecomment-893382725
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke GHC on musl, see writeup here:
+A painful one.
 
-https://github.com/NixOS/nixpkgs/issues/129247#issuecomment-873612621
+If we were to disable this for macos, might we have another means of providing macos users with a bsd-style netcat?
