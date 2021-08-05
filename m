@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: overrideAttrs on kernel derivation loses passthru values
-Date: Wed, 04 Aug 2021 22:43:33 +0000
-Message-ID: <111504.c893022303@nixpkgs.nixlore.dev>
-In-Reply-To: <111504@nixpkgs.nixlore.dev>
-References: <111504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.hfs: remove from Libsystem and mark broken
+Date: Thu, 05 Aug 2021 15:11:48 +0000
+Message-ID: <111468.c893538947@nixpkgs.nixlore.dev>
+In-Reply-To: <111468@nixpkgs.nixlore.dev>
+References: <111468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111504#issuecomment-893022303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111468#issuecomment-893538947
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
