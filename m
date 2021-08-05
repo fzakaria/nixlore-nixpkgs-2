@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvarlink: init at 22
-Date: Thu, 05 Aug 2021 21:33:18 +0000
-Message-ID: <131955.merged.1628199198@nixpkgs.nixlore.dev>
-In-Reply-To: <131955@nixpkgs.nixlore.dev>
-References: <131955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.python*: disable LTO
+Date: Thu, 05 Aug 2021 21:47:18 +0000
+Message-ID: <131951.r723824120@nixpkgs.nixlore.dev>
+In-Reply-To: <131951@nixpkgs.nixlore.dev>
+References: <131951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131955
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131951#pullrequestreview-723824120
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 439b1605227b8adb1357b55ce8529d541abbe9eb.
+Approved.
+
+Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
