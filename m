@@ -1,34 +1,36 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mobile-broadband-provider-info: 202001225 -> 20210805
-Date: Thu, 05 Aug 2021 16:43:44 +0000
-Message-ID: <132806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mobile-broadband-provider-info: 202001225 -> 20210805
+Date: Thu, 05 Aug 2021 16:43:45 +0000
+Message-ID: <132806.patch.44fbbb22c232@nixpkgs.nixlore.dev>
+In-Reply-To: <132806@nixpkgs.nixlore.dev>
+References: <132806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132806/commits/44fbbb22c232eec821c17c43f109e100bf0fa4b2
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132806
-base-commit: 8ab6ba6b1cb336aae2ae2a834bc6a2025b6f3a17
+ pkgs/data/misc/mobile-broadband-provider-info/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/mobile-broadband-provider-info/default.nix b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
+index 49755dbd8ad6..51598a53d50a 100644
+--- a/pkgs/data/misc/mobile-broadband-provider-info/default.nix
++++ b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mobile-broadband-provider-info";
+-  version = "20201225";
++  version = "20210805";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "1g9x2i4xjm2sagaha07n9psacbylrwfrmfqkp17gjwhpyi6w0zqd";
++    sha256 = "sha256-a/ihVY6lVBr7xve0QV50zJ9aqYKbE07Ks+8ch0ElaLw=";
+   };
+ 
+   nativeBuildInputs = [
