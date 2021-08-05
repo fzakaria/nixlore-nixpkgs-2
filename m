@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adds Rubik font v2.200
-Date: Thu, 05 Aug 2021 07:56:38 +0000
-Message-ID: <130217.merged.1628150198@nixpkgs.nixlore.dev>
-In-Reply-To: <130217@nixpkgs.nixlore.dev>
-References: <130217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: add extraLibraries/extraPkgs args
+Date: Thu, 05 Aug 2021 21:20:37 +0000
+Message-ID: <130393.r723807566@nixpkgs.nixlore.dev>
+In-Reply-To: <130393@nixpkgs.nixlore.dev>
+References: <130393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130217
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130393#pullrequestreview-723807566
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a9174fd4b948b9db5b1e103825565c9e5f0c726.
+Approved.
+
+Works fine for me.
+
+Reviewed-by: kurnevsky <kurnevsky@users.noreply.github.com>
