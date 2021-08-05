@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] guile-lib: 0.2.6.1 -> 0.2.7
-Date: Thu, 05 Aug 2021 08:55:34 +0000
-Message-ID: <132752.patch.2df8eb3d19a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] Merge pull request #133251 from mfsch/master
+Date: Thu, 05 Aug 2021 08:55:35 +0000
+Message-ID: <132752.patch.6ffff15e1ca2@nixpkgs.nixlore.dev>
 In-Reply-To: <132752@nixpkgs.nixlore.dev>
 References: <132752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132752/commits/2df8eb3d19a208b2b870cbf5e8ec108a6b1cfb54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132752/commits/6ffff15e1ca23630c05f3b2da5c980156f053914
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/guile-modules/guile-lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/guile-modules/guile-lib/default.nix b/pkgs/development/guile-modules/guile-lib/default.nix
-index 50c6a1daefb2..b5c358373fd2 100644
---- a/pkgs/development/guile-modules/guile-lib/default.nix
-+++ b/pkgs/development/guile-modules/guile-lib/default.nix
-@@ -10,11 +10,11 @@ assert stdenv ? cc && stdenv.cc.isGNU;
- 
- stdenv.mkDerivation rec {
-   pname = "guile-lib";
--  version = "0.2.6.1";
-+  version = "0.2.7";
- 
-   src = fetchurl {
-     url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
--    hash = "sha256-bR09DxTbnSgLjUJ9bh3sRBfd0Cv/I71Zguy24mLrPyo=";
-+    hash = "sha256-5O87hF8SGILHwM8E+BocuP02DG9ktWuGjeVUYhT5BN4=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit 6ffff15e1ca23630c05f3b2da5c980156f053914 is a merge and has no patch of its own.]
