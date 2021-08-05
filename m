@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.numpy: 1.20.3 -> 1.21.1
-Date: Thu, 05 Aug 2021 13:36:56 +0000
-Message-ID: <132754.c893466536@nixpkgs.nixlore.dev>
-In-Reply-To: <132754@nixpkgs.nixlore.dev>
-References: <132754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envelope: drop package
+Date: Thu, 05 Aug 2021 13:45:41 +0000
+Message-ID: <132777.merged.1628171141@nixpkgs.nixlore.dev>
+In-Reply-To: <132777@nixpkgs.nixlore.dev>
+References: <132777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132754#issuecomment-893466536
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132777
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python38Packages.numpy python39Packages.numpy
+Merged into master as 90dd7171ac1b9fea09878bd9692710506e658218.
