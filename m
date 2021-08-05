@@ -1,15 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "notfed" <notfed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.numpy: 1.20.3 -> 1.21.1
-Date: Thu, 05 Aug 2021 19:03:41 +0000
-Message-ID: <132754.c893711610@nixpkgs.nixlore.dev>
-In-Reply-To: <132754@nixpkgs.nixlore.dev>
-References: <132754@nixpkgs.nixlore.dev>
+Subject: Re: (luksroot.nix) Provide a way to override the passphrase prompt
+Date: Thu, 05 Aug 2021 19:05:00 +0000
+Message-ID: <132669.c893712463@nixpkgs.nixlore.dev>
+In-Reply-To: <132669@nixpkgs.nixlore.dev>
+References: <132669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132754#issuecomment-893711610
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132669#issuecomment-893712463
+X-GitHub-Login: notfed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`_cvtmask32_u32` seems to be a gcc AVX512 intrinsic (though clang seems to have it too if you dig enough)
+Draft pull request created: https://github.com/NixOS/nixpkgs/pull/132810
+
+To test it: apply my code, then set:
+```
+boot.initrd.luks.devices.<name>.deviceDisplayName = "whatever";
+```
+After a rebuild, your boot prompt should now say:
+```
+Passphrase for whatever: 
+```
+I'd appreciate:
+1) Any complaints about the name of the option I added (`boot.initrd.luks.devices.<name>.deviceDisplayName`)
+2) Anyone with a GPG card or Yubikey who wants to help me test the scenarios I outlined.
+
+Meanwhile I'll keep testing it myself and updating the PR with any bugs.
