@@ -1,59 +1,33 @@
-From: "Gardanta Spirito" <gardspirit@protonmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: add smartcard support through opensc
-Date: Thu, 05 Aug 2021 15:28:12 +0000
-Message-ID: <132797.patch.33bf438fa2d0@nixpkgs.nixlore.dev>
-In-Reply-To: <132797@nixpkgs.nixlore.dev>
-References: <132797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: 5.12.1 -> 5.12.2
+Date: Thu, 05 Aug 2021 15:34:13 +0000
+Message-ID: <132798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132797/commits/33bf438fa2d084686c02953172d01f145afe40de
-X-GitHub-Login: luna-spirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132798
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/browsers/firefox/wrapper.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 202821b0978b..c868369b603b 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -2,7 +2,7 @@
- , replace, fetchurl, zip, unzip, jq, xdg-utils, writeText
- 
- ## various stuff that can be plugged in
--, ffmpeg, xorg, alsa-lib, libpulseaudio, libcanberra-gtk3, libglvnd, libnotify
-+, ffmpeg, xorg, alsa-lib, libpulseaudio, libcanberra-gtk3, libglvnd, libnotify, opensc
- , gnome/*.gnome-shell*/
- , browserpass, chrome-gnome-shell, uget-integrator, plasma5Packages, bukubrow, pipewire
- , tridactyl-native
-@@ -49,6 +49,8 @@ let
-       gssSupport = browser.gssSupport or false;
-       alsaSupport = browser.alsaSupport or false;
-       pipewireSupport = browser.pipewireSupport or false;
-+      # PCSC-Lite daemon (services.pcscd) also must be enabled for firefox to access smartcards
-+      smartcardSupport = cfg.smartcardSupport or false;
- 
-       nativeMessagingHosts =
-         ([ ]
-@@ -70,6 +72,7 @@ let
-             (with xorg; [ stdenv.cc libX11 libXxf86dga libXxf86vm libXext libXt alsa-lib zlib ])
-             ++ lib.optional (config.pulseaudio or true) libpulseaudio
-             ++ lib.optional alsaSupport alsa-lib
-+            ++ lib.optional smartcardSupport opensc
-             ++ pkcs11Modules;
-       gtk_modules = [ libcanberra-gtk3 ];
- 
-@@ -120,6 +123,10 @@ let
-                 ret ++ [ "${e.outPath}/${e.extid}.xpi" ]
-                 ) [] extensions;
-             };
-+          } // lib.optionalAttrs smartcardSupport {
-+            SecurityDevices = {
-+              "OpenSC PKCS#11 Module" = "onepin-opensc-pkcs11.so";
-+            };
-           }
-         // extraPolicies;
-       };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132798
+base-commit: fd2bb8574e7b16cf716d2ad1e654a5ba83555ab7
