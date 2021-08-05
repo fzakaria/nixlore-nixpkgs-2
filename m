@@ -1,64 +1,27 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osu-lazer: remove temper detection bypass patch
-Date: Thu, 05 Aug 2021 07:06:58 +0000
-Message-ID: <132740.patch.59538cea8265@nixpkgs.nixlore.dev>
-In-Reply-To: <132740@nixpkgs.nixlore.dev>
-References: <132740@nixpkgs.nixlore.dev>
+Subject: Re: Package removal request
+Date: Thu, 05 Aug 2021 07:11:26 +0000
+Message-ID: <132610.c893222689@nixpkgs.nixlore.dev>
+In-Reply-To: <132610@nixpkgs.nixlore.dev>
+References: <132610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132740/commits/59538cea8265f3df929388098c2204754776ab6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132610#issuecomment-893222689
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #132610
----
- .../osu-lazer/bypass-tamper-detection.patch   | 23 -------------------
- pkgs/games/osu-lazer/default.nix              |  3 ---
- 2 files changed, 26 deletions(-)
- delete mode 100644 pkgs/games/osu-lazer/bypass-tamper-detection.patch
+@peppy 
+> The check your have bypassed is currently intended to avoid compatibility issues primarily. Because you have set it to a constant, old clients could connect to incompatible server components.
+> The hash you used was outdated, causing reports to our end of things not working.
 
-diff --git a/pkgs/games/osu-lazer/bypass-tamper-detection.patch b/pkgs/games/osu-lazer/bypass-tamper-detection.patch
-deleted file mode 100644
-index 576f83a96c57..000000000000
---- a/pkgs/games/osu-lazer/bypass-tamper-detection.patch
-+++ /dev/null
-@@ -1,23 +0,0 @@
--diff --git a/osu.Game/OsuGameBase.cs b/osu.Game/OsuGameBase.cs
--index 98f60d52d..a27ce47ca 100644
----- a/osu.Game/OsuGameBase.cs
--+++ b/osu.Game/OsuGameBase.cs
--@@ -135,17 +135,7 @@ public OsuGameBase()
--         [BackgroundDependencyLoader]
--         private void load()
--         {
---            try
---            {
---                using (var str = File.OpenRead(typeof(OsuGameBase).Assembly.Location))
---                    VersionHash = str.ComputeMD5Hash();
---            }
---            catch
---            {
---                // special case for android builds, which can't read DLLs from a packed apk.
---                // should eventually be handled in a better way.
---                VersionHash = $"{Version}-{RuntimeInfo.OS}".ComputeMD5Hash();
---            }
--+            VersionHash = "253aa3a3a356a71295bf5b018cd4fda1";
-- 
--             Resources.AddStore(new DllResourceStore(OsuResources.ResourceAssembly));
-- 
-diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
-index 55f9bfb75c30..99f188c74760 100644
---- a/pkgs/games/osu-lazer/default.nix
-+++ b/pkgs/games/osu-lazer/default.nix
-@@ -25,9 +25,6 @@ in stdenv.mkDerivation rec {
-     sha256 = "I7UkbyH2i218d5RCq4al9Gr1C0MX339jFOeyKrKQ3b0=";
-   };
- 
--  patches = [ ./bypass-tamper-detection.patch ];
--  patchFlags = [ "--binary" "-p1" ];
--
-   nativeBuildInputs = [
-     dotnet-sdk dotnetPackages.Nuget makeWrapper
-     # FIXME: Without `cacert`, we will suffer from https://github.com/NuGet/Announcements/issues/49
+If so we can simply update that hash every time when updating the game. But you still don't like it, yes?
+
+IMO, the "temper detection" will barely do anything other than keeping honest players from compiling source code themselves. (which makes me more concern about the "pre-built" binaries.)
+- Cheaters can still simply bypass it in anyway including modifying your binary, hooking filesystem or even kernel, no matter if that hash check exists.
+- Cheating can always be detected by human players from game replays, no matter if that hash check exists.
+
+Anyways, I cannot trust any "pre-built" binaries unless I (and everyone, for nixpkgs) can reproduce it themselves. I'm glad to see you can also helps us and other package collection to achieve this goal by more documentations for the reproducible building process.
+
+Another remind: `osu-lazer`is currently not built on nixpkgs' building platform (Hydra). The nix files here are just recipes for users themselves to build for their own, quite like what AUR (Arch User Repository) did.
