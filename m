@@ -1,15 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jpraczyk" <jpraczyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] cairo: add patch for CVE-2020-35492 (PR: #131949)
-Date: Thu, 05 Aug 2021 18:08:04 +0000
-Message-ID: <132766.c893673886@nixpkgs.nixlore.dev>
-In-Reply-To: <132766@nixpkgs.nixlore.dev>
-References: <132766@nixpkgs.nixlore.dev>
+Subject: Re: darwin: binaries produced by writeHaskell are killed on startup
+Date: Thu, 05 Aug 2021 18:13:41 +0000
+Message-ID: <132660.c893677350@nixpkgs.nixlore.dev>
+In-Reply-To: <132660@nixpkgs.nixlore.dev>
+References: <132660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132766#issuecomment-893673886
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132660#issuecomment-893677350
+X-GitHub-Login: jpraczyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hold on - what is the purpose of this when 3142a8ca9a58c809f812ee691f2127b85b22f154 is already merged to this branch?
+I'm getting the following error message when running tests.writers.simple.haskell
+
+```
+taskgated	MacOS error: -67062
+taskgated	cannot open file at line 44595 of [02c344acea]
+taskgated	os_unix.c:44595: (2) open(/var/db/DetachedSignatures) - No such file or directory
+```
+Which means
+```
+❯ security error -67062                                                                                                                                                                                       
+Error: 0xFFFEFA0A -67062 code object is not signed at all
+```
+
+```
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.6.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
+```
