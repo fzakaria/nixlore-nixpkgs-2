@@ -1,13 +1,13 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Thu, 05 Aug 2021 10:29:24 +0000
-Message-ID: <123046.rc683331110@nixpkgs.nixlore.dev>
+Date: Thu, 05 Aug 2021 12:02:47 +0000
+Message-ID: <123046.rc683388505@nixpkgs.nixlore.dev>
 In-Reply-To: <123046.rc683293917@nixpkgs.nixlore.dev>
 References: <123046@nixpkgs.nixlore.dev> <123046.rc683293917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r683331110
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r683388505
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    popd
 > +  '';
 
-As discussed before, `pytestCheckHook` introduces needless complexity by requiring an extra `postCheck` hook for restoring the working directory. Using `checkPhase` is shorter and clearer.
+As soon as we need to disable some test or directory of tests pytestCheckHook is way cleaner and easier to use. The extra postPhase does not matter. If we have hooks and functions we should use them instead of reimplementing stuff.
