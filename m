@@ -1,20 +1,35 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature request: Replace package without rebuilding world
-Date: Thu, 05 Aug 2021 08:21:31 +0000
-Message-ID: <132749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lima: 0.5.0 -> 0.6.0
+Date: Thu, 05 Aug 2021 08:26:13 +0000
+Message-ID: <132750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132749
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132750
+X-GitHub-Login: voanhduy1512
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know that replaceDependency allows for replacing the dependency of a single package without rebuilding the package itself: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/replace-dependency.nix
+###### Motivation for this change
 
-Let's say I want to apply a patch to the Python interpreter - but I don't want packages depending on Python to be rebuilt. Of course I could use replace-dependency on every single one of these Python-packages to replace Python. But is there a way of applying such a change globally?
+Update lima to 0.6.0
 
-The idea is to get a quick developer feedback loop for testing out changes without waiting for the world to rebuild after every change.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132749
+GitHub: https://github.com/NixOS/nixpkgs/pull/132750
+base-commit: cf7212d79d0628eaa3b9f8651814c6603b41cef9
