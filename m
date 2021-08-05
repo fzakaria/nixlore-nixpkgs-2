@@ -1,34 +1,56 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "Payas Relekar" <relekarpayas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gdtoolkit: init at 3.2.7, js2py: init at 0.71, pyjsparser: init at 2.7.1
-Date: Thu, 05 Aug 2021 15:23:57 +0000
-Message-ID: <132796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pyjsparser: init at 2.7.1
+Date: Thu, 05 Aug 2021 15:23:58 +0000
+Message-ID: <132796.patch.a654228f62a7@nixpkgs.nixlore.dev>
+In-Reply-To: <132796@nixpkgs.nixlore.dev>
+References: <132796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132796/commits/a654228f62a79644f0ee57a831a58d3413267a99
 X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow editing gdscript (godot engine scripting language) with Emacs (via gdscript-mode)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132796
-base-commit: de5a599492add2f0c5d5fcd1f3123da623eb3998
+ .../python-modules/pyjsparser/default.nix       | 17 +++++++++++++++++
+ pkgs/top-level/python-packages.nix              |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyjsparser/default.nix
+
+diff --git a/pkgs/development/python-modules/pyjsparser/default.nix b/pkgs/development/python-modules/pyjsparser/default.nix
+new file mode 100644
+index 000000000000..f3d0a83a187b
+--- /dev/null
++++ b/pkgs/development/python-modules/pyjsparser/default.nix
+@@ -0,0 +1,17 @@
++{ lib, buildPythonPackage, fetchPypi }:
++buildPythonPackage rec {
++  pname = "pyjsparser";
++  version = "2.7.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-vmDaa3eMxaUpamnY59YU8fhw+vlOGxtqxZHyrV1ylXk=";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/PiotrDabkowski/pyjsparser";
++    description = "Fast JavaScript parser for Python.";
++    license = licenses.mit;
++    maintainers = [ payas ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b4e475075a12..50cd2e0a58dd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6150,6 +6150,8 @@ in {
+ 
+   pyjson5 = callPackage ../development/python-modules/pyjson5 { };
+ 
++  pyjsparser = callPackage ../development/python-modules/pyjsparser { };
++
+   pyjwkest = callPackage ../development/python-modules/pyjwkest { };
+ 
+   pyjwt = callPackage ../development/python-modules/pyjwt { };
