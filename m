@@ -1,36 +1,52 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.timescaledb: 2.3.1 -> 2.4.0
-Date: Thu, 05 Aug 2021 00:31:22 +0000
-Message-ID: <132723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.timescaledb: 2.3.1 -> 2.4.0
+Date: Thu, 05 Aug 2021 00:31:23 +0000
+Message-ID: <132723.patch.d675b17cdbee@nixpkgs.nixlore.dev>
+In-Reply-To: <132723@nixpkgs.nixlore.dev>
+References: <132723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132723/commits/d675b17cdbeedf73d48b21a16684ff0ca0fe7ae4
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 https://github.com/timescale/timescaledb/releases/tag/2.4.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132723
-base-commit: a2ce82238290589a2a9ab267bc0ef5030c4bce9c
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index bebe58676935..f8e3f00b7970 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "timescaledb";
+-  version = "2.3.1";
++  version = "2.4.1";
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ postgresql openssl libkrb5 ];
+@@ -17,10 +17,10 @@ stdenv.mkDerivation rec {
+     owner  = "timescale";
+     repo   = "timescaledb";
+     rev    = "refs/tags/${version}";
+-    sha256 = "0azcg8fh0bbc4a6b0mghdg4b9v62bb3haaq6cycj40fk4mf1dldx";
++    sha256 = "0nc6nvngp5skz8rasvb7pyi9nlw642iwk19p17lizmw8swdm5nji";
+   };
+ 
+-  cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" ]
++  cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
+     ++ lib.optionals stdenv.isDarwin [ "-DLINTER=OFF" ];
+ 
+   # Fix the install phase which tries to install into the pgsql extension dir,
+@@ -44,5 +44,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ volth marsam ];
+     platforms   = postgresql.meta.platforms;
+     license     = licenses.asl20;
++    broken      = versionOlder postgresql.version "12";
+   };
+ }
