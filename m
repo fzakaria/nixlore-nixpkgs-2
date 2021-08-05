@@ -1,41 +1,36 @@
-From: "Frederik Ramcke" <757280+EggBaconAndSpam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cairo: add patch for CVE-2020-35492 (PR: #131949)
-Date: Thu, 05 Aug 2021 10:22:19 +0000
-Message-ID: <132766.patch.eb65cd3b1e45@nixpkgs.nixlore.dev>
-In-Reply-To: <132766@nixpkgs.nixlore.dev>
-References: <132766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.roonapi: 0.0.37 -> 0.0.38
+Date: Thu, 05 Aug 2021 10:24:15 +0000
+Message-ID: <132767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132766/commits/eb65cd3b1e45ae4fe1783df8a9eb607e4098bc34
-X-GitHub-Login: EggBaconAndSpam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132767
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e591a6235d95318ad67c03d666dc8788c65025fc)
-(cherry picked from commit 3142a8ca9a58c809f812ee691f2127b85b22f154)
----
- pkgs/development/libraries/cairo/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 0.0.38
 
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index 839b7e9f40b9..f8eda5224dc3 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -35,6 +35,16 @@ in stdenv.mkDerivation rec {
-       url    = "https://gitlab.freedesktop.org/cairo/cairo/commit/6edf572ebb27b00d3c371ba5ae267e39d27d5b6d.patch";
-       sha256 = "112hgrrsmcwxh1r52brhi5lksq4pvrz4xhkzcf2iqp55jl2pb7n1";
-     })
-+
-+    # Fixes CVE-2020-35492; see https://github.com/NixOS/nixpkgs/issues/120364.
-+    # CVE information: https://nvd.nist.gov/vuln/detail/CVE-2020-35492
-+    # Upstream PR: https://gitlab.freedesktop.org/cairo/cairo/merge_requests/85
-+    (fetchpatch {
-+      name = "CVE-2020-35492.patch";
-+      includes = [ "src/cairo-image-compositor.c" ];
-+      url = "https://github.com/freedesktop/cairo/commit/78266cc8c0f7a595cfe8f3b694bfb9bcc3700b38.patch";
-+      sha256 = "048nzfz7rkgqb9xs0dfs56qdw7ckkxr87nbj3p0qziqdq4nb6wki";
-+    })
-   ] ++ optionals stdenv.hostPlatform.isDarwin [
-     # Workaround https://gitlab.freedesktop.org/cairo/cairo/-/issues/121
-     ./skip-configure-stderr-check.patch
+Change log: https://github.com/pavoni/pyroon/releases/tag/0.0.38
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132767
+base-commit: abab935141aa275c53c60db4c5901e082c0c2261
