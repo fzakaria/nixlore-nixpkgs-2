@@ -1,37 +1,20 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] generate-expr-from-tarballs.pl: use nix-shell as script interpreter
-Date: Thu, 05 Aug 2021 08:13:39 +0000
-Message-ID: <132748.patch.c8700d7b96ea@nixpkgs.nixlore.dev>
-In-Reply-To: <132748@nixpkgs.nixlore.dev>
-References: <132748@nixpkgs.nixlore.dev>
+Subject: Feature request: Replace package without rebuilding world
+Date: Thu, 05 Aug 2021 08:21:31 +0000
+Message-ID: <132749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132748/commits/c8700d7b96eae1cbb9e58f120f561fec3daf84b5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132749
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6ea60666cf8b9a8e32b2de8c5c9d1bdcb62990b)
----
- pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+I know that replaceDependency allows for replacing the dependency of a single package without rebuilding the package itself: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/replace-dependency.nix
 
-diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index b50f3f33a310..332904ae9c7a 100755
---- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-+++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -1,10 +1,7 @@
--#! /usr/bin/env perl
--
--# Usage:
--#
--# manually update tarballs.list
--# then run: cat tarballs.list | perl ./generate-expr-from-tarballs.pl
-+#!/usr/bin/env nix-shell
-+#!nix-shell --pure --keep NIX_PATH -i perl -p cacert nix perl
- 
-+# Usage: manually update tarballs.list then run: ./generate-expr-from-tarballs.pl tarballs.list
- 
- use strict;
- use warnings;
+Let's say I want to apply a patch to the Python interpreter - but I don't want packages depending on Python to be rebuilt. Of course I could use replace-dependency on every single one of these Python-packages to replace Python. But is there a way of applying such a change globally?
+
+The idea is to get a quick developer feedback loop for testing out changes without waiting for the world to rebuild after every change.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132749
