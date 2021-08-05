@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "rzetterberg" <rzetterberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] ungoogled-chromium: 91.0.4472.164 -> 92.0.4515.131
-Date: Thu, 05 Aug 2021 12:28:03 +0000
-Message-ID: <132757.merged.1628166483@nixpkgs.nixlore.dev>
-In-Reply-To: <132757@nixpkgs.nixlore.dev>
-References: <132757@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 21.05: buildPythonApplication import conflict when two applications are built using different interpreter versions and same named dependencies
+Date: Thu, 05 Aug 2021 12:32:54 +0000
+Message-ID: <132761.c893421664@nixpkgs.nixlore.dev>
+In-Reply-To: <132761@nixpkgs.nixlore.dev>
+References: <132761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132757
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132761#issuecomment-893421664
+X-GitHub-Login: rzetterberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 1ce07d770b090a12efef2bfe5ea7f1b8ed6b9624.
+Thanks for the quick response! :+1: 
+
+What is your advice for me to solve the problem I'm having? Wait for that PR to land or can I employ some workaround in the meantime? 
+
+The only solution/workaround I can come up on spontaneously is to overwrite `PYTHONPATH` in the executable wrapper to only include paths to the packages that were given inside `propagatedBuildInputs`.
