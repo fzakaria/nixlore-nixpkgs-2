@@ -1,110 +1,146 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] enhancements
-Date: Thu, 05 Aug 2021 20:21:44 +0000
-Message-ID: <132819.patch.1d78dd61d2c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] add some small dependencies
+Date: Thu, 05 Aug 2021 20:21:45 +0000
+Message-ID: <132819.patch.1e2876c75d00@nixpkgs.nixlore.dev>
 In-Reply-To: <132819@nixpkgs.nixlore.dev>
 References: <132819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132819/commits/1d78dd61d2c84ebacba2f673803f7ea4695eac07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132819/commits/1e2876c75d001d8c2172968d7086d4d0c65e8968
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/p2p/fragments/default.nix      | 19 ++++++++++++-------
- .../p2p/fragments/find_library.patch          |  9 ---------
- 2 files changed, 12 insertions(+), 16 deletions(-)
+ .../networking/p2p/fragments/default.nix      |  6 ++++
+ pkgs/development/libraries/dht/default.nix    | 35 +++++++++++++++++++
+ pkgs/development/libraries/libutp/default.nix | 30 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 4 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/libraries/dht/default.nix
+ create mode 100644 pkgs/development/libraries/libutp/default.nix
 
 diff --git a/pkgs/applications/networking/p2p/fragments/default.nix b/pkgs/applications/networking/p2p/fragments/default.nix
-index 6fcdf11a3f8a..1c7c22be9c75 100644
+index 1c7c22be9c75..7895ac0e6c91 100644
 --- a/pkgs/applications/networking/p2p/fragments/default.nix
 +++ b/pkgs/applications/networking/p2p/fragments/default.nix
-@@ -1,6 +1,6 @@
- { stdenv
- , lib
--, fetchgit
-+, fetchFromGitLab
- , meson
- , ninja
- , cmake
-@@ -11,7 +11,7 @@
- , libevent
- , openssl
- , zlib
--, pkgconfig
-+, pkg-config
- , libgee
- , curl
- , vala
-@@ -19,17 +19,21 @@
- , python3
+@@ -20,6 +20,9 @@
  , gtk3
  , libhandy
-+, libutp
+ , libutp
++, miniupnpc
++, dht
++, libnatpmp
  , hicolor-icon-theme
  , libtransmission
  , libb64
--, wrapGAppsHook }:
-+, wrapGAppsHook
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "fragments";
-   version = "1.5";
- 
--  src = fetchgit {
--    url = "https://gitlab.gnome.org/World/Fragments";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "World";
-+    repo = "Fragments";
-     rev = version;
-     fetchSubmodules = true;
-     sha256 = "0x1kafhlgyi65l4w67c24r8mpvasg3q3c4wlgnjc9sxvp6ki7xbn";
-@@ -43,7 +47,7 @@ stdenv.mkDerivation rec {
-     libtool
-     meson
-     ninja
--    pkgconfig
-+    pkg-config
-     python3
-     vala
-     wrapGAppsHook
-@@ -57,6 +61,7 @@ stdenv.mkDerivation rec {
-     libevent
+@@ -62,6 +65,9 @@ stdenv.mkDerivation rec {
      libgee
      libhandy
-+    libutp
+     libutp
++    miniupnpc
++    dht
++    libnatpmp
      openssl
      zlib
      libtransmission
-@@ -75,7 +80,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "An easy to use BitTorrent client which follows the GNOME HIG and includes well thought-out features";
-     homepage = https://gitlab.gnome.org/World/Fragments;
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ onny ];
-   };
-diff --git a/pkgs/applications/networking/p2p/fragments/find_library.patch b/pkgs/applications/networking/p2p/fragments/find_library.patch
-index bc707d097503..50d5d0a45463 100644
---- a/pkgs/applications/networking/p2p/fragments/find_library.patch
-+++ b/pkgs/applications/networking/p2p/fragments/find_library.patch
-@@ -1,14 +1,5 @@
- --- a/meson.build	2020-09-14 20:27:52.539520481 +0200
- +++ b/meson.build	2020-09-14 20:27:59.023657234 +0200
--@@ -21,7 +21,7 @@
-- gio_dep = dependency('gio-2.0')
-- gio_unix_dep = dependency('gio-unix-2.0')
-- gtk_dep = dependency('gtk+-3.0', version : '>=3.20.10')
---handy_dep = dependency('libhandy-1')
--+#handy_dep = dependency('libglade-handy')
-- transmission_lib = meson.get_compiler('c').find_library('transmission')
-- transmission_vapi = meson.get_compiler('vala').find_library('transmission', dirs: vapi_dir)
-- transmission_dep = declare_dependency(
- @@ -32,10 +32,10 @@
-  				meson.get_compiler('c').find_library('dht'),
-  				meson.get_compiler('c').find_library('natpmp'),
+diff --git a/pkgs/development/libraries/dht/default.nix b/pkgs/development/libraries/dht/default.nix
+new file mode 100644
+index 000000000000..096a79737f16
+--- /dev/null
++++ b/pkgs/development/libraries/dht/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, stdenv
++, cmake
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dht";
++  version = "unstable-2020-12-27";
++
++  src = fetchFromGitHub {
++    owner = "transmission";
++    repo = pname;
++    rev = "80024e5be80a301a84cbd735744790147f8b67f4";
++    sha256 = "1yjhkp13bwchl1b8ppqsrn1hs1jr2yry9sgppvl4c6k9sqmqrci3";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  #installPhase = ''
++  #  mkdir -p $out/lib $out/include/dht
++  #  cp dht.a dht.so $out/lib/
++  #  cp *.h $out/include/dht/
++  #'';
++
++  meta = with lib; {
++    description = " BitTorrent DHT library ";
++    homepage = "https://github.com/transmission/dht";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.onny ];
++  };
++}
+diff --git a/pkgs/development/libraries/libutp/default.nix b/pkgs/development/libraries/libutp/default.nix
+new file mode 100644
+index 000000000000..25cae35dd2c5
+--- /dev/null
++++ b/pkgs/development/libraries/libutp/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libutp";
++  version = "unstable-2018-05-15";
++
++  src = fetchFromGitHub {
++    owner = "bittorrent";
++    repo = pname;
++    rev = "2b364cbb0650bdab64a5de2abb4518f9f228ec44";
++    sha256 = "0yaiqksimnhwh14kmsq4kcyq6662b4ask36ni6p5n14dbyq1h2s6";
++  };
++
++  installPhase = ''
++    mkdir -p $out/lib $out/include/libutp
++    cp libutp.a libutp.so $out/lib/
++    cp *.h $out/include/libutp/
++  '';
++
++  meta = with lib; {
++    description = "uTorrent Transport Protocol library";
++    homepage = "https://github.com/bittorrent/libutp";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.onny ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c89921a3ae63..683e627d925c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15134,6 +15134,8 @@ in
+ 
+   dhex = callPackage ../applications/editors/dhex { };
+ 
++  dht = callPackage ../development/libraries/dht { };
++
+   double-conversion = callPackage ../development/libraries/double-conversion { };
+ 
+   dclib = callPackage ../development/libraries/dclib { };
+@@ -17391,6 +17393,8 @@ in
+ 
+   libutempter = callPackage ../development/libraries/libutempter { };
+ 
++  libutp = callPackage ../development/libraries/libutp { };
++
+   libuldaq = callPackage ../development/libraries/libuldaq { };
+ 
+   libunwind =
