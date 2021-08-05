@@ -1,43 +1,49 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] tailscale: fix runtime dependency on procps
-Date: Thu, 05 Aug 2021 08:54:59 +0000
-Message-ID: <132752.patch.b09e31159179@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] rewritefs: 2017-08-14 -> 2020-02-21
+Date: Thu, 05 Aug 2021 08:55:00 +0000
+Message-ID: <132752.patch.1884aebc9a77@nixpkgs.nixlore.dev>
 In-Reply-To: <132752@nixpkgs.nixlore.dev>
 References: <132752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132752/commits/b09e31159179854eb0abbabd7d5b60b8a53210c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132752/commits/1884aebc9a777cb889638849b595c3574b6e42ec
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-sudo tailscale up --advertise-exit-node
-Warning: couldn't check net.ipv4.ip_forward (exec: "sysctl": executable file not found in $PATH).
-```
 ---
- pkgs/servers/tailscale/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/rewritefs/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 4e0d3d0b701f..d22d358d4480 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2 }:
-+{ lib, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2, procps }:
+diff --git a/pkgs/os-specific/linux/rewritefs/default.nix b/pkgs/os-specific/linux/rewritefs/default.nix
+index 161db99114b8..f7c79106c41d 100644
+--- a/pkgs/os-specific/linux/rewritefs/default.nix
++++ b/pkgs/os-specific/linux/rewritefs/default.nix
+@@ -1,18 +1,21 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, fuse, pcre }:
++{ lib, stdenv, fetchFromGitHub, pkg-config, fuse3, fuse, pcre }:
  
- buildGoModule rec {
-   pname = "tailscale";
-@@ -29,6 +29,10 @@ buildGoModule rec {
-     wrapProgram $out/bin/tailscaled --prefix PATH : ${
-       lib.makeBinPath [ iproute2 iptables ]
-     }
-+
-+    wrapProgram $out/bin/tailscale --suffix PATH : ${
-+      lib.makeBinPath [ procps ]
-+    }
-     sed -i -e "s#/usr/sbin#$out/bin#" -e "/^EnvironmentFile/d" ./cmd/tailscaled/tailscaled.service
-     install -D -m0444 -t $out/lib/systemd/system ./cmd/tailscaled/tailscaled.service
-   '';
+ stdenv.mkDerivation {
+   pname = "rewritefs";
+-  version = "2017-08-14";
++  version = "2020-02-21";
+ 
+   src = fetchFromGitHub {
+     owner  = "sloonz";
+     repo   = "rewritefs";
+-    rev    = "33fb844d8e8ff441a3fc80d2715e8c64f8563d81";
+-    sha256 = "15bcxprkxf0xqxljsqhb0jpi7p1vwqcb00sjs7nzrj7vh2p7mqla";
++    rev    = "bc241c7f81e626766786b56cf71d32c1a6ad510c";
++    sha256 = "0zj2560hcbg5az0r8apnv0zz9b22i9r9w6rlih0rbrn673xp7q2i";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ fuse pcre ];
++  # Note: fuse is needed solely because (unlike fuse3) it exports ulockmgr.h.
++  # This library was removed in fuse 3 to be distributed separately, but
++  # apparently it's not.
++  buildInputs = [ fuse3 fuse pcre ];
+ 
+   prePatch = ''
+     # do not set sticky bit in nix store
