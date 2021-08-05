@@ -1,26 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] applications/misc: deprecate phases
-Date: Thu, 05 Aug 2021 19:21:40 +0000
-Message-ID: <132541.rc683726393@nixpkgs.nixlore.dev>
-In-Reply-To: <132541.rc682694684@nixpkgs.nixlore.dev>
-References: <132541@nixpkgs.nixlore.dev> <132541.rc682694684@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Fragments
+Date: Thu, 05 Aug 2021 20:19:34 +0000
+Message-ID: <132316.c893769729@nixpkgs.nixlore.dev>
+In-Reply-To: <132316@nixpkgs.nixlore.dev>
+References: <132316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132541#discussion_r683726393
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132316#issuecomment-893769729
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/minergate/default.nix b/pkgs/applications/misc/minergate/default.nix
-> @@ -1,16 +1,16 @@
->  { fetchurl, lib, stdenv, dpkg, makeWrapper, fontconfig, freetype, openssl, xorg, xkeyboard_config }:
->  
->  stdenv.mkDerivation {
-> -  version = "8.1";
-> +  version = "8.3";
->    pname = "minergate";
->    src = fetchurl {
->      url = "https://minergate.com/download/ubuntu";
-
-lets merge it first and then discuss what to do about `minergate`
+That's true but Fragments is a really neat, easy and modern looking torrent client. It has an adaptive interface which would also work quite well on mobile devices, for example NixOS mobile :+1:
