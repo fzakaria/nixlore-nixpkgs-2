@@ -1,15 +1,36 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_070/100]_Merge_pull_request_#113755_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python3.7-flufl.=E2=80=A6?=
-Date: Thu, 05 Aug 2021 08:55:33 +0000
-Message-ID: <132752.patch.bd9fd9c2d97f@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] guile-lib: 0.2.6.1 -> 0.2.7
+Date: Thu, 05 Aug 2021 08:55:34 +0000
+Message-ID: <132752.patch.2df8eb3d19a2@nixpkgs.nixlore.dev>
 In-Reply-To: <132752@nixpkgs.nixlore.dev>
 References: <132752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132752/commits/bd9fd9c2d97fb4d122526cbd31fe11de9df173fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132752/commits/2df8eb3d19a208b2b870cbf5e8ec108a6b1cfb54
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bd9fd9c2d97fb4d122526cbd31fe11de9df173fc is a merge and has no patch of its own.]
+---
+ pkgs/development/guile-modules/guile-lib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/guile-modules/guile-lib/default.nix b/pkgs/development/guile-modules/guile-lib/default.nix
+index 50c6a1daefb2..b5c358373fd2 100644
+--- a/pkgs/development/guile-modules/guile-lib/default.nix
++++ b/pkgs/development/guile-modules/guile-lib/default.nix
+@@ -10,11 +10,11 @@ assert stdenv ? cc && stdenv.cc.isGNU;
+ 
+ stdenv.mkDerivation rec {
+   pname = "guile-lib";
+-  version = "0.2.6.1";
++  version = "0.2.7";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-bR09DxTbnSgLjUJ9bh3sRBfd0Cv/I71Zguy24mLrPyo=";
++    hash = "sha256-5O87hF8SGILHwM8E+BocuP02DG9ktWuGjeVUYhT5BN4=";
+   };
+ 
+   nativeBuildInputs = [
