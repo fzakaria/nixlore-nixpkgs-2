@@ -1,78 +1,33 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "winston0410" <winston0410@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/signal-desktop: Improve the DB test
-Date: Thu, 05 Aug 2021 16:27:43 +0000
-Message-ID: <132802.patch.c4c087da21bc@nixpkgs.nixlore.dev>
-In-Reply-To: <132802@nixpkgs.nixlore.dev>
-References: <132802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add prettier_d_slim and vscode-langservers-extracted
+Date: Thu, 05 Aug 2021 16:27:54 +0000
+Message-ID: <132803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132802/commits/c4c087da21bc85cd223539077c4c5884dae2a480
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132803
+X-GitHub-Login: winston0410
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The command "file ~/.config/Signal/sql/db.sqlite | grep 'db.sqlite: data'"
-can randomly fail because "file" sometimes recognizes the "random"
-(encrypted) data as something. This occasionally causes test failures,
-e.g. [0] were it was recognized as "PGP Secret Sub-key -" or in another
-instance as an ext4 filesystem [1].
+###### Motivation for this change
 
-[0]: https://github.com/NixOS/nixpkgs/pull/132644#issuecomment-892601504
-[1]: https://social.primeos.dev/notice/A7H8VWV0KtQHUZZIsC
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/signal-desktop.nix | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/tests/signal-desktop.nix b/nixos/tests/signal-desktop.nix
-index 42485cd0da7e..379af4d3912b 100644
---- a/nixos/tests/signal-desktop.nix
-+++ b/nixos/tests/signal-desktop.nix
-@@ -1,6 +1,16 @@
- import ./make-test-python.nix ({ pkgs, ...} :
- 
--{
-+let
-+  sqlcipher-signal = pkgs.writeShellScriptBin "sqlcipher" ''
-+    set -eu
-+
-+    readonly CFG=~/.config/Signal/config.json
-+    readonly KEY="$(${pkgs.jq}/bin/jq --raw-output '.key' $CFG)"
-+    readonly DB="$1"
-+    readonly SQL="SELECT * FROM sqlite_master where type='table'"
-+    ${pkgs.sqlcipher}/bin/sqlcipher "$DB" "PRAGMA key = \"x'$KEY'\"; $SQL"
-+  '';
-+in {
-   name = "signal-desktop";
-   meta = with pkgs.lib.maintainers; {
-     maintainers = [ flokli primeos ];
-@@ -16,7 +26,9 @@ import ./make-test-python.nix ({ pkgs, ...} :
- 
-     services.xserver.enable = true;
-     test-support.displayManager.auto.user = "alice";
--    environment.systemPackages = with pkgs; [ signal-desktop file ];
-+    environment.systemPackages = with pkgs; [
-+      signal-desktop file sqlite sqlcipher-signal
-+    ];
-     virtualisation.memorySize = 1024;
-   };
- 
-@@ -44,11 +56,15 @@ import ./make-test-python.nix ({ pkgs, ...} :
-     # - https://github.com/NixOS/nixpkgs/issues/108772
-     # - https://github.com/NixOS/nixpkgs/pull/117555
-     print(machine.succeed("su - alice -c 'file ~/.config/Signal/sql/db.sqlite'"))
--    machine.succeed(
--        "su - alice -c 'file ~/.config/Signal/sql/db.sqlite' | grep 'db.sqlite: data'"
--    )
-     machine.fail(
-         "su - alice -c 'file ~/.config/Signal/sql/db.sqlite' | grep -e SQLite -e database"
-     )
-+    # Only SQLCipher should be able to read the encrypted DB:
-+    machine.fail(
-+        "su - alice -c 'sqlite3 ~/.config/Signal/sql/db.sqlite .databases'"
-+    )
-+    print(machine.succeed(
-+        "su - alice -c 'sqlcipher ~/.config/Signal/sql/db.sqlite'"
-+    ))
-   '';
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/132803
+base-commit: 9207d0909e6ff00912081c1571437f715d7ed41e
