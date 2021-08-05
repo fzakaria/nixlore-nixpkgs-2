@@ -1,17 +1,21 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5: 5.22.3 -> 5.22.4
-Date: Thu, 05 Aug 2021 12:17:26 +0000
-Message-ID: <132773.c893412632@nixpkgs.nixlore.dev>
-In-Reply-To: <132773@nixpkgs.nixlore.dev>
-References: <132773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] mupdf: apply patch for CVE-2021-37220
+Date: Thu, 05 Aug 2021 12:17:52 +0000
+Message-ID: <132778.r723281934@nixpkgs.nixlore.dev>
+In-Reply-To: <132778@nixpkgs.nixlore.dev>
+References: <132778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132773#issuecomment-893412632
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132778#pullrequestreview-723281934
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pool of people who could make changes to that previous PR is limited, merging it was going nowhere for ages and the diff was pretty large already due to other fixes that were needed with the 5.22 update. Personally I think it was better to get it merged with or without this update so things can finally move forward.
+Approved.
 
-This should be a lot faster to get in, due to to being a fairly straightforward point release.
+LGTM
+- Built OK
+- Basic test OK
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
